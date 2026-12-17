@@ -126,6 +126,8 @@ Rules: every hit needs a wind-up, a contact frame with a hold, and a reaction (r
 
 ## Camera discipline (overrides every other camera note)
 
+> **Fight exception (approved by the director):** inside a choreographed fight, the "Fight camera" rules in the section "1v1 fights and hit weight" replace the one-angle, no-close-up and steady-wide rules below. No shake, handheld or whip pan still applies everywhere.
+
 The test run made viewers dizzy: the angle changed every second and the picture shook. The camera now behaves like a calm 2D animation on YouTube.
 
 - A scene is one location and time block. Hold a single master angle (a full shot, wide shot or two-shot) for the whole scene and let slow, smooth motion do the work: a gentle push-in, a pull-out, or a slow pan that follows walking.
