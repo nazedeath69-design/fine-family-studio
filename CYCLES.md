@@ -75,7 +75,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] rainbow after rain clears
 - [ ] heat haze / bright summer light preset
 - [x] neon sign flicker at night
-- [ ] idle breathing and blink variety per character
+- [x] idle breathing and blink variety per character
 - [ ] low-angle hero shot on a reveal (steady, no tilt)
 - [ ] dog-walker NPC with a small dog
 - cycle 24: footfall splashes on wet ground (ripple + droplets, front layer), dust on dry runs; backlog batch 2 added
@@ -92,3 +92,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 34: street grate with night/snow steam (C.grate)
 - cycle 35: rainbow after daytime rain clears (big arc behind buildings)
 - cycle 36: neon sign glow + flicker; fixed boxy lamp glow ghost (now a light cone)
+- cycle 37: idle breathing (per-character rate) + blink variety with double blinks
