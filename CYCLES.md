@@ -30,7 +30,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [ ] interactions: pick up the handcuff clue, open shop door and step in, wave hello, handshake, high-five
 - [ ] camera: staged-scene shot lists (two-shot for interview, slow push-in on a reveal), within the steady-camera rules
 - [x] puddle reflections of vehicles and lights
-- [~] dust puffs on running starts and hard stops (done); skid marks on vehicle braking
+- [x] dust puffs on running starts and hard stops (done); skid marks on vehicle braking
 - [x] wet-ground sheen after rain, drying over time
 
 ## Done
@@ -55,3 +55,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 18: furniture props in staged scenes (C.prop), bench sitting (C.sitOn / row sit), two-seat bench
 - cycle 19: trash can knock-over and plant pot smash (auto on falls/knockback, C.knock), smash.wav from earshot
 - cycle 20: CHECKPOINT - regression 20/20 demos err=0, main fight strikes within 2.4 px; wet-ground sheen + street reflections that dry after rain
+- cycle 21: vehicle skid marks + screech (earshot recipe), generic window.SFXQ sound queue
