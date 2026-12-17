@@ -146,6 +146,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 68: delivery cyclist leaves a parcel at a door and rings; new move putdown
 - cycle 69: wave from a shop window (and wave back); wave move fixed so the hand clears the head
 - cycle 70: kite flyer and drifting plastic bag
+- realism pass: no backwards walking, police get into the car, three-quarter seated pose, realistic ladder climb, natural elbow bending
 ## Backlog batch 4 (added at cycle 56)
 - [x] street lamps switch on at dusk with a warm-up flicker
 - [x] lightning: flash lights the street, people become silhouettes for a frame, delayed thunder

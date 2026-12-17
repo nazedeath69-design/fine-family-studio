@@ -257,3 +257,9 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - C.delivery(id,t,x0,doorX,x1) (DELIV, RIDERS): rider stops, steps off the bike, carries the parcel to the door, new move 'putdown' (pickup mirrored, hold box until .45) leaves it by the door, rings (back view, doorbell.wav), rides off.
 - C.winWave(t,x,d,backId) (WINWAVE): a shopkeeper rises behind the glass nearest x (glass found from background pixels, jumping mullions), waves, sinks back; glass tint + glare over them; backId looks and waves back. Fixed move 'wave': hand now swings out in front of the head instead of over it.
 - DRIFT [{t,dir,y}] plastic bag tumbling across the sky; KITE {id,t,c}: kite on a curved string from the holder's raised fist, rises over 2.5 s, sways, ribbon tail.
+- REALISM PASS (director notes after cycle 70):
+  - no moonwalking: a 'go' longer than 24 px (48 px for a fighter squared up) faces the way it walks, then turns to the row's facing on arrival;
+  - officers/prisoners get into the police car with 'carin' (turn to the door, step up, duck in, door sound) instead of vanishing; C.carIn(id,t,x);
+  - 'sit' is a three-quarter seated pose: hips onto the seat, feet planted forward (leg IK folds the knees), hands on the lap, .5 s settle; default street litter is removed from under props;
+  - ladder: 100 px with rungs every 10 px (~30 cm), climber's hands stay inside the rails, top rung above the hands;
+  - arm IK picks the elbow that hangs lower (gravity); front/back views keep both elbows outward and soften the flare (no chicken-wing / one-in-one-out elbows).

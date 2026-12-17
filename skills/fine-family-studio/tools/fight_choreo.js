@@ -72,6 +72,8 @@ function Choreo(start){
    o.DELIV={id,t1:tA,tm:ta,tp,x:doorX+d*9,dir:d};return tr;};
   // someone waves from the shop window nearest x for d s; optional street id looks at the window and waves back (move 'wave'). Pass WINWAVE:C.WINWAVE
   o.WINWAVE=[];o.winWave=(t,x,d=3,back=null,c)=>{o.WINWAVE.push({t,x,d,c});if(back){EV.push([+(t+.3).toFixed(3),'look',0,back,x]);o.move(back,+(t+.8).toFixed(3),'wave');}return o;};
+  // get into a parked car at x (door sound, hidden at t+.75). Returns the time they are in.
+  o.carIn=(id,t,x)=>{S[id].push([t,'carin',x,DIR[id]]);EV.push([+(t+.5).toFixed(3),'door',1,'ins',0]);o.hide(id,+(t+.75).toFixed(3));return +(t+.75).toFixed(3);};
   o.SHUTTERS=[];o.shutter=function(n,t,down){o.SHUTTERS.push({n:n,t:t,down:down?1:0});o.EV.push([t,'shutter',1,'ins',0]);return o;};
   o.honk=(t,x=120)=>{EV.push([t,'horn',1,'ins',0]);EV.push([+(t+.05).toFixed(3),'look',0,'ins',x]);return o;};
   // window shopping: walk to window x, browse for dur s (back view), then turn and point at it; returns the end time
@@ -202,7 +204,7 @@ function Choreo(start){
     o.GURNEY={k:g,t0:t,tLoad};o.hide(r,tLoad);EV.push([tLoad,'door',1,'ins',0]);return tLoad;};
   // ground ladder off the fire truck: f takes it from the roof at t, carries it 48 px (facing its current dir), raises it at x,
   // climbs 40 px, waves 'all clear' (look s) and climbs back down. Export LADDER:C.LADDER. Returns the time f is back on the ground.
-  o.ladder=(f,t,{look=1.6,len=76}={})=>{o.move(f,t,'ladderpick');const tc=+(t+D.ladderpick).toFixed(3);o.move(f,tc,'laddercarry');const tr=+(tc+D.laddercarry).toFixed(3);
+  o.ladder=(f,t,{look=1.6,len=100}={})=>{o.move(f,t,'ladderpick');const tc=+(t+D.ladderpick).toFixed(3);o.move(f,tc,'laddercarry');const tr=+(tc+D.laddercarry).toFixed(3);
     o.LADDER={id:f,tPick:+(t+.4).toFixed(3),tRaise:+(tr+.1).toFixed(3),x:X[f],len};o.move(f,tr,'ladderraise');EV.push([+(tr+.5).toFixed(3),'clank',1,f,0]);
     let u=+(tr+D.ladderraise+.1).toFixed(3);o.move(f,u,'ladderup');u=+(u+D.ladderup).toFixed(3);o.move(f,u,'ladderlook',D.ladderlook/look);u=+(u+look).toFixed(3);o.move(f,u,'ladderdown');u=+(u+D.ladderdown).toFixed(3);DIR[f]*=-1;o.idle(f,+(u+.1).toFixed(3));return u;};
   // police car: like the ambulance - drives in (siren at t-.8, red/blue bar), rear door opens at the returned time, at o.copDoor().
@@ -216,7 +218,7 @@ function Choreo(start){
   o.arrest=(c,r,t)=>{DIR[c]=DIR[r];S[c].push([t,'m','cuff',X[c],DIR[c],1]);S[r].push([+(t+.2).toFixed(3),'m','cuffed',X[r],DIR[r],1]);EV.push([+(t+.2+.62*D.cuffed).toFixed(3),'cuffs',1,c,0]);return +(t+D.cuff).toFixed(3);};
   // perp walk: cuffed r walks (25 px/s) to the police car's rear door and is put in (hidden); c goes ahead to hold the door. Returns the load time.
   o.perpWalk=(c,r,t)=>{const door=o.copDoor(),sg=Math.sign(door-X[r]),dist=Math.abs(door-X[r]);DIR[r]=sg;o.go(c,t,door+sg*16);S[r].push([+(t+.3).toFixed(3),'m','cuffwalk',X[r],sg,1]);
-    const tl=+(t+.3+dist/25).toFixed(3);X[r]=door;o.hide(r,tl);EV.push([+(tl+.3).toFixed(3),'door',1,'ins',0]);return tl;};
+    const tl=+(t+.3+dist/25).toFixed(3);X[r]=door;S[r].push([tl,'carin',door,sg]);o.hide(r,+(tl+.75).toFixed(3));EV.push([+(tl+.5).toFixed(3),'door',1,'ins',0]);return +(tl+.75).toFixed(3);};
   // cheering crowd: each id alternates cheer / clap from t0 to t1 (staggered so they never move in unison), then idles. Crowd sound for the run.
   o.crowd=(ids,t0,t1)=>{ids.forEach((id,i)=>{let t=+(t0+i*.17).toFixed(3),k=i;while(t<t1-.6){const m=k%3===2?'clap':'cheer';S[id].push([t,'m',m,X[id],DIR[id],1]);t=+(t+D[m]).toFixed(3);k++;}o.idle(id,t);});
     EV.push([t0,'cheer',1,'ins',0,+(t1-t0+.6).toFixed(2)]);return o;};
