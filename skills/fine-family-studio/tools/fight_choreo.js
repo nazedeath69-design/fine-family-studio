@@ -38,6 +38,8 @@ function Choreo(start){
   // cyclist NPC: rides from x0 to x1 starting at t (55 px/s), rings the bell as they pass mid-screen, then is hidden. Pass RIDERS:C.RIDERS.
   o.RIDERS=[];o.cyclist=(id,t,x0,x1,{mood='happy',v=55}={})=>{const dir=x1>x0?1:-1;o.add(id,x0,dir,mood,{show:t});o.RIDERS.push({id,x:x0});S[id].push([t,'ride',x1,dir,v]);
    const tm=+(t+Math.abs(120-x0)/v).toFixed(2),te=+(t+Math.abs(x1-x0)/v).toFixed(2);EV.push([+(tm-.6).toFixed(2),'bell',1,id,0]);o.hide(id,te);return te;};
+  // balloon seller holding n balloons; escape(t,i) lets balloon i float away (a small 'oh!' look up from the holder). Pass BALLOONS:C.BALLOONS.
+  o.BALLOONS=[];o.balloons=(id,n=5)=>{o.BALLOONS.push({id,n,esc:[]});return o;};o.balloonEscape=(id,t,i=0)=>{const b=o.BALLOONS.find(q=>q.id===id);if(b)b.esc.push({t,i});o.look(t+.2,X[id]);EV.push([t,'balloon',0,id,0]);return o;};
   o.PROPS=[];o.prop=(k,x,y=-2)=>{o.PROPS.push({k,x,y});return o;};   // furniture sits on the back row (y -2) so people walk in front of it
   // walk to a bench seat (seat -11 = left half, +11 = right half) and sit; returns the time seated
   o.sitOn=(id,t,bx,{seat=-11}={})=>{const sx=bx+seat,ts=+(t+Math.abs(X[id]-sx)/40+.5).toFixed(3);o.go(id,t,sx);o.sit(id,ts,sx);return ts;};

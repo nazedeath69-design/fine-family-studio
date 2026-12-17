@@ -26,7 +26,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] dusk and dawn (cycle 13)
 - [x] umbrellas (cycle 8)
 - [x] crowd: random idle variety (look around, chat, point), crowd parts for vehicles
-- [~] props (bench, trash can, plant pot done; mailbox, bicycle, balloons left): bench sit, trash can knock-over, mailbox, bicycle, balloons, flower pots that break
+- [x] props (bench, trash can, plant pot, bicycle, balloons done; mailbox in batch 2): bench sit, trash can knock-over, mailbox, bicycle, balloons, flower pots that break
 - [x] interactions: pick up the handcuff clue, open shop door and step in, wave hello, handshake, high-five
 - [x] camera: staged-scene shot lists (two-shot for interview, slow push-in on a reveal), within the steady-camera rules
 - [x] puddle reflections of vehicles and lights
@@ -66,7 +66,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] background traffic: cars pass on the road now and then (no sound spam)
 - [x] birds: a flock crosses the sky; pigeons scatter when someone runs through
 - [x] bicycle: an NPC cyclist rides by (ring bell)
-- [ ] balloons: balloon seller; one balloon escapes and floats up
+- [x] balloons: balloon seller; one balloon escapes and floats up
 - [ ] mailbox: post a letter interaction
 - [ ] hug and pat-on-back greetings; tip the hat
 - [ ] phone call interaction (phone to ear, talk blips)
@@ -84,3 +84,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 27: background traffic on the far lane (C.traffic), auto-avoids staged vehicles
 - cycle 28: sky flocks (C.birds); fixed pigeons never scattering in fight mode (measured speed)
 - cycle 29: cyclist NPC (row ride, bike item follows, bell from earshot), rides behind people
+- cycle 30: balloon seller and escaping balloon

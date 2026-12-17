@@ -1466,7 +1466,14 @@ function abNews(){var k=window.NEWS;if(!k)return;var x=Math.round(abAmbX(k)),f=k
  ctx.restore();envTxt(abPx2,"TV",f<0?x+5:x-15,GY-26,"#ffffff");}
 function abPx2(c,x,y,w,h){abPx(x,y,w,h,c);}
 /* reporter mic in the hand (pose key mic) and shoulder TV camera with a blinking REC light (pose key tvcam) */
-function abMedia(){ents.forEach(function(e){var I=e.abI;if(!I||e.hidden)return;
+/* ---- balloons: window.BALLOONS=[{id,n,esc:[{t,i}]}] - a bunch held in the near hand (strings to the fist, gentle sway); an escaped one rises and drifts, string trailing ---- */
+function abBalloons(){var C=["#e53935","#fdd835","#1e88e5","#43a047","#ec407a","#ff8f00","#8e24aa"];(window.BALLOONS||[]).forEach(function(B){var e=ents.find(function(q){return q.id===B.id;});if(!e)return;var hh=abHead(e),ax=hh[0]+e.dir*8,ay=hh[1]+12;   /* raised fist beside the shoulder */
+ for(var i=0;i<B.n;i++){var es=(B.esc||[]).find(function(q){return q.i===i;}),free=es&&T>=es.t,bx,by;
+  if(free){if(es.ax==null){es.ax=ax;es.ay=ay;}var a=T-es.t;bx=es.ax+(i-(B.n-1)/2)*5+Math.sin(a*1.6+i)*4+a*3;by=es.ay-34-(i%2)*5-a*16-a*a*.6;if(by<-12)continue;
+   ctx.strokeStyle="rgba(240,240,240,.8)";ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(bx,by+5);ctx.quadraticCurveTo(bx-2+Math.sin(a*4)*2,by+11,bx+Math.sin(a*3)*2,by+16);ctx.stroke();}
+  else{if(e.hidden)continue;bx=ax+(i-(B.n-1)/2)*5+Math.sin(T*1.3+i*1.7)*1.2;by=ay-34-(i%2)*5+Math.sin(T*1.7+i)*.8;ctx.strokeStyle="rgba(240,240,240,.75)";ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by+5);ctx.stroke();}
+  ctx.fillStyle=C[i%C.length];ctx.beginPath();ctx.ellipse(bx,by,3.6,4.6,0,0,6.283);ctx.fill();abPx(bx-2,by-3,1,2,"rgba(255,255,255,.75)");abPx(bx,by+4,1,1,C[i%C.length]);}});}
+function abMedia(){abBalloons();ents.forEach(function(e){var I=e.abI;if(!I||e.hidden)return;
  if(I.mic>.5){var p=heldPos(e),x=Math.round(p[0]),y=Math.round(p[1]);abPx(x-1,y-1,2,5,"#222");abPx(x-2+e.dir,y-4,3,3,"#555");abPx(x-1+e.dir,y-4,1,1,"#888");abPx(x-1,y+1,2,1,"#d32f2f");}
  if(I.tvcam>.5){var h=abHead(e),cx=Math.round(h[0]+e.dir*6),cy=Math.round(h[1]+3);abPx(cx-(e.dir>0?3:11),cy-4,14,7,"#2a2d34");abPx(cx+(e.dir>0?11:-14),cy-3,3,5,"#15161c");abPx(cx+(e.dir>0?13:-15),cy-2,2,3,"#6fa8dc");
   if(Math.floor(T*2)%2)abPx(cx-(e.dir>0?2:-1),cy-6,2,2,"#ff3b30");}});}
