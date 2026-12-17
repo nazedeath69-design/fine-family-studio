@@ -194,3 +194,4 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - Fog: now visible - a light veil plus drifting low banks.
 - Use `C.rain` instead when the rain must put fires out. Demo: tools/fight_demo_weather.js.
 - Umbrellas (all scenes): when it rains (not snow) bystanders open an umbrella ~.4-.9 s after it starts (staggered, each their own colour, drips off the rim) and close it when it stops. Fighters and anyone mid-move stay hands-free. Pose key `umb` (0-1 opening).
+- Vehicle lights (all scenes): at night (half strength in storm or fog) every vehicle casts a headlight beam with a pool on the road ahead and a red tail glow. Demo: tools/fight_demo_night.js (night + rain arrest).

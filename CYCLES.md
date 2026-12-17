@@ -18,7 +18,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] startle (cycle 4)
 - [ ] walk start/stop: small anticipation lean and settle at the end of a go
 - [x] pigeons (cycle 6)
-- [ ] vehicle headlights + light cones at night; emergency lights tint walls near them
+- [x] vehicle night lights (cycle 9)
 - [ ] fire light: warm flicker glow on nearby characters and walls
 - [ ] street lamps that switch on at dusk with light pools
 - [ ] weather: snow (falling, settling on roofs and ground), fog layer, wind gusts moving leaves/paper
@@ -43,3 +43,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 6: pigeons that peck, scatter from people and vehicles, and land again.
 - cycle 7: weather timeline for staged scenes (rain, storm, snow, fog, leaves, night); storm sky veil + thunder audio; fog made visible; removed lightning camera shake.
 - cycle 8: bystanders open umbrellas in the rain (staggered, coloured, dripping).
+- cycle 9: headlight beams, road pools and tail glow for all vehicles at night/storm/fog; night-rain arrest demo.

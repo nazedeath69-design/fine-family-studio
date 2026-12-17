@@ -1134,7 +1134,7 @@ function frame(){requestAnimationFrame(frame);var now=performance.now()/1000,dt0
  ents.forEach(function(e){if(e.hidden||!e.task||!e.task.it||e.task.it.holder!==e)return;ctx=isF(e)?fctx:bctx;var it=e.task.it,hp=heldPos(e);if(it.k==="paper"||it.k==="book"){var P=e.lastP;if(P&&P.hF)hp=[e.x+e.dir*((P.hN[0]+P.hF[0])/2),GY+e.y+(P.hN[1]+P.hF[1])/2];}
   if(e.wa!=null&&WPN[it.k]){if(Math.abs(e.wav||0)>7&&e.waH){e.waH.slice(0,-1).forEach(function(h,j,A){ctx.globalAlpha=.16*(j+1)/A.length*Math.min(1,Math.abs(e.wav)/14);drawItemAt(it,e.x+e.dir*h[1],GY+e.y+h[2],e.dir<0,true,h[0]);});ctx.globalAlpha=1;}drawItemAt(it,hp[0],hp[1],e.dir<0,true,e.wa);}else drawItemAt(it,hp[0],hp[1],e.dir<0,true);if(it.k==="coffee"&&Math.random()<dt*14)steamAt(hp[0],hp[1]-12);});
  ctx=bctx;doors.forEach(function(d){if(ents.some(function(e){return e.clip===d;}))drawDoorLeaf(R2,d,night);});
- abIgnite();abProps();abSmoke();abTruckWash();abGeyser();abLadderFront();abCuffs();abUmbrellas();abMedia();abConfetti();abFront();abFront2();fxFront(R2,T,night);ctx=fctx;drawFx();ctx=bctx;
+ abIgnite();abProps();abSmoke();abAllVehLights();abTruckWash();abGeyser();abLadderFront();abCuffs();abUmbrellas();abMedia();abConfetti();abFront();abFront2();fxFront(R2,T,night);ctx=fctx;drawFx();ctx=bctx;
  if(T-(cam._snapT||-9)<.05)camUpdate(dt0);compose(dt0);}
 function btn(p,l,fn){var b=document.createElement("button");b.textContent=l;b.onclick=fn;document.getElementById(p).appendChild(b);return b;}
 btn("who","Lineup 1",function(){showLine(1);});btn("who","Lineup 2",function(){showLine(2);});IDS.forEach(function(id){btn("who",SPECS[id].n,function(){showSolo(id);});});
@@ -1482,6 +1482,13 @@ function abPigeons(){var L=window.PIGEONS;if(!L||!L.length)return;var vx=abVehX(
   if(p.st===2){var k2=Math.min(1,(T-p.t0)/1.2);y=GY+1-(1-k2)*40;if(k2>=1){p.st=0;}if(k2<1){abPx(x-2,y-3,5,2,"#7d8590");abPx(x-4,y-4,3,1,"#9aa3ad");abPx(x+2,y-4,3,1,"#9aa3ad");return;}}
   var peck=Math.floor(T*2.3+i*1.7)%3===0,d=Math.floor(T*.5+i)%2?1:-1;
   abPx(x-2,y-4,5,3,"#7d8590");abPx(x-2,y-2,4,1,"#6b737d");abPx(x+(d>0?2:-3),y-(peck?3:6),2,2,"#5f6670");abPx(x+(d>0?3:-3),y-(peck?3:6)+1,1,1,"#c9a227");abPx(x+(d>0?1:0),y-5,1,1,"#4c8a6a");abPx(x-1,y-1,1,1,"#d98c5f");abPx(x+1,y-1,1,1,"#d98c5f");});}
+/* night lights for any vehicle at world x facing f: headlight beam + pool on the road ahead, red tail glow behind */
+function abVehLights(x,f,len){if(!night&&!FXS.storm&&!FXS.fog)return;var hx=x+f*(len||38),y=GY-9,a=night?1:.5;
+ var g=ctx.createLinearGradient(hx,0,hx+f*80,0);g.addColorStop(0,"rgba(255,242,190,"+(.34*a).toFixed(2)+")");g.addColorStop(1,"rgba(255,242,190,0)");ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(hx,y-2);ctx.lineTo(hx+f*80,y-12);ctx.lineTo(hx+f*80,GY+8);ctx.lineTo(hx,y+2);ctx.closePath();ctx.fill();
+ ctx.fillStyle="rgba(255,240,180,"+(.18*a).toFixed(2)+")";ctx.beginPath();ctx.ellipse(hx+f*34,GY+4,26,3,0,0,6.283);ctx.fill();
+ ctx.fillStyle="rgba(255,250,220,"+(.9*a).toFixed(2)+")";ctx.beginPath();ctx.arc(hx,y,2.2,0,6.283);ctx.fill();
+ var tx=x-f*(len||38);ctx.fillStyle="rgba(255,40,30,"+(.35*a).toFixed(2)+")";ctx.beginPath();ctx.arc(tx,y-2,4,0,6.283);ctx.fill();}
+function abAllVehLights(){if(window.TRUCK)abVehLights(Math.round(abTruckX(TRUCK)),TRUCK.dir||-1,40);[window.AMB,window.COP,window.NEWS].forEach(function(k){if(k)abVehLights(Math.round(abAmbX(k)),k.dir||-1,k===window.COP?38:38);});}
 function abSprinkDraw(){abTruck();abAmb();abCop();abNews();abClue();abPigeons();abGurney();abLadderBack();(window.SPRINK||[]).forEach(function(k){var hy=GY-76,bx=k.x+(k.ax!=null?k.ax:18),by=GY-58,ring=k.alarm!==false&&T>k.t-.5&&T<k.t+(k.d||6),jt=ring?(Math.floor(T*36)%2?1:-1):0;
  abPx(bx-4,by-4,9,9,"#a01818");ctx.fillStyle="#e53935";ctx.beginPath();ctx.arc(bx,by,4,0,6.283);ctx.fill();ctx.fillStyle="#7a1010";ctx.beginPath();ctx.arc(bx,by,1.5,0,6.283);ctx.fill();abPx(bx-1+jt,by+3,2,2,"#ddd");abPx(bx-3,by+5,7,2,"#ddd");
  if(ring&&Math.floor(T*4)%2){ctx.fillStyle="rgba(255,40,30,.28)";ctx.beginPath();ctx.arc(bx,by,11,0,6.283);ctx.fill();abPx(bx-1,by-9,3,2,"rgba(255,90,80,.9)");}abPx(k.x-8,hy-2,16,2,"#8a8f96");abPx(k.x-1,hy,3,3,"#c0c4c9");abPx(k.x-2,hy+3,5,1,"#d33");
