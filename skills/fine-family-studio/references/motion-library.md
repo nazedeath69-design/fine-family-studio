@@ -250,3 +250,4 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - XING / C.crossing(x,[[t0,t1]]), C.cross(id,t,tGreen,off), C.crossIn(id,t,off): zebra + walk signal; cars brake at the stop line on green (carX), pedestrians wait, look at the signal, then cross in depth ('cross' row: front view out, back view in, alternating feet); xbeep ticks while green.
 - FEED / C.feedPigeons(id,t,benchX,dir,d,n): seated 'feed' row (quarter view, hand flicks every 1.6 s), crumbs arc to the ground, pigeons walk to the nearest crumb and peck fast, n more pigeons fly in (PIGEONS entries may be {x,at}).
 - C.readPaper(id,t,benchX,d): seated 'read' row with an open newspaper (pose key paper, ptn page turn every 5 s), page.wav per turn.
+- SWEEP / C.sweep(id,t,x1): 'sweep' row (bent forward, 1.2 s push strokes, steps only on the push), broom drawn hands-to-ground, ground leaves pushed ahead into a pile at x1; sweep.wav per stroke.

@@ -42,3 +42,4 @@ Not bundled (attribution-licensed or large): bell (CC BY 4.0), clash3 (CC BY 3.0
 - xbeep.wav: earshot countdown/beep (generated)
 - crumbs.wav: earshot paper/rip (generated)
 - page.wav: earshot paper/card (generated)
+- sweep.wav: earshot slide/sweep (generated)
