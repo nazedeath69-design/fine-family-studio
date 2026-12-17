@@ -247,3 +247,4 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - abLightSil: lightning frames flash characters as dark silhouettes.
 - abCarSplash: traffic through puddles throws a spray; the nearest pedestrian flinches (EV splash).
 - abShutters: C.shutter(n,t,down) rolls a corrugated shutter over shop n in 2.5 s (shutter.wav, first 2.7 s).
+- XING / C.crossing(x,[[t0,t1]]), C.cross(id,t,tGreen,off), C.crossIn(id,t,off): zebra + walk signal; cars brake at the stop line on green (carX), pedestrians wait, look at the signal, then cross in depth ('cross' row: front view out, back view in, alternating feet); xbeep ticks while green.

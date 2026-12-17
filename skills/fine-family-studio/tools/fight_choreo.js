@@ -55,6 +55,10 @@ function Choreo(start){
   // a gust blows the hat off at t (dir +-1); it lands ~62 px downwind; back = when it is on the head again (e.g. after a go + pickclue-style dip). Pass HATS:C.HATS.
   o.HATS=[];o.hatBlow=(id,t,dir=1,back=null)=>{o.gust(t-.15,dir);o.HATS.push({who:id,t,dir,back});return +(X[id]+dir*62).toFixed(1);};
   // car horn at t: everyone not mid-move flinches (STARTLE) and turns toward x for 2.5 s
+  o.XING=null;o.crossing=(x,green)=>{o.XING={x,green};green.forEach(g=>{for(let b=g[0];b<g[1]-.1;b+=.5)EV.push([+b.toFixed(3),'xbeep',1,'ins',0]);});return o;};
+  // walk to the kerb at the crossing, wait for the walk light (look at the signal), then cross toward camera and leave the frame; returns the time they are gone
+  o.cross=(id,t,tg,off=0)=>{const x=o.XING.x+off;o.go(id,t,x);const tw=+(t+Math.abs(X[id]-x)/40+.4).toFixed(3);S[id].push([tw,'idle',x,DIR[id]]);EV.push([tw,'look',0,id,o.XING.x+17]);S[id].push([tg,'cross',x,DIR[id],'out']);o.hide(id,+(tg+2.7).toFixed(3));return +(tg+2.7).toFixed(3);};
+  o.crossIn=(id,t,off=0)=>{const x=o.XING.x+off;X[id]=x;S[id].push([t,'cross',x,DIR[id],'in']);S[id].push([+(t+2.7).toFixed(3),'idle',x,DIR[id]]);return +(t+2.7).toFixed(3);};
   o.SHUTTERS=[];o.shutter=function(n,t,down){o.SHUTTERS.push({n:n,t:t,down:down?1:0});o.EV.push([t,'shutter',1,'ins',0]);return o;};
   o.honk=(t,x=120)=>{EV.push([t,'horn',1,'ins',0]);EV.push([+(t+.05).toFixed(3),'look',0,'ins',x]);return o;};
   // window shopping: walk to window x, browse for dur s (back view), then turn and point at it; returns the end time
