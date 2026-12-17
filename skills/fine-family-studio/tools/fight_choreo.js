@@ -48,6 +48,8 @@ function Choreo(start){
   o.GRATES=[];o.grate=(x,{steam=0}={})=>{o.GRATES.push({x,steam});return o;};
   // post a letter: walk to the post box at mx (a 'mailbox' prop), reach to the slot, the envelope slides in. Pass MAILPOST:C.MAILPOST.
   o.MAILPOST=[];o.postLetter=(id,t,mx)=>{const side=X[id]<mx?-1:1,sx=mx+side*17,tp=+(t+Math.abs(X[id]-sx)/40+.5).toFixed(3),tr=+(tp+.48*1.8).toFixed(3);o.go(id,t,sx);o.move(id,tp,'postletter');o.MAILPOST.push({t:tr,x:mx,y:-31,dir:-side});EV.push([tr,'mail',1,id,0]);return +(tp+1.8).toFixed(3);};
+  // dog on a leash: C.dog(owner,{col}) then C.bark(owner,t). The dog trots ahead while the owner walks, idles beside, wags and sniffs. Pass DOGS:C.DOGS.
+  o.DOGS=[];o.dog=(id,{col}={})=>{o.DOGS.push({owner:id,col,barks:[]});return o;};o.bark=(id,t)=>{const d=o.DOGS.find(q=>q.owner===id);if(d){d.barks.push(t);EV.push([t,'bark',1,id,0]);}return o;};
   o.PROPS=[];o.prop=(k,x,y=-2)=>{o.PROPS.push({k,x,y});return o;};   // furniture sits on the back row (y -2) so people walk in front of it
   // walk to a bench seat (seat -11 = left half, +11 = right half) and sit; returns the time seated
   o.sitOn=(id,t,bx,{seat=-11}={})=>{const sx=bx+seat,ts=+(t+Math.abs(X[id]-sx)/40+.5).toFixed(3);o.go(id,t,sx);o.sit(id,ts,sx);return ts;};

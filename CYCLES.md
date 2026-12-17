@@ -77,7 +77,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] neon sign flicker at night
 - [x] idle breathing and blink variety per character
 - [ ] low-angle hero shot on a reveal (steady, no tilt)
-- [ ] dog-walker NPC with a small dog
+- [x] dog-walker NPC with a small dog
 - cycle 24: footfall splashes on wet ground (ripple + droplets, front layer), dust on dry runs; backlog batch 2 added
 - cycle 25: wind gusts with tumbling newspaper and skittering leaves (C.gust), gust.wav from earshot
 - cycle 26: warm window light spills onto the pavement at night (auto-detected lit windows)
@@ -94,3 +94,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 36: neon sign glow + flicker; fixed boxy lamp glow ghost (now a light cone)
 - cycle 37: idle breathing (per-character rate) + blink variety with double blinks
 - cycle 38: post a letter (move, envelope prop, slot slide, mail.wav)
+- cycle 39: dog walker NPC (dog, leash, wag, sniff, bark); fix crash for characters without rows

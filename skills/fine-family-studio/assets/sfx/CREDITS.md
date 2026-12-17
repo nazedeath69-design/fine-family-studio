@@ -34,3 +34,4 @@ Not bundled (attribution-licensed or large): bell (CC BY 4.0), clash3 (CC BY 3.0
 - bell.wav: earshot make (bicycle_bell/ring), generated, no licence restrictions.
 - ring.wav: earshot make (phone/ring), generated, no licence restrictions.
 - mail.wav: earshot make 'paper envelope sliding into a mailbox slot' (paper/page design), free to use.
+- bark.wav: earshot make 'small dog bark, two short yips' (dog/small design), free to use.
