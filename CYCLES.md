@@ -129,3 +129,21 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 54: kid chases a rolling ball (C.chaseBall), bounce.wav
 - cycle 55: over-the-shoulder conversation camera type 'ots'
 - cycle 56: ice cream cart with a served queue and cones
+- cycle 56 checkpoint: fight_demo_park.js (cart queue, ball chase, banana slip, horn, OTS chat); regression started
+
+## Backlog batch 4 (added at cycle 56)
+- [ ] street lamps switch on at dusk with a warm-up flicker
+- [ ] lightning: flash lights the street, people become silhouettes for a frame, delayed thunder
+- [ ] car splashes through a puddle and soaks a pedestrian (who reacts)
+- [ ] shop shutters roll down at night, up in the morning
+- [ ] traffic light at the crossing: pedestrians wait for green, then cross
+- [ ] grandpa feeds pigeons (throws crumbs, pigeons gather and peck)
+- [ ] reading a newspaper on the bench (open paper, page turn)
+- [ ] sweeper NPC with a broom pushing leaves into a pile
+- [ ] camera: slow lateral dolly tracking a walker (steady, no shake)
+- [ ] rain intensity ramps drizzle -> downpour -> drizzle with matching sound
+- [ ] dawn fog layers drifting across the street, burning off
+- [ ] delivery cyclist drops a parcel at a door and rings
+- [ ] someone waves from an upstairs/shop window
+- [ ] kite/plastic bag drifting high in the wind
+- [ ] shop sign swings/creaks in a gust
