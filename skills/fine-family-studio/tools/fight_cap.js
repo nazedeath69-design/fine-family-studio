@@ -59,7 +59,8 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
   cam.x=CB.x;cam.y=CB.y;cam.z=CB.z;cam.rot=CB.rot;cam.vig=ty==='face'?.6:.25;
   if(PUNCH){const k=PUNCH.k;cam.z=CB.z*(1+PUNCH.a*k);cam.x+=(PUNCH.x-cam.x)*.6*k;cam.y+=(PUNCH.y-cam.y)*.6*k;}
   const hw=120/cam.z,hh=67.5/cam.z;cam.x=Math.max(hw,Math.min(240-hw,cam.x));cam.y=Math.max(hh,Math.min(135-hh,cam.y));};
- window.STEP=function(){if(PUNCH&&!PUNCH.hold){PUNCH.k*=.6;if(PUNCH.k<.02)PUNCH=null;}const t=T-MT0,r=SLOW&&t>=SLOW[0]&&t<SLOW[1]?SLOW[2]:1;window.__now+=r/30;ents.forEach(e=>{const tt=T-MT0;if(e.hideT==null&&CH.HIDE&&CH.HIDE[e.id]!=null)e.hideT=CH.HIDE[e.id];if(e.showT!=null||e.hideT!=null){e.hidden=(e.showT!=null&&tt<e.showT)||(e.hideT!=null&&tt>=e.hideT);e.alpha=Math.min(e.showT!=null?Math.min(1,(tt-e.showT)/.4):1,e.hideT!=null?Math.min(1,(e.hideT-tt)/.4):1);}});   /* .4 s fade in after show, fade out before hide */window.__cb&&window.__cb();
+ window.STEP=function(){if(PUNCH&&!PUNCH.hold){PUNCH.k*=.6;if(PUNCH.k<.02)PUNCH=null;}const t=T-MT0,r=SLOW&&t>=SLOW[0]&&t<SLOW[1]?SLOW[2]:1;window.__now+=r/30;if(CH.WEATHER){const tt=T-MT0;let w=null;CH.WEATHER.forEach(q=>{if(q[0]<=tt)w=q[1];});if(w&&w!==window.__w){window.__w=w;['rain','storm','snow','fog','leaves','flies'].forEach(k=>FXS[k]=w[k]?1:0);if(!!w.night!==!!night){night=!!w.night;setBG();}}}   /* weather timeline */
+ ents.forEach(e=>{const tt=T-MT0;if(e.hideT==null&&CH.HIDE&&CH.HIDE[e.id]!=null)e.hideT=CH.HIDE[e.id];if(e.showT!=null||e.hideT!=null){e.hidden=(e.showT!=null&&tt<e.showT)||(e.hideT!=null&&tt>=e.hideT);e.alpha=Math.min(e.showT!=null?Math.min(1,(tt-e.showT)/.4):1,e.hideT!=null?Math.min(1,(e.hideT-tt)/.4):1);}});   /* .4 s fade in after show, fade out before hide */window.__cb&&window.__cb();
   ents.forEach(e=>{e.hist=e.hist||[];if(e.dashing&&e.img)e.hist.push({img:e.img,x:e.x,y:e.y,dir:e.dir});else e.hist.shift();if(e.hist.length>4)e.hist.shift();});return T-MT0;};
  window.MT0=T;window.OUT=document.createElement('canvas');OUT.width=960;OUT.height=540;
  window.FX=[];window.W2O=(wx,wy)=>[((wx-cam.x)*cam.z+120)*4,((wy-cam.y)*cam.z+67.5)*4];
@@ -102,6 +103,7 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
  let out=0,slowLogged=false;const log=[];
  while(out<FRAMES){const st=await p.evaluate(()=>{const t=STEP();MEASURE();return t;});
   if(CH.SLOW&&!slowLogged&&st>=CH.SLOW[0]){slowLogged=true;log.push({t:out/30,k:'slow',g:0,who:'',fz:(CH.SLOW[1]-CH.SLOW[0])/CH.SLOW[2]});}
+  const thn=await p.evaluate(()=>{const n=(window.THUNDER||[]).length;window.THUNDER=[];return n;});for(let q=0;q<thn;q++)log.push({t:out/30,k:'thunder',g:0,who:'',fz:0});
   let fr=0;const fired=await p.evaluate(({st})=>{const o=[];EV.forEach((e,j)=>{if(!e.done&&(ADJ.__t[j]!=null?ADJ.__t[j]:e[0])<=st){e.done=1;const atk=ents.find(q=>q.id===e[3]),rcv=ents.find(q=>q.id!==e[3]);const m=ADJ.__fx[j];const x=m?m[0]:(e[1]==='fall'?rcv.x:rcv.x-atk.dir*7),y=m?m[1]:GY+rcv.y+e[4];if(['hit','block','clash','fall'].includes(e[1]))FX.push({k:e[1],g:e[2],t:st,x:x,y:y,dir:atk.dir,rid:rcv.id});o.push(e.slice(0,4).concat([rcv.id,e[5]]));}});
     ATK.forEach(a=>{if(!a.done&&a[0]<=st){a.done=1;o.push([a[0],'swish',a[1],a[2]]);}});return o;},{st});
   let fg=0,fw=null;fired.forEach(e=>{const z=FZ(e);if(z>fr){fr=z;fg=e[1]==='hit'?e[2]:0;fw=e[1]==='clash'?'both':e[4];}log.push({t:out/30,k:e[1],g:e[2],who:e[3],h:e[5],fz:z/30});});

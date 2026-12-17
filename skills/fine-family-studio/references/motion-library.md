@@ -187,3 +187,9 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - Attention (all scenes): `C.look(t,x)` - idle or arrived characters face x for 2.5 s (with the turn beat). Vehicles arriving, bursts, confetti and clues call it automatically; call it yourself for any other loud moment.
 - Startle (all scenes): idle bystanders (not the two fighters) flinch for ~.5 s after a loud hit (grade 3), burst, clash, slam or popper: hands up, mouth open, small hop.
 - `C.pigeons(x1,x2,...)`: pigeons peck on the pavement, scatter when someone moves within ~22 px or a vehicle passes, glide back down later. Export PIGEONS:C.PIGEONS.
+
+## Weather timeline (staged scenes)
+- `C.weather(t,{rain,storm,snow,fog,leaves,flies,night})` switches the sky from t (missing = off); night rebuilds the background with lit windows and moon. Export WEATHER:C.WEATHER. Rain gets its ambience automatically (faded when it stops).
+- Storm: darker sky veil, lightning bolts every 3-7 s with thunder (thunder.wav, rumble ~1 s after the flash). No camera shake (steady-camera rule) - removed the old lightning shake.
+- Fog: now visible - a light veil plus drifting low banks.
+- Use `C.rain` instead when the rain must put fires out. Demo: tools/fight_demo_weather.js.
