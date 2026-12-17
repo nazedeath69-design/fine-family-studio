@@ -110,7 +110,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] wind: hats can blow off in a strong gust and be chased
 - [x] sit on the kerb / lean on a wall idle poses
 - [ ] slip on a wet floor/banana (fall + getup comic beat)
-- [ ] window shopping: stop, look into a shop window, point
+- [x] window shopping: stop, look into a shop window, point
 - [x] car horn + pedestrian startle when crossing the road
 - [ ] over-the-shoulder conversation framing between two people (steady)
 - [x] fireflies at dusk in summer, moths around lamps at night
@@ -124,3 +124,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 49: lean on wall / sit on kerb idle poses; regression after cycle 42 all 20 demos err=0
 - cycle 50: shop door bell on enter/exit
 - cycle 51: car horn with bystander startle; fixed traffic driving on the pavement (now on the road, front layer)
+- cycle 52: window shopping (browse with back view, then point)

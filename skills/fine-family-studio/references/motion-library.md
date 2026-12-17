@@ -238,3 +238,4 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - shop bell: C.enterDoor/C.exitDoor (and buyCoffee) now ring shopbell.wav as the door opens (EV 'shopbell'). Shopkeeper wave skipped: the shop interior is not drawn.
 - horn: C.honk(t,x) -> EV 'horn' (horn.wav) + a look at x; 'horn' counts as loud for STARTLE so bystanders flinch. Used in fight_demo_summer.js.
 - traffic fix: background cars now drive on the road (wheels at GY+13) and draw in the front layer, so they pass in front of the pavement instead of along the shopfronts behind people.
+- window shopping: C.windowShop(id,t,x,dur=3) walks to x, row 'window' (back view, back lane y -3, lean toward the glass, slow browse bob), then move 'point' and idle. Shop window centres on the street: ~19/63 (FINE PRINT), ~95/140 (CAFE), ~170/218 (CLOCKS).
