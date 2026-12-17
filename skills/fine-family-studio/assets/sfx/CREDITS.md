@@ -21,3 +21,5 @@ Not bundled (attribution-licensed or large): bell (CC BY 4.0), clash3 (CC BY 3.0
 - rain.wav: generated with earshot (rain/street), free to use.
 - siren.wav: earshot make (siren/pass), generated, no licence restrictions.
 - burst.wav: earshot make (explosion/small), generated, no licence restrictions.
+- door.wav: earshot make (door/slide), generated, no licence restrictions.
+- clank.wav: earshot make (hit/metal), generated, no licence restrictions.

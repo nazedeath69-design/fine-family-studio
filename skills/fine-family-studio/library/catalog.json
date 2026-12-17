@@ -1701,6 +1701,61 @@
    "traits": "red engine, ladder, red/blue light bar, siren cue, eases in and parks",
    "status": "built",
    "where": "page abTruck; choreo C.truck"
+  },
+  {
+   "id": "ambulance",
+   "name": "Ambulance",
+   "category": "vehicle",
+   "tags": [
+    "ambulance",
+    "rescue",
+    "siren",
+    "lights",
+    "stretcher"
+   ],
+   "traits": "white van, red stripe and cross, side door opens, red/white lights, drives off",
+   "status": "built",
+   "where": "page abAmb; choreo C.ambulance/ambLeave"
+  },
+  {
+   "id": "stretcher",
+   "name": "Wheeled stretcher",
+   "category": "prop",
+   "tags": [
+    "stretcher",
+    "gurney",
+    "rescue",
+    "medic"
+   ],
+   "traits": "rolls on a keyed path, carries a lying character, loaded at the ambulance door",
+   "status": "built",
+   "where": "page abGurney; choreo C.stretcher"
+  },
+  {
+   "id": "groundladder",
+   "name": "Fire truck ground ladder",
+   "category": "prop",
+   "tags": [
+    "ladder",
+    "climb",
+    "fire truck"
+   ],
+   "traits": "taken off the truck roof, carried overhead, raised face-on against a wall, climbed",
+   "status": "built",
+   "where": "page abLadderBack/Front; choreo C.ladder"
+  },
+  {
+   "id": "paramedics",
+   "name": "Paramedics",
+   "category": "character",
+   "tags": [
+    "npc",
+    "medic",
+    "ambulance"
+   ],
+   "traits": "med and me2, green jackets",
+   "status": "built",
+   "where": "page SPECS med/me2"
   }
  ]
 }

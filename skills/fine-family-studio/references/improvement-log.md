@@ -198,3 +198,8 @@ Next: hat and hood lag on jumps, scarf and tie flutter, sleeves bunching at the 
 - Fixed: lifted lying bodies drifted ~30-40 px sideways (hop is body-space, rotated). New `lift` key applied post-rotation.
 - Fixed: geyser hidden behind the newspaper stand; now wider and drawn in the front layer, hydrant moved clear of the stand.
 - Next ideas: ambulance/stretcher, ladder climb from the truck, crowd cheering NPCs.
+
+## Cycle: ambulance, stretcher, ladder climb
+- Added ambulance (side door, lights, leave), wheeled stretcher rescue with two paramedic NPCs, ground ladder taken off the truck and climbed; hide-at-time for any character; wide shot locked on a world x.
+- Fixed: stretcher roll length now follows the real distance (long roll move cut by the loading time) so the stretcher stops at the door; firefighter left in a climbing pose after the descent now turns and idles.
+- Next ideas: aerial turntable ladder, crowd of cheering NPCs, police car with the cuffing of Tock.

@@ -23,6 +23,7 @@
 | Inspector Fine | character/main | built | hero, mesomorph, sleeper-build, detective | Black bowler hat, red bow tie, monocle. Hidden lean muscular build under clothes, tall (s 1.05). Calm, precise, quietly strong. |
 | Mayor | character/npc | built | authority, endomorph | Largest build (fat 1, mus .25, s .97). |
 | Mina | character/main | built | family, ectomorph | Slim, slightly short (th .12, s .94). Sharp, quick, protective of Pip. |
+| Paramedics | character | built | npc, medic, ambulance | med and me2, green jackets |
 | Pilot | character/npc | built | aviation | Slim (th .1, s 1.03). |
 | Pip | character/main | built | family, child, ectomorph | Smallest, thin. Beanie with propeller. Curious, child voice. |
 | Sailor | character/npc | built | harbor, endo-meso | Stocky, strong (fat .35, mus .65). |
@@ -125,8 +126,10 @@
 |---|---|---|---|---|
 | Crate | prop | built | wood, box, push, pull | 22x24 wooden crate for push and pull |
 | Door (closed/open) | prop | built | door, entrance, interior | 30x62 framed door; door and dooropen states |
+| Fire truck ground ladder | prop | built | ladder, climb, fire truck | taken off the truck roof, carried overhead, raised face-on against a wall, climbed |
 | Ladder | prop | built | climb, wood | 12x96 ladder for climb |
 | Parcel | prop | built | box, carry, throw, pickup | 12x10 cardboard parcel for pick up and throw |
+| Wheeled stretcher | prop | built | stretcher, gurney, rescue, medic | rolls on a keyed path, carries a lying character, loaded at the ambulance door |
 
 ## Props
 
@@ -189,6 +192,7 @@
 
 | Name | Type | Status | Tags | Characteristics |
 |---|---|---|---|---|
+| Ambulance | vehicle | built | ambulance, rescue, siren, lights, stretcher | white van, red stripe and cross, side door opens, red/white lights, drives off |
 | Fire truck | vehicle | built | fire, truck, siren, lights, rescue | red engine, ladder, red/blue light bar, siren cue, eases in and parks |
 
 ## Weapon

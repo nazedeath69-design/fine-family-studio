@@ -153,3 +153,12 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - `lift` key: screen-space vertical raise applied AFTER rotation. Use it (not `hop`) on rotated/lying bodies; `hop` on a rotated body moves it sideways.
 - `C.burst(t,x,d)`: hydrant cap pops, 10 px geyser with crown and mist, drawn in front of characters; douses within ~25 px and makes a puddle (burst.wav + hose loop).
 - Demo: tools/fight_demo_rescue.js.
+
+## Ambulance, stretcher, ladder climb
+- `C.ambulance(t,x0,x1,{d,dir})`: white ambulance (red stripe and cross, red/white lights, faint wash), siren at t-.8; side door at `C.ambDoor()` opens at the returned time. `C.ambLeave(t,x2,{d})` shuts the door (door.wav) and drives off with the siren.
+- `C.stretcher(m,m2,r,t)`: medic m pushes the empty wheeled stretcher from the door to r (lying, facing the ambulance side), both medics `stretcherlift`, r `ongurney` (lift 14), m2 `pushwalk`s it back (r `gurneyroll`, 27.5 px/s), r is loaded (hidden) at the door. NPCs `med`, `me2` (green paramedic jackets).
+- `C.hide(id,t)`: hides an extra or a main fighter from t (loaded into a vehicle). `add(...,{show})` shows one.
+- `C.ladder(f,t,{look})`: f takes the ground ladder off the fire truck roof (`ladderpick`), carries it 48 px overhead (`laddercarry`), raises it against the wall (`ladderraise`, clank.wav), climbs 40 px (`ladderup`, back view, `lift`), waves all-clear (`ladderlook`), climbs down (`ladderdown`) and turns round.
+- Camera: `CAM:[[0,'wide',{x:120}]]` locks a staged scene on the whole street.
+- `Choreo({x,dir:{vil:1}})` sets a starting facing.
+- Demo: tools/fight_demo_ambulance.js.

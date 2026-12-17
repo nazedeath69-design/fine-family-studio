@@ -8,7 +8,7 @@ const FREEZE={1:3,2:5,3:9},FZ=e=>e[1]==='hit'?FREEZE[e[2]]:e[1]==='block'?2:e[1]
 const SLOWX=CH.SLOW?(CH.SLOW[1]-CH.SLOW[0])*(1/CH.SLOW[2]-1):0;
 const FRAMES=CH.FRAMES||900,DUR=(FRAMES-CH.EV.reduce((a,e)=>a+FZ(e),0))/30-SLOWX;
 async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;window.DUR=DUR_;window.SLOW=CH.SLOW;window.CARD={title:CH.TITLE===undefined?'ROUND 1':CH.TITLE,sub:CH.SUB===undefined?'INSPECTOR FINE  vs  WARDEN TOCK':CH.SUB,win:CH.WINNER===undefined?'INSPECTOR FINE':CH.WINNER};
- mode='line';CIN=null;MOODS.angry=Object.assign({},MOODS.angry,{emote:null});const A=mkE('ins',CH.start.ins,1),V=mkE('vil',CH.start.vil,-1);ents=[A,V];A.mood='angry';V.mood='angry';window.SPRINK=(CH.SPRINK||[]).map(k=>Object.assign({},k));(CH.EXTRA||[]).forEach(q=>{const e=mkE(q.id,q.x,q.dir);e.mood=q.mood||'neutral';if(q.show!=null){e.showT=q.show;e.hidden=true;}ents.push(e);});window.RAINT=CH.RAIN||null;window.TRUCK=CH.TRUCK||null;window.GEYSER=(CH.GEYSER||[]).map(g=>Object.assign({},g));(CH.PROPS||[]).forEach(q=>{const it=spawnItem(q.k,q.x,q.y||0);it.z=0;it.vz=0;});
+ mode='line';CIN=null;MOODS.angry=Object.assign({},MOODS.angry,{emote:null});const A=mkE('ins',CH.start.ins,1),V=mkE('vil',CH.start.vil,-1);ents=[A,V];A.mood='angry';V.mood='angry';window.SPRINK=(CH.SPRINK||[]).map(k=>Object.assign({},k));(CH.EXTRA||[]).forEach(q=>{const e=mkE(q.id,q.x,q.dir);e.mood=q.mood||'neutral';if(q.show!=null){e.showT=q.show;e.hidden=true;}if(q.hide!=null)e.hideT=q.hide;ents.push(e);});window.RAINT=CH.RAIN||null;window.TRUCK=CH.TRUCK||null;window.AMB=CH.AMB||null;window.GURNEY=CH.GURNEY||null;window.LADDER=CH.LADDER||null;window.GEYSER=(CH.GEYSER||[]).map(g=>Object.assign({},g));(CH.PROPS||[]).forEach(q=>{const it=spawnItem(q.k,q.x,q.y||0);it.z=0;it.vz=0;});
  const S=CH.S,MOOD=CH.MOOD;window.EV=CH.EV.map(e=>e.slice());
  window.ATK=[];Object.keys(S).forEach(id=>S[id].forEach(r=>{if(r[1]==='m'&&['punch','cross','uppercut','haymaker','kick','highkick','spinkick','swing','tackle','flykick','sweep','knee','elbow','headbutt','grab','tacklefall','wallkick'].indexOf(r[2])>=0)ATK.push([r[0]+.05,r[2],id]);}));
  const ent=id=>ents.find(e=>e.id===id);
@@ -36,7 +36,7 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
  // ---- camera: shot list over the engine camera (crisp pixel renders, no scaling) ----
  const CAM=CH.CAM||[[0,'wide']];let camI=-1;window.PUNCH=null;const CB={x:120,y:67.5,z:1,rot:0};window.CAMTY='wide';window.CAMWHO=null;
  const _cu=camUpdate;window.camUpdate=function(dt){_cu(dt);const t=T-MT0;let i=0;CAM.forEach((q,j)=>{if(q[0]<=t)i=j;});const [,ty,o0]=CAM[i],o=o0||{};
-  const A=ents[0],B=ents[1],mx=(A.x+B.x)/2,W=o.who?ents.find(q=>q.id===o.who):null;let x=mx+(o.lead||0),z=1,y;
+  const A=ents[0],B=ents[1],mx=(A.x+B.x)/2,W=o.who?ents.find(q=>q.id===o.who):null;let x=o.x!=null?o.x:mx+(o.lead||0),z=1,y;   // o.x: lock the shot on a world x (staged scenes)
   if(ty==='wide'){z=o.z||1;y=GY+12-67.5/z;}
   else if(ty==='two'||ty==='track'){z=o.z||1.6;y=GY+8-67.5/z;}
   else if(ty==='face'){z=o.z||4.2;x=W.x+W.dir*3;y=GY+W.y-(W.S.s>1.05?45:43);}
@@ -50,7 +50,7 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
   cam.x=CB.x;cam.y=CB.y;cam.z=CB.z;cam.rot=CB.rot;cam.vig=ty==='face'?.6:.25;
   if(PUNCH){const k=PUNCH.k;cam.z=CB.z*(1+PUNCH.a*k);cam.x+=(PUNCH.x-cam.x)*.6*k;cam.y+=(PUNCH.y-cam.y)*.6*k;}
   const hw=120/cam.z,hh=67.5/cam.z;cam.x=Math.max(hw,Math.min(240-hw,cam.x));cam.y=Math.max(hh,Math.min(135-hh,cam.y));};
- window.STEP=function(){if(PUNCH&&!PUNCH.hold){PUNCH.k*=.6;if(PUNCH.k<.02)PUNCH=null;}const t=T-MT0,r=SLOW&&t>=SLOW[0]&&t<SLOW[1]?SLOW[2]:1;window.__now+=r/30;ents.forEach(e=>{if(e.showT!=null)e.hidden=(T-MT0)<e.showT;});window.__cb&&window.__cb();
+ window.STEP=function(){if(PUNCH&&!PUNCH.hold){PUNCH.k*=.6;if(PUNCH.k<.02)PUNCH=null;}const t=T-MT0,r=SLOW&&t>=SLOW[0]&&t<SLOW[1]?SLOW[2]:1;window.__now+=r/30;ents.forEach(e=>{const tt=T-MT0;if(e.hideT==null&&CH.HIDE&&CH.HIDE[e.id]!=null)e.hideT=CH.HIDE[e.id];if(e.showT!=null||e.hideT!=null)e.hidden=(e.showT!=null&&tt<e.showT)||(e.hideT!=null&&tt>=e.hideT);});window.__cb&&window.__cb();
   ents.forEach(e=>{e.hist=e.hist||[];if(e.dashing&&e.img)e.hist.push({img:e.img,x:e.x,y:e.y,dir:e.dir});else e.hist.shift();if(e.hist.length>4)e.hist.shift();});return T-MT0;};
  window.MT0=T;window.OUT=document.createElement('canvas');OUT.width=960;OUT.height=540;
  window.FX=[];window.W2O=(wx,wy)=>[((wx-cam.x)*cam.z+120)*4,((wy-cam.y)*cam.z+67.5)*4];

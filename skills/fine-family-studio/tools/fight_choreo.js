@@ -6,13 +6,13 @@
 //   SLOW:  [t0, t1, rate] slow-motion ramp in sim time
 const D={punch:.55,cross:.6,uppercut:.7,haymaker:.75,kick:.75,highkick:.85,spinkick:1.0,swing:.8,block:.8,dodge:.9,hurt:.9,fall:1.2,getup:1.3,crouch:1.0,victory:1.5,dive:1.2,roll:.8,tackle:.9,flykick:1.0,sweep:.8,knee:.6,elbow:.55,headbutt:.7,backflip:1.0,slide:1.0,grab:1.2,thrown:1.2,tacklefall:1.4,tackled:1.0,wallkick:1.2,
   takeoff:1.0,hover:1.0,flydash:1.0,land:1.0,laser:1.4,blast:1.3,powerup:1.6,teleport:.8,blinkbehind:.8,shield:1.4,groundpound:1.2,
-  telekinesis:2.0,firebreath:1.6,icebreath:1.6,clones:1.6,beam:2.4,beamwin:2.4,beamlose:2.4,tklift:2.4,levitated:2.4,strugglewin:3.6,strugglelose:3.6,hotfoot:1.2,extinguish:2.0,slip:1.4,hoseup:1.2,hosespray:3.0,liftcarry:1.4,liftedup:1.4,carrywalk:3.0,carried:3.0};
+  telekinesis:2.0,firebreath:1.6,icebreath:1.6,clones:1.6,beam:2.4,beamwin:2.4,beamlose:2.4,tklift:2.4,levitated:2.4,strugglewin:3.6,strugglelose:3.6,hotfoot:1.2,extinguish:2.0,slip:1.4,hoseup:1.2,hosespray:3.0,liftcarry:1.4,liftedup:1.4,carrywalk:3.0,carried:3.0,ladderpick:.8,laddercarry:1.8,ladderraise:.6,ladderup:3.0,ladderlook:1.6,ladderdown:2.4,stretcherlift:1.2,pushwalk:1.6,ongurney:1.2,gurneyroll:8.0};
 // where a move leaves the body (px along facing) and whether it ends facing the other way; the next row starts there
-const END={flydash:90,teleport:50,blinkbehind:80,dive:62,roll:28,tackle:26,flykick:26,elbow:4,headbutt:5,backflip:-18,slide:32,tacklefall:24,wallkick:-26,hotfoot:12,carrywalk:90},FLIP={grab:1,wallkick:1,blinkbehind:1};
+const END={flydash:90,teleport:50,blinkbehind:80,dive:62,roll:28,tackle:26,flykick:26,elbow:4,headbutt:5,backflip:-18,slide:32,tacklefall:24,wallkick:-26,hotfoot:12,carrywalk:90,laddercarry:48,pushwalk:44},FLIP={grab:1,wallkick:1,blinkbehind:1};
 const HK={punch:.4,cross:.45,uppercut:.5,haymaker:.5,kick:.45,highkick:.48,spinkick:.58,swing:.48,tackle:.5,flykick:.52,sweep:.45,knee:.45,elbow:.45,headbutt:.5,grab:.3,tacklefall:.43,wallkick:.6}; // contact fraction of each strike
 const HT={punch:-32,cross:-32,uppercut:-40,haymaker:-30,kick:-24,highkick:-34,spinkick:-30,swing:-24,tackle:-26,flykick:-30,sweep:-4,knee:-22,elbow:-34,headbutt:-40,grab:-32,tacklefall:-26,wallkick:-30};
 function Choreo(start){
-  const S={ins:[],vil:[]},MOOD={ins:[],vil:[]},EV=[],X={...start.x},DIR={ins:1,vil:-1},o={S,MOOD,EV,SLOW:null,SPRINK:[],EXTRA:[],RAIN:[],TRUCK:null,GEYSER:[]};
+  const S={ins:[],vil:[]},MOOD={ins:[],vil:[]},EV=[],X={...start.x},DIR={ins:1,vil:-1,...(start.dir||{})},o={S,MOOD,EV,SLOW:null,SPRINK:[],EXTRA:[],RAIN:[],TRUCK:null,GEYSER:[],AMB:null,GURNEY:null,LADDER:null,HIDE:{}};
   const other=id=>id==='ins'?'vil':'ins';
   o.go=(id,t,x,run)=>{X[id]=x;S[id].push([t,'go',x,DIR[id],run?1:0]);return o;};
   o.dash=(id,t,x)=>{X[id]=x;S[id].push([t,'dash',x,DIR[id]]);return o;};
@@ -112,6 +112,30 @@ function Choreo(start){
   o.carrySpot=(r,{kb=KB0(r)}={})=>X[r]+kb-38*DIR[r];
   o.carry=(c,r,t,{dirW=1,kb=KB0(r)}={})=>{const cx=o.carrySpot(r,{kb}),dr=DIR[r];X[c]=cx;S[c].push([t,'m','liftcarry',cx,DIR[c],1]);S[r].push([t,'m','liftedup',X[r],dr,1]);
     const t1=+(t+D.liftcarry).toFixed(3);DIR[c]=dirW;DIR[r]=dirW;S[c].push([t1,'m','carrywalk',cx,dirW,1]);S[r].push([t1,'m','carried',cx-kb,dirW,1]);X[c]=cx+90*dirW;X[r]=X[c];return +(t1+D.carrywalk).toFixed(3);};
+  // ambulance: drives from x0 to x1 over d s from t (siren at t-.8), lights flash; the side door (x = o.ambDoor()) opens at t+d+.4.
+  // o.ambLeave(t,x2,{d}) closes the door at t-.4 and drives off to x2 with the siren. Export AMB:C.AMB.
+  o.ambulance=(t,x0,x1,{d=2.6,dir=-1}={})=>{o.AMB={t,x0,x1,d,dir,lights:[t,999],door:[+(t+d+.4).toFixed(3),999]};EV.push([+(t-.8).toFixed(3),'siren',1,'ins',0]);return +(t+d+.4).toFixed(3);};
+  o.ambDoor=()=>o.AMB.x1+10*o.AMB.dir;
+  o.ambLeave=(t,x2,{d=3.2}={})=>{Object.assign(o.AMB,{t2:t,x2,d2:d});o.AMB.door[1]=+(t-.4).toFixed(3);EV.push([+(t-.4).toFixed(3),'door',1,'ins',0]);EV.push([t,'siren',1,'ins',0]);return +(t+d).toFixed(3);};
+  o.hide=(id,t)=>{const q=o.EXTRA.find(e=>e.id===id);if(q)q.hide=t;else o.HIDE[id]=t;return o;};
+  // stretcher rescue: r lying after a fall (dir DIR[r]); medic m pushes the empty stretcher from the ambulance door to r, the two
+  // medics lift r onto it, then m2 pushes it back to the door; r and the stretcher are loaded (hidden) and the medics climb in.
+  // Body middle of a lying fighter = X[r]-50*DIR[r] (feet sit 12 px back, the body reaches 76 px behind them). Returns the load time.
+  o.stretcher=(m,m2,r,t,{gap=26}={})=>{const dr=DIR[r],bc=X[r]-50*dr,door=o.ambDoor(),sg=Math.sign(door-bc),dist=Math.abs(door-bc);
+    DIR[m2]=sg;o.go(m2,+(t+.3).toFixed(3),bc-sg*34);const n=Math.max(1,Math.round(dist/44)),tp=D.pushwalk*dist/(44*n);
+    DIR[m]=-sg;X[m]=door+sg*gap;S[m].push([t,'idle',X[m],DIR[m]]);for(let i=0;i<n;i++){S[m].push([+(t+i*tp).toFixed(3),'m','pushwalk',X[m],DIR[m],D.pushwalk/tp]);X[m]-=sg*dist/n;}
+    const t1=+(t+n*tp).toFixed(3),g=[[t,door],[t1,bc]];
+    o.go(m,t1+.1,bc+sg*(gap+12));const tl=+(t1+1.4).toFixed(3);DIR[m]=-sg;S[m].push([tl,'m','stretcherlift',X[m],DIR[m],1]);
+    S[m2].push([tl,'m','stretcherlift',X[m2],DIR[m2],1]);S[r].push([tl,'m','ongurney',X[r],dr,1]);
+    const t2=+(tl+D.stretcherlift+.1).toFixed(3),roll=+(dist/27.5).toFixed(3);   // gurneyroll runs 220 px in 8 s (27.5 px/s); r is loaded before it ends
+    S[r].push([t2,'m','gurneyroll',X[r],dr,1]);const nb=Math.max(1,Math.round(dist/44));for(let i=0;i<nb;i++){S[m2].push([+(t2+i*roll/nb).toFixed(3),'m','pushwalk',X[m2],DIR[m2],D.pushwalk*nb/roll]);X[m2]+=DIR[m2]*44;}
+    o.go(m,t2+.2,door+sg*14);g.push([t2,bc],[+(t2+roll).toFixed(3),door]);const tLoad=+(t2+roll+.05).toFixed(3);
+    o.GURNEY={k:g,t0:t,tLoad};o.hide(r,tLoad);EV.push([tLoad,'door',1,'ins',0]);return tLoad;};
+  // ground ladder off the fire truck: f takes it from the roof at t, carries it 48 px (facing its current dir), raises it at x,
+  // climbs 40 px, waves 'all clear' (look s) and climbs back down. Export LADDER:C.LADDER. Returns the time f is back on the ground.
+  o.ladder=(f,t,{look=1.6,len=76}={})=>{o.move(f,t,'ladderpick');const tc=+(t+D.ladderpick).toFixed(3);o.move(f,tc,'laddercarry');const tr=+(tc+D.laddercarry).toFixed(3);
+    o.LADDER={id:f,tPick:+(t+.4).toFixed(3),tRaise:+(tr+.1).toFixed(3),x:X[f],len};o.move(f,tr,'ladderraise');EV.push([+(tr+.5).toFixed(3),'clank',1,f,0]);
+    let u=+(tr+D.ladderraise+.1).toFixed(3);o.move(f,u,'ladderup');u=+(u+D.ladderup).toFixed(3);o.move(f,u,'ladderlook',D.ladderlook/look);u=+(u+look).toFixed(3);o.move(f,u,'ladderdown');u=+(u+D.ladderdown).toFixed(3);DIR[f]*=-1;o.idle(f,+(u+.1).toFixed(3));return u;};
   o.fallen=(id,t)=>EV.push([t,'fall',3,other(id),0]);
   return o;}
 
