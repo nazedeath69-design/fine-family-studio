@@ -62,7 +62,7 @@ The chibi head hides anything held above shoulder height, so heaves and carries 
 ## Acrobatic and close-range moves (side view, `moveP`)
 | move | d (s) | hit key | height | notes |
 |---|---|---|---|---|
-| dive | 1.2 | – | – | crouch, superman launch (rot π/4→π/2), belly slide to dx 38, rise |
+| dive | 1.2 | – | – | crouch, superman launch (rot π/4→π/2), belly slide, rise; ends dx 62 |
 | roll | .8 | – | – | tucked forward roll, rot 0→2π, dx 28 |
 | tackle | .9 | .5 | −26 | low shoulder charge, ln .85, dx 26; follow with `launch` or `fall` on the receiver |
 | flykick | 1.0 | .52 | −30 | crouch, hop 18, side kick fFt [24,−26], land dx 26 |
@@ -72,4 +72,16 @@ The chibi head hides anything held above shoulder height, so heaves and carries 
 | headbutt | .7 | .5 | −40 | lean back, snap forward |
 | backflip | 1.0 | – | – | rot 0→−2π, dx −18 (escape/evade) |
 | slide | 1.0 | – | – | baseball slide, rot −π/8, dx 32 (under a high strike) |
+| wallkick | 1.2 | .6 | −30 | run at a wall, plant, push off, turn, flying kick back; ends dx −26 facing the other way |
+| grab + thrown | 1.2 | .3 grip, .78 slam | −32 | two-body: thrower lifts the receiver over the head and slams them behind, then turns round |
+| tacklefall + tackled | 1.4 / 1.0 | .43 | −26 | two-body: tackle that takes both to the floor; attacker lands on top, pushes up, hops back |
 Strikes are registered in fight_choreo.js (D/HK/HT) and fight_cap.js (ATK) so the contact solver and swish audio cover them. Demo: `ONLY="DIVE,ROLL,TACKLE,FLYING KICK,SWEEP,KNEE,ELBOW,HEADBUTT,BACKFLIP,SLIDE" node tools/moves_cap.js out`.
+
+## Two-body moves in a fight (fight_choreo.js)
+- `C.wallKick(t0,'ins',{g:3})`: the attacker faces the wall (helper turns them), ~12 px from it; put the wall in `PROPS:[{k:'wall',x,y:-2}]`.
+- `C.grabThrow(t0,'vil')`: rows ~39 px apart (bodies ~46 px: chibi grips are at the head). The receiver lands ~72 px past where they stood, gets up and turns. Returns the receiver's guard time.
+- `C.tackleFall(t0,'ins')`: start ~50 px apart (running tackle). Receiver is driven back 28 px and gets up; attacker ends 24 px forward.
+- Every move with travel (`END` table) moves the fighter's next row to where the move ended, and `FLIP` moves turn them; no snapping back.
+- Grip and tackle contacts are `'nokb'` hits (no knockback: the reaction move carries the travel) and the solver only measures up to contact. Slams are `'fall'` events tagged `'slam'` with a 5-frame hit-stop.
+- Rotation rule: the engine rotates a sprite around its FEET. For any rotating key set dx = wanted body centre − ½ body length × sin(rot) (½ length ≈ 24, tucked ≈ 18), or the body's mass jumps sideways when it goes upside down.
+- Demo: `node tools/fight_cap.js out tools/fight_demo_grapple.js && (cd out && python3 ../tools/fight_audio.py)`. `FRAMES` sets the length (default 900).

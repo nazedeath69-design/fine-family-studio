@@ -36,7 +36,7 @@ for e in ev['log']:
     elif kd=='fall':put(S['fall'],t,.8,1.0,1.4)
 # light percussion bed: low kick on beats at 120bpm + hat, ducked under hits
 tt=np.arange(N)/SR;bed=np.zeros(N,np.float32)
-for b in np.arange(0.0,27.5,.375):   # 160 bpm: fast fight tempo
+for b in np.arange(0.0,ev['frames']/30-2.5,.375):   # 160 bpm: fast fight tempo, to the end of the video
     i=int(b*SR);n=int(.18*SR);x=np.arange(n)/SR
     bed[i:i+n]+=np.sin(2*np.pi*(55+60*np.exp(-x*30))*x)*np.exp(-x*18)*.5
     j=int((b+.1875)*SR);h=np.random.default_rng(int(b*10)).standard_normal(int(.04*SR))*np.exp(-np.arange(int(.04*SR))/SR*90)*.08;bed[j:j+len(h)]+=h

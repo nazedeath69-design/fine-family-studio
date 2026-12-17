@@ -137,3 +137,10 @@ Next: hat and hood lag on jumps, scarf and tie flutter, sleeves bunching at the 
 - Added dive, roll, tackle, flykick, sweep, knee, elbow, headbutt, backflip, slide to MOVES. Checked on sheets for Fine and Brick, and in a 12.6 s demo with three body types.
 - Registered the six strikes with the fight choreographer and capture (contact solver, swish audio).
 - Next ideas: grab/throw pair (two-body clinch), wall kick-off, ground pound, a receiver "tackled" reaction that falls with the attacker.
+
+## Cycle: grab and throw, wall kick, tackle fall
+- New moves grab/thrown, tacklefall/tackled, wallkick and a wall prop; Choreo helpers grabThrow, tackleFall, wallKick; END/FLIP so travel carries into the next row.
+- Found and fixed: rotation pivots on the feet, so the thrown body, roll, backflip and dive jumped sideways when upside down. dx keys now follow the body centre.
+- Solver: grapple contacts measured only up to contact (prone body was read as reach). Throw/tackle distances set from measured grips (46 px bodies).
+- fight_cap FRAMES option; fight_audio beat bed follows the video length.
+- Checked in a 14 s demo (fight_grapple_demo.mp4): contacts 0.8 / 0.3 / 0.6 px.

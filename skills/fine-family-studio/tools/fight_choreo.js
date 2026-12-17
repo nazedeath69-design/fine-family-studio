@@ -4,9 +4,11 @@
 //   S[id]: rows [t,'m',move,x,dir,spd] | [t,'go',x,dir,run] | [t,'dash',x,dir] | [t,'guard',x,dir] | [t,'idle',x,dir]
 //   EV:    [t, hit|block|whiff|clash|fall, grade 1-3, attacker, height, 'launch'?]
 //   SLOW:  [t0, t1, rate] slow-motion ramp in sim time
-const D={punch:.55,cross:.6,uppercut:.7,haymaker:.75,kick:.75,highkick:.85,spinkick:1.0,swing:.8,block:.8,dodge:.9,hurt:.9,fall:1.2,getup:1.3,crouch:1.0,victory:1.5,dive:1.2,roll:.8,tackle:.9,flykick:1.0,sweep:.8,knee:.6,elbow:.55,headbutt:.7,backflip:1.0,slide:1.0};
-const HK={punch:.4,cross:.45,uppercut:.5,haymaker:.5,kick:.45,highkick:.48,spinkick:.58,swing:.48,tackle:.5,flykick:.52,sweep:.45,knee:.45,elbow:.45,headbutt:.5}; // contact fraction of each strike
-const HT={punch:-32,cross:-32,uppercut:-40,haymaker:-30,kick:-24,highkick:-34,spinkick:-30,swing:-24,tackle:-26,flykick:-30,sweep:-4,knee:-22,elbow:-34,headbutt:-40};
+const D={punch:.55,cross:.6,uppercut:.7,haymaker:.75,kick:.75,highkick:.85,spinkick:1.0,swing:.8,block:.8,dodge:.9,hurt:.9,fall:1.2,getup:1.3,crouch:1.0,victory:1.5,dive:1.2,roll:.8,tackle:.9,flykick:1.0,sweep:.8,knee:.6,elbow:.55,headbutt:.7,backflip:1.0,slide:1.0,grab:1.2,thrown:1.2,tacklefall:1.4,tackled:1.0,wallkick:1.2};
+// where a move leaves the body (px along facing) and whether it ends facing the other way; the next row starts there
+const END={dive:62,roll:28,tackle:26,flykick:26,elbow:4,headbutt:5,backflip:-18,slide:32,tacklefall:24,wallkick:-26},FLIP={grab:1,wallkick:1};
+const HK={punch:.4,cross:.45,uppercut:.5,haymaker:.5,kick:.45,highkick:.48,spinkick:.58,swing:.48,tackle:.5,flykick:.52,sweep:.45,knee:.45,elbow:.45,headbutt:.5,grab:.3,tacklefall:.43,wallkick:.6}; // contact fraction of each strike
+const HT={punch:-32,cross:-32,uppercut:-40,haymaker:-30,kick:-24,highkick:-34,spinkick:-30,swing:-24,tackle:-26,flykick:-30,sweep:-4,knee:-22,elbow:-34,headbutt:-40,grab:-32,tacklefall:-26,wallkick:-30};
 function Choreo(start){
   const S={ins:[],vil:[]},MOOD={ins:[],vil:[]},EV=[],X={...start.x},DIR={ins:1,vil:-1},o={S,MOOD,EV,SLOW:null};
   const other=id=>id==='ins'?'vil':'ins';
@@ -14,7 +16,7 @@ function Choreo(start){
   o.dash=(id,t,x)=>{X[id]=x;S[id].push([t,'dash',x,DIR[id]]);return o;};
   o.guard=(id,t)=>{S[id].push([t,'guard',X[id],DIR[id]]);return o;};
   o.idle=(id,t)=>{S[id].push([t,'idle',X[id],DIR[id]]);return o;};
-  o.move=(id,t,m,spd=1)=>{S[id].push([t,'m',m,X[id],DIR[id],spd]);return o;};
+  o.move=(id,t,m,spd=1)=>{S[id].push([t,'m',m,X[id],DIR[id],spd]);X[id]+=(END[m]||0)*DIR[id];if(FLIP[m])DIR[id]*=-1;return o;};
   o.mood=(id,t,m)=>{MOOD[id].push([t,m]);return o;};
   // one exchange; returns the contact time
   o.strike=(t0,a,m,{spd=1,res='hit',g=1,launch=false,rs=1.4}={})=>{
@@ -26,6 +28,19 @@ function Choreo(start){
     return tc;};
   // both throw the same strike and the fists meet
   o.clash=(t,m,spd=1.3)=>{const t0=+(t-HK[m]*D[m]/spd).toFixed(3);o.move('ins',t0,m,spd);o.move('vil',t0,m,spd);EV.push([t,'clash',2,'ins',HT[m]]);return o;};
+  // two-body moves. Each adds the receiver's rows (reaction, get up, turn) and returns the next free time.
+  const rise=(r,t,shift,turn)=>{X[r]+=shift*DIR[r];o.move(r,t,'getup',1);if(turn)DIR[r]*=-1;const te=+(t+D.getup).toFixed(3);o.guard(r,te);return te;};
+  // grab, lift over the head, slam behind; thrower turns round. Start with the rows ~39 px apart (bodies ~46 px: the grip is at the head).
+  // The receiver lands ~72 px past where they stood, so leave room behind the thrower.
+  o.grabThrow=(t0,a,{getup=true,lie=.5}={})=>{const r=other(a),tg=+(t0+HK.grab*D.grab).toFixed(3),ts=+(t0+.78*D.grab).toFixed(3);
+    o.move(a,t0,'grab',1);o.move(r,t0,'thrown',1);EV.push([tg,'hit',1,a,HT.grab,'nokb']);EV.push([ts,'fall',3,a,0,'slam']);
+    const te=+(t0+D.grab).toFixed(3);o.guard(a,te);return getup?rise(r,+(te+lie).toFixed(3),108,true):te;};
+  // driving tackle that takes both fighters to the floor; attacker pushes up and hops back. Start ~50 px apart (a running tackle).
+  o.tackleFall=(t0,a,{getup=true,lie=.4}={})=>{const r=other(a),tc=+(t0+HK.tacklefall*D.tacklefall).toFixed(3);
+    o.move(a,t0,'tacklefall',1);o.move(r,tc,'tackled',1);EV.push([tc,'hit',3,a,HT.tacklefall,'nokb']);EV.push([+(tc+.6*D.tackled).toFixed(3),'fall',2,a,0,'slam']);
+    o.guard(a,+(t0+D.tacklefall).toFixed(3));const te=+(tc+D.tackled).toFixed(3);return getup?rise(r,+(te+lie).toFixed(3),-16,false):te;};
+  // run at a wall behind you (attacker must face AWAY from the receiver, ~12 px from the wall), kick off it, fly back with a kick
+  o.wallKick=(t0,a,opts={})=>{DIR[a]*=-1;return o.strike(t0,a,'wallkick',opts);};
   o.fallen=(id,t)=>EV.push([t,'fall',3,other(id),0]);
   return o;}
 
@@ -79,4 +94,4 @@ C.CAM=[[0,'wide'],[.55,'two'],[1.25,'track',{z:1.6,lead:8}],
 // every fighter needs a row at t=0 and rows in time order
 ['ins','vil'].forEach(id=>C.S[id].sort((a,b)=>a[0]-b[0]));
 C.EV.sort((a,b)=>a[0]-b[0]);
-module.exports={start:{ins:62,vil:198},S:C.S,MOOD:C.MOOD,EV:C.EV,SLOW:C.SLOW,CAM:C.CAM};
+module.exports={Choreo,D,HK,HT,start:{ins:62,vil:198},S:C.S,MOOD:C.MOOD,EV:C.EV,SLOW:C.SLOW,CAM:C.CAM};

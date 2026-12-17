@@ -3,20 +3,20 @@ const {chromium}=require('playwright');const fs=require('fs');const PAGE='file:/
 const INIT=()=>{window.__now=0;performance.now=()=>window.__now*1000;window.__cb=null;window.requestAnimationFrame=cb=>{window.__cb=cb;return 1;};Math.random=(function(){let s=99;return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296;};})();};
 async function newPage(b){const p=await b.newPage({viewport:{width:1000,height:900}});p.on('pageerror',e=>console.log('PAGEERR',e.message));await p.addInitScript(INIT);await p.goto(PAGE);await p.waitForTimeout(500);return p;}
 const CH=require(require('path').resolve(process.argv[3]||__dirname+'/fight_choreo.js'));
-const FREEZE={1:3,2:5,3:9},FZ=e=>e[1]==='hit'?FREEZE[e[2]]:e[1]==='block'?2:e[1]==='clash'?4:0;
-// sim length so the output is exactly 900 frames: hit-stop frames and the slow-mo stretch both add output time
+const FREEZE={1:3,2:5,3:9},FZ=e=>e[1]==='hit'?FREEZE[e[2]]:e[1]==='block'?2:e[1]==='clash'?4:e[1]==='fall'&&e[5]==='slam'?5:0;
+// sim length so the output is exactly FRAMES (default 900) frames: hit-stop frames and the slow-mo stretch both add output time
 const SLOWX=CH.SLOW?(CH.SLOW[1]-CH.SLOW[0])*(1/CH.SLOW[2]-1):0;
-const DUR=(900-CH.EV.reduce((a,e)=>a+FZ(e),0))/30-SLOWX;
+const FRAMES=CH.FRAMES||900,DUR=(FRAMES-CH.EV.reduce((a,e)=>a+FZ(e),0))/30-SLOWX;
 async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;window.DUR=DUR_;window.SLOW=CH.SLOW;
- mode='line';CIN=null;MOODS.angry=Object.assign({},MOODS.angry,{emote:null});const A=mkE('ins',CH.start.ins,1),V=mkE('vil',CH.start.vil,-1);ents=[A,V];A.mood='angry';V.mood='angry';
+ mode='line';CIN=null;MOODS.angry=Object.assign({},MOODS.angry,{emote:null});const A=mkE('ins',CH.start.ins,1),V=mkE('vil',CH.start.vil,-1);ents=[A,V];A.mood='angry';V.mood='angry';(CH.PROPS||[]).forEach(q=>{const it=spawnItem(q.k,q.x,q.y||0);it.z=0;it.vz=0;});
  const S=CH.S,MOOD=CH.MOOD;window.EV=CH.EV.map(e=>e.slice());
- window.ATK=[];Object.keys(S).forEach(id=>S[id].forEach(r=>{if(r[1]==='m'&&['punch','cross','uppercut','haymaker','kick','highkick','spinkick','swing','tackle','flykick','sweep','knee','elbow','headbutt'].indexOf(r[2])>=0)ATK.push([r[0]+.05,r[2],id]);}));
+ window.ATK=[];Object.keys(S).forEach(id=>S[id].forEach(r=>{if(r[1]==='m'&&['punch','cross','uppercut','haymaker','kick','highkick','spinkick','swing','tackle','flykick','sweep','knee','elbow','headbutt','grab','tacklefall','wallkick'].indexOf(r[2])>=0)ATK.push([r[0]+.05,r[2],id]);}));
  const ent=id=>ents.find(e=>e.id===id);
- window.S=S;window.CON=[];EV.forEach((ev,j)=>{if(ev[1]!=='hit'&&ev[1]!=='block'&&ev[1]!=='clash')return;const L=S[ev[3]];let ri=-1;L.forEach((q,i)=>{if(q[1]==='m'&&q[0]<=ev[0]+.05)ri=i;});if(ri>=0)CON.push({j,who:ev[3],ri,t0:L[ri][0],d:MOVES[L[ri][2]].d/(L[ri][5]||1),best:-1e9});});
+ window.S=S;window.CON=[];EV.forEach((ev,j)=>{if(ev[1]!=='hit'&&ev[1]!=='block'&&ev[1]!=='clash')return;const L=S[ev[3]];let ri=-1;L.forEach((q,i)=>{if(q[1]==='m'&&q[0]<=ev[0]+.05)ri=i;});if(ri>=0)CON.push({j,who:ev[3],ri,t0:L[ri][0],d:MOVES[L[ri][2]].d/(L[ri][5]||1),te:ev[5]==='nokb'?ev[0]+.08:1e9,best:-1e9});});
  const op=(img,x,y)=>x>=0&&y>=0&&x<img.w&&y<img.h&&img.d[(y*img.w+x)*4+3]>40;
  window.FRONT=function(e){const img=e.img;let bx=-1,by=0;for(let y=0;y<img.h;y++)for(let x=img.w-1;x>bx;x--)if(op(img,x,y)){bx=x;by=y;break;}return [bx-img.ox,GY+e.y-img.oy+by];};
  window.FRONTROW=function(e,wy){const img=e.img,r=Math.round(wy-(GY+e.y)+img.oy);let bx=-1e9;for(let y=r-3;y<=r+3;y++)for(let x=img.w-1;x>=0;x--)if(op(img,x,y)){bx=Math.max(bx,x);break;}if(bx<-1e8){for(let y=0;y<img.h;y++)for(let x=img.w-1;x>=0;x--)if(op(img,x,y)){bx=Math.max(bx,x);break;}}return bx-img.ox;};
- window.MEASURE=function(){const t=T-MT0;CON.forEach(c=>{if(t<c.t0||t>c.t0+c.d)return;const a=ent(c.who),b=ents.find(q=>q!==a);const [re,wy]=FRONT(a);if(re>c.best){const fx=a.x+a.dir*re,edge=b.x+(b.dir===a.dir?-1:1)*a.dir*-1*0;const bf=FRONTROW(b,wy);const bedge=b.x+b.dir*bf;c.best=re;c.tp=t;c.gap=(bedge-fx)*a.dir;c.fx=fx;c.fy=wy;c.dir=a.dir;}});};
+ window.MEASURE=function(){const t=T-MT0;CON.forEach(c=>{if(t<c.t0||t>c.t0+c.d||t>c.te)return;const a=ent(c.who),b=ents.find(q=>q!==a);const [re,wy]=FRONT(a);if(re>c.best){const fx=a.x+a.dir*re,edge=b.x+(b.dir===a.dir?-1:1)*a.dir*-1*0;const bf=FRONTROW(b,wy);const bedge=b.x+b.dir*bf;c.best=re;c.tp=t;c.gap=(bedge-fx)*a.dir;c.fx=fx;c.fy=wy;c.dir=a.dir;}});};
  window.MOVEI=function(e){const t=T-window.MT0,L=S[e.id];let r=L[0],ri=0;L.forEach((q,i)=>{if(q[0]<=t){r=q;ri=i;}});e.ri=ri;const ml=MOOD[e.id];for(const q of ml)if(q[0]<=t)e.mood=q[1];
   const OX=(e.id==='ins'?-3.5:3.5)+(ADJ[e.id+':'+ri]||0);r=r.slice();if(typeof r[2]==='number')r[2]+=OX;else r[3]+=OX;
   e.dashing=r[1]==='dash';let I;if(r[1]==='m'){const d=MOVES[r[2]].d/(r[5]||1);I=moveP({},r[2],Math.min(1,(t-r[0])/d),r[3],r[4]);}
@@ -27,7 +27,7 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
   return I;};
  // knockback table: [grade] -> world px pushed in the attacker's facing direction
  const KBA={1:3,2:7,3:12};window.KB=[];EV.forEach((ev,j)=>{if(ev[1]==='clash'){['ins','vil'].forEach(id=>{let until=99;S[id].forEach(q=>{if((q[1]==='go'||q[1]==='dash')&&q[0]>ev[0]+.4&&q[0]<until)until=q[0];});KB.push({who:id,t:ev[0],until,amt:id==='ins'?-6:6,sq:.08});});return;}
-  if(ev[1]!=='hit'&&ev[1]!=='block')return;const rid=ev[3]==='ins'?'vil':'ins',adir=ev[3]==='ins'?1:-1,th=(ADJ.__t&&ADJ.__t[j]!=null)?ADJ.__t[j]:ev[0];
+  if(ev[1]!=='hit'&&ev[1]!=='block'||ev[5]==='nokb')return;const rid=ev[3]==='ins'?'vil':'ins',adir=ev[3]==='ins'?1:-1,th=(ADJ.__t&&ADJ.__t[j]!=null)?ADJ.__t[j]:ev[0];
   let until=99;S[rid].forEach(q=>{if((q[1]==='go'||q[1]==='dash')&&q[0]>th+.4&&q[0]<until)until=q[0];});
   const L=ev[5]==='launch';KB.push({who:rid,t:th,until,amt:adir*(ev[1]==='block'?2:L?12:KBA[ev[2]]),air:L?20:0,sq:ev[1]==='block'?.04:.06*ev[2]});});
  // silhouette of a fighter's current sprite in one colour (white flash, black impact frame, afterimage)
@@ -91,11 +91,11 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
  ADJ.__fx={};ADJ.__t={};CON.forEach(c=>{ADJ.__fx[c.j]=[c.fx,c.fy];if(Math.abs(c.tp-EVT[c.j])<.25)ADJ.__t[c.j]=c.tp;});
  const p=await newPage(b);await setup(p,ADJ);
  let out=0,slowLogged=false;const log=[];
- while(out<900){const st=await p.evaluate(()=>{const t=STEP();MEASURE();return t;});
+ while(out<FRAMES){const st=await p.evaluate(()=>{const t=STEP();MEASURE();return t;});
   if(CH.SLOW&&!slowLogged&&st>=CH.SLOW[0]){slowLogged=true;log.push({t:out/30,k:'slow',g:0,who:'',fz:(CH.SLOW[1]-CH.SLOW[0])/CH.SLOW[2]});}
   let fr=0;const fired=await p.evaluate(({st})=>{const o=[];EV.forEach((e,j)=>{if(!e.done&&(ADJ.__t[j]!=null?ADJ.__t[j]:e[0])<=st){e.done=1;const atk=ents.find(q=>q.id===e[3]),rcv=ents.find(q=>q.id!==e[3]);const m=ADJ.__fx[j];const x=m?m[0]:(e[1]==='fall'?rcv.x:rcv.x-atk.dir*7),y=m?m[1]:GY+rcv.y+e[4];FX.push({k:e[1],g:e[2],t:st,x:x,y:y,dir:atk.dir,rid:rcv.id});o.push(e.slice(0,4).concat([rcv.id]));}});
     ATK.forEach(a=>{if(!a.done&&a[0]<=st){a.done=1;o.push([a[0],'swish',a[1],a[2]]);}});return o;},{st});
   let fg=0,fw=null;fired.forEach(e=>{const z=FZ(e);if(z>fr){fr=z;fg=e[1]==='hit'?e[2]:0;fw=e[1]==='clash'?'both':e[4];}log.push({t:out/30,k:e[1],g:e[2],who:e[3],fz:z/30});});
   const pa=fg>2?.45:(fg===2||fw==='both')?.25:0,pt=fired.find(e=>e[1]==='hit'||e[1]==='clash');
-  for(let r=0;r<=fr&&out<900;r++){const img=await p.evaluate(([r,fr,fg,fw,pa])=>{if(pa&&r>0){const f=FX[FX.length-1];PUNCH={x:f.x,y:f.y,a:pa,k:Math.min(1,r/2),hold:r<fr};window.__cb();}else if(PUNCH&&r===fr)PUNCH.hold=false;return drawOv(fr?r:-1,fg,fw);},[r,fr,fg,fw,pa]);fs.writeFileSync(`${DIR}/f${String(out).padStart(5,'0')}.jpg`,Buffer.from(img,'base64'));out++;}}
+  for(let r=0;r<=fr&&out<FRAMES;r++){const img=await p.evaluate(([r,fr,fg,fw,pa])=>{if(pa&&r>0){const f=FX[FX.length-1];PUNCH={x:f.x,y:f.y,a:pa,k:Math.min(1,r/2),hold:r<fr};window.__cb();}else if(PUNCH&&r===fr)PUNCH.hold=false;return drawOv(fr?r:-1,fg,fw);},[r,fr,fg,fw,pa]);fs.writeFileSync(`${DIR}/f${String(out).padStart(5,'0')}.jpg`,Buffer.from(img,'base64'));out++;}}
  const fin=await p.evaluate(()=>CON.map(c=>c.who[0]+c.ri+':'+(c.gap+2).toFixed(1)));console.log('final render, px off target per strike:',fin.join(' '));fs.writeFileSync('fight_events.json',JSON.stringify({frames:out,log,adj:ADJ}));console.log('frames',out,'dur',(out/30).toFixed(2));await b.close();})();
