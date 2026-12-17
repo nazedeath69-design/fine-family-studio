@@ -61,6 +61,7 @@ function Choreo(start){
   o.crossIn=(id,t,off=0)=>{const x=o.XING.x+off;X[id]=x;S[id].push([t,'cross',x,DIR[id],'in']);S[id].push([+(t+2.7).toFixed(3),'idle',x,DIR[id]]);return +(t+2.7).toFixed(3);};
   o.FEED=null;// feed pigeons: id sits at bx (bench) turned dir, tossing crumbs for d s; n extra pigeons fly in
   o.feedPigeons=(id,t,bx,dir,d=8,n=4)=>{X[id]=bx;DIR[id]=dir;S[id].push([t,'feed',bx,dir]);S[id].push([+(t+d).toFixed(3),'sit',bx,dir]);o.FEED={t,x:bx,dir,d,id};for(let i=0;i<n;i++)o.PIGEONS.push({x:bx+dir*(14+((i*37)%18)),at:+(t+1.2+i*.7).toFixed(3)});for(let k=0;k<d;k+=1.6)EV.push([+(t+k+.25).toFixed(3),'crumbs',1,id,0]);return o;};
+  o.readPaper=(id,t,bx,d=10)=>{X[id]=bx;S[id].push([t,'read',bx,DIR[id]]);S[id].push([+(t+d).toFixed(3),'sit',bx,DIR[id]]);for(let k=4.3;k<d;k+=5)EV.push([+(t+k).toFixed(3),'page',1,id,0]);return o;};
   o.SHUTTERS=[];o.shutter=function(n,t,down){o.SHUTTERS.push({n:n,t:t,down:down?1:0});o.EV.push([t,'shutter',1,'ins',0]);return o;};
   o.honk=(t,x=120)=>{EV.push([t,'horn',1,'ins',0]);EV.push([+(t+.05).toFixed(3),'look',0,'ins',x]);return o;};
   // window shopping: walk to window x, browse for dur s (back view), then turn and point at it; returns the end time

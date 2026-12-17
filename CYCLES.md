@@ -138,6 +138,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 
 - cycle 61: pedestrian crossing with walk signal, cars stop on green, depth crossing row
 - cycle 62: Gramps feeds pigeons from the bench (crumb arcs, birds gather and peck, arrivals fly in)
+- cycle 63: newspaper reading on the bench with page turns
 ## Backlog batch 4 (added at cycle 56)
 - [x] street lamps switch on at dusk with a warm-up flicker
 - [x] lightning: flash lights the street, people become silhouettes for a frame, delayed thunder
@@ -145,7 +146,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] shop shutters roll down at night, up in the morning
 - [x] traffic light at the crossing: pedestrians wait for green, then cross
 - [x] grandpa feeds pigeons (throws crumbs, pigeons gather and peck)
-- [ ] reading a newspaper on the bench (open paper, page turn)
+- [x] reading a newspaper on the bench (open paper, page turn)
 - [ ] sweeper NPC with a broom pushing leaves into a pile
 - [ ] camera: slow lateral dolly tracking a walker (steady, no shake)
 - [ ] rain intensity ramps drizzle -> downpour -> drizzle with matching sound

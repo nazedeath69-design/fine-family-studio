@@ -43,6 +43,8 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
   else if(r[1]==='kerb'){/* sit on the kerb edge: seat on the pavement lip, feet down on the road */I={x:r[2],dir:r[3],view:'f',bob:11,ln:.06,y:6,hRel:1,hN:[.25,.55],hF:[.25,.55],hdN:'relax',hdF:'relax',nolife:0};const lk=LOOKAT(t,r[0]);if(lk!=null&&Math.abs(lk-e.x)>6){I.view='q';I.dir=lk>e.x?1:-1;}}
   else if(r[1]==='feed'){/* feed pigeons from the bench: [t,'feed',x,dir] - seated, turned to the birds, the near hand dips into the bag and flicks crumbs out every 1.6 s (page draws the crumbs from window.FEED) */
    const k=((t-r[0])%1.6)/1.6,fl=k<.25?k/.25:k<.45?1-(k-.25)/.2:0;I={x:r[2],dir:r[3],view:'q',bob:10,ln:.04+.05*fl,y:3,nolife:0,hRel:1,hN:[.15+.75*fl,.55-.55*fl],hF:[.3,.55],hdN:fl>.5?'open':'fist',hdF:'fist'};}
+  else if(r[1]==='read'){/* read a newspaper on the bench: [t,'read',x,dir] - seated front view, paper up at chest, small head tilt down, a page turn every 5 s (sound EV 'page') */
+   const k=t-r[0],pt=(k%5)/5;I={x:r[2],dir:r[3],view:'f',bob:10,ln:-.02,y:3,nolife:0,paper:1,ptn:pt>.86?(pt-.86)/.14:0,hRel:1,hN:[.55,.35],hF:[.55,.35],hdN:'open',hdF:'open'};}
   else if(r[1]==='sit'){/* sit on a bench/chair at x (front view, seat height via bob; page eases the knees) */I={x:r[2],dir:r[3],view:'f',bob:10,ln:-.02,y:r[4]!=null?r[4]:3,nolife:0};const lk=LOOKAT(t,r[0]);if(lk!=null&&Math.abs(lk-e.x)>6){I.view='q';I.dir=lk>e.x?1:-1;}}
   else{I={x:r[2],dir:r[3],view:'q',nolife:0};
    /* attention: an idle character faces the latest look event (EV kind look, x in slot 4) for 2.5 s */
