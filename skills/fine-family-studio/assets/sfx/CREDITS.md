@@ -40,3 +40,4 @@ Not bundled (attribution-licensed or large): bell (CC BY 4.0), clash3 (CC BY 3.0
 - bounce.wav: earshot make 'small rubber ball bouncing' (ball/bounce), free to use.
 - shutter.wav: earshot garage_door/open (generated, no licence needed)
 - xbeep.wav: earshot countdown/beep (generated)
+- crumbs.wav: earshot paper/rip (generated)
