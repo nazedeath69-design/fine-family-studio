@@ -28,6 +28,11 @@ function Choreo(start){
   o.CAM=[];o.shot=(t,ty,op={})=>{const lc=[...o.CAM].reverse().find(q=>q[1]!=='push');if(ty!=='push'&&lc&&t-lc[0]<10&&!op.ok)console.error('camera: cut at '+t+' only '+(t-lc[0]).toFixed(1)+' s after the last one (min 10)');o.CAM.push([t,ty,op]);return o;};
   // wind gust at t blowing toward dir: a newspaper tumbles across, leaves skitter (with leaves/storm weather), a gust sound plays
   o.GUSTS=[];o.gust=(t,dir=1)=>{o.GUSTS.push({t,dir});EV.push([t,'gust',1,'ins',0]);return o;};
+  // background traffic: cars pass on the far lane every ~`every` s between t0 and t1 (alternating direction, varied colour and speed), skipping
+  // times when a staged vehicle is arriving/leaving; each pass gets a soft engine sound. Pass TRAFFIC:C.TRAFFIC.
+  o.TRAFFIC=[];o.traffic=(t0,t1,{every=9}={})=>{const cols=['#3a6ea5','#b23a3a','#e0b13a','#4f8a4b','#d7d7d2','#5b4a8a','#2b2b2f'];let t=t0,i=0;
+   const busy=x=>[o.TRUCK,o.AMB,o.COP,o.NEWS].some(v=>v&&((x>v.t-2&&x<v.t+(v.d||2.5)+1)||(v.t2!=null&&x>v.t2-2&&x<v.t2+4)));
+   while(t<t1){if(!busy(t)){const dir=i%2?-1:1;o.TRAFFIC.push({t:+t.toFixed(2),dir,c:cols[(i*3)%cols.length],v:60+((i*37)%30)});EV.push([+(t+1.6).toFixed(2),'engine',1,'ins',0,'car']);}t+=every*(.75+((i*53)%50)/100);i++;}return o;};
   o.PROPS=[];o.prop=(k,x,y=-2)=>{o.PROPS.push({k,x,y});return o;};   // furniture sits on the back row (y -2) so people walk in front of it
   // walk to a bench seat (seat -11 = left half, +11 = right half) and sit; returns the time seated
   o.sitOn=(id,t,bx,{seat=-11}={})=>{const sx=bx+seat,ts=+(t+Math.abs(X[id]-sx)/40+.5).toFixed(3);o.go(id,t,sx);o.sit(id,ts,sx);return ts;};
