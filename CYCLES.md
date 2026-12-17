@@ -131,11 +131,16 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 56: ice cream cart with a served queue and cones
 - cycle 56 checkpoint: fight_demo_park.js (cart queue, ball chase, banana slip, horn, OTS chat); regression started
 
+- cycle 57: street lamps warm up at dusk (head, halo, cone, flicker)
+- cycle 58: lightning silhouettes (characters go dark on the flash)
+- cycle 59: car splash through puddles with a pedestrian flinch + splash sound
+- cycle 60: shop shutters roll down/up (C.shutter, shutter.wav); regression 22/22 err=0
+
 ## Backlog batch 4 (added at cycle 56)
-- [ ] street lamps switch on at dusk with a warm-up flicker
-- [ ] lightning: flash lights the street, people become silhouettes for a frame, delayed thunder
-- [ ] car splashes through a puddle and soaks a pedestrian (who reacts)
-- [ ] shop shutters roll down at night, up in the morning
+- [x] street lamps switch on at dusk with a warm-up flicker
+- [x] lightning: flash lights the street, people become silhouettes for a frame, delayed thunder
+- [x] car splashes through a puddle and soaks a pedestrian (who reacts)
+- [x] shop shutters roll down at night, up in the morning
 - [ ] traffic light at the crossing: pedestrians wait for green, then cross
 - [ ] grandpa feeds pigeons (throws crumbs, pigeons gather and peck)
 - [ ] reading a newspaper on the bench (open paper, page turn)

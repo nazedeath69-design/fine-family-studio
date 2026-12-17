@@ -243,3 +243,7 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - rolling ball: C.chaseBall(id,t,x0,x1) -> ROLLBALLS (pass ROLLBALLS:C.ROLLBALLS): a striped ball rolls x0->x1 with spin, ease-out and small hops (stop after ~|dx|/45 s), EV 'bounce' (bounce.wav x3, softer each); the kid startles, runs after it, picks it up (pickclue) and the ball is gone. Avoid x ~148 (newspaper box).
 - over-the-shoulder (2D): C.shot(t,'ots',{a,b,z:1.9,k:.62}) - steady, ground in frame; a sits ~19% from the near edge, b just left/right of centre facing a. Raise k toward .76 to push a to the edge (partly cut) when the pair stands close (<30 px). Counts as a cut.
 - ice cream cart: C.vendor(vx,sellerId) (seller stands behind the cart; cart drawn in the front layer like a counter, striped umbrella above head height) + C.iceCream(ids,t,exitX): customers queue right of the cart (slots vx+24+22i), the front one is served every 3 s (move takeitem), holds a cone (pose key cone; CONES map, licks every ~4 s) and walks off; the rest shuffle forward. Pass VENDOR:C.VENDOR, CONES:C.CONES. Chef id is 'che'.
+- abDuskLamps: street lamps warm up at dusk (head, halo, cone) in the back layer.
+- abLightSil: lightning frames flash characters as dark silhouettes.
+- abCarSplash: traffic through puddles throws a spray; the nearest pedestrian flinches (EV splash).
+- abShutters: C.shutter(n,t,down) rolls a corrugated shutter over shop n in 2.5 s (shutter.wav, first 2.7 s).

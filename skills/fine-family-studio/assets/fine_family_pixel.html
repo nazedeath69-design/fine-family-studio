@@ -1124,7 +1124,7 @@ function frame(){requestAnimationFrame(frame);var now=performance.now()/1000,dt0
  ctx=bctx;fctx.clearRect(0,0,SW,SH);
  ctx.drawImage(bgSky,0,0);animBG(R2,SW,SH,GY,loc,night,T,1);abSun();abRainbow();ctx.drawImage(bgc,0,0);animBG(R2,SW,SH,GY,loc,night,T,2);
  doors.forEach(function(d){drawDoorBack(R2,d,night);if(!ents.some(function(e){return e.clip===d;}))drawDoorLeaf(R2,d,night);});
- fxBack(R2,T,night);abScorch();abSprinkDraw();abWetGround();abHeat();abAwningDrip();abGrates();abBack();abBack2();abHeld();
+ fxBack(R2,T,night);abScorch();abSprinkDraw();abWetGround();abHeat();abAwningDrip();abDuskLamps();abShutters();abGrates();abBack();abBack2();abHeld();
  var list=ents.filter(function(e){return !e.hidden&&e.img;}).map(function(e){return {e:e,y:e.y,x:e.x};}).concat(items.filter(function(it){return !it.holder;}).map(function(it){return {it:it,y:it.y,x:it.x};}));
  list.sort(function(a,b){return (a.y-b.y)||(a.x-b.x);});
  list.forEach(function(o){if(o.it){var it=o.it;ctx=bctx;shEll(R2,it.x,GY+it.y,it.st?Math.round(itemCanvas(it.k,false).w/2)-1:5,.3);itemDepth(it);if(it.knock){abKnockDraw(it);return;}drawItemAt(it,it.x,GY+it.y-it.z,!!it.flip,false);if(it.st)propFx(it);return;}
@@ -1385,7 +1385,7 @@ function abRainbow(){var r=!!FXS.rain;if(window.__rbRain&&!r&&!night&&!FXS.snow)
  var a=T-t0-1;if(a<0||a>22)return;var k=Math.min(1,a/3)*Math.min(1,(22-a)/5);if(k<=0)return;var C=["255,70,70","255,160,60","255,230,80","90,210,100","80,150,255","150,100,230"];
  ctx.save();ctx.lineWidth=1.8;for(var i=0;i<6;i++){ctx.strokeStyle="rgba("+C[i]+","+(.45*k).toFixed(3)+")";ctx.beginPath();ctx.arc(SW*.6,GY+150,262-i*1.7,Math.PI*1.1,Math.PI*1.9);ctx.stroke();}ctx.restore();}
 function abKnockFx(){var dt=1/30;PD.forEach(function(p){if(!(p.rip||p.w))return;var a=.5*(1-p.t/p.l);if(p.rip){var rw=Math.round(2+p.t/p.l*6);abPx(Math.round(p.x)-rw,Math.round(p.y),rw*2,1,"rgba(225,238,255,"+Math.min(1,a*1.6).toFixed(2)+")");}else{p.vy+=3.2;abPx(Math.round(p.x),Math.round(p.y),2,1,"rgba(225,238,255,"+Math.min(1,a*2).toFixed(2)+")");}});abKD().forEach(function(p){if(!p.st){p.x+=p.vx*dt;p.vy+=160*dt;p.y+=p.vy*dt;if(p.y>=GY+1){p.y=GY+1;p.st=1;}}abPx(p.x,p.y,p.st?2:1,1,p.c);});}
-function abProps(){abSummerGrade();abTraffic();abVendor();abWindowSpill();abNeonWet();abNeon();abBugs();abBreath();abHats();abRollBalls();abGrateSteam();abKnockFx();abGusts();items.forEach(function(it){if(it.holder)return;var o=itemCanvas(it.k,false),x=it.x,y=GY+it.y-(it.z||0),w=o.w,h=o.h;
+function abProps(){abSummerGrade();abTraffic();abCarSplash();abVendor();abWindowSpill();abNeonWet();abNeon();abLightSil();abBugs();abBreath();abHats();abRollBalls();abGrateSteam();abKnockFx();abGusts();items.forEach(function(it){if(it.holder)return;var o=itemCanvas(it.k,false),x=it.x,y=GY+it.y-(it.z||0),w=o.w,h=o.h;
  if(it.burn!=null&&!it._sc){it._sc=1;it._m={x:x,y:it.y,w:w,t:it.burn};(SCORCH=SCORCH||[]).push(it._m);}
  if(it.char){ctx.save();ctx.globalAlpha=it.char;ctx.drawImage(abItemTint(it.k,"rgb(40,22,14)"),Math.round(x-w/2),Math.round(y-h));ctx.restore();}
  if(it.steam!=null&&T-it.steam<3){var sa=1-(T-it.steam)/3;for(var si=0;si<10;si++){var sp=(T*.8+si*.1)%1;abPx(x+(abHash(si+21)-.5)*w+sp*4,y-h*.6-sp*34,4,4,"rgba(235,238,242,"+(.75*sa*(1-sp)).toFixed(2)+")");}
@@ -1623,6 +1623,23 @@ function abVendor(){var v=window.VENDOR;if(!v)return;var x=Math.round(v.x),y=GY-
  abPx(x+11,y-22,1,9,"#8a8f9f");abPx(x+10,y-23,6,1,"#8a8f9f");abPx(x-1,y-70,1,56,"#8a8f9f");
  for(var i=0;i<6;i++){abPx(x-15+i*5,y-74,5,3,i%2?"#ffffff":"#f06292");}abPx(x-14,y-71,28,1,"rgba(0,0,0,.15)");abPx(x-1,y-76,2,2,"#f06292");
  abPx(x-3,y-21,6,6,"#fff3b0");abPx(x-2,y-20,4,2,"#f29bb8");abPx(x-1,y-18,2,3,"#d7a15a");}
+/* dusk lamps: when FXS.dusk begins (street, not yet night) each lamp stutters on over ~1.2 s (staggered), then warms orange -> yellow with a soft cone */
+function abDuskLamps(){if(loc!=="street"||night||!FXS.dusk){window.__duskT=null;return;}if(window.__duskT==null)window.__duskT=T;var k=T-window.__duskT;
+ [72,148,232].forEach(function(lx,n){var t0=.6+n*.7,q=k-t0;if(q<0)return;var on=q>1.2?1:(Math.floor(q*14+n*3)%3===0?0:(q*.8+.2)),w=Math.min(1,Math.max(0,(q-1.2)/2.5)),r=255,g=Math.round(150+59*w),b=Math.round(60+42*w),cx=lx+7.5;if(on<=0)return;
+  ctx.save();ctx.fillStyle="rgb("+r+","+g+","+b+")";ctx.globalAlpha=on;ctx.fillRect(lx+5,GY-73,5,3);ctx.globalAlpha=1;ctx.globalCompositeOperation="lighter";for(var hr=7;hr>1;hr-=2){ctx.fillStyle="rgba("+r+","+g+","+b+","+(.24*on).toFixed(3)+")";ctx.beginPath();ctx.arc(lx+7.5,GY-71.5,hr+1,0,6.283);ctx.fill();}
+  for(var y=GY-70;y<GY;y+=2){var qq=(y-(GY-70))/70,wd=4+qq*22;ctx.fillStyle="rgba("+r+","+g+","+b+","+((.13-.06*qq)*on).toFixed(3)+")";ctx.fillRect(Math.round(cx-wd/2),y,Math.round(wd),2);}
+  ctx.fillStyle="rgba("+r+","+g+","+b+","+(.18*on).toFixed(3)+")";ctx.fillRect(Math.round(cx-15),GY,30,2);ctx.restore();});}
+/* lightning silhouettes: for ~.1 s after a strike people turn into dark cut-outs against the flash */
+function abLightSil(){var k=T-lightT;if(k<0||k>.1||INT[loc])return;var a=.85*(1-k/.1);ents.forEach(function(e){if(e.hidden||!e.img)return;var img=e.img,sv=silOf(spr(img));ctx.save();ctx.globalAlpha=a;ctx.translate(Math.round(e.x),Math.round(GY+e.y));if(e.dir<0)ctx.scale(-1,1);ctx.imageSmoothingEnabled=false;ctx.drawImage(sv,-img.ox,-img.oy);ctx.restore();});}
+/* car splash: on a wet street each passing car throws a spray sheet from its wheels toward the pavement; a person it reaches flinches (pokeT -> surprised) and drips for 3 s */
+function abCarSplash(){var w=window.WET||0;if(w<.35)return;(window.TRAFFIC||[]).forEach(function(k){var a=T-k.t,v=k.v||70,d=k.dir||1;if(a<0)return;var x=(d>0?-40:SW+40)+d*a*v;if(x<-30||x>SW+30)return;
+ for(var i=0;i<14;i++){var h=abHash(i*7+Math.floor(T*30)),px=x-d*(6+h*26),py=GY+9-Math.abs(Math.sin(h*9))*(6+h*10)-(i%3);ctx.fillStyle="rgba(200,220,255,"+(.55*w).toFixed(2)+")";ctx.fillRect(Math.round(px),Math.round(py),1,1+(i%2));}
+ ents.forEach(function(e){if(e.hidden)return;var dx=e.x-x;if(Math.abs(dx)<6&&(!e._splT||T-e._splT>4)){e._splT=T;e.pokeT=T;(window.SFXQ=window.SFXQ||[]).push("splash");}});});
+ ents.forEach(function(e){if(e.hidden||!e._splT||T-e._splT>3)return;var hd=abHead(e),f=1-(T-e._splT)/3;for(var i=0;i<4;i++){var q=((T*1.7+i*.27)%1),xx=hd[0]+(i-1.5)*4,yy=hd[1]+6+q*30;ctx.fillStyle="rgba(190,215,255,"+(.7*f*(1-q)).toFixed(2)+")";ctx.fillRect(Math.round(xx),Math.round(yy),1,2);}});}
+/* shutters: window.SHUTTERS=[{t,n,down}] a corrugated shutter rolls down over shop n (0..2) below the awning in 2.5 s, or back up; state holds after */
+function abShutters(){var L=window.SHUTTERS;if(!L||!L.length||loc!=="street")return;[[6,70],[84,66],[158,76]].forEach(function(d,n){var ev=null;L.forEach(function(q){if(q.n===n&&q.t<=T)ev=q;});if(!ev)return;var q=Math.min(1,(T-ev.t)/2.5),p=ev.down?q:1-q;if(p<=0)return;
+ var x=d[0]+2,w=d[1]-4,top=GY-69,h=Math.round(69*p);ctx.fillStyle=night?"#4a5068":"#9aa2b4";ctx.fillRect(x,top,w,h);ctx.fillStyle=night?"#3a4058":"#7f879a";for(var y=top+2;y<top+h;y+=3)ctx.fillRect(x,y,w,1);
+ ctx.fillStyle=night?"#2a2f44":"#5a6072";ctx.fillRect(x,top+h-2,w,2);ctx.fillRect(x+Math.round(w/2)-2,top+h-4,4,2);ctx.fillStyle="rgba(0,0,0,.18)";ctx.fillRect(x,top,2,h);ctx.fillRect(x+w-2,top,2,h);});}
 function abNeon(){if(!night||loc!=="street")return;var defs=[[6,70,96,"FINE PRINT","63,166,107"],[84,66,94,"CAFE","200,55,45"],[158,76,92,"CLOCKS","232,162,0"]];ctx.save();
  defs.forEach(function(d,n){var tw=d[3].length*4+6,sx=d[0]+d[1]/2-tw/2,sy=GY-d[2]+5;var f=neonF(n);
   if(f<.3){ctx.fillStyle="rgba(10,12,24,"+(.5*(1-f)).toFixed(2)+")";ctx.fillRect(sx,sy,tw,9);}

@@ -55,6 +55,7 @@ function Choreo(start){
   // a gust blows the hat off at t (dir +-1); it lands ~62 px downwind; back = when it is on the head again (e.g. after a go + pickclue-style dip). Pass HATS:C.HATS.
   o.HATS=[];o.hatBlow=(id,t,dir=1,back=null)=>{o.gust(t-.15,dir);o.HATS.push({who:id,t,dir,back});return +(X[id]+dir*62).toFixed(1);};
   // car horn at t: everyone not mid-move flinches (STARTLE) and turns toward x for 2.5 s
+  o.SHUTTERS=[];o.shutter=function(n,t,down){o.SHUTTERS.push({n:n,t:t,down:down?1:0});o.EV.push([t,'shutter',1,'ins',0]);return o;};
   o.honk=(t,x=120)=>{EV.push([t,'horn',1,'ins',0]);EV.push([+(t+.05).toFixed(3),'look',0,'ins',x]);return o;};
   // window shopping: walk to window x, browse for dur s (back view), then turn and point at it; returns the end time
   o.windowShop=(id,t,x,dur=3)=>{const ts=+(t+Math.abs(X[id]-x)/40+.5).toFixed(3);o.go(id,t,x);S[id].push([ts,'window',x,DIR[id]]);o.move(id,+(ts+dur).toFixed(3),'point');S[id].push([+(ts+dur+1.4).toFixed(3),'idle',x,DIR[id]]);return +(ts+dur+1.4).toFixed(3);};

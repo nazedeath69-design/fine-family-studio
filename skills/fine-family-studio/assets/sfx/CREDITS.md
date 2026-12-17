@@ -38,3 +38,4 @@ Not bundled (attribution-licensed or large): bell (CC BY 4.0), clash3 (CC BY 3.0
 - horn.wav: earshot make 'short car horn honk' (car_horn/honk), free to use.
 - shopbell.wav: earshot make 'shop door bell jingle' (bell/shop), free to use.
 - bounce.wav: earshot make 'small rubber ball bouncing' (ball/bounce), free to use.
+- shutter.wav: earshot garage_door/open (generated, no licence needed)
