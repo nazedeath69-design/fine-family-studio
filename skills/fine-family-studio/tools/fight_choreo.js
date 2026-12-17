@@ -18,6 +18,10 @@ function Choreo(start){
   o.dash=(id,t,x)=>{X[id]=x;S[id].push([t,'dash',x,DIR[id]]);return o;};
   o.guard=(id,t)=>{S[id].push([t,'guard',X[id],DIR[id]]);return o;};
   o.turn=(id,t)=>{DIR[id]*=-1;S[id].push([t,'guard',X[id],DIR[id]]);return o;};
+  o.sit=(id,t,x)=>{X[id]=x;S[id].push([t,'sit',x,DIR[id]]);return o;};
+  o.PROPS=[];o.prop=(k,x,y=-2)=>{o.PROPS.push({k,x,y});return o;};   // furniture sits on the back row (y -2) so people walk in front of it
+  // walk to a bench seat (seat -11 = left half, +11 = right half) and sit; returns the time seated
+  o.sitOn=(id,t,bx,{seat=-11}={})=>{const sx=bx+seat,ts=+(t+Math.abs(X[id]-sx)/40+.5).toFixed(3);o.go(id,t,sx);o.sit(id,ts,sx);return ts;};
   o.idle=(id,t)=>{S[id].push([t,'idle',X[id],DIR[id]]);return o;};
   o.move=(id,t,m,spd=1)=>{S[id].push([t,'m',m,X[id],DIR[id],spd]);X[id]+=(END[m]||0)*DIR[id];if(FLIP[m])DIR[id]*=-1;return o;};
   o.mood=(id,t,m)=>{MOOD[id].push([t,m]);return o;};

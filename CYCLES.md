@@ -52,3 +52,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 15: social gestures and greetings (wave, handshake, high-five, point, nod, shrug)
 - cycle 16: walk/run start lean and stop settle; dust puffs on run start and stop (all scenes)
 - cycle 17: crowd idle life (glance, chat, point) and group parting for vehicles; demo fight_demo_crowd.js
+- cycle 18: furniture props in staged scenes (C.prop), bench sitting (C.sitOn / row sit), two-seat bench
