@@ -58,3 +58,24 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 21: vehicle skid marks + screech (earshot recipe), generic window.SFXQ sound queue
 - cycle 22: shop door enter/exit (door clip), clue pickup (pickclue move), AWAY windows; fixed props vanishing on weather night change
 - cycle 23: staged-scene shot lists (C.shot), two-shot of named pair, slow push-in, 10 s cut rule check
+
+## Backlog batch 2 (added at cycle 24)
+- [x] footsteps splash on wet ground (rain), dust on dry
+- [ ] wind gusts: newspaper sheet tumbling along the pavement, awnings flutter
+- [ ] shop windows glow at night and spill light onto the pavement
+- [ ] background traffic: cars pass on the road now and then (no sound spam)
+- [ ] birds: a flock crosses the sky; pigeons scatter when someone runs through
+- [ ] bicycle: an NPC cyclist rides by (ring bell)
+- [ ] balloons: balloon seller; one balloon escapes and floats up
+- [ ] mailbox: post a letter interaction
+- [ ] hug and pat-on-back greetings; tip the hat
+- [ ] phone call interaction (phone to ear, talk blips)
+- [ ] coffee: buy at the cafe door, sip while idle
+- [ ] steam from a manhole/grate on cold or night scenes
+- [ ] rainbow after rain clears
+- [ ] heat haze / bright summer light preset
+- [ ] neon sign flicker at night
+- [ ] idle breathing and blink variety per character
+- [ ] low-angle hero shot on a reveal (steady, no tilt)
+- [ ] dog-walker NPC with a small dog
+- cycle 24: footfall splashes on wet ground (ripple + droplets, front layer), dust on dry runs; backlog batch 2 added
