@@ -1,0 +1,114 @@
+# Improvement Log (research-driven cycles; keep appending, newest last)
+
+## Cycle 1: characters (pixel-art look)
+Research: Lospec outlines (outline darker than object and background; selective outlining), color ramps (hue-shift: highlights warmer, shadows cooler/purpler; luminosity first), Innkeep pixel-art tips (contrast, bright face, slight leg bend, angled feet, folds, character-revealing arm poses).
+Applied: highlights shift warm yellow, shadows shift cool violet on every part (more color, less muddy gray). Outline already selective and hue-tinted.
+Fixed: a NaN in walk physics could leave characters legless if a frame had zero time; now guarded.
+Next ideas: chin shadow under heads; fabric fold zones on coats; arm poses per personality; hand shapes.
+
+## Cycle 2: environment
+Research: pixel-art backgrounds, sky banding, wet-ground reflections, depth by haze and shadow.
+Applied: sky is an 8-step gradient with dithered band edges (no hard split); rain scenes mirror characters on the wet ground (20% opacity); earlier: haze layer, building shadows, window and lamp glow, pavement detail.
+Next ideas: puddle ripples, steam from drains, flickering signs at night, passing clouds with shadows, seasonal variants.
+
+## Cycle 3: scene progression
+Research: PremiumBeat pacing (match cut frequency to intent; emotional scenes get long shots and few cuts; plan pace early); LongStories (hook in 15-30 s; Freytag five acts mapped to timestamps; scene breaks on location change or rising stakes; sparing pattern interrupts; keep intentional pauses; chapters); Videomaker short films (hook early, start in medias res, show rather than tell, character dilemma first).
+Applied: scene slug captions ("EARLIER THAT DAY", "THAT NIGHT"...) that fade in/out for 3.5 s at each scene start; per-scene color grade (a color script: cool for night and dread, warm for memory, red for confrontation).
+Rules for scripts: map Freytag acts to timestamps before writing (cold open 0-5%, exposition 5-20%, rising conflict 20-60%, crisis 60-85%, resolution 85-100%); pace is set by scene length, music tempo, character motion and silence, NOT by camera cuts or shake (director's rule); every scene change has a slug caption and a grade.
+Next ideas: chapter markers in the description, recurring visual motif per act, a quiet beat before each climax.
+
+Sources: https://lospec.com/articles/pixel-art-outlines-part-2-using-color ; https://lpc.opengameart.org/node/20643 ; https://www.moddb.com/games/innkeep/tutorials/eight-ways-to-improve-your-pixel-art-characters ; https://www.premiumbeat.com/blog/5-film-pacing-secrets/ ; https://longstories.ai/blog/long-form-video-storytelling-guide ; https://www.videomaker.com/videonews/2015/01/5-tips-for-engaging-short-films/
+
+## Cycle 5: facial expressions
+Research: simple eye shapes with brows and mouth carrying emotion (Playgama); don't mirror the face, balance whites vs lids (CG Channel); shade instead of outlining under eyes, check at actual size (Moddb).
+Applied: one accent effect per face (removed steam from nosebleed/shy/rage, extra blush from pout/heart/nervous, sweat from panic/shock, aura from evil, sparkles from bigbrain); sparkles 4->2, sweat2 3->2, steam 3->2, shockLines 7->5 rays, gloom bars 6->4 and kept above the eyes; the "sharp" brow trait no longer overrides Joy, Love, Sad, Shock and Tired faces (Dot and Tock looked angry while crying or sparkling).
+Verified headless (smoke 0 errors, Dot and Inspector contact sheets).
+Next ideas: chin shadow, fabric folds, hand shapes per personality, puddle ripples, flickering signs, cloud shadows, quiet beat before climax, chapter markers.
+
+## Cycle 6: puddle ripples
+Applied: 7 expanding ground ripples (thin 1 px rings, fading) on street and harbor in rain. Smoke 0 errors.
+Next: flickering signs, cloud shadows, chin shadow, coat folds, hand shapes, quiet beat before climax, chapter markers.
+
+## Cycle 7: quiet beat before the climax
+Applied: in "The Last Bell" the vignette darkens by +.3 over 30.5-34 s (the hush before the confrontation breaks), released at the scene cut. Smoke 0 errors.
+Skipped: flickering signs and cloud shadows (baked into the static background, would need a layered background; logged as a bigger task).
+Next: chin shadow, coat folds, hand shapes, chapter markers, layered background.
+
+## Cycle 8: chin shadow
+Applied: a darker skin band (20% darker, no outline) on the top of the neck so the head sits on the body with a soft chin shadow. Smoke 0 errors; face crops show no artifacts.
+Next: coat folds, hand shapes per personality, chapter markers, layered background (signs, cloud shadows).
+
+## Cycle 9: living background
+Applied: night street lamps now flicker (the unused flicker value drives dimming) with a slow glow pulse; daytime street gets a drifting cloud shadow across buildings and ground. Smoke 0 errors.
+Next: acting beats (glance before speaking, pause after bad news), coat folds, hand shapes, chapter markers, crowd rows, sound design.
+
+## Cycle 10: live-browser check
+Ran the page in real Chromium (1280x720): 60 fps while the Last Bell sequence plays, the Fullscreen / TV button enters fullscreen, 0 console errors.
+Decided against automatic gaze shifts toward other characters: the director asked for eyes that do not move or bounce, so eyelines stay a camera and staging job.
+Acting-beat guidance (for scripts): glance, then speak; hold a beat after bad news; breathe before a line. Needs the director's animation skills to implement as motion clips.
+Next: coat folds, hand shapes, chapter markers, crowd rows, sound design, layered background for signs. Waiting on voice and animation skills.
+
+## Cycle 11: coat creases
+Applied: two waist creases on long coats, cardigans, vests and whites (side view draws one), on top of the existing hem and chest folds. Smoke 0 errors; day street render checked.
+Next: hand shapes per personality, chapter markers, crowd rows, sound design, sign layer.
+
+## Cycle 12: idle hands per personality
+Applied: an optional `hand` field on a character spec sets the resting hand shape (Brick and Warden Tock: fist, Pip: open); everyone else stays relaxed. Scripted gestures (point, fist, open) still override it. Smoke 0 errors; Last Bell frame checked, captions and framing fine.
+Next: chapter markers, crowd rows, sound design, sign layer. Waiting on voice and animation skills.
+
+## Cycle 13: America expansion
+Applied: 12 new American places (kitchen, living room, bedroom, diner, classroom, supermarket, park, suburb, gas station, office, garage, subway), all with day and night, pre-furnished through LOCLAY. 25 new carried items (mug, lamp, toaster, kettle, remote, keys, pizza, soda, burger, hammer, wrench, clock, laptop, backpack, helmet, flashlight, bat, trophy, cake, pan, microwave, blender, football, radio, grocery bag, donut). 36 floor props (fridge, stove, counter, washer, TV, sofa, armchair, chair, table, coffee table, bed, bookshelf, desk, floor lamp, plant, trash can, mailbox, hydrant, bench, vending machine, shopping cart, lockers, water cooler, piano, dresser, bike, hoop, gas pump, taxi, booth, jukebox, copier, tool chest, school desk, register). Place buttons and a Furniture row in the page. To add more: regI() in the props block, LOCB and LOCLAY for places.
+Note: the font has no digits, so signs use letters only.
+
+## Cycle 14: true scale and interaction
+Rescaled all 35 props to real size against a 52 px person (lineup checked), set per-item draw scales (ISC), and made everything usable: 13 interaction types across the props (see world-props.md). Fixed a stuck case at the screen edge (plant) with a clamp on the stand position. Tests: prop_audit over all 35 props, hoop arc, car return, UI buttons and canvas click.
+
+## Cycle 15: more places
+Added bathroom, library, hospital, airport and bank with day and night, 5 new interactive fixtures and the suitcase. Audit: all 5 finish, nobody stays hidden. Smoke 0 errors. Wrong-sized sign hidden behind the vending machine at the airport fixed.
+Next: school bus, restaurant kitchen, hotel lobby, farm, beach, cinema; more small items; sound design; voices.
+
+## Cycle 16: depth, realism, turning wheels
+Director feedback: flat, no depth, wheels do not move. Applied: silhouette cast shadows, wall shadows, glossy-floor reflections, room depth pass, spinning wheels with tread, pedals, bounce and dust. Verified: rooms rendered, wheel angle changes frame to frame, 60 fps, interactions still finish, smoke 0 errors.
+Next ideas: window light shafts at night lamps, per-character wheel legs on the bike, water and mirror reflections in the bathroom, door and drawer animations, more places.
+
+## Cycle 17: night lighting
+Applied: night rooms get a cool dark base, three warm ceiling light pools (screen blend) with floor spill, floor lamps lit by default at night with a soft radial glow on wall and floor, and a warm grade over night interiors in sequences. Smoke 0 errors; night kitchen, living room, library and hospital rendered.
+Next: rider legs pedaling on the bike, door and drawer animations, bathroom mirror and water reflections, shadows tinted by room light colour, more places.
+
+## Cycle 18: how clothes interact
+Checked idle, sit, cheer and storm for coat, dress, cardigan and chef whites. Found: one slow sway only, hems hung straight when seated, no reaction to jumping, raised arms or wind. Applied: spring cloth with overshoot, vertical lag, sit splay, arm lift, outdoor wind. Verified in renders; smoke 0 errors.
+Next: hat and hood lag on jumps, scarf and tie flutter, sleeves bunching at the elbow, hair sway, bike rider legs.
+
+## Cycle 19 - hats, hair, scarf (V41)
+- Hats ride the head with a lag offset (HLX/HLY in HP): hop velocity (P.cy) drops the hat on jumps, cloth sway shifts it sideways. Reset before the cane/baton.
+- Bun sways with cloth spring and drops slightly on jumps. Scarf tail is now two segments with wind flutter.
+- Still open: hood lag, tie flutter, sleeve bunching, rider legs.
+
+## Cycle 20 - scene light, glow, pedaling, hood (V42)
+- sceneLight(): characters take the place's light (night street cool blue, night rooms warm lamp, storm grey, diner/garage warm, hospital/office cool). Mood tints still win.
+- Soft glow pass in compose (quarter-size blur, screen blend; .3 at night, .06 by day). "Glow" button toggles (window.BLOOM).
+- Bike ride: I.pedal drives feet in a crank circle. Hood lags like hats.
+
+## Cycle: motion and swing (skills: action-choreography-reference, 2d-character-rig-animation, secondary-action-mastery)
+- Problem: swords stayed upright and slid; there was no wind-up, arc or follow-through; talkers stood still.
+- Added to the page: weapon angle spring and smear, strikeP/blockP, talk gestures, idle breathing and weight shift, a bigger walk swing, crisper arrivals, run exits.
+- Test fixes: Pip runs off; Dot lands before her line; Brick and Dot no longer share a spot at night; the short's limiter is set to 0.56 so AAC can't clip.
+
+## Cycle: character rendering (references: Lospec, Pixnote, itch.io sel-out, ModDB; skills: pixel-art, pixel-art-professional)
+- Problem: edge-only (pillow-like) shading, so big areas looked flat; weak hue shift; dark characters vanished at night; weapons were smoothed at 0.75 scale and rotated with interpolation (two pixel sizes, blur).
+- Applied: form-shadow band, stronger hue-shifted ramps, night rim light, weapons redrawn at native size, rotation snapped to 16 steps with nearest-neighbour.
+
+## Cycle: finish not-done (watch/listen review + character polish)
+- Found: in-scene quick zooms on focus change, camera chasing exits, lightning over lines, clash SFX 0.2–0.26 s off strike contact, bed masking quiet lines.
+- Applied: master angle per scene with slow easing, `_leave` excluded, lightning waits for silence, strikes retimed, voice bus with ducking. Eyes, hair sheen, Inspector's hat and Gramps's palette polished.
+- Tested: camera audit 0 errors (edgeClip 5%), stage audit 0, over-4 0, speaker off-screen 0, voice/bed ≥ 6.9 dB every line, test -14.5 LUFS / -1.3 dBTP, short -14.2 LUFS / -1.3 dBTP.
+- Next: proportion and outfit variants per character (needs director sign-off on the designs).
+
+## Cycle: faces + essential moveset
+- References: chibi face guides (eyes carry the emotion, joy = closed arcs, worry = brows raised in the middle); pixel animation frame counts (run 6–8, attack 4–9 with a brief hit frame, jump = crouch/rise/apex/fall/land); combat-design frame data and hit-stop tiers (read, not installed: mostly game-input systems).
+- Applied: mood eye shapes, rounded eyes, mouth placement, cheeks; key-pose move library (15 moves plus a 4-direction walk and run), shoulder-relative hand targets, a hit-frame limb stretch, smear trails, feet that follow a jump.
+- Found and fixed: in 3/4 view the near arm cannot reach past the body (strikes moved to side view); fixed-pixel hand targets were out of reach for small characters (now in arm lengths); jump stretched the legs (feet now rise with the hop).
+- Next: fall and get up (body rotation), blocks without a weapon, director feedback.
+- Added block, fall, get up, climb (with a ladder prop) and victory. These needed a whole-body rotation (22.5° steps, re-grounded) and an arm-in-front-of-head option. Fixed: mood fields became NaN when only one key set them.
+- Added carry (with a drawn box), push and pull (with a crate prop), crawl and sit (bench). Fixed: hRel was blended into NaN when only one key set it.
+- Cycle: master prompt updated with the 1v1 fight rules (contact solver, hit-weight table, impact audio).

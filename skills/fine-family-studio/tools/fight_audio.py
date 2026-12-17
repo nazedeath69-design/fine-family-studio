@@ -1,0 +1,40 @@
+import json,subprocess,numpy as np
+SR=48000
+def load(f):
+    r=subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
+    a=np.frombuffer(r,np.float32).copy();return a/(np.abs(a).max()+1e-9)
+S={k:load(f) for k,f in dict(wh='sfx/whoosh.mp3',b1='sfx2/bodyhit1.mp3',b2='sfx2/bodyhit2.mp3',fall='sfx2/bodyfall.mp3',boom='sfx/boom.mp3').items()}
+ev=json.load(open('fight_events.json'));N=int(ev['frames']/30*SR)+SR;mix=np.zeros(N,np.float32)
+def put(a,t,g,rate=1.0,cut=None):
+    if rate!=1.0:a=np.interp(np.arange(0,len(a),rate),np.arange(len(a)),a).astype(np.float32)
+    if cut:a=a[:int(cut*SR)]*np.minimum(1,np.linspace(4,0,int(min(cut,len(a)/SR)*SR))[:len(a[:int(cut*SR)])])
+    i=int(t*SR);n=min(len(a),N-i);mix[i:i+n]+=a[:n]*g
+pr={'punch':1.25,'cross':1.15,'uppercut':1.05,'haymaker':.85,'kick':1.0,'highkick':.95,'spinkick':.9,'swing':.8}
+k=0;duck=[]
+for e in ev['log']:
+    t,kd,g,who=e['t'],e['k'],e['g'],e['who'];k+=1
+    if kd=='swish':put(S['wh'],t,.35,pr.get(g,1),.45)
+    elif kd=='hit':
+        put(S['b1' if k%2 else 'b2'],t,.6+.15*g,1.05-.1*g)       # pitched down = bigger body
+        put(S['b2' if k%2 else 'b1'],t+.004,.35*g,.7)              # low layer
+        n=int((.22+.12*g)*SR);x=np.arange(n)/SR                    # sub thump: 110->38 Hz drop
+        th=np.sin(2*np.pi*np.cumsum(38+72*np.exp(-x*18))/SR)*np.exp(-x*(9-1.5*g))*(.45+.2*g)
+        put(th.astype(np.float32),t,1.0)
+        if g>=2:put(S['boom'],t,.25+.2*(g-2),1.15-.1*g,.9+.4*(g-2))
+        duck.append((t-(.06 if g>=3 else 0),t+e.get('fz',0)+.12))   # music drops out through the hit-stop
+    elif kd=='block':put(S['b2'],t,.35,1.5,.3)
+    elif kd=='whiff':put(S['wh'],t-.05,.2,1.3,.3)
+    elif kd=='fall':put(S['fall'],t,.8,1.0,1.4)
+# light percussion bed: low kick on beats at 120bpm + hat, ducked under hits
+tt=np.arange(N)/SR;bed=np.zeros(N,np.float32)
+for b in np.arange(1.8,27.5,.5):
+    i=int(b*SR);n=int(.18*SR);x=np.arange(n)/SR
+    bed[i:i+n]+=np.sin(2*np.pi*(55+60*np.exp(-x*30))*x)*np.exp(-x*18)*.5
+    j=int((b+.25)*SR);h=np.random.default_rng(int(b*10)).standard_normal(int(.04*SR))*np.exp(-np.arange(int(.04*SR))/SR*90)*.08;bed[j:j+len(h)]+=h
+fs=int((ev['frames']/30-2.4)*SR);bed[fs:]*=np.linspace(1,0,N-fs)
+env=np.ones(N,np.float32)
+for a,b in duck:
+    i,j=int(a*SR),int(b*SR);env[i:j]=0.08;r=int(.15*SR);env[j:j+r]=np.minimum(env[j:j+r],np.linspace(.08,1,len(env[j:j+r])))
+mix+=bed*.6*env
+pk=np.abs(mix).max();mix=mix/pk*0.89
+mix.astype(np.float32).tofile('fight.f32')

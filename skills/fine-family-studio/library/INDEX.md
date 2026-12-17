@@ -1,0 +1,178 @@
+# Asset Library Index (generated; edit catalog.json, then run: python3 tools/library.py index)
+
+
+## Building
+
+| Name | Type | Status | Tags | Characteristics |
+|---|---|---|---|---|
+| Clock Tower (Last Bell) | building/landmark | built | time, bell, villain-lair, climax | Tall stone tower, giant clock face, bell. Midnight deadline. Used for Tock storyline. |
+| Fine Family House | building/home | planned | home, family, door | Home base for family scenes. |
+| Lighthouse | building/landmark | planned | harbor, beam | Beam is drawn in the harbor night scene; tower sprite not yet separate. |
+
+## Character
+
+| Name | Type | Status | Tags | Characteristics |
+|---|---|---|---|---|
+| Brick | character/main | built | friend, mesomorph, tank | Tall, V-taper (vt .7, s 1.1). Yellow hard hat, orange vest. Strong, gentle, protector. |
+| Chef | character/npc | built | food, endomorph | Round, strong (fat .75, mus .45, s .96). |
+| Clerk | character/npc | built | office, ectomorph | Thin (th .3). |
+| Dot | character/main | built | friend, ecto-meso | Hooded, light V-taper (vt .6). Dark skin, amber eyes. Loyal, witty. |
+| Gramps Otto | character/main | built | family, elder, ectomorph | Thin, slightly short (th .35, s .95). White hair and mustache, flat cap. Wise, gravelly. |
+| Guard | character/npc | built | security, mesomorph | Tall, V-taper (vt .6, s 1.07). |
+| Inspector Fine | character/main | built | hero, mesomorph, sleeper-build, detective | Black bowler hat, red bow tie, monocle. Hidden lean muscular build under clothes, tall (s 1.05). Calm, precise, quietly strong. |
+| Mayor | character/npc | built | authority, endomorph | Largest build (fat 1, mus .25, s .97). |
+| Mina | character/main | built | family, ectomorph | Slim, slightly short (th .12, s .94). Sharp, quick, protective of Pip. |
+| Pilot | character/npc | built | aviation | Slim (th .1, s 1.03). |
+| Pip | character/main | built | family, child, ectomorph | Smallest, thin. Beanie with propeller. Curious, child voice. |
+| Sailor | character/npc | built | harbor, endo-meso | Stocky, strong (fat .35, mus .65). |
+| Student | character/npc | built | school, ectomorph | Slim (th .15). |
+| Tourist | character/npc | built | comedy, endo-meso | Soft and sturdy (fat .5, mus .35). |
+| Warden Tock | character/villain | built | time, clock, menace, mesomorph | Tall (s 1.14), very strong (mus .9), violet-grey skin, red eyes, dark coat, top hat. Cold, patient, speaks in clock puns. |
+
+## Daily-Item
+
+| Name | Type | Status | Tags | Characteristics |
+|---|---|---|---|---|
+| Ball | daily-item | built | play |  |
+| Book | daily-item | built | reading |  |
+| Coffee | daily-item | built | drink, hand-held | White cup, brown coffee, handle. |
+| Flower | daily-item | built | gift, nature |  |
+| Paper | daily-item | built | document, hand-held | Printed sheet with chart block. |
+| Phone | daily-item | built | tech, hand-held | Dark phone, blue screen. |
+| Sandwich | daily-item | built | food |  |
+| Umbrella | daily-item | built | weather, rain, open/closed | Red umbrella, open and closed forms. |
+
+## Effect
+
+| Name | Type | Status | Tags | Characteristics |
+|---|---|---|---|---|
+| Mood tints | effect/mood | built | neutral, happy, sad, angry, scared, embarrassed, sleepy, love, sick, surprised, confused, excited | Body tint per mood. |
+| Weather and effects set | effect | built | rain, storm, snow, fog, leaves, fireflies, campfire, smoke, birds, sun rays | Built-in toggles. Flash, shockwave and hit-stop are used in test-run sequences. |
+
+## Environment
+
+| Name | Type | Status | Tags | Characteristics |
+|---|---|---|---|---|
+| Briefing Room | environment/indoor | built | office, meeting | Indoor meeting space. |
+| Harbor | environment/outdoor | built | water, boats, day, night, lighthouse-beam | Animated water glints, gulls, night lighthouse beam. |
+| Street | environment/outdoor | built | city, day, night | Day with clouds, night with stars and moon. |
+| Street depth and lighting | environment/look | built | haze, shadows, glow, cracks | Far haze layer, building cast shadows, night window and lamp glow, pavement joints, cracks, drains. |
+
+## Environments
+
+| Name | Type | Status | Tags | Characteristics |
+|---|---|---|---|---|
+| Airport | environments/america | built | place, american, day-night | Pre-furnished via LOCLAY, day and night. |
+| Bank | environments/america | built | place, american, day-night | Pre-furnished via LOCLAY, day and night. |
+| Bathroom | environments/america | built | place, american, day-night | Pre-furnished via LOCLAY, day and night. |
+| Bedroom | environments/america | built | place, american, day-night | Pre-furnished via LOCLAY, day and night. |
+| Classroom | environments/america | built | place, american, day-night | Pre-furnished via LOCLAY, day and night. |
+| Diner | environments/america | built | place, american, day-night | Pre-furnished via LOCLAY, day and night. |
+| Garage | environments/america | built | place, american, day-night | Pre-furnished via LOCLAY, day and night. |
+| Gas station | environments/america | built | place, american, day-night | Pre-furnished via LOCLAY, day and night. |
+| Hospital | environments/america | built | place, american, day-night | Pre-furnished via LOCLAY, day and night. |
+| Kitchen | environments/america | built | place, american, day-night | Pre-furnished via LOCLAY, day and night. |
+| Library | environments/america | built | place, american, day-night | Pre-furnished via LOCLAY, day and night. |
+| Living room | environments/america | built | place, american, day-night | Pre-furnished via LOCLAY, day and night. |
+| Office | environments/america | built | place, american, day-night | Pre-furnished via LOCLAY, day and night. |
+| Park | environments/america | built | place, american, day-night | Pre-furnished via LOCLAY, day and night. |
+| Suburb | environments/america | built | place, american, day-night | Pre-furnished via LOCLAY, day and night. |
+| Subway | environments/america | built | place, american, day-night | Pre-furnished via LOCLAY, day and night. |
+| Supermarket | environments/america | built | place, american, day-night | Pre-furnished via LOCLAY, day and night. |
+
+## Items
+
+| Name | Type | Status | Tags | Characteristics |
+|---|---|---|---|---|
+| backpack | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+| bat | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+| blender | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+| burger | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+| cake | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+| clock | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+| donut | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+| flashlight | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+| football | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+| grocerybag | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+| hammer | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+| helmet | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+| kettle | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+| keys | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+| lamp | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+| laptop | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+| microwave | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+| mug | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+| pan | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+| pizza | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+| radio | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+| remote | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+| soda | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+| suitcase | items/daily | built | item, held, travel | Carried item; loose items in a place layout use a fourth value of 1. |
+| toaster | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+| trophy | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+| wrench | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+
+## Props
+
+| Name | Type | Status | Tags | Characteristics |
+|---|---|---|---|---|
+| armchair | props/furniture | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| atm | props/street-items | built | prop, floor, static, american | Placed on the floor, never carried; interactive (see PROPACT). |
+| bathtub | props/bathroom | built | prop, floor, static, american | Placed on the floor, never carried; interactive (see PROPACT). |
+| bed | props/furniture | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| bench | props/street-items | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| bike | props/vehicles | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| bookshelf | props/furniture | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| booth | props/furniture | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| car | props/vehicles | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| cart | props/street-items | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| chair | props/furniture | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| coffeetable | props/furniture | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| cooler | props/appliances | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| copier | props/appliances | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| counter | props/furniture | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| desk | props/furniture | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| dresser | props/furniture | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| floorlamp | props/furniture | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| fridge | props/appliances | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| hoop | props/street-items | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| hydrant | props/street-items | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| jukebox | props/appliances | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| lockers | props/furniture | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| mailbox | props/street-items | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| piano | props/furniture | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| plant | props/furniture | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| pump | props/appliances | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| register | props/appliances | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| schooldesk | props/furniture | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| sink | props/bathroom | built | prop, floor, static, american | Placed on the floor, never carried; interactive (see PROPACT). |
+| sofa | props/furniture | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| stove | props/appliances | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| table | props/furniture | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| toilet | props/bathroom | built | prop, floor, static, american | Placed on the floor, never carried; interactive (see PROPACT). |
+| toolchest | props/furniture | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| trashcan | props/street-items | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| tv | props/appliances | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| vending | props/appliances | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| washer | props/appliances | built | prop, floor, static, american | Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY. |
+| wheelchair | props/hospital | built | prop, floor, static, american | Placed on the floor, never carried; interactive (see PROPACT). |
+
+## Shield
+
+| Name | Type | Status | Tags | Characteristics |
+|---|---|---|---|---|
+| Brick's Shield | shield | built | defense, tank | Round blue shield with gold boss and bar. Absorbs big hits, shown with impact flash. |
+
+## Systems
+
+| Name | Type | Status | Tags | Characteristics |
+|---|---|---|---|---|
+| World props and interactions guide | systems/props | built | props, interaction, scale | Scale rule, how to add props/places/interactions, list of interactions. See references/world-props.md. |
+
+## Weapon
+
+| Name | Type | Status | Tags | Characteristics |
+|---|---|---|---|---|
+| (slot) Add weapons here | weapon/ranged | planned |  | Bows, hammers, staffs, etc. as the story needs. |
+| Inspector's Sword | weapon/melee | built | hero, steel, one-hand | Slim silver blade, gold crossguard. Elegant, precise. Pairs with Inspector Fine. |
+| Tock Blade | weapon/melee | built | villain, dark, two-hand | Long dark-violet blade with glowing red core line. Intimidating, heavy swings. |

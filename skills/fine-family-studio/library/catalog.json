@@ -1,0 +1,1612 @@
+{
+ "_readme": "Asset library. status: built = exists in assets/fine_family_pixel.html; testrun = exists only in tools/inject.js (port to page before reuse); planned = idea, must be built. Add every new asset here the moment it is created.",
+ "assets": [
+  {
+   "id": "char-ins",
+   "name": "Inspector Fine",
+   "category": "character/main",
+   "tags": [
+    "hero",
+    "mesomorph",
+    "sleeper-build",
+    "detective"
+   ],
+   "traits": "Black bowler hat, red bow tie, monocle. Hidden lean muscular build under clothes, tall (s 1.05). Calm, precise, quietly strong.",
+   "status": "built",
+   "where": "SPECS.ins"
+  },
+  {
+   "id": "char-min",
+   "name": "Mina",
+   "category": "character/main",
+   "tags": [
+    "family",
+    "ectomorph"
+   ],
+   "traits": "Slim, slightly short (th .12, s .94). Sharp, quick, protective of Pip.",
+   "status": "built",
+   "where": "SPECS.min"
+  },
+  {
+   "id": "char-pip",
+   "name": "Pip",
+   "category": "character/main",
+   "tags": [
+    "family",
+    "child",
+    "ectomorph"
+   ],
+   "traits": "Smallest, thin. Beanie with propeller. Curious, child voice.",
+   "status": "built",
+   "where": "SPECS.pip"
+  },
+  {
+   "id": "char-gra",
+   "name": "Gramps Otto",
+   "category": "character/main",
+   "tags": [
+    "family",
+    "elder",
+    "ectomorph"
+   ],
+   "traits": "Thin, slightly short (th .35, s .95). White hair and mustache, flat cap. Wise, gravelly.",
+   "status": "built",
+   "where": "SPECS.gra"
+  },
+  {
+   "id": "char-dot",
+   "name": "Dot",
+   "category": "character/main",
+   "tags": [
+    "friend",
+    "ecto-meso"
+   ],
+   "traits": "Hooded, light V-taper (vt .6). Dark skin, amber eyes. Loyal, witty.",
+   "status": "built",
+   "where": "SPECS.dot"
+  },
+  {
+   "id": "char-bri",
+   "name": "Brick",
+   "category": "character/main",
+   "tags": [
+    "friend",
+    "mesomorph",
+    "tank"
+   ],
+   "traits": "Tall, V-taper (vt .7, s 1.1). Yellow hard hat, orange vest. Strong, gentle, protector.",
+   "status": "built",
+   "where": "SPECS.bri"
+  },
+  {
+   "id": "npc-pil",
+   "name": "Pilot",
+   "category": "character/npc",
+   "tags": [
+    "aviation"
+   ],
+   "traits": "Slim (th .1, s 1.03).",
+   "status": "built",
+   "where": "SPECS.pil"
+  },
+  {
+   "id": "npc-sai",
+   "name": "Sailor",
+   "category": "character/npc",
+   "tags": [
+    "harbor",
+    "endo-meso"
+   ],
+   "traits": "Stocky, strong (fat .35, mus .65).",
+   "status": "built",
+   "where": "SPECS.sai"
+  },
+  {
+   "id": "npc-cle",
+   "name": "Clerk",
+   "category": "character/npc",
+   "tags": [
+    "office",
+    "ectomorph"
+   ],
+   "traits": "Thin (th .3).",
+   "status": "built",
+   "where": "SPECS.cle"
+  },
+  {
+   "id": "npc-che",
+   "name": "Chef",
+   "category": "character/npc",
+   "tags": [
+    "food",
+    "endomorph"
+   ],
+   "traits": "Round, strong (fat .75, mus .45, s .96).",
+   "status": "built",
+   "where": "SPECS.che"
+  },
+  {
+   "id": "npc-gua",
+   "name": "Guard",
+   "category": "character/npc",
+   "tags": [
+    "security",
+    "mesomorph"
+   ],
+   "traits": "Tall, V-taper (vt .6, s 1.07).",
+   "status": "built",
+   "where": "SPECS.gua"
+  },
+  {
+   "id": "npc-stu",
+   "name": "Student",
+   "category": "character/npc",
+   "tags": [
+    "school",
+    "ectomorph"
+   ],
+   "traits": "Slim (th .15).",
+   "status": "built",
+   "where": "SPECS.stu"
+  },
+  {
+   "id": "npc-may",
+   "name": "Mayor",
+   "category": "character/npc",
+   "tags": [
+    "authority",
+    "endomorph"
+   ],
+   "traits": "Largest build (fat 1, mus .25, s .97).",
+   "status": "built",
+   "where": "SPECS.may"
+  },
+  {
+   "id": "npc-tou",
+   "name": "Tourist",
+   "category": "character/npc",
+   "tags": [
+    "comedy",
+    "endo-meso"
+   ],
+   "traits": "Soft and sturdy (fat .5, mus .35).",
+   "status": "built",
+   "where": "SPECS.tou"
+  },
+  {
+   "id": "vil-tock",
+   "name": "Warden Tock",
+   "category": "character/villain",
+   "tags": [
+    "time",
+    "clock",
+    "menace",
+    "mesomorph"
+   ],
+   "traits": "Tall (s 1.14), very strong (mus .9), violet-grey skin, red eyes, dark coat, top hat. Cold, patient, speaks in clock puns.",
+   "status": "built",
+   "where": "page (ported from test run) SPECS.vil"
+  },
+  {
+   "id": "wpn-sword",
+   "name": "Inspector's Sword",
+   "category": "weapon/melee",
+   "tags": [
+    "hero",
+    "steel",
+    "one-hand"
+   ],
+   "traits": "Slim silver blade, gold crossguard. Elegant, precise. Pairs with Inspector Fine.",
+   "status": "built",
+   "where": "page (ported from test run) item sword"
+  },
+  {
+   "id": "wpn-blade",
+   "name": "Tock Blade",
+   "category": "weapon/melee",
+   "tags": [
+    "villain",
+    "dark",
+    "two-hand"
+   ],
+   "traits": "Long dark-violet blade with glowing red core line. Intimidating, heavy swings.",
+   "status": "built",
+   "where": "page (ported from test run) item blade"
+  },
+  {
+   "id": "shd-round",
+   "name": "Brick's Shield",
+   "category": "shield",
+   "tags": [
+    "defense",
+    "tank"
+   ],
+   "traits": "Round blue shield with gold boss and bar. Absorbs big hits, shown with impact flash.",
+   "status": "built",
+   "where": "page (ported from test run) item shield"
+  },
+  {
+   "id": "itm-coffee",
+   "name": "Coffee",
+   "category": "daily-item",
+   "tags": [
+    "drink",
+    "hand-held"
+   ],
+   "traits": "White cup, brown coffee, handle.",
+   "status": "built",
+   "where": "page item coffee"
+  },
+  {
+   "id": "itm-paper",
+   "name": "Paper",
+   "category": "daily-item",
+   "tags": [
+    "document",
+    "hand-held"
+   ],
+   "traits": "Printed sheet with chart block.",
+   "status": "built",
+   "where": "page item paper"
+  },
+  {
+   "id": "itm-phone",
+   "name": "Phone",
+   "category": "daily-item",
+   "tags": [
+    "tech",
+    "hand-held"
+   ],
+   "traits": "Dark phone, blue screen.",
+   "status": "built",
+   "where": "page item phone"
+  },
+  {
+   "id": "itm-umbrella",
+   "name": "Umbrella",
+   "category": "daily-item",
+   "tags": [
+    "weather",
+    "rain",
+    "open/closed"
+   ],
+   "traits": "Red umbrella, open and closed forms.",
+   "status": "built",
+   "where": "page item umbrella"
+  },
+  {
+   "id": "itm-ball",
+   "name": "Ball",
+   "category": "daily-item",
+   "tags": [
+    "play"
+   ],
+   "traits": "",
+   "status": "built",
+   "where": "page item ball"
+  },
+  {
+   "id": "itm-flower",
+   "name": "Flower",
+   "category": "daily-item",
+   "tags": [
+    "gift",
+    "nature"
+   ],
+   "traits": "",
+   "status": "built",
+   "where": "page item flower"
+  },
+  {
+   "id": "itm-sandwich",
+   "name": "Sandwich",
+   "category": "daily-item",
+   "tags": [
+    "food"
+   ],
+   "traits": "",
+   "status": "built",
+   "where": "page item sandwich"
+  },
+  {
+   "id": "itm-book",
+   "name": "Book",
+   "category": "daily-item",
+   "tags": [
+    "reading"
+   ],
+   "traits": "",
+   "status": "built",
+   "where": "page item book"
+  },
+  {
+   "id": "env-street",
+   "name": "Street",
+   "category": "environment/outdoor",
+   "tags": [
+    "city",
+    "day",
+    "night"
+   ],
+   "traits": "Day with clouds, night with stars and moon.",
+   "status": "built",
+   "where": "animBG loc street"
+  },
+  {
+   "id": "env-harbor",
+   "name": "Harbor",
+   "category": "environment/outdoor",
+   "tags": [
+    "water",
+    "boats",
+    "day",
+    "night",
+    "lighthouse-beam"
+   ],
+   "traits": "Animated water glints, gulls, night lighthouse beam.",
+   "status": "built",
+   "where": "animBG loc harbor"
+  },
+  {
+   "id": "env-brief",
+   "name": "Briefing Room",
+   "category": "environment/indoor",
+   "tags": [
+    "office",
+    "meeting"
+   ],
+   "traits": "Indoor meeting space.",
+   "status": "built",
+   "where": "page location briefing"
+  },
+  {
+   "id": "bld-clocktower",
+   "name": "Clock Tower (Last Bell)",
+   "category": "building/landmark",
+   "tags": [
+    "time",
+    "bell",
+    "villain-lair",
+    "climax"
+   ],
+   "traits": "Tall stone tower, giant clock face, bell. Midnight deadline. Used for Tock storyline.",
+   "status": "built",
+   "where": "page (ported from test run) Last Bell sequence"
+  },
+  {
+   "id": "bld-lighthouse",
+   "name": "Lighthouse",
+   "category": "building/landmark",
+   "tags": [
+    "harbor",
+    "beam"
+   ],
+   "traits": "Beam is drawn in the harbor night scene; tower sprite not yet separate.",
+   "status": "planned",
+   "where": ""
+  },
+  {
+   "id": "bld-house",
+   "name": "Fine Family House",
+   "category": "building/home",
+   "tags": [
+    "home",
+    "family",
+    "door"
+   ],
+   "traits": "Home base for family scenes.",
+   "status": "planned",
+   "where": ""
+  },
+  {
+   "id": "wpn-future",
+   "name": "(slot) Add weapons here",
+   "category": "weapon/ranged",
+   "tags": [],
+   "traits": "Bows, hammers, staffs, etc. as the story needs.",
+   "status": "planned",
+   "where": ""
+  },
+  {
+   "id": "fx-set",
+   "name": "Weather and effects set",
+   "category": "effect",
+   "tags": [
+    "rain",
+    "storm",
+    "snow",
+    "fog",
+    "leaves",
+    "fireflies",
+    "campfire",
+    "smoke",
+    "birds",
+    "sun rays"
+   ],
+   "traits": "Built-in toggles. Flash, shockwave and hit-stop are used in test-run sequences.",
+   "status": "built",
+   "where": "FXS"
+  },
+  {
+   "id": "mood-set",
+   "name": "Mood tints",
+   "category": "effect/mood",
+   "tags": [
+    "neutral",
+    "happy",
+    "sad",
+    "angry",
+    "scared",
+    "embarrassed",
+    "sleepy",
+    "love",
+    "sick",
+    "surprised",
+    "confused",
+    "excited"
+   ],
+   "traits": "Body tint per mood.",
+   "status": "built",
+   "where": "TINT"
+  },
+  {
+   "id": "fx-lighting",
+   "name": "Street depth and lighting",
+   "category": "environment/look",
+   "tags": [
+    "haze",
+    "shadows",
+    "glow",
+    "cracks"
+   ],
+   "traits": "Far haze layer, building cast shadows, night window and lamp glow, pavement joints, cracks, drains.",
+   "status": "built",
+   "where": "buildBG street"
+  },
+  {
+   "id": "item-mug",
+   "name": "mug",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"mug\") in the page"
+  },
+  {
+   "id": "item-lamp",
+   "name": "lamp",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"lamp\") in the page"
+  },
+  {
+   "id": "item-toaster",
+   "name": "toaster",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"toaster\") in the page"
+  },
+  {
+   "id": "item-kettle",
+   "name": "kettle",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"kettle\") in the page"
+  },
+  {
+   "id": "item-remote",
+   "name": "remote",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"remote\") in the page"
+  },
+  {
+   "id": "item-keys",
+   "name": "keys",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"keys\") in the page"
+  },
+  {
+   "id": "item-pizza",
+   "name": "pizza",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"pizza\") in the page"
+  },
+  {
+   "id": "item-soda",
+   "name": "soda",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"soda\") in the page"
+  },
+  {
+   "id": "item-burger",
+   "name": "burger",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"burger\") in the page"
+  },
+  {
+   "id": "item-hammer",
+   "name": "hammer",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"hammer\") in the page"
+  },
+  {
+   "id": "item-wrench",
+   "name": "wrench",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"wrench\") in the page"
+  },
+  {
+   "id": "item-clock",
+   "name": "clock",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"clock\") in the page"
+  },
+  {
+   "id": "item-laptop",
+   "name": "laptop",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"laptop\") in the page"
+  },
+  {
+   "id": "item-backpack",
+   "name": "backpack",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"backpack\") in the page"
+  },
+  {
+   "id": "item-helmet",
+   "name": "helmet",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"helmet\") in the page"
+  },
+  {
+   "id": "item-flashlight",
+   "name": "flashlight",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"flashlight\") in the page"
+  },
+  {
+   "id": "item-bat",
+   "name": "bat",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"bat\") in the page"
+  },
+  {
+   "id": "item-trophy",
+   "name": "trophy",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"trophy\") in the page"
+  },
+  {
+   "id": "item-cake",
+   "name": "cake",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"cake\") in the page"
+  },
+  {
+   "id": "item-pan",
+   "name": "pan",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"pan\") in the page"
+  },
+  {
+   "id": "item-microwave",
+   "name": "microwave",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"microwave\") in the page"
+  },
+  {
+   "id": "item-blender",
+   "name": "blender",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"blender\") in the page"
+  },
+  {
+   "id": "item-football",
+   "name": "football",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"football\") in the page"
+  },
+  {
+   "id": "item-radio",
+   "name": "radio",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"radio\") in the page"
+  },
+  {
+   "id": "item-grocerybag",
+   "name": "grocerybag",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"grocerybag\") in the page"
+  },
+  {
+   "id": "item-donut",
+   "name": "donut",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "american"
+   ],
+   "traits": "Carried and used by the cast (default use: hold and look).",
+   "status": "built",
+   "where": "regI(\"donut\") in the page"
+  },
+  {
+   "id": "prop-fridge",
+   "name": "fridge",
+   "category": "props/appliances",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"fridge\") in the page"
+  },
+  {
+   "id": "prop-stove",
+   "name": "stove",
+   "category": "props/appliances",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"stove\") in the page"
+  },
+  {
+   "id": "prop-counter",
+   "name": "counter",
+   "category": "props/furniture",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"counter\") in the page"
+  },
+  {
+   "id": "prop-washer",
+   "name": "washer",
+   "category": "props/appliances",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"washer\") in the page"
+  },
+  {
+   "id": "prop-tv",
+   "name": "tv",
+   "category": "props/appliances",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"tv\") in the page"
+  },
+  {
+   "id": "prop-sofa",
+   "name": "sofa",
+   "category": "props/furniture",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"sofa\") in the page"
+  },
+  {
+   "id": "prop-armchair",
+   "name": "armchair",
+   "category": "props/furniture",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"armchair\") in the page"
+  },
+  {
+   "id": "prop-chair",
+   "name": "chair",
+   "category": "props/furniture",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"chair\") in the page"
+  },
+  {
+   "id": "prop-table",
+   "name": "table",
+   "category": "props/furniture",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"table\") in the page"
+  },
+  {
+   "id": "prop-coffeetable",
+   "name": "coffeetable",
+   "category": "props/furniture",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"coffeetable\") in the page"
+  },
+  {
+   "id": "prop-bed",
+   "name": "bed",
+   "category": "props/furniture",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"bed\") in the page"
+  },
+  {
+   "id": "prop-bookshelf",
+   "name": "bookshelf",
+   "category": "props/furniture",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"bookshelf\") in the page"
+  },
+  {
+   "id": "prop-desk",
+   "name": "desk",
+   "category": "props/furniture",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"desk\") in the page"
+  },
+  {
+   "id": "prop-floorlamp",
+   "name": "floorlamp",
+   "category": "props/furniture",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"floorlamp\") in the page"
+  },
+  {
+   "id": "prop-plant",
+   "name": "plant",
+   "category": "props/furniture",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"plant\") in the page"
+  },
+  {
+   "id": "prop-trashcan",
+   "name": "trashcan",
+   "category": "props/street-items",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"trashcan\") in the page"
+  },
+  {
+   "id": "prop-mailbox",
+   "name": "mailbox",
+   "category": "props/street-items",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"mailbox\") in the page"
+  },
+  {
+   "id": "prop-hydrant",
+   "name": "hydrant",
+   "category": "props/street-items",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"hydrant\") in the page"
+  },
+  {
+   "id": "prop-bench",
+   "name": "bench",
+   "category": "props/street-items",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"bench\") in the page"
+  },
+  {
+   "id": "prop-vending",
+   "name": "vending",
+   "category": "props/appliances",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"vending\") in the page"
+  },
+  {
+   "id": "prop-cart",
+   "name": "cart",
+   "category": "props/street-items",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"cart\") in the page"
+  },
+  {
+   "id": "prop-lockers",
+   "name": "lockers",
+   "category": "props/furniture",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"lockers\") in the page"
+  },
+  {
+   "id": "prop-cooler",
+   "name": "cooler",
+   "category": "props/appliances",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"cooler\") in the page"
+  },
+  {
+   "id": "prop-piano",
+   "name": "piano",
+   "category": "props/furniture",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"piano\") in the page"
+  },
+  {
+   "id": "prop-dresser",
+   "name": "dresser",
+   "category": "props/furniture",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"dresser\") in the page"
+  },
+  {
+   "id": "prop-bike",
+   "name": "bike",
+   "category": "props/vehicles",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"bike\") in the page"
+  },
+  {
+   "id": "prop-hoop",
+   "name": "hoop",
+   "category": "props/street-items",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"hoop\") in the page"
+  },
+  {
+   "id": "prop-pump",
+   "name": "pump",
+   "category": "props/appliances",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"pump\") in the page"
+  },
+  {
+   "id": "prop-car",
+   "name": "car",
+   "category": "props/vehicles",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"car\") in the page"
+  },
+  {
+   "id": "prop-booth",
+   "name": "booth",
+   "category": "props/furniture",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"booth\") in the page"
+  },
+  {
+   "id": "prop-jukebox",
+   "name": "jukebox",
+   "category": "props/appliances",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"jukebox\") in the page"
+  },
+  {
+   "id": "prop-copier",
+   "name": "copier",
+   "category": "props/appliances",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"copier\") in the page"
+  },
+  {
+   "id": "prop-toolchest",
+   "name": "toolchest",
+   "category": "props/furniture",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"toolchest\") in the page"
+  },
+  {
+   "id": "prop-schooldesk",
+   "name": "schooldesk",
+   "category": "props/furniture",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"schooldesk\") in the page"
+  },
+  {
+   "id": "prop-register",
+   "name": "register",
+   "category": "props/appliances",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried. Spawn from the Furniture row or LOCLAY.",
+   "status": "built",
+   "where": "regI(\"register\") in the page"
+  },
+  {
+   "id": "loc-kitchen",
+   "name": "Kitchen",
+   "category": "environments/america",
+   "tags": [
+    "place",
+    "american",
+    "day-night"
+   ],
+   "traits": "Pre-furnished via LOCLAY, day and night.",
+   "status": "built",
+   "where": "LOCB.kitchen"
+  },
+  {
+   "id": "loc-livingroom",
+   "name": "Living room",
+   "category": "environments/america",
+   "tags": [
+    "place",
+    "american",
+    "day-night"
+   ],
+   "traits": "Pre-furnished via LOCLAY, day and night.",
+   "status": "built",
+   "where": "LOCB.livingroom"
+  },
+  {
+   "id": "loc-bedroom",
+   "name": "Bedroom",
+   "category": "environments/america",
+   "tags": [
+    "place",
+    "american",
+    "day-night"
+   ],
+   "traits": "Pre-furnished via LOCLAY, day and night.",
+   "status": "built",
+   "where": "LOCB.bedroom"
+  },
+  {
+   "id": "loc-diner",
+   "name": "Diner",
+   "category": "environments/america",
+   "tags": [
+    "place",
+    "american",
+    "day-night"
+   ],
+   "traits": "Pre-furnished via LOCLAY, day and night.",
+   "status": "built",
+   "where": "LOCB.diner"
+  },
+  {
+   "id": "loc-classroom",
+   "name": "Classroom",
+   "category": "environments/america",
+   "tags": [
+    "place",
+    "american",
+    "day-night"
+   ],
+   "traits": "Pre-furnished via LOCLAY, day and night.",
+   "status": "built",
+   "where": "LOCB.classroom"
+  },
+  {
+   "id": "loc-supermarket",
+   "name": "Supermarket",
+   "category": "environments/america",
+   "tags": [
+    "place",
+    "american",
+    "day-night"
+   ],
+   "traits": "Pre-furnished via LOCLAY, day and night.",
+   "status": "built",
+   "where": "LOCB.supermarket"
+  },
+  {
+   "id": "loc-park",
+   "name": "Park",
+   "category": "environments/america",
+   "tags": [
+    "place",
+    "american",
+    "day-night"
+   ],
+   "traits": "Pre-furnished via LOCLAY, day and night.",
+   "status": "built",
+   "where": "LOCB.park"
+  },
+  {
+   "id": "loc-suburb",
+   "name": "Suburb",
+   "category": "environments/america",
+   "tags": [
+    "place",
+    "american",
+    "day-night"
+   ],
+   "traits": "Pre-furnished via LOCLAY, day and night.",
+   "status": "built",
+   "where": "LOCB.suburb"
+  },
+  {
+   "id": "loc-gasstation",
+   "name": "Gas station",
+   "category": "environments/america",
+   "tags": [
+    "place",
+    "american",
+    "day-night"
+   ],
+   "traits": "Pre-furnished via LOCLAY, day and night.",
+   "status": "built",
+   "where": "LOCB.gasstation"
+  },
+  {
+   "id": "loc-office",
+   "name": "Office",
+   "category": "environments/america",
+   "tags": [
+    "place",
+    "american",
+    "day-night"
+   ],
+   "traits": "Pre-furnished via LOCLAY, day and night.",
+   "status": "built",
+   "where": "LOCB.office"
+  },
+  {
+   "id": "loc-garage",
+   "name": "Garage",
+   "category": "environments/america",
+   "tags": [
+    "place",
+    "american",
+    "day-night"
+   ],
+   "traits": "Pre-furnished via LOCLAY, day and night.",
+   "status": "built",
+   "where": "LOCB.garage"
+  },
+  {
+   "id": "loc-subway",
+   "name": "Subway",
+   "category": "environments/america",
+   "tags": [
+    "place",
+    "american",
+    "day-night"
+   ],
+   "traits": "Pre-furnished via LOCLAY, day and night.",
+   "status": "built",
+   "where": "LOCB.subway"
+  },
+  {
+   "id": "sys-world-props",
+   "name": "World props and interactions guide",
+   "category": "systems/props",
+   "tags": [
+    "props",
+    "interaction",
+    "scale"
+   ],
+   "traits": "Scale rule, how to add props/places/interactions, list of interactions. See references/world-props.md.",
+   "status": "built",
+   "where": "references/world-props.md"
+  },
+  {
+   "id": "prop-toilet",
+   "name": "toilet",
+   "category": "props/bathroom",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried; interactive (see PROPACT).",
+   "status": "built",
+   "where": "regI(\"toilet\") in the page"
+  },
+  {
+   "id": "prop-sink",
+   "name": "sink",
+   "category": "props/bathroom",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried; interactive (see PROPACT).",
+   "status": "built",
+   "where": "regI(\"sink\") in the page"
+  },
+  {
+   "id": "prop-bathtub",
+   "name": "bathtub",
+   "category": "props/bathroom",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried; interactive (see PROPACT).",
+   "status": "built",
+   "where": "regI(\"bathtub\") in the page"
+  },
+  {
+   "id": "prop-atm",
+   "name": "atm",
+   "category": "props/street-items",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried; interactive (see PROPACT).",
+   "status": "built",
+   "where": "regI(\"atm\") in the page"
+  },
+  {
+   "id": "prop-wheelchair",
+   "name": "wheelchair",
+   "category": "props/hospital",
+   "tags": [
+    "prop",
+    "floor",
+    "static",
+    "american"
+   ],
+   "traits": "Placed on the floor, never carried; interactive (see PROPACT).",
+   "status": "built",
+   "where": "regI(\"wheelchair\") in the page"
+  },
+  {
+   "id": "item-suitcase",
+   "name": "suitcase",
+   "category": "items/daily",
+   "tags": [
+    "item",
+    "held",
+    "travel"
+   ],
+   "traits": "Carried item; loose items in a place layout use a fourth value of 1.",
+   "status": "built",
+   "where": "regI(\"suitcase\")"
+  },
+  {
+   "id": "loc-bathroom",
+   "name": "Bathroom",
+   "category": "environments/america",
+   "tags": [
+    "place",
+    "american",
+    "day-night"
+   ],
+   "traits": "Pre-furnished via LOCLAY, day and night.",
+   "status": "built",
+   "where": "LOCB.bathroom"
+  },
+  {
+   "id": "loc-library",
+   "name": "Library",
+   "category": "environments/america",
+   "tags": [
+    "place",
+    "american",
+    "day-night"
+   ],
+   "traits": "Pre-furnished via LOCLAY, day and night.",
+   "status": "built",
+   "where": "LOCB.library"
+  },
+  {
+   "id": "loc-hospital",
+   "name": "Hospital",
+   "category": "environments/america",
+   "tags": [
+    "place",
+    "american",
+    "day-night"
+   ],
+   "traits": "Pre-furnished via LOCLAY, day and night.",
+   "status": "built",
+   "where": "LOCB.hospital"
+  },
+  {
+   "id": "loc-airport",
+   "name": "Airport",
+   "category": "environments/america",
+   "tags": [
+    "place",
+    "american",
+    "day-night"
+   ],
+   "traits": "Pre-furnished via LOCLAY, day and night.",
+   "status": "built",
+   "where": "LOCB.airport"
+  },
+  {
+   "id": "loc-bank",
+   "name": "Bank",
+   "category": "environments/america",
+   "tags": [
+    "place",
+    "american",
+    "day-night"
+   ],
+   "traits": "Pre-furnished via LOCLAY, day and night.",
+   "status": "built",
+   "where": "LOCB.bank"
+  }
+ ]
+}

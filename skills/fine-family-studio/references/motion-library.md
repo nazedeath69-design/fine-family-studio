@@ -1,0 +1,52 @@
+# Motion Library (built into assets/fine_family_pixel.html)
+Use: `moveP(I, name, k, x0, dir)` with k = 0..1 progress through the move. It writes I (the pose input) for that frame. Durations are in `MOVES[name].d` seconds.
+Each move is a list of key poses that are blended smoothly. A key with e:"out" snaps fast into that pose (used for hit frames) and e:"in" eases in (used for landings).
+Hand targets with hRel:1 are measured from the character's own shoulder in arm lengths (1 = straight arm), so every body size reaches. `reach` above 1 stretches the limb on the hit frame (squash and stretch).
+Fast fists and feet leave a white smear trail automatically (P.smN / P.smF / P.smK).
+Strikes play in side view (v:"s"); fighting-game references read best in profile.
+
+| Move | Dur (s) | Key poses |
+|---|---|---|
+| walk L/R/up/down | loop | 4 directions; the view is picked from velocity (s, f = toward camera, b = away) |
+| run | loop | `run:1` or speed > 36: 45% longer stride, higher knees, flight bounce, forward lean .17, pumping fists |
+| jump | .95 | crouch (squash .9), takeoff (stretch 1.12, arms up), apex tuck (both feet up), fall, landing squash .88 |
+| punch (jab) | .55 | guard, load, straight arm + stretch 1.3 with a step in, hold, guard |
+| cross | .6 | far-hand straight punch, hip turn, step in 4 |
+| uppercut | .7 | dip low, rising fist up and forward, small hop |
+| haymaker | .75 | wind back high, wide hook through, follow-through low |
+| kick | .75 | chamber knee, extend, hold, rechamber |
+| highkick | .85 | chamber high, extend to head height, lean back .4 |
+| spin (twist) | .7 | turns through the views s, f, s mirrored, b, s (a 360° turn in pixel art) |
+| spinkick | 1.0 | back-turn spin into a high kick |
+| swing | .8 | two-hand overhead wind-up, chop down through, follow-through (weapons: strikeP) |
+| crouch / duck | 1.0 | squash low with a guard, hold, rise |
+| dodge | .9 | hop back 12 px with a back-lean, recover, return |
+| hurt | .9 | recoil back with a head snap and open hands, slump, recover |
+| block | .8 | forearm guard up in front of the face (drawn over the head), chin tucked, impact push-back 3 px, hold |
+| fall | 1.2 | recoil, tip back (rot −.4), fall (rot −1.2), land flat (rot −90°) with a small bounce, lie with eyes half closed |
+| getup | 1.3 | from lying: push up with both hands, sit up (rot −.8), kneel (squash .84, hand on the ground), rise with a small stretch |
+| climb | .8 / cycle | back view; hands alternate above the head, feet step up; each cycle climbs 14 px (add n*14 to hop). Ladder prop: spawnItem('ladder', x, -2) |
+| victory | 1.5 | crouch, jump with a fist pump (far arm, so it shows in 3/4 view), land, two more pumps, happy face |
+| carry | .45 then loop | bend, lift a box (hold:"box" draws it between the hands, near hand in front), carry at chest with a slight back-lean while walking |
+| push | .5 then loop | lean in .4, flat palms forward at crate height, effort brow; move x slowly (12 px/s) with a 'crate' prop just ahead |
+| pull | .5 then loop | lean back .32, gripping fists, walk backwards slowly with the crate in front |
+| crawl | .9 / cycle | hands and knees: deep kneel (bob 13) + forward lean, hands and knees alternate; move ~9 px/s |
+| sit | 2.6 | front view: hinge forward, lower (bob 10), settle with a small squash, rest happily, lean forward and push up to stand. Hold k=.5 to stay seated. Use a wide seat (bench 46 px or sofa) — a 15 px chair hides behind a seated body |
+
+Timing (combat-design frame data): startup ~6 frames, active ~4, recovery ~12 at 60 fps. Hit-stop: light 3–5 frames, medium 6–10, heavy 12–18.
+Demo: `node tools/moves_cap.js outdir` renders every move with labels. `node tools/movesheet.js page.html out.png <id> move1,move2` makes a key-pose sheet (8 samples per move, springs simulated).
+Faces: `node tools/faces.js page.html out.png q|f` makes head close-ups by mood.
+Body rotation: I.rot (radians) rotates the whole sprite, snapped to 22.5° steps with nearest-neighbour pixels (pixel-art rule), and re-grounds it so a lying body rests on the floor.
+I.front:1 draws the near arm in front of the head (blocks, guards). Mood and switch fields (mouth, happy, brow, front, hold, hRel) switch at the midpoint between keys; they are not blended.
+Props: 'crate' (22x24, push/pull) and 'ladder' (12x96) were added; 'bench', 'sofa', 'chair' existed. Still to add: throw, pick up from the floor, open a door with a move key.
+
+## Contact solver (1v1 fights)
+- tools/fight_cap.js runs 3 dry passes before capture. Each pass measures the strike tip (the attacker's furthest opaque pixel at full reach) and the target's front edge at that height. It then shifts the attacker so the tip sits 2 px inside the body or guard. The hit flash is placed at the measured tip and fires on the full-reach frame.
+- moveP: a key's `dir` is discrete and relative to the fighter's facing (spin moves were NaN / wrong-way for fighters facing left before this fix).
+
+## Hit weight kit (fight_cap.js / fight_audio.py)
+- Hit-stop (frames at 30 fps): block 2, light 3, medium 5, heavy 9. Each frozen frame is re-rendered so the effects keep animating while the bodies are frozen.
+- The fighter who is hit turns white for the first 2 frozen frames (3 on heavy hits). Heavy hits also get one inverted "impact frame", a light flash, and a small ring.
+- Knockback slide: 3 / 7 / 12 world px by grade, eased out over 0.3 s, held until that fighter's next walk segment. Plus a squash (sx up, sy down) that settles in about 0.1 s, a dust skid at the feet and sweat drops thrown in the hit direction.
+- Audio: the body hit is pitched down by grade, with a low layer and a sub-bass thump (110 to 38 Hz). Medium and heavy hits add a boom. The music bed ducks to 8% through each hit-stop and cuts out 60 ms before a heavy hit.
+- The camera never shakes: the weight comes from the timing, the flash and the knockback.
