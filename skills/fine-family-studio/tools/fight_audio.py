@@ -46,7 +46,9 @@ for e in ev['log']:
     elif kd=='hose' or kd=='rain':   # hose: the spray pitched down and looped for its run; rain: the ambience looped, faded in and out (tag = seconds)
         h=e.get('h');L=float(h) if isinstance(h,(int,float)) else 3.0;src=S['water'][:int(3.2*SR)] if kd=='hose' else S['rain']
         if kd=='hose':src=np.interp(np.arange(0,len(src),.8),np.arange(len(src)),src).astype(np.float32)
-        a=np.tile(src,int(L*SR/len(src))+1)[:int(L*SR)].copy();f=min(int(.8*SR),len(a)//3);a[:f]*=np.linspace(0,1,f);a[-f:]*=np.linspace(1,0,f);put(a,t,.75 if kd=='hose' else .9)
+        a=np.tile(src,int(L*SR/len(src))+1)[:int(L*SR)].copy();f=min(int(.8*SR),len(a)//3);a[:f]*=np.linspace(0,1,f);a[-f:]*=np.linspace(1,0,f);RK=[(x['t'],float(x.get('h'))) for x in ev['log'] if x.get('k')=='rk' and isinstance(x.get('h'),(int,float))] if kd=='rain' else []
+        if RK:kt,kv=zip(*sorted(RK));a*=np.clip(np.interp(t+np.arange(len(a))/SR,kt,kv),0,2.2).astype(np.float32)*.55+.08   # follows the rain intensity ramp
+        put(a,t,.75 if kd=='hose' else .9)
     elif kd=='cuffs':c=S['cuffs'][:int(.62*SR)].copy();f=int(.12*SR);c[-f:]*=np.linspace(1,0,f);put(c,t-.3,.6)   # handcuffs ratchet (peak at .34 s)
     elif kd=='cheer':  # crowd cheering and clapping, looped for tag seconds with fades
         h=e.get('h');L=float(h) if isinstance(h,(int,float)) else 4.0;a=np.tile(S['cheer'],int(L*SR/len(S['cheer']))+1)[:int(L*SR)].copy();f=min(int(.6*SR),len(a)//3);a[:f]*=np.linspace(0,1,f);a[-f:]*=np.linspace(1,0,f);put(a,t,.55)

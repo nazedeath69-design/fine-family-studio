@@ -252,3 +252,4 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - C.readPaper(id,t,benchX,d): seated 'read' row with an open newspaper (pose key paper, ptn page turn every 5 s), page.wav per turn.
 - SWEEP / C.sweep(id,t,x1): 'sweep' row (bent forward, 1.2 s push strokes, steps only on the push), broom drawn hands-to-ground, ground leaves pushed ahead into a pile at x1; sweep.wav per stroke.
 - camera 'dolly' {who,z}: lateral glide beside a walker, lead ~28% of half-width in the walking direction from measured motion, damping .08 (smooth start/stop, no shake).
+- C.rainRamp([[t,k]...]) (RAINRAMP): rain intensity .3 drizzle / 1 rain / 2 downpour, smoothstep between keys; drop count, streak length, doubled sheets and grey wash scale with k; rain ambience gain follows the same keys ('rk' events).

@@ -63,6 +63,8 @@ function Choreo(start){
   o.feedPigeons=(id,t,bx,dir,d=8,n=4)=>{X[id]=bx;DIR[id]=dir;S[id].push([t,'feed',bx,dir]);S[id].push([+(t+d).toFixed(3),'sit',bx,dir]);o.FEED={t,x:bx,dir,d,id};for(let i=0;i<n;i++)o.PIGEONS.push({x:bx+dir*(14+((i*37)%18)),at:+(t+1.2+i*.7).toFixed(3)});for(let k=0;k<d;k+=1.6)EV.push([+(t+k+.25).toFixed(3),'crumbs',1,id,0]);return o;};
   o.readPaper=(id,t,bx,d=10)=>{X[id]=bx;S[id].push([t,'read',bx,DIR[id]]);S[id].push([+(t+d).toFixed(3),'sit',bx,DIR[id]]);for(let k=4.3;k<d;k+=5)EV.push([+(t+k).toFixed(3),'page',1,id,0]);return o;};
   o.SWEEP=null;o.sweep=(id,t,x1)=>{const x0=X[id],d=x1>x0?1:-1;DIR[id]=d;S[id].push([t,'sweep',x0,d,x1]);o.SWEEP={t,id,x0:x0+d*12,x1,dir:d};const n=Math.ceil((Math.abs(x1-x0)-16)/6);for(let k=0;k<n;k++)EV.push([+(t+k*1.2+.2).toFixed(3),'sweep',1,id,0]);const te=+(t+n*1.2+.3).toFixed(3);X[id]=x1-d*16;return te;};
+  // rain intensity keys [[t,k],...]: k .3 drizzle, 1 rain, 2 downpour (smoothstep between keys); needs a rain weather; export RAINRAMP:C.RAINRAMP
+  o.RAINRAMP=null;o.rainRamp=(pts)=>{o.RAINRAMP=pts;pts.forEach(([t,k])=>EV.push([t,'rk',0,'ins',0,k]));return o;};
   o.SHUTTERS=[];o.shutter=function(n,t,down){o.SHUTTERS.push({n:n,t:t,down:down?1:0});o.EV.push([t,'shutter',1,'ins',0]);return o;};
   o.honk=(t,x=120)=>{EV.push([t,'horn',1,'ins',0]);EV.push([+(t+.05).toFixed(3),'look',0,'ins',x]);return o;};
   // window shopping: walk to window x, browse for dur s (back view), then turn and point at it; returns the end time
