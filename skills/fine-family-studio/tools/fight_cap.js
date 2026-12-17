@@ -66,16 +66,17 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
   const [ox,oy]=W2O(q.x,GY+q.y);c.save();c.translate(Math.round(ox),Math.round(oy));c.scale(cam.z*4*(q.dir<0?-1:1),cam.z*4);c.globalAlpha=al;c.drawImage(tc,-im.ox,-im.oy);c.restore();};
  // ---- camera: shot list over the engine camera (crisp pixel renders, no scaling) ----
  const CAM=CH.CAM||[[0,'wide']];let camI=-1;window.PUNCH=null;const CB={x:120,y:67.5,z:1,rot:0};window.CAMTY='wide';window.CAMWHO=null;
- const _cu=camUpdate;window.camUpdate=function(dt){_cu(dt);const t=T-MT0;let i=0;CAM.forEach((q,j)=>{if(q[0]<=t)i=j;});const [,ty,o0]=CAM[i],o=o0||{};
+ const _cu=camUpdate;window.camUpdate=function(dt){_cu(dt);const t=T-MT0;let i=0;CAM.forEach((q,j)=>{if(q[0]<=t)i=j;});const [,ty,o0]=CAM[i],o=o0||{};const _ez=ty==='push';
   const A=ents[0],B=ents[1],mx=(A.x+B.x)/2,W=o.who?ents.find(q=>q.id===o.who):null;let x=o.x!=null?o.x:mx+(o.lead||0),z=1,y;   // o.x: lock the shot on a world x (staged scenes)
   if(ty==='wide'){z=o.z||1;y=GY+12-67.5/z;}
-  else if(ty==='two'||ty==='track'){z=o.z||1.6;y=GY+8-67.5/z;}
+  else if(ty==='two'||ty==='track'){if(o.a&&o.b){const a2=ents.find(q=>q.id===o.a),b2=ents.find(q=>q.id===o.b);if(a2&&b2){x=(a2.x+b2.x)/2+(o.lead||0);z=o.z||Math.max(1.3,Math.min(2.2,210/(Math.abs(a2.x-b2.x)+90)));}}else z=o.z||1.6;y=GY+8-67.5/z;}   /* two-shot: o.a/o.b frame two given people, zoom fits their spacing */
+  else if(ty==='push'){/* slow push-in (staged scenes): from z0 to z1 over d s (min 3 s, smoothstep), centred on o.who or o.x; continuous, no cut */const tt=CAM[i][0],d=Math.max(3,o.d||5),q=Math.min(1,Math.max(0,(t-tt)/d)),e2=q*q*(3-2*q);z=(o.z0||1)+((o.z1||1.6)-(o.z0||1))*e2;const px=W?W.x:(o.x!=null?o.x:mx),x0=o.from!=null?o.from:px;x=x0+(px-x0)*e2;y=GY+8-67.5/z;}
   else if(ty==='face'){z=o.z||4.2;x=W.x+W.dir*3;y=GY+W.y-(W.S.s>1.05?45:43);}
   else if(ty==='floor'){z=2.2;x=W.x;y=GY+3-67.5/z;}
   else if(ty==='hero'){z=1.55;x=W.x;y=GY+4-67.5/z;}   // room above for the victory jump
   let rot=o.tilt||0;
   window.CAMTY=ty;window.CAMWHO=W;
-  if(i!==camI){camI=i;if(!o.ease)Object.assign(CB,{x,y,z,rot});}
+  if(i!==camI){camI=i;if(!o.ease&&!_ez)Object.assign(CB,{x,y,z,rot});}
   if(dt>0){const f=o.ease?.07:.25;CB.x+=(x-CB.x)*f;CB.y+=(y-CB.y)*f;CB.z+=(z-CB.z)*f;CB.rot+=(rot-CB.rot)*f;}   // frozen re-renders (dt 0) keep the base still
   // punch-in is applied on top of the base shot every frame, never accumulated into it
   cam.x=CB.x;cam.y=CB.y;cam.z=CB.z;cam.rot=CB.rot;cam.vig=ty==='face'?.6:.25;
