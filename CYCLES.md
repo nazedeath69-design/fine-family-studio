@@ -73,7 +73,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] coffee: buy at the cafe door, sip while idle
 - [x] steam from a manhole/grate on cold or night scenes
 - [x] rainbow after rain clears
-- [ ] heat haze / bright summer light preset
+- [x] heat haze / bright summer light preset
 - [x] neon sign flicker at night
 - [x] idle breathing and blink variety per character
 - [ ] low-angle hero shot on a reveal (steady, no tilt)
@@ -95,3 +95,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 37: idle breathing (per-character rate) + blink variety with double blinks
 - cycle 38: post a letter (move, envelope prop, slot slide, mail.wav)
 - cycle 39: dog walker NPC (dog, leash, wag, sniff, bark); fix crash for characters without rows
+- cycle 40: summer preset (sun glow, road heat shimmer, warm grade)
