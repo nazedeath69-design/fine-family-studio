@@ -256,3 +256,4 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - FOGBURN {t,d}: dawn fog, three drifting banks at parallax speeds (lowest across the pavement in front of people) plus a milky wash; burns off over d s with a warming tint.
 - C.delivery(id,t,x0,doorX,x1) (DELIV, RIDERS): rider stops, steps off the bike, carries the parcel to the door, new move 'putdown' (pickup mirrored, hold box until .45) leaves it by the door, rings (back view, doorbell.wav), rides off.
 - C.winWave(t,x,d,backId) (WINWAVE): a shopkeeper rises behind the glass nearest x (glass found from background pixels, jumping mullions), waves, sinks back; glass tint + glare over them; backId looks and waves back. Fixed move 'wave': hand now swings out in front of the head instead of over it.
+- DRIFT [{t,dir,y}] plastic bag tumbling across the sky; KITE {id,t,c}: kite on a curved string from the holder's raised fist, rises over 2.5 s, sways, ribbon tail.
