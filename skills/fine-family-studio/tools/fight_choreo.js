@@ -50,6 +50,10 @@ function Choreo(start){
   o.MAILPOST=[];o.postLetter=(id,t,mx)=>{const side=X[id]<mx?-1:1,sx=mx+side*17,tp=+(t+Math.abs(X[id]-sx)/40+.5).toFixed(3),tr=+(tp+.48*1.8).toFixed(3);o.go(id,t,sx);o.move(id,tp,'postletter');o.MAILPOST.push({t:tr,x:mx,y:-31,dir:-side});EV.push([tr,'mail',1,id,0]);return +(tp+1.8).toFixed(3);};
   // dog on a leash: C.dog(owner,{col}) then C.bark(owner,t). The dog trots ahead while the owner walks, idles beside, wags and sniffs. Pass DOGS:C.DOGS.
   o.DOGS=[];o.dog=(id,{col}={})=>{o.DOGS.push({owner:id,col,barks:[]});return o;};o.bark=(id,t)=>{const d=o.DOGS.find(q=>q.owner===id);if(d){d.barks.push(t);EV.push([t,'bark',1,id,0]);}return o;};
+  // idle poses: lean on the shop wall, sit on the kerb (rows 'lean' / 'kerb'; walk there first with C.go)
+  o.lean=(id,t,x)=>{X[id]=x;S[id].push([t,'lean',x,DIR[id]]);return o;};o.kerb=(id,t,x)=>{X[id]=x;S[id].push([t,'kerb',x,DIR[id]]);return o;};
+  // a gust blows the hat off at t (dir +-1); it lands ~62 px downwind; back = when it is on the head again (e.g. after a go + pickclue-style dip). Pass HATS:C.HATS.
+  o.HATS=[];o.hatBlow=(id,t,dir=1,back=null)=>{o.gust(t-.15,dir);o.HATS.push({who:id,t,dir,back});return +(X[id]+dir*62).toFixed(1);};
   o.PROPS=[];o.prop=(k,x,y=-2)=>{o.PROPS.push({k,x,y});return o;};   // furniture sits on the back row (y -2) so people walk in front of it
   // walk to a bench seat (seat -11 = left half, +11 = right half) and sit; returns the time seated
   o.sitOn=(id,t,bx,{seat=-11}={})=>{const sx=bx+seat,ts=+(t+Math.abs(X[id]-sx)/40+.5).toFixed(3);o.go(id,t,sx);o.sit(id,ts,sx);return ts;};

@@ -100,18 +100,25 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 42: checkpoint - summer demo; walkers pass behind standing people (back lane) instead of through them
 
 ## Backlog batch 3 (added at cycle 42)
-- [ ] umbrella open/close interaction when rain starts/stops (people pull out umbrellas)
-- [ ] shop awning drip line in rain (drops falling from awning edges)
+- [x] umbrella open/close interaction when rain starts/stops (already in fight_cap: bystanders open ~.4-.9 s after rain starts)
+- [x] shop awning drip line in rain (drops falling from awning edges)
 - [ ] street vendor cart (ice cream in summer) with a queue
 - [ ] kids chasing a rolling ball (the ball prop rolls, kid runs after it)
 - [ ] door bell jingle + shopkeeper wave when someone enters a shop
-- [ ] shadows: soft contact shadows lengthen and lean with time of day (dawn/dusk)
-- [ ] puddle reflections of neon signs at night in rain
-- [ ] wind: hats can blow off in a strong gust and be chased
-- [ ] sit on the kerb / lean on a wall idle poses
+- [x] shadows: soft contact shadows lengthen and lean with time of day (dawn/dusk)
+- [x] puddle reflections of neon signs at night in rain
+- [x] wind: hats can blow off in a strong gust and be chased
+- [x] sit on the kerb / lean on a wall idle poses
 - [ ] slip on a wet floor/banana (fall + getup comic beat)
 - [ ] window shopping: stop, look into a shop window, point
 - [ ] car horn + pedestrian startle when crossing the road
 - [ ] over-the-shoulder conversation framing between two people (steady)
-- [ ] fireflies at dusk in summer, moths around lamps at night
-- [ ] snow: footprints that stay in the snow, breath vapour puffs
+- [x] fireflies at dusk in summer, moths around lamps at night
+- [x] snow: footprints that stay in the snow, breath vapour puffs
+- cycle 43: awning drip lines in rain
+- cycle 44: time-of-day shadows (dusk/dawn long and leaning, summer short)
+- cycle 45: neon reflections on the wet street at night
+- cycle 46: moths round the lamps at night, fireflies on summer dusks
+- cycle 47: snow footprints fixed for fight mode + breath vapour puffs
+- cycle 48: blown-off hat (tumbles, lands, chase and pick up) + breeze demo
+- cycle 49: lean on wall / sit on kerb idle poses; regression after cycle 42 all 20 demos err=0

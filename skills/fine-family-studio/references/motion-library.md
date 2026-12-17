@@ -227,3 +227,11 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - summer: C.weather(t,{summer:1}) -> abSun() glow disc behind buildings, abHeat() road shimmer (rows below GY+6 shifted ±1 px in a travelling sine; uses putImageData so it ignores globalAlpha) + pale mirage band, abSummerGrade() warm .09 overlay. Daytime only.
 - low-angle reveal: C.shot(t,'low',{who,z0:3,z1:1.8,d:3.5,lead}). Cut-in shot; ground pinned at the frame bottom (feet always visible), zoom eases legs -> towering figure with a low horizon, vignette .45. Steady: no tilt, no shake. Counts as a cut for the 10 s rule.
 - pass behind: in a go row (>20 px), a walker eases into the back lane (y -4) while within ~22 px of a standing person and returns after (no walking through people). Demo fight_demo_summer.js: low reveal, dog walker, letter, traffic, birds.
+- awning drips (rain, street): abAwningDrip() beads hang on each awning edge (GY-70); white 1x3 drips fall with gravity and splash at the pavement; distinct from the blue rain.
+- time-of-day shadows: shadowK() feeds castShadow's skew/length: dusk long to one side [1.5,-.36], dawn the other [-1.5,-.36], summer noon short [-.15,-.09], default [-.5,-.17]; eased ~4%/frame on weather changes.
+- neon in puddles: abNeonWet() (front layer, rows below GY) mirrors each sign as a wavering coloured streak scaled by WET and the sign's own flicker (neonF(n), shared with abNeon).
+- bugs: abBugs() moths orbit the three lamp heads at night; on {dusk:1,summer:1} (without the flies preset) 14 fireflies drift low and blink.
+- snow: footprints now use measured movement (fight mode has vx 0), last 30 s (max 160); abBreath() puffs a vapour cloud from each mouth every ~2.6-3.4 s in snow.
+- blown hat: C.hatBlow(id,t,dir,back) -> gust + HATS entry; the sprite drops its hat (P.nohat) while a matching bowler lifts, tumbles, lands and rolls ~62 px downwind (returns the landing x). Set HATS[i].back to the pick-up time (go there, move pickclue, back = pick + .55). Demo fight_demo_breeze.js.
+- idle poses: C.lean(id,t,x) (front view, slight lean back against the shop wall, back lane y -2), C.kerb(id,t,x) (seated squat on the kerb lip, y 6, hands on knees). Put the pose row after any go arrival time, or the go's own idle wins.
+- sounds ready for later cycles: horn.wav (EV 'horn'), shopbell.wav (EV 'shopbell').
