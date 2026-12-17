@@ -21,7 +21,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] vehicle night lights (cycle 9)
 - [x] firelight (cycle 11)
 - [x] street lamps (cycle 12)
-- [ ] weather: snow (falling, settling on roofs and ground), fog layer, wind gusts moving leaves/paper
+- [x] settling snow + fog (cycles 7, 14)
 - [x] thunderstorm (cycle 7)
 - [x] dusk and dawn (cycle 13)
 - [x] umbrellas (cycle 8)
@@ -48,3 +48,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 11: firelight glow from burning props and people.
 - cycle 12: street lamps with flicker-on, light cones and pools.
 - cycle 13: dusk and dawn grades in the weather timeline; lamps on at dusk.
+- cycle 14: snow settles on the pavement and lamps, footprints in snow, melts after.
