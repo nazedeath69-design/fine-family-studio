@@ -70,6 +70,8 @@ function Choreo(start){
    const tA=+(t+Math.abs(bx-x0)/v+.3).toFixed(3);S[id].push([tA,'idle',bx+d*9,d]);X[id]=bx+d*9;o.go(id,+(tA+.5).toFixed(3),doorX);const ta=+(tA+.5+15/40+.4).toFixed(3);o.move(id,ta,'putdown');const tp=+(ta+.5).toFixed(3);
    S[id].push([+(ta+1.1).toFixed(3),'window',doorX,d]);EV.push([+(ta+1.4).toFixed(3),'doorbell',1,id,0]);const tb=+(ta+3.2).toFixed(3);o.go(id,tb,bx);const tr=+(tb+24/40+.6).toFixed(3);S[id].push([tr,'ride',x1,d,v]);o.hide(id,+(tr+Math.abs(x1-bx)/v).toFixed(3));
    o.DELIV={id,t1:tA,tm:ta,tp,x:doorX+d*9,dir:d};return tr;};
+  // someone waves from the shop window nearest x for d s; optional street id looks at the window and waves back (move 'wave'). Pass WINWAVE:C.WINWAVE
+  o.WINWAVE=[];o.winWave=(t,x,d=3,back=null,c)=>{o.WINWAVE.push({t,x,d,c});if(back){EV.push([+(t+.3).toFixed(3),'look',0,back,x]);o.move(back,+(t+.8).toFixed(3),'wave');}return o;};
   o.SHUTTERS=[];o.shutter=function(n,t,down){o.SHUTTERS.push({n:n,t:t,down:down?1:0});o.EV.push([t,'shutter',1,'ins',0]);return o;};
   o.honk=(t,x=120)=>{EV.push([t,'horn',1,'ins',0]);EV.push([+(t+.05).toFixed(3),'look',0,'ins',x]);return o;};
   // window shopping: walk to window x, browse for dur s (back view), then turn and point at it; returns the end time
