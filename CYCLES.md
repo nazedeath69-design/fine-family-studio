@@ -97,3 +97,21 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 39: dog walker NPC (dog, leash, wag, sniff, bark); fix crash for characters without rows
 - cycle 40: summer preset (sun glow, road heat shimmer, warm grade)
 - cycle 41: low-angle reveal camera type 'low'
+- cycle 42: checkpoint - summer demo; walkers pass behind standing people (back lane) instead of through them
+
+## Backlog batch 3 (added at cycle 42)
+- [ ] umbrella open/close interaction when rain starts/stops (people pull out umbrellas)
+- [ ] shop awning drip line in rain (drops falling from awning edges)
+- [ ] street vendor cart (ice cream in summer) with a queue
+- [ ] kids chasing a rolling ball (the ball prop rolls, kid runs after it)
+- [ ] door bell jingle + shopkeeper wave when someone enters a shop
+- [ ] shadows: soft contact shadows lengthen and lean with time of day (dawn/dusk)
+- [ ] puddle reflections of neon signs at night in rain
+- [ ] wind: hats can blow off in a strong gust and be chased
+- [ ] sit on the kerb / lean on a wall idle poses
+- [ ] slip on a wet floor/banana (fall + getup comic beat)
+- [ ] window shopping: stop, look into a shop window, point
+- [ ] car horn + pedestrian startle when crossing the road
+- [ ] over-the-shoulder conversation framing between two people (steady)
+- [ ] fireflies at dusk in summer, moths around lamps at night
+- [ ] snow: footprints that stay in the snow, breath vapour puffs
