@@ -112,7 +112,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] slip on a wet floor/banana (fall + getup comic beat)
 - [x] window shopping: stop, look into a shop window, point
 - [x] car horn + pedestrian startle when crossing the road
-- [ ] over-the-shoulder conversation framing between two people (steady)
+- [x] over-the-shoulder conversation framing between two people (steady)
 - [x] fireflies at dusk in summer, moths around lamps at night
 - [x] snow: footprints that stay in the snow, breath vapour puffs
 - cycle 43: awning drip lines in rain
@@ -127,3 +127,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 52: window shopping (browse with back view, then point)
 - cycle 53: banana-peel slip comic beat (C.slipPeel)
 - cycle 54: kid chases a rolling ball (C.chaseBall), bounce.wav
+- cycle 55: over-the-shoulder conversation camera type 'ots'

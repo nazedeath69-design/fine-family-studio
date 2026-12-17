@@ -84,6 +84,7 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
   else if(ty==='push'){/* slow push-in (staged scenes): from z0 to z1 over d s (min 3 s, smoothstep), centred on o.who or o.x; continuous, no cut */const tt=CAM[i][0],d=Math.max(3,o.d||5),q=Math.min(1,Math.max(0,(t-tt)/d)),e2=q*q*(3-2*q);z=(o.z0||1)+((o.z1||1.6)-(o.z0||1))*e2;const px=W?W.x:(o.x!=null?o.x:mx),x0=o.from!=null?o.from:px;x=x0+(px-x0)*e2;y=GY+8-67.5/z;}
   else if(ty==='face'){z=o.z||4.2;x=W.x+W.dir*3;y=GY+W.y-(W.S.s>1.05?45:43);}
   else if(ty==='floor'){z=2.2;x=W.x;y=GY+3-67.5/z;}
+  else if(ty==='ots'){/* over-the-shoulder (2D): steady z 1.9 framing with o.a ~19% from the near frame edge and o.b in the open space; ground kept in (feet visible) */const a2=ents.find(q=>q.id===o.a),b2=ents.find(q=>q.id===o.b);z=o.z||1.9;if(a2&&b2){const sg=b2.x>=a2.x?1:-1,hw=120/z;x=a2.x+sg*hw*(o.k||.62);}y=GY+8-67.5/z;}
   else if(ty==='low'){/* low-angle reveal: ground pinned to the frame bottom (feet always in), zoom eases from z0 (legs) to z1 (whole figure towering, low horizon); steady, no tilt */const tt=CAM[i][0],d=Math.max(2.5,o.d||3.5),q=Math.min(1,Math.max(0,(t-tt)/d)),e2=q*q*(3-2*q);z=(o.z0||3)+((o.z1||1.8)-(o.z0||3))*e2;x=(W?W.x:(o.x!=null?o.x:mx))+(o.lead||0);y=GY+3-67.5/z;}
   else if(ty==='hero'){z=1.55;x=W.x;y=GY+4-67.5/z;}   // room above for the victory jump
   let rot=o.tilt||0;
