@@ -5,7 +5,7 @@ SR=48000
 def load(f):
     r=subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
     a=np.frombuffer(r,np.float32).copy();return a/(np.abs(a).max()+1e-9)
-S={k:load(f) for k,f in {k:os.path.join(SFX,f) for k,f in dict(wh='whoosh.mp3',b1='bodyhit1.mp3',b2='bodyhit2.mp3',fall='bodyfall.mp3',boom='boom.mp3',zap='zap.wav',charge='charge.wav',tp='teleport.mp3',fire='fire.wav',ice='ice.wav',water='water.wav',steam='steam.wav',alarm='alarm.wav',rain='rain.wav',siren='siren.wav',burst='burst.wav',door='door.wav',clank='clank.wav',cuffs='cuffs.wav',cheer='cheer.wav',popper='popper.wav',thunder='thunder.wav',highfive='highfive.wav',smash='smash.wav',skid='skid.wav',gust='gust.wav',bell='bell.wav',ring='ring.wav',mail='mail.wav',bark='bark.wav',horn='horn.wav',shopbell='shopbell.wav').items()}.items()}
+S={k:load(f) for k,f in {k:os.path.join(SFX,f) for k,f in dict(wh='whoosh.mp3',b1='bodyhit1.mp3',b2='bodyhit2.mp3',fall='bodyfall.mp3',boom='boom.mp3',zap='zap.wav',charge='charge.wav',tp='teleport.mp3',fire='fire.wav',ice='ice.wav',water='water.wav',steam='steam.wav',alarm='alarm.wav',rain='rain.wav',siren='siren.wav',burst='burst.wav',door='door.wav',clank='clank.wav',cuffs='cuffs.wav',cheer='cheer.wav',popper='popper.wav',thunder='thunder.wav',highfive='highfive.wav',smash='smash.wav',skid='skid.wav',gust='gust.wav',bell='bell.wav',ring='ring.wav',mail='mail.wav',bark='bark.wav',horn='horn.wav',shopbell='shopbell.wav',bounce='bounce.wav').items()}.items()}
 ev=json.load(open('fight_events.json'));N=int(ev['frames']/30*SR)+SR;mix=np.zeros(N,np.float32)
 def put(a,t,g,rate=1.0,cut=None):
     if rate!=1.0:a=np.interp(np.arange(0,len(a),rate),np.arange(len(a)),a).astype(np.float32)
@@ -62,6 +62,7 @@ for e in ev['log']:
     elif kd=='pat':[put(S['highfive'],t+k*.44,.12) for k in (0,1)]   # two soft back pats in a hug
     elif kd=='ring':put(S['ring'],t,.3)             # phone ringing before a call
     elif kd=='slipfx':put(S['skid'][:int(.35*SR)],t,.25);put(S['fall'],t+.42,.5)   # slip squeak then body thump
+    elif kd=='bounce':[put(S['bounce'],t+o,.35*g) for o,g in ((0,1),(.33,.7),(.62,.45))]   # ball bouncing away
     elif kd=='horn':put(S['horn'],t,.4)             # car horn
     elif kd=='shopbell':put(S['shopbell'],t,.3)     # shop door bell
     elif kd=='bark':put(S['bark'],t,.35)             # small dog bark
