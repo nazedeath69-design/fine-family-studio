@@ -64,7 +64,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] wind gusts (paper + leaves; awnings are baked into the background, skipped): newspaper sheet tumbling along the pavement, awnings flutter
 - [x] shop windows glow at night and spill light onto the pavement
 - [x] background traffic: cars pass on the road now and then (no sound spam)
-- [ ] birds: a flock crosses the sky; pigeons scatter when someone runs through
+- [x] birds: a flock crosses the sky; pigeons scatter when someone runs through
 - [ ] bicycle: an NPC cyclist rides by (ring bell)
 - [ ] balloons: balloon seller; one balloon escapes and floats up
 - [ ] mailbox: post a letter interaction
@@ -82,3 +82,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 25: wind gusts with tumbling newspaper and skittering leaves (C.gust), gust.wav from earshot
 - cycle 26: warm window light spills onto the pavement at night (auto-detected lit windows)
 - cycle 27: background traffic on the far lane (C.traffic), auto-avoids staged vehicles
+- cycle 28: sky flocks (C.birds); fixed pigeons never scattering in fight mode (measured speed)
