@@ -161,3 +161,9 @@ Next: hat and hood lag on jumps, scarf and tie flutter, sleeves bunching at the 
 - New two-body lift/slam, 3.6 s struggle variant with the slow-motion window set by the helper, props that burn/freeze from breath (abIgnite/abProps).
 - Demo fight_powers2_demo.mp4 (17 s): freeze → burn props, lift and slam, slow-motion struggle with push-in.
 - Next ideas: beams/blasts igniting props, burning props hurting a fighter who stands in them, telekinesis throwing a burning crate.
+
+## Cycle: ignition and fire damage
+- Laser/beam/blast impacts light flammable props; fighters touching a burning prop catch fire (3 s); new `hotfoot` move and `C.burn`; telekinesis lifts the real nearest prop (burning first) and a burning throw sets the foe alight.
+- Fixes found while testing: the scene's coffee cup and newspaper stand caught fire (only real-scale props are flammable now); telekinesis must only take props, or old demos lift a coffee cup.
+- Demo fight_fire_demo.mp4 (13 s): laser on a shield lights a parcel, a blast launches Tock into a crate that bursts into flame, he hops out burning, lifts the burning crate and hurls it, Fine catches fire.
+- Next ideas: fire spreading between touching props, a fire extinguisher/water prop, scorch marks left on the ground.
