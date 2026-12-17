@@ -68,7 +68,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] bicycle: an NPC cyclist rides by (ring bell)
 - [x] balloons: balloon seller; one balloon escapes and floats up
 - [ ] mailbox: post a letter interaction
-- [ ] hug and pat-on-back greetings; tip the hat
+- [x] hug and pat-on-back greetings; tip the hat
 - [ ] phone call interaction (phone to ear, talk blips)
 - [ ] coffee: buy at the cafe door, sip while idle
 - [ ] steam from a manhole/grate on cold or night scenes
@@ -85,3 +85,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 28: sky flocks (C.birds); fixed pigeons never scattering in fight mode (measured speed)
 - cycle 29: cyclist NPC (row ride, bike item follows, bell from earshot), rides behind people
 - cycle 30: balloon seller and escaping balloon
+- cycle 31: hug with back pats, tip of the hat; fixed bike item clamped on screen before a ride
