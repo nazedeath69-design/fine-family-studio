@@ -16,7 +16,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] turn beat (cycle 2)
 - [x] look-at (cycle 3)
 - [x] startle (cycle 4)
-- [ ] walk start/stop: small anticipation lean and settle at the end of a go
+- [x] walk start/stop: small anticipation lean and settle at the end of a go
 - [x] pigeons (cycle 6)
 - [x] vehicle night lights (cycle 9)
 - [x] firelight (cycle 11)
@@ -50,3 +50,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 13: dusk and dawn grades in the weather timeline; lamps on at dusk.
 - cycle 14: snow settles on the pavement and lamps, footprints in snow, melts after.
 - cycle 15: social gestures and greetings (wave, handshake, high-five, point, nod, shrug)
+- cycle 16: walk/run start lean and stop settle; dust puffs on run start and stop (all scenes)

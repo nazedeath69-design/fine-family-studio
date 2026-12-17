@@ -200,3 +200,4 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - Time of day: `C.weather(t,{dusk:1})` warm-to-violet grade with lamps on; `{dawn:1}` soft peach-to-blue; `{night:1}` full night.
 - Settling snow (all scenes): while it snows a white layer builds on the pavement (~8 s) and on lamp heads, walkers leave prints that fill back in, and it melts slowly after.
 - Greetings: C.greet(a,b,t,'handshake'|'highfive') faces both; handshake at ~36 px apart (hands chest height), high-five ~38 px with clap sound. Gestures: wave, point (horizontal arm), nod, shrug.
+- Walk/run lean (all scenes, automatic): during any go the body leans into the start (walk .07, run .16) and rocks back at the stop (smoothstep acceleration). Runs over 20 px kick up dust at the start and at the stop.

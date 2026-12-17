@@ -5,7 +5,7 @@ const C=Choreo({x:{ins:110,vil:300}});
 C.hide('vil',0);C.mood('ins',0,'happy');C.idle('ins',0);C.pigeons(40,200);C.lamps(84,196);
 C.add('dot',-25,1,'happy',{show:.2});C.go('dot',.3,62);C.move('dot',2.2,'wave');C.move('ins',2.5,'wave');
 C.go('dot',3.6,74);const th=C.greet('ins','dot',4.6,'handshake');
-C.add('bri',265,-1,'happy',{show:5});C.go('bri',5.1,148);C.DIR.ins=1;C.idle('ins',th+.1);
+C.add('bri',265,-1,'happy',{show:5});C.go('bri',5.1,148,1);C.DIR.ins=1;C.idle('ins',th+.1);
 const tf=C.greet('ins','bri',8.6,'highfive');
 C.DIR.ins=1;C.move('ins',tf+.3,'point');C.look(tf+.4,190);C.move('bri',tf+.9,'shrug');C.move('dot',tf+1.2,'nod');
 module.exports={TITLE:'HELLO',SUB:null,WINNER:'',SLOW:null,start:{ins:110,vil:300},S:C.S,MOOD:C.MOOD,EV:C.EV,EXTRA:C.EXTRA,HIDE:C.HIDE,
