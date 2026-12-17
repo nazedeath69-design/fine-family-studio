@@ -26,7 +26,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] dusk and dawn (cycle 13)
 - [x] umbrellas (cycle 8)
 - [x] crowd: random idle variety (look around, chat, point), crowd parts for vehicles
-- [ ] props: bench sit, trash can knock-over, mailbox, bicycle, balloons, flower pots that break
+- [~] props (bench, trash can, plant pot done; mailbox, bicycle, balloons left): bench sit, trash can knock-over, mailbox, bicycle, balloons, flower pots that break
 - [ ] interactions: pick up the handcuff clue, open shop door and step in, wave hello, handshake, high-five
 - [ ] camera: staged-scene shot lists (two-shot for interview, slow push-in on a reveal), within the steady-camera rules
 - [ ] puddle reflections of vehicles and lights
@@ -53,3 +53,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 16: walk/run start lean and stop settle; dust puffs on run start and stop (all scenes)
 - cycle 17: crowd idle life (glance, chat, point) and group parting for vehicles; demo fight_demo_crowd.js
 - cycle 18: furniture props in staged scenes (C.prop), bench sitting (C.sitOn / row sit), two-seat bench
+- cycle 19: trash can knock-over and plant pot smash (auto on falls/knockback, C.knock), smash.wav from earshot

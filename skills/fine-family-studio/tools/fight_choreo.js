@@ -19,6 +19,7 @@ function Choreo(start){
   o.guard=(id,t)=>{S[id].push([t,'guard',X[id],DIR[id]]);return o;};
   o.turn=(id,t)=>{DIR[id]*=-1;S[id].push([t,'guard',X[id],DIR[id]]);return o;};
   o.sit=(id,t,x)=>{X[id]=x;S[id].push([t,'sit',x,DIR[id]]);return o;};
+  o.knock=(t,x,side=1)=>{EV.push([t,'knock',side,'ins',x]);return o;};   // tip the nearest trash can / smash the nearest plant pot at x
   o.PROPS=[];o.prop=(k,x,y=-2)=>{o.PROPS.push({k,x,y});return o;};   // furniture sits on the back row (y -2) so people walk in front of it
   // walk to a bench seat (seat -11 = left half, +11 = right half) and sit; returns the time seated
   o.sitOn=(id,t,bx,{seat=-11}={})=>{const sx=bx+seat,ts=+(t+Math.abs(X[id]-sx)/40+.5).toFixed(3);o.go(id,t,sx);o.sit(id,ts,sx);return ts;};

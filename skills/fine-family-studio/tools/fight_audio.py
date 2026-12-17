@@ -5,7 +5,7 @@ SR=48000
 def load(f):
     r=subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
     a=np.frombuffer(r,np.float32).copy();return a/(np.abs(a).max()+1e-9)
-S={k:load(f) for k,f in {k:os.path.join(SFX,f) for k,f in dict(wh='whoosh.mp3',b1='bodyhit1.mp3',b2='bodyhit2.mp3',fall='bodyfall.mp3',boom='boom.mp3',zap='zap.wav',charge='charge.wav',tp='teleport.mp3',fire='fire.wav',ice='ice.wav',water='water.wav',steam='steam.wav',alarm='alarm.wav',rain='rain.wav',siren='siren.wav',burst='burst.wav',door='door.wav',clank='clank.wav',cuffs='cuffs.wav',cheer='cheer.wav',popper='popper.wav',thunder='thunder.wav',highfive='highfive.wav').items()}.items()}
+S={k:load(f) for k,f in {k:os.path.join(SFX,f) for k,f in dict(wh='whoosh.mp3',b1='bodyhit1.mp3',b2='bodyhit2.mp3',fall='bodyfall.mp3',boom='boom.mp3',zap='zap.wav',charge='charge.wav',tp='teleport.mp3',fire='fire.wav',ice='ice.wav',water='water.wav',steam='steam.wav',alarm='alarm.wav',rain='rain.wav',siren='siren.wav',burst='burst.wav',door='door.wav',clank='clank.wav',cuffs='cuffs.wav',cheer='cheer.wav',popper='popper.wav',thunder='thunder.wav',highfive='highfive.wav',smash='smash.wav').items()}.items()}
 ev=json.load(open('fight_events.json'));N=int(ev['frames']/30*SR)+SR;mix=np.zeros(N,np.float32)
 def put(a,t,g,rate=1.0,cut=None):
     if rate!=1.0:a=np.interp(np.arange(0,len(a),rate),np.arange(len(a)),a).astype(np.float32)
@@ -59,6 +59,7 @@ for e in ev['log']:
         for k in range(int(L*5.5)):
             tb=t+k/5.5+(.04 if k%3==1 else 0);n=int(.07*SR);x=np.arange(n)/SR;fq=f0*(1+.12*((k*7)%5-2)/2);put((np.sign(np.sin(2*np.pi*fq*x))*.5+np.sin(2*np.pi*fq*2*x)*.3)*np.exp(-x*25)*.35,tb,.5)
     elif kd=='door':put(S['door'],t-.6,.5)           # ambulance side door (peak at .68 s)
+    elif kd=='smash':put(S['smash'],t,.4)         # plant pot smashed
     elif kd=='clank':put(S['clank'],t,.35)          # ladder set against the wall
     elif kd=='siren':put(S['siren'],t,.45)            # fire truck arriving
     elif kd=='burst':put(S['burst'],t,.8);put(S['b2'],t+.02,.4,.7)   # hydrant cap pops off

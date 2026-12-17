@@ -28,3 +28,4 @@ Not bundled (attribution-licensed or large): bell (CC BY 4.0), clash3 (CC BY 3.0
 - popper.wav: earshot make (party_popper/pop), generated, no licence restrictions.
 - thunder.wav: earshot make (thunder/distant), generated, no licence restrictions.
 - highfive.wav: earshot make (clap/hands), generated, no licence restrictions.
+- smash.wav: earshot make (break/glass), generated, no licence restrictions.
