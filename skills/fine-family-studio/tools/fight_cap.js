@@ -98,11 +98,12 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
   else if(ty==='floor'){z=2.2;x=W.x;y=GY+3-67.5/z;}
   else if(ty==='ots'){/* over-the-shoulder (2D): steady z 1.9 framing with o.a ~19% from the near frame edge and o.b in the open space; ground kept in (feet visible) */const a2=ents.find(q=>q.id===o.a),b2=ents.find(q=>q.id===o.b);z=o.z||1.9;if(a2&&b2){const sg=b2.x>=a2.x?1:-1,hw=120/z;x=a2.x+sg*hw*(o.k||.62);}y=GY+8-67.5/z;}
   else if(ty==='low'){/* low-angle reveal: ground pinned to the frame bottom (feet always in), zoom eases from z0 (legs) to z1 (whole figure towering, low horizon); steady, no tilt */const tt=CAM[i][0],d=Math.max(2.5,o.d||3.5),q=Math.min(1,Math.max(0,(t-tt)/d)),e2=q*q*(3-2*q);z=(o.z0||3)+((o.z1||1.8)-(o.z0||3))*e2;x=(W?W.x:(o.x!=null?o.x:mx))+(o.lead||0);y=GY+3-67.5/z;}
+  else if(ty==='dolly'){/* lateral dolly: camera glides beside o.who at z (default 1.5), leading ~28% of the half-width in the walking direction (measured motion), heavy damping so it starts and stops smoothly; steady, no shake */z=o.z||1.5;if(W){if(dt>0){const v=W._dpx!=null?W.x-W._dpx:0;W._dpx=W.x;W._dl=(W._dl||0)+((Math.abs(v)>.03?Math.sign(v):0)*(120/z)*.28-(W._dl||0))*.035;}x=W.x+(W._dl||0);}y=GY+8-67.5/z;}
   else if(ty==='hero'){z=1.55;x=W.x;y=GY+4-67.5/z;}   // room above for the victory jump
   let rot=o.tilt||0;
   window.CAMTY=ty;window.CAMWHO=W;
   if(i!==camI){camI=i;if(!o.ease&&!_ez)Object.assign(CB,{x,y,z,rot});}
-  if(dt>0){const f=o.ease?.07:.25;CB.x+=(x-CB.x)*f;CB.y+=(y-CB.y)*f;CB.z+=(z-CB.z)*f;CB.rot+=(rot-CB.rot)*f;}   // frozen re-renders (dt 0) keep the base still
+  if(dt>0){const f=o.ease?.07:ty==='dolly'?.08:.25;CB.x+=(x-CB.x)*f;CB.y+=(y-CB.y)*f;CB.z+=(z-CB.z)*f;CB.rot+=(rot-CB.rot)*f;}   // frozen re-renders (dt 0) keep the base still
   // punch-in is applied on top of the base shot every frame, never accumulated into it
   cam.x=CB.x;cam.y=CB.y;cam.z=CB.z;cam.rot=CB.rot;cam.vig=ty==='face'?.6:ty==='low'?.45:.25;
   if(PUNCH){const k=PUNCH.k;cam.z=CB.z*(1+PUNCH.a*k);cam.x+=(PUNCH.x-cam.x)*.6*k;cam.y+=(PUNCH.y-cam.y)*.6*k;}

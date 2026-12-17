@@ -140,6 +140,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 62: Gramps feeds pigeons from the bench (crumb arcs, birds gather and peck, arrivals fly in)
 - cycle 63: newspaper reading on the bench with page turns
 - cycle 64: sweeper NPC pushing leaves into a pile
+- cycle 65: lateral dolly camera with walking-direction lead
 ## Backlog batch 4 (added at cycle 56)
 - [x] street lamps switch on at dusk with a warm-up flicker
 - [x] lightning: flash lights the street, people become silhouettes for a frame, delayed thunder
@@ -149,7 +150,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] grandpa feeds pigeons (throws crumbs, pigeons gather and peck)
 - [x] reading a newspaper on the bench (open paper, page turn)
 - [x] sweeper NPC with a broom pushing leaves into a pile
-- [ ] camera: slow lateral dolly tracking a walker (steady, no shake)
+- [x] camera: slow lateral dolly tracking a walker (steady, no shake)
 - [ ] rain intensity ramps drizzle -> downpour -> drizzle with matching sound
 - [ ] dawn fog layers drifting across the street, burning off
 - [ ] delivery cyclist drops a parcel at a door and rings
