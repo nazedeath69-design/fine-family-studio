@@ -162,3 +162,12 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - Camera: `CAM:[[0,'wide',{x:120}]]` locks a staged scene on the whole street.
 - `Choreo({x,dir:{vil:1}})` sets a starting facing.
 - Demo: tools/fight_demo_ambulance.js.
+
+## Police car, handcuffs, cheering crowd
+- `C.police(t,x0,x1,{d,dir})`: black-and-white sedan, red/blue bar, faint wash, siren; rear door at `C.copDoor()` opens at the returned time. `C.copLeave(t,x2)` shuts the door and drives off.
+- `C.standUp(r,t)`: getup from lying (keeps X in step). `C.X`/`C.DIR`: live positions for staging.
+- `C.arrest(c,r,t)`: c stands behind r (`C.go(c,t,C.X[r]-16*C.DIR[r])` first); c `cuff`, r `cuffed` (hands behind the back, head down, cuffs drawn via the `cuffs` key), cuffs.wav click.
+- `C.perpWalk(c,r,t)`: cuffed r `cuffwalk`s (25 px/s) to the rear door and is put in (hidden); c goes ahead to hold the door.
+- `C.crowd(ids,t0,t1)`: each id alternates `cheer` (arms up, hops) and `clap`, staggered; looped crowd cheer sound. Officers NPCs `cop`, `co2`.
+- Spacing: keep crowd members ~25 px apart or they merge into one shape.
+- Demo: tools/fight_demo_police.js.

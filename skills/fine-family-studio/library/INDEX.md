@@ -26,6 +26,7 @@
 | Paramedics | character | built | npc, medic, ambulance | med and me2, green jackets |
 | Pilot | character/npc | built | aviation | Slim (th .1, s 1.03). |
 | Pip | character/main | built | family, child, ectomorph | Smallest, thin. Beanie with propeller. Curious, child voice. |
+| Police officers | character | built | npc, police, officer | cop and co2, navy uniforms, peaked caps |
 | Sailor | character/npc | built | harbor, endo-meso | Stocky, strong (fat .35, mus .65). |
 | Student | character/npc | built | school, ectomorph | Slim (th .15). |
 | Tourist | character/npc | built | comedy, endo-meso | Soft and sturdy (fat .5, mus .35). |
@@ -54,6 +55,7 @@
 
 | Name | Type | Status | Tags | Characteristics |
 |---|---|---|---|---|
+| Cheering crowd | effect | built | crowd, cheer, clap, celebration | any NPCs alternating cheer/clap, staggered, crowd sound |
 | Mood tints | effect/mood | built | neutral, happy, sad, angry, scared, embarrassed, sleepy, love, sick, surprised, confused, excited | Body tint per mood. |
 | Weather and effects set | effect | built | rain, storm, snow, fog, leaves, fireflies, campfire, smoke, birds, sun rays | Built-in toggles. Flash, shockwave and hit-stop are used in test-run sequences. |
 
@@ -127,6 +129,7 @@
 | Crate | prop | built | wood, box, push, pull | 22x24 wooden crate for push and pull |
 | Door (closed/open) | prop | built | door, entrance, interior | 30x62 framed door; door and dooropen states |
 | Fire truck ground ladder | prop | built | ladder, climb, fire truck | taken off the truck roof, carried overhead, raised face-on against a wall, climbed |
+| Handcuffs | prop | built | cuffs, arrest, police | drawn behind the back while the pose has cuffs>.5; cuff/cuffed/cuffwalk moves |
 | Ladder | prop | built | climb, wood | 12x96 ladder for climb |
 | Parcel | prop | built | box, carry, throw, pickup | 12x10 cardboard parcel for pick up and throw |
 | Wheeled stretcher | prop | built | stretcher, gurney, rescue, medic | rolls on a keyed path, carries a lying character, loaded at the ambulance door |
@@ -194,6 +197,7 @@
 |---|---|---|---|---|
 | Ambulance | vehicle | built | ambulance, rescue, siren, lights, stretcher | white van, red stripe and cross, side door opens, red/white lights, drives off |
 | Fire truck | vehicle | built | fire, truck, siren, lights, rescue | red engine, ladder, red/blue light bar, siren cue, eases in and parks |
+| Police car | vehicle | built | police, car, siren, lights, arrest | black-and-white sedan, red/blue bar, rear door, drives in and off |
 
 ## Weapon
 

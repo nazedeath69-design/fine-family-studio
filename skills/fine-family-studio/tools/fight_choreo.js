@@ -6,13 +6,13 @@
 //   SLOW:  [t0, t1, rate] slow-motion ramp in sim time
 const D={punch:.55,cross:.6,uppercut:.7,haymaker:.75,kick:.75,highkick:.85,spinkick:1.0,swing:.8,block:.8,dodge:.9,hurt:.9,fall:1.2,getup:1.3,crouch:1.0,victory:1.5,dive:1.2,roll:.8,tackle:.9,flykick:1.0,sweep:.8,knee:.6,elbow:.55,headbutt:.7,backflip:1.0,slide:1.0,grab:1.2,thrown:1.2,tacklefall:1.4,tackled:1.0,wallkick:1.2,
   takeoff:1.0,hover:1.0,flydash:1.0,land:1.0,laser:1.4,blast:1.3,powerup:1.6,teleport:.8,blinkbehind:.8,shield:1.4,groundpound:1.2,
-  telekinesis:2.0,firebreath:1.6,icebreath:1.6,clones:1.6,beam:2.4,beamwin:2.4,beamlose:2.4,tklift:2.4,levitated:2.4,strugglewin:3.6,strugglelose:3.6,hotfoot:1.2,extinguish:2.0,slip:1.4,hoseup:1.2,hosespray:3.0,liftcarry:1.4,liftedup:1.4,carrywalk:3.0,carried:3.0,ladderpick:.8,laddercarry:1.8,ladderraise:.6,ladderup:3.0,ladderlook:1.6,ladderdown:2.4,stretcherlift:1.2,pushwalk:1.6,ongurney:1.2,gurneyroll:8.0};
+  telekinesis:2.0,firebreath:1.6,icebreath:1.6,clones:1.6,beam:2.4,beamwin:2.4,beamlose:2.4,tklift:2.4,levitated:2.4,strugglewin:3.6,strugglelose:3.6,hotfoot:1.2,extinguish:2.0,slip:1.4,hoseup:1.2,hosespray:3.0,liftcarry:1.4,liftedup:1.4,carrywalk:3.0,carried:3.0,ladderpick:.8,laddercarry:1.8,ladderraise:.6,ladderup:3.0,ladderlook:1.6,ladderdown:2.4,stretcherlift:1.2,pushwalk:1.6,ongurney:1.2,gurneyroll:8.0,cuffed:.8,cuffwalk:8.0,cuff:1.0,cheer:1.0,clap:.6};
 // where a move leaves the body (px along facing) and whether it ends facing the other way; the next row starts there
 const END={flydash:90,teleport:50,blinkbehind:80,dive:62,roll:28,tackle:26,flykick:26,elbow:4,headbutt:5,backflip:-18,slide:32,tacklefall:24,wallkick:-26,hotfoot:12,carrywalk:90,laddercarry:48,pushwalk:44},FLIP={grab:1,wallkick:1,blinkbehind:1};
 const HK={punch:.4,cross:.45,uppercut:.5,haymaker:.5,kick:.45,highkick:.48,spinkick:.58,swing:.48,tackle:.5,flykick:.52,sweep:.45,knee:.45,elbow:.45,headbutt:.5,grab:.3,tacklefall:.43,wallkick:.6}; // contact fraction of each strike
 const HT={punch:-32,cross:-32,uppercut:-40,haymaker:-30,kick:-24,highkick:-34,spinkick:-30,swing:-24,tackle:-26,flykick:-30,sweep:-4,knee:-22,elbow:-34,headbutt:-40,grab:-32,tacklefall:-26,wallkick:-30};
 function Choreo(start){
-  const S={ins:[],vil:[]},MOOD={ins:[],vil:[]},EV=[],X={...start.x},DIR={ins:1,vil:-1,...(start.dir||{})},o={S,MOOD,EV,SLOW:null,SPRINK:[],EXTRA:[],RAIN:[],TRUCK:null,GEYSER:[],AMB:null,GURNEY:null,LADDER:null,HIDE:{}};
+  const S={ins:[],vil:[]},MOOD={ins:[],vil:[]},EV=[],X={...start.x},DIR={ins:1,vil:-1,...(start.dir||{})},o={S,MOOD,EV,SLOW:null,SPRINK:[],EXTRA:[],RAIN:[],TRUCK:null,GEYSER:[],AMB:null,COP:null,GURNEY:null,LADDER:null,HIDE:{}};
   const other=id=>id==='ins'?'vil':'ins';
   o.go=(id,t,x,run)=>{X[id]=x;S[id].push([t,'go',x,DIR[id],run?1:0]);return o;};
   o.dash=(id,t,x)=>{X[id]=x;S[id].push([t,'dash',x,DIR[id]]);return o;};
@@ -136,7 +136,23 @@ function Choreo(start){
   o.ladder=(f,t,{look=1.6,len=76}={})=>{o.move(f,t,'ladderpick');const tc=+(t+D.ladderpick).toFixed(3);o.move(f,tc,'laddercarry');const tr=+(tc+D.laddercarry).toFixed(3);
     o.LADDER={id:f,tPick:+(t+.4).toFixed(3),tRaise:+(tr+.1).toFixed(3),x:X[f],len};o.move(f,tr,'ladderraise');EV.push([+(tr+.5).toFixed(3),'clank',1,f,0]);
     let u=+(tr+D.ladderraise+.1).toFixed(3);o.move(f,u,'ladderup');u=+(u+D.ladderup).toFixed(3);o.move(f,u,'ladderlook',D.ladderlook/look);u=+(u+look).toFixed(3);o.move(f,u,'ladderdown');u=+(u+D.ladderdown).toFixed(3);DIR[f]*=-1;o.idle(f,+(u+.1).toFixed(3));return u;};
+  // police car: like the ambulance - drives in (siren at t-.8, red/blue bar), rear door opens at the returned time, at o.copDoor().
+  o.police=(t,x0,x1,{d=2.4,dir=-1}={})=>{o.COP={t,x0,x1,d,dir,lights:[t,999],door:[+(t+d+.4).toFixed(3),999]};EV.push([+(t-.8).toFixed(3),'siren',1,'ins',0]);return +(t+d+.4).toFixed(3);};
+  o.copDoor=()=>o.COP.x1-7*o.COP.dir;
+  o.copLeave=(t,x2,{d=3.0}={})=>{Object.assign(o.COP,{t2:t,x2,d2:d});o.COP.door[1]=+(t-.4).toFixed(3);EV.push([+(t-.4).toFixed(3),'door',1,'ins',0]);EV.push([t,'siren',1,'ins',0]);return +(t+d).toFixed(3);};
+  // stand up from lying (getup ends 9 px back from the lying spot). Returns the end time.
+  o.standUp=(r,t)=>{o.move(r,t,'getup');X[r]-=9*DIR[r];return +(t+D.getup).toFixed(3);};
+  // handcuffs: c stands right behind r (o.go(c,..,X[r]-16*DIR[r]) first) and faces the same way; c reaches in, r's hands go behind the back
+  // and the cuffs click shut (cuffs.wav). r keeps the cuffed pose. Returns the end time.
+  o.arrest=(c,r,t)=>{DIR[c]=DIR[r];S[c].push([t,'m','cuff',X[c],DIR[c],1]);S[r].push([+(t+.2).toFixed(3),'m','cuffed',X[r],DIR[r],1]);EV.push([+(t+.2+.62*D.cuffed).toFixed(3),'cuffs',1,c,0]);return +(t+D.cuff).toFixed(3);};
+  // perp walk: cuffed r walks (25 px/s) to the police car's rear door and is put in (hidden); c goes ahead to hold the door. Returns the load time.
+  o.perpWalk=(c,r,t)=>{const door=o.copDoor(),sg=Math.sign(door-X[r]),dist=Math.abs(door-X[r]);DIR[r]=sg;o.go(c,t,door+sg*16);S[r].push([+(t+.3).toFixed(3),'m','cuffwalk',X[r],sg,1]);
+    const tl=+(t+.3+dist/25).toFixed(3);X[r]=door;o.hide(r,tl);EV.push([+(tl+.3).toFixed(3),'door',1,'ins',0]);return tl;};
+  // cheering crowd: each id alternates cheer / clap from t0 to t1 (staggered so they never move in unison), then idles. Crowd sound for the run.
+  o.crowd=(ids,t0,t1)=>{ids.forEach((id,i)=>{let t=+(t0+i*.17).toFixed(3),k=i;while(t<t1-.6){const m=k%3===2?'clap':'cheer';S[id].push([t,'m',m,X[id],DIR[id],1]);t=+(t+D[m]).toFixed(3);k++;}o.idle(id,t);});
+    EV.push([t0,'cheer',1,'ins',0,+(t1-t0+.6).toFixed(2)]);return o;};
   o.fallen=(id,t)=>EV.push([t,'fall',3,other(id),0]);
+  o.X=X;o.DIR=DIR;   // live positions and facings, for staging (e.g. stand behind someone)
   return o;}
 
 // ---- 30 s fast fight: Inspector Fine vs Warden Tock ----

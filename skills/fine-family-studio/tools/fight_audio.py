@@ -5,7 +5,7 @@ SR=48000
 def load(f):
     r=subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
     a=np.frombuffer(r,np.float32).copy();return a/(np.abs(a).max()+1e-9)
-S={k:load(f) for k,f in {k:os.path.join(SFX,f) for k,f in dict(wh='whoosh.mp3',b1='bodyhit1.mp3',b2='bodyhit2.mp3',fall='bodyfall.mp3',boom='boom.mp3',zap='zap.wav',charge='charge.wav',tp='teleport.mp3',fire='fire.wav',ice='ice.wav',water='water.wav',steam='steam.wav',alarm='alarm.wav',rain='rain.wav',siren='siren.wav',burst='burst.wav',door='door.wav',clank='clank.wav').items()}.items()}
+S={k:load(f) for k,f in {k:os.path.join(SFX,f) for k,f in dict(wh='whoosh.mp3',b1='bodyhit1.mp3',b2='bodyhit2.mp3',fall='bodyfall.mp3',boom='boom.mp3',zap='zap.wav',charge='charge.wav',tp='teleport.mp3',fire='fire.wav',ice='ice.wav',water='water.wav',steam='steam.wav',alarm='alarm.wav',rain='rain.wav',siren='siren.wav',burst='burst.wav',door='door.wav',clank='clank.wav',cuffs='cuffs.wav',cheer='cheer.wav').items()}.items()}
 ev=json.load(open('fight_events.json'));N=int(ev['frames']/30*SR)+SR;mix=np.zeros(N,np.float32)
 def put(a,t,g,rate=1.0,cut=None):
     if rate!=1.0:a=np.interp(np.arange(0,len(a),rate),np.arange(len(a)),a).astype(np.float32)
@@ -47,6 +47,9 @@ for e in ev['log']:
         h=e.get('h');L=float(h) if isinstance(h,(int,float)) else 3.0;src=S['water'][:int(3.2*SR)] if kd=='hose' else S['rain']
         if kd=='hose':src=np.interp(np.arange(0,len(src),.8),np.arange(len(src)),src).astype(np.float32)
         a=np.tile(src,int(L*SR/len(src))+1)[:int(L*SR)].copy();f=min(int(.8*SR),len(a)//3);a[:f]*=np.linspace(0,1,f);a[-f:]*=np.linspace(1,0,f);put(a,t,.75 if kd=='hose' else .9)
+    elif kd=='cuffs':c=S['cuffs'][:int(.62*SR)].copy();f=int(.12*SR);c[-f:]*=np.linspace(1,0,f);put(c,t-.3,.6)   # handcuffs ratchet (peak at .34 s)
+    elif kd=='cheer':  # crowd cheering and clapping, looped for tag seconds with fades
+        h=e.get('h');L=float(h) if isinstance(h,(int,float)) else 4.0;a=np.tile(S['cheer'],int(L*SR/len(S['cheer']))+1)[:int(L*SR)].copy();f=min(int(.6*SR),len(a)//3);a[:f]*=np.linspace(0,1,f);a[-f:]*=np.linspace(1,0,f);put(a,t,.55)
     elif kd=='door':put(S['door'],t-.6,.5)           # ambulance side door (peak at .68 s)
     elif kd=='clank':put(S['clank'],t,.35)          # ladder set against the wall
     elif kd=='siren':put(S['siren'],t,.45)            # fire truck arriving

@@ -203,3 +203,8 @@ Next: hat and hood lag on jumps, scarf and tie flutter, sleeves bunching at the 
 - Added ambulance (side door, lights, leave), wheeled stretcher rescue with two paramedic NPCs, ground ladder taken off the truck and climbed; hide-at-time for any character; wide shot locked on a world x.
 - Fixed: stretcher roll length now follows the real distance (long roll move cut by the loading time) so the stretcher stops at the door; firefighter left in a climbing pose after the descent now turns and idles.
 - Next ideas: aerial turntable ladder, crowd of cheering NPCs, police car with the cuffing of Tock.
+
+## Cycle: police car, handcuffs, cheering crowd
+- Added police car, arrest (cuff/cuffed with drawn cuffs), perp walk into the car, cheering/clapping crowd, two officer NPCs; earshot cuffs (ratchet) and crowd cheer sounds.
+- Fixed: crowd packed too tight (merged silhouettes) -> ~25 px spacing; second officer used as crowd control so the perp-walk path stays clear.
+- Next ideas: news van and reporter, confetti, Tock escaping from the car (Part 2 hook).

@@ -1756,6 +1756,61 @@
    "traits": "med and me2, green jackets",
    "status": "built",
    "where": "page SPECS med/me2"
+  },
+  {
+   "id": "policecar",
+   "name": "Police car",
+   "category": "vehicle",
+   "tags": [
+    "police",
+    "car",
+    "siren",
+    "lights",
+    "arrest"
+   ],
+   "traits": "black-and-white sedan, red/blue bar, rear door, drives in and off",
+   "status": "built",
+   "where": "page abCop; choreo C.police/copLeave"
+  },
+  {
+   "id": "handcuffs",
+   "name": "Handcuffs",
+   "category": "prop",
+   "tags": [
+    "cuffs",
+    "arrest",
+    "police"
+   ],
+   "traits": "drawn behind the back while the pose has cuffs>.5; cuff/cuffed/cuffwalk moves",
+   "status": "built",
+   "where": "page abCuffs; choreo C.arrest/perpWalk"
+  },
+  {
+   "id": "police",
+   "name": "Police officers",
+   "category": "character",
+   "tags": [
+    "npc",
+    "police",
+    "officer"
+   ],
+   "traits": "cop and co2, navy uniforms, peaked caps",
+   "status": "built",
+   "where": "page SPECS cop/co2"
+  },
+  {
+   "id": "crowd",
+   "name": "Cheering crowd",
+   "category": "effect",
+   "tags": [
+    "crowd",
+    "cheer",
+    "clap",
+    "celebration"
+   ],
+   "traits": "any NPCs alternating cheer/clap, staggered, crowd sound",
+   "status": "built",
+   "where": "choreo C.crowd"
   }
  ]
 }
