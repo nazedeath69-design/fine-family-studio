@@ -5,7 +5,7 @@ SR=48000
 def load(f):
     r=subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
     a=np.frombuffer(r,np.float32).copy();return a/(np.abs(a).max()+1e-9)
-S={k:load(f) for k,f in {k:os.path.join(SFX,f) for k,f in dict(wh='whoosh.mp3',b1='bodyhit1.mp3',b2='bodyhit2.mp3',fall='bodyfall.mp3',boom='boom.mp3',zap='zap.wav',charge='charge.wav',tp='teleport.mp3',fire='fire.wav',ice='ice.wav',water='water.wav',steam='steam.wav',alarm='alarm.wav',rain='rain.wav',siren='siren.wav',burst='burst.wav',door='door.wav',clank='clank.wav',cuffs='cuffs.wav',cheer='cheer.wav',popper='popper.wav',thunder='thunder.wav').items()}.items()}
+S={k:load(f) for k,f in {k:os.path.join(SFX,f) for k,f in dict(wh='whoosh.mp3',b1='bodyhit1.mp3',b2='bodyhit2.mp3',fall='bodyfall.mp3',boom='boom.mp3',zap='zap.wav',charge='charge.wav',tp='teleport.mp3',fire='fire.wav',ice='ice.wav',water='water.wav',steam='steam.wav',alarm='alarm.wav',rain='rain.wav',siren='siren.wav',burst='burst.wav',door='door.wav',clank='clank.wav',cuffs='cuffs.wav',cheer='cheer.wav',popper='popper.wav',thunder='thunder.wav',highfive='highfive.wav').items()}.items()}
 ev=json.load(open('fight_events.json'));N=int(ev['frames']/30*SR)+SR;mix=np.zeros(N,np.float32)
 def put(a,t,g,rate=1.0,cut=None):
     if rate!=1.0:a=np.interp(np.arange(0,len(a),rate),np.arange(len(a)),a).astype(np.float32)
@@ -51,6 +51,7 @@ for e in ev['log']:
     elif kd=='cheer':  # crowd cheering and clapping, looped for tag seconds with fades
         h=e.get('h');L=float(h) if isinstance(h,(int,float)) else 4.0;a=np.tile(S['cheer'],int(L*SR/len(S['cheer']))+1)[:int(L*SR)].copy();f=min(int(.6*SR),len(a)//3);a[:f]*=np.linspace(0,1,f);a[-f:]*=np.linspace(1,0,f);put(a,t,.55)
     elif kd=='thunder':th=S['thunder'];put(th[int(2.0*SR):],t,.7)   # flash at t, rumble peak ~1.2 s later
+    elif kd=='highfive':put(S['highfive'],t,.9)
     elif kd=='pop':put(S['popper'],t,.6)                # confetti cannon
     elif kd=='engine':put(S['wh'],t,.25,.5,.6)       # van pulling in (low whoosh)
     elif kd=='talk':   # character blips while someone talks (tag = seconds); pitch from the speaker id

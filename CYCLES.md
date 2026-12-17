@@ -49,3 +49,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 12: street lamps with flicker-on, light cones and pools.
 - cycle 13: dusk and dawn grades in the weather timeline; lamps on at dusk.
 - cycle 14: snow settles on the pavement and lamps, footprints in snow, melts after.
+- cycle 15: social gestures and greetings (wave, handshake, high-five, point, nod, shrug)

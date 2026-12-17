@@ -6,7 +6,7 @@
 //   SLOW:  [t0, t1, rate] slow-motion ramp in sim time
 const D={punch:.55,cross:.6,uppercut:.7,haymaker:.75,kick:.75,highkick:.85,spinkick:1.0,swing:.8,block:.8,dodge:.9,hurt:.9,fall:1.2,getup:1.3,crouch:1.0,victory:1.5,dive:1.2,roll:.8,tackle:.9,flykick:1.0,sweep:.8,knee:.6,elbow:.55,headbutt:.7,backflip:1.0,slide:1.0,grab:1.2,thrown:1.2,tacklefall:1.4,tackled:1.0,wallkick:1.2,
   takeoff:1.0,hover:1.0,flydash:1.0,land:1.0,laser:1.4,blast:1.3,powerup:1.6,teleport:.8,blinkbehind:.8,shield:1.4,groundpound:1.2,
-  telekinesis:2.0,firebreath:1.6,icebreath:1.6,clones:1.6,beam:2.4,beamwin:2.4,beamlose:2.4,tklift:2.4,levitated:2.4,strugglewin:3.6,strugglelose:3.6,hotfoot:1.2,extinguish:2.0,slip:1.4,hoseup:1.2,hosespray:3.0,liftcarry:1.4,liftedup:1.4,carrywalk:3.0,carried:3.0,ladderpick:.8,laddercarry:1.8,ladderraise:.6,ladderup:3.0,ladderlook:1.6,ladderdown:2.4,stretcherlift:1.2,pushwalk:1.6,ongurney:1.2,gurneyroll:8.0,cuffed:.8,cuffwalk:8.0,cuff:1.0,cheer:1.0,clap:.6,micask:1.6,michold:2.0,tvcam:1.0,interview:3.0};
+  telekinesis:2.0,firebreath:1.6,icebreath:1.6,clones:1.6,beam:2.4,beamwin:2.4,beamlose:2.4,tklift:2.4,levitated:2.4,strugglewin:3.6,strugglelose:3.6,hotfoot:1.2,extinguish:2.0,slip:1.4,hoseup:1.2,hosespray:3.0,liftcarry:1.4,liftedup:1.4,carrywalk:3.0,carried:3.0,ladderpick:.8,laddercarry:1.8,ladderraise:.6,ladderup:3.0,ladderlook:1.6,ladderdown:2.4,stretcherlift:1.2,pushwalk:1.6,ongurney:1.2,gurneyroll:8.0,cuffed:.8,cuffwalk:8.0,cuff:1.0,cheer:1.0,clap:.6,micask:1.6,michold:2.0,tvcam:1.0,interview:3.0,wave:1.2,handshake:1.4,highfive:.9,point:1.0,nod:.8,shrug:1.2};
 // where a move leaves the body (px along facing) and whether it ends facing the other way; the next row starts there
 const END={flydash:90,teleport:50,blinkbehind:80,dive:62,roll:28,tackle:26,flykick:26,elbow:4,headbutt:5,backflip:-18,slide:32,tacklefall:24,wallkick:-26,hotfoot:12,carrywalk:90,laddercarry:48,pushwalk:44},FLIP={grab:1,wallkick:1,blinkbehind:1};
 const HK={punch:.4,cross:.45,uppercut:.5,haymaker:.5,kick:.45,highkick:.48,spinkick:.58,swing:.48,tackle:.5,flykick:.52,sweep:.45,knee:.45,elbow:.45,headbutt:.5,grab:.3,tacklefall:.43,wallkick:.6}; // contact fraction of each strike
@@ -172,6 +172,9 @@ function Choreo(start){
   o.weather=(t,w)=>{o.WEATHER.push([t,w]);if(o._rv&&!w.rain){o._rv[5]=+(t-o._rv[0]).toFixed(2);o._rv=null;}if(w.rain&&!o._rv){o._rv=[t,'rain',1,'ins',0,60];EV.push(o._rv);}return o;};
   // street lamps at these x (posts always; they light up at night / storm / fog). Export LAMPS:C.LAMPS.
   o.lamps=(...xs)=>{o.LAMPS=xs;return o;};
+  // greetings between two people facing each other: 'handshake' (stand ~36 px apart) or 'highfive' (~38 px, clap at the touch).
+  // Turns them to face each other. Single gestures: o.move(id,t,'wave'|'point'|'nod'|'shrug').
+  o.greet=(a,b,t,kind='handshake')=>{DIR[a]=X[b]>X[a]?1:-1;DIR[b]=-DIR[a];o.move(a,t,kind);o.move(b,t,kind);if(kind==='highfive')EV.push([+(t+.45*D.highfive).toFixed(3),'highfive',1,a,0]);return +(t+D[kind]).toFixed(3);};
   o.X=X;o.DIR=DIR;   // live positions and facings, for staging (e.g. stand behind someone)
   return o;}
 
