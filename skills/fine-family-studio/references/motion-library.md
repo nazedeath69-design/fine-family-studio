@@ -102,3 +102,14 @@ Effects are drawn by the page from move keys, so every capture tool shows them: 
 | shield | 1.4 | palms forward, bubble up .3–.85 |
 | groundpound | 1.2 | jump, double-fist slam, shockwave travels ~160 px/s |
 Fight helpers (fight_choreo.js): `C.laser(t0,a,{res:'hit'|'shield'})`, `C.blast(t0,a,{launch})`, `C.groundPound(t0,a,{reach:75})`, `C.fly(id,t,'takeoff'|'hover'|'flydash'|'land'|'teleport'|'blinkbehind'|'powerup')`, `C.turn(id,t)`. Ranged hits are tagged `'ranged'` (no contact solving) and the receiver's reaction is timed to when the beam/shot/wave arrives. Sounds: zap, charge, teleport, whoosh events in fight_audio.py. Title and end cards: `TITLE`, `SUB`, `WINNER` (null hides). Demo: tools/fight_demo_abilities.js.
+
+### More powers
+Keys: `tk` (prop lifted in a glow, 0→1), `tkt` (thrown, 0→1), `tko` (which prop, default crate), `fire` / `ice` (breath cone from the mouth), `clone` (two copies spread out), `crush` (copies rush the foe), `beam` (two-handed energy beam), `bp` (beam power, .5 = even).
+| move | d (s) | notes |
+|---|---|---|
+| telekinesis | 2.0 | hand up, crate rises ~30 px ahead, wind back, hurl (~280 px/s), shatters on the foe |
+| firebreath / icebreath | 1.6 | inhale, lean in, particle cone up to 110 px, the foe flickers with flames / frost |
+| clones | 1.6 | hand sign, two copies split off, rush and vanish on the foe |
+| beam | 2.4 | charge at the hip, palms out, thick beam .35–.9 |
+| beamwin / beamlose | 2.4 | for a clash: the meeting point moves by the difference in `bp` and reaches the loser at .85 |
+Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`, `C.breath(t0,a,{ice})`, `C.clones`, `C.beam`, `C.beamClash(t0,winner)`. Falls need ~70 px of floor behind the receiver; reset accumulated knockback with a `go` row. Demo: tools/fight_demo_powers.js.

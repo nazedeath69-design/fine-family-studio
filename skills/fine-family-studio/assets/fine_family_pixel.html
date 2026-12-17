@@ -1113,7 +1113,7 @@ function frame(){requestAnimationFrame(frame);var now=performance.now()/1000,dt0
  ctx=bctx;fctx.clearRect(0,0,SW,SH);
  ctx.drawImage(bgSky,0,0);animBG(R2,SW,SH,GY,loc,night,T,1);ctx.drawImage(bgc,0,0);animBG(R2,SW,SH,GY,loc,night,T,2);
  doors.forEach(function(d){drawDoorBack(R2,d,night);if(!ents.some(function(e){return e.clip===d;}))drawDoorLeaf(R2,d,night);});
- fxBack(R2,T,night);abBack();
+ fxBack(R2,T,night);abBack();abBack2();
  var list=ents.filter(function(e){return !e.hidden&&e.img;}).map(function(e){return {e:e,y:e.y,x:e.x};}).concat(items.filter(function(it){return !it.holder;}).map(function(it){return {it:it,y:it.y,x:it.x};}));
  list.sort(function(a,b){return (a.y-b.y)||(a.x-b.x);});
  list.forEach(function(o){if(o.it){var it=o.it;ctx=bctx;shEll(R2,it.x,GY+it.y,it.st?Math.round(itemCanvas(it.k,false).w/2)-1:5,.3);itemDepth(it);drawItemAt(it,it.x,GY+it.y-it.z,false,false);if(it.st)propFx(it);return;}
@@ -1125,7 +1125,7 @@ function frame(){requestAnimationFrame(frame);var now=performance.now()/1000,dt0
  ents.forEach(function(e){if(e.hidden||!e.task||!e.task.it||e.task.it.holder!==e)return;ctx=isF(e)?fctx:bctx;var it=e.task.it,hp=heldPos(e);if(it.k==="paper"||it.k==="book"){var P=e.lastP;if(P&&P.hF)hp=[e.x+e.dir*((P.hN[0]+P.hF[0])/2),GY+e.y+(P.hN[1]+P.hF[1])/2];}
   if(e.wa!=null&&WPN[it.k]){if(Math.abs(e.wav||0)>7&&e.waH){e.waH.slice(0,-1).forEach(function(h,j,A){ctx.globalAlpha=.16*(j+1)/A.length*Math.min(1,Math.abs(e.wav)/14);drawItemAt(it,e.x+e.dir*h[1],GY+e.y+h[2],e.dir<0,true,h[0]);});ctx.globalAlpha=1;}drawItemAt(it,hp[0],hp[1],e.dir<0,true,e.wa);}else drawItemAt(it,hp[0],hp[1],e.dir<0,true);if(it.k==="coffee"&&Math.random()<dt*14)steamAt(hp[0],hp[1]-12);});
  ctx=bctx;doors.forEach(function(d){if(ents.some(function(e){return e.clip===d;}))drawDoorLeaf(R2,d,night);});
- abFront();fxFront(R2,T,night);ctx=fctx;drawFx();ctx=bctx;
+ abFront();abFront2();fxFront(R2,T,night);ctx=fctx;drawFx();ctx=bctx;
  if(T-(cam._snapT||-9)<.05)camUpdate(dt0);compose(dt0);}
 function btn(p,l,fn){var b=document.createElement("button");b.textContent=l;b.onclick=fn;document.getElementById(p).appendChild(b);return b;}
 btn("who","Lineup 1",function(){showLine(1);});btn("who","Lineup 2",function(){showLine(2);});IDS.forEach(function(id){btn("who",SPECS[id].n,function(){showSolo(id);});});
@@ -1277,8 +1277,48 @@ blinkbehind:{v:"s",d:.8,k:[[0,{}],[.2,mvK({tp:.5,sx:.6,sy:1.15})],[.42,mvK({tp:1
 shield:{v:"s",d:1.4,k:[[0,{}],[.2,mvK({ln:-.1,hN:[1,-.5],hF:[.95,-.4],hdN:"open",hdF:"open",brow:2,shield:.6})],[.3,mvK({ln:-.12,hN:[1,-.5],hF:[.95,-.4],hdN:"open",hdF:"open",brow:2,shield:1})],[.85,mvK({ln:-.12,hN:[1,-.5],hF:[.95,-.4],hdN:"open",hdF:"open",brow:2,shield:1})],[1,mvK({shield:0})]]},
 groundpound:{v:"s",d:1.2,k:[[0,{}],[.15,mvK({bob:8,sy:.86,hN:[-.4,.6],hF:[-.5,.5],aura:.3,brow:2})],[.35,mvK({hop:26,sy:1.1,hN:[.3,-1.15],hF:[.2,-1.15],aura:.6,brow:2,mouth:4,e:"out"})],[.5,mvK({hop:22,hN:[.3,-1.15],hF:[.2,-1.15],aura:.6,brow:2,mouth:4,quake:0})],[.58,mvK({bob:10,sy:.8,sx:1.15,ln:.4,hN:[.9,.9],hF:[.8,.95],aura:.8,brow:2,mouth:5,quake:.02,e:"in"})],[.95,mvK({bob:8,sy:.88,ln:.3,hN:[.9,.9],hF:[.8,.95],aura:.3,brow:2,quake:.99})],[.96,mvK({bob:8,ln:.3,hN:[.9,.9],hF:[.8,.95],quake:0})],[1,mvK({})]]}
 });
+/* ---- abilities 2: telekinesis (tk/tkt), breath (fire/ice), clones (clone/crush), energy beam (beam/bp) with beam clash ---- */
+function abHash(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+function abPalm(e){var h=abHead(e);return [h[0]+e.dir*16,h[1]+14];}
+function abBeamEnd(e,I){var P=abPalm(e),q=abFoe(e),Q=q&&q.abI;
+ if(q&&Q&&Q.beam>.02&&q.dir===-e.dir){var R=abPalm(q),f=Math.max(.04,Math.min(.96,.5+((I.bp||.5)-(Q.bp||.5))))+Math.sin(T*9)*.02;return {x:P[0]+(R[0]-P[0])*f,y:P[1]+(R[1]-P[1])*f,clash:1};}
+ return {x:q?abStop(e,q):e.x+e.dir*260,y:P[1],hit:!!q};}
+function abBack2(){ents.forEach(function(e){var I=e.abI,img=e.img;if(!I||!img||e.hidden)return;
+ if(I.clone>.02){var q=abFoe(e),tgt=q?q.x-e.dir*12:e.x+e.dir*60;[-1,1].forEach(function(s,j){var bx=e.x+s*e.dir*24*I.clone,cx=bx+(tgt-bx)*(I.crush||0);
+   if(I.crush>.02)for(var k=1;k<4;k++)abPx(cx-e.dir*(8+k*6),GY+e.y-20+k*7-j*4,10,1,"rgba(200,240,255,"+(.5*I.crush).toFixed(2)+")");
+   ctx.save();ctx.translate(Math.round(cx),GY+Math.round(e.y));if(e.dir<0)ctx.scale(-1,1);ctx.globalAlpha=(.82+.15*Math.sin(T*30+j))*Math.min(1,I.clone*2);ctx.drawImage(spr(img),-img.ox,-img.oy);ctx.globalAlpha=.22*Math.min(1,I.clone*2);ctx.drawImage(abTint(img,"rgb(150,230,255)"),-img.ox,-img.oy);ctx.restore();});}});}
+function abFront2(){ents.forEach(function(e){var I=e.abI,img=e.img;if(!I||!img||e.hidden)return;var h=abHead(e);
+ /* telekinesis: a prop rises in a glow and is hurled at the foe */
+ if(I.tk>.005){var it={k:I.tko||"crate"},o=itemCanvas(it.k,false),x0=e.x+e.dir*30,z=34*Math.min(1,I.tk)+Math.sin(T*6)*2,x=x0,y=GY+e.y-z,rot=Math.sin(T*3)*.2,q=abFoe(e),gone=0;
+  if(I.tkt>.001){x=x0+e.dir*I.tkt*170;y=GY+e.y-z+I.tkt*14;rot=I.tkt*6;var st=q?abStop(e,q):1e9;if(q&&(x-st)*e.dir>=0){gone=1;var hp=(x-st)*e.dir/170,al=Math.max(0,1-hp*3);
+    for(var d=0;d<12;d++){var a=abHash(d)*6.283,r=6+60*hp*(.5+abHash(d+7));abPx(st+Math.cos(a)*r,y-8+Math.sin(a)*r*.6+40*hp*hp*20/20,3,2,"rgba(160,110,60,"+al.toFixed(2)+")");}abBurst(st,y-8,6+20*hp,e,al);}}
+  if(!gone){ctx.fillStyle=abCol(e,.3+.15*Math.sin(T*20));ctx.fillRect(Math.round(x-o.w/2-2),Math.round(y-o.h-2),o.w+4,o.h+4);drawItemAt(it,x,y,false,false,rot);
+   if(!I.tkt)for(var s=0;s<5;s++){var ph=(T*1.3+s*.2)%1;abPx(x-o.w/2+abHash(s)*o.w,y+4-ph*(z+4)+z,1,2,abCol(e,1-ph));}}
+  var P=abPalm(e);abPx(P[0]-1,P[1]-12,3,3,abCol(e,.6));}
+ /* breath: particle cone from the mouth, stopped by the foe or their shield */
+ var br=I.fire>.02?"fire":I.ice>.02?"ice":null;
+ if(br){var A=I[br],mx=h[0]+e.dir*7,my=h[1]+6,q=abFoe(e),L=q?Math.min(110,Math.abs(abStop(e,q)-mx)+4):110;
+  for(var i=0;i<70;i++){var p=(T*2.4+i*.1371)%1,px=mx+e.dir*p*L,sp=2+p*13,py=my+(abHash(i)-.5)*sp*2-(br==="fire"?p*p*8:-p*2),sz=1+Math.round(p*3),c;
+   if(br==="fire")c=p<.2?[255,250,210]:p<.45?[255,210,60]:p<.75?[255,120,30]:[150,60,40];else c=p<.3?[255,255,255]:p<.7?[170,230,255]:[120,170,230];
+   abPx(px-sz/2,py-sz/2,sz,sz,"rgba("+c[0]+","+c[1]+","+c[2]+","+(A*(p<.75?1:(1-p)*4)).toFixed(2)+")");}
+  if(q&&L<110)for(var j=0;j<10;j++){var ph2=(T*3+j*.31)%1;abPx(q.x+(abHash(j+3)-.5)*14,GY+q.y-10-abHash(j)*30-ph2*10,2,2,br==="fire"?"rgba(255,160,40,"+(A*(1-ph2)).toFixed(2)+")":"rgba(210,245,255,"+(A*(1-ph2)).toFixed(2)+")");}}
+ /* energy beam (two hands); meets another beam in a clash that moves with the power keys (bp) */
+ if(I.beam>.02){var P2=abPalm(e),E=abBeamEnd(e,I),x0b=Math.min(P2[0],E.x),Lb=Math.abs(E.x-P2[0]),th=Math.round(3+4*I.beam),wob=Math.sin(T*50)>0?1:0;
+  abPx(x0b,E.y-th-wob,Lb,th*2+1+wob*2,abCol(e,.45*I.beam));abPx(x0b,E.y-th+1,Lb,th*2-1,abCol(e,.9*I.beam));abPx(x0b,E.y-1,Lb,3,"rgba(255,255,255,"+I.beam.toFixed(2)+")");
+  ctx.fillStyle=abCol(e,.6*I.beam);ctx.beginPath();ctx.arc(P2[0],P2[1],th+2,0,6.283);ctx.fill();
+  if(E.clash){var R2c=7+4*Math.sin(T*35);ctx.fillStyle="rgba(255,255,255,.9)";ctx.beginPath();ctx.arc(E.x,E.y,R2c,0,6.283);ctx.fill();for(var g=0;g<12;g++){var a2=g/12*6.283+T*4,l2=R2c+4+8*abHash(g+Math.floor(T*20));abPx(E.x+Math.cos(a2)*l2,E.y+Math.sin(a2)*l2,2,2,"rgba(255,255,220,.9)");}}
+  else if(E.hit)abBurst(E.x,E.y,8,e,I.beam);}});}
+Object.assign(MOVES,{
+telekinesis:{v:"s",d:2.0,k:[[0,{}],[.15,mvK({hN:[1.05,-.7],hF:[.3,.2],hdN:"open",brow:2,glow:.6,aura:.3,tk:.01})],[.45,mvK({hN:[1,-1],hF:[.3,.2],hdN:"open",brow:2,mouth:4,glow:1,aura:.5,tk:1})],[.62,mvK({ln:-.15,hN:[.6,-1.15],hF:[.2,.1],hdN:"open",brow:2,mouth:4,glow:1,aura:.6,tk:1})],[.7,mvK({ln:.25,dx:2,hN:[1.15,-.35],hF:[.2,.2],hdN:"open",brow:2,mouth:5,glow:1,aura:.6,tk:1,tkt:.01,e:"out"})],[1,mvK({ln:.15,dx:2,hN:[1.1,-.3],hF:[.2,.2],hdN:"open",glow:.3,aura:.2,tk:1,tkt:1})]]},
+firebreath:{v:"s",d:1.6,k:[[0,{}],[.2,mvK({ln:-.25,pitch:-.15,sy:1.06,sx:1.05,hN:[.3,.4],hF:[-.3,.4],brow:2,mouth:1})],[.32,mvK({ln:.3,pitch:.1,dx:2,hN:[.2,.5],hF:[-.4,.4],brow:2,mouth:5,fire:1,e:"out"})],[.8,mvK({ln:.3,pitch:.1,dx:2,hN:[.2,.5],hF:[-.4,.4],brow:2,mouth:5,fire:1})],[.9,mvK({ln:.1,dx:2,mouth:4,fire:0})],[1,mvK({dx:2})]]},
+icebreath:{v:"s",d:1.6,k:[[0,{}],[.2,mvK({ln:-.25,pitch:-.15,sy:1.06,sx:1.05,hN:[.3,.4],hF:[-.3,.4],brow:2,mouth:1})],[.32,mvK({ln:.3,pitch:.1,dx:2,hN:[.2,.5],hF:[-.4,.4],brow:2,mouth:5,ice:1,e:"out"})],[.8,mvK({ln:.3,pitch:.1,dx:2,hN:[.2,.5],hF:[-.4,.4],brow:2,mouth:5,ice:1})],[.9,mvK({ln:.1,dx:2,mouth:4,ice:0})],[1,mvK({dx:2})]]},
+clones:{v:"s",d:1.6,k:[[0,{}],[.1,mvK({hN:[.45,-.95],hF:[.4,-.9],hdN:"open",hdF:"open",brow:2,clone:.01,glow:.4})],[.35,mvK({hN:[.45,-.95],hF:[.4,-.9],hdN:"open",hdF:"open",brow:2,clone:1,glow:.6})],[.6,mvK({ln:.15,hN:[.9,-.3],hF:[-.3,.3],brow:2,mouth:4,clone:1,crush:0})],[.85,mvK({ln:.15,hN:[.9,-.3],hF:[-.3,.3],brow:2,mouth:4,clone:1,crush:1,e:"in"})],[.86,mvK({ln:.1,clone:0,crush:0})],[1,mvK({})]]},
+beam:{v:"s",d:2.4,k:[[0,{}],[.1,mvK({bob:5,ln:-.15,hN:[-.45,.15],hF:[-.5,.2],hdN:"open",hdF:"open",orb:.3,aura:.4,brow:2,mouth:4})],[.3,mvK({bob:5,ln:-.2,hN:[-.45,.15],hF:[-.5,.2],hdN:"open",hdF:"open",orb:1,aura:.8,glow:.6,brow:2,mouth:4})],[.35,mvK({ln:.2,dx:2,hN:[1.1,-.3],hF:[1.05,-.25],hdN:"open",hdF:"open",orb:0,beam:1,bp:.5,aura:1,glow:1,brow:2,mouth:5,e:"out"})],[.9,mvK({ln:.2,dx:2,hN:[1.1,-.3],hF:[1.05,-.25],hdN:"open",hdF:"open",beam:1,bp:.5,aura:1,glow:1,brow:2,mouth:5})],[1,mvK({dx:2,beam:0,bp:.5,aura:.3})]]}
+});
+(function(){var B=MOVES.beam.k;function v(bpAt6,bpAt85,lean,dxEnd,beamEnd){return {v:"s",d:2.4,k:B.slice(0,4).concat([[.6,mvK(Object.assign({},B[3][1],{bp:.5,e:null}))],[.85,mvK(Object.assign({},B[3][1],{bp:bpAt85,ln:lean,dx:dxEnd,beam:1,e:null}))],[beamEnd,mvK(Object.assign({},B[3][1],{bp:bpAt85,ln:lean,dx:dxEnd,beam:0,e:null}))],[1,mvK({dx:dxEnd,aura:.3})]])};}
+ MOVES.beamwin=v(.5,1,.35,6,.95);MOVES.beamlose=v(.5,0,-.3,-4,.86);})();
 function moveP(I,name,k,x0,dir){var M=MOVES[name],K=M.k,i=0;k=Math.max(0,Math.min(1,k));while(i<K.length-2&&K[i+1][0]<=k)i++;var A=K[i][1],B=K[i+1][1],t=mvEase((k-K[i][0])/Math.max(1e-6,K[i+1][0]-K[i][0]),B.e),
-  D={ln:0,px:0,bob:0,hop:0,pitch:0,dx:0,sy:1,sx:1,reach:1,rot:0,lids:0,laser:0,glow:0,orb:0,shot:0,aura:0,shield:0,tp:0,quake:0,trail:0},DISC={mouth:1,happy:1,brow:1,front:1,hold:1,hRel:1,dir:1};
+  D={ln:0,px:0,bob:0,hop:0,pitch:0,dx:0,sy:1,sx:1,reach:1,rot:0,lids:0,laser:0,glow:0,orb:0,shot:0,aura:0,shield:0,tp:0,quake:0,trail:0,tk:0,tkt:0,fire:0,ice:0,clone:0,crush:0,beam:0,bp:.5},DISC={tko:1,mouth:1,happy:1,brow:1,front:1,hold:1,hRel:1,dir:1};
  Object.keys(Object.assign({},A,B)).forEach(function(f){if(f==="e")return;var a=A[f],b=B[f];
   if(DISC[f]){I[f]=(t<.5&&a!=null)?a:(b!=null?b:a);if(I[f]==null)delete I[f];}
   else if(typeof (a!=null?a:b)==="number"){a=a!=null?a:D[f];b=b!=null?b:D[f];I[f]=a+(b-a)*t;}

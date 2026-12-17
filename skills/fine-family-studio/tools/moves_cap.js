@@ -48,6 +48,11 @@ loc2('POWER UP',MOVES.powerup.d+.3,(e,t,i)=>mv('powerup',Math.min(1,t/MOVES.powe
 loc2('TELEPORT',MOVES.teleport.d+.4,(e,t,i)=>mv('teleport',Math.min(1,t/MOVES.teleport.d),H[i]-25,1));
 loc2('SHIELD',MOVES.shield.d+.3,(e,t,i)=>mv('shield',Math.min(1,t/MOVES.shield.d),H[i],1));
 loc2('GROUND POUND',MOVES.groundpound.d+.4,(e,t,i)=>mv('groundpound',Math.min(1,t/MOVES.groundpound.d),H[i],1));
+loc2('TELEKINESIS',MOVES.telekinesis.d+.4,(e,t,i)=>mv('telekinesis',Math.min(1,t/MOVES.telekinesis.d),H[i],1));
+loc2('FIRE BREATH',MOVES.firebreath.d+.4,(e,t,i)=>mv('firebreath',Math.min(1,t/MOVES.firebreath.d),H[i],1));
+loc2('ICE BREATH',MOVES.icebreath.d+.4,(e,t,i)=>mv('icebreath',Math.min(1,t/MOVES.icebreath.d),H[i],1));
+loc2('CLONES',MOVES.clones.d+.4,(e,t,i)=>mv('clones',Math.min(1,t/MOVES.clones.d),H[i],1));
+loc2('ENERGY BEAM',MOVES.beam.d+.4,(e,t,i)=>mv('beam',Math.min(1,t/MOVES.beam.d),H[i],1));
 loc2('SIT (bench)',MOVES.sit.d+.3,(e,t,i)=>{const I=mv('sit',Math.min(1,t/MOVES.sit.d),H[i],1);I.prop={k:'bench',x:H[i]+9,y:-3};return I;});
  if(ONLY)SEG.splice(0,SEG.length,...SEG.filter(q=>ONLY.split(',').some(w=>q.l.startsWith(w))));let acc=0;SEG.forEach(s=>{s.t0=acc;acc+=s.d;});window.MSEG=SEG;
  window.MOVEI=function(e){const i=ents.indexOf(e),tt=T-window.MT0;const s=SEG.find(q=>tt>=q.t0&&tt<q.t0+q.d)||SEG[SEG.length-1];const I=s.f(e,tt-s.t0,i);if(I.ladder){I.prop={k:'ladder',x:H[i],y:-2};}delete I.ladder;window.PI=window.PI||{};const pr=I.prop;delete I.prop;const key=i;const cur=window.PI[key];if(pr){if(!cur||cur.k!==pr.k){if(cur)items=items.filter(q=>q!==cur);const it=spawnItem(pr.k,pr.x,pr.y);it.z=0;it.vz=0;window.PI[key]=it;}const it=window.PI[key];it.x=pr.x;it.y=pr.y;it.z=pr.z||0;it.vz=0;}else if(cur){items=items.filter(q=>q!==cur);delete window.PI[key];}if(I.x==null&&!I.mvx&&!I.mvy)I.x=e.x;I.nolife=1;I.nogest=1;return I;};

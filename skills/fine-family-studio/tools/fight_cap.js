@@ -3,7 +3,7 @@ const {chromium}=require('playwright');const fs=require('fs');const PAGE='file:/
 const INIT=()=>{window.__now=0;performance.now=()=>window.__now*1000;window.__cb=null;window.requestAnimationFrame=cb=>{window.__cb=cb;return 1;};Math.random=(function(){let s=99;return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296;};})();};
 async function newPage(b){const p=await b.newPage({viewport:{width:1000,height:900}});p.on('pageerror',e=>console.log('PAGEERR',e.message));await p.addInitScript(INIT);await p.goto(PAGE);await p.waitForTimeout(500);return p;}
 const CH=require(require('path').resolve(process.argv[3]||__dirname+'/fight_choreo.js'));
-const FREEZE={1:3,2:5,3:9},FZ=e=>e[1]==='hit'?FREEZE[e[2]]:e[1]==='block'?2:e[1]==='clash'?4:e[1]==='fall'&&e[5]==='slam'?5:0;
+const FREEZE={1:3,2:5,3:9},FZ=e=>e[1]==='hit'?FREEZE[e[2]]:e[1]==='block'?2:e[1]==='clash'?4:e[1]==='fall'&&e[5]==='slam'?5:e[1]==='beamclash'?4:0;
 // sim length so the output is exactly FRAMES (default 900) frames: hit-stop frames and the slow-mo stretch both add output time
 const SLOWX=CH.SLOW?(CH.SLOW[1]-CH.SLOW[0])*(1/CH.SLOW[2]-1):0;
 const FRAMES=CH.FRAMES||900,DUR=(FRAMES-CH.EV.reduce((a,e)=>a+FZ(e),0))/30-SLOWX;

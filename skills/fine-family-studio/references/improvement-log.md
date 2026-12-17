@@ -150,3 +150,9 @@ Next: hat and hood lag on jumps, scarf and tie flutter, sleeves bunching at the 
 - Fight: helpers for laser, blast, ground pound, flight, teleport, turn; ranged events skip the contact solver; knockback now follows the attacker's actual facing (fighters can swap sides); slam hit-stop was being dropped (fired events lost the tag) — fixed.
 - Sounds: teleport (Freesound 172207, CC0); zap and charge made with earshot (Openverse throttled; swap for real recordings when available).
 - Next ideas: telekinesis (lift a prop and throw it), ice/fire breath, clone split, beam clash (two beams meeting), flying combat (strikes while airborne).
+
+## Cycle: telekinesis, breath, clones, beam clash
+- Effects layer 2 (abBack2/abFront2) and 7 moves; beam clash point moves with the power keys and flares where the beams meet.
+- Helpers and a 15 s demo (fight_powers_demo.mp4). Sounds: fire, ice made with earshot; beam clash = boom + zap with the music ducked.
+- Lesson: knockback piles up until the fighter's next walk row, so give a `go` row before a second knockdown or they slide off screen.
+- Next ideas: lift the opponent with telekinesis, beam clash with a slow-mo push, fire breath lighting props, clones with their own poses.
