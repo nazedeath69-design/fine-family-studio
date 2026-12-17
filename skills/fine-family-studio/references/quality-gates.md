@@ -30,4 +30,6 @@ Camera audit (run before delivering; the page enforces it, verify anyway)
 - [ ] At most 3 hero hits get the heavy kit (impact frame, flash, ring); the rest use the light or medium grade.
 - [ ] Each impact sound lands on the contact frame after hit-stop remapping (from `fight_events.json`), and the music ducks during each hit-stop.
 - [ ] Spin moves face the right way for fighters facing left as well as right.
+- [ ] Fast pace: no idle stretch over about 1 s outside knockdowns; flurries break the guard; the momentum reverses at least twice.
+- [ ] Afterimages sit behind the dashing fighter (never tint the fighter himself); launched fighters land inside the frame.
 

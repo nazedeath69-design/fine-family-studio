@@ -1,0 +1,70 @@
+// Fight choreography written as exchanges. Contact times come from each move's hit key and speed,
+// and the defender's reaction row (hurt / block / dodge / crouch / fall) is added automatically.
+// Output for fight_cap.js: {S, MOOD, EV, SLOW}
+//   S[id]: rows [t,'m',move,x,dir,spd] | [t,'go',x,dir,run] | [t,'dash',x,dir] | [t,'guard',x,dir] | [t,'idle',x,dir]
+//   EV:    [t, hit|block|whiff|clash|fall, grade 1-3, attacker, height, 'launch'?]
+//   SLOW:  [t0, t1, rate] slow-motion ramp in sim time
+const D={punch:.55,cross:.6,uppercut:.7,haymaker:.75,kick:.75,highkick:.85,spinkick:1.0,swing:.8,block:.8,dodge:.9,hurt:.9,fall:1.2,getup:1.3,crouch:1.0,victory:1.5};
+const HK={punch:.4,cross:.45,uppercut:.5,haymaker:.5,kick:.45,highkick:.48,spinkick:.58,swing:.48}; // contact fraction of each strike
+const HT={punch:-32,cross:-32,uppercut:-40,haymaker:-30,kick:-24,highkick:-34,spinkick:-30,swing:-24};
+function Choreo(start){
+  const S={ins:[],vil:[]},MOOD={ins:[],vil:[]},EV=[],X={...start.x},DIR={ins:1,vil:-1},o={S,MOOD,EV,SLOW:null};
+  const other=id=>id==='ins'?'vil':'ins';
+  o.go=(id,t,x,run)=>{X[id]=x;S[id].push([t,'go',x,DIR[id],run?1:0]);return o;};
+  o.dash=(id,t,x)=>{X[id]=x;S[id].push([t,'dash',x,DIR[id]]);return o;};
+  o.guard=(id,t)=>{S[id].push([t,'guard',X[id],DIR[id]]);return o;};
+  o.idle=(id,t)=>{S[id].push([t,'idle',X[id],DIR[id]]);return o;};
+  o.move=(id,t,m,spd=1)=>{S[id].push([t,'m',m,X[id],DIR[id],spd]);return o;};
+  o.mood=(id,t,m)=>{MOOD[id].push([t,m]);return o;};
+  // one exchange; returns the contact time
+  o.strike=(t0,a,m,{spd=1,res='hit',g=1,launch=false,rs=1.4}={})=>{
+    const r=other(a),tc=+(t0+HK[m]*D[m]/spd).toFixed(3);o.move(a,t0,m,spd);
+    if(res==='hit'){if(launch)o.move(r,tc,'fall',1);else o.move(r,tc,'hurt',rs);EV.push([tc,'hit',g,a,HT[m]].concat(launch?['launch']:[]));}
+    else if(res==='block'){o.move(r,+(tc-.46*D.block/rs).toFixed(3),'block',rs);EV.push([tc,'block',g,a,HT[m]]);}
+    else if(res==='dodge'){o.move(r,+(tc-.25*D.dodge).toFixed(3),'dodge',1);EV.push([tc,'whiff',g,a,HT[m]]);}
+    else if(res==='duck'){o.move(r,+(tc-.25).toFixed(3),'crouch',1.3);EV.push([tc,'whiff',g,a,HT[m]]);}
+    return tc;};
+  // both throw the same strike and the fists meet
+  o.clash=(t,m,spd=1.3)=>{const t0=+(t-HK[m]*D[m]/spd).toFixed(3);o.move('ins',t0,m,spd);o.move('vil',t0,m,spd);EV.push([t,'clash',2,'ins',HT[m]]);return o;};
+  o.fallen=(id,t)=>EV.push([t,'fall',3,other(id),0]);
+  return o;}
+
+// ---- 30 s fast fight: Inspector Fine vs Warden Tock ----
+const C=Choreo({x:{ins:62,vil:198}});
+C.mood('ins',0,'angry').mood('vil',0,'angry');
+// active opening: both dash in, fists collide
+C.dash('ins',0,96).dash('vil',0,136).clash(.78,'cross');
+C.strike(1.35,'vil','haymaker',{spd:1.2,res:'duck',g:2});            // Fine ducks the big swing...
+C.strike(1.95,'ins','uppercut',{spd:1.4,g:2});                       // ...and rises out of the crouch
+C.mood('vil',2.2,'surprised').mood('vil',2.9,'angry');
+[[2.5,'punch','block'],[2.75,'cross','block'],[3.0,'punch','hit'],[3.25,'cross','hit']]                    // flurry breaks the guard
+  .forEach(([t,m,res])=>C.strike(t,'ins',m,{spd:1.8,res,g:1,rs:1.6}));
+C.strike(3.55,'ins','kick',{spd:1.3,g:2});
+// reversal: Tock eats the kick and fires back
+C.guard('ins',4.1).dash('vil',4.0,128).strike(4.3,'vil','highkick',{spd:1.2,res:'block',g:1});
+C.strike(4.95,'vil','spinkick',{spd:1.1,g:2});C.mood('ins',5.5,'scared').mood('ins',6.1,'angry');
+C.strike(5.9,'vil','haymaker',{spd:1.2,res:'dodge',g:2});
+C.dash('ins',6.55,112);
+[[6.8,'punch'],[7.0,'cross'],[7.2,'punch'],[7.4,'cross']].forEach(([t,m],i)=>C.strike(t,'ins',m,{spd:2.0,g:i===3?2:1,rs:1.6}));
+// hero hit 1: Tock's haymaker launches Fine
+C.dash('vil',7.95,138);
+C.strike(8.4,'vil','haymaker',{spd:1.0,g:3,launch:true});C.mood('ins',8.78,'sad');
+C.fallen('ins',9.3);C.move('ins',10.2,'getup');C.mood('ins',10.8,'angry');
+C.dash('vil',11.4,104);C.strike(11.85,'vil','kick',{spd:1.3,res:'dodge',g:2});
+C.go('ins',12.25,80);C.strike(12.4,'ins','highkick',{spd:1.3,g:2});
+C.go('vil',12.8,108);C.clash(13.31,'haymaker',1.2);
+C.dash('ins',13.75,92);C.strike(14.0,'ins','uppercut',{spd:1.4,g:3});   // hero hit 2
+C.mood('vil',14.25,'surprised').mood('vil',14.9,'angry');
+C.strike(15.0,'vil','swing',{spd:1.1,res:'duck',g:2});
+// rush: guard breaks, slow-mo ramp, finisher launches Tock
+[[15.6,'punch','block',1],[15.8,'cross','block',1],[16.0,'punch','hit',1],[16.2,'cross','hit',1],[16.4,'punch','hit',1],[16.6,'cross','hit',2]]
+  .forEach(([t,m,res,g])=>C.strike(t,'ins',m,{spd:2.2,res,g,rs:1.8}));
+C.SLOW=[17.25,17.76,.3];
+C.strike(17.2,'ins','spinkick',{spd:1.0,g:3,launch:true});C.mood('vil',17.78,'sad');  // hero hit 3
+C.fallen('vil',18.3);C.mood('ins',18.6,'happy');
+C.move('ins',19.3,'victory');C.move('ins',20.9,'victory');C.move('vil',21.0,'getup');C.mood('vil',21.6,'scared');
+C.go('vil',22.4,320,1);C.move('ins',22.6,'victory');C.idle('ins',24.2);
+// every fighter needs a row at t=0 and rows in time order
+['ins','vil'].forEach(id=>C.S[id].sort((a,b)=>a[0]-b[0]));
+C.EV.sort((a,b)=>a[0]-b[0]);
+module.exports={start:{ins:62,vil:198},S:C.S,MOOD:C.MOOD,EV:C.EV,SLOW:C.SLOW};

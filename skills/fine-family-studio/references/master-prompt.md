@@ -442,6 +442,16 @@ Tools: `tools/fight_cap.js` (choreography, contact solver, hit weight, capture) 
 - The knockback stays until the fighter's next walk, so hits change the spacing.
 - The output length is fixed: sim duration = (target frames − total hit-stop frames) / 30.
 
+**Fast-paced delivery** (borrowed technique from fast anime-style fight videos, never their characters, moves or art style)
+- Tempo: an exchange every 0.3 to 0.6 s. Flurries of 4 to 6 strikes at 1.8 to 2.2× move speed: the first 1 or 2 are blocked, then the guard breaks. No beat holds still longer than about 1 s, except a knockdown.
+- Dash-ins (`dash` rows): a fast close with 3 faint blue afterimages behind the fighter. Afterimages replace speed lines (still banned).
+- Clash: both throw the same strike, the fists meet, a burst and ring appear, and both slide apart. At most 2 per fight, used to reset the momentum.
+- Momentum swings: whoever eats a flurry storms back in (a dash) and fires back. The route reverses at least twice.
+- Hero hits get an impact-frame sequence: inverted frame, black silhouettes on white, inverted again, then a flash, held inside the 9-frame hit-stop.
+- Launch: the finisher (and one mid-fight hero hit) sends the target up in an arc (20 px high, 12 px across) into a fall. Keep the landing inside the frame.
+- Slow-motion ramp: about 0.5 s of sim time at 0.3× right before the finisher's contact, under a reversed whoosh with the music dropped out, then snap to full speed on the impact frames. Once per fight.
+- Write fights as exchanges in `tools/fight_choreo.js` (`strike`, `clash`, `dash`, `go`); contact times and defender reactions are generated from each move's hit key and speed.
+
 **Impact audio** (real recordings first: Freesound/Openverse CC0 body hits, whoosh, body fall)
 - A whoosh at each attack's startup, pitched lower for slower, heavier moves.
 - The body hit is pitched down by grade, with a low second layer and a sub-bass thump (110 to 38 Hz). Medium and heavy hits add a boom; falls get a body-fall sound.

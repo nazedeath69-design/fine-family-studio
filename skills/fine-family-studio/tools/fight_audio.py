@@ -24,15 +24,22 @@ for e in ev['log']:
         put(th.astype(np.float32),t,1.0)
         if g>=2:put(S['boom'],t,.25+.2*(g-2),1.15-.1*g,.9+.4*(g-2))
         duck.append((t-(.06 if g>=3 else 0),t+e.get('fz',0)+.12))   # music drops out through the hit-stop
+    elif kd=='clash':   # two fists meet: both body hits, a thump and a short boom; music drops out
+        put(S['b1'],t,.8,.9);put(S['b2'],t+.006,.7,.75)
+        n=int(.4*SR);x=np.arange(n)/SR;put((np.sin(2*np.pi*np.cumsum(40+80*np.exp(-x*20))/SR)*np.exp(-x*7)*.75).astype(np.float32),t,1.0)
+        put(S['boom'],t,.35,1.2,.7);duck.append((t,t+e.get('fz',0)+.15))
+    elif kd=='slow':    # slow-mo ramp: reversed whoosh rising into the finisher, music drops out
+        L=e['fz'];r=S['wh'][::-1].copy();r=np.interp(np.linspace(0,len(r)-1,int(L*SR)),np.arange(len(r)),r).astype(np.float32)
+        put(r*np.linspace(.2,1,len(r)).astype(np.float32),t,.7);duck.append((t,t+L))
     elif kd=='block':put(S['b2'],t,.35,1.5,.3)
     elif kd=='whiff':put(S['wh'],t-.05,.2,1.3,.3)
     elif kd=='fall':put(S['fall'],t,.8,1.0,1.4)
 # light percussion bed: low kick on beats at 120bpm + hat, ducked under hits
 tt=np.arange(N)/SR;bed=np.zeros(N,np.float32)
-for b in np.arange(1.8,27.5,.5):
+for b in np.arange(0.0,27.5,.375):   # 160 bpm: fast fight tempo
     i=int(b*SR);n=int(.18*SR);x=np.arange(n)/SR
     bed[i:i+n]+=np.sin(2*np.pi*(55+60*np.exp(-x*30))*x)*np.exp(-x*18)*.5
-    j=int((b+.25)*SR);h=np.random.default_rng(int(b*10)).standard_normal(int(.04*SR))*np.exp(-np.arange(int(.04*SR))/SR*90)*.08;bed[j:j+len(h)]+=h
+    j=int((b+.1875)*SR);h=np.random.default_rng(int(b*10)).standard_normal(int(.04*SR))*np.exp(-np.arange(int(.04*SR))/SR*90)*.08;bed[j:j+len(h)]+=h
 fs=int((ev['frames']/30-2.4)*SR);bed[fs:]*=np.linspace(1,0,N-fs)
 env=np.ones(N,np.float32)
 for a,b in duck:

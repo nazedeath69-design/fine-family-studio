@@ -120,3 +120,10 @@ Next: hat and hood lag on jumps, scarf and tie flutter, sleeves bunching at the 
 - Contradictions fixed: no push-in during an exchange (animation-craft); hit-stop numbers marked as 60 fps vs the studio's 30 fps; fight gates added to quality-gates.md.
 - New moves: pickup, throw (underhand heave, so the big head never hides the box), opendoor. New props: parcel, door and dooropen (crate and ladder also registered in the library).
 - Next ideas: Rivet the dog, the hug and debate duo scenes, a doors-in-buildings hook so street doors can open, and a weapon variant of the contact solver (blade tip).
+
+## Cycle: fast-paced delivery (reference: a fast anime-style fight video, technique only)
+- New choreography file `tools/fight_choreo.js`: exchanges generate the contact times and defender reactions from hit keys and move speed (row field 6 = speed).
+- New in fight_cap.js: `dash` rows with afterimages, `clash` events (both pushed apart), launch knockback with an arc, a 4-frame impact sequence on hero hits, a slow-motion ramp (`SLOW`) with output length kept at exactly 900 frames.
+- Contact solver cap raised to 40 px (flurry knockback pushes a target 30+ px). Result: 24 strikes, all within 2.4 px on the final render.
+- Audio: 160 bpm bed, clash layer, reversed-whoosh riser through the slow-mo.
+
