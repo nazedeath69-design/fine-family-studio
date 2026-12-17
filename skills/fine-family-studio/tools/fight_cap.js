@@ -83,7 +83,7 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
   /* umbrellas: bystanders (not the fighters, not mid-move) open one ~.4-.9 s after rain starts and close it when it stops */
   const SU=(CH.SHAREUMB||[]).find(q=>q.a===e.id||q.b===e.id);
   if(SU&&r[1]!=='m'&&FXS.rain&&!FXS.snow){/* shared umbrella: a holds it high and tilted over b (canopy shifted toward b, wider); b tucks in close, near arm hooked into a's */const o=ents.find(q=>q.id===(SU.a===e.id?SU.b:SU.a));if(SU.a===e.id){I.umb=1;I.umbW=1.2;I.umbDX=o?(o.x-e.x)*.5:0;I.hRel=1;I.hN=[.35,-1.1];I.hdN='fist';}else{I.hRel=1;I.hN=[.25,.25];I.hdN='relax';if(o&&r[1]==='idle')I.dir=o.dir;}}
-  else if(e.id!=='ins'&&e.id!=='vil'&&r[1]!=='m'&&FXS.rain&&!FXS.snow){if(e._rt==null)e._rt=t;const k=t-e._rt-.4-((e.id.charCodeAt(0)*7)%5)*.1;if(k>0){I.umb=Math.min(1,k/.45);I.hRel=1;I.hN=[.3,-1.0];I.hdN='fist';}}else e._rt=null;
+  else if(e.id!=='ins'&&e.id!=='vil'&&!/^(cop|co2|med|me2|fir|fi2)$/.test(e.id)&&['m','carin','sweep','feed','read','window','cross','ride'].indexOf(r[1])<0&&FXS.rain&&!FXS.snow){   /* on-duty crews and busy hands never open an umbrella */if(e._rt==null)e._rt=t;const k=t-e._rt-.4-((e.id.charCodeAt(0)*7)%5)*.1;if(k>0){I.umb=Math.min(1,k/.45);I.hRel=1;I.hN=[.3,-1.0];I.hdN='fist';}}else e._rt=null;
   // weight: knockback slide (held until the receiver's next walk row) + squash on impact
   KB.filter(k=>k.who===e.id&&t>=k.t&&t<k.until).forEach(k=>{const q=Math.min(1,(t-k.t)/(k.air?.5:.3));I.x+=k.amt*(1-(1-q)*(1-q)*(1-q));if(k.air)I.hop=(I.hop||0)+k.air*Math.sin(Math.PI*Math.min(1,(t-k.t)/.5));const s=k.sq*Math.exp(-(t-k.t)/.09);I.sx=(I.sx||1)*(1+s);I.sy=(I.sy||1)*(1-s*.7);});
   return I;};

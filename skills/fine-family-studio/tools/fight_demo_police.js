@@ -16,10 +16,8 @@ const tc=C.arrest('cop','vil',+(tu+.8).toFixed(2));
 C.move('ins',+(tc-.3).toFixed(2),'victory');
 C.crowd(['stu','tou','che'],+(tc-.4).toFixed(2),+(tc+3).toFixed(2));
 const tl=C.perpWalk('cop','vil',+(tc+.4).toFixed(2));
-const front=C.COP.x1+9*C.COP.dir;                                   // officers walk round to their doors and get in
-C.go('cop',+(tl+.2).toFixed(2),front);C.carIn('cop',+(tl+.3+Math.abs(C.X.cop-front)/40+.4).toFixed(2),front);
-C.go('co2',+(tl-3.4).toFixed(2),door);C.carIn('co2',+(tl+.4).toFixed(2),door);
-const tg=+(tl+2.6).toFixed(2),te=C.copLeave(tg,-120);
+const tb=C.copsBoard('cop','co2',tl);                                // officers walk to their doors and get in
+const tg=+(tb+.5).toFixed(2),te=C.copLeave(tg,-120);
 C.crowd(['stu','tou','che'],tg,te+.4);C.move('ins',+(tg+.2).toFixed(2),'victory');
 module.exports={TITLE:'ARREST',SUB:null,WINNER:'INSPECTOR FINE',SLOW:null,start:{ins:112,vil:154},S:C.S,MOOD:C.MOOD,EV:C.EV,EXTRA:C.EXTRA,COP:C.COP,HIDE:C.HIDE,
  CAM:[[0,'wide',{x:120}]],PROPS:[],FRAMES:Math.round((te+.8)*30)};

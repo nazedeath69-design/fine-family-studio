@@ -266,3 +266,4 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - abHangSign: café board on chains from a corner bracket (x 75-89), damped pendulum pushed by GUSTS / storm wind, creak.wav (SFXQ 'creak') on hard swings.
 - idle fidgets: extras with nobody to chat with sometimes check a watch, stretch, yawn or sneeze (moves watch/stretch/yawn/sneeze; sneeze.wav).
 - C.shareUmb(a,b,t,x1) (SHAREUMB): two walk together under a's umbrella, canopy shifted over b and 20% wider, b tucked in 9 px behind.
+- C.copsBoard(c,c2,tl): both officers walk to their car doors and climb in (used by police + night demos). On-duty crews (cop/co2/med/fir) and busy rows never open auto-umbrellas.

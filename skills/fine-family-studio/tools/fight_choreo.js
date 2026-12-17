@@ -76,6 +76,8 @@ function Choreo(start){
   o.carIn=(id,t,x)=>{S[id].push([t,'carin',x,DIR[id]]);EV.push([+(t+.5).toFixed(3),'door',1,'ins',0]);o.hide(id,+(t+.75).toFixed(3));return +(t+.75).toFixed(3);};
   // two people walk together under one umbrella (a holds it, b tucked in 9 px behind on the same side of travel). Pass SHAREUMB:C.SHAREUMB
   o.SHAREUMB=[];o.shareUmb=(a,b,t,x1)=>{o.SHAREUMB.push({a,b});const d=x1>X[a]?1:-1;DIR[a]=d;DIR[b]=d;o.go(a,t,x1);o.go(b,t,x1-d*9);return +(t+Math.abs(x1-X[a])/40+.4).toFixed(3);};
+  // officers board the police car after the prisoner is loaded at tl: c walks round to the front door, c2 (already heading to the rear door from tl-3.4) gets in the back. Returns the time both are in.
+  o.copsBoard=(c,c2,tl)=>{const front=o.COP.x1+9*o.COP.dir,door=o.copDoor();o.go(c,+(tl+.2).toFixed(3),front);const t1=o.carIn(c,+(tl+.3+Math.abs(X[c]-front)/40+.4).toFixed(3),front);o.go(c2,+(tl-3.4).toFixed(3),door);const t2=o.carIn(c2,+(tl+.4).toFixed(3),door);return Math.max(t1,t2);};
   o.SHUTTERS=[];o.shutter=function(n,t,down){o.SHUTTERS.push({n:n,t:t,down:down?1:0});o.EV.push([t,'shutter',1,'ins',0]);return o;};
   o.honk=(t,x=120)=>{EV.push([t,'horn',1,'ins',0]);EV.push([+(t+.05).toFixed(3),'look',0,'ins',x]);return o;};
   // window shopping: walk to window x, browse for dur s (back view), then turn and point at it; returns the end time
