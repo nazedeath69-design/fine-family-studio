@@ -65,6 +65,11 @@ function Choreo(start){
   o.SWEEP=null;o.sweep=(id,t,x1)=>{const x0=X[id],d=x1>x0?1:-1;DIR[id]=d;S[id].push([t,'sweep',x0,d,x1]);o.SWEEP={t,id,x0:x0+d*12,x1,dir:d};const n=Math.ceil((Math.abs(x1-x0)-16)/6);for(let k=0;k<n;k++)EV.push([+(t+k*1.2+.2).toFixed(3),'sweep',1,id,0]);const te=+(t+n*1.2+.3).toFixed(3);X[id]=x1-d*16;return te;};
   // rain intensity keys [[t,k],...]: k .3 drizzle, 1 rain, 2 downpour (smoothstep between keys); needs a rain weather; export RAINRAMP:C.RAINRAMP
   o.RAINRAMP=null;o.rainRamp=(pts)=>{o.RAINRAMP=pts;pts.forEach(([t,k])=>EV.push([t,'rk',0,'ins',0,k]));return o;};
+  // delivery rider: rides in, leans the bike by the kerb, carries the parcel to the door, sets it down, rings the bell (back view at the door), rides off and is hidden. Pass DELIV:C.DELIV, RIDERS:C.RIDERS
+  o.DELIV=null;o.delivery=(id,t,x0,doorX,x1,v=55)=>{const d=doorX>x0?1:-1,bx=doorX-d*24;o.add(id,x0,d,'happy',{show:t});o.RIDERS.push({id,x:x0});S[id].push([t,'ride',bx,d,v]);X[id]=bx;
+   const tA=+(t+Math.abs(bx-x0)/v+.3).toFixed(3);S[id].push([tA,'idle',bx+d*9,d]);X[id]=bx+d*9;o.go(id,+(tA+.5).toFixed(3),doorX);const ta=+(tA+.5+15/40+.4).toFixed(3);o.move(id,ta,'putdown');const tp=+(ta+.5).toFixed(3);
+   S[id].push([+(ta+1.1).toFixed(3),'window',doorX,d]);EV.push([+(ta+1.4).toFixed(3),'doorbell',1,id,0]);const tb=+(ta+3.2).toFixed(3);o.go(id,tb,bx);const tr=+(tb+24/40+.6).toFixed(3);S[id].push([tr,'ride',x1,d,v]);o.hide(id,+(tr+Math.abs(x1-bx)/v).toFixed(3));
+   o.DELIV={id,t1:tA,tm:ta,tp,x:doorX+d*9,dir:d};return tr;};
   o.SHUTTERS=[];o.shutter=function(n,t,down){o.SHUTTERS.push({n:n,t:t,down:down?1:0});o.EV.push([t,'shutter',1,'ins',0]);return o;};
   o.honk=(t,x=120)=>{EV.push([t,'horn',1,'ins',0]);EV.push([+(t+.05).toFixed(3),'look',0,'ins',x]);return o;};
   // window shopping: walk to window x, browse for dur s (back view), then turn and point at it; returns the end time

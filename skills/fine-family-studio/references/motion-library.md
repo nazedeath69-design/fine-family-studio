@@ -254,3 +254,4 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - camera 'dolly' {who,z}: lateral glide beside a walker, lead ~28% of half-width in the walking direction from measured motion, damping .08 (smooth start/stop, no shake).
 - C.rainRamp([[t,k]...]) (RAINRAMP): rain intensity .3 drizzle / 1 rain / 2 downpour, smoothstep between keys; drop count, streak length, doubled sheets and grey wash scale with k; rain ambience gain follows the same keys ('rk' events).
 - FOGBURN {t,d}: dawn fog, three drifting banks at parallax speeds (lowest across the pavement in front of people) plus a milky wash; burns off over d s with a warming tint.
+- C.delivery(id,t,x0,doorX,x1) (DELIV, RIDERS): rider stops, steps off the bike, carries the parcel to the door, new move 'putdown' (pickup mirrored, hold box until .45) leaves it by the door, rings (back view, doorbell.wav), rides off.
