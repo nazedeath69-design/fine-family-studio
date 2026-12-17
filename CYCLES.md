@@ -27,7 +27,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] umbrellas (cycle 8)
 - [x] crowd: random idle variety (look around, chat, point), crowd parts for vehicles
 - [~] props (bench, trash can, plant pot done; mailbox, bicycle, balloons left): bench sit, trash can knock-over, mailbox, bicycle, balloons, flower pots that break
-- [ ] interactions: pick up the handcuff clue, open shop door and step in, wave hello, handshake, high-five
+- [x] interactions: pick up the handcuff clue, open shop door and step in, wave hello, handshake, high-five
 - [ ] camera: staged-scene shot lists (two-shot for interview, slow push-in on a reveal), within the steady-camera rules
 - [x] puddle reflections of vehicles and lights
 - [x] dust puffs on running starts and hard stops (done); skid marks on vehicle braking
@@ -56,3 +56,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 19: trash can knock-over and plant pot smash (auto on falls/knockback, C.knock), smash.wav from earshot
 - cycle 20: CHECKPOINT - regression 20/20 demos err=0, main fight strikes within 2.4 px; wet-ground sheen + street reflections that dry after rain
 - cycle 21: vehicle skid marks + screech (earshot recipe), generic window.SFXQ sound queue
+- cycle 22: shop door enter/exit (door clip), clue pickup (pickclue move), AWAY windows; fixed props vanishing on weather night change
