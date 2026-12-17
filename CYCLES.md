@@ -25,7 +25,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] thunderstorm (cycle 7)
 - [x] dusk and dawn (cycle 13)
 - [x] umbrellas (cycle 8)
-- [ ] crowd: random idle variety (look around, chat, point), crowd parts for vehicles
+- [x] crowd: random idle variety (look around, chat, point), crowd parts for vehicles
 - [ ] props: bench sit, trash can knock-over, mailbox, bicycle, balloons, flower pots that break
 - [ ] interactions: pick up the handcuff clue, open shop door and step in, wave hello, handshake, high-five
 - [ ] camera: staged-scene shot lists (two-shot for interview, slow push-in on a reveal), within the steady-camera rules
@@ -51,3 +51,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 14: snow settles on the pavement and lamps, footprints in snow, melts after.
 - cycle 15: social gestures and greetings (wave, handshake, high-five, point, nod, shrug)
 - cycle 16: walk/run start lean and stop settle; dust puffs on run start and stop (all scenes)
+- cycle 17: crowd idle life (glance, chat, point) and group parting for vehicles; demo fight_demo_crowd.js

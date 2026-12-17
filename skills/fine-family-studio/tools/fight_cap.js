@@ -30,7 +30,21 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
    /* attention: an idle character faces the latest look event (EV kind look, x in slot 4) for 2.5 s */
    const lk=LOOKAT(t,r[0]);if(lk!=null&&Math.abs(lk-e.x)>6)I.dir=lk>e.x?1:-1;
    /* startle: bystanders (not the two fighters) flinch for ~.5 s after a loud hit, burst, clash or slam */
-   if(e.id!=='ins'&&e.id!=='vil'){const k=STARTLE(t,e);if(k!=null){const f=Math.sin(Math.min(1,k/.55)*Math.PI);Object.assign(I,{hRel:1,hN:[.45,-.95],hF:[.6,-.9],hdN:'open',hdF:'open',mouth:5,brow:2,hop:3*Math.max(0,1-k/.2),ln:-.12*f,sy:1-.04*f});}}}
+   if(e.id!=='ins'&&e.id!=='vil'){const k=STARTLE(t,e);if(k!=null){const f=Math.sin(Math.min(1,k/.55)*Math.PI);Object.assign(I,{hRel:1,hN:[.45,-.95],hF:[.6,-.9],hdN:'open',hdF:'open',mouth:5,brow:2,hop:3*Math.max(0,1-k/.2),ln:-.12*f,sy:1-.04*f});}
+    /* idle life: after 2 s still, extras glance back, chat with an idle neighbour (face + talk), or point now and then; never during a look or startle */
+    else if(lk==null&&t-r[0]>2){const it=t-r[0],h=[...e.id].reduce((a,c)=>a+c.charCodeAt(0),0),P=5+(h%4)*.8,ph=(it+h*.53)%P;
+     const nb=ents.find(o=>o!==e&&!o.hidden&&o.id!=='ins'&&o.id!=='vil'&&Math.abs(o.x-e.x)<46&&Math.abs(o.x-e.x)>8&&o.ri!=null&&S[o.id]&&S[o.id][o.ri]&&S[o.id][o.ri][1]==='idle');
+     if(nb&&h%2===0){if(ph<P*.6){I.dir=nb.x>e.x?1:-1;if(ph%1.7<.9)I.talk=1;}}
+     else if(nb&&ph<P*.6)I.dir=nb.x>e.x?1:-1;
+     else if(ph<1)I.dir=-r[3];
+     else if(h%5===1&&ph>2&&ph<2.9){I.hRel=1;I.hN=[1.1,-.42];I.reach=1.5;I.hdN='point';}}
+    /* parting: bystanders already standing where a vehicle parks step aside before it arrives and stay clear until it leaves */
+    [window.TRUCK,window.AMB,window.COP,window.NEWS].forEach(v=>{if(!v||v.x1==null)return;if(e.showT!=null&&e.showT>v.t-.6)return;const lv=v.t2!=null?v.t2:999;if(t<v.t-.6||t>lv+1.6)return;
+     /* the whole group on each side shuffles together (keeps spacing): shift = deepest intruder's distance into the 34 px door zone */
+     const rx=o=>{const q=S[o.id]&&S[o.id][o.ri];return q&&q[1]==='idle'?q[2]:null;},d=r[2]-v.x1,sg=d<0?-1:1;
+     let amt=0;ents.forEach(o=>{if(o.id==='ins'||o.id==='vil'||(o.showT!=null&&o.showT>v.t-.6))return;const x=rx(o);if(x==null)return;const dd=x-v.x1;if((dd<0?-1:1)===sg&&Math.abs(dd)<34)amt=Math.max(amt,34-Math.abs(dd));});
+     if(amt<=0||Math.abs(d)>34+amt+40)return;
+     const qi=Math.min(1,(t-v.t+.6)/.9),qo=t>lv+.6?Math.max(0,1-(t-lv-.6)):1,q=Math.min(qi,qo),ez=q*q*(3-2*q);I.x=r[2]+sg*amt*ez;});}}
   /* umbrellas: bystanders (not the fighters, not mid-move) open one ~.4-.9 s after rain starts and close it when it stops */
   if(e.id!=='ins'&&e.id!=='vil'&&r[1]!=='m'&&FXS.rain&&!FXS.snow){if(e._rt==null)e._rt=t;const k=t-e._rt-.4-((e.id.charCodeAt(0)*7)%5)*.1;if(k>0){I.umb=Math.min(1,k/.45);I.hRel=1;I.hN=[.3,-1.0];I.hdN='fist';}}else e._rt=null;
   // weight: knockback slide (held until the receiver's next walk row) + squash on impact
