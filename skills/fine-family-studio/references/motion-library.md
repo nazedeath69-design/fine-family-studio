@@ -253,3 +253,4 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - SWEEP / C.sweep(id,t,x1): 'sweep' row (bent forward, 1.2 s push strokes, steps only on the push), broom drawn hands-to-ground, ground leaves pushed ahead into a pile at x1; sweep.wav per stroke.
 - camera 'dolly' {who,z}: lateral glide beside a walker, lead ~28% of half-width in the walking direction from measured motion, damping .08 (smooth start/stop, no shake).
 - C.rainRamp([[t,k]...]) (RAINRAMP): rain intensity .3 drizzle / 1 rain / 2 downpour, smoothstep between keys; drop count, streak length, doubled sheets and grey wash scale with k; rain ambience gain follows the same keys ('rk' events).
+- FOGBURN {t,d}: dawn fog, three drifting banks at parallax speeds (lowest across the pavement in front of people) plus a milky wash; burns off over d s with a warming tint.
