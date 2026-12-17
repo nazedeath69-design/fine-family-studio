@@ -263,3 +263,6 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
   - 'sit' is a three-quarter seated pose: hips onto the seat, feet planted forward (leg IK folds the knees), hands on the lap, .5 s settle; default street litter is removed from under props;
   - ladder: 100 px with rungs every 10 px (~30 cm), climber's hands stay inside the rails, top rung above the hands;
   - arm IK picks the elbow that hangs lower (gravity); front/back views keep both elbows outward and soften the flare (no chicken-wing / one-in-one-out elbows).
+- abHangSign: café board on chains from a corner bracket (x 75-89), damped pendulum pushed by GUSTS / storm wind, creak.wav (SFXQ 'creak') on hard swings.
+- idle fidgets: extras with nobody to chat with sometimes check a watch, stretch, yawn or sneeze (moves watch/stretch/yawn/sneeze; sneeze.wav).
+- C.shareUmb(a,b,t,x1) (SHAREUMB): two walk together under a's umbrella, canopy shifted over b and 20% wider, b tucked in 9 px behind.

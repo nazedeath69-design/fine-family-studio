@@ -162,4 +162,25 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] delivery cyclist drops a parcel at a door and rings
 - [x] someone waves from an upstairs/shop window
 - [x] kite/plastic bag drifting high in the wind
-- [ ] shop sign swings/creaks in a gust
+- [x] shop sign swings/creaks in a gust
+- cycle 71: hanging café sign swings in gusts and creaks
+- cycle 72: idle fidgets (watch, stretch, yawn, sneeze)
+- cycle 73: shared umbrella walk; regression 22/22 err=0 (after realism pass)
+
+## Backlog batch 5 (added after cycle 70)
+- [x] idle variety: check watch, stretch, yawn, sneeze while waiting
+- [x] two people share an umbrella and walk together in the rain
+- [ ] character reflections in puddles on wet ground
+- [ ] hold the door open for someone (polite nod)
+- [ ] handshake and hug interactions
+- [ ] shopkeeper flips the OPEN/CLOSED sign
+- [ ] car parks at the kerb, driver gets out, door shuts, lights blink locked
+- [ ] cloud shadows drifting over the street on sunny days
+- [ ] upstairs/shop window lights switch on one by one at dusk
+- [ ] busker playing guitar, passer-by drops a coin
+- [ ] snowball throw and hit reaction in snow
+- [ ] dog shakes off water after rain
+- [ ] hot day: fan self, wipe brow
+- [x] newspaper sheet blown along the pavement in a gust (already in abGusts)
+- [ ] birds land on the roofline / lamp and take off when startled
+- [ ] camera: foreground framing element (lamp post / sign edge) with slow parallax

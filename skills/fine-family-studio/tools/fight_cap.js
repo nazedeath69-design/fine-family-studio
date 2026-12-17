@@ -64,6 +64,7 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
      if(nb&&h%2===0){if(ph<P*.6){I.dir=nb.x>e.x?1:-1;if(ph%1.7<.9)I.talk=1;}}
      else if(nb&&ph<P*.6)I.dir=nb.x>e.x?1:-1;
      else if(ph<1)I.dir=-r[3];
+     else if(Math.floor((it+h*.53)/P)%3===1&&ph>2.2&&ph<2.2+MOVES[['watch','stretch','yawn','sneeze'][(h+Math.floor((it+h*.53)/P))%4]].d&&(L[ri+1]?L[ri+1][0]:1e9)>t+2.6){/* fidgets: now and then an extra checks a watch, stretches, yawns or sneezes (sneeze sound) */const fn=['watch','stretch','yawn','sneeze'][(h+Math.floor((it+h*.53)/P))%4],q=(ph-2.2)/MOVES[fn].d;Object.assign(I,moveP({},fn,q,r[2],I.dir));I.view='q';if(fn==='sneeze'&&q>.36&&!e['_sn'+Math.floor((it+h*.53)/P)]){e['_sn'+Math.floor((it+h*.53)/P)]=1;(window.SFXQ=window.SFXQ||[]).push('sneeze');}}
      else if(h%5===1&&ph>2&&ph<2.9){I.hRel=1;I.hN=[1.1,-.42];I.reach=1.5;I.hdN='point';}}
     /* parting: bystanders already standing where a vehicle parks step aside before it arrives and stay clear until it leaves */
     [window.TRUCK,window.AMB,window.COP,window.NEWS].forEach(v=>{if(!v||v.x1==null)return;if(e.showT!=null&&e.showT>v.t-.6)return;const lv=v.t2!=null?v.t2:999;if(t<v.t-.6||t>lv+1.6)return;
@@ -80,7 +81,9 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
   if((CH.BALLOONS||[]).some(q=>q.id===e.id)&&r[1]!=='m'){I.hRel=1;I.hN=[.35,-.55];I.hdN='fist';}
   if(CH.KITE&&CH.KITE.id===e.id&&t>=CH.KITE.t&&r[1]!=='m'){I.hRel=1;I.hN=[.55,-.85];I.hdN='fist';if(r[1]==='idle'||!r[1])I.view=I.view==='f'?'q':I.view;}   /* kite flyer: near hand up holding the line */
   /* umbrellas: bystanders (not the fighters, not mid-move) open one ~.4-.9 s after rain starts and close it when it stops */
-  if(e.id!=='ins'&&e.id!=='vil'&&r[1]!=='m'&&FXS.rain&&!FXS.snow){if(e._rt==null)e._rt=t;const k=t-e._rt-.4-((e.id.charCodeAt(0)*7)%5)*.1;if(k>0){I.umb=Math.min(1,k/.45);I.hRel=1;I.hN=[.3,-1.0];I.hdN='fist';}}else e._rt=null;
+  const SU=(CH.SHAREUMB||[]).find(q=>q.a===e.id||q.b===e.id);
+  if(SU&&r[1]!=='m'&&FXS.rain&&!FXS.snow){/* shared umbrella: a holds it high and tilted over b (canopy shifted toward b, wider); b tucks in close, near arm hooked into a's */const o=ents.find(q=>q.id===(SU.a===e.id?SU.b:SU.a));if(SU.a===e.id){I.umb=1;I.umbW=1.2;I.umbDX=o?(o.x-e.x)*.5:0;I.hRel=1;I.hN=[.35,-1.1];I.hdN='fist';}else{I.hRel=1;I.hN=[.25,.25];I.hdN='relax';if(o&&r[1]==='idle')I.dir=o.dir;}}
+  else if(e.id!=='ins'&&e.id!=='vil'&&r[1]!=='m'&&FXS.rain&&!FXS.snow){if(e._rt==null)e._rt=t;const k=t-e._rt-.4-((e.id.charCodeAt(0)*7)%5)*.1;if(k>0){I.umb=Math.min(1,k/.45);I.hRel=1;I.hN=[.3,-1.0];I.hdN='fist';}}else e._rt=null;
   // weight: knockback slide (held until the receiver's next walk row) + squash on impact
   KB.filter(k=>k.who===e.id&&t>=k.t&&t<k.until).forEach(k=>{const q=Math.min(1,(t-k.t)/(k.air?.5:.3));I.x+=k.amt*(1-(1-q)*(1-q)*(1-q));if(k.air)I.hop=(I.hop||0)+k.air*Math.sin(Math.PI*Math.min(1,(t-k.t)/.5));const s=k.sq*Math.exp(-(t-k.t)/.09);I.sx=(I.sx||1)*(1+s);I.sy=(I.sy||1)*(1-s*.7);});
   return I;};

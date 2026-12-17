@@ -44,3 +44,5 @@ Not bundled (attribution-licensed or large): bell (CC BY 4.0), clash3 (CC BY 3.0
 - page.wav: earshot paper/card (generated)
 - sweep.wav: earshot slide/sweep (generated)
 - doorbell.wav: earshot doorbell/ring (generated)
+- creak.wav: earshot door/creak (generated)
+- sneeze.wav: earshot sneeze/person (generated)
