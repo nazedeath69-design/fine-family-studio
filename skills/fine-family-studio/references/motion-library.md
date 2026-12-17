@@ -113,3 +113,8 @@ Keys: `tk` (prop lifted in a glow, 0→1), `tkt` (thrown, 0→1), `tko` (which p
 | beam | 2.4 | charge at the hip, palms out, thick beam .35–.9 |
 | beamwin / beamlose | 2.4 | for a clash: the meeting point moves by the difference in `bp` and reaches the loser at .85 |
 Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`, `C.breath(t0,a,{ice})`, `C.clones`, `C.beam`, `C.beamClash(t0,winner)`. Falls need ~70 px of floor behind the receiver; reset accumulated knockback with a `go` row. Demo: tools/fight_demo_powers.js.
+
+### Lift, struggle, burning props
+- `tklift` + `levitated` (2.4 s, two-body): the receiver floats up to hop 38 in the attacker's glow (`tkheld` key, outline + orbiting sparks + a wavy link to the attacker's hand), struggles, and is slammed down at .78 into the fall pose (get up follows). Helper `C.tkLift(t0,a)`.
+- `strugglewin` / `strugglelose` (3.6 s): long beam clash; the meeting point swings toward the winner, back, then pushes through at .85. `C.beamClash(t0,win,{slow:true})` also sets the video's slow motion (`C.SLOW`) over the final push; export `SLOW:C.SLOW`. Pair it with a slow push-in (`'two'` shot, `ease:true`). One slow-motion window per video.
+- Props (world items, e.g. `PROPS:[{k:'crate',x,y:-1}]`) in a breath cone react: fire sets `it.burn` (flames, smoke, glow, charring; burns ~7 s then smoulders), ice sets `it.frozen` (frost tint, icicles). Fire melts frozen props and ice puts fires out. Demo: tools/fight_demo_powers2.js.

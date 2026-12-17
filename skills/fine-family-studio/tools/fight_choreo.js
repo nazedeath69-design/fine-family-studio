@@ -6,7 +6,7 @@
 //   SLOW:  [t0, t1, rate] slow-motion ramp in sim time
 const D={punch:.55,cross:.6,uppercut:.7,haymaker:.75,kick:.75,highkick:.85,spinkick:1.0,swing:.8,block:.8,dodge:.9,hurt:.9,fall:1.2,getup:1.3,crouch:1.0,victory:1.5,dive:1.2,roll:.8,tackle:.9,flykick:1.0,sweep:.8,knee:.6,elbow:.55,headbutt:.7,backflip:1.0,slide:1.0,grab:1.2,thrown:1.2,tacklefall:1.4,tackled:1.0,wallkick:1.2,
   takeoff:1.0,hover:1.0,flydash:1.0,land:1.0,laser:1.4,blast:1.3,powerup:1.6,teleport:.8,blinkbehind:.8,shield:1.4,groundpound:1.2,
-  telekinesis:2.0,firebreath:1.6,icebreath:1.6,clones:1.6,beam:2.4,beamwin:2.4,beamlose:2.4};
+  telekinesis:2.0,firebreath:1.6,icebreath:1.6,clones:1.6,beam:2.4,beamwin:2.4,beamlose:2.4,tklift:2.4,levitated:2.4,strugglewin:3.6,strugglelose:3.6};
 // where a move leaves the body (px along facing) and whether it ends facing the other way; the next row starts there
 const END={flydash:90,teleport:50,blinkbehind:80,dive:62,roll:28,tackle:26,flykick:26,elbow:4,headbutt:5,backflip:-18,slide:32,tacklefall:24,wallkick:-26},FLIP={grab:1,wallkick:1,blinkbehind:1};
 const HK={punch:.4,cross:.45,uppercut:.5,haymaker:.5,kick:.45,highkick:.48,spinkick:.58,swing:.48,tackle:.5,flykick:.52,sweep:.45,knee:.45,elbow:.45,headbutt:.5,grab:.3,tacklefall:.43,wallkick:.6}; // contact fraction of each strike
@@ -64,8 +64,17 @@ function Choreo(start){
   o.clones=(t0,a,{g=3,launch=true}={})=>{o.move(a,t0,'clones',1);EV.push([+(t0+.1*D.clones).toFixed(3),'tp',1,a,0]);EV.push([+(t0+.6*D.clones).toFixed(3),'whoosh',1,a,0]);return ranged(+(t0+.85*D.clones).toFixed(3),a,g,'hit',launch);};
   // two-handed energy beam; on its own it hits the foe
   o.beam=(t0,a,{g=3,res='hit',launch=true}={})=>{o.move(a,t0,'beam',1);EV.push([+(t0+.1*D.beam).toFixed(3),'charge',1,a,0]);EV.push([+(t0+.35*D.beam).toFixed(3),'zap',g,a,0]);return ranged(+(t0+.36*D.beam).toFixed(3),a,g,res,launch);};
+  // telekinetic lift: the receiver floats up in the attacker's glow, struggles, and is slammed down (then gets up)
+  o.tkLift=(t0,a,{g=3,getup=true,lie=.4}={})=>{const r=other(a),ts=+(t0+.78*D.tklift).toFixed(3);o.move(a,t0,'tklift',1);o.move(r,t0,'levitated',1);
+    EV.push([+(t0+.15*D.tklift).toFixed(3),'charge',1,a,0]);EV.push([ts,'hit',g,a,0,'nokb','ranged']);EV.push([ts,'fall',3,a,0,'slam']);
+    o.guard(a,+(t0+D.tklift).toFixed(3));if(!getup)return ts;const tg=+(t0+D.tklift+lie).toFixed(3);o.move(r,tg,'getup',1);o.guard(r,+(tg+D.getup).toFixed(3));return +(tg+D.getup).toFixed(3);};
   // beam clash: both fire, the beams meet and struggle, then the winner's beam pushes through and launches the loser
-  o.beamClash=(t0,win,{g=3}={})=>{const lose=other(win);o.move(win,t0,'beamwin',1);o.move(lose,t0,'beamlose',1);
+  // {slow:true}: a 3.6 s struggle (the meeting point swings both ways) and slow motion through the final push
+  o.beamClash=(t0,win,{g=3,slow=false}={})=>{const lose=other(win);
+    if(slow){const L=D.strugglewin;o.move(win,t0,'strugglewin',1);o.move(lose,t0,'strugglelose',1);EV.push([+(t0+.07*L).toFixed(3),'charge',1,win,0]);
+      EV.push([+(t0+.23*L).toFixed(3),'zap',2,win,0]);EV.push([+(t0+.23*L).toFixed(3),'beamclash',2,win,0,null,'ranged']);[.38,.52,.66].forEach(k=>EV.push([+(t0+k*L).toFixed(3),'charge',1,win,0]));
+      o.SLOW=[+(t0+.68*L).toFixed(3),+(t0+.86*L).toFixed(3),.35];return ranged(+(t0+.85*L).toFixed(3),win,g,'hit',true);}
+    o.move(win,t0,'beamwin',1);o.move(lose,t0,'beamlose',1);
     EV.push([+(t0+.1*D.beam).toFixed(3),'charge',1,win,0]);EV.push([+(t0+.35*D.beam).toFixed(3),'zap',2,win,0]);EV.push([+(t0+.35*D.beam).toFixed(3),'beamclash',2,win,0,null,'ranged']);
     EV.push([+(t0+.6*D.beam).toFixed(3),'charge',1,win,0]);return ranged(+(t0+.85*D.beam).toFixed(3),win,g,'hit',true);};
   o.fly=(id,t,m)=>{o.move(id,t,m,1);if(m==='takeoff'||m==='flydash'||m==='teleport'||m==='blinkbehind'||m==='powerup')EV.push([+(t+.4*D[m]).toFixed(3),m==='powerup'?'charge':m==='teleport'||m==='blinkbehind'?'tp':'whoosh',1,id,0]);

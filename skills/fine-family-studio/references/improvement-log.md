@@ -156,3 +156,8 @@ Next: hat and hood lag on jumps, scarf and tie flutter, sleeves bunching at the 
 - Helpers and a 15 s demo (fight_powers_demo.mp4). Sounds: fire, ice made with earshot; beam clash = boom + zap with the music ducked.
 - Lesson: knockback piles up until the fighter's next walk row, so give a `go` row before a second knockdown or they slide off screen.
 - Next ideas: lift the opponent with telekinesis, beam clash with a slow-mo push, fire breath lighting props, clones with their own poses.
+
+## Cycle: telekinetic lift, slow-mo beam struggle, burning props
+- New two-body lift/slam, 3.6 s struggle variant with the slow-motion window set by the helper, props that burn/freeze from breath (abIgnite/abProps).
+- Demo fight_powers2_demo.mp4 (17 s): freeze → burn props, lift and slam, slow-motion struggle with push-in.
+- Next ideas: beams/blasts igniting props, burning props hurting a fighter who stands in them, telekinesis throwing a burning crate.
