@@ -124,3 +124,8 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - Fire damage: anyone within half a prop's width + 6 px of a burning prop (first 7 s) is set alight for 3 s (flames up the body, smoke, warm glow). Key `onfire` (0-1) does the same from a move.
 - `hotfoot` (1.2 s): hops forward ~12 px out of the fire, patting the flames out, `onfire` 1→0. `C.burn(id,t)` adds it with a fire sound and a light no-knockback hit.
 - Telekinesis now takes the nearest real prop within 70 px (a burning one first), floats it from where it stood to the lift point over the attacker's head, and throws it; a burning prop flies with flames and a spark trail and sets the foe alight on impact. With no prop near it still conjures a crate. Timing is unchanged.
+
+### Fire spreading, extinguisher, scorch marks
+- Spreading: a prop that has burned 1.5-7 s lights any flammable prop it touches (edges within 6 px), so a row of props catches one after another (~1.5 s per step).
+- `extinguish` (2.0 s): red extinguisher in hand (`ext` key), water cone ~110 px (`water` key; not stopped by the foe, it splashes past). Puts out burning props (they stay charred, steam and drip for 3 s, and won't relight for 10 s) and burning fighters (steam off them). `C.extinguish(t0,a,{res:'hit'|'none'})`: 'hit' makes the foe sputter (hurt, no knockback). Sounds `water` (spray) and `steam` (sizzle).
+- Scorch marks: every prop that catches leaves a soot mark on the pavement that darkens as it burns and stays after the prop is gone or thrown.

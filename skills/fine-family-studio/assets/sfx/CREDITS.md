@@ -14,3 +14,6 @@ Not bundled (attribution-licensed or large): bell (CC BY 4.0), clash3 (CC BY 3.0
 | teleport.mp3 | "teleport" (Freesound 172207, CC0), via Openverse |
 | zap.wav, charge.wav | made with the earshot skill (computed, free to use) |
 | fire.wav, ice.wav | made with the earshot skill (computed, free to use) |
+
+- water.wav: generated with earshot (hose/spray), free to use.
+- steam.wav: generated with earshot (water/sizzle), free to use.

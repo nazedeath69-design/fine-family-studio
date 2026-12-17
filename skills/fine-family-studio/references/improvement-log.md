@@ -167,3 +167,10 @@ Next: hat and hood lag on jumps, scarf and tie flutter, sleeves bunching at the 
 - Fixes found while testing: the scene's coffee cup and newspaper stand caught fire (only real-scale props are flammable now); telekinesis must only take props, or old demos lift a coffee cup.
 - Demo fight_fire_demo.mp4 (13 s): laser on a shield lights a parcel, a blast launches Tock into a crate that bursts into flame, he hops out burning, lifts the burning crate and hurls it, Fine catches fire.
 - Next ideas: fire spreading between touching props, a fire extinguisher/water prop, scorch marks left on the ground.
+
+## Cycle: fire spreading, extinguisher, scorch
+- Fire spreads prop to prop; new `extinguish` move douses props and fighters (char, steam, drips, 10 s wet); soot marks stay on the pavement.
+- SFX: water.wav (earshot hose/spray) and steam.wav (earshot water/sizzle), both generated; swap for real recordings when Openverse is back.
+- Fix found while testing: scorch hidden under the prop that made it; drawn wider than the prop now.
+- Demo fight_fire2_demo.mp4 (10 s): blast lights a crate behind Tock, fire runs crate → parcel → crate, Tock hops out burning, Fine douses him and the row.
+- Next ideas: smoke drifting across the scene, a water puddle that makes fighters slip, sprinklers.

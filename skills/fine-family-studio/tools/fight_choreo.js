@@ -6,7 +6,7 @@
 //   SLOW:  [t0, t1, rate] slow-motion ramp in sim time
 const D={punch:.55,cross:.6,uppercut:.7,haymaker:.75,kick:.75,highkick:.85,spinkick:1.0,swing:.8,block:.8,dodge:.9,hurt:.9,fall:1.2,getup:1.3,crouch:1.0,victory:1.5,dive:1.2,roll:.8,tackle:.9,flykick:1.0,sweep:.8,knee:.6,elbow:.55,headbutt:.7,backflip:1.0,slide:1.0,grab:1.2,thrown:1.2,tacklefall:1.4,tackled:1.0,wallkick:1.2,
   takeoff:1.0,hover:1.0,flydash:1.0,land:1.0,laser:1.4,blast:1.3,powerup:1.6,teleport:.8,blinkbehind:.8,shield:1.4,groundpound:1.2,
-  telekinesis:2.0,firebreath:1.6,icebreath:1.6,clones:1.6,beam:2.4,beamwin:2.4,beamlose:2.4,tklift:2.4,levitated:2.4,strugglewin:3.6,strugglelose:3.6,hotfoot:1.2};
+  telekinesis:2.0,firebreath:1.6,icebreath:1.6,clones:1.6,beam:2.4,beamwin:2.4,beamlose:2.4,tklift:2.4,levitated:2.4,strugglewin:3.6,strugglelose:3.6,hotfoot:1.2,extinguish:2.0};
 // where a move leaves the body (px along facing) and whether it ends facing the other way; the next row starts there
 const END={flydash:90,teleport:50,blinkbehind:80,dive:62,roll:28,tackle:26,flykick:26,elbow:4,headbutt:5,backflip:-18,slide:32,tacklefall:24,wallkick:-26,hotfoot:12},FLIP={grab:1,wallkick:1,blinkbehind:1};
 const HK={punch:.4,cross:.45,uppercut:.5,haymaker:.5,kick:.45,highkick:.48,spinkick:.58,swing:.48,tackle:.5,flykick:.52,sweep:.45,knee:.45,elbow:.45,headbutt:.5,grab:.3,tacklefall:.43,wallkick:.6}; // contact fraction of each strike
@@ -82,6 +82,10 @@ function Choreo(start){
   // on fire: hops forward out of the flames patting them out (a light hit, no knockback). The page also sets anyone touching a burning prop
   // alight for 3 s, and a burning prop thrown by telekinesis (it takes the nearest real prop, burning ones first) sets the foe alight.
   o.burn=(id,t,{g=1}={})=>{o.move(id,t,'hotfoot',1);EV.push([t,'fire',1,other(id),0]);EV.push([+(t+.1).toFixed(3),'hit',g,other(id),-20,'nokb','ranged']);return +(t+D.hotfoot).toFixed(3);};
+  // fire extinguisher: a water cone ~110 px from the hand (not stopped by the foe) puts out burning props and fighters, with steam.
+  // res 'hit': the foe sputters (hurt, no knockback); 'none': no reaction (e.g. the foe is lying down)
+  o.extinguish=(t0,a,{res='hit'}={})=>{const r=other(a),L=D.extinguish,tc=+(t0+.3*L).toFixed(3);o.move(a,t0,'extinguish',1);EV.push([+(t0+.25*L).toFixed(3),'water',1,a,0]);EV.push([+(t0+.35*L).toFixed(3),'steam',1,a,0]);
+    if(res==='hit'){o.move(r,tc,'hurt',.8);EV.push([tc,'hit',1,a,HT.punch,'nokb','ranged']);}return +(t0+L).toFixed(3);};
   o.fallen=(id,t)=>EV.push([t,'fall',3,other(id),0]);
   return o;}
 

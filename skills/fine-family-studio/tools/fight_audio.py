@@ -5,7 +5,7 @@ SR=48000
 def load(f):
     r=subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
     a=np.frombuffer(r,np.float32).copy();return a/(np.abs(a).max()+1e-9)
-S={k:load(f) for k,f in {k:os.path.join(SFX,f) for k,f in dict(wh='whoosh.mp3',b1='bodyhit1.mp3',b2='bodyhit2.mp3',fall='bodyfall.mp3',boom='boom.mp3',zap='zap.wav',charge='charge.wav',tp='teleport.mp3',fire='fire.wav',ice='ice.wav').items()}.items()}
+S={k:load(f) for k,f in {k:os.path.join(SFX,f) for k,f in dict(wh='whoosh.mp3',b1='bodyhit1.mp3',b2='bodyhit2.mp3',fall='bodyfall.mp3',boom='boom.mp3',zap='zap.wav',charge='charge.wav',tp='teleport.mp3',fire='fire.wav',ice='ice.wav',water='water.wav',steam='steam.wav').items()}.items()}
 ev=json.load(open('fight_events.json'));N=int(ev['frames']/30*SR)+SR;mix=np.zeros(N,np.float32)
 def put(a,t,g,rate=1.0,cut=None):
     if rate!=1.0:a=np.interp(np.arange(0,len(a),rate),np.arange(len(a)),a).astype(np.float32)
@@ -40,6 +40,8 @@ for e in ev['log']:
     elif kd=='whoosh':put(S['wh'],t,.6,.8,.9)          # take-off, fly
     elif kd=='fire':put(S['fire'],t,.7,1.0,1.3)
     elif kd=='ice':put(S['ice'],t,.7,1.0,1.2)
+    elif kd=='water':put(S['water'],t,.6,1.0,1.5)     # extinguisher spray
+    elif kd=='steam':put(S['steam'],t,.6,1.0,1.2)    # fire going out
     elif kd=='beamclash':put(S['boom'],t,.5,.8,1.2);put(S['zap'],t,.4,.8,1.0);duck.append((t,t+e.get('fz',0)+.3))
 # light percussion bed: low kick on beats at 120bpm + hat, ducked under hits
 tt=np.arange(N)/SR;bed=np.zeros(N,np.float32)
