@@ -140,7 +140,7 @@ The Shot List must end with a  line per scene: number of angle changes, shortest
 
 ## Fluid animation standard
 
-Every character moves with weight, not as a sliding sprite. I will supply animation skills later; install and apply them when given. Until then, hold to this baseline:
+Every character moves with weight, not as a sliding sprite. The animation skills are installed (see "Motion and swing" and the move library in references/motion-library.md). Hold to this baseline:
 
 - Full leg cycle, arms swinging opposite to the legs, a small body bob, hip sway, and cloth and hair that follow through. Speed of the steps always matches the speed of the body.
 - If a character moves across the ground, the legs step; if the feet are planted, the body does not glide. Check every move for foot sliding.
@@ -389,7 +389,7 @@ Use these exact names in every Shot List, Audio Cue Sheet and Effects Sheet.
 | Emote bubbles | Heart, star, spark, vein, drop, note, zzz, boo, and similar |
 | Faces (41) | Sparkle, big joy, kawaii, cry-laugh, playful, proud, heart, nosebleed, shy, pout, rage, evil, fire, stare, sob, gloom, puppy, alone, shock, panic, mind-blown, dizzy, nervous, awkward, smug, troll, deal, big brain, poker, sus, think, meh, blank, confused, sleepy, facepalm, relief, disgust, jealous |
 | Duo scenes | Chat, greet, boo |
-| Not yet available | Rivet the dog, hug, debate and dance duo scenes, weapons, shields and fight animations: all are marked "to build" in the producer's build list |
+| Not yet available | Rivet the dog, and the hug and debate duo scenes: marked "to build" in the producer's build list. (Weapons, shields, dance and fight animations are built.) |
 
 ## Steady scene, clean dialogue, synced hits (cycle: "finish not-done")
 - Camera: ONE master angle per scene. Frame the whole on-stage cast, not the speaker. Zoom and position ease at rate 3 (slow); never re-frame on a focus change. Characters walking out (`_leave`) are excluded from framing so the camera does not chase exits.

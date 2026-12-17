@@ -112,3 +112,11 @@ Next: hat and hood lag on jumps, scarf and tie flutter, sleeves bunching at the 
 - Added block, fall, get up, climb (with a ladder prop) and victory. These needed a whole-body rotation (22.5° steps, re-grounded) and an arm-in-front-of-head option. Fixed: mood fields became NaN when only one key set them.
 - Added carry (with a drawn box), push and pull (with a crate prop), crawl and sit (bench). Fixed: hRel was blended into NaN when only one key set it.
 - Cycle: master prompt updated with the 1v1 fight rules (contact solver, hit-weight table, impact audio).
+
+## Cycle: pre-publish audit (portability, stale text, missing moves)
+- Portability: cap.js, moves_cap.js and fight_cap.js find the engine at ../assets/fine_family_pixel.html (override with FF_PAGE). fight_audio.py and short_mix.py fall back to the bundled CC0 sounds in assets/sfx (override with FF_SFX). The skill now runs from any folder on a fresh machine.
+- Bundled sound: 11 CC0 files (about 600 KB) plus assets/sfx/CREDITS.md. Attribution-licensed sounds are left out.
+- Stale text fixed: the SKILL.md "Pending" note became a "Status" section; the master prompt no longer waits for animation skills; the "not yet available" row lists only what is still missing (Rivet the dog, hug, debate).
+- Contradictions fixed: no push-in during an exchange (animation-craft); hit-stop numbers marked as 60 fps vs the studio's 30 fps; fight gates added to quality-gates.md.
+- New moves: pickup, throw (underhand heave, so the big head never hides the box), opendoor. New props: parcel, door and dooropen (crate and ladder also registered in the library).
+- Next ideas: Rivet the dog, the hug and debate duo scenes, a doors-in-buildings hook so street doors can open, and a weapon variant of the contact solver (blade tip).

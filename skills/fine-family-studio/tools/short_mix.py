@@ -4,7 +4,7 @@
 # whoosh*, draw*, riser* (optional; falls back to a reversed whoosh), plus short.json "ambience": {"file","start","dur","gain"}.
 # Seams: the hook->first segment gets the xfade (short_cuts.json); every other seam is a HARD cut whose incoming sound
 # leads the picture by 0.3 s (split edit). Masters to -14 LUFS, true peak <= -1.5 dBTP, then muxes.
-import json, sys, glob, subprocess, wave, numpy as np
+import json, os, sys, glob, subprocess, wave, numpy as np
 SR = 44100; C = json.load(open(sys.argv[1])); OUTMP4 = sys.argv[2] if len(sys.argv) > 2 else 'short.mp4'
 def load(p):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
@@ -16,7 +16,11 @@ def trim(x, start=None, dur=None, thr=0.02):
     f = min(len(x) // 4, int(.02 * SR)); x[-f:] *= np.linspace(1, 0, f)[:, None]
     return x / (np.abs(x).max() + 1e-9)
 def kit(kind, dur=None):
-    return [trim(load(p), dur=dur) for p in sorted(glob.glob(f'sfx/{kind}*.mp3') + glob.glob(f'sfx/{kind}*.wav'))]
+    # episode sfx/ folder first, then the CC0 sounds bundled with the skill (assets/sfx)
+    for d in ('sfx', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'sfx')):
+        f = sorted(glob.glob(f'{d}/{kind}*.mp3') + glob.glob(f'{d}/{kind}*.wav'))
+        if f: return [trim(load(p), dur=dur) for p in f]
+    return []
 bed = load('bed.wav'); SM = json.load(open('short_map.json')); CU = json.load(open('short_cuts.json')); n = len(SM)
 LOG = json.load(open('framesv.map.json'))['log']; XF = CU['xf']; LEAD = 0.3
 dur = n / 30 - XF; out = np.zeros((int((dur + .5) * SR), 2), np.float32)

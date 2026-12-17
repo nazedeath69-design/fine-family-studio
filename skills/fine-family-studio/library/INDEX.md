@@ -112,6 +112,15 @@
 | trophy | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
 | wrench | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
 
+## Prop
+
+| Name | Type | Status | Tags | Characteristics |
+|---|---|---|---|---|
+| Crate | prop | built | wood, box, push, pull | 22x24 wooden crate for push and pull |
+| Door (closed/open) | prop | built | door, entrance, interior | 30x62 framed door; door and dooropen states |
+| Ladder | prop | built | climb, wood | 12x96 ladder for climb |
+| Parcel | prop | built | box, carry, throw, pickup | 12x10 cardboard parcel for pick up and throw |
+
 ## Props
 
 | Name | Type | Status | Tags | Characteristics |

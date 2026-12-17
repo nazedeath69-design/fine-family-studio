@@ -1,10 +1,11 @@
+// ONLY="PICK UP,THROW" renders just the segments whose label starts with those words.
 // Moveset demo: node moves_cap.js [outdir]  -> frames + moves.json (labels)
-const {chromium}=require('playwright');const fs=require('fs');const DIR=process.argv[2]||'mframes';fs.mkdirSync(DIR,{recursive:true});
+const {chromium}=require('playwright');const fs=require('fs');const PAGE='file://'+(process.env.FF_PAGE||require('path').resolve(__dirname,'../assets/fine_family_pixel.html'));const DIR=process.argv[2]||'mframes';fs.mkdirSync(DIR,{recursive:true});
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1000,height:900}});
 p.on('pageerror',e=>console.log('PAGEERR',e.message));
 await p.addInitScript(()=>{window.__now=0;performance.now=()=>window.__now*1000;window.__cb=null;window.requestAnimationFrame=cb=>{window.__cb=cb;return 1;};Math.random=(function(){let s=7;return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296;};})();});
-await p.goto('file:///tmp/vid/page.html');await p.waitForTimeout(500);
-const total=await p.evaluate(()=>{
+await p.goto(PAGE);await p.waitForTimeout(500);
+const total=await p.evaluate((ONLY)=>{
  const H=[44,114,184],ids=['pip','ins','bri'];mode='line';CIN=null;ents=ids.map((id,i)=>{const e=mkE(id,H[i],1);e.px0=H[i];e.mood='neutral';return e;});
  const SEG=[];const loc2=(l,d,f)=>SEG.push({l,d,f});
  loc2('WALK RIGHT',1.7,(e,t,i)=>({mvx:26}));loc2('WALK LEFT',1.7,(e,t,i)=>({mvx:-26}));
@@ -26,10 +27,13 @@ const total=await p.evaluate(()=>{
  loc2('',.5,(e,t,i)=>({x:H[i],kp:6,dir:1}));
  loc2('CRAWL',2.7,(e,t,i)=>mv('crawl',(t/MOVES.crawl.d)%1,H[i]+t*9,1));
  loc2('',.9,(e,t,i)=>({x:H[i],kp:5,dir:1}));
- loc2('SIT (bench)',MOVES.sit.d+.3,(e,t,i)=>{const I=mv('sit',Math.min(1,t/MOVES.sit.d),H[i],1);I.prop={k:'bench',x:H[i]+9,y:-3};return I;});
- let acc=0;SEG.forEach(s=>{s.t0=acc;acc+=s.d;});window.MSEG=SEG;
- window.MOVEI=function(e){const i=ents.indexOf(e),tt=T-window.MT0;const s=SEG.find(q=>tt>=q.t0&&tt<q.t0+q.d)||SEG[SEG.length-1];const I=s.f(e,tt-s.t0,i);if(I.ladder){I.prop={k:'ladder',x:H[i],y:-2};}delete I.ladder;window.PI=window.PI||{};const pr=I.prop;delete I.prop;const key=i;const cur=window.PI[key];if(pr){if(!cur||cur.k!==pr.k){if(cur)items=items.filter(q=>q!==cur);const it=spawnItem(pr.k,pr.x,pr.y);it.z=0;it.vz=0;window.PI[key]=it;}const it=window.PI[key];it.x=pr.x;it.y=pr.y;it.z=0;it.vz=0;}else if(cur){items=items.filter(q=>q!==cur);delete window.PI[key];}if(I.x==null&&!I.mvx&&!I.mvy)I.x=e.x;I.nolife=1;I.nogest=1;return I;};
- window.MT0=T;window.OUT=document.createElement('canvas');OUT.width=960;OUT.height=540;return acc;});
+ loc2('PICK UP',MOVES.pickup.d+.4,(e,t,i)=>{const k=Math.min(1,t/MOVES.pickup.d),I=mv('pickup',k,H[i],1);if(k<.36)I.prop={k:'parcel',x:H[i]+13,y:1};return I;});
+loc2('THROW',MOVES.throw.d+.9,(e,t,i)=>{const d=MOVES.throw.d,k=Math.min(1,t/d),I=mv('throw',k,H[i],1);const tl=(90+Math.sqrt(8100+4*260*24))/520,tr=Math.min(t-.55*d,tl);if(tr>0)I.prop={k:'parcel',x:H[i]+12+70*tr,y:1,z:Math.max(0,24+90*tr-260*tr*tr)};return I;});
+loc2('OPEN DOOR',MOVES.opendoor.d+.5,(e,t,i)=>{const k=Math.min(1,t/MOVES.opendoor.d),I=mv('opendoor',k,H[i]-8,1);I.prop={k:k<.45?'door':'dooropen',x:H[i]+8,y:-3};return I;});
+loc2('SIT (bench)',MOVES.sit.d+.3,(e,t,i)=>{const I=mv('sit',Math.min(1,t/MOVES.sit.d),H[i],1);I.prop={k:'bench',x:H[i]+9,y:-3};return I;});
+ if(ONLY)SEG.splice(0,SEG.length,...SEG.filter(q=>ONLY.split(',').some(w=>q.l.startsWith(w))));let acc=0;SEG.forEach(s=>{s.t0=acc;acc+=s.d;});window.MSEG=SEG;
+ window.MOVEI=function(e){const i=ents.indexOf(e),tt=T-window.MT0;const s=SEG.find(q=>tt>=q.t0&&tt<q.t0+q.d)||SEG[SEG.length-1];const I=s.f(e,tt-s.t0,i);if(I.ladder){I.prop={k:'ladder',x:H[i],y:-2};}delete I.ladder;window.PI=window.PI||{};const pr=I.prop;delete I.prop;const key=i;const cur=window.PI[key];if(pr){if(!cur||cur.k!==pr.k){if(cur)items=items.filter(q=>q!==cur);const it=spawnItem(pr.k,pr.x,pr.y);it.z=0;it.vz=0;window.PI[key]=it;}const it=window.PI[key];it.x=pr.x;it.y=pr.y;it.z=pr.z||0;it.vz=0;}else if(cur){items=items.filter(q=>q!==cur);delete window.PI[key];}if(I.x==null&&!I.mvx&&!I.mvy)I.x=e.x;I.nolife=1;I.nogest=1;return I;};
+ window.MT0=T;window.OUT=document.createElement('canvas');OUT.width=960;OUT.height=540;return acc;},process.env.ONLY||'');
 const N=Math.round(total*30),labels=[];
 for(let f=0;f<N;f++){const url=await p.evaluate(()=>{window.__now+=1/30;window.__cb&&window.__cb();const c=OUT.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(cv,0,0,960,540);
   const tt=T-MT0,s=MSEG.find(q=>tt>=q.t0&&tt<q.t0+q.d);if(s&&s.l){c.font='bold 30px monospace';c.textAlign='center';c.lineWidth=7;c.strokeStyle='#000';c.strokeText(s.l,480,48);c.fillStyle='#ffd166';c.fillText(s.l,480,48);}

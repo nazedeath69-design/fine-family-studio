@@ -1,9 +1,11 @@
-import json,subprocess,numpy as np
+import json,os,subprocess,numpy as np
+# sounds: assets/sfx in the skill (override with FF_SFX); events: fight_events.json in the working folder
+SFX=os.environ.get('FF_SFX',os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets','sfx'))
 SR=48000
 def load(f):
     r=subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
     a=np.frombuffer(r,np.float32).copy();return a/(np.abs(a).max()+1e-9)
-S={k:load(f) for k,f in dict(wh='sfx/whoosh.mp3',b1='sfx2/bodyhit1.mp3',b2='sfx2/bodyhit2.mp3',fall='sfx2/bodyfall.mp3',boom='sfx/boom.mp3').items()}
+S={k:load(f) for k,f in {k:os.path.join(SFX,f) for k,f in dict(wh='whoosh.mp3',b1='bodyhit1.mp3',b2='bodyhit2.mp3',fall='bodyfall.mp3',boom='boom.mp3').items()}.items()}
 ev=json.load(open('fight_events.json'));N=int(ev['frames']/30*SR)+SR;mix=np.zeros(N,np.float32)
 def put(a,t,g,rate=1.0,cut=None):
     if rate!=1.0:a=np.interp(np.arange(0,len(a),rate),np.arange(len(a)),a).astype(np.float32)

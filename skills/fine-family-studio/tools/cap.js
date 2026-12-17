@@ -1,11 +1,11 @@
-const {chromium}=require('playwright');const fs=require('fs');
+const {chromium}=require('playwright');const fs=require('fs');const PAGE='file://'+(process.env.FF_PAGE||require('path').resolve(__dirname,'../assets/fine_family_pixel.html'));
 // NOCAP=1: no burned captions or end card (clean frames for the Shorts cut). DIR=frame folder (default frames)
 const NOCAP=process.env.NOCAP==='1',DIR=process.env.DIR||'frames';fs.mkdirSync(DIR,{recursive:true});
 (async()=>{
 const b=await chromium.launch();const p=await b.newPage({viewport:{width:1000,height:900}});
 p.on('pageerror',e=>console.log('PAGEERR',e.message));p.on('console',m=>{if(m.type()==='error')console.log('CONERR',m.text())});
 await p.addInitScript(()=>{window.__now=0;performance.now=()=>window.__now*1000;window.__cb=null;window.requestAnimationFrame=cb=>{window.__cb=cb;return 1;};Math.random=(function(){let s=12345;return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296;};})();});
-await p.goto('file:///tmp/vid/page.html');await p.waitForTimeout(500);
+await p.goto(PAGE);await p.waitForTimeout(500);
 await p.evaluate(()=>{seqStart("test");});
 // overlay code
 await p.evaluate((NOCAP)=>{

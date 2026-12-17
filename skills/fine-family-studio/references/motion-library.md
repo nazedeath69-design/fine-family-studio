@@ -33,12 +33,20 @@ Strikes play in side view (v:"s"); fighting-game references read best in profile
 | crawl | .9 / cycle | hands and knees: deep kneel (bob 13) + forward lean, hands and knees alternate; move ~9 px/s |
 | sit | 2.6 | front view: hinge forward, lower (bob 10), settle with a small squash, rest happily, lean forward and push up to stand. Hold k=.5 to stay seated. Use a wide seat (bench 46 px or sofa) — a 15 px chair hides behind a seated body |
 
-Timing (combat-design frame data): startup ~6 frames, active ~4, recovery ~12 at 60 fps. Hit-stop: light 3–5 frames, medium 6–10, heavy 12–18.
+Timing (combat-design frame data): startup ~6 frames, active ~4, recovery ~12 at 60 fps. Hit-stop: light 3–5 frames, medium 6–10, heavy 12–18 (these are 60 fps numbers; the studio renders at 30 fps and uses block 2, light 3, medium 5, heavy 9, see "Hit weight kit" below).
 Demo: `node tools/moves_cap.js outdir` renders every move with labels. `node tools/movesheet.js page.html out.png <id> move1,move2` makes a key-pose sheet (8 samples per move, springs simulated).
 Faces: `node tools/faces.js page.html out.png q|f` makes head close-ups by mood.
 Body rotation: I.rot (radians) rotates the whole sprite, snapped to 22.5° steps with nearest-neighbour pixels (pixel-art rule), and re-grounds it so a lying body rests on the floor.
 I.front:1 draws the near arm in front of the head (blocks, guards). Mood and switch fields (mouth, happy, brow, front, hold, hRel) switch at the midpoint between keys; they are not blended.
-Props: 'crate' (22x24, push/pull) and 'ladder' (12x96) were added; 'bench', 'sofa', 'chair' existed. Still to add: throw, pick up from the floor, open a door with a move key.
+Props: 'crate' (22x24, push/pull) and 'ladder' (12x96) were added; 'bench', 'sofa', 'chair' existed. Also added: 'parcel' (12x10, a small box for pick up and throw), 'door' and 'dooropen' (30x62, a framed door; swap to the open one on the pull).
+
+| Move | d (s) | Keys | Tool side |
+|---|---|---|---|
+| pickup | 1.1 | squat and reach to the floor (.3), grip (.42, `hold:"box"` from here), rise (.75), carry pose (1) | show a `parcel` prop at x+13 until k=.36, then the held box takes over |
+| throw | .85 | starts from the carry pose; underhand heave: box low and back (.35), launch forward and up (.52, reach 1.3), release (.58, `hold:"none"`), follow-through | spawn the flying `parcel` at k=.55: x += 70*t, z = 24 + 90t - 260t^2 until it lands |
+| opendoor | 1.6 | reach to the handle (.2), turn (.32), pull back (.5), sweep the arm wide (.62), step through (dx 6, then 16) | `door` prop at x+8 behind the character (y -3); swap to `dooropen` at k=.45 |
+
+The chibi head hides anything held above shoulder height, so heaves and carries stay at chest height or lower. Demo: `ONLY="PICK UP,THROW,OPEN DOOR" node tools/moves_cap.js frames/`.
 
 ## Contact solver (1v1 fights)
 - tools/fight_cap.js runs 3 dry passes before capture. Each pass measures the strike tip (the attacker's furthest opaque pixel at full reach) and the target's front edge at that height. It then shifts the attacker so the tip sits 2 px inside the body or guard. The hit flash is placed at the measured tip and fires on the full-reach frame.

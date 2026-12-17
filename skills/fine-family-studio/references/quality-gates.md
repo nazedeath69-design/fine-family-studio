@@ -23,3 +23,11 @@ Camera audit (run before delivering; the page enforces it, verify anyway)
 - Letterbox bars are 28 px of 270 (about 10% each). In any shot with zoom 2.4 or less, characters' feet must sit inside the visible area; the page auto-lifts the camera to keep feet in frame. Close-ups (cu, mcu, ecu, insert, rack, face) may cut feet in dialogue only, never in fights.
 - Dialogue and story sequences: no whip, Dutch or handheld; rotation 0; shake never shown (STEADY on).
 - Showcase reels ("Shot reel", "Faces reel") are exempt on purpose; never use them as an episode.
+
+## Fight gates
+- [ ] Contact sheet of every hit and block frame: each strike tip touches the body or guard (no visible gap, no pass-through). `tools/fight_cap.js` prints the leftover px per strike; anything over 3 px gets another pass.
+- [ ] Every attack has an answer (block, dodge, hit) and every exchange changes spacing, initiative or balance.
+- [ ] At most 3 hero hits get the heavy kit (impact frame, flash, ring); the rest use the light or medium grade.
+- [ ] Each impact sound lands on the contact frame after hit-stop remapping (from `fight_events.json`), and the music ducks during each hit-stop.
+- [ ] Spin moves face the right way for fighters facing left as well as right.
+

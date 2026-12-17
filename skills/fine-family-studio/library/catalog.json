@@ -1607,6 +1607,59 @@
    "traits": "Pre-furnished via LOCLAY, day and night.",
    "status": "built",
    "where": "LOCB.bank"
+  },
+  {
+   "id": "prop-crate",
+   "name": "Crate",
+   "category": "prop",
+   "tags": [
+    "wood",
+    "box",
+    "push",
+    "pull"
+   ],
+   "traits": "22x24 wooden crate for push and pull",
+   "status": "built",
+   "where": "page regI crate"
+  },
+  {
+   "id": "prop-ladder",
+   "name": "Ladder",
+   "category": "prop",
+   "tags": [
+    "climb",
+    "wood"
+   ],
+   "traits": "12x96 ladder for climb",
+   "status": "built",
+   "where": "page regI ladder"
+  },
+  {
+   "id": "prop-parcel",
+   "name": "Parcel",
+   "category": "prop",
+   "tags": [
+    "box",
+    "carry",
+    "throw",
+    "pickup"
+   ],
+   "traits": "12x10 cardboard parcel for pick up and throw",
+   "status": "built",
+   "where": "page regI parcel"
+  },
+  {
+   "id": "prop-door",
+   "name": "Door (closed/open)",
+   "category": "prop",
+   "tags": [
+    "door",
+    "entrance",
+    "interior"
+   ],
+   "traits": "30x62 framed door; door and dooropen states",
+   "status": "built",
+   "where": "page regI door, dooropen"
   }
  ]
 }

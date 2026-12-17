@@ -1,7 +1,7 @@
 // 1v1 fight: node fight_cap.js outdir -> frames + fight_events.json (output-time events for audio)
-const {chromium}=require('playwright');const fs=require('fs');const DIR=process.argv[2]||'fframes';fs.mkdirSync(DIR,{recursive:true});
+const {chromium}=require('playwright');const fs=require('fs');const PAGE='file://'+(process.env.FF_PAGE||require('path').resolve(__dirname,'../assets/fine_family_pixel.html'));const DIR=process.argv[2]||'fframes';fs.mkdirSync(DIR,{recursive:true});
 const INIT=()=>{window.__now=0;performance.now=()=>window.__now*1000;window.__cb=null;window.requestAnimationFrame=cb=>{window.__cb=cb;return 1;};Math.random=(function(){let s=99;return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296;};})();};
-async function newPage(b){const p=await b.newPage({viewport:{width:1000,height:900}});p.on('pageerror',e=>console.log('PAGEERR',e.message));await p.addInitScript(INIT);await p.goto('file:///tmp/vid/page.html');await p.waitForTimeout(500);return p;}
+async function newPage(b){const p=await b.newPage({viewport:{width:1000,height:900}});p.on('pageerror',e=>console.log('PAGEERR',e.message));await p.addInitScript(INIT);await p.goto(PAGE);await p.waitForTimeout(500);return p;}
 const DUR=(900-(2*2+1*3+5*5+3*9))/30; // 900 out frames minus hit-stop (2 blocks, 1 light, 5 medium, 3 heavy hits)
 async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_])=>{window.ADJ=ADJ;window.DUR=DUR_;
  mode='line';CIN=null;MOODS.angry=Object.assign({},MOODS.angry,{emote:null});const A=mkE('ins',92,1),V=mkE('vil',180,-1);ents=[A,V];A.mood='angry';V.mood='angry';

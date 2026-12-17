@@ -1,0 +1,13 @@
+# Bundled sound effects (all CC0 1.0, public domain; credit given as a courtesy)
+| File | Source |
+|---|---|
+| whoosh.mp3 | "Deep Whoosh #1" by Kinoton (Freesound), via Openverse |
+| boom.mp3 | "explosion.2.wav" (Freesound 39069), via Openverse |
+| clash1.mp3 | "Sword Clash" by loudernoises (Freesound) |
+| draw.mp3 | "Swords Clash and Slide 2" (Freesound 342393), via Openverse |
+| hit1-4.wav | slices of "Swords Clashing" by Sam300Productions (Freesound) |
+| bodyhit1.mp3 | "Clothed Body Hit 1 .wav" by Flem0527 (Freesound 629977) |
+| bodyhit2.mp3 | "Clothed Body Hit 2.wav" by Flem0527 (Freesound 629976) |
+| bodyfall.mp3 | "Body Hitting StageProcessed.wav" by genel (Freesound 395025) |
+
+Not bundled (attribution-licensed or large): bell (CC BY 4.0), clash3 (CC BY 3.0), rain. Fetch them per episode and credit them in the video description.

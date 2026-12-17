@@ -11,7 +11,7 @@ Staging
 7. **Silhouette and focus**: one clear subject per shot, readable against the background, space in front of where someone looks; rule of thirds for wides.
 8. **Environment storytelling**: weather and time of day shift slowly with the story's mood; never cut abruptly except on purpose.
 Impact (no shake)
-9. **Impact language**: hit-stop, a 1-2 frame white flash, dust or a shockwave ring, a small slow push-in. Camera shake stays off.
+9. **Impact language**: hit-stop by grade, a 1-2 frame white flash on the fighter who is hit, a knockback slide with dust, and on hero hits only an inverted impact frame and a small ring (see master-prompt.md, "1v1 fights and hit weight"). No push-in during an exchange. Camera shake stays off.
 Look
 10. **Palette per scene**: limited palette; warm tint for safe, cold for danger; mood tints on bodies; consistent light direction.
 
