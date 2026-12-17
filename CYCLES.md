@@ -74,7 +74,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] steam from a manhole/grate on cold or night scenes
 - [x] rainbow after rain clears
 - [ ] heat haze / bright summer light preset
-- [ ] neon sign flicker at night
+- [x] neon sign flicker at night
 - [ ] idle breathing and blink variety per character
 - [ ] low-angle hero shot on a reveal (steady, no tilt)
 - [ ] dog-walker NPC with a small dog
@@ -91,3 +91,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - checkpoint after cycle 33: regression 22/22 err=0 (shop/social re-run on current page), zip rebuilt, street_life_demo2.mp4 sent
 - cycle 34: street grate with night/snow steam (C.grate)
 - cycle 35: rainbow after daytime rain clears (big arc behind buildings)
+- cycle 36: neon sign glow + flicker; fixed boxy lamp glow ghost (now a light cone)
