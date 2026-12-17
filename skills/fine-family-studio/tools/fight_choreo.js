@@ -35,6 +35,9 @@ function Choreo(start){
    while(t<t1){if(!busy(t)){const dir=i%2?-1:1;o.TRAFFIC.push({t:+t.toFixed(2),dir,c:cols[(i*3)%cols.length],v:60+((i*37)%30)});EV.push([+(t+1.6).toFixed(2),'engine',1,'ins',0,'car']);}t+=every*(.75+((i*53)%50)/100);i++;}return o;};
   // a flock of birds crosses the sky above the rooftops at t (dir 1 = left to right, n birds). Pass FLOCKS:C.FLOCKS.
   o.FLOCKS=[];o.birds=(t,dir=1,n=7)=>{o.FLOCKS.push({t,dir,n});return o;};
+  // cyclist NPC: rides from x0 to x1 starting at t (55 px/s), rings the bell as they pass mid-screen, then is hidden. Pass RIDERS:C.RIDERS.
+  o.RIDERS=[];o.cyclist=(id,t,x0,x1,{mood='happy',v=55}={})=>{const dir=x1>x0?1:-1;o.add(id,x0,dir,mood,{show:t});o.RIDERS.push({id,x:x0});S[id].push([t,'ride',x1,dir,v]);
+   const tm=+(t+Math.abs(120-x0)/v).toFixed(2),te=+(t+Math.abs(x1-x0)/v).toFixed(2);EV.push([+(tm-.6).toFixed(2),'bell',1,id,0]);o.hide(id,te);return te;};
   o.PROPS=[];o.prop=(k,x,y=-2)=>{o.PROPS.push({k,x,y});return o;};   // furniture sits on the back row (y -2) so people walk in front of it
   // walk to a bench seat (seat -11 = left half, +11 = right half) and sit; returns the time seated
   o.sitOn=(id,t,bx,{seat=-11}={})=>{const sx=bx+seat,ts=+(t+Math.abs(X[id]-sx)/40+.5).toFixed(3);o.go(id,t,sx);o.sit(id,ts,sx);return ts;};

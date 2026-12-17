@@ -31,3 +31,4 @@ Not bundled (attribution-licensed or large): bell (CC BY 4.0), clash3 (CC BY 3.0
 - smash.wav: earshot make (break/glass), generated, no licence restrictions.
 - skid.wav: earshot recipe (toy/squeak pitched down x4 + band noise + brown rumble), generated, no licence restrictions.
 - gust.wav: earshot make (wind/open), generated, no licence restrictions.
+- bell.wav: earshot make (bicycle_bell/ring), generated, no licence restrictions.

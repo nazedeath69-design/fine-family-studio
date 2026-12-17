@@ -65,7 +65,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] shop windows glow at night and spill light onto the pavement
 - [x] background traffic: cars pass on the road now and then (no sound spam)
 - [x] birds: a flock crosses the sky; pigeons scatter when someone runs through
-- [ ] bicycle: an NPC cyclist rides by (ring bell)
+- [x] bicycle: an NPC cyclist rides by (ring bell)
 - [ ] balloons: balloon seller; one balloon escapes and floats up
 - [ ] mailbox: post a letter interaction
 - [ ] hug and pat-on-back greetings; tip the hat
@@ -83,3 +83,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 26: warm window light spills onto the pavement at night (auto-detected lit windows)
 - cycle 27: background traffic on the far lane (C.traffic), auto-avoids staged vehicles
 - cycle 28: sky flocks (C.birds); fixed pigeons never scattering in fight mode (measured speed)
+- cycle 29: cyclist NPC (row ride, bike item follows, bell from earshot), rides behind people
