@@ -29,9 +29,9 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [~] props (bench, trash can, plant pot done; mailbox, bicycle, balloons left): bench sit, trash can knock-over, mailbox, bicycle, balloons, flower pots that break
 - [ ] interactions: pick up the handcuff clue, open shop door and step in, wave hello, handshake, high-five
 - [ ] camera: staged-scene shot lists (two-shot for interview, slow push-in on a reveal), within the steady-camera rules
-- [ ] puddle reflections of vehicles and lights
-- [ ] dust puffs on running starts and hard stops; skid marks on vehicle braking
-- [ ] wet-ground sheen after rain, drying over time
+- [x] puddle reflections of vehicles and lights
+- [~] dust puffs on running starts and hard stops (done); skid marks on vehicle braking
+- [x] wet-ground sheen after rain, drying over time
 
 ## Done
 - cycle 0: smooth `go` (eased walk at natural speed, sped up only when the next action needs it) and .4 s fades for show/hide, for every scene.
@@ -54,3 +54,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 17: crowd idle life (glance, chat, point) and group parting for vehicles; demo fight_demo_crowd.js
 - cycle 18: furniture props in staged scenes (C.prop), bench sitting (C.sitOn / row sit), two-seat bench
 - cycle 19: trash can knock-over and plant pot smash (auto on falls/knockback, C.knock), smash.wav from earshot
+- cycle 20: CHECKPOINT - regression 20/20 demos err=0, main fight strikes within 2.4 px; wet-ground sheen + street reflections that dry after rain

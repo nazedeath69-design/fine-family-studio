@@ -1122,7 +1122,7 @@ function frame(){requestAnimationFrame(frame);var now=performance.now()/1000,dt0
  ctx=bctx;fctx.clearRect(0,0,SW,SH);
  ctx.drawImage(bgSky,0,0);animBG(R2,SW,SH,GY,loc,night,T,1);ctx.drawImage(bgc,0,0);animBG(R2,SW,SH,GY,loc,night,T,2);
  doors.forEach(function(d){drawDoorBack(R2,d,night);if(!ents.some(function(e){return e.clip===d;}))drawDoorLeaf(R2,d,night);});
- fxBack(R2,T,night);abScorch();abSprinkDraw();abBack();abBack2();abHeld();
+ fxBack(R2,T,night);abScorch();abSprinkDraw();abWetGround();abBack();abBack2();abHeld();
  var list=ents.filter(function(e){return !e.hidden&&e.img;}).map(function(e){return {e:e,y:e.y,x:e.x};}).concat(items.filter(function(it){return !it.holder;}).map(function(it){return {it:it,y:it.y,x:it.x};}));
  list.sort(function(a,b){return (a.y-b.y)||(a.x-b.x);});
  list.forEach(function(o){if(o.it){var it=o.it;ctx=bctx;shEll(R2,it.x,GY+it.y,it.st?Math.round(itemCanvas(it.k,false).w/2)-1:5,.3);itemDepth(it);if(it.knock){abKnockDraw(it);return;}drawItemAt(it,it.x,GY+it.y-it.z,false,false);if(it.st)propFx(it);return;}
@@ -1526,6 +1526,13 @@ function abSnowGround(){var dt=Math.max(0,Math.min(.1,T-(window.__snLast||T)));w
  abPx(0,GY+3,SW,4,"rgba(235,240,252,"+(.5*acc).toFixed(2)+")");
  P.forEach(function(p){var f=Math.max(0,1-(T-p.t)/10)*acc;abPx(Math.round(p.x)-1,Math.round(p.y)-1,3,1,"rgba(150,165,190,"+(.8*f).toFixed(2)+")");});
  (window.LAMPS||[]).forEach(function(x){abPx(x+4,GY-73,10,2,"rgba(245,248,255,"+(.9*acc).toFixed(2)+")");});}
+/* ---- wet ground: rain soaks the pavement over ~4 s (darker, glossy) and it dries ~25 s after the rain stops; while wet the street mirrors
+   buildings, lamps and vehicles (compressed, rippling reflection under the ground line) ---- */
+function abWetGround(){var lt=window.__wetT,dt=lt==null?0:Math.max(0,Math.min(.2,T-lt));window.__wetT=T;var w=window.WET||0;
+ if(FXS.rain&&!FXS.snow)w=Math.min(1,w+dt/4);else w=Math.max(0,w-dt/25);window.WET=w;if(w<.02)return;
+ var H=Math.min(15,SH-GY-1),cv=ctx.canvas;ctx.save();ctx.globalAlpha=.16*w;ctx.fillStyle="#141c2c";ctx.fillRect(0,GY+1,SW,SH-GY-1);
+ for(var i=0;i<H;i++){var y=GY+1+i,src=GY-1-Math.round(i*1.25),o=Math.round(Math.sin(y*1.3+T*5)*(FXS.rain?1:.5));if(src<0)break;ctx.globalAlpha=w*.46*(1-.7*i/H);ctx.drawImage(cv,0,src,SW,1,o,y,SW,1);}
+ ctx.globalAlpha=1;for(var j=0;j<6;j++){var sx=(abHash(j+40)*SW+T*3)%SW;abPx(sx,GY+2+(j%3)*3,4+(j%2)*3,1,"rgba(220,235,255,"+(.3*w).toFixed(2)+")");}ctx.restore();}
 function abScorch(){abSnowGround();abPuddles();(SCORCH=SCORCH||[]).forEach(function(m){var a=Math.min(.75,(T-m.t)*.15);if(a<=0)return;var y=GY+m.y+1;ctx.fillStyle="rgba(22,16,12,"+a.toFixed(2)+")";ctx.beginPath();ctx.ellipse(m.x,y,m.w/2+12,3.5,0,0,6.283);ctx.fill();
  for(var i=0;i<12;i++)abPx(m.x+(abHash(i+m.x)-.5)*(m.w+30),y-2+abHash(i+3)*5,2+(i%2),1,"rgba(15,10,8,"+(a*.8).toFixed(2)+")");});}   /* soot left where a prop burned; stays after the prop is gone */
 function abWet(it){return it.steam!=null&&T-it.steam<10;}   /* a doused prop will not relight for 10 s */
