@@ -44,3 +44,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 7: weather timeline for staged scenes (rain, storm, snow, fog, leaves, night); storm sky veil + thunder audio; fog made visible; removed lightning camera shake.
 - cycle 8: bystanders open umbrellas in the rain (staggered, coloured, dripping).
 - cycle 9: headlight beams, road pools and tail glow for all vehicles at night/storm/fog; night-rain arrest demo.
+- cycle 10: checkpoint - re-rendered news demo with cycles 1-9, night demo muxed, zip rebuilt.
