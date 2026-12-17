@@ -23,7 +23,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] street lamps (cycle 12)
 - [ ] weather: snow (falling, settling on roofs and ground), fog layer, wind gusts moving leaves/paper
 - [x] thunderstorm (cycle 7)
-- [ ] time-of-day grading: sunset and dusk palettes for the street
+- [x] dusk and dawn (cycle 13)
 - [x] umbrellas (cycle 8)
 - [ ] crowd: random idle variety (look around, chat, point), crowd parts for vehicles
 - [ ] props: bench sit, trash can knock-over, mailbox, bicycle, balloons, flower pots that break
@@ -47,3 +47,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 10: checkpoint - re-rendered news demo with cycles 1-9, night demo muxed, zip rebuilt.
 - cycle 11: firelight glow from burning props and people.
 - cycle 12: street lamps with flicker-on, light cones and pools.
+- cycle 13: dusk and dawn grades in the weather timeline; lamps on at dusk.

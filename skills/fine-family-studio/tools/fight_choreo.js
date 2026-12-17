@@ -167,7 +167,7 @@ function Choreo(start){
   o.look=(t,x)=>{EV.push([+t.toFixed(3),'look',0,'ins',x]);return o;};
   // pigeons pecking at these x: they scatter when someone moves close or a vehicle passes, and land again later. Export PIGEONS:C.PIGEONS.
   o.pigeons=(...xs)=>{o.PIGEONS.push(...xs);return o;};
-  // weather timeline: from t the sky is w = {rain,storm,snow,fog,leaves,flies,night} (missing = off). Storm needs rain; its lightning
+  // weather timeline: from t the sky is w = {rain,storm,snow,fog,leaves,flies,night,dusk,dawn} (missing = off). Storm needs rain; its lightning
   // logs thunder for the audio. Export WEATHER:C.WEATHER. (Rain that should put fires out: use o.rain instead.)
   o.weather=(t,w)=>{o.WEATHER.push([t,w]);if(o._rv&&!w.rain){o._rv[5]=+(t-o._rv[0]).toFixed(2);o._rv=null;}if(w.rain&&!o._rv){o._rv=[t,'rain',1,'ins',0,60];EV.push(o._rv);}return o;};
   // street lamps at these x (posts always; they light up at night / storm / fog). Export LAMPS:C.LAMPS.

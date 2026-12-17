@@ -197,3 +197,4 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - Vehicle lights (all scenes): at night (half strength in storm or fog) every vehicle casts a headlight beam with a pool on the road ahead and a red tail glow. Demo: tools/fight_demo_night.js (night + rain arrest).
 - Firelight (all scenes): burning props and people cast a warm flickering glow (additive), stronger at night.
 - `C.lamps(x1,x2,...)`: green cast-iron street lamps; at night (dimmer in storm/fog) they flicker on one after another and pour a warm cone and pool of light onto the pavement and anyone under them. Export LAMPS:C.LAMPS.
+- Time of day: `C.weather(t,{dusk:1})` warm-to-violet grade with lamps on; `{dawn:1}` soft peach-to-blue; `{night:1}` full night.
