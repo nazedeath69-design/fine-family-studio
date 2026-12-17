@@ -17,14 +17,17 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
  window.FRONT=function(e){const img=e.img;let bx=-1,by=0;for(let y=0;y<img.h;y++)for(let x=img.w-1;x>bx;x--)if(op(img,x,y)){bx=x;by=y;break;}return [bx-img.ox,GY+e.y-img.oy+by];};
  window.FRONTROW=function(e,wy){const img=e.img,r=Math.round(wy-(GY+e.y)+img.oy);let bx=-1e9;for(let y=r-3;y<=r+3;y++)for(let x=img.w-1;x>=0;x--)if(op(img,x,y)){bx=Math.max(bx,x);break;}if(bx<-1e8){for(let y=0;y<img.h;y++)for(let x=img.w-1;x>=0;x--)if(op(img,x,y)){bx=Math.max(bx,x);break;}}return bx-img.ox;};
  window.MEASURE=function(){const t=T-MT0;CON.forEach(c=>{if(t<c.t0||t>c.t0+c.d||t>c.te)return;const a=ent(c.who),b=ents.find(q=>q!==a);const [re,wy]=FRONT(a);if(re>c.best){const fx=a.x+a.dir*re,edge=b.x+(b.dir===a.dir?-1:1)*a.dir*-1*0;const bf=FRONTROW(b,wy);const bedge=b.x+b.dir*bf;c.best=re;c.tp=t;c.gap=(bedge-fx)*a.dir;c.fx=fx;c.fy=wy;c.dir=a.dir;}});};
+ window.LOOKAT=function(t,t0){let lk=null;EV.forEach(q=>{if(q[1]==='look'&&q[0]<=t&&t<q[0]+2.5&&q[0]>=t0-2.5)lk=q[4];});return lk;};
  window.MOVEI=function(e){const t=T-window.MT0,L=S[e.id];let r=L[0],ri=0;L.forEach((q,i)=>{if(q[0]<=t){r=q;ri=i;}});e.ri=ri;const ml=MOOD[e.id];for(const q of ml)if(q[0]<=t)e.mood=q[1];
   const OX=(e.id==='ins'?-3.5:e.id==='vil'?3.5:0)+(ADJ[e.id+':'+ri]||0);r=r.slice();if(typeof r[2]==='number')r[2]+=OX;else r[3]+=OX;
   e.dashing=r[1]==='dash';let I;if(r[1]==='m'){const d=MOVES[r[2]].d/(r[5]||1);I=moveP({},r[2],Math.min(1,(t-r[0])/d),r[3],r[4]);}
   else if(r[1]==='go'||r[1]==='guard'||r[1]==='dash'){I=moveP({},'punch',0,r[2],r[3]);I.kp=r[1]==='dash'?14:24;
    /* go: eased walk/run from where the row starts - natural speed (walk 40 px/s, run 80), smooth start and stop, sped up only as much as the next row needs (no exponential snap that made people seem to teleport) */
    if(r[1]==='go'){if(!e._go||e._go.ri!==ri)e._go={ri,x0:e.x};const x0=e._go.x0,dist=Math.abs(r[2]-x0),nx=L[ri+1]?L[ri+1][0]:1e9,vn=r[4]?80:40,
-     dur=Math.max(.2,Math.min(dist/vn+.3,nx-r[0]-.05)),q=Math.min(1,Math.max(0,(t-r[0])/dur)),ez=q*q*(3-2*q);I.x=x0+(r[2]-x0)*ez;I.kp=60;}if(r[4]||r[1]==='dash'){I.run=1;delete I.hN;delete I.hF;delete I.hRel;}}
-  else{I={x:r[2],dir:r[3],view:'q',nolife:0};}
+     dur=Math.max(.2,Math.min(dist/vn+.3,nx-r[0]-.05)),q=Math.min(1,Math.max(0,(t-r[0])/dur)),ez=q*q*(3-2*q);I.x=x0+(r[2]-x0)*ez;I.kp=60;if(q>=1){const lk=LOOKAT(t,r[0]);if(lk!=null&&Math.abs(lk-e.x)>6)I.dir=lk>e.x?1:-1;}}if(r[4]||r[1]==='dash'){I.run=1;delete I.hN;delete I.hF;delete I.hRel;}}
+  else{I={x:r[2],dir:r[3],view:'q',nolife:0};
+   /* attention: an idle character faces the latest look event (EV kind look, x in slot 4) for 2.5 s */
+   const lk=LOOKAT(t,r[0]);if(lk!=null&&Math.abs(lk-e.x)>6)I.dir=lk>e.x?1:-1;}
   // weight: knockback slide (held until the receiver's next walk row) + squash on impact
   KB.filter(k=>k.who===e.id&&t>=k.t&&t<k.until).forEach(k=>{const q=Math.min(1,(t-k.t)/(k.air?.5:.3));I.x+=k.amt*(1-(1-q)*(1-q)*(1-q));if(k.air)I.hop=(I.hop||0)+k.air*Math.sin(Math.PI*Math.min(1,(t-k.t)/.5));const s=k.sq*Math.exp(-(t-k.t)/.09);I.sx=(I.sx||1)*(1+s);I.sy=(I.sy||1)*(1-s*.7);});
   return I;};

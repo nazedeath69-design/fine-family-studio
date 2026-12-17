@@ -184,3 +184,4 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - `C.clue(t,x0,x1)`: an open handcuff skids into frame and glints - a Part 2 hook. Keep it clear of feet.
 - Pose key `talk` (0/1) makes any move talk. Demo: tools/fight_demo_news.js.
 - Turn beat (all scenes): when a character's facing flips outside a move, they pass through the front view for ~.13 s instead of mirroring instantly (page: e._turnT).
+- Attention (all scenes): `C.look(t,x)` - idle or arrived characters face x for 2.5 s (with the turn beat). Vehicles arriving, bursts, confetti and clues call it automatically; call it yourself for any other loud moment.

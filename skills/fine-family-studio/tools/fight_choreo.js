@@ -102,9 +102,9 @@ function Choreo(start){
   o.rain=(t0,t1)=>{o.RAIN.push([t0,t1]);EV.push([t0,'rain',1,'ins',0,+(t1-t0).toFixed(2)]);return o;};
   // fire truck: drives from x0 to x1 (centre) over d s from t, siren from t-.8, red/blue lights flashing from t to t+lights s.
   // Firefighters can appear at its door when it stops: o.add(id,x,dir,mood,{show:t+d}). Export TRUCK:C.TRUCK.
-  o.truck=(t,x0,x1,{d=2.5,dir=-1,lights=12}={})=>{o.TRUCK={t,x0,x1,d,dir,lights:[t,t+lights]};EV.push([+(t-.8).toFixed(3),'siren',1,'ins',0]);return +(t+d).toFixed(3);};
+  o.truck=(t,x0,x1,{d=2.5,dir=-1,lights=12}={})=>{o.TRUCK={t,x0,x1,d,dir,lights:[t,t+lights]};o.look(t+d*.6,x1);EV.push([+(t-.8).toFixed(3),'siren',1,'ins',0]);return +(t+d).toFixed(3);};
   // burst hydrant: the cap flies off and a water column shoots up at x for d s; douses within ~25 px, leaves a puddle. Export GEYSER:C.GEYSER.
-  o.burst=(t,x,d=5)=>{o.GEYSER.push({t,x,d});EV.push([t,'burst',1,'ins',0]);EV.push([t,'hose',1,'ins',0,+d.toFixed(2)]);return o;};
+  o.burst=(t,x,d=5)=>{o.GEYSER.push({t,x,d});o.look(t,x);EV.push([t,'burst',1,'ins',0]);EV.push([t,'hose',1,'ins',0,+d.toFixed(2)]);return o;};
   // fireman's carry: r must be lying after a fall. carrySpot(r) is where the carrier stands (over the body's middle); kb: knockback the
   // lying body still carries (a launch pushes ~12 px away from the attacker; default assumes that). The carrier lifts at t (1.4 s),
   // turns to dirW and walks 90 px (3 s) with r over the shoulder - off screen if the truck is that way. Returns the end time.
@@ -114,7 +114,7 @@ function Choreo(start){
     const t1=+(t+D.liftcarry).toFixed(3);DIR[c]=dirW;DIR[r]=dirW;S[c].push([t1,'m','carrywalk',cx,dirW,1]);S[r].push([t1,'m','carried',cx-kb,dirW,1]);X[c]=cx+90*dirW;X[r]=X[c];return +(t1+D.carrywalk).toFixed(3);};
   // ambulance: drives from x0 to x1 over d s from t (siren at t-.8), lights flash; the side door (x = o.ambDoor()) opens at t+d+.4.
   // o.ambLeave(t,x2,{d}) closes the door at t-.4 and drives off to x2 with the siren. Export AMB:C.AMB.
-  o.ambulance=(t,x0,x1,{d=2.6,dir=-1}={})=>{o.AMB={t,x0,x1,d,dir,lights:[t,999],door:[+(t+d+.4).toFixed(3),999]};EV.push([+(t-.8).toFixed(3),'siren',1,'ins',0]);return +(t+d+.4).toFixed(3);};
+  o.ambulance=(t,x0,x1,{d=2.6,dir=-1}={})=>{o.AMB={t,x0,x1,d,dir,lights:[t,999],door:[+(t+d+.4).toFixed(3),999]};o.look(t+d*.6,x1);EV.push([+(t-.8).toFixed(3),'siren',1,'ins',0]);return +(t+d+.4).toFixed(3);};
   o.ambDoor=()=>o.AMB.x1+10*o.AMB.dir;
   o.ambLeave=(t,x2,{d=3.2}={})=>{Object.assign(o.AMB,{t2:t,x2,d2:d});o.AMB.door[1]=+(t-.4).toFixed(3);EV.push([+(t-.4).toFixed(3),'door',1,'ins',0]);EV.push([t,'siren',1,'ins',0]);return +(t+d).toFixed(3);};
   o.hide=(id,t)=>{const q=o.EXTRA.find(e=>e.id===id);if(q)q.hide=t;else o.HIDE[id]=t;return o;};
@@ -137,7 +137,7 @@ function Choreo(start){
     o.LADDER={id:f,tPick:+(t+.4).toFixed(3),tRaise:+(tr+.1).toFixed(3),x:X[f],len};o.move(f,tr,'ladderraise');EV.push([+(tr+.5).toFixed(3),'clank',1,f,0]);
     let u=+(tr+D.ladderraise+.1).toFixed(3);o.move(f,u,'ladderup');u=+(u+D.ladderup).toFixed(3);o.move(f,u,'ladderlook',D.ladderlook/look);u=+(u+look).toFixed(3);o.move(f,u,'ladderdown');u=+(u+D.ladderdown).toFixed(3);DIR[f]*=-1;o.idle(f,+(u+.1).toFixed(3));return u;};
   // police car: like the ambulance - drives in (siren at t-.8, red/blue bar), rear door opens at the returned time, at o.copDoor().
-  o.police=(t,x0,x1,{d=2.4,dir=-1}={})=>{o.COP={t,x0,x1,d,dir,lights:[t,999],door:[+(t+d+.4).toFixed(3),999]};EV.push([+(t-.8).toFixed(3),'siren',1,'ins',0]);return +(t+d+.4).toFixed(3);};
+  o.police=(t,x0,x1,{d=2.4,dir=-1}={})=>{o.COP={t,x0,x1,d,dir,lights:[t,999],door:[+(t+d+.4).toFixed(3),999]};o.look(t+d*.6,x1);EV.push([+(t-.8).toFixed(3),'siren',1,'ins',0]);return +(t+d+.4).toFixed(3);};
   o.copDoor=()=>o.COP.x1-7*o.COP.dir;
   o.copLeave=(t,x2,{d=3.0}={})=>{Object.assign(o.COP,{t2:t,x2,d2:d});o.COP.door[1]=+(t-.4).toFixed(3);EV.push([+(t-.4).toFixed(3),'door',1,'ins',0]);EV.push([t,'siren',1,'ins',0]);return +(t+d).toFixed(3);};
   // stand up from lying (getup ends 9 px back from the lying spot). Returns the end time.
@@ -153,16 +153,18 @@ function Choreo(start){
     EV.push([t0,'cheer',1,'ins',0,+(t1-t0+.6).toFixed(2)]);return o;};
   o.fallen=(id,t)=>EV.push([t,'fall',3,other(id),0]);
   // TV news van: drives in like the other vehicles (no siren), its satellite dish rises after it parks. Export NEWS:C.NEWS.
-  o.newsVan=(t,x0,x1,{d=2.4,dir=-1}={})=>{o.NEWS={t,x0,x1,d,dir,dish:+(t+d+.3).toFixed(3)};EV.push([t,'engine',1,'ins',0]);return +(t+d).toFixed(3);};
+  o.newsVan=(t,x0,x1,{d=2.4,dir=-1}={})=>{o.NEWS={t,x0,x1,d,dir,dish:+(t+d+.3).toFixed(3)};o.look(t+d*.6,x1);EV.push([t,'engine',1,'ins',0]);return +(t+d).toFixed(3);};
   // interview: reporter rp asks into the mic (ask s), then holds it out to subject sb, who answers (answer s, talking mouth + gestures);
   // camera operator cw films with the shoulder camera (REC light) from t-1 to the end. Stand rp ~22 px from sb, facing sb. Returns the end time.
   o.interview=(rp,cw,sb,t,{ask=1.6,answer=3}={})=>{S[cw].push([+(t-1).toFixed(3),'m','tvcam',X[cw],DIR[cw],1]);S[rp].push([t,'m','micask',X[rp],DIR[rp],D.micask/ask]);
     const t1=+(t+ask).toFixed(3);S[rp].push([t1,'m','michold',X[rp],DIR[rp],1]);S[sb].push([+(t1+.4).toFixed(3),'m','interview',X[sb],DIR[sb],D.interview/answer]);
-    EV.push([t,'talk',1,rp,0,ask]);EV.push([+(t1+.4).toFixed(3),'talk',1,sb,0,answer]);const te=+(t1+.4+answer).toFixed(3);S[cw].push([te+.6,'m','tvcam',X[cw],DIR[cw],1]);return te;};
+    EV.push([t,'talk',1,rp,0,ask]);EV.push([+(t1+.4).toFixed(3),'talk',1,sb,0,answer]);const te=+(t1+.4+answer).toFixed(3);S[cw].push([te+.6,'m','tvcam',X[cw],DIR[cw],1]);S[rp].push([+(te+.5).toFixed(3),'idle',X[rp],DIR[rp]]);return te;};
   // confetti cannon at x: ~n pieces burst up, flutter down and settle on the street (popper.wav). Export CONFETTI:C.CONFETTI.
-  o.confetti=(t,x,{n=60}={})=>{o.CONFETTI.push({t,x,n});EV.push([t,'pop',1,'ins',0]);return o;};
+  o.confetti=(t,x,{n=60}={})=>{o.CONFETTI.push({t,x,n});o.look(t,x);EV.push([t,'pop',1,'ins',0]);return o;};
   // end hook: an open handcuff skids back into frame from x0 and stops at x1 (clank). Export CLUE:C.CLUE.
-  o.clue=(t,x0,x1)=>{o.CLUE={t,x0,x1};EV.push([+(t+.9).toFixed(3),'clank',1,'ins',0]);return +(t+1).toFixed(3);};
+  o.clue=(t,x0,x1)=>{o.CLUE={t,x0,x1};o.look(t+.6,x1);EV.push([+(t+.9).toFixed(3),'clank',1,'ins',0]);return +(t+1).toFixed(3);};
+  // attention: idle bystanders turn to face x for ~2.5 s from t (sirens, arrivals, bursts, confetti, clues). Helpers call it.
+  o.look=(t,x)=>{EV.push([+t.toFixed(3),'look',0,'ins',x]);return o;};
   o.X=X;o.DIR=DIR;   // live positions and facings, for staging (e.g. stand behind someone)
   return o;}
 

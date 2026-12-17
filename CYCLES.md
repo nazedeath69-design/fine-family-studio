@@ -14,7 +14,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 ## Backlog (take the top item; add new findings)
 - [x] news demo (cycle 1)
 - [x] turn beat (cycle 2)
-- [ ] look-at: heads turn toward a loud event (siren, crash, cheer) for bystanders
+- [x] look-at (cycle 3)
 - [ ] startle reaction: bystanders flinch on blasts/booms
 - [ ] walk start/stop: small anticipation lean and settle at the end of a go
 - [ ] pigeons scatter when someone runs or a vehicle passes
@@ -37,3 +37,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 0: smooth `go` (eased walk at natural speed, sped up only when the next action needs it) and .4 s fades for show/hide, for every scene.
 - cycle 1: news van, interview (mic, shoulder camera), confetti that fades after settling, handcuff end hook; fixed a capture hang from an inline comment; reporter spacing.
 - cycle 2: turn beat - facing flips pass through the front view (~4 frames); regression of all demos started.
+- cycle 3: attention - bystanders face sirens, arrivals, bursts, confetti and clues for 2.5 s; reporter lowers the mic after the interview.
