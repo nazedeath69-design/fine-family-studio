@@ -24,7 +24,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [ ] weather: snow (falling, settling on roofs and ground), fog layer, wind gusts moving leaves/paper
 - [x] thunderstorm (cycle 7)
 - [ ] time-of-day grading: sunset and dusk palettes for the street
-- [ ] umbrellas open when rain starts (NPCs)
+- [x] umbrellas (cycle 8)
 - [ ] crowd: random idle variety (look around, chat, point), crowd parts for vehicles
 - [ ] props: bench sit, trash can knock-over, mailbox, bicycle, balloons, flower pots that break
 - [ ] interactions: pick up the handcuff clue, open shop door and step in, wave hello, handshake, high-five
@@ -42,3 +42,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 5: regression of all 12 demos + the 30 s fight: 0 errors, strikes within 2.4 px after the eased go; fixed the default fight_cap run (exported Choreo function could not cross into the page).
 - cycle 6: pigeons that peck, scatter from people and vehicles, and land again.
 - cycle 7: weather timeline for staged scenes (rain, storm, snow, fog, leaves, night); storm sky veil + thunder audio; fog made visible; removed lightning camera shake.
+- cycle 8: bystanders open umbrellas in the rain (staggered, coloured, dripping).

@@ -193,3 +193,4 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - Storm: darker sky veil, lightning bolts every 3-7 s with thunder (thunder.wav, rumble ~1 s after the flash). No camera shake (steady-camera rule) - removed the old lightning shake.
 - Fog: now visible - a light veil plus drifting low banks.
 - Use `C.rain` instead when the rain must put fires out. Demo: tools/fight_demo_weather.js.
+- Umbrellas (all scenes): when it rains (not snow) bystanders open an umbrella ~.4-.9 s after it starts (staggered, each their own colour, drips off the rim) and close it when it stops. Fighters and anyone mid-move stay hands-free. Pose key `umb` (0-1 opening).

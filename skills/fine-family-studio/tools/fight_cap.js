@@ -31,6 +31,8 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
    const lk=LOOKAT(t,r[0]);if(lk!=null&&Math.abs(lk-e.x)>6)I.dir=lk>e.x?1:-1;
    /* startle: bystanders (not the two fighters) flinch for ~.5 s after a loud hit, burst, clash or slam */
    if(e.id!=='ins'&&e.id!=='vil'){const k=STARTLE(t,e);if(k!=null){const f=Math.sin(Math.min(1,k/.55)*Math.PI);Object.assign(I,{hRel:1,hN:[.45,-.95],hF:[.6,-.9],hdN:'open',hdF:'open',mouth:5,brow:2,hop:3*Math.max(0,1-k/.2),ln:-.12*f,sy:1-.04*f});}}}
+  /* umbrellas: bystanders (not the fighters, not mid-move) open one ~.4-.9 s after rain starts and close it when it stops */
+  if(e.id!=='ins'&&e.id!=='vil'&&r[1]!=='m'&&FXS.rain&&!FXS.snow){if(e._rt==null)e._rt=t;const k=t-e._rt-.4-((e.id.charCodeAt(0)*7)%5)*.1;if(k>0){I.umb=Math.min(1,k/.45);I.hRel=1;I.hN=[.3,-1.0];I.hdN='fist';}}else e._rt=null;
   // weight: knockback slide (held until the receiver's next walk row) + squash on impact
   KB.filter(k=>k.who===e.id&&t>=k.t&&t<k.until).forEach(k=>{const q=Math.min(1,(t-k.t)/(k.air?.5:.3));I.x+=k.amt*(1-(1-q)*(1-q)*(1-q));if(k.air)I.hop=(I.hop||0)+k.air*Math.sin(Math.PI*Math.min(1,(t-k.t)/.5));const s=k.sq*Math.exp(-(t-k.t)/.09);I.sx=(I.sx||1)*(1+s);I.sy=(I.sy||1)*(1-s*.7);});
   return I;};

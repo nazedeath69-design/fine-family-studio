@@ -1134,7 +1134,7 @@ function frame(){requestAnimationFrame(frame);var now=performance.now()/1000,dt0
  ents.forEach(function(e){if(e.hidden||!e.task||!e.task.it||e.task.it.holder!==e)return;ctx=isF(e)?fctx:bctx;var it=e.task.it,hp=heldPos(e);if(it.k==="paper"||it.k==="book"){var P=e.lastP;if(P&&P.hF)hp=[e.x+e.dir*((P.hN[0]+P.hF[0])/2),GY+e.y+(P.hN[1]+P.hF[1])/2];}
   if(e.wa!=null&&WPN[it.k]){if(Math.abs(e.wav||0)>7&&e.waH){e.waH.slice(0,-1).forEach(function(h,j,A){ctx.globalAlpha=.16*(j+1)/A.length*Math.min(1,Math.abs(e.wav)/14);drawItemAt(it,e.x+e.dir*h[1],GY+e.y+h[2],e.dir<0,true,h[0]);});ctx.globalAlpha=1;}drawItemAt(it,hp[0],hp[1],e.dir<0,true,e.wa);}else drawItemAt(it,hp[0],hp[1],e.dir<0,true);if(it.k==="coffee"&&Math.random()<dt*14)steamAt(hp[0],hp[1]-12);});
  ctx=bctx;doors.forEach(function(d){if(ents.some(function(e){return e.clip===d;}))drawDoorLeaf(R2,d,night);});
- abIgnite();abProps();abSmoke();abTruckWash();abGeyser();abLadderFront();abCuffs();abMedia();abConfetti();abFront();abFront2();fxFront(R2,T,night);ctx=fctx;drawFx();ctx=bctx;
+ abIgnite();abProps();abSmoke();abTruckWash();abGeyser();abLadderFront();abCuffs();abUmbrellas();abMedia();abConfetti();abFront();abFront2();fxFront(R2,T,night);ctx=fctx;drawFx();ctx=bctx;
  if(T-(cam._snapT||-9)<.05)camUpdate(dt0);compose(dt0);}
 function btn(p,l,fn){var b=document.createElement("button");b.textContent=l;b.onclick=fn;document.getElementById(p).appendChild(b);return b;}
 btn("who","Lineup 1",function(){showLine(1);});btn("who","Lineup 2",function(){showLine(2);});IDS.forEach(function(id){btn("who",SPECS[id].n,function(){showSolo(id);});});
@@ -1461,6 +1461,11 @@ function abConfetti(){(window.CONFETTI||[]).forEach(function(c){if(T<c.t)return;
 /* clue: window.CLUE={t,x0,x1}: an open handcuff skids back into frame along the street and spins to a stop */
 function abClue(){var k=window.CLUE;if(!k||T<k.t)return;var q=Math.min(1,(T-k.t)/1.0),e=1-Math.pow(1-q,3),x=Math.round(k.x0+(k.x1-k.x0)*e),y=GY+2;
  ctx.strokeStyle="#e3e7ec";ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(x,y-3,3,0,6.283);ctx.stroke();ctx.beginPath();ctx.arc(x+9,y-3,3,.6,5.6);ctx.stroke();abPx(x+3,y-3,3,1,"#9aa0a8");if(q>=1&&Math.floor(T*3)%2){abPx(x-1,y-8,1,3,"#ffffff");abPx(x-2,y-7,3,1,"#ffffff");}}
+/* umbrellas: a pose with umb>0 (0..1 = opening) holds an umbrella over the head */
+function abUmbrellas(){var C=["#c62828","#1e5aa8","#2e7d32","#6a1b9a","#f9a825","#37474f"];ents.forEach(function(e,i){var I=e.abI;if(!I||e.hidden||!(I.umb>0))return;var h=abHead(e),u=I.umb,cx=Math.round(h[0]+e.dir*3),cy=Math.round(h[1]-21),r=Math.max(2,17*u),col=C[(e.id.charCodeAt(0)+e.id.charCodeAt(1))%C.length];
+ abPx(cx,cy,1,24,"#3a3a3a");abPx(cx-1,cy+23,2,1,"#3a3a3a");ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(cx,cy,r,Math.max(2,8*u),0,Math.PI,0);ctx.fill();ctx.fillStyle="rgba(255,255,255,.25)";ctx.beginPath();ctx.ellipse(cx-r*.3,cy-2*u,r*.35,2*u,0,Math.PI,0);ctx.fill();
+ for(var k=-2;k<=2;k++)abPx(Math.round(cx+k*r/2.5),cy,1,1,"rgba(0,0,0,.35)");abPx(cx,cy-Math.round(6*u)-2,1,2,"#3a3a3a");
+ if(FXS.rain&&u>=1)for(var dq=0;dq<3;dq++){var ph=(T*2.2+dq*.33+i*.17)%1;abPx(Math.round(cx+(dq-1)*r*.9),Math.round(cy+ph*6),1,2,"rgba(190,220,255,.8)");}});}
 function abCuffs(){ents.forEach(function(e){var I=e.abI;if(!I||e.hidden||!(I.cuffs>.5))return;var h=abHead(e),cx=Math.round(h[0]-e.dir*8),cy=Math.round(h[1]+24);
  ctx.strokeStyle="#d8dde3";ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx-2,cy,1.6,0,6.283);ctx.stroke();ctx.beginPath();ctx.arc(cx+2,cy,1.6,0,6.283);ctx.stroke();abPx(cx-1,cy-1,2,1,"#9aa0a8");if(Math.floor(T*3)%3===0)abPx(cx+1,cy-2,1,1,"#ffffff");});}
 /* pigeons: window.PIGEONS=[{x}] peck on the pavement; anyone moving within 22 px (or a moving vehicle within 40) makes them
