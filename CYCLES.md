@@ -104,14 +104,14 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] shop awning drip line in rain (drops falling from awning edges)
 - [ ] street vendor cart (ice cream in summer) with a queue
 - [ ] kids chasing a rolling ball (the ball prop rolls, kid runs after it)
-- [ ] door bell jingle + shopkeeper wave when someone enters a shop
+- [x] door bell jingle + shopkeeper wave when someone enters a shop (bell only; interior not drawn)
 - [x] shadows: soft contact shadows lengthen and lean with time of day (dawn/dusk)
 - [x] puddle reflections of neon signs at night in rain
 - [x] wind: hats can blow off in a strong gust and be chased
 - [x] sit on the kerb / lean on a wall idle poses
 - [ ] slip on a wet floor/banana (fall + getup comic beat)
 - [ ] window shopping: stop, look into a shop window, point
-- [ ] car horn + pedestrian startle when crossing the road
+- [x] car horn + pedestrian startle when crossing the road
 - [ ] over-the-shoulder conversation framing between two people (steady)
 - [x] fireflies at dusk in summer, moths around lamps at night
 - [x] snow: footprints that stay in the snow, breath vapour puffs
@@ -122,3 +122,5 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 47: snow footprints fixed for fight mode + breath vapour puffs
 - cycle 48: blown-off hat (tumbles, lands, chase and pick up) + breeze demo
 - cycle 49: lean on wall / sit on kerb idle poses; regression after cycle 42 all 20 demos err=0
+- cycle 50: shop door bell on enter/exit
+- cycle 51: car horn with bystander startle; fixed traffic driving on the pavement (now on the road, front layer)

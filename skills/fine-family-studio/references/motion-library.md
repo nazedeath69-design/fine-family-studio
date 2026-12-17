@@ -235,3 +235,6 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - blown hat: C.hatBlow(id,t,dir,back) -> gust + HATS entry; the sprite drops its hat (P.nohat) while a matching bowler lifts, tumbles, lands and rolls ~62 px downwind (returns the landing x). Set HATS[i].back to the pick-up time (go there, move pickclue, back = pick + .55). Demo fight_demo_breeze.js.
 - idle poses: C.lean(id,t,x) (front view, slight lean back against the shop wall, back lane y -2), C.kerb(id,t,x) (seated squat on the kerb lip, y 6, hands on knees). Put the pose row after any go arrival time, or the go's own idle wins.
 - sounds ready for later cycles: horn.wav (EV 'horn'), shopbell.wav (EV 'shopbell').
+- shop bell: C.enterDoor/C.exitDoor (and buyCoffee) now ring shopbell.wav as the door opens (EV 'shopbell'). Shopkeeper wave skipped: the shop interior is not drawn.
+- horn: C.honk(t,x) -> EV 'horn' (horn.wav) + a look at x; 'horn' counts as loud for STARTLE so bystanders flinch. Used in fight_demo_summer.js.
+- traffic fix: background cars now drive on the road (wheels at GY+13) and draw in the front layer, so they pass in front of the pavement instead of along the shopfronts behind people.

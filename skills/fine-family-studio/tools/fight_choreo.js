@@ -21,8 +21,8 @@ function Choreo(start){
   o.sit=(id,t,x)=>{X[id]=x;S[id].push([t,'sit',x,DIR[id]]);return o;};
   o.knock=(t,x,side=1)=>{EV.push([t,'knock',side,'ins',x]);return o;};   // tip the nearest trash can / smash the nearest plant pot at x
   // shop doors: walk to the door at world x dx and go in (hidden while inside); come back out later with exitDoor. Returns the time inside / outside.
-  o.AWAY={};o.enterDoor=(id,t,dx)=>{const ts=+(t+Math.abs(X[id]-dx)/40+.5).toFixed(3);o.go(id,t,dx);S[id].push([ts,'enter',dx,DIR[id]]);X[id]=dx;(o.AWAY[id]=o.AWAY[id]||[]).push([+(ts+2).toFixed(3),999]);return +(ts+2).toFixed(3);};
-  o.exitDoor=(id,t,dx)=>{const w=(o.AWAY[id]||[]).find(q=>q[1]===999);if(w)w[1]=+(t+.45).toFixed(3);S[id].push([t,'exit',dx,DIR[id]]);X[id]=dx;S[id].push([+(t+2).toFixed(3),'idle',dx,DIR[id]]);return +(t+2).toFixed(3);};
+  o.AWAY={};o.enterDoor=(id,t,dx)=>{const ts=+(t+Math.abs(X[id]-dx)/40+.5).toFixed(3);o.go(id,t,dx);S[id].push([ts,'enter',dx,DIR[id]]);EV.push([+(ts+.4).toFixed(3),'shopbell',1,id,0]);X[id]=dx;(o.AWAY[id]=o.AWAY[id]||[]).push([+(ts+2).toFixed(3),999]);return +(ts+2).toFixed(3);};
+  o.exitDoor=(id,t,dx)=>{const w=(o.AWAY[id]||[]).find(q=>q[1]===999);if(w)w[1]=+(t+.45).toFixed(3);S[id].push([t,'exit',dx,DIR[id]]);EV.push([+(t+.25).toFixed(3),'shopbell',1,id,0]);X[id]=dx;S[id].push([+(t+2).toFixed(3),'idle',dx,DIR[id]]);return +(t+2).toFixed(3);};
   // shot list for staged scenes (steady-camera rules): shot(t,type,opts). Types: wide {x}, two {a,b}, push {who|x, z0,z1,d, from} (slow push-in, continuous, not a cut),
   // face/floor/hero {who}. A cut less than 10 s after the previous cut is reported (push does not count as a cut).
   o.CAM=[];o.shot=(t,ty,op={})=>{const lc=[...o.CAM].reverse().find(q=>q[1]!=='push');if(ty!=='push'&&lc&&t-lc[0]<10&&!op.ok)console.error('camera: cut at '+t+' only '+(t-lc[0]).toFixed(1)+' s after the last one (min 10)');o.CAM.push([t,ty,op]);return o;};
@@ -54,6 +54,8 @@ function Choreo(start){
   o.lean=(id,t,x)=>{X[id]=x;S[id].push([t,'lean',x,DIR[id]]);return o;};o.kerb=(id,t,x)=>{X[id]=x;S[id].push([t,'kerb',x,DIR[id]]);return o;};
   // a gust blows the hat off at t (dir +-1); it lands ~62 px downwind; back = when it is on the head again (e.g. after a go + pickclue-style dip). Pass HATS:C.HATS.
   o.HATS=[];o.hatBlow=(id,t,dir=1,back=null)=>{o.gust(t-.15,dir);o.HATS.push({who:id,t,dir,back});return +(X[id]+dir*62).toFixed(1);};
+  // car horn at t: everyone not mid-move flinches (STARTLE) and turns toward x for 2.5 s
+  o.honk=(t,x=120)=>{EV.push([t,'horn',1,'ins',0]);EV.push([+(t+.05).toFixed(3),'look',0,'ins',x]);return o;};
   o.PROPS=[];o.prop=(k,x,y=-2)=>{o.PROPS.push({k,x,y});return o;};   // furniture sits on the back row (y -2) so people walk in front of it
   // walk to a bench seat (seat -11 = left half, +11 = right half) and sit; returns the time seated
   o.sitOn=(id,t,bx,{seat=-11}={})=>{const sx=bx+seat,ts=+(t+Math.abs(X[id]-sx)/40+.5).toFixed(3);o.go(id,t,sx);o.sit(id,ts,sx);return ts;};
