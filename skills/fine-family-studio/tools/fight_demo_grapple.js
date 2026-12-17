@@ -15,4 +15,4 @@ const t2=C.tackleFall(t1+.7,'ins');                       // ...and drives Tock 
 C.mood('vil',t1+1,'surprised').mood('vil',t2,'angry');
 C.guard('ins',t2+.2);
 ['ins','vil'].forEach(id=>C.S[id].sort((a,b)=>a[0]-b[0]));C.EV.sort((a,b)=>a[0]-b[0]);
-module.exports={start:{ins:60,vil:160},S:C.S,MOOD:C.MOOD,EV:C.EV,SLOW:null,CAM:[[0,'wide']],PROPS:[{k:'wall',x:20,y:-2}],FRAMES:Math.round((t2+3.5)*30)};
+module.exports={TITLE:'GRAPPLES',SUB:null,WINNER:'INSPECTOR FINE',start:{ins:60,vil:160},S:C.S,MOOD:C.MOOD,EV:C.EV,SLOW:null,CAM:[[0,'wide']],PROPS:[{k:'wall',x:20,y:-2}],FRAMES:Math.round((t2+3.5)*30)};

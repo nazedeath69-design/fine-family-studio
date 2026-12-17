@@ -85,3 +85,20 @@ Strikes are registered in fight_choreo.js (D/HK/HT) and fight_cap.js (ATK) so th
 - Grip and tackle contacts are `'nokb'` hits (no knockback: the reaction move carries the travel) and the solver only measures up to contact. Slams are `'fall'` events tagged `'slam'` with a 5-frame hit-stop.
 - Rotation rule: the engine rotates a sprite around its FEET. For any rotating key set dx = wanted body centre − ½ body length × sin(rot) (½ length ≈ 24, tucked ≈ 18), or the body's mass jumps sideways when it goes upside down.
 - Demo: `node tools/fight_cap.js out tools/fight_demo_grapple.js && (cd out && python3 ../tools/fight_audio.py)`. `FRAMES` sets the length (default 900).
+
+## Abilities (page effects layer + moves)
+Effects are drawn by the page from move keys, so every capture tool shows them: `aura` (flickering outline + rising sparks, gold; Tock purple, see `ABC`), `glow` (eyes), `laser` (eye beam that stops at the foe or their shield, with sparks), `orb` + `shot` (charged energy ball, then a projectile that bursts on the foe), `shield` (energy bubble in front), `tp` (teleport light column), `quake` (ground shockwave ring + debris, 0→1 progress), `trail` (speed lines). All default to 0.
+| move | d (s) | notes |
+|---|---|---|
+| takeoff | 1.0 | crouch, launch with fist up and a ground ring, ends hovering (hop 40) |
+| hover | 1.0 | loop, bobbing at hop 40 |
+| flydash | 1.0 | from hover: horizontal superman flight, 90 px |
+| land | 1.0 | drop from hover into a superhero landing with a shockwave |
+| laser | 1.4 | hands at temples, eyes glow, beam .35–.8 |
+| blast | 1.3 | charge orb at the hip, push both palms, shot flies ~340 px/s |
+| powerup | 1.6 | aura grows, arms up roar, ground ring |
+| teleport | .8 | squeeze into a light column, reappear 50 px ahead |
+| blinkbehind | .8 | same, 80 px ahead and facing back (behind the foe) |
+| shield | 1.4 | palms forward, bubble up .3–.85 |
+| groundpound | 1.2 | jump, double-fist slam, shockwave travels ~160 px/s |
+Fight helpers (fight_choreo.js): `C.laser(t0,a,{res:'hit'|'shield'})`, `C.blast(t0,a,{launch})`, `C.groundPound(t0,a,{reach:75})`, `C.fly(id,t,'takeoff'|'hover'|'flydash'|'land'|'teleport'|'blinkbehind'|'powerup')`, `C.turn(id,t)`. Ranged hits are tagged `'ranged'` (no contact solving) and the receiver's reaction is timed to when the beam/shot/wave arrives. Sounds: zap, charge, teleport, whoosh events in fight_audio.py. Title and end cards: `TITLE`, `SUB`, `WINNER` (null hides). Demo: tools/fight_demo_abilities.js.

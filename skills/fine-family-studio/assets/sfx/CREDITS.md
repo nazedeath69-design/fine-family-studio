@@ -11,3 +11,5 @@
 | bodyfall.mp3 | "Body Hitting StageProcessed.wav" by genel (Freesound 395025) |
 
 Not bundled (attribution-licensed or large): bell (CC BY 4.0), clash3 (CC BY 3.0), rain. Fetch them per episode and credit them in the video description.
+| teleport.mp3 | "teleport" (Freesound 172207, CC0), via Openverse |
+| zap.wav, charge.wav | made with the earshot skill (computed, free to use) |

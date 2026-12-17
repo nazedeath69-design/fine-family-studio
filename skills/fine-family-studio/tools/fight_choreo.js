@@ -4,9 +4,10 @@
 //   S[id]: rows [t,'m',move,x,dir,spd] | [t,'go',x,dir,run] | [t,'dash',x,dir] | [t,'guard',x,dir] | [t,'idle',x,dir]
 //   EV:    [t, hit|block|whiff|clash|fall, grade 1-3, attacker, height, 'launch'?]
 //   SLOW:  [t0, t1, rate] slow-motion ramp in sim time
-const D={punch:.55,cross:.6,uppercut:.7,haymaker:.75,kick:.75,highkick:.85,spinkick:1.0,swing:.8,block:.8,dodge:.9,hurt:.9,fall:1.2,getup:1.3,crouch:1.0,victory:1.5,dive:1.2,roll:.8,tackle:.9,flykick:1.0,sweep:.8,knee:.6,elbow:.55,headbutt:.7,backflip:1.0,slide:1.0,grab:1.2,thrown:1.2,tacklefall:1.4,tackled:1.0,wallkick:1.2};
+const D={punch:.55,cross:.6,uppercut:.7,haymaker:.75,kick:.75,highkick:.85,spinkick:1.0,swing:.8,block:.8,dodge:.9,hurt:.9,fall:1.2,getup:1.3,crouch:1.0,victory:1.5,dive:1.2,roll:.8,tackle:.9,flykick:1.0,sweep:.8,knee:.6,elbow:.55,headbutt:.7,backflip:1.0,slide:1.0,grab:1.2,thrown:1.2,tacklefall:1.4,tackled:1.0,wallkick:1.2,
+  takeoff:1.0,hover:1.0,flydash:1.0,land:1.0,laser:1.4,blast:1.3,powerup:1.6,teleport:.8,blinkbehind:.8,shield:1.4,groundpound:1.2};
 // where a move leaves the body (px along facing) and whether it ends facing the other way; the next row starts there
-const END={dive:62,roll:28,tackle:26,flykick:26,elbow:4,headbutt:5,backflip:-18,slide:32,tacklefall:24,wallkick:-26},FLIP={grab:1,wallkick:1};
+const END={flydash:90,teleport:50,blinkbehind:80,dive:62,roll:28,tackle:26,flykick:26,elbow:4,headbutt:5,backflip:-18,slide:32,tacklefall:24,wallkick:-26},FLIP={grab:1,wallkick:1,blinkbehind:1};
 const HK={punch:.4,cross:.45,uppercut:.5,haymaker:.5,kick:.45,highkick:.48,spinkick:.58,swing:.48,tackle:.5,flykick:.52,sweep:.45,knee:.45,elbow:.45,headbutt:.5,grab:.3,tacklefall:.43,wallkick:.6}; // contact fraction of each strike
 const HT={punch:-32,cross:-32,uppercut:-40,haymaker:-30,kick:-24,highkick:-34,spinkick:-30,swing:-24,tackle:-26,flykick:-30,sweep:-4,knee:-22,elbow:-34,headbutt:-40,grab:-32,tacklefall:-26,wallkick:-30};
 function Choreo(start){
@@ -15,6 +16,7 @@ function Choreo(start){
   o.go=(id,t,x,run)=>{X[id]=x;S[id].push([t,'go',x,DIR[id],run?1:0]);return o;};
   o.dash=(id,t,x)=>{X[id]=x;S[id].push([t,'dash',x,DIR[id]]);return o;};
   o.guard=(id,t)=>{S[id].push([t,'guard',X[id],DIR[id]]);return o;};
+  o.turn=(id,t)=>{DIR[id]*=-1;S[id].push([t,'guard',X[id],DIR[id]]);return o;};
   o.idle=(id,t)=>{S[id].push([t,'idle',X[id],DIR[id]]);return o;};
   o.move=(id,t,m,spd=1)=>{S[id].push([t,'m',m,X[id],DIR[id],spd]);X[id]+=(END[m]||0)*DIR[id];if(FLIP[m])DIR[id]*=-1;return o;};
   o.mood=(id,t,m)=>{MOOD[id].push([t,m]);return o;};
@@ -41,6 +43,19 @@ function Choreo(start){
     o.guard(a,+(t0+D.tacklefall).toFixed(3));const te=+(tc+D.tackled).toFixed(3);return getup?rise(r,+(te+lie).toFixed(3),-16,false):te;};
   // run at a wall behind you (attacker must face AWAY from the receiver, ~12 px from the wall), kick off it, fly back with a kick
   o.wallKick=(t0,a,opts={})=>{DIR[a]*=-1;return o.strike(t0,a,'wallkick',opts);};
+  // ---- abilities (ranged: no contact solving; the page draws beams/shots and stops them at the foe or their shield) ----
+  // res: 'hit' (hurt, or fall with launch) | 'shield' (receiver raises an energy shield in time: a block)
+  const ranged=(tc,a,g,res,launch,rs=1.2)=>{const r=other(a);
+    if(res==='shield'){o.move(r,+(tc-.3*D.shield).toFixed(3),'shield',1);EV.push([tc,'block',g,a,HT.punch,null,'ranged']);}
+    else{o.move(r,tc,launch?'fall':'hurt',launch?1:rs);EV.push([tc,'hit',g,a,HT.punch,launch?'launch':null,'ranged']);}return tc;};
+  const gap=a=>Math.abs(X[other(a)]-X[a]);
+  o.laser=(t0,a,{g=2,res='hit',launch=false}={})=>{o.move(a,t0,'laser',1);EV.push([+(t0+.35*D.laser).toFixed(3),'zap',g,a,0]);return ranged(+(t0+.36*D.laser).toFixed(3),a,g,res,launch);};
+  o.blast=(t0,a,{g=3,res='hit',launch=true}={})=>{o.move(a,t0,'blast',1);EV.push([+(t0+.15*D.blast).toFixed(3),'charge',1,a,0]);EV.push([+(t0+.62*D.blast).toFixed(3),'zap',1,a,0]);
+    const tc=+(t0+.62*D.blast+Math.max(0,gap(a)-28)/(170/(.38*D.blast))).toFixed(3);return ranged(tc,a,g,res,launch);};
+  o.groundPound=(t0,a,{g=3,reach=75}={})=>{o.move(a,t0,'groundpound',1);const ts=+(t0+.58*D.groundpound).toFixed(3);EV.push([ts,'fall',3,a,0,'slam']);
+    const d=gap(a);return d<=reach?ranged(+(ts+Math.max(0,d-8)/(70/(.37*D.groundpound))).toFixed(3),a,g,'hit',true):ts;};
+  o.fly=(id,t,m)=>{o.move(id,t,m,1);if(m==='takeoff'||m==='flydash'||m==='teleport'||m==='blinkbehind'||m==='powerup')EV.push([+(t+.4*D[m]).toFixed(3),m==='powerup'?'charge':m==='teleport'||m==='blinkbehind'?'tp':'whoosh',1,id,0]);
+    if(m==='land')EV.push([+(t+.5*D.land).toFixed(3),'fall',2,id,0,'slam']);return +(t+D[m]).toFixed(3);};
   o.fallen=(id,t)=>EV.push([t,'fall',3,other(id),0]);
   return o;}
 

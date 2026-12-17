@@ -144,3 +144,9 @@ Next: hat and hood lag on jumps, scarf and tie flutter, sleeves bunching at the 
 - Solver: grapple contacts measured only up to contact (prone body was read as reach). Throw/tackle distances set from measured grips (46 px bodies).
 - fight_cap FRAMES option; fight_audio beat bed follows the video length.
 - Checked in a 14 s demo (fight_grapple_demo.mp4): contacts 0.8 / 0.3 / 0.6 px.
+
+## Cycle: abilities
+- Page effects layer (abBack/abFront) driven by move keys; 11 ability moves; checked on three body types in the move reel.
+- Fight: helpers for laser, blast, ground pound, flight, teleport, turn; ranged events skip the contact solver; knockback now follows the attacker's actual facing (fighters can swap sides); slam hit-stop was being dropped (fired events lost the tag) — fixed.
+- Sounds: teleport (Freesound 172207, CC0); zap and charge made with earshot (Openverse throttled; swap for real recordings when available).
+- Next ideas: telekinesis (lift a prop and throw it), ice/fire breath, clone split, beam clash (two beams meeting), flying combat (strikes while airborne).

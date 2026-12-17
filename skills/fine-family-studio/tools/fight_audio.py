@@ -5,7 +5,7 @@ SR=48000
 def load(f):
     r=subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
     a=np.frombuffer(r,np.float32).copy();return a/(np.abs(a).max()+1e-9)
-S={k:load(f) for k,f in {k:os.path.join(SFX,f) for k,f in dict(wh='whoosh.mp3',b1='bodyhit1.mp3',b2='bodyhit2.mp3',fall='bodyfall.mp3',boom='boom.mp3').items()}.items()}
+S={k:load(f) for k,f in {k:os.path.join(SFX,f) for k,f in dict(wh='whoosh.mp3',b1='bodyhit1.mp3',b2='bodyhit2.mp3',fall='bodyfall.mp3',boom='boom.mp3',zap='zap.wav',charge='charge.wav',tp='teleport.mp3').items()}.items()}
 ev=json.load(open('fight_events.json'));N=int(ev['frames']/30*SR)+SR;mix=np.zeros(N,np.float32)
 def put(a,t,g,rate=1.0,cut=None):
     if rate!=1.0:a=np.interp(np.arange(0,len(a),rate),np.arange(len(a)),a).astype(np.float32)
@@ -34,6 +34,10 @@ for e in ev['log']:
     elif kd=='block':put(S['b2'],t,.35,1.5,.3)
     elif kd=='whiff':put(S['wh'],t-.05,.2,1.3,.3)
     elif kd=='fall':put(S['fall'],t,.8,1.0,1.4)
+    elif kd=='zap':put(S['zap'],t,.55,1.0,.6)          # laser / energy shot release
+    elif kd=='charge':put(S['charge'],t,.4,1.0,1.4)    # power-up, blast charge
+    elif kd=='tp':put(S['tp'],t,.6,1.0,.8)             # teleport
+    elif kd=='whoosh':put(S['wh'],t,.6,.8,.9)          # take-off, fly
 # light percussion bed: low kick on beats at 120bpm + hat, ducked under hits
 tt=np.arange(N)/SR;bed=np.zeros(N,np.float32)
 for b in np.arange(0.0,ev['frames']/30-2.5,.375):   # 160 bpm: fast fight tempo, to the end of the video
