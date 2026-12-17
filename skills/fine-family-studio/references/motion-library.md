@@ -146,3 +146,10 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - Firefighters: NPCs `fir` and `fi2` in SPECS (red helmet, tan turnout coat, belt). Extra people in a fight: `C.add(id,x,dir)` (start off-screen, then `go`), export `EXTRA:C.EXTRA`; fight_cap drives them like the fighters (no knockback, no contact solving).
 - Fire hydrant: prop `hydrant` (12x16, red). `hoseup` (1.2 s): crouch at a hydrant within ~70 px and couple the hose (`hosec` key draws the hose from the hydrant's side outlet along the ground to the nozzle). `hosespray` (3 s, speed-scaled): braced stance, long arcing stream ~115 px (`hose` key) that puts out props and fighters and leaves a puddle 80-125 px ahead. `C.hoseUp(id,t)`, `C.hose(id,t,d,{hit:['vil']})` (hit: the soaked fighter sputters).
 - Rain: `C.rain(t0,t1)` and export `RAIN:C.RAIN` switch the page's rain on and off: fires go out in ~2.5 s (steam), burning fighters in ~1 s, nothing catches or spreads while it rains, puddles slowly form. Sounds `hose` (the spray, lower and looped) and `rain` (ambience loop).
+
+## Fire truck, carry rescue, burst hydrant
+- `C.truck(t,x0,x1,{d,dir,lights})`: red engine eases in and parks; red/blue light bar at 6 Hz plus a faint screen wash; siren cue at t-.8 (siren.wav).
+- `C.carry(carrier,receiver,t,{dirW,kb})` with `C.carrySpot(r)`: carrier `liftcarry`, receiver `liftedup` then both walk 90 px (`carrywalk`/`carried`).
+- `lift` key: screen-space vertical raise applied AFTER rotation. Use it (not `hop`) on rotated/lying bodies; `hop` on a rotated body moves it sideways.
+- `C.burst(t,x,d)`: hydrant cap pops, 10 px geyser with crown and mist, drawn in front of characters; douses within ~25 px and makes a puddle (burst.wav + hose loop).
+- Demo: tools/fight_demo_rescue.js.

@@ -6,13 +6,13 @@
 //   SLOW:  [t0, t1, rate] slow-motion ramp in sim time
 const D={punch:.55,cross:.6,uppercut:.7,haymaker:.75,kick:.75,highkick:.85,spinkick:1.0,swing:.8,block:.8,dodge:.9,hurt:.9,fall:1.2,getup:1.3,crouch:1.0,victory:1.5,dive:1.2,roll:.8,tackle:.9,flykick:1.0,sweep:.8,knee:.6,elbow:.55,headbutt:.7,backflip:1.0,slide:1.0,grab:1.2,thrown:1.2,tacklefall:1.4,tackled:1.0,wallkick:1.2,
   takeoff:1.0,hover:1.0,flydash:1.0,land:1.0,laser:1.4,blast:1.3,powerup:1.6,teleport:.8,blinkbehind:.8,shield:1.4,groundpound:1.2,
-  telekinesis:2.0,firebreath:1.6,icebreath:1.6,clones:1.6,beam:2.4,beamwin:2.4,beamlose:2.4,tklift:2.4,levitated:2.4,strugglewin:3.6,strugglelose:3.6,hotfoot:1.2,extinguish:2.0,slip:1.4,hoseup:1.2,hosespray:3.0};
+  telekinesis:2.0,firebreath:1.6,icebreath:1.6,clones:1.6,beam:2.4,beamwin:2.4,beamlose:2.4,tklift:2.4,levitated:2.4,strugglewin:3.6,strugglelose:3.6,hotfoot:1.2,extinguish:2.0,slip:1.4,hoseup:1.2,hosespray:3.0,liftcarry:1.4,liftedup:1.4,carrywalk:3.0,carried:3.0};
 // where a move leaves the body (px along facing) and whether it ends facing the other way; the next row starts there
-const END={flydash:90,teleport:50,blinkbehind:80,dive:62,roll:28,tackle:26,flykick:26,elbow:4,headbutt:5,backflip:-18,slide:32,tacklefall:24,wallkick:-26,hotfoot:12},FLIP={grab:1,wallkick:1,blinkbehind:1};
+const END={flydash:90,teleport:50,blinkbehind:80,dive:62,roll:28,tackle:26,flykick:26,elbow:4,headbutt:5,backflip:-18,slide:32,tacklefall:24,wallkick:-26,hotfoot:12,carrywalk:90},FLIP={grab:1,wallkick:1,blinkbehind:1};
 const HK={punch:.4,cross:.45,uppercut:.5,haymaker:.5,kick:.45,highkick:.48,spinkick:.58,swing:.48,tackle:.5,flykick:.52,sweep:.45,knee:.45,elbow:.45,headbutt:.5,grab:.3,tacklefall:.43,wallkick:.6}; // contact fraction of each strike
 const HT={punch:-32,cross:-32,uppercut:-40,haymaker:-30,kick:-24,highkick:-34,spinkick:-30,swing:-24,tackle:-26,flykick:-30,sweep:-4,knee:-22,elbow:-34,headbutt:-40,grab:-32,tacklefall:-26,wallkick:-30};
 function Choreo(start){
-  const S={ins:[],vil:[]},MOOD={ins:[],vil:[]},EV=[],X={...start.x},DIR={ins:1,vil:-1},o={S,MOOD,EV,SLOW:null,SPRINK:[],EXTRA:[],RAIN:[]};
+  const S={ins:[],vil:[]},MOOD={ins:[],vil:[]},EV=[],X={...start.x},DIR={ins:1,vil:-1},o={S,MOOD,EV,SLOW:null,SPRINK:[],EXTRA:[],RAIN:[],TRUCK:null,GEYSER:[]};
   const other=id=>id==='ins'?'vil':'ins';
   o.go=(id,t,x,run)=>{X[id]=x;S[id].push([t,'go',x,DIR[id],run?1:0]);return o;};
   o.dash=(id,t,x)=>{X[id]=x;S[id].push([t,'dash',x,DIR[id]]);return o;};
@@ -92,7 +92,7 @@ function Choreo(start){
   // sprinkler on the shop front at x, with a fire alarm bell 18 px to its right ringing from t-.5 ({alarm:false} for none): sprays down for d s from t, puts out fire and fighters within 30 px and leaves a puddle. Export SPRINK:C.SPRINK.
   o.sprinkler=(t,x,d=6,{alarm=true}={})=>{o.SPRINK.push({x,t,d,alarm});if(alarm)EV.push([+(t-.5).toFixed(3),'alarm',1,'ins',0,+(d+.5).toFixed(2)]);EV.push([t,'water',1,'ins',0]);EV.push([+(t+.4).toFixed(3),'steam',1,'ins',0]);EV.push([+(t+2.5).toFixed(3),'water',1,'ins',0]);return o;};
   // extra people (NPCs such as the firefighters 'fir' and 'fi2'): o.add(id,x,dir) then drive them with go/guard/idle/move. Export EXTRA:C.EXTRA.
-  o.add=(id,x,dir,mood='neutral')=>{S[id]=[];MOOD[id]=[];X[id]=x;DIR[id]=dir;o.EXTRA.push({id,x,dir,mood});S[id].push([0,'idle',x,dir]);return o;};
+  o.add=(id,x,dir,mood='neutral',{show=null}={})=>{S[id]=[];MOOD[id]=[];X[id]=x;DIR[id]=dir;o.EXTRA.push({id,x,dir,mood,show});S[id].push([0,'idle',x,dir]);return o;};
   // firefighter at a hydrant (a 'hydrant' prop within ~70 px): crouch and couple the hose, then spray a long arcing stream (~115 px) for d s.
   // The stream puts out props and fighters and leaves a puddle ~80-125 px ahead. hit: ids knocked back a step and sputtering (hurt rows).
   o.hoseUp=(id,t)=>{o.move(id,t,'hoseup',1);return +(t+D.hoseup).toFixed(3);};
@@ -100,6 +100,18 @@ function Choreo(start){
     hit.forEach(r=>{for(let k=.45;k<d-.4;k+=1.0)o.move(r,+(t+k).toFixed(3),'hurt',.9);});return +(t+d).toFixed(3);};
   // rain from t0 to t1: puts fires out in ~2.5 s, stops props catching, puddles form. Export RAIN:C.RAIN.
   o.rain=(t0,t1)=>{o.RAIN.push([t0,t1]);EV.push([t0,'rain',1,'ins',0,+(t1-t0).toFixed(2)]);return o;};
+  // fire truck: drives from x0 to x1 (centre) over d s from t, siren from t-.8, red/blue lights flashing from t to t+lights s.
+  // Firefighters can appear at its door when it stops: o.add(id,x,dir,mood,{show:t+d}). Export TRUCK:C.TRUCK.
+  o.truck=(t,x0,x1,{d=2.5,dir=-1,lights=12}={})=>{o.TRUCK={t,x0,x1,d,dir,lights:[t,t+lights]};EV.push([+(t-.8).toFixed(3),'siren',1,'ins',0]);return +(t+d).toFixed(3);};
+  // burst hydrant: the cap flies off and a water column shoots up at x for d s; douses within ~25 px, leaves a puddle. Export GEYSER:C.GEYSER.
+  o.burst=(t,x,d=5)=>{o.GEYSER.push({t,x,d});EV.push([t,'burst',1,'ins',0]);EV.push([t,'hose',1,'ins',0,+d.toFixed(2)]);return o;};
+  // fireman's carry: r must be lying after a fall. carrySpot(r) is where the carrier stands (over the body's middle); kb: knockback the
+  // lying body still carries (a launch pushes ~12 px away from the attacker; default assumes that). The carrier lifts at t (1.4 s),
+  // turns to dirW and walks 90 px (3 s) with r over the shoulder - off screen if the truck is that way. Returns the end time.
+  const KB0=r=>-12*DIR[r];
+  o.carrySpot=(r,{kb=KB0(r)}={})=>X[r]+kb-38*DIR[r];
+  o.carry=(c,r,t,{dirW=1,kb=KB0(r)}={})=>{const cx=o.carrySpot(r,{kb}),dr=DIR[r];X[c]=cx;S[c].push([t,'m','liftcarry',cx,DIR[c],1]);S[r].push([t,'m','liftedup',X[r],dr,1]);
+    const t1=+(t+D.liftcarry).toFixed(3);DIR[c]=dirW;DIR[r]=dirW;S[c].push([t1,'m','carrywalk',cx,dirW,1]);S[r].push([t1,'m','carried',cx-kb,dirW,1]);X[c]=cx+90*dirW;X[r]=X[c];return +(t1+D.carrywalk).toFixed(3);};
   o.fallen=(id,t)=>EV.push([t,'fall',3,other(id),0]);
   return o;}
 

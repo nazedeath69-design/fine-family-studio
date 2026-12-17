@@ -192,3 +192,9 @@ Next: hat and hood lag on jumps, scarf and tie flutter, sleeves bunching at the 
 - Fixes found while testing: the stream reached Fine (shortened to ~115 px), the hydrant hid behind the second firefighter (moved in front).
 - Demo fight_firefighters_demo.mp4 (13 s): breath lights crate and parcel, firefighters run in, couple the hose and blast it out (Tock soaked), rain starts and puts Fine's flames out.
 - Next ideas: a fire truck with flashing lights, firefighters carrying someone out, a burst hydrant geyser.
+
+## Cycle: fire truck, carry rescue, burst hydrant
+- Added truck (lights, siren), fireman's carry, hydrant geyser; demo fight_demo_rescue.js.
+- Fixed: lifted lying bodies drifted ~30-40 px sideways (hop is body-space, rotated). New `lift` key applied post-rotation.
+- Fixed: geyser hidden behind the newspaper stand; now wider and drawn in the front layer, hydrant moved clear of the stand.
+- Next ideas: ambulance/stretcher, ladder climb from the truck, crowd cheering NPCs.

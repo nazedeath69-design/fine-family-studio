@@ -1686,6 +1686,21 @@
    "traits": "12x16 red prop; feeds the firefighters' hose",
    "status": "built",
    "where": "assets/fine_family_pixel.html regI hydrant"
+  },
+  {
+   "id": "firetruck",
+   "name": "Fire truck",
+   "category": "vehicle",
+   "tags": [
+    "fire",
+    "truck",
+    "siren",
+    "lights",
+    "rescue"
+   ],
+   "traits": "red engine, ladder, red/blue light bar, siren cue, eases in and parks",
+   "status": "built",
+   "where": "page abTruck; choreo C.truck"
   }
  ]
 }

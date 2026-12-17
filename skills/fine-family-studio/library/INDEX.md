@@ -185,6 +185,12 @@
 |---|---|---|---|---|
 | World props and interactions guide | systems/props | built | props, interaction, scale | Scale rule, how to add props/places/interactions, list of interactions. See references/world-props.md. |
 
+## Vehicle
+
+| Name | Type | Status | Tags | Characteristics |
+|---|---|---|---|---|
+| Fire truck | vehicle | built | fire, truck, siren, lights, rescue | red engine, ladder, red/blue light bar, siren cue, eases in and parks |
+
 ## Weapon
 
 | Name | Type | Status | Tags | Characteristics |
