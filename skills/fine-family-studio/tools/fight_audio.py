@@ -61,6 +61,7 @@ for e in ev['log']:
     elif kd=='door':put(S['door'],t-.6,.5)           # ambulance side door (peak at .68 s)
     elif kd=='pat':[put(S['highfive'],t+k*.44,.12) for k in (0,1)]   # two soft back pats in a hug
     elif kd=='ring':put(S['ring'],t,.3)             # phone ringing before a call
+    elif kd=='slipfx':put(S['skid'][:int(.35*SR)],t,.25);put(S['fall'],t+.42,.5)   # slip squeak then body thump
     elif kd=='horn':put(S['horn'],t,.4)             # car horn
     elif kd=='shopbell':put(S['shopbell'],t,.3)     # shop door bell
     elif kd=='bark':put(S['bark'],t,.35)             # small dog bark

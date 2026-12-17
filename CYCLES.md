@@ -109,7 +109,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] puddle reflections of neon signs at night in rain
 - [x] wind: hats can blow off in a strong gust and be chased
 - [x] sit on the kerb / lean on a wall idle poses
-- [ ] slip on a wet floor/banana (fall + getup comic beat)
+- [x] slip on a wet floor/banana (fall + getup comic beat)
 - [x] window shopping: stop, look into a shop window, point
 - [x] car horn + pedestrian startle when crossing the road
 - [ ] over-the-shoulder conversation framing between two people (steady)
@@ -125,3 +125,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 50: shop door bell on enter/exit
 - cycle 51: car horn with bystander startle; fixed traffic driving on the pavement (now on the road, front layer)
 - cycle 52: window shopping (browse with back view, then point)
+- cycle 53: banana-peel slip comic beat (C.slipPeel)

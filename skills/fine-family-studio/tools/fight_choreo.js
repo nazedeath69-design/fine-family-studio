@@ -58,6 +58,8 @@ function Choreo(start){
   o.honk=(t,x=120)=>{EV.push([t,'horn',1,'ins',0]);EV.push([+(t+.05).toFixed(3),'look',0,'ins',x]);return o;};
   // window shopping: walk to window x, browse for dur s (back view), then turn and point at it; returns the end time
   o.windowShop=(id,t,x,dur=3)=>{const ts=+(t+Math.abs(X[id]-x)/40+.5).toFixed(3);o.go(id,t,x);S[id].push([ts,'window',x,DIR[id]]);o.move(id,+(ts+dur).toFixed(3),'point');S[id].push([+(ts+dur+1.4).toFixed(3),'idle',x,DIR[id]]);return +(ts+dur+1.4).toFixed(3);};
+  // comic slip: a banana peel at x (walk lane); id walks onto it, slips (lands on the back), lies a beat, gets up. Returns the end time. Needs PROPS:C.PROPS.
+  o.slipPeel=(id,t,x)=>{o.PROPS.push({k:'banana',x,y:0});const ts=+(t+Math.abs(X[id]-x)/40+.3).toFixed(3);o.go(id,t,x);o.move(id,ts,'slip');EV.push([ts,'slipfx',1,id,0]);o.mood(id,ts,'surprised');o.move(id,+(ts+1.4).toFixed(3),'getup');o.mood(id,+(ts+2.8).toFixed(3),'neutral');X[id]=+(x-9*DIR[id]).toFixed(1);S[id].push([+(ts+2.8).toFixed(3),'idle',X[id],DIR[id]]);return +(ts+2.8).toFixed(3);};
   o.PROPS=[];o.prop=(k,x,y=-2)=>{o.PROPS.push({k,x,y});return o;};   // furniture sits on the back row (y -2) so people walk in front of it
   // walk to a bench seat (seat -11 = left half, +11 = right half) and sit; returns the time seated
   o.sitOn=(id,t,bx,{seat=-11}={})=>{const sx=bx+seat,ts=+(t+Math.abs(X[id]-sx)/40+.5).toFixed(3);o.go(id,t,sx);o.sit(id,ts,sx);return ts;};
