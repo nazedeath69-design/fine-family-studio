@@ -67,7 +67,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] birds: a flock crosses the sky; pigeons scatter when someone runs through
 - [x] bicycle: an NPC cyclist rides by (ring bell)
 - [x] balloons: balloon seller; one balloon escapes and floats up
-- [ ] mailbox: post a letter interaction
+- [x] mailbox: post a letter interaction
 - [x] hug and pat-on-back greetings; tip the hat
 - [x] phone call interaction (phone to ear, talk blips)
 - [x] coffee: buy at the cafe door, sip while idle
@@ -93,3 +93,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 35: rainbow after daytime rain clears (big arc behind buildings)
 - cycle 36: neon sign glow + flicker; fixed boxy lamp glow ghost (now a light cone)
 - cycle 37: idle breathing (per-character rate) + blink variety with double blinks
+- cycle 38: post a letter (move, envelope prop, slot slide, mail.wav)
