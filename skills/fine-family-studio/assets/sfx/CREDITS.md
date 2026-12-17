@@ -25,3 +25,4 @@ Not bundled (attribution-licensed or large): bell (CC BY 4.0), clash3 (CC BY 3.0
 - clank.wav: earshot make (hit/metal), generated, no licence restrictions.
 - cuffs.wav: earshot make (ratchet/wrench), generated, no licence restrictions.
 - cheer.wav: earshot make (crowd/cheer), generated, no licence restrictions.
+- popper.wav: earshot make (party_popper/pop), generated, no licence restrictions.

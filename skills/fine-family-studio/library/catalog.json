@@ -1811,6 +1811,48 @@
    "traits": "any NPCs alternating cheer/clap, staggered, crowd sound",
    "status": "built",
    "where": "choreo C.crowd"
+  },
+  {
+   "id": "newsvan",
+   "name": "TV news van",
+   "category": "vehicle",
+   "tags": [
+    "news",
+    "tv",
+    "van",
+    "dish",
+    "reporter"
+   ],
+   "traits": "blue-and-white van, TV panel, rising satellite dish",
+   "status": "built",
+   "where": "page abNews; choreo C.newsVan"
+  },
+  {
+   "id": "confetti",
+   "name": "Confetti burst",
+   "category": "effect",
+   "tags": [
+    "confetti",
+    "celebration",
+    "party"
+   ],
+   "traits": "arcs, flutters, settles, fades",
+   "status": "built",
+   "where": "page abConfetti; choreo C.confetti"
+  },
+  {
+   "id": "newscrew",
+   "name": "Reporter and camera operator",
+   "category": "character",
+   "tags": [
+    "npc",
+    "reporter",
+    "camera",
+    "news"
+   ],
+   "traits": "rep with mic, crw with shoulder camera and REC light",
+   "status": "built",
+   "where": "page SPECS rep/crw, abMedia"
   }
  ]
 }

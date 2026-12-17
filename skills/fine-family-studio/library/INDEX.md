@@ -27,6 +27,7 @@
 | Pilot | character/npc | built | aviation | Slim (th .1, s 1.03). |
 | Pip | character/main | built | family, child, ectomorph | Smallest, thin. Beanie with propeller. Curious, child voice. |
 | Police officers | character | built | npc, police, officer | cop and co2, navy uniforms, peaked caps |
+| Reporter and camera operator | character | built | npc, reporter, camera, news | rep with mic, crw with shoulder camera and REC light |
 | Sailor | character/npc | built | harbor, endo-meso | Stocky, strong (fat .35, mus .65). |
 | Student | character/npc | built | school, ectomorph | Slim (th .15). |
 | Tourist | character/npc | built | comedy, endo-meso | Soft and sturdy (fat .5, mus .35). |
@@ -56,6 +57,7 @@
 | Name | Type | Status | Tags | Characteristics |
 |---|---|---|---|---|
 | Cheering crowd | effect | built | crowd, cheer, clap, celebration | any NPCs alternating cheer/clap, staggered, crowd sound |
+| Confetti burst | effect | built | confetti, celebration, party | arcs, flutters, settles, fades |
 | Mood tints | effect/mood | built | neutral, happy, sad, angry, scared, embarrassed, sleepy, love, sick, surprised, confused, excited | Body tint per mood. |
 | Weather and effects set | effect | built | rain, storm, snow, fog, leaves, fireflies, campfire, smoke, birds, sun rays | Built-in toggles. Flash, shockwave and hit-stop are used in test-run sequences. |
 
@@ -198,6 +200,7 @@
 | Ambulance | vehicle | built | ambulance, rescue, siren, lights, stretcher | white van, red stripe and cross, side door opens, red/white lights, drives off |
 | Fire truck | vehicle | built | fire, truck, siren, lights, rescue | red engine, ladder, red/blue light bar, siren cue, eases in and parks |
 | Police car | vehicle | built | police, car, siren, lights, arrest | black-and-white sedan, red/blue bar, rear door, drives in and off |
+| TV news van | vehicle | built | news, tv, van, dish, reporter | blue-and-white van, TV panel, rising satellite dish |
 
 ## Weapon
 

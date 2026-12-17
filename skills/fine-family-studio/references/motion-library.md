@@ -171,3 +171,15 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - `C.crowd(ids,t0,t1)`: each id alternates `cheer` (arms up, hops) and `clap`, staggered; looped crowd cheer sound. Officers NPCs `cop`, `co2`.
 - Spacing: keep crowd members ~25 px apart or they merge into one shape.
 - Demo: tools/fight_demo_police.js.
+
+## Smooth entrances (all scenes)
+- `go` no longer snaps (the old exponential chase started at ~600 px/s, so people seemed to teleport). Now: eased walk from where the row starts at natural speed (walk 40 px/s, run 80), smooth start and stop, sped up only as far as the next row requires.
+- Extras shown with `add(...,{show})` fade in over .4 s; anyone hidden with `C.hide` fades out over the .4 s before. Page: `e.alpha`.
+- Rule: never pop a character into place; give every entrance a walk from off-screen or a vehicle door.
+
+## News van, interview, confetti, clue
+- `C.newsVan(t,x0,x1,{dir})`: blue-and-white "TV" van, dish rises after parking. NPCs `rep` (reporter), `crw` (camera operator).
+- `C.interview(rep,crw,subject,t,{ask,answer})`: reporter `micask` then `michold` (mic drawn in hand), subject `interview` (talking mouth + gestures, voice blips), camera op `tvcam` (shoulder camera, blinking REC). Keep the reporter ~34 px from the subject.
+- `C.confetti(t,x,{n})`: burst that arcs, flutters, settles, then fades (popper.wav).
+- `C.clue(t,x0,x1)`: an open handcuff skids into frame and glints - a Part 2 hook. Keep it clear of feet.
+- Pose key `talk` (0/1) makes any move talk. Demo: tools/fight_demo_news.js.

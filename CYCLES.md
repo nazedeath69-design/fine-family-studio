@@ -12,7 +12,7 @@ Working notes: render = `cd OUT && FF_PAGE=/tmp/vid/page.html node $R/tools/figh
 camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_pre_*.html.
 
 ## Backlog (take the top item; add new findings)
-- [ ] news demo: verify reporter/camera/confetti/clue, then mux + save (cycle 1-2)
+- [x] news demo (cycle 1)
 - [ ] turn-around: a short turn beat (no instant facing flip) when a character's dir changes
 - [ ] look-at: heads turn toward a loud event (siren, crash, cheer) for bystanders
 - [ ] startle reaction: bystanders flinch on blasts/booms
@@ -35,3 +35,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 
 ## Done
 - cycle 0: smooth `go` (eased walk at natural speed, sped up only when the next action needs it) and .4 s fades for show/hide, for every scene.
+- cycle 1: news van, interview (mic, shoulder camera), confetti that fades after settling, handcuff end hook; fixed a capture hang from an inline comment; reporter spacing.
