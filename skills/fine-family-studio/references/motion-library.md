@@ -129,3 +129,10 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - Spreading: a prop that has burned 1.5-7 s lights any flammable prop it touches (edges within 6 px), so a row of props catches one after another (~1.5 s per step).
 - `extinguish` (2.0 s): red extinguisher in hand (`ext` key), water cone ~110 px (`water` key; not stopped by the foe, it splashes past). Puts out burning props (they stay charred, steam and drip for 3 s, and won't relight for 10 s) and burning fighters (steam off them). `C.extinguish(t0,a,{res:'hit'|'none'})`: 'hit' makes the foe sputter (hurt, no knockback). Sounds `water` (spray) and `steam` (sizzle).
 - Scorch marks: every prop that catches leaves a soot mark on the pavement that darkens as it burns and stays after the prop is gone or thrown.
+
+### Smoke drift, puddles and slips, sprinklers
+- Smoke: every burnt spot sends up big grey puffs for as long as it burns (and ~5 s after it goes out); they grow, fade and drift with `WIND` (px/s, default 7 to the right).
+- Fire breath now sets a fighter it reaches alight (unless either side has a shield up), and only lights flammable, dry props in front of the mouth.
+- Puddles: extinguisher water pools 55-115 px in front of the sprayer, sprinklers ±30 px under the head; puddles glint and dry after ~30 s. Anyone moving through one splashes.
+- `slip` (1.4 s): feet shoot forward, arms windmill, lands on the back in the fall pose (follow with `getup`). `C.slip(id,t)`: place it where the fighter moves through a puddle.
+- Sprinklers: `C.sprinkler(t,x,d=6)` and export `SPRINK:C.SPRINK`: a head on the shop front at x sprays down from t for d s, puts out props and fighters within 30 px (steam) and leaves a puddle. Timed by the choreography (not by heat) so the sound lines up.

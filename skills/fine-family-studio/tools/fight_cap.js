@@ -8,7 +8,7 @@ const FREEZE={1:3,2:5,3:9},FZ=e=>e[1]==='hit'?FREEZE[e[2]]:e[1]==='block'?2:e[1]
 const SLOWX=CH.SLOW?(CH.SLOW[1]-CH.SLOW[0])*(1/CH.SLOW[2]-1):0;
 const FRAMES=CH.FRAMES||900,DUR=(FRAMES-CH.EV.reduce((a,e)=>a+FZ(e),0))/30-SLOWX;
 async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;window.DUR=DUR_;window.SLOW=CH.SLOW;window.CARD={title:CH.TITLE===undefined?'ROUND 1':CH.TITLE,sub:CH.SUB===undefined?'INSPECTOR FINE  vs  WARDEN TOCK':CH.SUB,win:CH.WINNER===undefined?'INSPECTOR FINE':CH.WINNER};
- mode='line';CIN=null;MOODS.angry=Object.assign({},MOODS.angry,{emote:null});const A=mkE('ins',CH.start.ins,1),V=mkE('vil',CH.start.vil,-1);ents=[A,V];A.mood='angry';V.mood='angry';(CH.PROPS||[]).forEach(q=>{const it=spawnItem(q.k,q.x,q.y||0);it.z=0;it.vz=0;});
+ mode='line';CIN=null;MOODS.angry=Object.assign({},MOODS.angry,{emote:null});const A=mkE('ins',CH.start.ins,1),V=mkE('vil',CH.start.vil,-1);ents=[A,V];A.mood='angry';V.mood='angry';window.SPRINK=(CH.SPRINK||[]).map(k=>Object.assign({},k));(CH.PROPS||[]).forEach(q=>{const it=spawnItem(q.k,q.x,q.y||0);it.z=0;it.vz=0;});
  const S=CH.S,MOOD=CH.MOOD;window.EV=CH.EV.map(e=>e.slice());
  window.ATK=[];Object.keys(S).forEach(id=>S[id].forEach(r=>{if(r[1]==='m'&&['punch','cross','uppercut','haymaker','kick','highkick','spinkick','swing','tackle','flykick','sweep','knee','elbow','headbutt','grab','tacklefall','wallkick'].indexOf(r[2])>=0)ATK.push([r[0]+.05,r[2],id]);}));
  const ent=id=>ents.find(e=>e.id===id);

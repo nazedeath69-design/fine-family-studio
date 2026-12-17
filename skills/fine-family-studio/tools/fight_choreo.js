@@ -6,13 +6,13 @@
 //   SLOW:  [t0, t1, rate] slow-motion ramp in sim time
 const D={punch:.55,cross:.6,uppercut:.7,haymaker:.75,kick:.75,highkick:.85,spinkick:1.0,swing:.8,block:.8,dodge:.9,hurt:.9,fall:1.2,getup:1.3,crouch:1.0,victory:1.5,dive:1.2,roll:.8,tackle:.9,flykick:1.0,sweep:.8,knee:.6,elbow:.55,headbutt:.7,backflip:1.0,slide:1.0,grab:1.2,thrown:1.2,tacklefall:1.4,tackled:1.0,wallkick:1.2,
   takeoff:1.0,hover:1.0,flydash:1.0,land:1.0,laser:1.4,blast:1.3,powerup:1.6,teleport:.8,blinkbehind:.8,shield:1.4,groundpound:1.2,
-  telekinesis:2.0,firebreath:1.6,icebreath:1.6,clones:1.6,beam:2.4,beamwin:2.4,beamlose:2.4,tklift:2.4,levitated:2.4,strugglewin:3.6,strugglelose:3.6,hotfoot:1.2,extinguish:2.0};
+  telekinesis:2.0,firebreath:1.6,icebreath:1.6,clones:1.6,beam:2.4,beamwin:2.4,beamlose:2.4,tklift:2.4,levitated:2.4,strugglewin:3.6,strugglelose:3.6,hotfoot:1.2,extinguish:2.0,slip:1.4};
 // where a move leaves the body (px along facing) and whether it ends facing the other way; the next row starts there
 const END={flydash:90,teleport:50,blinkbehind:80,dive:62,roll:28,tackle:26,flykick:26,elbow:4,headbutt:5,backflip:-18,slide:32,tacklefall:24,wallkick:-26,hotfoot:12},FLIP={grab:1,wallkick:1,blinkbehind:1};
 const HK={punch:.4,cross:.45,uppercut:.5,haymaker:.5,kick:.45,highkick:.48,spinkick:.58,swing:.48,tackle:.5,flykick:.52,sweep:.45,knee:.45,elbow:.45,headbutt:.5,grab:.3,tacklefall:.43,wallkick:.6}; // contact fraction of each strike
 const HT={punch:-32,cross:-32,uppercut:-40,haymaker:-30,kick:-24,highkick:-34,spinkick:-30,swing:-24,tackle:-26,flykick:-30,sweep:-4,knee:-22,elbow:-34,headbutt:-40,grab:-32,tacklefall:-26,wallkick:-30};
 function Choreo(start){
-  const S={ins:[],vil:[]},MOOD={ins:[],vil:[]},EV=[],X={...start.x},DIR={ins:1,vil:-1},o={S,MOOD,EV,SLOW:null};
+  const S={ins:[],vil:[]},MOOD={ins:[],vil:[]},EV=[],X={...start.x},DIR={ins:1,vil:-1},o={S,MOOD,EV,SLOW:null,SPRINK:[]};
   const other=id=>id==='ins'?'vil':'ins';
   o.go=(id,t,x,run)=>{X[id]=x;S[id].push([t,'go',x,DIR[id],run?1:0]);return o;};
   o.dash=(id,t,x)=>{X[id]=x;S[id].push([t,'dash',x,DIR[id]]);return o;};
@@ -86,6 +86,11 @@ function Choreo(start){
   // res 'hit': the foe sputters (hurt, no knockback); 'none': no reaction (e.g. the foe is lying down)
   o.extinguish=(t0,a,{res='hit'}={})=>{const r=other(a),L=D.extinguish,tc=+(t0+.3*L).toFixed(3);o.move(a,t0,'extinguish',1);EV.push([+(t0+.25*L).toFixed(3),'water',1,a,0]);EV.push([+(t0+.35*L).toFixed(3),'steam',1,a,0]);
     if(res==='hit'){o.move(r,tc,'hurt',.8);EV.push([tc,'hit',1,a,HT.punch,'nokb','ranged']);}return +(t0+L).toFixed(3);};
+  // slip on a puddle (extinguisher water lands ~55-115 px in front of the sprayer; sprinklers wet +-30 px): feet fly out, lands on the back.
+  // Put it where the fighter is moving through the puddle; then o.move(id,t,'getup') as after a fall.
+  o.slip=(id,t)=>{o.move(id,t,'slip',1);EV.push([+(t+.05).toFixed(3),'steam',1,id,0]);EV.push([+(t+.32*D.slip).toFixed(3),'fall',2,other(id),0,'slam']);return +(t+D.slip).toFixed(3);};
+  // sprinkler on the shop front at x: sprays down for d s from t, puts out fire and fighters within 30 px and leaves a puddle. Export SPRINK:C.SPRINK.
+  o.sprinkler=(t,x,d=6)=>{o.SPRINK.push({x,t,d});EV.push([t,'water',1,'ins',0]);EV.push([+(t+.4).toFixed(3),'steam',1,'ins',0]);EV.push([+(t+2.5).toFixed(3),'water',1,'ins',0]);return o;};
   o.fallen=(id,t)=>EV.push([t,'fall',3,other(id),0]);
   return o;}
 

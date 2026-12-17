@@ -174,3 +174,9 @@ Next: hat and hood lag on jumps, scarf and tie flutter, sleeves bunching at the 
 - Fix found while testing: scorch hidden under the prop that made it; drawn wider than the prop now.
 - Demo fight_fire2_demo.mp4 (10 s): blast lights a crate behind Tock, fire runs crate → parcel → crate, Tock hops out burning, Fine douses him and the row.
 - Next ideas: smoke drifting across the scene, a water puddle that makes fighters slip, sprinklers.
+
+## Cycle: smoke, puddles, sprinklers
+- Drifting smoke from burnt spots; extinguisher/sprinkler puddles with splashes and a `slip` move; sprinkler heads (`C.sprinkler`) that douse fire and fighters; fire breath now sets a fighter alight.
+- Fixes found while testing: fire breath lit the newspaper stand at the breather's own feet (now only flammable props in front of the mouth) and relit a soaked crate (wet props now resist breath too).
+- Demo fight_fire3_demo.mp4 (14 s): breath lights crate and parcel, smoke drifts, Fine douses them and Tock, Tock charges through the puddle and slips, his next breath sets Fine alight and the sprinkler puts him out.
+- Next ideas: a fire alarm bell with the sprinkler, wet footprints, heat shimmer above fire.
