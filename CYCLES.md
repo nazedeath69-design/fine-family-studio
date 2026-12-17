@@ -71,7 +71,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] hug and pat-on-back greetings; tip the hat
 - [x] phone call interaction (phone to ear, talk blips)
 - [x] coffee: buy at the cafe door, sip while idle
-- [ ] steam from a manhole/grate on cold or night scenes
+- [x] steam from a manhole/grate on cold or night scenes
 - [ ] rainbow after rain clears
 - [ ] heat haze / bright summer light preset
 - [ ] neon sign flicker at night
@@ -89,3 +89,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 32: phone call interaction (phonecall move, phone sprite, ring.wav, talk blips)
 - cycle 33: buy coffee at the cafe door, hold + sip while idle (pose key cup)
 - checkpoint after cycle 33: regression 22/22 err=0 (shop/social re-run on current page), zip rebuilt, street_life_demo2.mp4 sent
+- cycle 34: street grate with night/snow steam (C.grate)

@@ -44,6 +44,8 @@ function Choreo(start){
   o.phone=(id,t,dur=4,{ring=true}={})=>{if(ring)EV.push([+(t-1.4).toFixed(3),'ring',1,id,0]);o.move(id,t,'phonecall');EV.push([+(t+.9).toFixed(3),'talk',1,id,0,+(dur-1.3).toFixed(2)]);S[id].push([+(t+dur).toFixed(3),'idle',X[id],DIR[id]]);return +(t+dur).toFixed(3);};
   // buy a coffee: in through the cafe door (x 117 on the street), out again with a cup, which they then hold and sip while idle. Pass CUPS:C.CUPS.
   o.CUPS={};o.buyCoffee=(id,t,{door=117,inside=2.5}={})=>{const tin=o.enterDoor(id,t,door),tout=o.exitDoor(id,+(tin+inside).toFixed(3),door);o.CUPS[id]=+(tin+inside).toFixed(3);return tout;};
+  // street grate at x in the pavement; steam rises from it at night / in snow (or always with {steam:1}). Pass GRATES:C.GRATES.
+  o.GRATES=[];o.grate=(x,{steam=0}={})=>{o.GRATES.push({x,steam});return o;};
   o.PROPS=[];o.prop=(k,x,y=-2)=>{o.PROPS.push({k,x,y});return o;};   // furniture sits on the back row (y -2) so people walk in front of it
   // walk to a bench seat (seat -11 = left half, +11 = right half) and sit; returns the time seated
   o.sitOn=(id,t,bx,{seat=-11}={})=>{const sx=bx+seat,ts=+(t+Math.abs(X[id]-sx)/40+.5).toFixed(3);o.go(id,t,sx);o.sit(id,ts,sx);return ts;};

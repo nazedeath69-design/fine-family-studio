@@ -2,7 +2,7 @@
 // (the crowd cheers), walks him to the car and puts him in the back; the second officer keeps the crowd back, then the car leaves.
 const {Choreo}=require('./fight_choreo.js');
 const C=Choreo({x:{ins:112,vil:154}});
-C.mood('ins',0,'happy').mood('vil',0,'scared');C.lamps(84,196);C.weather(0,{night:1,rain:1});
+C.mood('ins',0,'happy').mood('vil',0,'scared');C.lamps(84,196);C.weather(0,{night:1,rain:1});C.grate(60);
 C.move('vil',0,'fall');C.fallen('vil',.5);C.idle('ins',0);
 const to=C.police(.8,330,205,{dir:-1});                              // door opens at `to`
 const door=C.copDoor();
@@ -19,6 +19,6 @@ const tl=C.perpWalk('cop','vil',+(tc+.4).toFixed(2));
 C.go('co2',+(tl-1.5).toFixed(2),door);C.hide('co2',+(tl+1.6).toFixed(2)).hide('cop',+(tl+.9).toFixed(2));
 const tg=+(tl+2.4).toFixed(2),te=C.copLeave(tg,-120);
 C.crowd(['stu','tou','che'],tg,te+.4);C.move('ins',+(tg+.2).toFixed(2),'victory');
-module.exports={TITLE:'NIGHT ARREST',SUB:null,WINNER:'INSPECTOR FINE',SLOW:null,start:{ins:112,vil:154},S:C.S,MOOD:C.MOOD,EV:C.EV,EXTRA:C.EXTRA,COP:C.COP,HIDE:C.HIDE,WEATHER:C.WEATHER,LAMPS:C.LAMPS,
+module.exports={TITLE:'NIGHT ARREST',SUB:null,WINNER:'INSPECTOR FINE',SLOW:null,start:{ins:112,vil:154},S:C.S,MOOD:C.MOOD,EV:C.EV,EXTRA:C.EXTRA,COP:C.COP,HIDE:C.HIDE,WEATHER:C.WEATHER,LAMPS:C.LAMPS,GRATES:C.GRATES,
  CAM:[[0,'wide',{x:120}]],PROPS:[],FRAMES:Math.round((te+.8)*30)};
 console.error('cuffed',tc,'load',tl,'end',te);
