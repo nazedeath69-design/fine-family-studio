@@ -76,7 +76,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] heat haze / bright summer light preset
 - [x] neon sign flicker at night
 - [x] idle breathing and blink variety per character
-- [ ] low-angle hero shot on a reveal (steady, no tilt)
+- [x] low-angle hero shot on a reveal (steady, no tilt)
 - [x] dog-walker NPC with a small dog
 - cycle 24: footfall splashes on wet ground (ripple + droplets, front layer), dust on dry runs; backlog batch 2 added
 - cycle 25: wind gusts with tumbling newspaper and skittering leaves (C.gust), gust.wav from earshot
@@ -96,3 +96,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 38: post a letter (move, envelope prop, slot slide, mail.wav)
 - cycle 39: dog walker NPC (dog, leash, wag, sniff, bark); fix crash for characters without rows
 - cycle 40: summer preset (sun glow, road heat shimmer, warm grade)
+- cycle 41: low-angle reveal camera type 'low'

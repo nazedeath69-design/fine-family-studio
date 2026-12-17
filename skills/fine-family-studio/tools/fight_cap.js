@@ -81,13 +81,14 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
   else if(ty==='push'){/* slow push-in (staged scenes): from z0 to z1 over d s (min 3 s, smoothstep), centred on o.who or o.x; continuous, no cut */const tt=CAM[i][0],d=Math.max(3,o.d||5),q=Math.min(1,Math.max(0,(t-tt)/d)),e2=q*q*(3-2*q);z=(o.z0||1)+((o.z1||1.6)-(o.z0||1))*e2;const px=W?W.x:(o.x!=null?o.x:mx),x0=o.from!=null?o.from:px;x=x0+(px-x0)*e2;y=GY+8-67.5/z;}
   else if(ty==='face'){z=o.z||4.2;x=W.x+W.dir*3;y=GY+W.y-(W.S.s>1.05?45:43);}
   else if(ty==='floor'){z=2.2;x=W.x;y=GY+3-67.5/z;}
+  else if(ty==='low'){/* low-angle reveal: ground pinned to the frame bottom (feet always in), zoom eases from z0 (legs) to z1 (whole figure towering, low horizon); steady, no tilt */const tt=CAM[i][0],d=Math.max(2.5,o.d||3.5),q=Math.min(1,Math.max(0,(t-tt)/d)),e2=q*q*(3-2*q);z=(o.z0||3)+((o.z1||1.8)-(o.z0||3))*e2;x=(W?W.x:(o.x!=null?o.x:mx))+(o.lead||0);y=GY+3-67.5/z;}
   else if(ty==='hero'){z=1.55;x=W.x;y=GY+4-67.5/z;}   // room above for the victory jump
   let rot=o.tilt||0;
   window.CAMTY=ty;window.CAMWHO=W;
   if(i!==camI){camI=i;if(!o.ease&&!_ez)Object.assign(CB,{x,y,z,rot});}
   if(dt>0){const f=o.ease?.07:.25;CB.x+=(x-CB.x)*f;CB.y+=(y-CB.y)*f;CB.z+=(z-CB.z)*f;CB.rot+=(rot-CB.rot)*f;}   // frozen re-renders (dt 0) keep the base still
   // punch-in is applied on top of the base shot every frame, never accumulated into it
-  cam.x=CB.x;cam.y=CB.y;cam.z=CB.z;cam.rot=CB.rot;cam.vig=ty==='face'?.6:.25;
+  cam.x=CB.x;cam.y=CB.y;cam.z=CB.z;cam.rot=CB.rot;cam.vig=ty==='face'?.6:ty==='low'?.45:.25;
   if(PUNCH){const k=PUNCH.k;cam.z=CB.z*(1+PUNCH.a*k);cam.x+=(PUNCH.x-cam.x)*.6*k;cam.y+=(PUNCH.y-cam.y)*.6*k;}
   const hw=120/cam.z,hh=67.5/cam.z;cam.x=Math.max(hw,Math.min(240-hw,cam.x));cam.y=Math.max(hh,Math.min(135-hh,cam.y));};
  /* knock-overs: a trash can or plant pot within reach of someone being knocked back or falling tips/smashes; EV knock [t,'knock',side,who,x] forces one */
