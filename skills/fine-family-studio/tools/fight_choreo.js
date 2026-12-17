@@ -64,7 +64,19 @@ C.strike(17.2,'ins','spinkick',{spd:1.0,g:3,launch:true});C.mood('vil',17.78,'sa
 C.fallen('vil',18.3);C.mood('ins',18.6,'happy');
 C.move('ins',19.3,'victory');C.move('ins',20.9,'victory');C.move('vil',21.0,'getup');C.mood('vil',21.6,'scared');
 C.go('vil',22.4,320,1);C.move('ins',22.6,'victory');C.idle('ins',24.2);
+// camera shot list [t, type, opts]: wide | two | track (z, lead toward the pressure, tilt) | face (cut-in on `who`) | floor (ground-level on `who`) | hero (low framing on `who`)
+// a new shot is a cut; `ease:true` glides into it instead. Medium/heavy hits and clashes also punch in on the contact point during the hit-stop.
+C.CAM=[[0,'wide'],[.55,'two'],[1.25,'track',{z:1.6,lead:8}],
+  [4.0,'track',{z:1.7,lead:-10,tilt:.05}],                 // Tock's comeback: tilt toward his power
+  [6.45,'track',{z:2.0,lead:8}],                           // Fine's flurry, tight
+  [8.15,'face',{who:'vil'}],[8.55,'two',{z:1.5}],[8.9,'wide',{z:1.1}],[9.35,'floor',{who:'ins'}],   // cut-in, hero hit 1, launch, Fine on the floor
+  [10.9,'track',{z:1.6,lead:-6}],[13.0,'two',{z:1.7}],
+  [13.65,'two',{z:1.7}],[13.93,'face',{who:'ins'}],[14.13,'track',{z:1.8,lead:8}],   // cut-in after the dash lands, during the wind-up
+                                         // cut-in, hero hit 2
+  [15.5,'track',{z:2.0,lead:8,tilt:-.04}],                 // the rush: tilt toward Fine
+  [17.2,'face',{who:'ins',z:2.6,ease:true}],[17.76,'two',{z:1.6}],[17.95,'wide',{z:1.1}],[18.4,'floor',{who:'vil'}],  // slow-mo push-in, finisher, launch, Tock down
+  [19.2,'hero',{who:'ins'}],[24.0,'wide',{ease:true}]];
 // every fighter needs a row at t=0 and rows in time order
 ['ins','vil'].forEach(id=>C.S[id].sort((a,b)=>a[0]-b[0]));
 C.EV.sort((a,b)=>a[0]-b[0]);
-module.exports={start:{ins:62,vil:198},S:C.S,MOOD:C.MOOD,EV:C.EV,SLOW:C.SLOW};
+module.exports={start:{ins:62,vil:198},S:C.S,MOOD:C.MOOD,EV:C.EV,SLOW:C.SLOW,CAM:C.CAM};

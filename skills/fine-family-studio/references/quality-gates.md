@@ -32,4 +32,5 @@ Camera audit (run before delivering; the page enforces it, verify anyway)
 - [ ] Spin moves face the right way for fighters facing left as well as right.
 - [ ] Fast pace: no idle stretch over about 1 s outside knockdowns; flurries break the guard; the momentum reverses at least twice.
 - [ ] Afterimages sit behind the dashing fighter (never tint the fighter himself); launched fighters land inside the frame.
+- [ ] Fight camera: cut-ins keep the face in frame (not during a dash); punch-ins return to the base shot; launches and the victory jump stay fully in frame.
 

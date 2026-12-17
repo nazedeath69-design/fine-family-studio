@@ -33,7 +33,24 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
  // silhouette of a fighter's current sprite in one colour (white flash, black impact frame, afterimage)
  window.SIL=function(c,q,col,al){const im=q.img;if(!im)return;const tc=document.createElement('canvas');tc.width=im.w;tc.height=im.h;const tx=tc.getContext('2d');tx.drawImage(spr(im),0,0);if(col){tx.globalCompositeOperation='source-in';tx.fillStyle=col;tx.fillRect(0,0,im.w,im.h);}
   const [ox,oy]=W2O(q.x,GY+q.y);c.save();c.translate(Math.round(ox),Math.round(oy));c.scale(cam.z*4*(q.dir<0?-1:1),cam.z*4);c.globalAlpha=al;c.drawImage(tc,-im.ox,-im.oy);c.restore();};
- window.STEP=function(){const t=T-MT0,r=SLOW&&t>=SLOW[0]&&t<SLOW[1]?SLOW[2]:1;window.__now+=r/30;window.__cb&&window.__cb();
+ // ---- camera: shot list over the engine camera (crisp pixel renders, no scaling) ----
+ const CAM=CH.CAM||[[0,'wide']];let camI=-1;window.PUNCH=null;const CB={x:120,y:67.5,z:1,rot:0};window.CAMTY='wide';window.CAMWHO=null;
+ const _cu=camUpdate;window.camUpdate=function(dt){_cu(dt);const t=T-MT0;let i=0;CAM.forEach((q,j)=>{if(q[0]<=t)i=j;});const [,ty,o0]=CAM[i],o=o0||{};
+  const A=ents[0],B=ents[1],mx=(A.x+B.x)/2,W=o.who?ents.find(q=>q.id===o.who):null;let x=mx+(o.lead||0),z=1,y;
+  if(ty==='wide'){z=o.z||1;y=GY+12-67.5/z;}
+  else if(ty==='two'||ty==='track'){z=o.z||1.6;y=GY+8-67.5/z;}
+  else if(ty==='face'){z=o.z||4.2;x=W.x+W.dir*3;y=GY+W.y-(W.S.s>1.05?45:43);}
+  else if(ty==='floor'){z=2.2;x=W.x;y=GY+3-67.5/z;}
+  else if(ty==='hero'){z=1.55;x=W.x;y=GY+4-67.5/z;}   // room above for the victory jump
+  let rot=o.tilt||0;
+  window.CAMTY=ty;window.CAMWHO=W;
+  if(i!==camI){camI=i;if(!o.ease)Object.assign(CB,{x,y,z,rot});}
+  if(dt>0){const f=o.ease?.07:.25;CB.x+=(x-CB.x)*f;CB.y+=(y-CB.y)*f;CB.z+=(z-CB.z)*f;CB.rot+=(rot-CB.rot)*f;}   // frozen re-renders (dt 0) keep the base still
+  // punch-in is applied on top of the base shot every frame, never accumulated into it
+  cam.x=CB.x;cam.y=CB.y;cam.z=CB.z;cam.rot=CB.rot;cam.vig=ty==='face'?.6:.25;
+  if(PUNCH){const k=PUNCH.k;cam.z=CB.z*(1+PUNCH.a*k);cam.x+=(PUNCH.x-cam.x)*.6*k;cam.y+=(PUNCH.y-cam.y)*.6*k;}
+  const hw=120/cam.z,hh=67.5/cam.z;cam.x=Math.max(hw,Math.min(240-hw,cam.x));cam.y=Math.max(hh,Math.min(135-hh,cam.y));};
+ window.STEP=function(){if(PUNCH&&!PUNCH.hold){PUNCH.k*=.6;if(PUNCH.k<.02)PUNCH=null;}const t=T-MT0,r=SLOW&&t>=SLOW[0]&&t<SLOW[1]?SLOW[2]:1;window.__now+=r/30;window.__cb&&window.__cb();
   ents.forEach(e=>{e.hist=e.hist||[];if(e.dashing&&e.img)e.hist.push({img:e.img,x:e.x,y:e.y,dir:e.dir});else e.hist.shift();if(e.hist.length>4)e.hist.shift();});return T-MT0;};
  window.MT0=T;window.OUT=document.createElement('canvas');OUT.width=960;OUT.height=540;
  window.FX=[];window.W2O=(wx,wy)=>[((wx-cam.x)*cam.z+120)*4,((wy-cam.y)*cam.z+67.5)*4];
@@ -48,6 +65,7 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
    if(f.k==='hit'&&f.g>2&&d<.25){const rr=8+d*150;c.strokeStyle='rgba(255,250,230,'+(1-d/.25)+')';c.lineWidth=3;c.beginPath();c.arc(x,y,rr,0,6.283);c.stroke();}
    if(f.k==='hit'&&f.g>=2&&d<.6){for(let i=0;i<(f.g>2?7:4);i++){const vx=f.dir*(90+i*37%80),vy=-120+i*53%90,px=x+vx*d*2.2,py=y+(vy*d+260*d*d)*2.2;c.fillStyle=i%2?'rgba(200,235,255,'+(1-d/.6)+')':'rgba(255,255,255,'+(1-d/.6)+')';c.fillRect(Math.round(px),Math.round(py),6,6);}}
    if(f.k==='hit'&&d>.02&&d<.45){const rc=ents.find(q=>q.id===f.rid);if(rc){const [fx,fy]=W2O(rc.x-f.dir*6,GY+rc.y);c.fillStyle='rgba(225,215,195,'+(.6*(1-d/.45))+')';for(let i=0;i<4;i++)c.fillRect(Math.round(fx-f.dir*(i*14+d*50)),Math.round(fy-6-i*3-d*25),8,8);}}});
+  if(CAMTY==='face'&&CAMWHO&&fz<0){c.fillStyle='rgba(12,10,28,.62)';c.fillRect(0,0,960,540);SIL(c,CAMWHO,null,1);}
   // weight: white silhouette on whoever is hit (both on a clash)
   if(fz>=0&&who&&fz<(fg>2?3:2))ents.filter(q=>who==='both'||q.id===who).forEach(q=>SIL(c,q,'#fff',fz===0?.85:.5));
   // impact-frame sequence on hero hits: invert, black silhouettes on white, invert, flash
@@ -78,5 +96,6 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
   let fr=0;const fired=await p.evaluate(({st})=>{const o=[];EV.forEach((e,j)=>{if(!e.done&&(ADJ.__t[j]!=null?ADJ.__t[j]:e[0])<=st){e.done=1;const atk=ents.find(q=>q.id===e[3]),rcv=ents.find(q=>q.id!==e[3]);const m=ADJ.__fx[j];const x=m?m[0]:(e[1]==='fall'?rcv.x:rcv.x-atk.dir*7),y=m?m[1]:GY+rcv.y+e[4];FX.push({k:e[1],g:e[2],t:st,x:x,y:y,dir:atk.dir,rid:rcv.id});o.push(e.slice(0,4).concat([rcv.id]));}});
     ATK.forEach(a=>{if(!a.done&&a[0]<=st){a.done=1;o.push([a[0],'swish',a[1],a[2]]);}});return o;},{st});
   let fg=0,fw=null;fired.forEach(e=>{const z=FZ(e);if(z>fr){fr=z;fg=e[1]==='hit'?e[2]:0;fw=e[1]==='clash'?'both':e[4];}log.push({t:out/30,k:e[1],g:e[2],who:e[3],fz:z/30});});
-  for(let r=0;r<=fr&&out<900;r++){const img=await p.evaluate(([r,fr,fg,fw])=>drawOv(fr?r:-1,fg,fw),[r,fr,fg,fw]);fs.writeFileSync(`${DIR}/f${String(out).padStart(5,'0')}.jpg`,Buffer.from(img,'base64'));out++;}}
+  const pa=fg>2?.45:(fg===2||fw==='both')?.25:0,pt=fired.find(e=>e[1]==='hit'||e[1]==='clash');
+  for(let r=0;r<=fr&&out<900;r++){const img=await p.evaluate(([r,fr,fg,fw,pa])=>{if(pa&&r>0){const f=FX[FX.length-1];PUNCH={x:f.x,y:f.y,a:pa,k:Math.min(1,r/2),hold:r<fr};window.__cb();}else if(PUNCH&&r===fr)PUNCH.hold=false;return drawOv(fr?r:-1,fg,fw);},[r,fr,fg,fw,pa]);fs.writeFileSync(`${DIR}/f${String(out).padStart(5,'0')}.jpg`,Buffer.from(img,'base64'));out++;}}
  const fin=await p.evaluate(()=>CON.map(c=>c.who[0]+c.ri+':'+(c.gap+2).toFixed(1)));console.log('final render, px off target per strike:',fin.join(' '));fs.writeFileSync('fight_events.json',JSON.stringify({frames:out,log,adj:ADJ}));console.log('frames',out,'dur',(out/30).toFixed(2));await b.close();})();

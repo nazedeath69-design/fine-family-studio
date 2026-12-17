@@ -127,3 +127,8 @@ Next: hat and hood lag on jumps, scarf and tie flutter, sleeves bunching at the 
 - Contact solver cap raised to 40 px (flurry knockback pushes a target 30+ px). Result: 24 strikes, all within 2.4 px on the final render.
 - Audio: 160 bpm bed, clash layer, reversed-whoosh riser through the slow-mo.
 
+## Cycle: fight camera (director approved angle changes in fights)
+- Research (web): impact frames as high-contrast silhouettes and angle changes for kinetic punch (Ufotable / MAPPA write-ups); super-move cut-ins and finish zoom gated to critical moments (fighting games); tracking shots that follow strikes, low/high angles for power shifts, floor-level shots for knockdowns (live-action fight coverage).
+- Built: camUpdate override driven by the `CAM` shot list (wide, two, track, face, floor, hero), a dimmed-background cut-in, and a punch-in during hit-stop that re-renders frozen frames at dt=0, so every frame stays pixel-crisp.
+- Bugs found and fixed: the punch-in compounded into an extreme close-up (now applied on top of a separate base camera); a cut-in timed during a dash lost the face; the victory framing clipped the hat.
+

@@ -452,6 +452,19 @@ Tools: `tools/fight_cap.js` (choreography, contact solver, hit weight, capture) 
 - Slow-motion ramp: about 0.5 s of sim time at 0.3× right before the finisher's contact, under a reversed whoosh with the music dropped out, then snap to full speed on the impact frames. Once per fight.
 - Write fights as exchanges in `tools/fight_choreo.js` (`strike`, `clash`, `dash`, `go`); contact times and defender reactions are generated from each move's hit key and speed.
 
+**Fight camera** (director-approved exception to "Camera discipline", fights only; references: Ufotable/MAPPA fight breakdowns, fighting-game super cut-ins and Smash Bros' finish zoom, live-action fight coverage such as John Wick's tracking shots and floor-level knockdown shots)
+- Write a shot list `CAM` in `tools/fight_choreo.js`: `[t, type, opts]`. A new shot is a hard cut; `ease:true` glides into it.
+- Shot types:
+  - `wide`: the establishing shot and launches, so the whole flight reads.
+  - `two` / `track`: a medium two-shot that follows the midpoint and leads 6 to 10 px toward whoever is pushing; most exchanges live here.
+  - `face`: a cut-in close-up (zoom about 4) on the attacker for 0.2 to 0.4 s, during the wind-up of a hero hit. Everything except the attacker dims. Never during a dash: the face slides out of frame.
+  - `floor`: ground-level framing on whoever goes down.
+  - `hero`: low framing on the winner, with room above for the victory jump.
+- Punch-in: on medium hits and clashes the camera zooms 25% (heavy hits 45%) toward the contact point during the hit-stop, then relaxes. The punch sits on top of the base shot; never accumulate it.
+- Tilt (Dutch) up to 0.05 rad, only to mark a power shift; return to level on the next cut.
+- Rules that stay: no shake, no handheld, no whip pan. Feet are visible in `wide`, `two`, `track` and `floor`. Cut on an action or an impact, never in the middle of a strike.
+- Budget for a 30 s fight: about 15 to 20 shots, at most 3 cut-ins, one slow push-in (during the slow-mo).
+
 **Impact audio** (real recordings first: Freesound/Openverse CC0 body hits, whoosh, body fall)
 - A whoosh at each attack's startup, pitched lower for slower, heavier moves.
 - The body hit is pitched down by grade, with a low second layer and a sub-bass thump (110 to 38 Hz). Medium and heavy hits add a boom; falls get a body-fall sound.
