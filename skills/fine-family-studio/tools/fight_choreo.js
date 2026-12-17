@@ -4,7 +4,7 @@
 //   S[id]: rows [t,'m',move,x,dir,spd] | [t,'go',x,dir,run] | [t,'dash',x,dir] | [t,'guard',x,dir] | [t,'idle',x,dir]
 //   EV:    [t, hit|block|whiff|clash|fall, grade 1-3, attacker, height, 'launch'?]
 //   SLOW:  [t0, t1, rate] slow-motion ramp in sim time
-const D={pickclue:1.6,hug:2.2,tiphat:1.1,punch:.55,cross:.6,uppercut:.7,haymaker:.75,kick:.75,highkick:.85,spinkick:1.0,swing:.8,block:.8,dodge:.9,hurt:.9,fall:1.2,getup:1.3,crouch:1.0,victory:1.5,dive:1.2,roll:.8,tackle:.9,flykick:1.0,sweep:.8,knee:.6,elbow:.55,headbutt:.7,backflip:1.0,slide:1.0,grab:1.2,thrown:1.2,tacklefall:1.4,tackled:1.0,wallkick:1.2,
+const D={phonecall:1.0,pickclue:1.6,hug:2.2,tiphat:1.1,punch:.55,cross:.6,uppercut:.7,haymaker:.75,kick:.75,highkick:.85,spinkick:1.0,swing:.8,block:.8,dodge:.9,hurt:.9,fall:1.2,getup:1.3,crouch:1.0,victory:1.5,dive:1.2,roll:.8,tackle:.9,flykick:1.0,sweep:.8,knee:.6,elbow:.55,headbutt:.7,backflip:1.0,slide:1.0,grab:1.2,thrown:1.2,tacklefall:1.4,tackled:1.0,wallkick:1.2,
   takeoff:1.0,hover:1.0,flydash:1.0,land:1.0,laser:1.4,blast:1.3,powerup:1.6,teleport:.8,blinkbehind:.8,shield:1.4,groundpound:1.2,
   telekinesis:2.0,firebreath:1.6,icebreath:1.6,clones:1.6,beam:2.4,beamwin:2.4,beamlose:2.4,tklift:2.4,levitated:2.4,strugglewin:3.6,strugglelose:3.6,hotfoot:1.2,extinguish:2.0,slip:1.4,hoseup:1.2,hosespray:3.0,liftcarry:1.4,liftedup:1.4,carrywalk:3.0,carried:3.0,ladderpick:.8,laddercarry:1.8,ladderraise:.6,ladderup:3.0,ladderlook:1.6,ladderdown:2.4,stretcherlift:1.2,pushwalk:1.6,ongurney:1.2,gurneyroll:8.0,cuffed:.8,cuffwalk:8.0,cuff:1.0,cheer:1.0,clap:.6,micask:1.6,michold:2.0,tvcam:1.0,interview:3.0,wave:1.2,handshake:1.4,highfive:.9,point:1.0,nod:.8,shrug:1.2};
 // where a move leaves the body (px along facing) and whether it ends facing the other way; the next row starts there
@@ -40,6 +40,8 @@ function Choreo(start){
    const tm=+(t+Math.abs(120-x0)/v).toFixed(2),te=+(t+Math.abs(x1-x0)/v).toFixed(2);EV.push([+(tm-.6).toFixed(2),'bell',1,id,0]);o.hide(id,te);return te;};
   // balloon seller holding n balloons; escape(t,i) lets balloon i float away (a small 'oh!' look up from the holder). Pass BALLOONS:C.BALLOONS.
   o.BALLOONS=[];o.balloons=(id,n=5)=>{o.BALLOONS.push({id,n,esc:[]});return o;};o.balloonEscape=(id,t,i=0)=>{const b=o.BALLOONS.find(q=>q.id===id);if(b)b.esc.push({t,i});o.look(t+.2,X[id]);EV.push([t,'balloon',0,id,0]);return o;};
+  // phone call: (optional ring first) the phone comes up to the ear and id talks for dur seconds (blips), then hangs up (idle). Returns end time.
+  o.phone=(id,t,dur=4,{ring=true}={})=>{if(ring)EV.push([+(t-1.4).toFixed(3),'ring',1,id,0]);o.move(id,t,'phonecall');EV.push([+(t+.9).toFixed(3),'talk',1,id,0,+(dur-1.3).toFixed(2)]);S[id].push([+(t+dur).toFixed(3),'idle',X[id],DIR[id]]);return +(t+dur).toFixed(3);};
   o.PROPS=[];o.prop=(k,x,y=-2)=>{o.PROPS.push({k,x,y});return o;};   // furniture sits on the back row (y -2) so people walk in front of it
   // walk to a bench seat (seat -11 = left half, +11 = right half) and sit; returns the time seated
   o.sitOn=(id,t,bx,{seat=-11}={})=>{const sx=bx+seat,ts=+(t+Math.abs(X[id]-sx)/40+.5).toFixed(3);o.go(id,t,sx);o.sit(id,ts,sx);return ts;};

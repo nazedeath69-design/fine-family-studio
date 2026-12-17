@@ -5,7 +5,7 @@ SR=48000
 def load(f):
     r=subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
     a=np.frombuffer(r,np.float32).copy();return a/(np.abs(a).max()+1e-9)
-S={k:load(f) for k,f in {k:os.path.join(SFX,f) for k,f in dict(wh='whoosh.mp3',b1='bodyhit1.mp3',b2='bodyhit2.mp3',fall='bodyfall.mp3',boom='boom.mp3',zap='zap.wav',charge='charge.wav',tp='teleport.mp3',fire='fire.wav',ice='ice.wav',water='water.wav',steam='steam.wav',alarm='alarm.wav',rain='rain.wav',siren='siren.wav',burst='burst.wav',door='door.wav',clank='clank.wav',cuffs='cuffs.wav',cheer='cheer.wav',popper='popper.wav',thunder='thunder.wav',highfive='highfive.wav',smash='smash.wav',skid='skid.wav',gust='gust.wav',bell='bell.wav').items()}.items()}
+S={k:load(f) for k,f in {k:os.path.join(SFX,f) for k,f in dict(wh='whoosh.mp3',b1='bodyhit1.mp3',b2='bodyhit2.mp3',fall='bodyfall.mp3',boom='boom.mp3',zap='zap.wav',charge='charge.wav',tp='teleport.mp3',fire='fire.wav',ice='ice.wav',water='water.wav',steam='steam.wav',alarm='alarm.wav',rain='rain.wav',siren='siren.wav',burst='burst.wav',door='door.wav',clank='clank.wav',cuffs='cuffs.wav',cheer='cheer.wav',popper='popper.wav',thunder='thunder.wav',highfive='highfive.wav',smash='smash.wav',skid='skid.wav',gust='gust.wav',bell='bell.wav',ring='ring.wav').items()}.items()}
 ev=json.load(open('fight_events.json'));N=int(ev['frames']/30*SR)+SR;mix=np.zeros(N,np.float32)
 def put(a,t,g,rate=1.0,cut=None):
     if rate!=1.0:a=np.interp(np.arange(0,len(a),rate),np.arange(len(a)),a).astype(np.float32)
@@ -60,6 +60,7 @@ for e in ev['log']:
             tb=t+k/5.5+(.04 if k%3==1 else 0);n=int(.07*SR);x=np.arange(n)/SR;fq=f0*(1+.12*((k*7)%5-2)/2);put((np.sign(np.sin(2*np.pi*fq*x))*.5+np.sin(2*np.pi*fq*2*x)*.3)*np.exp(-x*25)*.35,tb,.5)
     elif kd=='door':put(S['door'],t-.6,.5)           # ambulance side door (peak at .68 s)
     elif kd=='pat':[put(S['highfive'],t+k*.44,.12) for k in (0,1)]   # two soft back pats in a hug
+    elif kd=='ring':put(S['ring'],t,.3)             # phone ringing before a call
     elif kd=='bell':put(S['bell'][:int(1.2*SR)],t,.35)   # bicycle bell (first ring)
     elif kd=='gust':put(S['gust'],t-.3,.5)          # wind gust (paper tumbles)
     elif kd=='skid':put(S['skid'],t,.22)          # vehicle braking (page pushes it when the skid starts)
