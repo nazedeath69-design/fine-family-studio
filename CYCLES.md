@@ -102,7 +102,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 ## Backlog batch 3 (added at cycle 42)
 - [x] umbrella open/close interaction when rain starts/stops (already in fight_cap: bystanders open ~.4-.9 s after rain starts)
 - [x] shop awning drip line in rain (drops falling from awning edges)
-- [ ] street vendor cart (ice cream in summer) with a queue
+- [x] street vendor cart (ice cream in summer) with a queue
 - [x] kids chasing a rolling ball (the ball prop rolls, kid runs after it)
 - [x] door bell jingle + shopkeeper wave when someone enters a shop (bell only; interior not drawn)
 - [x] shadows: soft contact shadows lengthen and lean with time of day (dawn/dusk)
@@ -128,3 +128,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 53: banana-peel slip comic beat (C.slipPeel)
 - cycle 54: kid chases a rolling ball (C.chaseBall), bounce.wav
 - cycle 55: over-the-shoulder conversation camera type 'ots'
+- cycle 56: ice cream cart with a served queue and cones
