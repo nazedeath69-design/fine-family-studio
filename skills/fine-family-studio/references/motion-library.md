@@ -141,3 +141,8 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - Fire alarm: every sprinkler gets a red bell box 18 px to its right (`ax` to move it); from .5 s before the spray to its end the clapper shakes and a red strobe flashes. `C.sprinkler(t,x,d,{alarm:false})` for a silent one. Sound `alarm` (looped for the run).
 - Wet footprints: after leaving a puddle a fighter leaves 8 prints (one per 4 px walked, alternating feet, fading out), drawn 2 px in front of the feet line so props and shoes don't hide them; they dry over 12 s.
 - Heat shimmer: the air above burning props (and above a burning fighter's head) wobbles by 1 px row offsets, pixel-exact.
+
+### Firefighters, fire hydrant, rain
+- Firefighters: NPCs `fir` and `fi2` in SPECS (red helmet, tan turnout coat, belt). Extra people in a fight: `C.add(id,x,dir)` (start off-screen, then `go`), export `EXTRA:C.EXTRA`; fight_cap drives them like the fighters (no knockback, no contact solving).
+- Fire hydrant: prop `hydrant` (12x16, red). `hoseup` (1.2 s): crouch at a hydrant within ~70 px and couple the hose (`hosec` key draws the hose from the hydrant's side outlet along the ground to the nozzle). `hosespray` (3 s, speed-scaled): braced stance, long arcing stream ~115 px (`hose` key) that puts out props and fighters and leaves a puddle 80-125 px ahead. `C.hoseUp(id,t)`, `C.hose(id,t,d,{hit:['vil']})` (hit: the soaked fighter sputters).
+- Rain: `C.rain(t0,t1)` and export `RAIN:C.RAIN` switch the page's rain on and off: fires go out in ~2.5 s (steam), burning fighters in ~1 s, nothing catches or spreads while it rains, puddles slowly form. Sounds `hose` (the spray, lower and looped) and `rain` (ambience loop).

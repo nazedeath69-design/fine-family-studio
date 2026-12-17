@@ -1660,6 +1660,32 @@
    "traits": "30x62 framed door; door and dooropen states",
    "status": "built",
    "where": "page regI door, dooropen"
+  },
+  {
+   "id": "firefighter",
+   "name": "Firefighters (2 NPCs)",
+   "category": "character",
+   "tags": [
+    "npc",
+    "fire",
+    "rescue"
+   ],
+   "traits": "red helmet, tan turnout coat; SPECS fir and fi2; hoseup/hosespray moves",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html SPECS"
+  },
+  {
+   "id": "hydrant",
+   "name": "Fire hydrant",
+   "category": "daily",
+   "tags": [
+    "street",
+    "fire",
+    "water"
+   ],
+   "traits": "12x16 red prop; feeds the firefighters' hose",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html regI hydrant"
   }
  ]
 }

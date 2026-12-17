@@ -186,3 +186,9 @@ Next: hat and hood lag on jumps, scarf and tie flutter, sleeves bunching at the 
 - Fixes found while testing: footprints were time-limited, so none appeared after a slip and get-up (now counted by steps); they sat on the feet line, hidden by props and shoes (moved 2 px forward); the capture log now carries an event's tag value (alarm length).
 - Demo fight_alarm_demo.mp4 (14 s): the fire demo with the alarm ringing before the sprinkler, prints from the puddle and shimmer over the burning props.
 - Next ideas: firefighters NPC arriving, a hydrant, rain putting fires out.
+
+## Cycle: firefighters, hydrant, rain
+- Two firefighter NPCs, hydrant prop with hose coupling and a long stream, rain that fights fire; fight_cap can now drive extra characters (EXTRA) and timed rain (RAIN). rain.wav from earshot (rain/street, seamless loop).
+- Fixes found while testing: the stream reached Fine (shortened to ~115 px), the hydrant hid behind the second firefighter (moved in front).
+- Demo fight_firefighters_demo.mp4 (13 s): breath lights crate and parcel, firefighters run in, couple the hose and blast it out (Tock soaked), rain starts and puts Fine's flames out.
+- Next ideas: a fire truck with flashing lights, firefighters carrying someone out, a burst hydrant geyser.

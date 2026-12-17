@@ -17,6 +17,7 @@
 | Chef | character/npc | built | food, endomorph | Round, strong (fat .75, mus .45, s .96). |
 | Clerk | character/npc | built | office, ectomorph | Thin (th .3). |
 | Dot | character/main | built | friend, ecto-meso | Hooded, light V-taper (vt .6). Dark skin, amber eyes. Loyal, witty. |
+| Firefighters (2 NPCs) | character | built | npc, fire, rescue | red helmet, tan turnout coat; SPECS fir and fi2; hoseup/hosespray moves |
 | Gramps Otto | character/main | built | family, elder, ectomorph | Thin, slightly short (th .35, s .95). White hair and mustache, flat cap. Wise, gravelly. |
 | Guard | character/npc | built | security, mesomorph | Tall, V-taper (vt .6, s 1.07). |
 | Inspector Fine | character/main | built | hero, mesomorph, sleeper-build, detective | Black bowler hat, red bow tie, monocle. Hidden lean muscular build under clothes, tall (s 1.05). Calm, precise, quietly strong. |
@@ -28,6 +29,12 @@
 | Student | character/npc | built | school, ectomorph | Slim (th .15). |
 | Tourist | character/npc | built | comedy, endo-meso | Soft and sturdy (fat .5, mus .35). |
 | Warden Tock | character/villain | built | time, clock, menace, mesomorph | Tall (s 1.14), very strong (mus .9), violet-grey skin, red eyes, dark coat, top hat. Cold, patient, speaks in clock puns. |
+
+## Daily
+
+| Name | Type | Status | Tags | Characteristics |
+|---|---|---|---|---|
+| Fire hydrant | daily | built | street, fire, water | 12x16 red prop; feeds the firefighters' hose |
 
 ## Daily-Item
 

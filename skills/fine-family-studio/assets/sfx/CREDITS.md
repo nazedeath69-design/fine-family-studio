@@ -18,3 +18,4 @@ Not bundled (attribution-licensed or large): bell (CC BY 4.0), clash3 (CC BY 3.0
 - water.wav: generated with earshot (hose/spray), free to use.
 - steam.wav: generated with earshot (water/sizzle), free to use.
 - alarm.wav: built with earshot (recipe: rapid bell strikes), free to use.
+- rain.wav: generated with earshot (rain/street), free to use.

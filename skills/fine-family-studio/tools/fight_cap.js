@@ -8,7 +8,7 @@ const FREEZE={1:3,2:5,3:9},FZ=e=>e[1]==='hit'?FREEZE[e[2]]:e[1]==='block'?2:e[1]
 const SLOWX=CH.SLOW?(CH.SLOW[1]-CH.SLOW[0])*(1/CH.SLOW[2]-1):0;
 const FRAMES=CH.FRAMES||900,DUR=(FRAMES-CH.EV.reduce((a,e)=>a+FZ(e),0))/30-SLOWX;
 async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;window.DUR=DUR_;window.SLOW=CH.SLOW;window.CARD={title:CH.TITLE===undefined?'ROUND 1':CH.TITLE,sub:CH.SUB===undefined?'INSPECTOR FINE  vs  WARDEN TOCK':CH.SUB,win:CH.WINNER===undefined?'INSPECTOR FINE':CH.WINNER};
- mode='line';CIN=null;MOODS.angry=Object.assign({},MOODS.angry,{emote:null});const A=mkE('ins',CH.start.ins,1),V=mkE('vil',CH.start.vil,-1);ents=[A,V];A.mood='angry';V.mood='angry';window.SPRINK=(CH.SPRINK||[]).map(k=>Object.assign({},k));(CH.PROPS||[]).forEach(q=>{const it=spawnItem(q.k,q.x,q.y||0);it.z=0;it.vz=0;});
+ mode='line';CIN=null;MOODS.angry=Object.assign({},MOODS.angry,{emote:null});const A=mkE('ins',CH.start.ins,1),V=mkE('vil',CH.start.vil,-1);ents=[A,V];A.mood='angry';V.mood='angry';window.SPRINK=(CH.SPRINK||[]).map(k=>Object.assign({},k));(CH.EXTRA||[]).forEach(q=>{const e=mkE(q.id,q.x,q.dir);e.mood=q.mood||'neutral';ents.push(e);});window.RAINT=CH.RAIN||null;(CH.PROPS||[]).forEach(q=>{const it=spawnItem(q.k,q.x,q.y||0);it.z=0;it.vz=0;});
  const S=CH.S,MOOD=CH.MOOD;window.EV=CH.EV.map(e=>e.slice());
  window.ATK=[];Object.keys(S).forEach(id=>S[id].forEach(r=>{if(r[1]==='m'&&['punch','cross','uppercut','haymaker','kick','highkick','spinkick','swing','tackle','flykick','sweep','knee','elbow','headbutt','grab','tacklefall','wallkick'].indexOf(r[2])>=0)ATK.push([r[0]+.05,r[2],id]);}));
  const ent=id=>ents.find(e=>e.id===id);
@@ -18,7 +18,7 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
  window.FRONTROW=function(e,wy){const img=e.img,r=Math.round(wy-(GY+e.y)+img.oy);let bx=-1e9;for(let y=r-3;y<=r+3;y++)for(let x=img.w-1;x>=0;x--)if(op(img,x,y)){bx=Math.max(bx,x);break;}if(bx<-1e8){for(let y=0;y<img.h;y++)for(let x=img.w-1;x>=0;x--)if(op(img,x,y)){bx=Math.max(bx,x);break;}}return bx-img.ox;};
  window.MEASURE=function(){const t=T-MT0;CON.forEach(c=>{if(t<c.t0||t>c.t0+c.d||t>c.te)return;const a=ent(c.who),b=ents.find(q=>q!==a);const [re,wy]=FRONT(a);if(re>c.best){const fx=a.x+a.dir*re,edge=b.x+(b.dir===a.dir?-1:1)*a.dir*-1*0;const bf=FRONTROW(b,wy);const bedge=b.x+b.dir*bf;c.best=re;c.tp=t;c.gap=(bedge-fx)*a.dir;c.fx=fx;c.fy=wy;c.dir=a.dir;}});};
  window.MOVEI=function(e){const t=T-window.MT0,L=S[e.id];let r=L[0],ri=0;L.forEach((q,i)=>{if(q[0]<=t){r=q;ri=i;}});e.ri=ri;const ml=MOOD[e.id];for(const q of ml)if(q[0]<=t)e.mood=q[1];
-  const OX=(e.id==='ins'?-3.5:3.5)+(ADJ[e.id+':'+ri]||0);r=r.slice();if(typeof r[2]==='number')r[2]+=OX;else r[3]+=OX;
+  const OX=(e.id==='ins'?-3.5:e.id==='vil'?3.5:0)+(ADJ[e.id+':'+ri]||0);r=r.slice();if(typeof r[2]==='number')r[2]+=OX;else r[3]+=OX;
   e.dashing=r[1]==='dash';let I;if(r[1]==='m'){const d=MOVES[r[2]].d/(r[5]||1);I=moveP({},r[2],Math.min(1,(t-r[0])/d),r[3],r[4]);}
   else if(r[1]==='go'||r[1]==='guard'||r[1]==='dash'){I=moveP({},'punch',0,r[2],r[3]);I.kp=r[1]==='dash'?14:r[1]==='go'?(r[4]?4:6):24;if(r[4]||r[1]==='dash'){I.run=1;delete I.hN;delete I.hF;delete I.hRel;}}
   else{I={x:r[2],dir:r[3],view:'q',nolife:0};}

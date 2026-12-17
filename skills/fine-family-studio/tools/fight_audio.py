@@ -5,7 +5,7 @@ SR=48000
 def load(f):
     r=subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
     a=np.frombuffer(r,np.float32).copy();return a/(np.abs(a).max()+1e-9)
-S={k:load(f) for k,f in {k:os.path.join(SFX,f) for k,f in dict(wh='whoosh.mp3',b1='bodyhit1.mp3',b2='bodyhit2.mp3',fall='bodyfall.mp3',boom='boom.mp3',zap='zap.wav',charge='charge.wav',tp='teleport.mp3',fire='fire.wav',ice='ice.wav',water='water.wav',steam='steam.wav',alarm='alarm.wav').items()}.items()}
+S={k:load(f) for k,f in {k:os.path.join(SFX,f) for k,f in dict(wh='whoosh.mp3',b1='bodyhit1.mp3',b2='bodyhit2.mp3',fall='bodyfall.mp3',boom='boom.mp3',zap='zap.wav',charge='charge.wav',tp='teleport.mp3',fire='fire.wav',ice='ice.wav',water='water.wav',steam='steam.wav',alarm='alarm.wav',rain='rain.wav').items()}.items()}
 ev=json.load(open('fight_events.json'));N=int(ev['frames']/30*SR)+SR;mix=np.zeros(N,np.float32)
 def put(a,t,g,rate=1.0,cut=None):
     if rate!=1.0:a=np.interp(np.arange(0,len(a),rate),np.arange(len(a)),a).astype(np.float32)
@@ -43,6 +43,10 @@ for e in ev['log']:
     elif kd=='water':put(S['water'],t,.6,1.0,1.5)     # extinguisher spray
     elif kd=='alarm':  # fire alarm bell, looped for the sprinkler's run (height field = seconds)
         h=e.get('h');L=float(h) if isinstance(h,(int,float)) else 5.0;a=np.tile(S['alarm'][:int(3.4*SR)],int(L/3.4)+1)[:int(L*SR)].copy();f=int(.3*SR);a[-f:]*=np.linspace(1,0,f);put(a,t,.3)
+    elif kd=='hose' or kd=='rain':   # hose: the spray pitched down and looped for its run; rain: the ambience looped, faded in and out (tag = seconds)
+        h=e.get('h');L=float(h) if isinstance(h,(int,float)) else 3.0;src=S['water'][:int(3.2*SR)] if kd=='hose' else S['rain']
+        if kd=='hose':src=np.interp(np.arange(0,len(src),.8),np.arange(len(src)),src).astype(np.float32)
+        a=np.tile(src,int(L*SR/len(src))+1)[:int(L*SR)].copy();f=min(int(.8*SR),len(a)//3);a[:f]*=np.linspace(0,1,f);a[-f:]*=np.linspace(1,0,f);put(a,t,.75 if kd=='hose' else .9)
     elif kd=='steam':put(S['steam'],t,.6,1.0,1.2)    # fire going out
     elif kd=='beamclash':put(S['boom'],t,.5,.8,1.2);put(S['zap'],t,.4,.8,1.0);duck.append((t,t+e.get('fz',0)+.3))
 # light percussion bed: low kick on beats at 120bpm + hat, ducked under hits
