@@ -39,3 +39,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 2: turn beat - facing flips pass through the front view (~4 frames); regression of all demos started.
 - cycle 3: attention - bystanders face sirens, arrivals, bursts, confetti and clues for 2.5 s; reporter lowers the mic after the interview.
 - cycle 4: startle - bystanders flinch at loud hits, bursts, clashes, slams.
+- cycle 5: regression of all 12 demos + the 30 s fight: 0 errors, strikes within 2.4 px after the eased go; fixed the default fight_cap run (exported Choreo function could not cross into the page).
