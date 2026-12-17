@@ -17,6 +17,7 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
  window.FRONT=function(e){const img=e.img;let bx=-1,by=0;for(let y=0;y<img.h;y++)for(let x=img.w-1;x>bx;x--)if(op(img,x,y)){bx=x;by=y;break;}return [bx-img.ox,GY+e.y-img.oy+by];};
  window.FRONTROW=function(e,wy){const img=e.img,r=Math.round(wy-(GY+e.y)+img.oy);let bx=-1e9;for(let y=r-3;y<=r+3;y++)for(let x=img.w-1;x>=0;x--)if(op(img,x,y)){bx=Math.max(bx,x);break;}if(bx<-1e8){for(let y=0;y<img.h;y++)for(let x=img.w-1;x>=0;x--)if(op(img,x,y)){bx=Math.max(bx,x);break;}}return bx-img.ox;};
  window.MEASURE=function(){const t=T-MT0;CON.forEach(c=>{if(t<c.t0||t>c.t0+c.d||t>c.te)return;const a=ent(c.who),b=ents.find(q=>q!==a);const [re,wy]=FRONT(a);if(re>c.best){const fx=a.x+a.dir*re,edge=b.x+(b.dir===a.dir?-1:1)*a.dir*-1*0;const bf=FRONTROW(b,wy);const bedge=b.x+b.dir*bf;c.best=re;c.tp=t;c.gap=(bedge-fx)*a.dir;c.fx=fx;c.fy=wy;c.dir=a.dir;}});};
+ window.STARTLE=function(t,e){let st=null;EV.forEach(q=>{const loud=q[1]==='burst'||q[1]==='beamclash'||q[1]==='clash'||q[1]==='pop'||(q[1]==='hit'&&q[2]>=3)||(q[1]==='fall'&&q[5]==='slam');if(loud&&q[0]<=t&&t<q[0]+.55)st=t-q[0];});return st;};
  window.LOOKAT=function(t,t0){let lk=null;EV.forEach(q=>{if(q[1]==='look'&&q[0]<=t&&t<q[0]+2.5&&q[0]>=t0-2.5)lk=q[4];});return lk;};
  window.MOVEI=function(e){const t=T-window.MT0,L=S[e.id];let r=L[0],ri=0;L.forEach((q,i)=>{if(q[0]<=t){r=q;ri=i;}});e.ri=ri;const ml=MOOD[e.id];for(const q of ml)if(q[0]<=t)e.mood=q[1];
   const OX=(e.id==='ins'?-3.5:e.id==='vil'?3.5:0)+(ADJ[e.id+':'+ri]||0);r=r.slice();if(typeof r[2]==='number')r[2]+=OX;else r[3]+=OX;
@@ -27,7 +28,9 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
      dur=Math.max(.2,Math.min(dist/vn+.3,nx-r[0]-.05)),q=Math.min(1,Math.max(0,(t-r[0])/dur)),ez=q*q*(3-2*q);I.x=x0+(r[2]-x0)*ez;I.kp=60;if(q>=1){const lk=LOOKAT(t,r[0]);if(lk!=null&&Math.abs(lk-e.x)>6)I.dir=lk>e.x?1:-1;}}if(r[4]||r[1]==='dash'){I.run=1;delete I.hN;delete I.hF;delete I.hRel;}}
   else{I={x:r[2],dir:r[3],view:'q',nolife:0};
    /* attention: an idle character faces the latest look event (EV kind look, x in slot 4) for 2.5 s */
-   const lk=LOOKAT(t,r[0]);if(lk!=null&&Math.abs(lk-e.x)>6)I.dir=lk>e.x?1:-1;}
+   const lk=LOOKAT(t,r[0]);if(lk!=null&&Math.abs(lk-e.x)>6)I.dir=lk>e.x?1:-1;
+   /* startle: bystanders (not the two fighters) flinch for ~.5 s after a loud hit, burst, clash or slam */
+   if(e.id!=='ins'&&e.id!=='vil'){const k=STARTLE(t,e);if(k!=null){const f=Math.sin(Math.min(1,k/.55)*Math.PI);Object.assign(I,{hRel:1,hN:[.45,-.95],hF:[.6,-.9],hdN:'open',hdF:'open',mouth:5,brow:2,hop:3*Math.max(0,1-k/.2),ln:-.12*f,sy:1-.04*f});}}}
   // weight: knockback slide (held until the receiver's next walk row) + squash on impact
   KB.filter(k=>k.who===e.id&&t>=k.t&&t<k.until).forEach(k=>{const q=Math.min(1,(t-k.t)/(k.air?.5:.3));I.x+=k.amt*(1-(1-q)*(1-q)*(1-q));if(k.air)I.hop=(I.hop||0)+k.air*Math.sin(Math.PI*Math.min(1,(t-k.t)/.5));const s=k.sq*Math.exp(-(t-k.t)/.09);I.sx=(I.sx||1)*(1+s);I.sy=(I.sy||1)*(1-s*.7);});
   return I;};

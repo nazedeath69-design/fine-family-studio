@@ -15,7 +15,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] news demo (cycle 1)
 - [x] turn beat (cycle 2)
 - [x] look-at (cycle 3)
-- [ ] startle reaction: bystanders flinch on blasts/booms
+- [x] startle (cycle 4)
 - [ ] walk start/stop: small anticipation lean and settle at the end of a go
 - [ ] pigeons scatter when someone runs or a vehicle passes
 - [ ] vehicle headlights + light cones at night; emergency lights tint walls near them
@@ -38,3 +38,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 1: news van, interview (mic, shoulder camera), confetti that fades after settling, handcuff end hook; fixed a capture hang from an inline comment; reporter spacing.
 - cycle 2: turn beat - facing flips pass through the front view (~4 frames); regression of all demos started.
 - cycle 3: attention - bystanders face sirens, arrivals, bursts, confetti and clues for 2.5 s; reporter lowers the mic after the interview.
+- cycle 4: startle - bystanders flinch at loud hits, bursts, clashes, slams.
