@@ -183,3 +183,4 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - `C.confetti(t,x,{n})`: burst that arcs, flutters, settles, then fades (popper.wav).
 - `C.clue(t,x0,x1)`: an open handcuff skids into frame and glints - a Part 2 hook. Keep it clear of feet.
 - Pose key `talk` (0/1) makes any move talk. Demo: tools/fight_demo_news.js.
+- Turn beat (all scenes): when a character's facing flips outside a move, they pass through the front view for ~.13 s instead of mirroring instantly (page: e._turnT).

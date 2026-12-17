@@ -640,9 +640,9 @@ function pose(e,I,dt){var S=e.S,u=S.s*.95,sn=Math.sin,cs=Math.cos,clp=function(x
  if(I.mvy)e.y=clp(e.y+I.mvy*dt,-14,16);else e.y=dm(e.y,I.y!=null?I.y:e.y,I.kp||8,dt);
  if(I.mvx||I.mvy)e.px0=e.x;
  var dtq=Math.max(dt,.001);e.vx=dm(e.vx,(e.x-ox0)/dtq,10,dt);e.vy=dm(e.vy,(e.y-oy0)/dtq,10,dt);if(!isFinite(e.vx))e.vx=0;if(!isFinite(e.vy))e.vy=0;if(!isFinite(e.walk))e.walk=0;
- if(I.dir!=null)e.dir=I.dir;if(I.mvx)e.dir=I.mvx>0?1:-1;
+ var od0=e.dir;if(I.dir!=null)e.dir=I.dir;if(I.mvx)e.dir=I.mvx>0?1:-1;if(od0!=null&&e.dir!==od0&&(!I.view||I.view==="q"))e._turnT=T;   /* turn beat: a facing flip passes through the front view */
  var sp=Math.hypot(e.vx,e.vy)+(I.fv||0),amp=Math.min(1,sp/18);e.walk+=sp*dt*.3;var w=e.walk,P={},M=MOODS[(T-e.pokeT<.9)?"surprised":e.mood]||MOODS.neutral;var FD=e.face?FACES[e.face]:null;if(FD){M=Object.assign({},M,FD.m);if(FD.a){for(var kk in FD.a)if(I[kk]==null)I[kk]=FD.a[kk];}}
- var view=I.view||e.vsel||"q";if(!I.view){if(Math.abs(e.vx)>8)view="s";else if(e.vy>6)view="f";else if(e.vy<-6)view="b";}P.view=view;
+ var view=I.view||e.vsel||"q";if((!I.view||I.view==="q")&&T-(e._turnT||-9)<.13)view="f";else if(!I.view){if(Math.abs(e.vx)>8)view="s";else if(e.vy>6)view="f";else if(e.vy<-6)view="b";}P.view=view;
  if(amp>.5){var stp=Math.floor(w/Math.PI);if(stp!==e.lastStep){e.lastStep=stp;dustAt(e.x+(e.dir>0?-3:3),GY+e.y);}}
  var rk=I.run||sp>36?clp((sp-22)/20,0,1):0;P.rk=rk;
  if(view==="f"||view==="b"){P.fN=[-4.2*u,-Math.max(0,cs(w))*(6+4*rk)*amp];P.fF=[4.2*u,-Math.max(0,-cs(w))*(6+4*rk)*amp];}
