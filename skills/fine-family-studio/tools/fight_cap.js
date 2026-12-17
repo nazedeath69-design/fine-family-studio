@@ -10,7 +10,7 @@ const DUR=(900-CH.EV.reduce((a,e)=>a+FZ(e),0))/30-SLOWX;
 async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;window.DUR=DUR_;window.SLOW=CH.SLOW;
  mode='line';CIN=null;MOODS.angry=Object.assign({},MOODS.angry,{emote:null});const A=mkE('ins',CH.start.ins,1),V=mkE('vil',CH.start.vil,-1);ents=[A,V];A.mood='angry';V.mood='angry';
  const S=CH.S,MOOD=CH.MOOD;window.EV=CH.EV.map(e=>e.slice());
- window.ATK=[];Object.keys(S).forEach(id=>S[id].forEach(r=>{if(r[1]==='m'&&['punch','cross','uppercut','haymaker','kick','highkick','spinkick','swing'].indexOf(r[2])>=0)ATK.push([r[0]+.05,r[2],id]);}));
+ window.ATK=[];Object.keys(S).forEach(id=>S[id].forEach(r=>{if(r[1]==='m'&&['punch','cross','uppercut','haymaker','kick','highkick','spinkick','swing','tackle','flykick','sweep','knee','elbow','headbutt'].indexOf(r[2])>=0)ATK.push([r[0]+.05,r[2],id]);}));
  const ent=id=>ents.find(e=>e.id===id);
  window.S=S;window.CON=[];EV.forEach((ev,j)=>{if(ev[1]!=='hit'&&ev[1]!=='block'&&ev[1]!=='clash')return;const L=S[ev[3]];let ri=-1;L.forEach((q,i)=>{if(q[1]==='m'&&q[0]<=ev[0]+.05)ri=i;});if(ri>=0)CON.push({j,who:ev[3],ri,t0:L[ri][0],d:MOVES[L[ri][2]].d/(L[ri][5]||1),best:-1e9});});
  const op=(img,x,y)=>x>=0&&y>=0&&x<img.w&&y<img.h&&img.d[(y*img.w+x)*4+3]>40;

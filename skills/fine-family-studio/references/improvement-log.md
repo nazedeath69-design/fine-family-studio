@@ -132,3 +132,8 @@ Next: hat and hood lag on jumps, scarf and tie flutter, sleeves bunching at the 
 - Built: camUpdate override driven by the `CAM` shot list (wide, two, track, face, floor, hero), a dimmed-background cut-in, and a punch-in during hit-stop that re-renders frozen frames at dt=0, so every frame stays pixel-crisp.
 - Bugs found and fixed: the punch-in compounded into an extreme close-up (now applied on top of a separate base camera); a cut-in timed during a dash lost the face; the victory framing clipped the hat.
 
+
+## Cycle: acrobatic and close-range moves
+- Added dive, roll, tackle, flykick, sweep, knee, elbow, headbutt, backflip, slide to MOVES. Checked on sheets for Fine and Brick, and in a 12.6 s demo with three body types.
+- Registered the six strikes with the fight choreographer and capture (contact solver, swish audio).
+- Next ideas: grab/throw pair (two-body clinch), wall kick-off, ground pound, a receiver "tackled" reaction that falls with the attacker.

@@ -58,3 +58,18 @@ The chibi head hides anything held above shoulder height, so heaves and carries 
 - Knockback slide: 3 / 7 / 12 world px by grade, eased out over 0.3 s, held until that fighter's next walk segment. Plus a squash (sx up, sy down) that settles in about 0.1 s, a dust skid at the feet and sweat drops thrown in the hit direction.
 - Audio: the body hit is pitched down by grade, with a low layer and a sub-bass thump (110 to 38 Hz). Medium and heavy hits add a boom. The music bed ducks to 8% through each hit-stop and cuts out 60 ms before a heavy hit.
 - The camera never shakes: the weight comes from the timing, the flash and the knockback.
+
+## Acrobatic and close-range moves (side view, `moveP`)
+| move | d (s) | hit key | height | notes |
+|---|---|---|---|---|
+| dive | 1.2 | – | – | crouch, superman launch (rot π/4→π/2), belly slide to dx 38, rise |
+| roll | .8 | – | – | tucked forward roll, rot 0→2π, dx 28 |
+| tackle | .9 | .5 | −26 | low shoulder charge, ln .85, dx 26; follow with `launch` or `fall` on the receiver |
+| flykick | 1.0 | .52 | −30 | crouch, hop 18, side kick fFt [24,−26], land dx 26 |
+| sweep | .8 | .45 | −4 | low crouch, leg along the floor; receiver should `fall` |
+| knee | .6 | .45 | −22 | clinch hands high, knee up |
+| elbow | .55 | .45 | −34 | short-range, dx 4 |
+| headbutt | .7 | .5 | −40 | lean back, snap forward |
+| backflip | 1.0 | – | – | rot 0→−2π, dx −18 (escape/evade) |
+| slide | 1.0 | – | – | baseball slide, rot −π/8, dx 32 (under a high strike) |
+Strikes are registered in fight_choreo.js (D/HK/HT) and fight_cap.js (ATK) so the contact solver and swish audio cover them. Demo: `ONLY="DIVE,ROLL,TACKLE,FLYING KICK,SWEEP,KNEE,ELBOW,HEADBUTT,BACKFLIP,SLIDE" node tools/moves_cap.js out`.

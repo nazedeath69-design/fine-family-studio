@@ -30,6 +30,16 @@ const total=await p.evaluate((ONLY)=>{
  loc2('PICK UP',MOVES.pickup.d+.4,(e,t,i)=>{const k=Math.min(1,t/MOVES.pickup.d),I=mv('pickup',k,H[i],1);if(k<.36)I.prop={k:'parcel',x:H[i]+13,y:1};return I;});
 loc2('THROW',MOVES.throw.d+.9,(e,t,i)=>{const d=MOVES.throw.d,k=Math.min(1,t/d),I=mv('throw',k,H[i],1);const tl=(90+Math.sqrt(8100+4*260*24))/520,tr=Math.min(t-.55*d,tl);if(tr>0)I.prop={k:'parcel',x:H[i]+12+70*tr,y:1,z:Math.max(0,24+90*tr-260*tr*tr)};return I;});
 loc2('OPEN DOOR',MOVES.opendoor.d+.5,(e,t,i)=>{const k=Math.min(1,t/MOVES.opendoor.d),I=mv('opendoor',k,H[i]-8,1);I.prop={k:k<.45?'door':'dooropen',x:H[i]+8,y:-3};return I;});
+loc2('DIVE',MOVES.dive.d+.4,(e,t,i)=>mv('dive',Math.min(1,t/MOVES.dive.d),H[i]-18,1));
+loc2('ROLL',MOVES.roll.d+.4,(e,t,i)=>mv('roll',Math.min(1,t/MOVES.roll.d),H[i]-14,1));
+loc2('TACKLE',MOVES.tackle.d+.4,(e,t,i)=>mv('tackle',Math.min(1,t/MOVES.tackle.d),H[i]-12,1));
+loc2('FLYING KICK',MOVES.flykick.d+.4,(e,t,i)=>mv('flykick',Math.min(1,t/MOVES.flykick.d),H[i]-12,1));
+loc2('SWEEP',MOVES.sweep.d+.4,(e,t,i)=>mv('sweep',Math.min(1,t/MOVES.sweep.d),H[i],1));
+loc2('KNEE',MOVES.knee.d+.4,(e,t,i)=>mv('knee',Math.min(1,t/MOVES.knee.d),H[i],1));
+loc2('ELBOW',MOVES.elbow.d+.4,(e,t,i)=>mv('elbow',Math.min(1,t/MOVES.elbow.d),H[i],1));
+loc2('HEADBUTT',MOVES.headbutt.d+.4,(e,t,i)=>mv('headbutt',Math.min(1,t/MOVES.headbutt.d),H[i],1));
+loc2('BACKFLIP',MOVES.backflip.d+.4,(e,t,i)=>mv('backflip',Math.min(1,t/MOVES.backflip.d),H[i]+9,1));
+loc2('SLIDE',MOVES.slide.d+.4,(e,t,i)=>mv('slide',Math.min(1,t/MOVES.slide.d),H[i]-16,1));
 loc2('SIT (bench)',MOVES.sit.d+.3,(e,t,i)=>{const I=mv('sit',Math.min(1,t/MOVES.sit.d),H[i],1);I.prop={k:'bench',x:H[i]+9,y:-3};return I;});
  if(ONLY)SEG.splice(0,SEG.length,...SEG.filter(q=>ONLY.split(',').some(w=>q.l.startsWith(w))));let acc=0;SEG.forEach(s=>{s.t0=acc;acc+=s.d;});window.MSEG=SEG;
  window.MOVEI=function(e){const i=ents.indexOf(e),tt=T-window.MT0;const s=SEG.find(q=>tt>=q.t0&&tt<q.t0+q.d)||SEG[SEG.length-1];const I=s.f(e,tt-s.t0,i);if(I.ladder){I.prop={k:'ladder',x:H[i],y:-2};}delete I.ladder;window.PI=window.PI||{};const pr=I.prop;delete I.prop;const key=i;const cur=window.PI[key];if(pr){if(!cur||cur.k!==pr.k){if(cur)items=items.filter(q=>q!==cur);const it=spawnItem(pr.k,pr.x,pr.y);it.z=0;it.vz=0;window.PI[key]=it;}const it=window.PI[key];it.x=pr.x;it.y=pr.y;it.z=pr.z||0;it.vz=0;}else if(cur){items=items.filter(q=>q!==cur);delete window.PI[key];}if(I.x==null&&!I.mvx&&!I.mvy)I.x=e.x;I.nolife=1;I.nogest=1;return I;};
