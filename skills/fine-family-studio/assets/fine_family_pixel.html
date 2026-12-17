@@ -232,7 +232,7 @@ function drawChar(S,P){
  var fnT=P.fN?SQ([ox+P.fN[0],oy+P.fN[1]]):SQ([ox+(P.px||0)*u-fo,oy]),ffT=P.fF?SQ([ox+P.fF[0],oy+P.fF[1]]):SQ([ox+(P.px||0)*u+fo,oy]);
  function legIK(hip,ft){var r=ik2(hip[0],hip[1],ft[0],ft[1],12.5*u,12.5*u,-1);if(FB)r.ex=hip[0]+(ft[0]-hip[0])*.5;return r;}
  var legN=legIK(hipN,fnT),legF=legIK(hipF,ffT);
- function armIK(sh,t,def,side){var tg=t?(P.hRel?[sh[0]+t[0]*18*u,sh[1]+t[1]*18*u]:SQ([ox+t[0],oy+t[1]])):def,L=9.2*u*(P.reach||1),r1=ik2(sh[0],sh[1],tg[0],tg[1],L,L,1),r2=ik2(sh[0],sh[1],tg[0],tg[1],L,L,-1),ow=FB?(sh[0]>=ox?1:-1):0,sc=function(r){return r.ey+(FB?ow*(r.ex-sh[0])*.9:0);},r=sc(r2)>sc(r1)+.01?r2:r1;   /* elbows hang with gravity (lower solution); front/back views prefer elbows out, never one in and one out */
+ function armIK(sh,t,def,side){var tg=t?(P.hRel?[sh[0]+t[0]*18*u,sh[1]+t[1]*18*u]:SQ([ox+t[0],oy+t[1]])):def,L=9.2*u*(P.reach||1),r1=ik2(sh[0],sh[1],tg[0],tg[1],L,L,1),r2=ik2(sh[0],sh[1],tg[0],tg[1],L,L,-1),ow=FB?(sh[0]>=ox?1:-1):0,r=FB&&ow*(r2.ex-r1.ex)>0?r2:r1;   /* anatomy: side/3-4 views always fold the forearm forward (elbow points back, never hyperextends); front/back views put the elbow on the outside of the body */
  if(FB&&t){var mx=(sh[0]+r.hx)/2,my=(sh[1]+r.hy)/2;r.ex=r.ex*.7+mx*.3;r.ey=r.ey*.7+my*.3;}if(FB&&!t)r.ex=(sh[0]+r.hx)/2+side*1.7*u;return r;}
  var swN=P.swN||0,swF=P.swF||0,crossed=P.cross!=null?P.cross:!!S.cross;
  var restN=FB?[shN[0]-1.2*u,shN[1]+16.5*u-Math.abs(swN)*.4*u]:SD?[shN[0]+swN*u,shN[1]+16.5*u]:[shN[0]-1.5*u+swN*u,shN[1]+16.5*u];
@@ -1125,7 +1125,7 @@ function frame(){requestAnimationFrame(frame);var now=performance.now()/1000,dt0
  ctx=bctx;fctx.clearRect(0,0,SW,SH);
  ctx.drawImage(bgSky,0,0);animBG(R2,SW,SH,GY,loc,night,T,1);abSun();abRainbow();ctx.drawImage(bgc,0,0);animBG(R2,SW,SH,GY,loc,night,T,2);
  doors.forEach(function(d){drawDoorBack(R2,d,night);if(!ents.some(function(e){return e.clip===d;}))drawDoorLeaf(R2,d,night);});
- fxBack(R2,T,night);abScorch();abSprinkDraw();abWetGround();abXing();abSweepLeaves();abWinWave();abHangSign();abHeat();abAwningDrip();abDuskLamps();abShutters();abGrates();abBack();abBack2();abHeld();
+ fxBack(R2,T,night);abScorch();abSprinkDraw();abWetGround();abWetRefl();abXing();abSweepLeaves();abWinWave();abHangSign();abHeat();abAwningDrip();abDuskLamps();abShutters();abGrates();abBack();abBack2();abHeld();
  var list=ents.filter(function(e){return !e.hidden&&e.img;}).map(function(e){return {e:e,y:e.y,x:e.x};}).concat(items.filter(function(it){return !it.holder;}).map(function(it){return {it:it,y:it.y,x:it.x};}));
  list.sort(function(a,b){return (a.y-b.y)||(a.x-b.x);});
  list.forEach(function(o){if(o.it){var it=o.it;ctx=bctx;shEll(R2,it.x,GY+it.y,it.st?Math.round(itemCanvas(it.k,false).w/2)-1:5,.3);itemDepth(it);if(it.knock){abKnockDraw(it);return;}drawItemAt(it,it.x,GY+it.y-it.z,!!it.flip,false);if(it.st)propFx(it);return;}
@@ -1625,6 +1625,10 @@ function abHangSign(){if(loc!=="street")return;var S0=window.__hs||(window.__hs=
  var bx=75,by=GY-60;abPx(bx,by,15,1,"#2b2b30");abPx(bx,by-3,1,4,"#2b2b30");for(var i=1;i<4;i++)abPx(bx+i*2,by-i+1,1,1,"#2b2b30");abPx(bx+13,by-2,2,3,"#2b2b30");
  var px=bx+8,py=by+1;ctx.save();ctx.translate(px,py);ctx.rotate(S0.a);ctx.strokeStyle="#3a3a40";ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(-4,0);ctx.lineTo(-5,5);ctx.moveTo(4,0);ctx.lineTo(5,5);ctx.stroke();
  ctx.fillStyle="#5a3a24";ctx.fillRect(-7,5,14,10);ctx.fillStyle=night?"#8a6a3a":"#e9d7a6";ctx.fillRect(-6,6,12,8);ctx.fillStyle="#7a2a20";ctx.fillRect(-3,8,5,4);ctx.fillRect(2,9,1,2);ctx.fillStyle=night?"#5a4a30":"#f6f0e0";ctx.fillRect(-2,7,1,1);ctx.fillRect(0,6,1,1);ctx.restore();}
+/* ---- wet-ground reflections of people: each character's sprite flipped under the feet, squashed, rippling and fading with depth (alpha follows WET) ---- */
+function abWetRefl(){var w=window.WET||0;if(w<.15||INT[loc])return;ctx.save();ctx.beginPath();ctx.rect(0,GY+1,SW,16);ctx.clip();ctx.imageSmoothingEnabled=false;
+ ents.forEach(function(e){if(e.hidden||!e.img)return;var img=e.img,sp=spr(img),fy=GY+(e.y||0)+1;for(var b=0;b<4;b++){var y0=b*4;ctx.save();ctx.beginPath();ctx.rect(0,fy+y0,SW,4);ctx.clip();ctx.globalAlpha=w*.32*(1-b*.22);ctx.translate(Math.round(e.x+Math.sin(T*4+b*1.7+e.x*.1)*(FXS.rain?1:.5)),fy);ctx.scale(e.dir<0?-1:1,-.8);ctx.drawImage(sp,-img.ox,-img.oy);ctx.restore();}});
+ ctx.restore();}
 function abTraffic(){(window.TRAFFIC||[]).forEach(function(k){var a=T-k.t,v=k.v||70,d=k.dir||1;if(a<0)return;var x=carX(k);if(x==null)return;if(x<-50||x>SW+50)return;x=Math.round(x);
  ctx.save();ctx.translate(x,GY+13);ctx.scale(d*1.6,1.6);var c=k.c||"#3a6ea5",dk="rgba(0,0,0,.25)";
  abPx(-19,-12,38,7,c);abPx(-11,-18,20,6,c);abPx(-9,-17,7,4,"#bcd4e6");abPx(0,-17,7,4,"#bcd4e6");abPx(-19,-6,38,1,dk);abPx(-1,-17,1,5,dk);abPx(14,-11,4,2,night?"#fff6c8":"#f2e6b0");abPx(-19,-11,2,2,"#c0392b");

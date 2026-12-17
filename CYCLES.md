@@ -166,11 +166,13 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 71: hanging café sign swings in gusts and creaks
 - cycle 72: idle fidgets (watch, stretch, yawn, sneeze)
 - cycle 73: shared umbrella walk; regression 22/22 err=0 (after realism pass)
+- elbow fix: anatomical single-direction elbow bend in side views, outward in front/back views
+- cycle 74: character reflections on wet ground
 
 ## Backlog batch 5 (added after cycle 70)
 - [x] idle variety: check watch, stretch, yawn, sneeze while waiting
 - [x] two people share an umbrella and walk together in the rain
-- [ ] character reflections in puddles on wet ground
+- [x] character reflections in puddles on wet ground
 - [ ] hold the door open for someone (polite nod)
 - [ ] handshake and hug interactions
 - [ ] shopkeeper flips the OPEN/CLOSED sign
