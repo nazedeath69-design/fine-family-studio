@@ -49,7 +49,7 @@ Props: 'crate' (22x24, push/pull) and 'ladder' (12x96) were added; 'bench', 'sof
 The chibi head hides anything held above shoulder height, so heaves and carries stay at chest height or lower. Demo: `ONLY="PICK UP,THROW,OPEN DOOR" node tools/moves_cap.js frames/`.
 
 ## Contact solver (1v1 fights)
-- tools/fight_cap.js runs 3 dry passes before capture. Each pass measures the strike tip (the attacker's furthest opaque pixel at full reach) and the target's front edge at that height. It then shifts the attacker so the tip sits 2 px inside the body or guard. The hit flash is placed at the measured tip and fires on the full-reach frame.
+- tools/fight_cap.js runs dry passes (up to 8) before capture, moving only strikes still off by more than 1 px, in half steps, and stops once all are within 1 px. The final render measures again and prints px off target per strike. Each pass measures the strike tip (the attacker's furthest opaque pixel at full reach) and the target's front edge at that height. It then shifts the attacker so the tip sits 2 px inside the body or guard. The hit flash is placed at the measured tip and fires on the full-reach frame.
 - moveP: a key's `dir` is discrete and relative to the fighter's facing (spin moves were NaN / wrong-way for fighters facing left before this fix).
 
 ## Hit weight kit (fight_cap.js / fight_audio.py)
