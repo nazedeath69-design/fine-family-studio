@@ -180,3 +180,9 @@ Next: hat and hood lag on jumps, scarf and tie flutter, sleeves bunching at the 
 - Fixes found while testing: fire breath lit the newspaper stand at the breather's own feet (now only flammable props in front of the mouth) and relit a soaked crate (wet props now resist breath too).
 - Demo fight_fire3_demo.mp4 (14 s): breath lights crate and parcel, smoke drifts, Fine douses them and Tock, Tock charges through the puddle and slips, his next breath sets Fine alight and the sprinkler puts him out.
 - Next ideas: a fire alarm bell with the sprinkler, wet footprints, heat shimmer above fire.
+
+## Cycle: fire alarm, footprints, heat shimmer
+- Alarm bell box with strobe tied to sprinklers; wet footprints after puddles; heat shimmer over fire. alarm.wav built with an earshot recipe (64 rapid bell strikes; its plain "alarm" pick was a marimba note).
+- Fixes found while testing: footprints were time-limited, so none appeared after a slip and get-up (now counted by steps); they sat on the feet line, hidden by props and shoes (moved 2 px forward); the capture log now carries an event's tag value (alarm length).
+- Demo fight_alarm_demo.mp4 (14 s): the fire demo with the alarm ringing before the sprinkler, prints from the puddle and shimmer over the burning props.
+- Next ideas: firefighters NPC arriving, a hydrant, rain putting fires out.

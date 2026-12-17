@@ -136,3 +136,8 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - Puddles: extinguisher water pools 55-115 px in front of the sprayer, sprinklers ±30 px under the head; puddles glint and dry after ~30 s. Anyone moving through one splashes.
 - `slip` (1.4 s): feet shoot forward, arms windmill, lands on the back in the fall pose (follow with `getup`). `C.slip(id,t)`: place it where the fighter moves through a puddle.
 - Sprinklers: `C.sprinkler(t,x,d=6)` and export `SPRINK:C.SPRINK`: a head on the shop front at x sprays down from t for d s, puts out props and fighters within 30 px (steam) and leaves a puddle. Timed by the choreography (not by heat) so the sound lines up.
+
+### Fire alarm, wet footprints, heat shimmer
+- Fire alarm: every sprinkler gets a red bell box 18 px to its right (`ax` to move it); from .5 s before the spray to its end the clapper shakes and a red strobe flashes. `C.sprinkler(t,x,d,{alarm:false})` for a silent one. Sound `alarm` (looped for the run).
+- Wet footprints: after leaving a puddle a fighter leaves 8 prints (one per 4 px walked, alternating feet, fading out), drawn 2 px in front of the feet line so props and shoes don't hide them; they dry over 12 s.
+- Heat shimmer: the air above burning props (and above a burning fighter's head) wobbles by 1 px row offsets, pixel-exact.

@@ -89,8 +89,8 @@ function Choreo(start){
   // slip on a puddle (extinguisher water lands ~55-115 px in front of the sprayer; sprinklers wet +-30 px): feet fly out, lands on the back.
   // Put it where the fighter is moving through the puddle; then o.move(id,t,'getup') as after a fall.
   o.slip=(id,t)=>{o.move(id,t,'slip',1);EV.push([+(t+.05).toFixed(3),'steam',1,id,0]);EV.push([+(t+.32*D.slip).toFixed(3),'fall',2,other(id),0,'slam']);return +(t+D.slip).toFixed(3);};
-  // sprinkler on the shop front at x: sprays down for d s from t, puts out fire and fighters within 30 px and leaves a puddle. Export SPRINK:C.SPRINK.
-  o.sprinkler=(t,x,d=6)=>{o.SPRINK.push({x,t,d});EV.push([t,'water',1,'ins',0]);EV.push([+(t+.4).toFixed(3),'steam',1,'ins',0]);EV.push([+(t+2.5).toFixed(3),'water',1,'ins',0]);return o;};
+  // sprinkler on the shop front at x, with a fire alarm bell 18 px to its right ringing from t-.5 ({alarm:false} for none): sprays down for d s from t, puts out fire and fighters within 30 px and leaves a puddle. Export SPRINK:C.SPRINK.
+  o.sprinkler=(t,x,d=6,{alarm=true}={})=>{o.SPRINK.push({x,t,d,alarm});if(alarm)EV.push([+(t-.5).toFixed(3),'alarm',1,'ins',0,+(d+.5).toFixed(2)]);EV.push([t,'water',1,'ins',0]);EV.push([+(t+.4).toFixed(3),'steam',1,'ins',0]);EV.push([+(t+2.5).toFixed(3),'water',1,'ins',0]);return o;};
   o.fallen=(id,t)=>EV.push([t,'fall',3,other(id),0]);
   return o;}
 

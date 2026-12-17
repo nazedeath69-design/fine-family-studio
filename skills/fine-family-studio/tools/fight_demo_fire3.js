@@ -1,4 +1,4 @@
-// ~13 s demo: Tock's fire breath lights a crate and parcel (smoke drifts right), Fine douses them and Tock - the water pools,
+// ~14 s demo (alarm, footprints and heat shimmer show here too): Tock's fire breath lights a crate and parcel (smoke drifts right), Fine douses them and Tock - the water pools,
 // Tock charges through the puddle and slips onto his back; his next breath sets Fine alight and the sprinkler above puts him out.
 const {Choreo}=require('./fight_choreo.js');
 const C=Choreo({x:{ins:60,vil:150}});
@@ -12,7 +12,7 @@ C.go('vil',te+.2,142,1);                                 // charges...
 const ts=C.slip('vil',te+.5);                            // ...and slips in the puddle
 C.mood('vil',ts-.9,'surprised');C.mood('ins',ts-.6,'happy');
 C.move('vil',ts+.2,'getup');C.mood('vil',ts+.8,'angry');const tg=ts+.2+1.3;C.guard('vil',tg);
-C.go('vil',tg+.1,112);C.mood('ins',tg,'angry');
+C.go('vil',tg+.1,100);C.mood('ins',tg,'angry');
 const tb=C.breath(tg+.6,'vil');                           // Fine catches fire
 C.mood('ins',tb+.3,'scared');
 C.sprinkler(tb+1.0,64,5);                                 // the sprinkler above Fine puts him out
