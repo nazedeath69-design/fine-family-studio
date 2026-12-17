@@ -26,6 +26,8 @@ function Choreo(start){
   // shot list for staged scenes (steady-camera rules): shot(t,type,opts). Types: wide {x}, two {a,b}, push {who|x, z0,z1,d, from} (slow push-in, continuous, not a cut),
   // face/floor/hero {who}. A cut less than 10 s after the previous cut is reported (push does not count as a cut).
   o.CAM=[];o.shot=(t,ty,op={})=>{const lc=[...o.CAM].reverse().find(q=>q[1]!=='push');if(ty!=='push'&&lc&&t-lc[0]<10&&!op.ok)console.error('camera: cut at '+t+' only '+(t-lc[0]).toFixed(1)+' s after the last one (min 10)');o.CAM.push([t,ty,op]);return o;};
+  // wind gust at t blowing toward dir: a newspaper tumbles across, leaves skitter (with leaves/storm weather), a gust sound plays
+  o.GUSTS=[];o.gust=(t,dir=1)=>{o.GUSTS.push({t,dir});EV.push([t,'gust',1,'ins',0]);return o;};
   o.PROPS=[];o.prop=(k,x,y=-2)=>{o.PROPS.push({k,x,y});return o;};   // furniture sits on the back row (y -2) so people walk in front of it
   // walk to a bench seat (seat -11 = left half, +11 = right half) and sit; returns the time seated
   o.sitOn=(id,t,bx,{seat=-11}={})=>{const sx=bx+seat,ts=+(t+Math.abs(X[id]-sx)/40+.5).toFixed(3);o.go(id,t,sx);o.sit(id,ts,sx);return ts;};

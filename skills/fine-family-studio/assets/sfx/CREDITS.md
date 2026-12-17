@@ -30,3 +30,4 @@ Not bundled (attribution-licensed or large): bell (CC BY 4.0), clash3 (CC BY 3.0
 - highfive.wav: earshot make (clap/hands), generated, no licence restrictions.
 - smash.wav: earshot make (break/glass), generated, no licence restrictions.
 - skid.wav: earshot recipe (toy/squeak pitched down x4 + band noise + brown rumble), generated, no licence restrictions.
+- gust.wav: earshot make (wind/open), generated, no licence restrictions.
