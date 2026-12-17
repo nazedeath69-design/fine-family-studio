@@ -1462,7 +1462,21 @@ function abClue(){var k=window.CLUE;if(!k||T<k.t)return;var q=Math.min(1,(T-k.t)
  ctx.strokeStyle="#e3e7ec";ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(x,y-3,3,0,6.283);ctx.stroke();ctx.beginPath();ctx.arc(x+9,y-3,3,.6,5.6);ctx.stroke();abPx(x+3,y-3,3,1,"#9aa0a8");if(q>=1&&Math.floor(T*3)%2){abPx(x-1,y-8,1,3,"#ffffff");abPx(x-2,y-7,3,1,"#ffffff");}}
 function abCuffs(){ents.forEach(function(e){var I=e.abI;if(!I||e.hidden||!(I.cuffs>.5))return;var h=abHead(e),cx=Math.round(h[0]-e.dir*8),cy=Math.round(h[1]+24);
  ctx.strokeStyle="#d8dde3";ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx-2,cy,1.6,0,6.283);ctx.stroke();ctx.beginPath();ctx.arc(cx+2,cy,1.6,0,6.283);ctx.stroke();abPx(cx-1,cy-1,2,1,"#9aa0a8");if(Math.floor(T*3)%3===0)abPx(cx+1,cy-2,1,1,"#ffffff");});}
-function abSprinkDraw(){abTruck();abAmb();abCop();abNews();abClue();abGurney();abLadderBack();(window.SPRINK||[]).forEach(function(k){var hy=GY-76,bx=k.x+(k.ax!=null?k.ax:18),by=GY-58,ring=k.alarm!==false&&T>k.t-.5&&T<k.t+(k.d||6),jt=ring?(Math.floor(T*36)%2?1:-1):0;
+/* pigeons: window.PIGEONS=[{x}] peck on the pavement; anyone moving within 22 px (or a moving vehicle within 40) makes them
+   burst up and fly off; after a while they glide back down a little further along */
+function abVehX(){var v=[];[window.TRUCK,window.AMB,window.COP,window.NEWS].forEach(function(k){if(!k)return;var x=k===window.TRUCK?abTruckX(k):abAmbX(k),mv=(T>k.t&&T<k.t+(k.d||2.5))||(k.t2!=null&&T>k.t2);if(mv)v.push(x);});return v;}
+function abPigeons(){var L=window.PIGEONS;if(!L||!L.length)return;var vx=abVehX();
+ L.forEach(function(p,i){if(p.hx==null){p.hx=p.x;p.st=0;}
+  if(p.st===0){var near=ents.some(function(e){return !e.hidden&&Math.abs(e.x-p.x)<22&&Math.abs(e.vx||0)>9;})||vx.some(function(x){return Math.abs(x-p.x)<40;});
+   if(near){p.st=1;p.t0=T;p.dx=(abHash(i+7)>.5?1:-1);}}
+  if(p.st===1&&T-p.t0>5+abHash(i)*3){p.st=2;p.t0=T;p.x=Math.max(8,Math.min(232,p.hx+(abHash(i+T|0)-.5)*60));}
+  var y=GY+1,x=p.x,f=Math.floor(T*12+i)%2;
+  if(p.st===1){var k=T-p.t0;x=p.x+p.dx*(k*55);y=GY+1-(k*70-k*k*6);if(y<-10)return;
+   abPx(x-2,y-3,5,2,"#7d8590");abPx(x+(p.dx>0?2:-3),y-4,2,2,"#5f6670");abPx(x-3,y-(f?6:2),3,f?3:1,"#9aa3ad");abPx(x+1,y-(f?6:2),3,f?3:1,"#9aa3ad");return;}
+  if(p.st===2){var k2=Math.min(1,(T-p.t0)/1.2);y=GY+1-(1-k2)*40;if(k2>=1){p.st=0;}if(k2<1){abPx(x-2,y-3,5,2,"#7d8590");abPx(x-4,y-4,3,1,"#9aa3ad");abPx(x+2,y-4,3,1,"#9aa3ad");return;}}
+  var peck=Math.floor(T*2.3+i*1.7)%3===0,d=Math.floor(T*.5+i)%2?1:-1;
+  abPx(x-2,y-4,5,3,"#7d8590");abPx(x-2,y-2,4,1,"#6b737d");abPx(x+(d>0?2:-3),y-(peck?3:6),2,2,"#5f6670");abPx(x+(d>0?3:-3),y-(peck?3:6)+1,1,1,"#c9a227");abPx(x+(d>0?1:0),y-5,1,1,"#4c8a6a");abPx(x-1,y-1,1,1,"#d98c5f");abPx(x+1,y-1,1,1,"#d98c5f");});}
+function abSprinkDraw(){abTruck();abAmb();abCop();abNews();abClue();abPigeons();abGurney();abLadderBack();(window.SPRINK||[]).forEach(function(k){var hy=GY-76,bx=k.x+(k.ax!=null?k.ax:18),by=GY-58,ring=k.alarm!==false&&T>k.t-.5&&T<k.t+(k.d||6),jt=ring?(Math.floor(T*36)%2?1:-1):0;
  abPx(bx-4,by-4,9,9,"#a01818");ctx.fillStyle="#e53935";ctx.beginPath();ctx.arc(bx,by,4,0,6.283);ctx.fill();ctx.fillStyle="#7a1010";ctx.beginPath();ctx.arc(bx,by,1.5,0,6.283);ctx.fill();abPx(bx-1+jt,by+3,2,2,"#ddd");abPx(bx-3,by+5,7,2,"#ddd");
  if(ring&&Math.floor(T*4)%2){ctx.fillStyle="rgba(255,40,30,.28)";ctx.beginPath();ctx.arc(bx,by,11,0,6.283);ctx.fill();abPx(bx-1,by-9,3,2,"rgba(255,90,80,.9)");}abPx(k.x-8,hy-2,16,2,"#8a8f96");abPx(k.x-1,hy,3,3,"#c0c4c9");abPx(k.x-2,hy+3,5,1,"#d33");
  if(T<k.t||T>k.t+(k.d||6))return;var on=Math.min(1,(T-k.t)*3,(k.t+(k.d||6)-T)*2);for(var i=0;i<60;i++){var p=(T*1.8+i*.1371)%1,sp=(abHash(i)-.5)*2,px=k.x+sp*(4+p*28),py=hy+4+p*(GY-hy-4);

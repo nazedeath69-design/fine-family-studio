@@ -59,6 +59,7 @@
 | Cheering crowd | effect | built | crowd, cheer, clap, celebration | any NPCs alternating cheer/clap, staggered, crowd sound |
 | Confetti burst | effect | built | confetti, celebration, party | arcs, flutters, settles, fades |
 | Mood tints | effect/mood | built | neutral, happy, sad, angry, scared, embarrassed, sleepy, love, sick, surprised, confused, excited | Body tint per mood. |
+| Street pigeons | effect | built | birds, pigeons, street, ambient | peck, scatter from movement and vehicles, land again |
 | Weather and effects set | effect | built | rain, storm, snow, fog, leaves, fireflies, campfire, smoke, birds, sun rays | Built-in toggles. Flash, shockwave and hit-stop are used in test-run sequences. |
 
 ## Environment

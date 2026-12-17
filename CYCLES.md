@@ -17,7 +17,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] look-at (cycle 3)
 - [x] startle (cycle 4)
 - [ ] walk start/stop: small anticipation lean and settle at the end of a go
-- [ ] pigeons scatter when someone runs or a vehicle passes
+- [x] pigeons (cycle 6)
 - [ ] vehicle headlights + light cones at night; emergency lights tint walls near them
 - [ ] fire light: warm flicker glow on nearby characters and walls
 - [ ] street lamps that switch on at dusk with light pools
@@ -40,3 +40,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 3: attention - bystanders face sirens, arrivals, bursts, confetti and clues for 2.5 s; reporter lowers the mic after the interview.
 - cycle 4: startle - bystanders flinch at loud hits, bursts, clashes, slams.
 - cycle 5: regression of all 12 demos + the 30 s fight: 0 errors, strikes within 2.4 px after the eased go; fixed the default fight_cap run (exported Choreo function could not cross into the page).
+- cycle 6: pigeons that peck, scatter from people and vehicles, and land again.

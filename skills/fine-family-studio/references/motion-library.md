@@ -186,3 +186,4 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - Turn beat (all scenes): when a character's facing flips outside a move, they pass through the front view for ~.13 s instead of mirroring instantly (page: e._turnT).
 - Attention (all scenes): `C.look(t,x)` - idle or arrived characters face x for 2.5 s (with the turn beat). Vehicles arriving, bursts, confetti and clues call it automatically; call it yourself for any other loud moment.
 - Startle (all scenes): idle bystanders (not the two fighters) flinch for ~.5 s after a loud hit (grade 3), burst, clash, slam or popper: hands up, mouth open, small hop.
+- `C.pigeons(x1,x2,...)`: pigeons peck on the pavement, scatter when someone moves within ~22 px or a vehicle passes, glide back down later. Export PIGEONS:C.PIGEONS.

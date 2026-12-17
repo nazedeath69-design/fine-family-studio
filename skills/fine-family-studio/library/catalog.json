@@ -1853,6 +1853,20 @@
    "traits": "rep with mic, crw with shoulder camera and REC light",
    "status": "built",
    "where": "page SPECS rep/crw, abMedia"
+  },
+  {
+   "id": "pigeons",
+   "name": "Street pigeons",
+   "category": "effect",
+   "tags": [
+    "birds",
+    "pigeons",
+    "street",
+    "ambient"
+   ],
+   "traits": "peck, scatter from movement and vehicles, land again",
+   "status": "built",
+   "where": "page abPigeons; choreo C.pigeons"
   }
  ]
 }
