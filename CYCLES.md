@@ -1,0 +1,37 @@
+# Overnight improvement run (100 cycles)
+
+Director's brief: run automatically, 100 cycles. Each cycle: check what exists (animation, add-ons, props, environment,
+environment effects, weather, lighting, camera angle, interactions with objects and people). If something is wrong, fix it
+first, then add the next improvement. Use a skill only if it is applicable and really needed.
+
+Per cycle: implement in /tmp/vid/page.html (or tools), short test render, look at frames, copy page to
+skills/fine-family-studio/assets/fine_family_pixel.html, append a line below, commit. Every ~10 cycles: re-render the demos,
+regression (0 PAGEERR), rebuild the zip (/home/user/fine-family-studio.zip), send the latest video.
+
+Working notes: render = `cd OUT && FF_PAGE=/tmp/vid/page.html node $R/tools/fight_cap.js . $R/tools/<demo>.js`;
+camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_pre_*.html.
+
+## Backlog (take the top item; add new findings)
+- [ ] news demo: verify reporter/camera/confetti/clue, then mux + save (cycle 1-2)
+- [ ] turn-around: a short turn beat (no instant facing flip) when a character's dir changes
+- [ ] look-at: heads turn toward a loud event (siren, crash, cheer) for bystanders
+- [ ] startle reaction: bystanders flinch on blasts/booms
+- [ ] walk start/stop: small anticipation lean and settle at the end of a go
+- [ ] pigeons scatter when someone runs or a vehicle passes
+- [ ] vehicle headlights + light cones at night; emergency lights tint walls near them
+- [ ] fire light: warm flicker glow on nearby characters and walls
+- [ ] street lamps that switch on at dusk with light pools
+- [ ] weather: snow (falling, settling on roofs and ground), fog layer, wind gusts moving leaves/paper
+- [ ] thunderstorm: lightning flash + delayed thunder, rain intensity ramps
+- [ ] time-of-day grading: sunset and dusk palettes for the street
+- [ ] umbrellas open when rain starts (NPCs)
+- [ ] crowd: random idle variety (look around, chat, point), crowd parts for vehicles
+- [ ] props: bench sit, trash can knock-over, mailbox, bicycle, balloons, flower pots that break
+- [ ] interactions: pick up the handcuff clue, open shop door and step in, wave hello, handshake, high-five
+- [ ] camera: staged-scene shot lists (two-shot for interview, slow push-in on a reveal), within the steady-camera rules
+- [ ] puddle reflections of vehicles and lights
+- [ ] dust puffs on running starts and hard stops; skid marks on vehicle braking
+- [ ] wet-ground sheen after rain, drying over time
+
+## Done
+- cycle 0: smooth `go` (eased walk at natural speed, sped up only when the next action needs it) and .4 s fades for show/hide, for every scene.
