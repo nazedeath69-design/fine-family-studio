@@ -135,6 +135,7 @@
 | Handcuffs | prop | built | cuffs, arrest, police | drawn behind the back while the pose has cuffs>.5; cuff/cuffed/cuffwalk moves |
 | Ladder | prop | built | climb, wood | 12x96 ladder for climb |
 | Parcel | prop | built | box, carry, throw, pickup | 12x10 cardboard parcel for pick up and throw |
+| Street lamp | prop | built | lamp, street, night, light | cast-iron post, flickers on at night, light cone and pool |
 | Wheeled stretcher | prop | built | stretcher, gurney, rescue, medic | rolls on a keyed path, carries a lying character, loaded at the ambulance door |
 
 ## Props

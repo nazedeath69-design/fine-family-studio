@@ -12,7 +12,7 @@ const END={flydash:90,teleport:50,blinkbehind:80,dive:62,roll:28,tackle:26,flyki
 const HK={punch:.4,cross:.45,uppercut:.5,haymaker:.5,kick:.45,highkick:.48,spinkick:.58,swing:.48,tackle:.5,flykick:.52,sweep:.45,knee:.45,elbow:.45,headbutt:.5,grab:.3,tacklefall:.43,wallkick:.6}; // contact fraction of each strike
 const HT={punch:-32,cross:-32,uppercut:-40,haymaker:-30,kick:-24,highkick:-34,spinkick:-30,swing:-24,tackle:-26,flykick:-30,sweep:-4,knee:-22,elbow:-34,headbutt:-40,grab:-32,tacklefall:-26,wallkick:-30};
 function Choreo(start){
-  const S={ins:[],vil:[]},MOOD={ins:[],vil:[]},EV=[],X={...start.x},DIR={ins:1,vil:-1,...(start.dir||{})},o={S,MOOD,EV,SLOW:null,SPRINK:[],EXTRA:[],RAIN:[],TRUCK:null,GEYSER:[],AMB:null,COP:null,NEWS:null,CONFETTI:[],CLUE:null,PIGEONS:[],WEATHER:[],GURNEY:null,LADDER:null,HIDE:{}};
+  const S={ins:[],vil:[]},MOOD={ins:[],vil:[]},EV=[],X={...start.x},DIR={ins:1,vil:-1,...(start.dir||{})},o={S,MOOD,EV,SLOW:null,SPRINK:[],EXTRA:[],RAIN:[],TRUCK:null,GEYSER:[],AMB:null,COP:null,NEWS:null,CONFETTI:[],CLUE:null,PIGEONS:[],WEATHER:[],LAMPS:null,GURNEY:null,LADDER:null,HIDE:{}};
   const other=id=>id==='ins'?'vil':'ins';
   o.go=(id,t,x,run)=>{X[id]=x;S[id].push([t,'go',x,DIR[id],run?1:0]);return o;};
   o.dash=(id,t,x)=>{X[id]=x;S[id].push([t,'dash',x,DIR[id]]);return o;};
@@ -170,6 +170,8 @@ function Choreo(start){
   // weather timeline: from t the sky is w = {rain,storm,snow,fog,leaves,flies,night} (missing = off). Storm needs rain; its lightning
   // logs thunder for the audio. Export WEATHER:C.WEATHER. (Rain that should put fires out: use o.rain instead.)
   o.weather=(t,w)=>{o.WEATHER.push([t,w]);if(o._rv&&!w.rain){o._rv[5]=+(t-o._rv[0]).toFixed(2);o._rv=null;}if(w.rain&&!o._rv){o._rv=[t,'rain',1,'ins',0,60];EV.push(o._rv);}return o;};
+  // street lamps at these x (posts always; they light up at night / storm / fog). Export LAMPS:C.LAMPS.
+  o.lamps=(...xs)=>{o.LAMPS=xs;return o;};
   o.X=X;o.DIR=DIR;   // live positions and facings, for staging (e.g. stand behind someone)
   return o;}
 

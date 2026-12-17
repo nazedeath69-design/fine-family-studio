@@ -20,7 +20,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] pigeons (cycle 6)
 - [x] vehicle night lights (cycle 9)
 - [x] firelight (cycle 11)
-- [ ] street lamps that switch on at dusk with light pools
+- [x] street lamps (cycle 12)
 - [ ] weather: snow (falling, settling on roofs and ground), fog layer, wind gusts moving leaves/paper
 - [x] thunderstorm (cycle 7)
 - [ ] time-of-day grading: sunset and dusk palettes for the street
@@ -46,3 +46,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 9: headlight beams, road pools and tail glow for all vehicles at night/storm/fog; night-rain arrest demo.
 - cycle 10: checkpoint - re-rendered news demo with cycles 1-9, night demo muxed, zip rebuilt.
 - cycle 11: firelight glow from burning props and people.
+- cycle 12: street lamps with flicker-on, light cones and pools.

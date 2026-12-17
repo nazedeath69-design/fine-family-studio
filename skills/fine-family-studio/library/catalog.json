@@ -1867,6 +1867,20 @@
    "traits": "peck, scatter from movement and vehicles, land again",
    "status": "built",
    "where": "page abPigeons; choreo C.pigeons"
+  },
+  {
+   "id": "streetlamp",
+   "name": "Street lamp",
+   "category": "prop",
+   "tags": [
+    "lamp",
+    "street",
+    "night",
+    "light"
+   ],
+   "traits": "cast-iron post, flickers on at night, light cone and pool",
+   "status": "built",
+   "where": "page abLampPosts/abLampLight; choreo C.lamps"
   }
  ]
 }
