@@ -55,6 +55,8 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
      let amt=0;ents.forEach(o=>{if(o.id==='ins'||o.id==='vil'||(o.showT!=null&&o.showT>v.t-.6))return;const x=rx(o);if(x==null)return;const dd=x-v.x1;if((dd<0?-1:1)===sg&&Math.abs(dd)<34)amt=Math.max(amt,34-Math.abs(dd));});
      if(amt<=0||Math.abs(d)>34+amt+40)return;
      const qi=Math.min(1,(t-v.t+.6)/.9),qo=t>lv+.6?Math.max(0,1-(t-lv-.6)):1,q=Math.min(qi,qo),ez=q*q*(3-2*q);I.x=r[2]+sg*amt*ez;});}}
+  /* coffee: after CH.CUPS[id] they carry a cup; idle (not mid-move) they hold it at the chest and sip every ~5 s */
+  if(CH.CUPS&&CH.CUPS[e.id]!=null&&t>=CH.CUPS[e.id]&&r[1]!=='m'&&r[1]!=='enter'&&r[1]!=='exit'){const h=[...e.id].reduce((a,c)=>a+c.charCodeAt(0),0),ph=(t-CH.CUPS[e.id]+h%3)%5.2,sip=r[1]!=='go'&&ph>3.9&&ph<5;I.cup=sip?2:1;I.hRel=1;I.hdN='fist';I.hN=sip?[.3,-.88]:[.42,-.38];if(sip){I.pitch=-.12;}}
   /* balloon seller: an idle holder keeps the near fist at shoulder height (strings go up from it) */
   if((CH.BALLOONS||[]).some(q=>q.id===e.id)&&r[1]!=='m'){I.hRel=1;I.hN=[.35,-.55];I.hdN='fist';}
   /* umbrellas: bystanders (not the fighters, not mid-move) open one ~.4-.9 s after rain starts and close it when it stops */

@@ -42,6 +42,8 @@ function Choreo(start){
   o.BALLOONS=[];o.balloons=(id,n=5)=>{o.BALLOONS.push({id,n,esc:[]});return o;};o.balloonEscape=(id,t,i=0)=>{const b=o.BALLOONS.find(q=>q.id===id);if(b)b.esc.push({t,i});o.look(t+.2,X[id]);EV.push([t,'balloon',0,id,0]);return o;};
   // phone call: (optional ring first) the phone comes up to the ear and id talks for dur seconds (blips), then hangs up (idle). Returns end time.
   o.phone=(id,t,dur=4,{ring=true}={})=>{if(ring)EV.push([+(t-1.4).toFixed(3),'ring',1,id,0]);o.move(id,t,'phonecall');EV.push([+(t+.9).toFixed(3),'talk',1,id,0,+(dur-1.3).toFixed(2)]);S[id].push([+(t+dur).toFixed(3),'idle',X[id],DIR[id]]);return +(t+dur).toFixed(3);};
+  // buy a coffee: in through the cafe door (x 117 on the street), out again with a cup, which they then hold and sip while idle. Pass CUPS:C.CUPS.
+  o.CUPS={};o.buyCoffee=(id,t,{door=117,inside=2.5}={})=>{const tin=o.enterDoor(id,t,door),tout=o.exitDoor(id,+(tin+inside).toFixed(3),door);o.CUPS[id]=+(tin+inside).toFixed(3);return tout;};
   o.PROPS=[];o.prop=(k,x,y=-2)=>{o.PROPS.push({k,x,y});return o;};   // furniture sits on the back row (y -2) so people walk in front of it
   // walk to a bench seat (seat -11 = left half, +11 = right half) and sit; returns the time seated
   o.sitOn=(id,t,bx,{seat=-11}={})=>{const sx=bx+seat,ts=+(t+Math.abs(X[id]-sx)/40+.5).toFixed(3);o.go(id,t,sx);o.sit(id,ts,sx);return ts;};

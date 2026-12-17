@@ -70,7 +70,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [ ] mailbox: post a letter interaction
 - [x] hug and pat-on-back greetings; tip the hat
 - [x] phone call interaction (phone to ear, talk blips)
-- [ ] coffee: buy at the cafe door, sip while idle
+- [x] coffee: buy at the cafe door, sip while idle
 - [ ] steam from a manhole/grate on cold or night scenes
 - [ ] rainbow after rain clears
 - [ ] heat haze / bright summer light preset
@@ -87,3 +87,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 30: balloon seller and escaping balloon
 - cycle 31: hug with back pats, tip of the hat; fixed bike item clamped on screen before a ride
 - cycle 32: phone call interaction (phonecall move, phone sprite, ring.wav, talk blips)
+- cycle 33: buy coffee at the cafe door, hold + sip while idle (pose key cup)
