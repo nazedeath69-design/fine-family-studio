@@ -54,3 +54,16 @@ Not bundled (attribution-licensed or large): bell (CC BY 4.0), clash3 (CC BY 3.0
 - rustle.wav - earshot `make` ("dry leaves rustling in a gust", design wind/trees), generated, free to use. Leaf whirl.
 - clink.wav - earshot `make` ("ceramic cup set down on a saucer", design cup/set), generated, free to use. Cafe table.
 - skate.wav - earshot `make` ("skateboard wheels rolling on concrete", design skateboard/roll), generated, free to use. Skateboarder.
+
+## Power sounds (Openverse / Freesound, added for abilities)
+
+- `pw_charge.wav`: "charging loop 2" by JavierZumer is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/. Source: https://freesound.org/people/JavierZumer/sounds/257231
+- `pw_laser.wav`: "Massive laser blast - laser2" by ani_music is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/. Source: https://freesound.org/people/ani_music/sounds/219620
+- `pw_blast.wav`: "laser blast 3.flac" by neopolitansixth is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. Source: https://freesound.org/people/neopolitansixth/sounds/582462
+- `pw_shieldon.wav`: "Magic spell shield on whoosh build up.wav" by ryusa is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/. Source: https://freesound.org/people/ryusa/sounds/531096
+- `pw_shieldhit.wav`: "magicShield_block.wav" by rafaelzimrp is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. Source: https://freesound.org/people/rafaelzimrp/sounds/570853
+- `pw_slam.wav`: "object falls (5).wav" by FreqMan is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/. Source: https://freesound.org/people/FreqMan/sounds/43603
+- `pw_hum.wav`: "electric hum less buzz.wav" by soundofsong is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. Source: https://freesound.org/people/soundofsong/sounds/641336
+- `pw_whoosh.wav`: "Melee Combat Whoosh" by EminYILDIRIM is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/. Source: https://freesound.org/people/EminYILDIRIM/sounds/539172
+- `pw_tp.wav`: "teleport" by Leszek_Szary is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. Source: https://freesound.org/people/Leszek_Szary/sounds/172206
+- `pw_spell.wav`: "magic-spell-06.wav" by igroglaz is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. Source: https://freesound.org/people/igroglaz/sounds/632336

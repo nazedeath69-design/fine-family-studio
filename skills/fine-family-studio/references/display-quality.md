@@ -32,3 +32,8 @@ then check the MP4: `ffmpeg -i out.mp4 -af ebur128=peak=true -f null -` (I about
 Buses: sfx (overlap control: the same sound restarted within 60 ms -6 dB, more than 4 one-shots in 250 ms pulled down,
 repeats varied +-1.5 dB / +-3 % pitch), ambience (rain beds), music (real tracks named by the demo's `MUSIC`,
 crossfaded loops, sidechain-ducked up to 8 dB under the sfx bus and dropped through hit-stops).
+
+### Music and ambience (assets/music, credits in assets/music/CREDITS.md)
+Demos name their beds: `MUSIC:[[t,'street_day'|'night_calm'|'fight_drums'|'suspense',gain dB],...]` and `AMBI:['amb_street',gain dB]`.
+Each music track is set to RMS .056 (about 5 dB under the effects), ducked hard through hit-stops and up to 10 dB by the sidechain. The ambience goes on its own bus and is never ducked.
+Picks were chosen by measurement (tempo, level range, brightness): street_day 123 BPM with an even level, night_calm 60 BPM, fight_drums 152 BPM and dark (leaves room for hits), suspense steady and dark.

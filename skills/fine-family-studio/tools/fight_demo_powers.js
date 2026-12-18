@@ -12,4 +12,4 @@ C.mood('ins',tf,'surprised');C.move('ins',tf+1.3,'getup');C.go('ins',tf+2.6,82);
 const tw=C.beamClash(tf+2.9,'ins');                      // both fire beams; Fine's pushes through
 C.mood('vil',tw,'surprised');C.move('vil',tw+1.4,'getup');C.guard('vil',tw+2.7);C.guard('ins',tw+.6);
 ['ins','vil'].forEach(id=>C.S[id].sort((a,b)=>a[0]-b[0]));C.EV.sort((a,b)=>a[0]-b[0]);
-module.exports={TITLE:'POWERS',SUB:null,WINNER:'INSPECTOR FINE',start:{ins:88,vil:152},S:C.S,MOOD:C.MOOD,EV:C.EV,SLOW:null,CAM:[[0,'wide']],FRAMES:Math.round((tw+3.6)*30)};
+module.exports={TITLE:'POWERS',SUB:null,WINNER:'INSPECTOR FINE',start:{ins:88,vil:152},S:C.S,MOOD:C.MOOD,EV:C.EV,SLOW:null,CAM:[[0,'wide']],MUSIC:[[0,'fight_drums',0]],AMBI:['amb_street',-6],FRAMES:Math.round((tw+3.6)*30)};

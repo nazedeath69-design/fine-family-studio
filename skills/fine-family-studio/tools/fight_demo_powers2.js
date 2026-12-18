@@ -14,4 +14,4 @@ C.mood('vil',tw,'surprised');C.move('vil',tw+1.4,'getup');C.guard('vil',tw+2.7);
 ['ins','vil'].forEach(id=>C.S[id].sort((a,b)=>a[0]-b[0]));C.EV.sort((a,b)=>a[0]-b[0]);
 const SLOWX=(C.SLOW[1]-C.SLOW[0])*(1/C.SLOW[2]-1);
 module.exports={TITLE:'POWERS II',SUB:null,WINNER:'INSPECTOR FINE',start:{ins:75,vil:151},S:C.S,MOOD:C.MOOD,EV:C.EV,SLOW:C.SLOW,
- CAM:[[0,'wide'],[tl+.3+.2*3.6,'two',{z:1.5,ease:true}],[tw+.3,'wide',{ease:true}]],PROPS:[{k:'crate',x:111,y:-1},{k:'parcel',x:121,y:4}],FRAMES:Math.round((tw+3.6+SLOWX)*30)};
+ CAM:[[0,'wide'],[tl+.3+.2*3.6,'two',{z:1.5,ease:true}],[tw+.3,'wide',{ease:true}]],PROPS:[{k:'crate',x:111,y:-1},{k:'parcel',x:121,y:4}],MUSIC:[[0,'suspense',-3],[6.5,'fight_drums',0]],AMBI:['amb_street',-6],FRAMES:Math.round((tw+3.6+SLOWX)*30)};

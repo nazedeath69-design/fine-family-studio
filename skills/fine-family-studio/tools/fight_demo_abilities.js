@@ -15,4 +15,4 @@ C.guard('vil',11.8);
 const tp=C.groundPound(12.0,'vil');                      // ground pound shockwave launches Fine
 C.mood('ins',tp,'surprised');C.move('ins',tp+1.4,'getup');C.guard('ins',tp+2.7);
 ['ins','vil'].forEach(id=>C.S[id].sort((a,b)=>a[0]-b[0]));C.EV.sort((a,b)=>a[0]-b[0]);
-module.exports={TITLE:'ABILITIES',SUB:null,WINNER:'WARDEN TOCK',start:{ins:40,vil:140},S:C.S,MOOD:C.MOOD,EV:C.EV,SLOW:null,CAM:[[0,'wide']],FRAMES:Math.round((tp+4.5)*30)};
+module.exports={TITLE:'ABILITIES',SUB:null,WINNER:'WARDEN TOCK',start:{ins:40,vil:140},S:C.S,MOOD:C.MOOD,EV:C.EV,SLOW:null,CAM:[[0,'wide']],MUSIC:[[0,'suspense',-4],[2.0,'fight_drums',0]],AMBI:['amb_street',-6],FRAMES:Math.round((tp+4.5)*30)};

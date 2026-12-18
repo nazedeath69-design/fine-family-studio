@@ -38,3 +38,15 @@ through hit-stops. One-shots peak-normalised before layering; beds by loudness. 
 - Layer counts for spells: [Game Developer: making of RPG Magic 2 sound pack](https://www.gamedeveloper.com/audio/making-of-rpg-magic-2-sound-pack)
 - Real-world texture (plasma speakers) for energy weapons: [Krotos: sci-fi weaponry sounds](https://www.krotosaudio.com/?p=181916)
 - Ducking depth: [Sound On Sound: Duck Tales](https://www.soundonsound.com/techniques/duck-tales), levels: [Unity Learn: audio mixing](https://learn.unity.com/tutorial/audio-mixing-1)
+
+## What is in the mixer now (sourced Dec 2026, Freesound via Openverse, CC0 / CC BY; credits in assets/sfx/CREDITS.md)
+| event | layers (gain) |
+|---|---|
+| charge | pw_charge (.22) + old riser (.14) + pw_hum aura (.05). The hum is a steady full-scale tone: keep it low or it masks the release |
+| zap (laser, blast, beam) | pw_laser transient (.5) + old zap body (.25) + pw_blast low weight (.2 + .12 x g) |
+| tp | pw_tp (.55) + old blink (.25) + pw_spell sparkle tail (.15) |
+| whoosh (take-off, thrown crate) | pw_whoosh (.75) + old whoosh (.3) |
+| swish | old whoosh and pw_whoosh alternate |
+| fall 'slam' (ground pound, landing) | body fall + pw_slam (.7, pitched down) + pw_blast (.25) |
+| block next to a zap | + pw_shieldhit (.4) |
+Measured on the abilities demo: shots rise 4-7 dB over the moment before them, the music bed sits at about -18 dB.

@@ -6,6 +6,9 @@ def load(f):
     r=subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
     a=np.frombuffer(r,np.float32).copy();return a/(np.abs(a).max()+1e-9)
 S={k:load(f) for k,f in {k:os.path.join(SFX,f) for k,f in dict(wh='whoosh.mp3',b1='bodyhit1.mp3',b2='bodyhit2.mp3',fall='bodyfall.mp3',boom='boom.mp3',zap='zap.wav',charge='charge.wav',tp='teleport.mp3',fire='fire.wav',ice='ice.wav',water='water.wav',steam='steam.wav',alarm='alarm.wav',rain='rain.wav',siren='siren.wav',burst='burst.wav',door='door.wav',clank='clank.wav',cuffs='cuffs.wav',cheer='cheer.wav',popper='popper.wav',thunder='thunder.wav',highfive='highfive.wav',smash='smash.wav',skid='skid.wav',gust='gust.wav',bell='bell.wav',ring='ring.wav',mail='mail.wav',bark='bark.wav',horn='horn.wav',shopbell='shopbell.wav',bounce='bounce.wav',shutter='shutter.wav',xbeep='xbeep.wav',crumbs='crumbs.wav',page='page.wav',sweep='sweep.wav',doorbell='doorbell.wav',creak='creak.wav',sneeze='sneeze.wav',coin='coin.wav',guitar='guitar.wav',snowhit='snowhit.wav',dogshake='dogshake.wav',flutter='flutter.wav',rustle='rustle.wav',clink='clink.wav',skate='skate.wav').items()}.items()}
+# real power sounds sourced from Freesound via Openverse (assets/sfx/CREDITS.md); layered over the older ones, see references/power-sound-design.md
+S.update({k:load(os.path.join(SFX,k+'.wav')) for k in ('pw_charge','pw_laser','pw_blast','pw_shieldon','pw_shieldhit','pw_slam','pw_hum','pw_whoosh','pw_tp','pw_spell') if os.path.exists(os.path.join(SFX,k+'.wav'))})
+PW=lambda k:S.get(k,S['wh'])
 ev=json.load(open('fight_events.json'));N=int(ev['frames']/30*SR)+SR;mix=np.zeros(N,np.float32);amb=np.zeros(N,np.float32)   # mix = sfx bus, amb = ambience bus (rain, hose, crowd beds)
 VOICES=[]   # (start time, id of the source array) of every one-shot placed, for overlap control
 RNG=np.random.default_rng(7)
@@ -30,7 +33,7 @@ pr={'punch':1.25,'cross':1.15,'uppercut':1.05,'haymaker':.85,'kick':1.0,'highkic
 k=0;duck=[]
 for e in ev['log']:
     t,kd,g,who=e['t'],e['k'],e['g'],e['who'];k+=1
-    if kd=='swish':put(S['wh'],t,.35,pr.get(g,1),.45)
+    if kd=='swish':put(S['wh'] if k%2 else PW('pw_whoosh'),t,.35,pr.get(g,1),.45)   # two real whoosh takes alternate
     elif kd=='hit':
         put(S['b1' if k%2 else 'b2'],t,.6+.15*g,1.05-.1*g)       # pitched down = bigger body
         put(S['b2' if k%2 else 'b1'],t+.004,.35*g,.7)              # low layer
@@ -46,13 +49,19 @@ for e in ev['log']:
     elif kd=='slow':    # slow-mo ramp: reversed whoosh rising into the finisher, music drops out
         L=e['fz'];r=S['wh'][::-1].copy();r=np.interp(np.linspace(0,len(r)-1,int(L*SR)),np.arange(len(r)),r).astype(np.float32)
         put(r*np.linspace(.2,1,len(r)).astype(np.float32),t,.7);duck.append((t,t+L))
-    elif kd=='block':put(S['b2'],t,.35,1.5,.3)
+    elif kd=='block':
+        put(S['b2'],t,.35,1.5,.3)
+        if e.get('h') is None and who in('ins','vil') and any(x['k']=='zap' and abs(x['t']-t)<.2 for x in ev['log']):put(PW('pw_shieldhit'),t,.4,1.0,.9)   # a shot stopped by the energy shield
     elif kd=='whiff':put(S['wh'],t-.05,.2,1.3,.3)
-    elif kd=='fall':put(S['fall'],t,.8,1.0,1.4)
-    elif kd=='zap':put(S['zap'],t,.55,1.0,.6)          # laser / energy shot release
-    elif kd=='charge':put(S['charge'],t,.4,1.0,1.4)    # power-up, blast charge
-    elif kd=='tp':put(S['tp'],t,.6,1.0,.8)             # teleport
-    elif kd=='whoosh':put(S['wh'],t,.6,.8,.9)          # take-off, fly
+    elif kd=='fall':
+        put(S['fall'],t,.8,1.0,1.4)
+        if e.get('h')=='slam':put(PW('pw_slam'),t,.7,.85,1.6);put(PW('pw_blast'),t,.25,.6,1.0)   # ground pound: heavy fall + low burst
+    elif kd=='zap':   # energy shot: transient (real laser) + body (old zap) + weight for big ones (low blast)
+        put(PW('pw_laser'),t,.5,1.0,.8);put(S['zap'],t,.25,1.0,.6)
+        put(PW('pw_blast'),t,.2+.12*g,1.0-.05*g,1.2)
+    elif kd=='charge':put(PW('pw_charge'),t,.22,1.0,1.1);put(S['charge'],t,.14,1.0,1.3);put(PW('pw_hum'),t,.05,1.0,1.2)   # power-up: rising charge + old riser + low aura hum
+    elif kd=='tp':put(PW('pw_tp'),t,.55,1.0,.6);put(S['tp'],t,.25,1.0,.8);put(PW('pw_spell'),t+.05,.15,1.0,.8)   # teleport: zap + old blink + sparkle tail
+    elif kd=='whoosh':put(PW('pw_whoosh'),t,.75,.8,.9);put(S['wh'],t,.3,.7,.9)          # take-off, fly, thrown crate
     elif kd=='fire':put(S['fire'],t,.7,1.0,1.3)
     elif kd=='ice':put(S['ice'],t,.7,1.0,1.2)
     elif kd=='water':put(S['water'],t,.6,1.0,1.5)     # extinguisher spray
@@ -151,7 +160,7 @@ for j,(t0,name,gdb) in enumerate(plan):
     t1=plan[j+1][0] if j+1<len(plan) else L;a=music_track(name)
     if a is None or name=='none':continue
     xf=int(1.5*SR);n=min(int((t1-t0+(1.5 if j+1<len(plan) else 0))*SR),N-int(t0*SR));out=loop_to(a,n,xf)
-    rms=np.sqrt(np.mean(out**2))+1e-9;out=out*(.1/rms)*10**(gdb/20)   # every track to the same bed level, then the demo's trim (dB)
+    rms=np.sqrt(np.mean(out**2))+1e-9;out=out*(.056/rms)*10**(gdb/20)   # every track to the same bed level (5 dB under the old .1: effects must stand clear of it), then the demo's trim (dB)
     fi=min(int(.8*SR),n);out[:fi]*=np.linspace(0,1,fi)
     if j+1<len(plan) and n>xf:out[-xf:]*=np.linspace(1,0,xf)   # crossfade into the next cue
     i0=int(t0*SR);mus[i0:i0+n]+=out
@@ -161,12 +170,18 @@ if not plan and any(e['k'] in ('hit','clash','swish') for e in ev['log']):   # t
         mus[i:i+n]+=np.sin(2*np.pi*(55+60*np.exp(-x*30))*x)*np.exp(-x*18)*.3
         j=int((b+.1875)*SR);h=np.random.default_rng(int(b*10)).standard_normal(int(.04*SR))*np.exp(-np.arange(int(.04*SR))/SR*90)*.05;mus[j:j+len(h)]+=h
 fs=int((L-2.4)*SR);mus[fs:]*=np.linspace(1,0,N-fs)
+# ---- ambience bed: AMBI=[name, gain dB] from the demo (a real street recording under the whole scene, never ducked)
+ab=ev.get('ambi')
+if ab:
+    a=music_track(ab[0])
+    if a is not None:
+        b=loop_to(a,N,int(2*SR));b=b*(.03/(np.sqrt(np.mean(b**2))+1e-9))*10**(ab[1]/20);f=int(1.0*SR);b[:f]*=np.linspace(0,1,f);b[-f:]*=np.linspace(1,0,f);amb+=b
 # ---- ducking: hard drop through hit-stops (duck list) + sidechain: music follows the sfx bus down by up to 8 dB
 env=np.ones(N,np.float32)
 for a,b in duck:
     i,j=int(a*SR),int(b*SR);env[i:j]=0.08;r=int(.15*SR);env[j:j+r]=np.minimum(env[j:j+r],np.linspace(.08,1,len(env[j:j+r])))
 hop=int(.01*SR);fr=np.sqrt(np.convolve(mix**2,np.ones(int(.05*SR))/int(.05*SR),'same')[::hop])+1e-9
-db=20*np.log10(fr);red=np.clip((db+30)/12,0,1)*8   # sfx above -30 dBFS starts pulling the music, full 8 dB at -18
+db=20*np.log10(fr);red=np.clip((db+30)/12,0,1)*10   # sfx above -30 dBFS starts pulling the music, full 10 dB at -18
 sm=np.zeros_like(red);g=0
 for i,v in enumerate(red):g=v if v>g else g+(v-g)*(hop/SR)/.3;sm[i]=g   # instant attack, 300 ms release
 sc=10**(-np.repeat(sm,hop)[:N]/20);sc=np.pad(sc,(0,max(0,N-len(sc))),constant_values=1)

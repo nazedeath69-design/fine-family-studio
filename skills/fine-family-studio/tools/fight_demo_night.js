@@ -20,5 +20,5 @@ const tb=C.copsBoard('cop','co2',tl);                                // officers
 const tg=+(tb+.5).toFixed(2),te=C.copLeave(tg,-120);
 C.crowd(['stu','tou','che'],tg,te+.4);C.move('ins',+(tg+.2).toFixed(2),'victory');
 module.exports={TITLE:'NIGHT ARREST',SUB:null,WINNER:'INSPECTOR FINE',SLOW:null,start:{ins:112,vil:154},S:C.S,MOOD:C.MOOD,EV:C.EV,EXTRA:C.EXTRA,COP:C.COP,HIDE:C.HIDE,WEATHER:C.WEATHER,LAMPS:C.LAMPS,GRATES:C.GRATES,
- CAM:[[0,'wide',{x:120}]],PROPS:[],FRAMES:Math.round((te+.8)*30)};
+ CAM:[[0,'wide',{x:120}]],PROPS:[],MUSIC:[[0,'suspense',-5]],FRAMES:Math.round((te+.8)*30)};
 console.error('cuffed',tc,'load',tl,'end',te);

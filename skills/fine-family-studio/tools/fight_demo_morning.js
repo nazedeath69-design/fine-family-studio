@@ -11,4 +11,4 @@ const t2=C.meet('ins','dot',t1+.6,'hug');
 const t3=C.holdDoor('ins','dot',t2+.4,117);
 module.exports={TITLE:'',SUB:null,WINNER:'',SLOW:null,start:{ins:40,vil:300},S:C.S,MOOD:C.MOOD,EV:C.EV,EXTRA:C.EXTRA,HIDE:C.HIDE,AWAY:C.AWAY,WEATHER:C.WEATHER,
  OPENSIGN:C.OPENSIGN,PARK:C.PARK,CLOUDSHAD:{n:2,spd:6,a:.22},
- CAM:[[0,'wide',{x:120}]],PROPS:[],FRAMES:Math.ceil((t3+1.5)*30)};
+ CAM:[[0,'wide',{x:120}]],PROPS:[],MUSIC:[[0,'street_day',-4]],AMBI:['amb_street',0],FRAMES:Math.ceil((t3+1.5)*30)};

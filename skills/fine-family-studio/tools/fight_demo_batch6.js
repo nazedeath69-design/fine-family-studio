@@ -14,4 +14,4 @@ C.add('dot',-18,1,'happy',{show:22});C.skate('dot',22,-18,272,{carve:166});
 module.exports={TITLE:'',SUB:null,WINNER:'',SLOW:null,start:{ins:-40,vil:300},S:C.S,MOOD:C.MOOD,EV:C.EV,EXTRA:C.EXTRA,HIDE:C.HIDE,AWAY:C.AWAY,WEATHER:C.WEATHER,
  GUSTS:C.GUSTS,WINCLEAN:C.WINCLEAN,HOPSCOTCH:C.HOPSCOTCH,CAFESET:C.CAFESET,ROLLBALLS:C.ROLLBALLS,
  LANES:C.LANES,
- CAM:[[0,'wide',{x:120}],[11,'single',{who:'gra',x:172}],[21,'wide',{x:120}]],PROPS:[],FRAMES:30*30};   // wide street / single on Gramps at the glass / wide for the pass and the skater
+ CAM:[[0,'wide',{x:120}],[11,'single',{who:'gra',x:172}],[21,'wide',{x:120}]],PROPS:[],MUSIC:[[0,'street_day',-3]],AMBI:['amb_street',0],FRAMES:30*30};   // wide street / single on Gramps at the glass / wide for the pass and the skater
