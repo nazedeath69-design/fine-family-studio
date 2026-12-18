@@ -1,7 +1,48 @@
 {
 "length": 1103,
-"lufs": -14,
-"sheet_head": "# Audio Cue Sheet: \"One Turn\", Part 1\n\nPhase 3, pass A (music, ambience, foley/SFX, homage and meme cues), on the Shot List's clock (18:23).\nPass B adds the dialogue bus (80 performed lines) with the ducking rule: beds -9 dB under lines (-15 dB in fights), 80 ms ramps.\nEvery recording is real and licensed (CC0 or CC BY, Freesound via Openverse); credits in `assets/music/CREDITS.md` and `assets/sfx/CREDITS.md`.\nFight micro-hits come from the fight renders themselves (`tools/fight_audio.py`) in the alignment phase; the key hits are placed here.\n**[MEME]** and **[ANIME]** cues can each be removed with one line in `part1_audio_cues.py` (`mute=1`).\nBuilt with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-studio/tools/episode_mix.py part1_audio_cues.json part1_audio_draft.wav --sheet part1_audio_cue_sheet.md`.\n\n",
+"lufs": -13.7,
+"fights": [
+[
+344,
+364
+],
+[
+414,
+524
+],
+[
+764,
+812
+],
+[
+904,
+954
+],
+[
+970,
+994
+]
+],
+"dips": [
+[
+72,
+80,
+-10
+],
+[
+1062,
+1066,
+-12
+]
+],
+"lowpass": [
+[
+386,
+391.5,
+2500
+]
+],
+"sheet_head": "# Audio Cue Sheet: \"One Turn\", Part 1\n\nPhase 3, pass B: music, ambience, foley/SFX, homage and meme cues, and the dialogue bus (80 performed lines), on the Shot List's clock (18:23).\nUnder every line music and ambience duck -9 dB (-15 dB in fights), 80 ms ramps; voices are synthetic (tools/vo.py), files in `voice/`.\nEvery recording is real and licensed (CC0 or CC BY, Freesound via Openverse); credits in `assets/music/CREDITS.md` and `assets/sfx/CREDITS.md`.\nFight micro-hits come from the fight renders themselves (`tools/fight_audio.py`) in the alignment phase; the key hits are placed here.\n**[MEME]** and **[ANIME]** cues can each be removed with one line in `part1_audio_cues.py` (`mute=1`).\nBuilt with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-studio/tools/episode_mix.py part1_audio_cues.json part1_audio_mix.wav --sheet part1_audio_cue_sheet.md`.\n\n",
 "cues": [
 {
 "shot": "1.1",
@@ -61,7 +102,7 @@
 },
 {
 "shot": "1.1",
-"t": 9.0,
+"t": 6.5,
 "layer": "SFX",
 "snd": "sfx/thunder.wav",
 "desc": "One thunder roll before the line",
@@ -197,7 +238,7 @@
 },
 {
 "shot": "3.3",
-"t": 96.0,
+"t": 97.8,
 "layer": "MEME",
 "snd": "sfx/p1/meme_scratch.mp3",
 "desc": "Record scratch on \"Before... weather?\"",
@@ -445,7 +486,7 @@
 "snd": "sfx/pw_hum.wav",
 "desc": "Gravity core: the Guard floats up",
 "why": "Power shown without cruelty",
-"g": -17,
+"g": -22,
 "d": 3,
 "fo": 0.5
 },
@@ -936,7 +977,7 @@
 },
 {
 "shot": "10.3",
-"t": 570.0,
+"t": 576.5,
 "layer": "SFX",
 "snd": "sfx/p1/tower_bell.mp3",
 "desc": "The tower clock restarts: one bell",
@@ -945,7 +986,7 @@
 },
 {
 "shot": "10.3",
-"t": 571.0,
+"t": 577.5,
 "layer": "SFX",
 "snd": "sfx/p1/clock_tick.mp3",
 "desc": "Clock ticking again",
@@ -956,7 +997,7 @@
 },
 {
 "shot": "10.3",
-"t": 574.0,
+"t": 580,
 "layer": "SFX",
 "snd": "sfx/p1/keeper_march.mp3",
 "desc": "Keepers march into the hall",
@@ -1697,7 +1738,7 @@
 },
 {
 "shot": "20.1",
-"t": 1041.0,
+"t": 1043.0,
 "layer": "MEME",
 "snd": "sfx/p1/meme_trombone.mp3",
 "desc": "Sad trombone on \"It's been twelve hours.\"",
@@ -1792,6 +1833,726 @@
 "desc": "One bell on the title card",
 "why": "Part 2: The Other Sky",
 "g": -11
+},
+{
+"shot": "1",
+"t": 8.8,
+"layer": "DLG",
+"snd": "./voice/line_01.flac",
+"desc": "Fine: One turn is all I need.",
+"why": "line 1 (quiet)",
+"g": 0
+},
+{
+"shot": "2",
+"t": 25.0,
+"layer": "DLG",
+"snd": "./voice/line_02.flac",
+"desc": "Narrator: Every family has a secret. This one fits in a pocket.",
+"why": "line 2 (neutral)",
+"g": 0
+},
+{
+"shot": "3",
+"t": 47.4,
+"layer": "DLG",
+"snd": "./voice/line_03.flac",
+"desc": "Pip: Case partner, reporting for duty!",
+"why": "line 3 (excited)",
+"g": 0
+},
+{
+"shot": "3",
+"t": 50.0,
+"layer": "DLG",
+"snd": "./voice/line_04.flac",
+"desc": "Fine: School partner, reporting for school.",
+"why": "line 4 (amused)",
+"g": 0
+},
+{
+"shot": "3",
+"t": 54.5,
+"layer": "DLG",
+"snd": "./voice/line_05.flac",
+"desc": "Pip: Dad. I found Mrs. Pell's cat yesterday. Alone.",
+"why": "line 5 (excited)",
+"g": 0
+},
+{
+"shot": "3",
+"t": 58.3,
+"layer": "DLG",
+"snd": "./voice/line_06.flac",
+"desc": "Mina: He found it in our laundry basket.",
+"why": "line 6 (amused)",
+"g": 0
+},
+{
+"shot": "3",
+"t": 61.2,
+"layer": "DLG",
+"snd": "./voice/line_07.flac",
+"desc": "Pip: Alone!",
+"why": "line 7 (excited)",
+"g": 0
+},
+{
+"shot": "3",
+"t": 82.5,
+"layer": "DLG",
+"snd": "./voice/line_08.flac",
+"desc": "Mina: That old thing still running late?",
+"why": "line 8 (happy)",
+"g": 0
+},
+{
+"shot": "3",
+"t": 85.6,
+"layer": "DLG",
+"snd": "./voice/line_09.flac",
+"desc": "Fine: Running... differently.",
+"why": "line 9 (quiet)",
+"g": 0
+},
+{
+"shot": "3",
+"t": 89.0,
+"layer": "DLG",
+"snd": "./voice/line_10.flac",
+"desc": "Gramps: Watches do that. Before weather.",
+"why": "line 10 (neutral)",
+"g": 0
+},
+{
+"shot": "3",
+"t": 93.4,
+"layer": "DLG",
+"snd": "./voice/line_11.flac",
+"desc": "Mina: It's sunny, Otto.",
+"why": "line 11 (amused)",
+"g": 0
+},
+{
+"shot": "3",
+"t": 95.8,
+"layer": "DLG",
+"snd": "./voice/line_12.flac",
+"desc": "Gramps: Before weather.",
+"why": "line 12 (tender)",
+"g": 0
+},
+{
+"shot": "4",
+"t": 133.6,
+"layer": "DLG",
+"snd": "./voice/line_13.flac",
+"desc": "Brick: Sorry. Sorry.",
+"why": "line 13 (neutral)",
+"g": 0
+},
+{
+"shot": "4",
+"t": 147.0,
+"layer": "DLG",
+"snd": "./voice/line_14.flac",
+"desc": "Dot: Power cut on Bell Street at 6:04. Bakery ovens died. And this. It's pointing at the clock tower. All of them are.",
+"why": "line 14 (determined)",
+"g": 0
+},
+{
+"shot": "4",
+"t": 155.6,
+"layer": "DLG",
+"snd": "./voice/line_15.flac",
+"desc": "Pip: A case! A real case!",
+"why": "line 15 (excited)",
+"g": 0
+},
+{
+"shot": "4",
+"t": 157.8,
+"layer": "DLG",
+"snd": "./voice/line_16.flac",
+"desc": "Fine: A school day. A real school day.",
+"why": "line 16 (amused)",
+"g": 0
+},
+{
+"shot": "4",
+"t": 162.0,
+"layer": "DLG",
+"snd": "./voice/line_17.flac",
+"desc": "Pip: You always say the job is to help people.",
+"why": "line 17 (sad)",
+"g": 0
+},
+{
+"shot": "4",
+"t": 171.0,
+"layer": "DLG",
+"snd": "./voice/line_18.flac",
+"desc": "Fine: The job is to come home. Every day. That's the whole job.",
+"why": "line 18 (tender)",
+"g": 0
+},
+{
+"shot": "5",
+"t": 197.0,
+"layer": "DLG",
+"snd": "./voice/line_19.flac",
+"desc": "Clerk: The clock stopped at twelve. Then the pigeons flew. Backwards.",
+"why": "line 19 (scared)",
+"g": 0
+},
+{
+"shot": "5",
+"t": 202.8,
+"layer": "DLG",
+"snd": "./voice/line_20.flac",
+"desc": "Mina: Backwards how?",
+"why": "line 20 (surprised)",
+"g": 0
+},
+{
+"shot": "5",
+"t": 206.4,
+"layer": "DLG",
+"snd": "./voice/line_21.flac",
+"desc": "Clerk: ...Wrong.",
+"why": "line 21 (tired)",
+"g": 0
+},
+{
+"shot": "5",
+"t": 238.5,
+"layer": "DLG",
+"snd": "./voice/line_22.flac",
+"desc": "Krell: Citizens. Do not be afraid. I have come to save you.",
+"why": "line 22 (cold)",
+"g": 0
+},
+{
+"shot": "5",
+"t": 251.0,
+"layer": "DLG",
+"snd": "./voice/line_23.flac",
+"desc": "Guard: Sir, any gathering over twelve people needs a perm\u2014",
+"why": "line 23 (angry)",
+"g": 0
+},
+{
+"shot": "5",
+"t": 257.5,
+"layer": "DLG",
+"snd": "./voice/line_24.flac",
+"desc": "Guard: ...I'll come back to that.",
+"why": "line 24 (tired)",
+"g": 0
+},
+{
+"shot": "5",
+"t": 268.0,
+"layer": "DLG",
+"snd": "./voice/line_25.flac",
+"desc": "Krell: Interesting. An anomaly.",
+"why": "line 25 (cold)",
+"g": 0
+},
+{
+"shot": "6",
+"t": 277,
+"layer": "DLG",
+"snd": "./voice/line_26.flac",
+"desc": "Brick: Everybody out! Out! Sorry! Sorry! ...Not sorry.",
+"why": "line 26 (shout)",
+"g": 0
+},
+{
+"shot": "6",
+"t": 286,
+"layer": "DLG",
+"snd": "./voice/line_27.flac",
+"desc": "Dot: Forty-one, forty-two. Brick, eight more!",
+"why": "line 27 (determined)",
+"g": 0
+},
+{
+"shot": "6",
+"t": 295,
+"layer": "DLG",
+"snd": "./voice/line_28.flac",
+"desc": "Brick: I can do... eight more...",
+"why": "line 28 (sad)",
+"g": 0
+},
+{
+"shot": "7",
+"t": 327,
+"layer": "DLG",
+"snd": "./voice/line_29.flac",
+"desc": "Fine: Sovereign whoever-you-are. You're under arrest.",
+"why": "line 29 (determined)",
+"g": 0
+},
+{
+"shot": "7",
+"t": 332,
+"layer": "DLG",
+"snd": "./voice/line_30.flac",
+"desc": "Krell: On what charge?",
+"why": "line 30 (cold)",
+"g": 0
+},
+{
+"shot": "7",
+"t": 334.2,
+"layer": "DLG",
+"snd": "./voice/line_31.flac",
+"desc": "Fine: Unlicensed... universe entry.",
+"why": "line 31 (neutral)",
+"g": 0
+},
+{
+"shot": "7",
+"t": 337.6,
+"layer": "DLG",
+"snd": "./voice/line_32.flac",
+"desc": "Krell: You have a law for that?",
+"why": "line 32 (amused)",
+"g": 0
+},
+{
+"shot": "7",
+"t": 340.2,
+"layer": "DLG",
+"snd": "./voice/line_33.flac",
+"desc": "Fine: I'm writing it now.",
+"why": "line 33 (amused)",
+"g": 0
+},
+{
+"shot": "7",
+"t": 366,
+"layer": "DLG",
+"snd": "./voice/line_34.flac",
+"desc": "Krell: Rest, Inspector. I'll fix your world for you.",
+"why": "line 34 (cold)",
+"g": 0
+},
+{
+"shot": "8",
+"t": 386.8,
+"layer": "DLG",
+"snd": "./voice/line_35.flac",
+"desc": "Young Gramps: Only when there's no other way.",
+"why": "line 35 (tender)",
+"g": 0
+},
+{
+"shot": "8",
+"t": 400,
+"layer": "DLG",
+"snd": "./voice/line_36.flac",
+"desc": "Brick: ...Since when can he do that?",
+"why": "line 36 (surprised)",
+"g": 0
+},
+{
+"shot": "9",
+"t": 465,
+"layer": "DLG",
+"snd": "./voice/line_37.flac",
+"desc": "Mina: He has to get hit first. Every time. He has to get hurt first.",
+"why": "line 37 (crying)",
+"g": 0
+},
+{
+"shot": "10",
+"t": 544.5,
+"layer": "DLG",
+"snd": "./voice/line_38.flac",
+"desc": "Krell: Adaptive response. Triggered by injury. You adapt to what wounds you.",
+"why": "line 38 (cold)",
+"g": 0
+},
+{
+"shot": "10",
+"t": 553,
+"layer": "DLG",
+"snd": "./voice/line_39.flac",
+"desc": "Krell: Then I will wound what you love.",
+"why": "line 39 (cold)",
+"g": 0
+},
+{
+"shot": "10",
+"t": 560,
+"layer": "DLG",
+"snd": "./voice/line_40.flac",
+"desc": "Mayor: Stop! Stop! The town hall is yours. Just... stop.",
+"why": "line 40 (scared)",
+"g": 0
+},
+{
+"shot": "10",
+"t": 567.5,
+"layer": "DLG",
+"snd": "./voice/line_41.flac",
+"desc": "Krell: Wise. Bring me the watch by midnight, Inspector. Or I take your town one street at a time.",
+"why": "line 41 (cold)",
+"g": 0
+},
+{
+"shot": "11",
+"t": 588,
+"layer": "DLG",
+"snd": "./voice/line_42.flac",
+"desc": "Mina: How long?",
+"why": "line 42 (quiet)",
+"g": 0
+},
+{
+"shot": "11",
+"t": 590,
+"layer": "DLG",
+"snd": "./voice/line_43.flac",
+"desc": "Fine: Since I was Pip's age.",
+"why": "line 43 (sad)",
+"g": 0
+},
+{
+"shot": "11",
+"t": 595,
+"layer": "DLG",
+"snd": "./voice/line_44.flac",
+"desc": "Mina: Twenty-five years. Our whole marriage.",
+"why": "line 44 (angry)",
+"g": 0
+},
+{
+"shot": "11",
+"t": 599.5,
+"layer": "DLG",
+"snd": "./voice/line_45.flac",
+"desc": "Fine: Telling you made you a target.",
+"why": "line 45 (sad)",
+"g": 0
+},
+{
+"shot": "11",
+"t": 605,
+"layer": "DLG",
+"snd": "./voice/line_46.flac",
+"desc": "Mina: We were already a target. We're your family. That's what a target is.",
+"why": "line 46 (angry)",
+"g": 0
+},
+{
+"shot": "12",
+"t": 657,
+"layer": "DLG",
+"snd": "./voice/line_47.flac",
+"desc": "Chef: Nobody plans on an empty stomach.",
+"why": "line 47 (happy)",
+"g": 0
+},
+{
+"shot": "12",
+"t": 678.5,
+"layer": "DLG",
+"snd": "./voice/line_48.flac",
+"desc": "Brick: Sorry. It's very good soup.",
+"why": "line 48 (happy)",
+"g": 0
+},
+{
+"shot": "12",
+"t": 686.5,
+"layer": "DLG",
+"snd": "./voice/line_49.flac",
+"desc": "Dot: Mina's photo. Every core swap takes two seconds. White light. For two seconds he has nothing.",
+"why": "line 49 (determined)",
+"g": 0
+},
+{
+"shot": "12",
+"t": 693.8,
+"layer": "DLG",
+"snd": "./voice/line_50.flac",
+"desc": "Mina: And every attack he's never used is one you have to bleed for.",
+"why": "line 50 (sad)",
+"g": 0
+},
+{
+"shot": "12",
+"t": 699.0,
+"layer": "DLG",
+"snd": "./voice/line_51.flac",
+"desc": "Dot: So we don't let him choose. Brick keeps the Keepers busy. I ring the tower bell: the sound wave should scramble his visor so he can't scan you. Mina blinds him on my signal.",
+"why": "line 51 (determined)",
+"g": 0
+},
+{
+"shot": "12",
+"t": 710.2,
+"layer": "DLG",
+"snd": "./voice/line_52.flac",
+"desc": "Fine: No. I go alone.",
+"why": "line 52 (determined)",
+"g": 0
+},
+{
+"shot": "12",
+"t": 714.2,
+"layer": "DLG",
+"snd": "./voice/line_53.flac",
+"desc": "Pip: Can I\u2014",
+"why": "line 53 (excited)",
+"g": 0
+},
+{
+"shot": "12",
+"t": 715.0,
+"layer": "DLG",
+"snd": "./voice/line_54.flac",
+"desc": "Fine: No.",
+"why": "line 54 (angry)",
+"g": 0
+},
+{
+"shot": "12",
+"t": 716.0,
+"layer": "DLG",
+"snd": "./voice/line_55.flac",
+"desc": "Gramps: That watch was never meant to make you strong, son. It was meant to keep you standing. Standing with someone.",
+"why": "line 55 (tender)",
+"g": 0
+},
+{
+"shot": "14",
+"t": 754,
+"layer": "DLG",
+"snd": "./voice/line_56.flac",
+"desc": "Krell: You came alone. You people always do.",
+"why": "line 56 (cold)",
+"g": 0
+},
+{
+"shot": "14",
+"t": 805.5,
+"layer": "DLG",
+"snd": "./voice/line_57.flac",
+"desc": "Fine: It's over.",
+"why": "line 57 (tired)",
+"g": 0
+},
+{
+"shot": "14",
+"t": 809,
+"layer": "DLG",
+"snd": "./voice/line_58.flac",
+"desc": "Krell: Look behind you.",
+"why": "line 58 (amused)",
+"g": 0
+},
+{
+"shot": "15",
+"t": 845,
+"layer": "DLG",
+"snd": "./voice/line_59.flac",
+"desc": "Fine: Pip. Pip. Look at me.",
+"why": "line 59 (crying)",
+"g": 0
+},
+{
+"shot": "15",
+"t": 850.5,
+"layer": "DLG",
+"snd": "./voice/line_60.flac",
+"desc": "Pip: Sorry. I wanted to help.",
+"why": "line 60 (crying)",
+"g": 0
+},
+{
+"shot": "15",
+"t": 864,
+"layer": "DLG",
+"snd": "./voice/line_61.flac",
+"desc": "Krell: Midnight, Inspector. You know where.",
+"why": "line 61 (cold)",
+"g": 0
+},
+{
+"shot": "16",
+"t": 880,
+"layer": "DLG",
+"snd": "./voice/line_62.flac",
+"desc": "Fine: I can't do this alone.",
+"why": "line 62 (crying)",
+"g": 0
+},
+{
+"shot": "16",
+"t": 885.4,
+"layer": "DLG",
+"snd": "./voice/line_63.flac",
+"desc": "Mina: You never had to.",
+"why": "line 63 (tender)",
+"g": 0
+},
+{
+"shot": "16",
+"t": 896.5,
+"layer": "DLG",
+"snd": "./voice/line_64.flac",
+"desc": "Gramps: Then don't.",
+"why": "line 64 (tender)",
+"g": 0
+},
+{
+"shot": "16",
+"t": 906,
+"layer": "DLG",
+"snd": "./voice/line_65.flac",
+"desc": "Dot: Two seconds. Brick, make him need them.",
+"why": "line 65 (determined)",
+"g": 0
+},
+{
+"shot": "16",
+"t": 910.5,
+"layer": "DLG",
+"snd": "./voice/line_66.flac",
+"desc": "Brick: Sorry in advance.",
+"why": "line 66 (amused)",
+"g": 0
+},
+{
+"shot": "17",
+"t": 916,
+"layer": "DLG",
+"snd": "./voice/line_67.flac",
+"desc": "Brick: Sorry! Sorry! ...Not sorry.",
+"why": "line 67 (shout)",
+"g": 0
+},
+{
+"shot": "17",
+"t": 927.6,
+"layer": "DLG",
+"snd": "./voice/line_68.flac",
+"desc": "Gramps: Mind the step.",
+"why": "line 68 (amused)",
+"g": 0
+},
+{
+"shot": "18",
+"t": 959,
+"layer": "DLG",
+"snd": "./voice/line_69.flac",
+"desc": "Fine: One turn is all I need.",
+"why": "line 69 (determined)",
+"g": 0
+},
+{
+"shot": "18",
+"t": 984.5,
+"layer": "DLG",
+"snd": "./voice/line_70.flac",
+"desc": "Pip: Dad! The white light! He's switching!",
+"why": "line 70 (shout)",
+"g": 0
+},
+{
+"shot": "19",
+"t": 1007,
+"layer": "DLG",
+"snd": "./voice/line_71.flac",
+"desc": "Krell: Thirty days. My world has thirty days. I conquered it to keep it alive. It wasn't enough.",
+"why": "line 71 (tired)",
+"g": 0
+},
+{
+"shot": "19",
+"t": 1020.3,
+"layer": "DLG",
+"snd": "./voice/line_72.flac",
+"desc": "Fine: Then stop fighting us. Let us help.",
+"why": "line 72 (tender)",
+"g": 0
+},
+{
+"shot": "19",
+"t": 1024.2,
+"layer": "DLG",
+"snd": "./voice/line_73.flac",
+"desc": "Krell: Help? You couldn't even protect one boy without falling into a fountain.",
+"why": "line 73 (angry)",
+"g": 0
+},
+{
+"shot": "19",
+"t": 1030.4,
+"layer": "DLG",
+"snd": "./voice/line_74.flac",
+"desc": "Krell: This was never about your town, Inspector.",
+"why": "line 74 (cold)",
+"g": 0
+},
+{
+"shot": "20",
+"t": 1037.5,
+"layer": "DLG",
+"snd": "./voice/line_75.flac",
+"desc": "Guard: Can someone get me down? It's been twelve hours.",
+"why": "line 75 (tired)",
+"g": 0
+},
+{
+"shot": "20",
+"t": 1046,
+"layer": "DLG",
+"snd": "./voice/line_76.flac",
+"desc": "Brick: Sorry.",
+"why": "line 76 (amused)",
+"g": 0
+},
+{
+"shot": "20",
+"t": 1052,
+"layer": "DLG",
+"snd": "./voice/line_77.flac",
+"desc": "Pip: So... partners?",
+"why": "line 77 (quiet)",
+"g": 0
+},
+{
+"shot": "20",
+"t": 1056.5,
+"layer": "DLG",
+"snd": "./voice/line_78.flac",
+"desc": "Fine: Partners.",
+"why": "line 78 (tender)",
+"g": 0
+},
+{
+"shot": "21",
+"t": 1085,
+"layer": "DLG",
+"snd": "./voice/line_79.flac",
+"desc": "Dot: How many people are in his world?",
+"why": "line 79 (quiet)",
+"g": 0
+},
+{
+"shot": "21",
+"t": 1089.5,
+"layer": "DLG",
+"snd": "./voice/line_80.flac",
+"desc": "Gramps: All of them.",
+"why": "line 80 (sad)",
+"g": 0
 }
 ]
 }

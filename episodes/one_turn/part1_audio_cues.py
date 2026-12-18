@@ -22,7 +22,7 @@ q('1.1', '0:00', 'MUS', M('threat_drone'), 'Low threat drone', 'Something huge i
 q('1.1', '0:02.5', 'SFX', P('fountain_splash'), 'Knee into the puddle', 'He is down', g=-10, rate=.8)
 q('1.1', '0:05', 'SFX', P('cloth'), 'Wet coat as he rises, one foot at a time', 'Effort is audible', d=4, g=-12)
 q('1.1', '0:06', 'SFX', P('krell_hum'), 'Krell\'s visor whine far behind', 'The threat is present before he is seen', d=6, g=-18, fi=1, fo=2)
-q('1.1', '0:09', 'SFX', X('thunder.wav'), 'One thunder roll before the line', 'Punctuates the vow', g=-6)
+q('1.1', 6.5, 'SFX', X('thunder.wav'), 'One thunder roll before the line', 'Punctuates the vow', g=-6)
 q('1.2', '0:13.4', 'SFX', X('w_click.wav'), 'CLICK of the watch crown', 'The hook\'s question lives in this sound', g=-2)
 q('1.2', '0:13.6', 'SFX', X('k_bell.wav'), 'Soft gold chime as the ring washes the glass', 'The power, felt not explained', g=-14)
 q('1.2', '0:14.2', 'SFX', P('clock_tick'), 'The second hand ticking (backwards)', 'Carries over the cut into Scene 2', d=10.5, g=-8, mix='continues unbroken across 0:22 (Transition Spec)')
@@ -39,7 +39,7 @@ q('3.1', '0:40', 'SFX', X('page.wav'), 'Gramps turns the newspaper', 'Gramps pre
 q('3.1', '0:47', 'SFX', X('door.wav'), 'Pip bursts in', 'Pip\'s entrance: "Case partner, reporting!"', g=-10)
 q('3.1', '0:48', 'MUS', M('pip_cute'), 'Pip\'s music-box motif', 'Pip\'s want, played light', d=20, g=-14, fi=1, fo=3)
 q('3.2', '1:12', 'SFX', X('w_tick.wav'), 'The watch stutters: one tick backwards', 'Clue plant 1 must be heard as well as seen', g=-4)
-q('3.3', '1:36', 'MEME', P('meme_scratch'), 'Record scratch on "Before... weather?"', 'Comic beat: everyone stops', g=-10, mix='source: Freesound CC0 (musicvision31); one line to remove')
+q('3.3', 97.8, 'MEME', P('meme_scratch'), 'Record scratch on "Before... weather?"', 'Comic beat: everyone stops', g=-10, mix='source: Freesound CC0 (musicvision31); one line to remove')
 q('3.3', '1:50', 'SFX', X('crumbs.wav'), 'Pip drops toast crumbs', 'Breakfast chaos', g=-16)
 
 # ---------- Scene 4: walk to school (2:00-3:14) ----------
@@ -65,7 +65,7 @@ q('5.2', '3:45.2', 'SFX', X('k_bell.wav'), 'Light stairs fold down, step tones',
 q('5.2', '3:44', 'AMB', M('amb_wind'), 'Wind rises over the square', 'Weather changes with the threat', d=50, g=-10, fi=4, fo=3)
 q('5.3', '3:54', 'MUS', M('krell_theme'), 'Krell\'s theme (dark, tense)', 'The villain\'s theme, first statement', d=40, g=-10, fi=2, fo=4)
 q('5.3', '3:54', 'SFX', P('krell_hum'), 'Gauntlet and visor hum as he descends', 'His signature sound', d=14, g=-16, fi=2, fo=2)
-q('5.4', '4:12', 'SFX', X('pw_hum.wav'), 'Gravity core: the Guard floats up', 'Power shown without cruelty', d=3, g=-12, fo=.5)
+q('5.4', '4:12', 'SFX', X('pw_hum.wav'), 'Gravity core: the Guard floats up', 'Power shown without cruelty', d=3, g=-17, fo=.5)
 q('5.4', '4:16', 'SFX', X('clank.wav'), 'Guard settles on the lamppost (soft)', 'Starts the lamppost runner', g=-14)
 q('5.5', '4:27', 'SFX', X('k_ping.wav'), 'Visor scan locks: ping', 'Act-out: "An anomaly."', g=-8)
 
@@ -120,9 +120,9 @@ q('10.1', '8:44', 'AMB', M('amb_street'), 'The wind drops; distant city', 'Late 
 q('10.1', '8:48', 'SFX', X('xbeep.wav'), 'HUD scan over Fine', 'Krell studies him', g=-14)
 q('10.2', '9:04', 'MUS', M('threat_drone'), 'Threat drone swells', '"Then I will wound what you love."', d=14, g=-8, fi=3, fo=2)
 q('10.3', '9:18', 'MUS', M('krell_theme'), 'Krell\'s theme', 'Deadline set', d=26, g=-12, fi=1, fo=3)
-q('10.3', '9:30', 'SFX', P('tower_bell'), 'The tower clock restarts: one bell', 'Ticking clock to midnight', g=-6)
-q('10.3', '9:31', 'SFX', P('clock_tick'), 'Clock ticking again', 'Deadline', d=6, g=-12, fo=1)
-q('10.3', '9:34', 'SFX', P('keeper_march'), 'Keepers march into the hall', 'Occupation', d=8, g=-14, loop=1, fo=2)
+q('10.3', 576.5, 'SFX', P('tower_bell'), 'The tower clock restarts: one bell', 'Ticking clock to midnight', g=-6)
+q('10.3', 577.5, 'SFX', P('clock_tick'), 'Clock ticking again', 'Deadline', d=6, g=-12, fo=1)
+q('10.3', 580, 'SFX', P('keeper_march'), 'Keepers march into the hall', 'Occupation', d=8, g=-14, loop=1, fo=2)
 
 # ---------- Scene 11: living room (9:44-10:54) ----------
 q('11.1', '9:43.6', 'AMB', M('amb_living'), 'Evening living room', 'New location: home, but tense', d=70, g=-16, loop=1, fi=.4, fo=2)
@@ -208,7 +208,7 @@ q('19.3', '17:06', 'SFX', X('k_bell.wav'), 'Light stairs, step tones as he climb
 q('20.1', '17:14', 'AMB', M('amb_birds_after_rain'), 'Birds after rain, drying puddles', 'Relief', d=35, g=-12, loop=1, fo=2)
 q('20.1', '17:14', 'SFX', X('sweep.wav'), 'Townsfolk sweeping', 'The town rebuilds', d=6, g=-16, loop=1, fo=2)
 q('20.1', '17:17', 'MUS', M('family_theme'), 'Family theme, full', 'Relief, home', d=30, g=-14, fi=2, fo=4)
-q('20.1', '17:21', 'MEME', P('meme_trombone'), 'Sad trombone on "It\'s been twelve hours."', 'Runner payoff: the Guard still on the lamppost', g=-12, mix='source: Freesound CC0 (kirbydx); one line to remove')
+q('20.1', 1043.0, 'MEME', P('meme_trombone'), 'Sad trombone on "It\'s been twelve hours."', 'Runner payoff: the Guard still on the lamppost', g=-12, mix='source: Freesound CC0 (kirbydx); one line to remove')
 q('20.2', '17:33', 'SFX', X('k_bell.wav'), 'Magnifying glass catches the light', '"Partners."', g=-18, rate=2)
 q('20.3', '17:43', 'SFX', X('w_tick.wav'), 'The second hand ticks backwards once', 'Re-plants the mystery', g=-6, mix='music ducks -12 dB 17:42-17:46')
 
@@ -220,18 +220,31 @@ q('21.2', '17:55', 'MUS', M('sky_choir'), 'Airy choir as the sky fills with ligh
 q('21.2', '17:58', 'MUS', M('threat_drone'), 'Threat drone rising under the choir', '"All of them."', d=21, g=-12, fi=8, fo=.06)
 q('title', '18:19', 'SFX', P('tower_bell'), 'One bell on the title card', 'Part 2: The Other Sky', g=-6)
 
+# ---------- Dialogue bus (pass B): the 80 performed lines, synthetic voices from tools/vo.py, cached copies in voice/ ----------
+WHO = dict(ins='Fine', min='Mina', pip='Pip', gra='Gramps', ygr='Young Gramps', dot='Dot', bri='Brick', krl='Krell', nar='Narrator',
+           may='Mayor', che='Chef', cle='Clerk', gua='Guard')
+STARTS = [8.8, 25.0, 47.4, 50.0, 54.5, 58.3, 61.2, 82.5, 85.6, 89.0, 93.4, 95.8, 133.6, 147.0, 155.6, 157.8, 162.0, 171.0,
+          197.0, 202.8, 206.4, 238.5, 251.0, 257.5, 268.0, 277, 286, 295, 327, 332, 334.2, 337.6, 340.2, 366, 386.8, 400, 465,
+          544.5, 553, 560, 567.5, 588, 590, 595, 599.5, 605, 657, 678.5, 686.5, 693.8, 699.0, 710.2, 714.2, 715.0, 716.0,
+          754, 805.5, 809, 845, 850.5, 864, 880, 885.4, 896.5, 906, 910.5, 916, 927.6, 959, 984.5, 1007, 1020.3, 1024.2, 1030.4,
+          1037.5, 1046, 1052, 1056.5, 1085, 1089.5]
+VS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'part1_voice_script.json')))
+assert len(STARTS) == len(VS) == 80 and STARTS == sorted(STARTS)
+for t, v in zip(STARTS, VS):
+    q(str(v['scene']), t, 'DLG', f"./voice/line_{v['n']:02d}.flac", f"{WHO[v['who']]}: {v['text']}", f"line {v['n']} ({v['emo']})")
+
 head = """# Audio Cue Sheet: "One Turn", Part 1
 
-Phase 3, pass A (music, ambience, foley/SFX, homage and meme cues), on the Shot List's clock (18:23).
-Pass B adds the dialogue bus (80 performed lines) with the ducking rule: beds -9 dB under lines (-15 dB in fights), 80 ms ramps.
+Phase 3, pass B: music, ambience, foley/SFX, homage and meme cues, and the dialogue bus (80 performed lines), on the Shot List's clock (18:23).
+Under every line music and ambience duck -9 dB (-15 dB in fights), 80 ms ramps; voices are synthetic (tools/vo.py), files in `voice/`.
 Every recording is real and licensed (CC0 or CC BY, Freesound via Openverse); credits in `assets/music/CREDITS.md` and `assets/sfx/CREDITS.md`.
 Fight micro-hits come from the fight renders themselves (`tools/fight_audio.py`) in the alignment phase; the key hits are placed here.
 **[MEME]** and **[ANIME]** cues can each be removed with one line in `part1_audio_cues.py` (`mute=1`).
-Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-studio/tools/episode_mix.py part1_audio_cues.json part1_audio_draft.wav --sheet part1_audio_cue_sheet.md`.
+Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-studio/tools/episode_mix.py part1_audio_cues.json part1_audio_mix.wav --sheet part1_audio_cue_sheet.md`.
 
 """
 for c in C:  # ambience sits under music: -4 dB trim, and no bed hotter than -8 dB
     if c['layer'] == 'AMB': c['g'] = min(c['g'] - 4, -8)
     if c['layer'] in ('SFX', 'MEME', 'ANIME'): c['g'] -= 5   # one-shots: keep the peak-to-loudness ratio inside 12 dB
-json.dump({'length': 18 * 60 + 23, 'lufs': -14, 'sheet_head': head, 'cues': C}, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'part1_audio_cues.json'), 'w'), indent=0)
+json.dump({'length': 18 * 60 + 23, 'lufs': -13.7, 'fights': [[344, 364], [414, 524], [764, 812], [904, 954], [970, 994]], 'dips': [[72, 80, -10], [1062, 1066, -12]], 'lowpass': [[386, 391.5, 2500]], 'sheet_head': head, 'cues': C}, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'part1_audio_cues.json'), 'w'), indent=0)
 print(len(C), 'cues;', sum(c['layer'] == 'MEME' for c in C), 'meme;', sum(c['layer'] == 'ANIME' for c in C), 'anime')

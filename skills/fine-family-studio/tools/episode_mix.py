@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Episode audio mixer: renders a whole part's music, ambience, SFX and (later) dialogue from one cue JSON.
+"""Episode audio mixer: renders a whole part's music, ambience, SFX and dialogue from one cue JSON.
 
 usage: episode_mix.py cues.json out.wav [--sheet sheet.md] [--stems DIR]
 
-cues.json = {"length": seconds, "lufs": -14, "voice": optional {"lines": "...json", "dir": "..."},
+cues.json = {"length": seconds, "lufs": -14, "fights": [[t0,t1]], "dips": [[t0,t1,dB]], "lowpass": [[t0,t1,Hz]],
              "cues": [{"shot","t","d","layer","snd","g","fi","fo","loop","off","rate","desc","why"}, ...]}
   layer: MUS | AMB | SFX | MEME | ANIME | DLG    snd: path under assets/ (e.g. "music/family_theme.mp3", "sfx/p1/pigeons.mp3")
+  DLG cues: snd "./voice/line_01.wav" (relative to the cue file); music and ambience duck under them (-9 dB, -15 dB in fights, 80 ms ramps)
   d: seconds to play (default: the file's length once; with loop the file repeats with 1.5 s crossfades)
   g: gain dB (default 0)   fi/fo: fade in/out s   off: start offset in the file   rate: playback-rate resample
 Each source file is peak-normalised to -3 dBFS (one-shots) or -6 dBFS RMS, crest held to 12 dB (MUS/AMB beds) before g is applied,
@@ -19,11 +20,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(HERE, '..', 'assets')
 BUS = {'MUS': 'music', 'AMB': 'ambience', 'SFX': 'sfx', 'MEME': 'sfx', 'ANIME': 'sfx', 'DLG': 'dialogue'}
 _cache = {}
+BASE = '.'  # folder of the cue file: snd paths starting with ./ are relative to it (an episode's voice/ lines)
 
 
 def load(rel):
     if rel in _cache: return _cache[rel]
-    p = rel if os.path.isabs(rel) else os.path.join(ASSETS, rel)
+    p = rel if os.path.isabs(rel) else os.path.join(BASE, rel[2:]) if rel.startswith('./') else os.path.join(ASSETS, rel)
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'],
                          capture_output=True, check=True).stdout
     a = np.frombuffer(raw, np.float32).copy()
@@ -31,8 +33,11 @@ def load(rel):
     return a
 
 
-def level(a, bed):
+def level(a, bed, dlg=False):
     if not len(a): return a
+    if dlg:  # speech: RMS of the voiced part to -20 dBFS, so every line sits at the same level whatever the take
+        v = a[np.abs(a) > 0.02 * np.max(np.abs(a))]
+        return a * (0.1 / (np.sqrt(np.mean(v ** 2)) + 1e-9))
     if bed:  # beds: RMS to a fixed level so music and ambience sit at a known level before the mix gain
         r = np.sqrt(np.mean(a ** 2)) + 1e-9
         a = (a * (0.06 / r)).astype(np.float32)  # RMS -24 dBFS, then a smooth limiter holds the crest factor to 12 dB
@@ -64,7 +69,7 @@ def render(cfg):
         if c.get('rate', 1) != 1:
             r = c['rate']; a = np.interp(np.arange(0, len(a) - 1, r), np.arange(len(a)), a).astype(np.float32)
         a = a[int(c.get('off', 0) * SR):]
-        a = level(a, c['layer'] in ('MUS', 'AMB'))
+        a = level(a, c['layer'] in ('MUS', 'AMB'), c['layer'] == 'DLG')
         n = int(c['d'] * SR) if c.get('d') else len(a)
         a = looped(a, n) if c.get('loop') else a[:n].copy()
         n = len(a)
@@ -74,7 +79,45 @@ def render(cfg):
         a *= 10 ** (c.get('g', 0) / 20)
         s = int(c['t'] * SR); e = min(N, s + n)
         if e > s: buses[BUS[c['layer']]][s:e] += a[:e - s]
+        if c['layer'] == 'DLG': c['_end'] = c['t'] + n / SR
+    post(cfg, buses)
     return buses
+
+
+def ramp_db(curve_db, ms=80):
+    """curve sampled every 1 ms -> per-sample linear gain, every step smoothed into an `ms` linear ramp"""
+    k = np.ones(ms) / ms
+    sm = np.convolve(np.pad(curve_db, (ms // 2, ms - ms // 2 - 1), mode='edge'), k, mode='valid')
+    return 10 ** (np.repeat(sm, SR // 1000) / 20)
+
+
+def post(cfg, buses):
+    N = len(buses['music']); T = N * 1000 // SR
+    fights = cfg.get('fights', [])
+    duck = np.zeros(T)
+    if cfg.get('duck', True):  # beds dip under every line: -9 dB, -15 dB inside fights; 80 ms ramps (lead 60 ms, hold 150 ms)
+        for c in cfg['cues']:
+            if c['layer'] != 'DLG' or c.get('mute'): continue
+            depth = -15 if any(a <= c['t'] < b for a, b in fights) else cfg.get('duck_db', -9)
+            s0, s1 = int(c['t'] * SR), int(c['_end'] * SR)
+            rms = lambda x: 20 * np.log10(np.sqrt(np.mean(x[s0:s1] ** 2)) + 1e-9)
+            bed = 10 ** (rms(buses['music']) / 10) + 10 ** (rms(buses['ambience']) / 10)
+            # deeper (to -20 dB at most) when music + ambience would sit within 10 dB of the line
+            depth = max(-20, min(depth, rms(buses['dialogue']) - 10 * np.log10(bed) - 10))
+            a, b = int((c['t'] - .06) * 1000), int((c['_end'] + .15) * 1000)
+            duck[max(0, a):min(T, b)] = np.minimum(duck[max(0, a):min(T, b)], depth)
+    mus = duck.copy()
+    for a, b, db in cfg.get('dips', []):  # extra music dips (story beats): [[t0, t1, dB]]
+        mus[int(a * 1000):int(b * 1000)] = np.minimum(mus[int(a * 1000):int(b * 1000)], db)
+    g = ramp_db(duck)[:N]; gm = ramp_db(mus)[:N]
+    buses['ambience'][:len(g)] *= g; buses['music'][:len(gm)] *= gm
+    for a, b, hz in cfg.get('lowpass', []):  # memory / muffled regions on the music bus: [[t0, t1, Hz]], 0.1 s crossfades
+        s0, s1 = int(a * SR), min(N, int(b * SR)); seg = buses['music'][s0:s1]
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'lowpass=f={hz},lowpass=f={hz}', '-f', 'f32le', '-'],
+                             input=seg.astype(np.float32).tobytes(), capture_output=True, check=True).stdout
+        f = np.frombuffer(raw, np.float32)[:len(seg)]; x = min(int(.1 * SR), len(seg) // 2)
+        w = np.ones(len(seg), np.float32); w[:x] = np.linspace(0, 1, x); w[-x:] = np.linspace(1, 0, x)
+        buses['music'][s0:s1] = seg * (1 - w) + f * w
 
 
 def lufs(x):
@@ -116,7 +159,7 @@ def sheet(cfg, path):
 
 
 if __name__ == '__main__':
-    cfg = json.load(open(sys.argv[1])); out = sys.argv[2]
+    cfg = json.load(open(sys.argv[1])); out = sys.argv[2]; BASE = os.path.dirname(os.path.abspath(sys.argv[1]))
     buses = render(cfg); mix = sum(buses.values())
     y = master(mix, cfg.get('lufs', -14))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', out], input=y.tobytes(), check=True)
