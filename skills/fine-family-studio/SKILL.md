@@ -55,6 +55,7 @@ Playwright (Chromium) drives the page with `performance.now`/`requestAnimationFr
 - `references/production-workflow.md`: storyboard first, chunked renders, take notes, voice and music plan.
 - `references/motion-library.md`: the built-in move library (moveP), durations, key poses, demo and sheet tools.
 - `references/script-craft.md`: stakes, setup/payoff, character engine, villain motive, quiet scene, dialogue, reversal. Apply in Phase 1.
+- Script writing skills: Phase 0 and 1 use the `sw-*` screenwriting skills, `youtube-scriptwriting`, and `youtube-seo` / `youtube-thumbnail` for packaging; `references/master-prompt.md` ("Script writing skills") says which one at which step.
 - `references/animation-craft.md`: anticipation/follow-through, fight choreography sheet, weight, acting, staging, impact without shake, palette. Apply in Phase 2.
 - `references/scene-checklist.md`: silent per-scene check before showing anything.
 - `references/camera-craft.md`: researched camera rules (master shot, headroom, damping, fights) and the framing audit tool. Apply in Phase 2 and verify with tools/camera_audit.js.
