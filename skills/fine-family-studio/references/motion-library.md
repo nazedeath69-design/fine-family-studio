@@ -330,3 +330,12 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 ## Texting walker nearly hits a post (cycle 90)
 - `C.textWalk(id,t,postX,x1)`: 'go' rows take an options slot r[5] = {text:1} (phone low in both hands, head down, eyes lowered, 28 px/s; page draws the phone with a lit screen, which lights the face at night) and {avoid:x} (sidestep into the back lane, y -6, while passing within 16 px of x). The walker stops 7 px short of the post, plays the new 'startle' move (jolt back 4 px, eyes wide, hands up), then edges round it and carries on texting. Street lamp/sign posts stand near x 57, 114 and 226.
 - FIX: heldPos() treated relative (hRel) hand targets as pixels, so things "in the hand" were drawn near the feet; it now converts arm-lengths from the shoulder (x scale per SPECS.s). Fixes the phone and the snowball in hand.
+
+## Batch 6 street life (cycles 91-97)
+- **Window cleaner** `C.cleanWindow(id,t,winX,dur)` + `WINCLEAN`: back to camera, near hand follows an S-pattern of 3 px squeegee passes; the soapy film (white wash + suds) is wiped away behind the blade, drip at each pass end, a sheen line on the fresh glass; squeak per pass.
+- **Leaf whirl** `C.leafWhirl(t,x,dir)`: a gust lifts ~11 leaves into a widening spiral round someone's feet (back leaves darker), lets go, they flutter down downwind; dust puff at the base; rustle sound.
+- **Reflection check** `C.preen(id,t,winX)`: walks to a shop window, leans in, both hands to the hat brim with a small side tug, nods; the glass shows a faint mirrored front-view ghost of them beside their back (page abPreenRefl).
+- **Pass and trap** `C.passBall(a,b,t)`: side-foot pass (`ballpass`), b stops it under the sole (`balltrap`) as it arrives and passes it back; fast rolls (`fast:1` balls) skim without hops.
+- **Hopscotch** `C.hopscotch(id,t,x,dir)` + `HOPSCOTCH`: pink chalk grid (1-2-3, 4|5, 6, 7|8, 9 loop), one-foot hops on singles (`hopone`), two-foot landings on doubles (`hoptwo`), turns in the loop and hops back.
+- **Headlight sweep**: at night each TRAFFIC car throws a warm stretched light pool that slides along the facades ahead of it.
+- **Awning ripple**: during a gust (or storm) the awning hems flap in a travelling wave (column resample of the drawn awning).

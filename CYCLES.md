@@ -185,6 +185,15 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 88: kneel and tie a shoelace - tieshoe move
 - cycle 89: cane gait (tip plants and swings, slower shorter steps) + walkers no longer hold a fighting guard
 - cycle 90: texting walker startles at a lamp post and sidesteps it; heldPos fix for relative hands
+- cycle 91: window cleaner squeegees a soapy shop window clean (S-pattern passes, drips, squeak)
+- cycle 92: leaf whirl - gust spirals leaves up round the feet then drops them downwind (rustle)
+- cycle 93: checks reflection in a shop window, straightens hat (mirrored front-view ghost in the glass)
+- cycle 94: ball pass, trapped under the sole, passed back (ballpass/balltrap moves, fast rolls)
+- cycle 95: hopscotch chalk grid + child hopping it there and back (hopone/hoptwo)
+- cycle 96: night headlight pools sweep along the facades
+- cycle 97: awnings flap and ripple in gusts and storms
+- regression after cycle 90 (walking arms + heldPos): 24/24 demos err=0
+
 ## Backlog batch 5 (added after cycle 70)
 - [x] idle variety: check watch, stretch, yawn, sneeze while waiting
 - [x] two people share an umbrella and walk together in the rain
@@ -208,13 +217,13 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] kneel and tie a shoelace
 - [x] walk with a cane (elderly gait, cane plants every other step)
 - [x] texting while walking, nearly bumps a lamp post, sidesteps
-- [ ] window cleaner squeegees a shop window (streaks wiped clean)
-- [ ] leaf whirl around feet in an autumn gust
-- [ ] check reflection in a shop window, straighten hat
-- [ ] rolling ball stopped by a foot and kicked back
-- [ ] hopscotch chalk grid and a child hopping it
-- [ ] night headlights sweep across the facades
-- [ ] awning flaps and ripples in gusts
+- [x] window cleaner squeegees a shop window (streaks wiped clean)
+- [x] leaf whirl around feet in an autumn gust
+- [x] check reflection in a shop window, straighten hat
+- [x] rolling ball stopped by a foot and kicked back
+- [x] hopscotch chalk grid and a child hopping it
+- [x] night headlights sweep across the facades
+- [x] awning flaps and ripples in gusts
 - [ ] cafe table: sit, sip, cup down with a clink
 - [ ] skateboarder rolls by, pushes off, carves round a pedestrian
 - [ ] final pass: regression, showcase demo of batch 6, package

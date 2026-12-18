@@ -51,3 +51,4 @@ Not bundled (attribution-licensed or large): bell (CC BY 4.0), clash3 (CC BY 3.0
 - snowhit.wav - earshot make, design step/powder (one crunchy step in fresh snow, used as the snowball impact). Free to use.
 - dogshake.wav - earshot make, design cloth/flag (quick flaps; layered with water.wav spray for a dog shaking off). Free to use.
 - flutter.wav - earshot recipe bird_flutter (cloth/flag +9/+12 semitones as wingbeats, forest/morning tail). Free to use.
+- rustle.wav - earshot `make` ("dry leaves rustling in a gust", design wind/trees), generated, free to use. Leaf whirl.
