@@ -316,3 +316,6 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 ## Foreground framing with parallax (cycle 86)
 - Demo key `FGFRAME:{x,kind:'post'|'sign'|'plant',par}`. Page `abFgFrame`, called in compose() after the scene in screen space: a dark, out-of-focus near object (lamp post with collars, hanging sign on a bracket, or leafy plant at the bottom edge) positioned at world x but sliding `par` (default 1.6) times faster than the street as the camera moves. Gives depth during dolly/pan shots with no shake; on a locked wide shot it is a static framing edge.
 - Also fixed: summer idle fidgets gate on their own move durations.
+
+## Stumble and recover (cycle 87)
+- `C.stumble(id,t)` mid-walk: move 'stumble' (1.5 s, +10 px): toe catches (rear foot left behind), body pitches forward (ln .62, pitch .45) with arms flung out front and back, long catch step absorbs (bob 5), straightens, then an embarrassed hand to the back of the head with a grin. Feet use fNt/fFt so the walk gait can't override them. EVs: two 'scuff' (short kerb scrape).

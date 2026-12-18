@@ -61,6 +61,7 @@ for e in ev['log']:
         for k in range(int(L*5.5)):
             tb=t+k/5.5+(.04 if k%3==1 else 0);n=int(.07*SR);x=np.arange(n)/SR;fq=f0*(1+.12*((k*7)%5-2)/2);put((np.sign(np.sin(2*np.pi*fq*x))*.5+np.sin(2*np.pi*fq*2*x)*.3)*np.exp(-x*25)*.35,tb,.5)
     elif kd=='door':put(S['door'],t-.6,.5)           # ambulance side door (peak at .68 s)
+    elif kd=='scuff':put(S['skid'][:int(.22*SR)],t,.06)   # shoe scuffs the kerb
     elif kd=='flutter':put(S['flutter'],t-.1,.3)   # sparrows burst off the roof
     elif kd=='dogshake':[put(S['dogshake'],t+o_-.3,.22) for o_ in (0,.45)];put(S['water'][int(.5*SR):int(1.6*SR)],t,.06)   # fur flaps + spray
     elif kd=='snowhit':put(S['snowhit'],t-.44,.45)   # powder crunch on the coat (peak .44 s)
