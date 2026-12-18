@@ -2185,6 +2185,90 @@
    "traits": "MOVES.gcast d 1.2: wind-up, open-palm thrust at .3, held to .85; core helpers time it so the thrust lands on the effect and the palm holds through it",
    "status": "built",
    "where": "assets/fine_family_pixel.html MOVES.gcast"
+  },
+  {
+   "id": "memory_vignette",
+   "name": "Memory vignette",
+   "category": "effect",
+   "tags": [
+    "memory",
+    "flashback",
+    "warm",
+    "oval"
+   ],
+   "traits": "window.MEMORY=[[t0,t1]] warm multiply tint + cream oval edge, .35 s fades",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html"
+  },
+  {
+   "id": "young_gramps",
+   "name": "Young Gramps (ygr)",
+   "category": "character",
+   "tags": [
+    "gramps",
+    "young",
+    "flashback"
+   ],
+   "traits": "SPECS.ygr: dark hair, flat cap, no cane",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html"
+  },
+  {
+   "id": "young_fine",
+   "name": "Young Fine (yfi)",
+   "category": "character",
+   "tags": [
+    "fine",
+    "young",
+    "child",
+    "flashback"
+   ],
+   "traits": "SPECS.yfi: Pip-sized, Fine palette, small bowler, bow tie",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html"
+  },
+  {
+   "id": "costume_damage",
+   "name": "Costume damage flags",
+   "category": "effect",
+   "tags": [
+    "dent",
+    "scorch",
+    "bandage",
+    "sling",
+    "paperhat",
+    "badge"
+   ],
+   "traits": "x flags dent/scorch/bandage/sling/cbadge/bbadge, hat paperhat; CH.SPECX at start, CH.DAMAGE [[t,id,flag or key:value]] over time",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html"
+  },
+  {
+   "id": "scorched_coat",
+   "name": "Dropped scorched coat",
+   "category": "item",
+   "tags": [
+    "coat",
+    "burnt",
+    "smoke",
+    "ground"
+   ],
+   "traits": "window.GPROPS [{k:'coat',x,t}] heap with ember + smoke",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html"
+  },
+  {
+   "id": "give_prop",
+   "name": "Hand-to-hand prop pass",
+   "category": "interaction",
+   "tags": [
+    "give",
+    "hand",
+    "watch"
+   ],
+   "traits": "CH.REACH hand poses + window.GIVE [{k,from,to,t0,t1}]",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html"
   }
  ]
 }

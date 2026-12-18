@@ -218,7 +218,8 @@ function rotImg(img,a){var RS=Math.PI/8;a=Math.round(a/RS)*RS;if(!a)return img;v
  var x0=Math.floor(Math.min.apply(0,xs)),x1=Math.ceil(Math.max.apply(0,xs)),y0=Math.floor(Math.min.apply(0,ys)),y1=Math.ceil(Math.max.apply(0,ys)),R=new Img(x1-x0,y1-y0);
  for(var Y=0;Y<R.h;Y++)for(var X=0;X<R.w;X++){var rx=X+x0+.5,ry=Y+y0+.5,sx=Math.floor(rx*c+ry*s+ox),sy=Math.floor(-rx*s+ry*c+oy);if(sx<0||sy<0||sx>=w||sy>=h)continue;var si=(sy*w+sx)*4,di=(Y*R.w+X)*4;R.d[di]=img.d[si];R.d[di+1]=img.d[si+1];R.d[di+2]=img.d[si+2];R.d[di+3]=img.d[si+3];}
  var gap=oy-(lowRow(img)+1);R.ox=-x0;R.oy=lowRow(R)+1+gap;if(img.C){var cx=img.C[0]-ox,cy=img.C[1]-oy;R.C=[cx*c-cy*s-x0,cx*s+cy*c-y0+(R.oy-(-y0))];}return R;}
-function drawChar(S,P){
+function drawChar(S,P){if(hasX(S,"sling")&&!P.hN)P=Object.assign({},P,{hN:[5,-13],hdN:"fist"});   /* arm in a sling: forearm held across the chest */
+
  TINT=P.tint||null;var FA=P.face||null;var V=P.view||'q',F=V==='f',B=V==='b',SD=V==='s',Q=V==='q',FB=F||B;
  var W=92,HH=124,ox=46,oy=HH-6,img=new Img(W,HH),u=S.s*.95,U=S.s*.84*(S.hs||1),bw=(S.w||1)*1.14,tw=SD?.64:1;
  var sk=hexc(S.skin),hc=hexc(S.hc),sc=hexc(S.shirt),pc=hexc(S.pants),shc=hexc(S.shoe),sx=P.sx||1,sy=P.sy||1,cs=P.cloth||0,cph=P.cph||0,MU=S.mus||0,FAT=S.fat||0,TH=S.th||0,VT=S.vt||0,ul=u*(1+FAT*.2)*(1-TH*.2);
@@ -277,6 +278,7 @@ function drawChar(S,P){
  var pts=ty==="dress"?[Tr(-7,18),Tr(-8,12),Tr(-6.5,7),hemPt(-wHem,-1),hemPt(-wHem/2,-.4),hemPt(0,0),hemPt(wHem/2,.4),hemPt(wHem,1),Tr(6.5,7),Tr(8,12),Tr(7,18),Tr(4.5,19+MU*.5),Tr(0,19.5),Tr(-4.5,19+MU*.5)]
   :[Tr(-7.5,18),Tr(-8.2,10),hemPt(-wHem,-1),hemPt(-wHem/2,-.4),hemPt(0,0),hemPt(wHem/2,.4),hemPt(wHem,1),Tr(8.5,10),Tr(7.5,18),Tr(4.5,19+MU*1.4),Tr(0,19.6+MU*.5),Tr(-4.5,19+MU*1.4)];
  part(img,sc,function(M){mPoly(M,pts);},{hi:1,sh:2});
+ if(hasX(S,"scorch")&&long){var hd=function(lx,k,dy){return Tr(lx+cs*k*2.4*(1+Math.abs(k)*.15),hemY+dy+Math.sin(cph+k*1.7)*(long?.9:.3)+(P.cy||0)*(.4+Math.abs(k)*.6));},sp=[];for(var si=-4;si<=4;si++)sp.push(hd(wHem*si/4,si/4,-.4));for(var si=4;si>=-4;si--)sp.push(hd(wHem*si/4,si/4,1.4+(si%2?1.6:.3)));part(img,[38,26,20],function(M){mPoly(M,sp);},{flat:1,noln:1});[-2,1,3].forEach(function(si){var q=hd(wHem*si/4,si/4,.4);dpx(img,q[0],q[1],[200,90,40]);});}   /* scorched hem: a ragged charred band with ember specks */
  part(img,sk,function(M){mRect(M,neck[0]-2.5*u*(1+MU*.25),neck[1]-1*u,5*u*(1+MU*.25),4.5*u);},{sh:1,skinp:1});
  part(img,drk(sk,.2),function(M){mRect(M,neck[0]-2.5*u*(1+MU*.25),neck[1]-1*u,5*u*(1+MU*.25),2*u);},{flat:1,noln:1});
  if(MU>.45&&!B&&(ty==="tee"||ty==="jacket"||ty==="hoodie"||ty==="whites"||ty==="suit"||ty==="cardigan"||ty==="vest")){var pl=lit(sc,.2),ps=drk(sc,.34),pcs=F?[-3.6,3.6]:SD?[1.5]:[-1.2,4.6];
@@ -291,6 +293,7 @@ function drawChar(S,P){
   if(!B){part(img,lite,function(M){mPoly(M,F?[Tr(-5.5,5),Tr(5.5,5),Tr(6.5,0),Tr(-6.5,0)]:[Tr(-5,5),Tr(5,5),Tr(6,0),Tr(-6,0)]);},{sh:1});
    (F?[-2.2,2.2]:SD?[1.5]:[-1.5,2]).forEach(function(lx,k){var d1=Tr(lx,15),d2=Tr(lx+cs*1.4,9-k);part(img,dark,function(M){mCap(M,d1[0],d1[1],d2[0],d2[1],.6,.6);},{flat:1,noln:1});});}}
  if(!B&&(ty==="coat"||ty==="cardigan"||ty==="suit"||ty==="whites"||ty==="vest")&&bxX!=null){var b0=Tr(F?0:2.5,16),b1=Tr(F?0:2.5,hemY+3);part(img,drk(sc,.45),function(M){mCap(M,b0[0],b0[1],b1[0],b1[1],.5,.5);},{flat:1,noln:1});
+  if(hasX(S,"cbadge")||hasX(S,"bbadge")){var bp=Tr(F?-3.5:-1.5,12.5);part(img,hasX(S,"bbadge")?[216,170,70]:[196,160,112],function(M){mRect(M,bp[0]-1.5*u,bp[1]-1.5*u,3*u,3*u);},{flat:1});dpx(img,bp[0],bp[1]-1,hasX(S,"bbadge")?[255,230,150]:[150,110,70]);}   /* Pip's cardboard badge / Fine's brass badge */
   [13,8,3].forEach(function(l){var p=Tr(bxX,l);part(img,hasX(S,"buttons")||ty==="coat"||ty==="cardigan"?lit(sc,.5):hexc(0xe8c040),function(M){mEll(M,p[0],p[1],1,1);},{flat:1,noln:1});});}
  if(ty==="dress"){part(img,drk(sc,.3),function(M){mPoly(M,[Tr(-6.6,8),Tr(6.6,8),Tr(6.4,6),Tr(-6.4,6)]);},{flat:1,noln:1});}
  if(ty==="vest"&&!B){part(img,[244,245,250],function(M){mPoly(M,[Tr(-3,18),Tr(3,18),Tr(3,12),Tr(-3,12)]);},{noln:1,flat:1});}
@@ -360,7 +363,8 @@ function drawChar(S,P){
  function poly(c,p,o){part(img,c,function(M){mPoly(M,HPs(p));},o||{hi:1,sh:1});}
  function ell(c,x,y,rx,ry,o){part(img,c,function(M){var p=HP([x,y]);mEll(M,p[0],p[1],rx*UU,ry*UU);},o||{hi:1,sh:1});}
  function peak(c,lenx){if(B)return;if(F)poly(drk(c,.3),[[-9,-6.5],[9,-6.5],[8,-3.5],[-8,-3.5]],{hi:1,sh:1});else poly(drk(c,.3),[[6,-7],[lenx,-5.5],[lenx-1,-3.5],[6,-4.5]],{hi:1,sh:1});}
- if(ht==="bowler"){poly(hatC,[[-10,-6],[-11,-12],[-8,-17],[0,-19.5],[8,-17],[11,-12],[10,-6]]);ell(hatC,0,-6.5,15.5,2.6);part(img,hexc(0x3a3f52),function(M){var a=HP([-10.6,-9.5]);mRect(M,a[0],a[1],21.2*UU,2.4*UU);},{flat:1,noln:1});}
+ if(ht==="bowler"){poly(hatC,hasX(S,"dent")?[[-10,-6],[-11,-12],[-8,-17],[-3.5,-19.2],[-1,-16.6],[1.8,-18.8],[8,-17],[11,-12],[10,-6]]:[[-10,-6],[-11,-12],[-8,-17],[0,-19.5],[8,-17],[11,-12],[10,-6]]);   /* dent: a notch knocked into the crown */
+ ell(hatC,0,-6.5,15.5,2.6);part(img,hexc(0x3a3f52),function(M){var a=HP([-10.6,-9.5]);mRect(M,a[0],a[1],21.2*UU,2.4*UU);},{flat:1,noln:1});}
  else if(ht==="flatcap"){poly(hatC,[[-11,-6],[-11.5,-11],[-5,-14.5],[5,-14.5],[11,-11],[12,-6]]);peak(hatC,18);}
  else if(ht==="peaked"){poly(hatC,[[-11,-6],[-11,-12],[-6,-16],[6,-16],[11,-12],[12,-6]]);poly(drk(hatC,.5),[[-11.5,-8],[12,-8],[12,-5.5],[-11.5,-5.5]],{flat:1,noln:1});peak(drk(hatC,.25),18);if(!B){dpx(img,C[0]+1*UU,C[1]-12*UU,[255,209,102]);dpx(img,C[0]+2*UU,C[1]-12*UU,[255,209,102]);}
   if(hasX(S,"goggles")&&!B){ell([60,64,80],-6,-8,3.2,2.2,{flat:1});ell([60,64,80],2,-8,3.2,2.2,{flat:1});}}
@@ -368,6 +372,7 @@ function drawChar(S,P){
   if(hasX(S,"prop")){var pa=P.prop||0,pc0=HP([0,-18]),L1=7*UU;part(img,[240,200,60],function(M){mCap(M,pc0[0]-Math.cos(pa)*L1,pc0[1]-Math.sin(pa)*L1*.35,pc0[0]+Math.cos(pa)*L1,pc0[1]+Math.sin(pa)*L1*.35,.9,.9);},{flat:1,noln:1});dpx(img,pc0[0],pc0[1],[200,55,45]);}}
  else if(ht==="hardhat"){poly(hatC,[[-11,-5],[-11,-11],[-6,-16],[6,-16],[11,-11],[11.5,-5]]);poly(hatC,[[-13,-6],[16,-6],[16,-3.5],[-13,-3.5]]);poly(lit(hatC,.3),[[-1.5,-16.5],[1.5,-16.5],[1.5,-11],[-1.5,-11]],{flat:1,noln:1});}
  else if(ht==="tophat"){poly(hatC,[[-7.5,-6],[-8,-24],[7.5,-24],[7.5,-6]]);ell(hatC,0,-6,12.5,2.4);poly(hexc(0xbfc4d4),[[-7.8,-10.5],[7.8,-10.5],[7.8,-8],[-7.8,-8]],{flat:1,noln:1});}
+ else if(ht==="paperhat"){poly(hatC,[[-10,-5],[-9.5,-12],[-4,-17],[4,-17],[9.5,-12],[10,-5]]);poly(drk(hatC,.12),[[-11,-5],[11,-5],[9,-2.5],[-9,-2.5]]);part(img,drk(hatC,.3),function(M){var a=HP([0,-16.5]),b=HP([0,-6]);mCap(M,a[0],a[1],b[0],b[1],.35,.35);},{flat:1,noln:1});}   /* folded newspaper detective hat */
  else if(ht==="crownhelm"){poly(hatC,[[-11,-3],[-11.5,-12],[-6,-16.5],[6,-16.5],[11.5,-12],[11,-3]]);[[-8,-6,-3],[-3,0,3],[3,6,8]].forEach(function(p,k){poly(k===1?lit(hatC,.12):hatC,[[p[0],-15.5],[p[1],k===1?-25:-22],[p[2],-15.5]]);});if(!B){poly(hexc(0x3fe0d0),[[-10.5,-7],[11.5,-7],[11.5,-4.2],[-10.5,-4.2]],{flat:1,noln:1});poly(hexc(0xc8fff6),[[-9,-6.6],[-3,-6.6],[-3,-6],[-9,-6]],{flat:1,noln:1});}}   /* Sovereign Krell crown-helm: 3 brass points, teal visor band */
  else if(ht==="lanternhelm"){poly(hatC,[[-11,-3],[-11,-10],[-6,-15],[6,-15],[11,-10],[11,-3]]);poly(drk(hatC,.35),[[-11.5,-5.5],[11.5,-5.5],[11.5,-3],[-11.5,-3]],{flat:1,noln:1});poly(drk(hatC,.2),[[-1.5,-15],[1.5,-15],[1.5,-19],[-1.5,-19]]);ell(hexc(0x3fe0d0),0,-20,1.6,1.6,{flat:1});}   /* Keeper helm: dome, rivet band, lantern finial */
  else if(ht==="toque"){ell(hatC,0,-17,10.5,7.5);poly(hatC,[[-8,-12],[8,-12],[9,-5],[-9,-5]]);}
@@ -377,6 +382,8 @@ function drawChar(S,P){
  if(hasX(S,"cane")){var cx=armN.hx+1,top=armN.hy,tl=P.fF?Math.max(0,-P.fF[1])*.55:0,tx=FB?cx:ox+(cx-ox)*1.7;part(img,hexc(0xa9744f),function(M){mCap(M,cx,top,tx,oy-tl,.9,.9);mCap(M,cx-2,top-.5,cx,top,.8,.8);},{flat:1});}   /* cane: the tip swings past the hand (1.7x the hand offset), lifts with the far foot and plants as the hand moves back, so it is planted, not dragged */
  if(hasX(S,"gauntlet")){var gx=armN.hx,gy=armN.hy,kc=hexc(window.KCORE||0xff5a2a),kw=window.KSWAP||0;if(kw>0)kc=[kc[0]+(255-kc[0])*kw,kc[1]+(255-kc[1])*kw,kc[2]+(255-kc[2])*kw].map(Math.round);var bx0=armN.ex+(gx-armN.ex)*.25,by0=armN.ey+(gy-armN.ey)*.25;if(kw>.3)part(img,[255,255,255],function(M){mCap(M,bx0,by0,gx,gy,3.9,4.4);},{flat:1});   /* swap glow: white halo round the whole gauntlet */
  var brc=hexc(0xb8892f);if(kw>0)brc=brc.map(function(v){return Math.round(v+(255-v)*kw*.85);});part(img,brc,function(M){mCap(M,bx0,by0,gx,gy,2.7,3.1);},{hi:1,sh:1});var cxm=(bx0+gx)/2,cym=(by0+gy)/2;part(img,kc,function(M){mEll(M,cxm,cym,1.5,1.5);},{flat:1,noln:1});dpx(img,Math.round(cxm),Math.round(cym),[255,255,255]);}   /* Dominion Gauntlet: brass bracer from mid-forearm over the fist, glowing core on the forearm (reads as armour, not a prop at the mouth) */
+ if(hasX(S,"bandage"))[armN,armF].forEach(function(ar,k){if(k&&SD)return;part(img,[238,236,228],function(M){mEll(M,ar.hx,ar.hy,1.9*u,1.7*u);},{flat:1});dpx(img,ar.hx,ar.hy,[200,196,186]);});   /* bandaged hands */
+ if(hasX(S,"sling"))part(img,[236,234,226],function(M){mPoly(M,[[neck[0],neck[1]],[armN.ex,armN.ey+1.5*u],[armN.hx,armN.hy+1.2*u],[armN.hx,armN.hy-.8*u]]);},{flat:1});   /* arm sling from the neck under the forearm */
  if(hasX(S,"baton")){part(img,hexc(0xa9744f),function(M){mCap(M,armN.hx,armN.hy,armN.hx+6,armN.hy+7,1.1,1.1);},{flat:1});}
  if(P.hold==='box'&&!B){var bxm=(armN.hx+armF.hx)/2,bym=(armN.hy+armF.hy)/2,bw2=13*u,bh2=11*u;part(img,[196,150,96],function(M){mRect(M,bxm-bw2/2,bym-bh2*.62,bw2,bh2);},{hi:1,sh:1});part(img,[226,206,150],function(M){mRect(M,bxm-bw2/2,bym-bh2*.62+bh2*.4,bw2,1.6);},{flat:1,noln:1});}
  if(((FA&&FA.front)||P.front||P.hold)&&!B)sleeve(armN,shN,P.hdN,-1);
@@ -1322,6 +1329,18 @@ function abCoreAura(){var k=window.KCORE,sw=window.KSWAP||0;if(sw>.3)return;ents
  if(k===KC.grav){for(var i=0;i<5;i++){var ph=T*1.2+i*1.3,px=e.x+(abHash(i*5.1)-.5)*26,py=GY+e.y-2-((Math.sin(ph)+1)*5+abHash(i)*4);abPx(Math.round(px),Math.round(py),i%2?2:1,1,"#6e6a64");}   /* pebbles lift off the ground and hover */
   ctx.fillStyle="rgba(154,92,255,.18)";ctx.beginPath();ctx.arc(g[0],g[1],4+Math.sin(T*5),0,7);ctx.fill();}});}
 (function(){var f=abFront;abFront=function(){f();abCoreAura();abKFloat();abKGrav();abKBolt();abKFused();};})();
+/* ===== One Turn: memory vignette (window.MEMORY=[[t0,t1]]: warm tint + soft cream oval mask), ground props (window.GPROPS=[{k:'coat',x,t}]: Fine's scorched coat dropped, smoking) ===== */
+function abMemory(c){(window.MEMORY||[]).forEach(function(m){if(T<m[0]||T>m[1])return;var a=Math.min(1,(T-m[0])/.35,(m[1]-T)/.35),W=c.canvas.width,H=c.canvas.height;c.save();c.globalAlpha=a;
+ c.globalCompositeOperation="multiply";c.fillStyle="rgb(255,212,158)";c.fillRect(0,0,W,H);c.globalCompositeOperation="source-over";
+ c.translate(W/2,H/2);c.scale(W/H*.92,1);var g=c.createRadialGradient(0,0,H*.30,0,0,H*.56);g.addColorStop(0,"rgba(255,238,210,0)");g.addColorStop(.55,"rgba(252,232,200,.6)");g.addColorStop(1,"rgba(248,228,196,1)");c.fillStyle=g;c.fillRect(-W,-H,2*W,2*H);c.restore();});}
+function abGProps(){(window.GPROPS||[]).forEach(function(q){if(T<q.t)return;var x=Math.round(q.x),k=T-q.t;if(q.k==="coat"){
+ abPx(x-8,GY-3,17,3,"#3a3242");abPx(x-6,GY-5,11,2,"#4a4050");abPx(x+3,GY-6,4,2,"#4a5068");abPx(x-3,GY-4,6,1,"#5a5062");
+ abPx(x-9,GY-3,4,3,"#1e1612");abPx(x-8,GY-4,2,1,"#1e1612");abPx(x-5,GY-2,2,1,"#1e1612");if(Math.floor(T*6)%3)abPx(x-8,GY-2,1,1,"#e07a30");
+ if(k<4)for(var i=0;i<4;i++){var u=((k*.6+i*.25)%1),sx=x-8+Math.round(Math.sin(u*6+i)*2),sy=GY-5-Math.round(u*16);abPx(sx,sy,1+(i%2),1,"rgba(200,200,205,"+((1-u)*.35*(1-k/4)).toFixed(2)+")");}}});}
+/* a small prop passed hand to hand (window.GIVE=[{k:'watch',from,to,t0,t1}]: in from's hand t0..t1, then in to's) */
+function abGive(){(window.GIVE||[]).forEach(function(q){if(T<q.t0)return;var e=entById(T<q.t1?q.from:q.to);if(!e||e.hidden)return;var h=heldPos(e),x=Math.round(h[0]),y=Math.round(h[1]);
+ abPx(x-1,y-1,3,3,"#c9a040");abPx(x,y,1,1,"#fff6d0");abPx(x,y-2,1,1,"#e8c25a");if(Math.floor(T*4)%4===0)abPx(x+2,y-3,1,1,"#fffbe8");});}
+(function(){var b=abBack;abBack=function(){abGProps();b();};var f2=abFront;abFront=function(){f2();abGive();};var c=compose;compose=function(dt){c(dt);abMemory(mctx);};})();
 /* ===== One Turn: insert shot of the pocket watch at 4x (window.WINSERT=[{t0,t1,click,ticks:[[t,dir]],s0,rain}]) - a full-frame shot of Fine's hand ===== */
 var WIC=null;
 function abInsert(m){var q=(window.WINSERT||[]).find(function(z){return T>=z.t0&&T<z.t1;});if(!q)return;
@@ -1389,6 +1408,8 @@ fxInit();setBG();showSolo("ins");frame();
 /* ===== Warden Tock, weapons, shield, "The Last Bell" sequence (ported from test run) ===== */
 /* ===== TEST RUN: "The Last Bell" 60s ===== */
 ["kp1","kp2","kp3","kp4"].forEach(function(id){SPECS[id]={hand:"fist",mus:.45,vt:1,w:1.05,s:1.15,n:"Keeper",skin:0xb8892f,hair:"none",hc:0x15151a,eye:0x3fe0d0,brow:0x7a5a1e,lip:0x7a5a1e,outfit:"suit",shirt:0x9a7228,pants:0x1a1a1f,shoe:0x15151a,hat:"lanternhelm",hatc:0x8a6a24,x:["robot"],mc:0x15151a};});   /* Krell's Keepers: brass bipeds, black joints, one teal lantern eye */
+SPECS.ygr={th:.25,s:1.0,mus:.15,n:"Young Gramps",skin:0xeec39d,hair:"short",hc:0x3a2a1e,eye:0x8fb2d9,brow:0x3a2a1e,lip:0xb8736a,outfit:"cardigan",shirt:0x7a5a3a,pants:0x3a3f52,shoe:0x3a3f52,hat:"flatcap",hatc:0x6a6f84,x:["moustache","bignose"],mc:0x3a2a1e};   /* Gramps Otto, 25 years younger: dark hair, upright, no cane */
+SPECS.yfi={hand:"open",th:.12,mus:0,s:.74,hs:1.22,es:1.3,n:"Young Fine",skin:0xf1c9a5,hair:"slick",hc:0x3a2616,eye:0x5b7fa6,brow:0x2a1d14,lip:0xb0605a,outfit:"coat",shirt:0x4a5068,pants:0x22263a,shoe:0x15151c,hat:"bowler",hatc:0x24222f,x:["bowtie"]};   /* Fine as a boy, Pip-sized, small bowler */
 SPECS.krl={hand:"fist",mus:.8,vt:1,w:1.12,s:1.18,fat:.15,n:"Sovereign Krell",skin:0xe8d2bc,hair:"short",hc:0x9a9aa2,eye:0x3fe0d0,brow:0x8a8a92,lip:0x9a6a5a,outfit:"coat",shirt:0x1a1a22,pants:0x1a1a22,shoe:0x2a2018,hat:"crownhelm",hatc:0xb8892f,x:["beard","sharp","armor","gauntlet"],mc:0xa8a8b0};
 SPECS.vil={hand:"fist",mus:.9,vt:1,w:1.08,s:1.14,n:"Warden Tock",skin:0x8e86a8,hair:"none",hc:0x15101c,eye:0xff3a52,brow:0x15101c,lip:0x40283a,outfit:"coat",shirt:0x2b1f45,pants:0x15101f,shoe:0x15101f,hat:"tophat",hatc:0x1b1230,x:["sharp","bigbrow"],mc:0x15101c};
 (function(){var _mk=mkItemImg;mkItemImg=function(k,open){var img;

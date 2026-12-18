@@ -37,6 +37,8 @@
 | Student | character/npc | built | school, ectomorph | Slim (th .15). |
 | Tourist | character/npc | built | comedy, endo-meso | Soft and sturdy (fat .5, mus .35). |
 | Warden Tock | character/villain | built | time, clock, menace, mesomorph | Tall (s 1.14), very strong (mus .9), violet-grey skin, red eyes, dark coat, top hat. Cold, patient, speaks in clock puns. |
+| Young Fine (yfi) | character | built | fine, young, child, flashback | SPECS.yfi: Pip-sized, Fine palette, small bowler, bow tie |
+| Young Gramps (ygr) | character | built | gramps, young, flashback | SPECS.ygr: dark hair, flat cap, no cane |
 
 ## Daily
 
@@ -65,6 +67,7 @@
 | Camera flash strobe + snap move | effect | built | one turn, mina, camera, flash | C.flash(id,t): move 'snap' raises a small camera to the eye (hold:'cam'), full-screen white .25/.16/.08 over 3 frames, real shutter click |
 | Cheering crowd | effect | built | crowd, cheer, clap, celebration | any NPCs alternating cheer/clap, staggered, crowd sound |
 | Confetti burst | effect | built | confetti, celebration, party | arcs, flutters, settles, fades |
+| Costume damage flags | effect | built | dent, scorch, bandage, sling, paperhat, badge | x flags dent/scorch/bandage/sling/cbadge/bbadge, hat paperhat; CH.SPECX at start, CH.DAMAGE [[t,id,flag or key:value]] over time |
 | Fused fire+gravity beam | effect | built | one turn, fused, beam, gauntlet, krell | C.fused(who,tgt,t0,dur,{adapt}) -> window.KFUSED: 7 px beam of scrolling red/violet bands with a white core and impact flare; adapt=bends around him in two streams; sfx kfused |
 | Gauntlet core timeline | effect | built | one turn, gauntlet, core, swap, frost, lightning | C.cores([[t,0xhex],...]): 2 s white glow (bracer whitens + halo) centred on each swap, then the new core colour drives aura/blasts; crystalline hum |
 | Gold adaptation ring | effect | built | one turn, adapt, ring, click | ffd75e 2 px ring, radius 8->40 px over .35 s, tick mark circles once (backwards if back), fades .3 s, gold outline on the wearer 1 s; small ring when an adapted hit breaks (blast/laser res:'adapt') |
@@ -72,6 +75,7 @@
 | Krell visor projection | effect | built | one turn, krell, projection, dying world | C.proj(who,t0,t1): 70x40 flickering teal panel in front of him: their sky with a crack, a tiny city whose windows go out, scanlines |
 | Krell visor scan + HUD | effect | built | one turn, krell, visor, scan, hud | C.scan(who,tgt,t,{dur,jam}): 1 px teal scan line sweeps the target over .6 s with a faint wedge from the visor, reticle brackets, 40x24 HUD typed in an invented alphabet + bar graph; static noise + broken beeps while jammed; real device ping |
 | Lightning core bolt | effect | built | one turn, lightning, gauntlet, core, krell | C.bolt(who,tgt,t0,dur,{adapt}) -> window.KBOLT: jagged yellow-white bolt from the gauntlet palm (re-forks 24x/s, flickers), body crackles on the target; adapt=splits around him into the ground; idle crackle on the gauntlet while the core is active; sfx kbolt (zap crackle + thunder tail) |
+| Memory vignette | effect | built | memory, flashback, warm, oval | window.MEMORY=[[t0,t1]] warm multiply tint + cream oval edge, .35 s fades |
 | Mood tints | effect/mood | built | neutral, happy, sad, angry, scared, embarrassed, sleepy, love, sick, surprised, confused, excited | Body tint per mood. |
 | Sky crack + light stairs | effect | built | one turn, sky, crack, stairs, portal | C.sky(x,y,t0,{w,h,dir,t1}): teal/white crack opens over 1.2 s behind the rooftops; 10 light steps 14x3 fold down one per .08 s in front; t1 reverses; C.descend(id,t0,t1) walks someone down the steps (hidden until t0) |
 | Street pigeons | effect | built | birds, pigeons, street, ambient | peck, scatter from movement and vehicles, land again |
@@ -114,10 +118,17 @@
 |---|---|---|---|---|
 | Crown-helm | hat | built | krell, crown, helmet | hat:'crownhelm' brass helmet, 3 points (centre tallest), teal visor band |
 
+## Interaction
+
+| Name | Type | Status | Tags | Characteristics |
+|---|---|---|---|---|
+| Hand-to-hand prop pass | interaction | built | give, hand, watch | CH.REACH hand poses + window.GIVE [{k,from,to,t0,t1}] |
+
 ## Item
 
 | Name | Type | Status | Tags | Characteristics |
 |---|---|---|---|---|
+| Dropped scorched coat | item | built | coat, burnt, smoke, ground | window.GPROPS [{k:'coat',x,t}] heap with ember + smoke |
 | Pocket watch (Fine) | item | built | one turn, watch, gold, click | gold e8c25a; in hand via pose hold:'watch' (move 'click', CLICK at k=.5) with chain to the vest; on the vest chain when window.WATCHON (demo WATCH:1); 4x insert shot via C.insert (rain, ticks, CLICK, second hand runs backwards) |
 
 ## Items
