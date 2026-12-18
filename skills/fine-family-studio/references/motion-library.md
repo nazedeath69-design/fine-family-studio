@@ -273,3 +273,7 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 ## Hold the door (cycle 75)
 - `C.holdDoor(holder,guest,t,doorX)`: holder walks to the door side (doorX ∓ 13), row `[t,'holddoor',x,dir,doorX]` keeps that door open, quarter view turned to the door, near arm out flat on the leaf (hN [1.15,.3], reach 1.05), no fidgets, smiles once the guest arrives. Guest walks up, both look at each other, guest nods, enters (shop bell, AWAY); holder follows 1.6 s later. Returns the time the holder is inside.
 - Demos using enter/hold must export `AWAY:C.AWAY`, or entered characters reappear in the doorway.
+
+## Handshake and hug (cycle 76)
+- `C.meet(a,b,t,'handshake'|'hug')`: both walk to the midpoint and stop face to face, handshake 24 px apart (hands meet in the middle), hug 13 px; both play the move together. EV 'grip' (soft palm, highfive at .07) or 'pat' (two back pats). Returns the end time.
+- Hug move hands lowered to wrap the partner's back at chest height (hN [.75,.12], hF [.85,.05], reach 1.1); the old high hands read as cheering.

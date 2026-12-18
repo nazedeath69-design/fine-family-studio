@@ -79,6 +79,10 @@ function Choreo(start){
   // officers board the police car after the prisoner is loaded at tl: c walks round to the front door, c2 (already heading to the rear door from tl-3.4) gets in the back. Returns the time both are in.
   o.copsBoard=(c,c2,tl)=>{const front=o.COP.x1+9*o.COP.dir,door=o.copDoor();o.go(c,+(tl+.2).toFixed(3),front);const t1=o.carIn(c,+(tl+.3+Math.abs(X[c]-front)/40+.4).toFixed(3),front);o.go(c2,+(tl-3.4).toFixed(3),door);const t2=o.carIn(c2,+(tl+.4).toFixed(3),door);return Math.max(t1,t2);};
   // hold the door: h walks to the side of the shop door at dx and holds it open; g walks up, nods thanks, goes in; h follows. Returns the time h is inside.
+// meet: a and b walk toward each other, stop face to face (handshake 24 px apart, hug 13 px) and play the move together. Returns when it ends.
+  o.meet=(a,b,t,kind='handshake')=>{const gap=kind==='hug'?13:24,mx=(X[a]+X[b])/2,sa=X[a]<X[b]?-1:1,xa=Math.round(mx+sa*gap/2),xb=Math.round(mx-sa*gap/2);
+   o.go(a,t,xa);o.go(b,t,xb);const ta=+(t+Math.max(Math.abs(X[a]-xa),Math.abs(X[b]-xb))/40+.6).toFixed(3);X[a]=xa;X[b]=xb;DIR[a]=-sa;DIR[b]=sa;
+   o.move(a,ta,kind);o.move(b,ta,kind);EV.push([+(ta+(kind==='hug'?.7:.5)).toFixed(3),kind==='hug'?'pat':'grip',1,a,0]);return +(ta+(kind==='hug'?2.3:1.5)).toFixed(3);};
   o.holdDoor=(h,g,t,dx)=>{const side=X[h]<dx?-1:1,hx=dx+side*13;o.go(h,t,hx);const ta=+(t+Math.abs(X[h]-hx)/40+.5).toFixed(3);X[h]=hx;DIR[h]=-side;S[h].push([ta,'holddoor',hx,-side,dx]);
    const tg=+(ta+.4).toFixed(3);o.go(g,tg,dx);const tn=+(tg+Math.abs(X[g]-dx)/40+.4).toFixed(3);X[g]=dx;EV.push([tn,'look',0,g,hx]);EV.push([tn,'look',0,h,dx]);o.move(g,tn,'nod');const te=+(tn+.9).toFixed(3);S[g].push([te,'enter',dx,DIR[g]]);(o.AWAY[g]=o.AWAY[g]||[]).push([+(te+2).toFixed(3),999]);EV.push([+(te+.4).toFixed(3),'shopbell',1,g,0]);
    const th=+(te+1.6).toFixed(3);S[h].push([th,'enter',dx,DIR[h]]);EV.push([+(th+.4).toFixed(3),'shopbell',1,h,0]);(o.AWAY[h]=o.AWAY[h]||[]).push([+(th+2).toFixed(3),999]);X[h]=dx;return +(th+2).toFixed(3);};
