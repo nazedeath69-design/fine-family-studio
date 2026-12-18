@@ -30,3 +30,14 @@ Final Phase 3 numbers: the MP3 measures -14.5 LUFS with a -2.2 dBTP peak, and th
 - **Scenes 1-4 rendered** (picture only, scenes/out/sc01-04.mp4, 22 + 10 + 88 + 74 s); the motion check is OK on all four and the contact sheets look right.
   - Fixed on the way: the scene helper's opening idle pose used each character's *final* x (Fine slid across the frame in scene 4), and a scene with no events crashed the renderer. Both are fixed in scenes/lib.js.
   - **Director's decision needed, scene 4.1:** the engine can't show a carried sofa (or any big carried prop), so Brick's lamppost/sofa gag currently plays as Brick alone looking embarrassed on "Sorry. Sorry." The options are adding a big-prop carry to the engine or rewriting the gag.
+- **Scenes 5-21 written** (scene 8 is three clips: 08a, 08m = the memory, 08b). Fight contacts in scenes 9, 14 and 18 are timed to the mix's existing hit sounds; the scene helper shifts them earlier by the hit-stop frames so they land on the sound (self-checked).
+  - Fixed: 'chat' is a two-person activity, not a move, and crashed scene 5. render.sh now skips a failed scene instead of stopping the batch.
+  - Fixed: the gravity wave can only target fighters, so the Guard's float (5.4) uses the gravity lift instead.
+  - Fixed: the memory (8.2) rendered as a classroom; it is now the family living room.
+  - Scene 7: the motion check flags 3 frames at 21.5 s. That is Fine's intended dash, which the checker only exempts in fight mode.
+  - Simplifications to review:
+    - Smoke weather is not used in scenes 8-9.
+    - Soup and bowls are not on the table (12.1); Brick holds a mug.
+    - No "climbs out the window" (13.1); Pip walks out the right side.
+    - Krell walks off right instead of climbing the light stairs (19.3); the crack closes behind him.
+    - No slow-motion ramp on the hero punch (18): SLOW would shift every later line out of sync.

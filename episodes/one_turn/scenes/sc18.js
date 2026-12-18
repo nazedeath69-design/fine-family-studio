@@ -1,0 +1,17 @@
+// Scene 18 (15:54-16:34): 18.1 the cold open again, with full context: "One turn is all I need." 18.2 CLICK, the ring,
+// ticking forward. F5: he walks into the fused beam; Pip: "The white light! He's switching!"; the punch on the gauntlet
+// (HERO, 36.1): it shatters, the cores scatter, Krell drops to one knee.
+const L=require('./lib.js');
+const sc=L.scene(18,{x:{ins:96,vil:196}});const C=sc.C,T=sc.at;
+C.weather(0,{night:1,rain:1,storm:1});
+C.add('pip',22,1,'scared');C.add('min',40,1,'scared');
+C.move('ins',0,'crouch',.22);C.mood('ins',0,'sad');C.mood('ins',4.6,'angry');C.guard('ins',6);
+C.mood('vil',0,'angry');C.guard('vil',0);C.cores([[0,0xff5a2a],[31,0xffffff]]);
+C.insert(13.6,19.6,{click:14,after:1,s0:20,rain:true});      // 18.2: forward this time
+C.fused('vil','ins',20,9,{adapt:true});C.go('ins',20.4,150);  // the beam bends around him
+C.mood('pip',30,'excited');C.mood('vil',30.5,'surprised');
+C.strike(+(T(36.1)-L.lead('cross')).toFixed(3),'ins','cross',{g:3});   // HERO: the gauntlet shatters
+C.move('vil',T(37.4),'crouch',.2);C.mood('vil',T(37.4),'sad');C.mood('ins',T(38),'neutral');
+sc.talk();
+module.exports=L.out(sc,{LOC:'street',GSHATTER:{who:'vil',t:T(36.1)},DAMAGE:[[0,'ins','dent'],[0,'ins','scorch']],
+  SPECX:{ins:{x:['bbadge']},pip:{hat:'paperhat',hatc:0xe6e1d3,x:['cbadge']}}});

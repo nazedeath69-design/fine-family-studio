@@ -1,0 +1,17 @@
+// Scene 15 (13:34-14:34): 15.1 a Keeper's lantern catches Pip on the low roof; he slips; the gravity blast meant for Pip;
+// Fine dives into it and is smashed into the fountain; Pip falls. 15.2 music out: "Pip. Look at me." "Sorry. I wanted
+// to help." 15.3 Krell walks away: "Midnight, Inspector." Fine stays.
+const L=require('./lib.js');
+const sc=L.scene(15,{x:{ins:150,vil:196}});const C=sc.C;
+C.weather(0,{night:1,rain:1});
+C.add('pip',12,1,'scared');C.add('kp1',60,-1,'angry');
+C.beam('kp1',1.6,4.6,{sweep:.1});C.mood('pip',2.2,'scared');C.slip('pip',4);
+C.mood('ins',3,'scared');C.dash('ins',5.6,96);C.grav('vil','ins',6);C.move('ins',6.95,'fall',1);   // he takes the blast meant for Pip
+C.move('pip',8,'fall',1);C.mood('pip',8.5,'sad');
+C.mood('ins',14,'sad');C.go('ins',20,30);C.move('ins',27,'crouch',.15);   // crawls to him, kneels
+C.mood('pip',36,'sad');C.mood('ins',41,'sad');
+C.go('vil',46,262);C.mood('ins',50,'angry');C.mood('ins',54,'sad');
+sc.talk();
+module.exports=L.out(sc,{LOC:'street',HALL:{x:172,w:96,dust:[]},ROOF:{x:-4,w:32,h:34},FOUNTAIN:{x:84,cx:6,crack:7.1,inside:[[7,20]]},
+  STAND:[{who:'pip',t0:0,t1:8},{who:'vil',t0:0,t1:46}],DAMAGE:[[8,'pip','sling']],
+  SPECX:{ins:{x:['bbadge']},pip:{hat:'paperhat',hatc:0xe6e1d3,x:['cbadge']}}});
