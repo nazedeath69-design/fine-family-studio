@@ -1131,7 +1131,7 @@ function frame(){requestAnimationFrame(frame);var now=performance.now()/1000,dt0
  ctx=bctx;fctx.clearRect(0,0,SW,SH);
  ctx.drawImage(bgSky,0,0);animBG(R2,SW,SH,GY,loc,night,T,1);abSun();abRainbow();ctx.drawImage(bgc,0,0);animBG(R2,SW,SH,GY,loc,night,T,2);
  doors.forEach(function(d){drawDoorBack(R2,d,night);if(!ents.some(function(e){return e.clip===d;}))drawDoorLeaf(R2,d,night);});
- fxBack(R2,T,night);abScorch();abSprinkDraw();abWetGround();abWetRefl();abXing();abSweepLeaves();abWinWave();abHangSign();abHeat();abAwningDrip();abDuskLamps();abShutters();abGrates();abBack();abBack2();abHeld();
+ fxBack(R2,T,night);abScorch();abSprinkDraw();abWetGround();abWetRefl();abXing();abSweepLeaves();abWinWave();abHangSign();abHeat();abAwningDrip();abDuskWin();abDuskLamps();abShutters();abGrates();abBack();abBack2();abHeld();
  var list=ents.filter(function(e){return !e.hidden&&e.img;}).map(function(e){return {e:e,y:e.y,x:e.x};}).concat(items.filter(function(it){return !it.holder;}).map(function(it){return {it:it,y:it.y,x:it.x};}));
  list.sort(function(a,b){return (a.y-b.y)||(a.x-b.x);});
  list.forEach(function(o){if(o.it){var it=o.it;ctx=bctx;shEll(R2,it.x,GY+it.y,it.st?Math.round(itemCanvas(it.k,false).w/2)-1:5,.3);itemDepth(it);if(it.knock){abKnockDraw(it);return;}drawItemAt(it,it.x,GY+it.y-it.z,!!it.flip,false);if(it.st)propFx(it);return;}
@@ -1706,6 +1706,15 @@ function abVendor(){var v=window.VENDOR;if(!v)return;var x=Math.round(v.x),y=GY-
  for(var i=0;i<6;i++){abPx(x-15+i*5,y-74,5,3,i%2?"#ffffff":"#f06292");}abPx(x-14,y-71,28,1,"rgba(0,0,0,.15)");abPx(x-1,y-76,2,2,"#f06292");
  abPx(x-3,y-21,6,6,"#fff3b0");abPx(x-2,y-20,4,2,"#f29bb8");abPx(x-1,y-18,2,3,"#d7a15a");}
 /* dusk lamps: when FXS.dusk begins (street, not yet night) each lamp stutters on over ~1.2 s (staggered), then warms orange -> yellow with a soft cone */
+/* dusk windows: with FXS.dusk on the street, each window (glass found in the backdrop, panes of one window merged) switches on at its own moment over ~7 s: most fade up warm, every third one is a fluorescent that stutters on cool-white */
+function abDuskWin(){if(loc!=="street"||night||!FXS.dusk||typeof bgc==="undefined"||!bgc)return;var k=T-(window.__duskT==null?T:window.__duskT);
+ if(window.__dwC!==bgc){window.__dwC=bgc;var c=bgc.getContext("2d"),y0=GY-64,H=60,d=c.getImageData(0,y0,SW,H).data,lab=new Int32Array(SW*H).fill(-1),comps=[];
+  var gl=function(i){return d[i*4+2]>200&&d[i*4]<200;};
+  for(var p=0;p<SW*H;p++){if(lab[p]>=0||!gl(p))continue;var st=[p],cm={x0:SW,x1:0,y0:H,y1:0,px:[]};lab[p]=comps.length;while(st.length){var q=st.pop(),x=q%SW,y=(q/SW)|0;cm.px.push(q);if(x<cm.x0)cm.x0=x;if(x>cm.x1)cm.x1=x;if(y<cm.y0)cm.y0=y;if(y>cm.y1)cm.y1=y;
+   [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(o){var nx=x+o[0],ny=y+o[1];if(nx<0||ny<0||nx>=SW||ny>=H)return;var nq=ny*SW+nx;if(lab[nq]<0&&gl(nq)){lab[nq]=lab[p];st.push(nq);}});}comps.push(cm);}
+  comps=comps.filter(function(m){return m.px.length>=12&&m.px.length<=420&&m.x1-m.x0<=30;});var gs=[];comps.forEach(function(m){var g=gs.find(function(g){return m.x0<=g.x1+4&&m.x1>=g.x0-4&&m.y0<=g.y1+4&&m.y1>=g.y0-4;});if(g){g.x0=Math.min(g.x0,m.x0);g.x1=Math.max(g.x1,m.x1);g.y0=Math.min(g.y0,m.y0);g.y1=Math.max(g.y1,m.y1);g.px=g.px.concat(m.px);}else gs.push({x0:m.x0,x1:m.x1,y0:m.y0,y1:m.y1,px:m.px.slice()});});
+  gs.forEach(function(g,n){var cv=document.createElement("canvas");cv.width=SW;cv.height=H;var cc=cv.getContext("2d"),fl=n%3===2;cc.fillStyle=fl?"rgb(226,240,236)":"rgb(255,206,128)";g.px.forEach(function(q){cc.fillRect(q%SW,(q/SW)|0,1,1);});cc.fillStyle=fl?"rgba(255,255,255,.25)":"rgba(255,236,190,.35)";cc.fillRect(0,0,SW,1);g.cv=cv;g.fl=fl;g.on=1.2+((n*7919)%13)/13*6;});window.__dw={y0:y0,gs:gs};}
+ var W=window.__dw;if(!W)return;ctx.save();W.gs.forEach(function(g){var q=k-g.on;if(q<0)return;var a=g.fl?(q<.5?(Math.floor(q*16)%3===0?.9:.15):.9):Math.min(.88,q/.35*.88);ctx.globalAlpha=a;ctx.drawImage(g.cv,0,W.y0);});ctx.restore();}
 function abDuskLamps(){if(loc!=="street"||night||!FXS.dusk){window.__duskT=null;return;}if(window.__duskT==null)window.__duskT=T;var k=T-window.__duskT;
  [72,148,232].forEach(function(lx,n){var t0=.6+n*.7,q=k-t0;if(q<0)return;var on=q>1.2?1:(Math.floor(q*14+n*3)%3===0?0:(q*.8+.2)),w=Math.min(1,Math.max(0,(q-1.2)/2.5)),r=255,g=Math.round(150+59*w),b=Math.round(60+42*w),cx=lx+7.5;if(on<=0)return;
   ctx.save();ctx.fillStyle="rgb("+r+","+g+","+b+")";ctx.globalAlpha=on;ctx.fillRect(lx+5,GY-73,5,3);ctx.globalAlpha=1;ctx.globalCompositeOperation="lighter";for(var hr=7;hr>1;hr-=2){ctx.fillStyle="rgba("+r+","+g+","+b+","+(.24*on).toFixed(3)+")";ctx.beginPath();ctx.arc(lx+7.5,GY-71.5,hr+1,0,6.283);ctx.fill();}

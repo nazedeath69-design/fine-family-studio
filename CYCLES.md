@@ -174,6 +174,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 77: shopkeeper flips the OPEN/SHUT card - abOpenSign, C.openSign, cardflip sound
 - cycle 78: car parks, driver climbs out, door shuts, blinkers lock - abParked, carout row, C.parkCar
 - cycle 79: cloud shadows drift over the street on sunny days - abCloudShad, CLOUDSHAD key
+- cycle 80: window lights switch on one by one at dusk (warm fade or stuttering fluorescent) - abDuskWin
 ## Backlog batch 5 (added after cycle 70)
 - [x] idle variety: check watch, stretch, yawn, sneeze while waiting
 - [x] two people share an umbrella and walk together in the rain

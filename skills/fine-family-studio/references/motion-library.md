@@ -286,3 +286,6 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 
 ## Cloud shadows (cycle 79)
 - Page `abCloudShad` (front layer, in abProps): on sunny days (FXS.summer, or demo key `CLOUDSHAD:{n,spd,a}`), n big soft cool-blue multiply blobs drift left to right across facades, pavement and people; off at night, in rain/storm/fog/snow and indoors. Defaults n 2, spd 5 px/s, a .22.
+
+## Dusk windows switch on (cycle 80)
+- Page `abDuskWin` (back layer, before abDuskLamps): with FXS.dusk on the street, window glass is found in the backdrop (blue glass pixels, flood-filled; parts >420 px or wider than 30 px are walls and skipped; panes within 4 px merge into one window). Each window switches on at its own time between 1.2 and 7.2 s after dusk starts: most fade up warm (.35 s); every third one is a fluorescent that stutters on cool white.
