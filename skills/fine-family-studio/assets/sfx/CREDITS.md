@@ -50,3 +50,4 @@ Not bundled (attribution-licensed or large): bell (CC BY 4.0), clash3 (CC BY 3.0
 - coin.wav - earshot make, design coin/drop. Free to use.
 - snowhit.wav - earshot make, design step/powder (one crunchy step in fresh snow, used as the snowball impact). Free to use.
 - dogshake.wav - earshot make, design cloth/flag (quick flaps; layered with water.wav spray for a dog shaking off). Free to use.
+- flutter.wav - earshot recipe bird_flutter (cloth/flag +9/+12 semitones as wingbeats, forest/morning tail). Free to use.

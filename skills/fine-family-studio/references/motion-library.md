@@ -308,3 +308,7 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 ## Hot day: fan self, wipe brow (cycle 84)
 - Moves 'fanself' (2 s: open hand flaps beside the face 7 times, heavy lids, open mouth) and 'wipebrow' (1.6 s: back of the wrist drags across the forehead, then flicks out and down; a few sweat drops fly off the hand at the flick).
 - On summer days idle extras' fidgets switch to fanself / wipebrow / watch instead of stretch / yawn / sneeze.
+
+## Perching sparrows (cycle 85)
+- Demo key `PERCH:{n,t0,scare:[t..]}`. Page `abPerch`: perch spots are flat roof tops found in the backdrop (alpha scan per column, 7 px flat, 14 px apart) plus the lamp heads. Sparrows (~4 px, true scale) glide in one by one with an eased swoop, then hop, peck and turn round. Anyone moving faster than 35 px/s within 36 px of a bird (a runner), or a scare time, flushes every bird within 70 px: wing-flap sprites accelerate up and away; SFXQ 'flutter' at most once per second. They drift back 7-10 s later.
+- Audio 'flutter': earshot recipe (cloth/flag pitched +9/+12 as rapid wingbeats + a short birdsong tail).
