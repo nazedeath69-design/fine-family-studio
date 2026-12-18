@@ -20,6 +20,11 @@ BIBLE = {
  'nar': dict(name='Narrator',       speaker=228, ls=1.00, st=0,   fx=''),                    # warm female narrator (227 Hz), apart from the family
  'may': dict(name='Mayor',          speaker=822, ls=0.92, st=1,   fx=''),                    # NPC: flustered
 }
+BIBLE.update(
+ cle=dict(name='Clerk',        speaker=642, ls=0.95, st=1,  fx=''),                     # NPC: nasal, rattled (113 Hz, bright)
+ gua=dict(name='Guard',        speaker=132, ls=1.00, st=0,  fx=''),                     # NPC: deep, by-the-book (94 Hz)
+ che=dict(name='Chef',         speaker=474, ls=1.05, st=0,  fx=''),                     # NPC: easy, warm (119 Hz)
+ ygr=dict(name='Young Gramps', speaker=870, ls=1.08, st=0,  fx='lowpass=f=5000,aecho=0.8:0.6:60:0.15'))   # same man 25 years younger, memory-soft
 BIBLE['krl'] = BIBLE['vil']
 # emotion -> pace multiplier, extra semitones, gain dB, piper noise_scale (expressiveness)
 EMO = {'neutral':(1,0,0,.667),'happy':(.94,.5,1,.75),'excited':(.88,1,2,.8),'sad':(1.15,-.5,-3,.55),'crying':(1.2,0,-3,.8),

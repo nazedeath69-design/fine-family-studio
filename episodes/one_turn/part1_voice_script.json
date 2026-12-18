@@ -1,0 +1,802 @@
+[
+ {
+  "n": 1,
+  "scene": 1,
+  "line": 17,
+  "who": "ins",
+  "dir": "quiet",
+  "text": "One turn is all I need.",
+  "emo": "quiet",
+  "say": "One turn is all I need."
+ },
+ {
+  "n": 2,
+  "scene": 2,
+  "line": 30,
+  "who": "nar",
+  "dir": "",
+  "text": "Every family has a secret. This one fits in a pocket.",
+  "emo": "neutral",
+  "say": "Every family has a secret. This one fits in a pocket."
+ },
+ {
+  "n": 3,
+  "scene": 3,
+  "line": 43,
+  "who": "pip",
+  "dir": "",
+  "text": "Case partner, reporting for duty!",
+  "emo": "excited",
+  "say": "Case partner, reporting for duty!"
+ },
+ {
+  "n": 4,
+  "scene": 3,
+  "line": 44,
+  "who": "ins",
+  "dir": "not looking up",
+  "text": "School partner, reporting for school.",
+  "emo": "neutral",
+  "say": "School partner, reporting for school."
+ },
+ {
+  "n": 5,
+  "scene": 3,
+  "line": 45,
+  "who": "pip",
+  "dir": "",
+  "text": "Dad. I found Mrs. Pell's cat yesterday. Alone.",
+  "emo": "happy",
+  "say": "Dad. I found Mrs. Pell's cat yesterday. Alone."
+ },
+ {
+  "n": 6,
+  "scene": 3,
+  "line": 46,
+  "who": "min",
+  "dir": "",
+  "text": "He found it in our laundry basket.",
+  "emo": "happy",
+  "say": "He found it in our laundry basket."
+ },
+ {
+  "n": 7,
+  "scene": 3,
+  "line": 47,
+  "who": "pip",
+  "dir": "",
+  "text": "Alone!",
+  "emo": "excited",
+  "say": "Alone!"
+ },
+ {
+  "n": 8,
+  "scene": 3,
+  "line": 51,
+  "who": "min",
+  "dir": "",
+  "text": "That old thing still running late?",
+  "emo": "neutral",
+  "say": "That old thing still running late?"
+ },
+ {
+  "n": 9,
+  "scene": 3,
+  "line": 52,
+  "who": "ins",
+  "dir": "",
+  "text": "Running... differently.",
+  "emo": "neutral",
+  "say": "Running... differently."
+ },
+ {
+  "n": 10,
+  "scene": 3,
+  "line": 53,
+  "who": "gra",
+  "dir": "behind the paper",
+  "text": "Watches do that. Before weather.",
+  "emo": "neutral",
+  "say": "Watches do that. Before weather."
+ },
+ {
+  "n": 11,
+  "scene": 3,
+  "line": 54,
+  "who": "min",
+  "dir": "",
+  "text": "It's sunny, Otto.",
+  "emo": "happy",
+  "say": "It's sunny, Otto."
+ },
+ {
+  "n": 12,
+  "scene": 3,
+  "line": 55,
+  "who": "gra",
+  "dir": "beat",
+  "text": "Before weather.",
+  "emo": "neutral",
+  "say": "Before weather."
+ },
+ {
+  "n": 13,
+  "scene": 4,
+  "line": 64,
+  "who": "bri",
+  "dir": "to the lamppost",
+  "text": "Sorry. Sorry.",
+  "emo": "neutral",
+  "say": "Sorry. Sorry."
+ },
+ {
+  "n": 14,
+  "scene": 4,
+  "line": 68,
+  "who": "dot",
+  "dir": "holds up a compass; the needle spins in circles",
+  "text": "Power cut on Bell Street at 6:04. Bakery ovens died. And this. It's pointing at the clock tower. All of them are.",
+  "emo": "neutral",
+  "say": "Power cut on Bell Street at six oh four. Bakery ovens died. And this. It's pointing at the clock tower. All of them are."
+ },
+ {
+  "n": 15,
+  "scene": 4,
+  "line": 69,
+  "who": "pip",
+  "dir": "",
+  "text": "A case! A real case!",
+  "emo": "excited",
+  "say": "A case! A real case!"
+ },
+ {
+  "n": 16,
+  "scene": 4,
+  "line": 70,
+  "who": "ins",
+  "dir": "",
+  "text": "A school day. A real school day.",
+  "emo": "happy",
+  "say": "A school day. A real school day."
+ },
+ {
+  "n": 17,
+  "scene": 4,
+  "line": 71,
+  "who": "pip",
+  "dir": "",
+  "text": "You always say the job is to help people.",
+  "emo": "neutral",
+  "say": "You always say the job is to help people."
+ },
+ {
+  "n": 18,
+  "scene": 4,
+  "line": 72,
+  "who": "ins",
+  "dir": "stops, kneels to Pip's height",
+  "text": "The job is to come home. Every day. That's the whole job.",
+  "emo": "tender",
+  "say": "The job is to come home. Every day. That's the whole job."
+ },
+ {
+  "n": 19,
+  "scene": 5,
+  "line": 83,
+  "who": "cle",
+  "dir": "",
+  "text": "The clock stopped at twelve. Then the pigeons flew. Backwards.",
+  "emo": "scared",
+  "say": "The clock stopped at twelve. Then the pigeons flew. Backwards."
+ },
+ {
+  "n": 20,
+  "scene": 5,
+  "line": 84,
+  "who": "min",
+  "dir": "",
+  "text": "Backwards how?",
+  "emo": "surprised",
+  "say": "Backwards how?"
+ },
+ {
+  "n": 21,
+  "scene": 5,
+  "line": 85,
+  "who": "cle",
+  "dir": "flaps his arms in reverse; gives up",
+  "text": "...Wrong.",
+  "emo": "sad",
+  "say": "...Wrong."
+ },
+ {
+  "n": 22,
+  "scene": 5,
+  "line": 91,
+  "who": "krl",
+  "dir": "",
+  "text": "Citizens. Do not be afraid. I have come to save you.",
+  "emo": "cold",
+  "say": "Citizens. Do not be afraid. I have come to save you."
+ },
+ {
+  "n": 23,
+  "scene": 5,
+  "line": 95,
+  "who": "gua",
+  "dir": "",
+  "text": "Sir, any gathering over twelve people needs a perm\u2014",
+  "emo": "angry",
+  "say": "Sir, any gathering over twelve people needs a perm-"
+ },
+ {
+  "n": 24,
+  "scene": 5,
+  "line": 99,
+  "who": "gua",
+  "dir": "from the lamppost",
+  "text": "...I'll come back to that.",
+  "emo": "sad",
+  "say": "...I'll come back to that."
+ },
+ {
+  "n": 25,
+  "scene": 5,
+  "line": 103,
+  "who": "krl",
+  "dir": "tilts his head",
+  "text": "Interesting. An anomaly.",
+  "emo": "cold",
+  "say": "Interesting. An anomaly."
+ },
+ {
+  "n": 26,
+  "scene": 6,
+  "line": 118,
+  "who": "bri",
+  "dir": "a woman squeezes under his arm; a kid; the Keeper",
+  "text": "Everybody out! Out! Sorry! Sorry! ...Not sorry.",
+  "emo": "shout",
+  "say": "Everybody out! Out! Sorry! Sorry! ...Not sorry."
+ },
+ {
+  "n": 27,
+  "scene": 6,
+  "line": 122,
+  "who": "dot",
+  "dir": "",
+  "text": "Forty-one, forty-two. Brick, eight more!",
+  "emo": "excited",
+  "say": "Forty-one, forty-two. Brick, eight more!"
+ },
+ {
+  "n": 28,
+  "scene": 6,
+  "line": 123,
+  "who": "bri",
+  "dir": "straining",
+  "text": "I can do... eight more...",
+  "emo": "determined",
+  "say": "I can do... eight more..."
+ },
+ {
+  "n": 29,
+  "scene": 7,
+  "line": 134,
+  "who": "ins",
+  "dir": "",
+  "text": "Sovereign whoever-you-are. You're under arrest.",
+  "emo": "determined",
+  "say": "Sovereign whoever-you-are. You're under arrest."
+ },
+ {
+  "n": 30,
+  "scene": 7,
+  "line": 135,
+  "who": "krl",
+  "dir": "",
+  "text": "On what charge?",
+  "emo": "cold",
+  "say": "On what charge?"
+ },
+ {
+  "n": 31,
+  "scene": 7,
+  "line": 136,
+  "who": "ins",
+  "dir": "beat",
+  "text": "Unlicensed... universe entry.",
+  "emo": "neutral",
+  "say": "Unlicensed... universe entry."
+ },
+ {
+  "n": 32,
+  "scene": 7,
+  "line": 137,
+  "who": "krl",
+  "dir": "almost amused",
+  "text": "You have a law for that?",
+  "emo": "cold",
+  "say": "You have a law for that?"
+ },
+ {
+  "n": 33,
+  "scene": 7,
+  "line": 138,
+  "who": "ins",
+  "dir": "",
+  "text": "I'm writing it now.",
+  "emo": "happy",
+  "say": "I'm writing it now."
+ },
+ {
+  "n": 34,
+  "scene": 7,
+  "line": 144,
+  "who": "krl",
+  "dir": "turning away",
+  "text": "Rest, Inspector. I'll fix your world for you.",
+  "emo": "cold",
+  "say": "Rest, Inspector. I'll fix your world for you."
+ },
+ {
+  "n": 35,
+  "scene": 8,
+  "line": 155,
+  "who": "ygr",
+  "dir": "",
+  "text": "Only when there's no other way.",
+  "emo": "tender",
+  "say": "Only when there's no other way."
+ },
+ {
+  "n": 36,
+  "scene": 8,
+  "line": 163,
+  "who": "bri",
+  "dir": "from the gate",
+  "text": "...Since when can he do that?",
+  "emo": "surprised",
+  "say": "...Since when can he do that?"
+ },
+ {
+  "n": 37,
+  "scene": 9,
+  "line": 178,
+  "who": "min",
+  "dir": "from cover, to herself",
+  "text": "He has to get hit first. Every time. He has to get hurt first.",
+  "emo": "scared",
+  "say": "He has to get hit first. Every time. He has to get hurt first."
+ },
+ {
+  "n": 38,
+  "scene": 10,
+  "line": 187,
+  "who": "krl",
+  "dir": "looks up",
+  "text": "Adaptive response. Triggered by injury. You adapt to what wounds you.",
+  "emo": "cold",
+  "say": "Adaptive response. Triggered by injury. You adapt to what wounds you."
+ },
+ {
+  "n": 39,
+  "scene": 10,
+  "line": 191,
+  "who": "krl",
+  "dir": "",
+  "text": "Then I will wound what you love.",
+  "emo": "cold",
+  "say": "Then I will wound what you love."
+ },
+ {
+  "n": 40,
+  "scene": 10,
+  "line": 195,
+  "who": "may",
+  "dir": "",
+  "text": "Stop! Stop! The town hall is yours. Just... stop.",
+  "emo": "scared",
+  "say": "Stop! Stop! The town hall is yours. Just... stop."
+ },
+ {
+  "n": 41,
+  "scene": 10,
+  "line": 196,
+  "who": "krl",
+  "dir": "to Fine",
+  "text": "Wise. Bring me the watch by midnight, Inspector. Or I take your town one street at a time.",
+  "emo": "cold",
+  "say": "Wise. Bring me the watch by midnight, Inspector. Or I take your town one street at a time."
+ },
+ {
+  "n": 42,
+  "scene": 11,
+  "line": 211,
+  "who": "min",
+  "dir": "",
+  "text": "How long?",
+  "emo": "quiet",
+  "say": "How long?"
+ },
+ {
+  "n": 43,
+  "scene": 11,
+  "line": 212,
+  "who": "ins",
+  "dir": "",
+  "text": "Since I was Pip's age.",
+  "emo": "quiet",
+  "say": "Since I was Pip's age."
+ },
+ {
+  "n": 44,
+  "scene": 11,
+  "line": 213,
+  "who": "min",
+  "dir": "",
+  "text": "Twenty-five years. Our whole marriage.",
+  "emo": "sad",
+  "say": "Twenty-five years. Our whole marriage."
+ },
+ {
+  "n": 45,
+  "scene": 11,
+  "line": 214,
+  "who": "ins",
+  "dir": "",
+  "text": "Telling you made you a target.",
+  "emo": "neutral",
+  "say": "Telling you made you a target."
+ },
+ {
+  "n": 46,
+  "scene": 11,
+  "line": 215,
+  "who": "min",
+  "dir": "",
+  "text": "We were already a target. We're your family. That's what a target is.",
+  "emo": "angry",
+  "say": "We were already a target. We're your family. That's what a target is."
+ },
+ {
+  "n": 47,
+  "scene": 12,
+  "line": 228,
+  "who": "che",
+  "dir": "",
+  "text": "Nobody plans on an empty stomach.",
+  "emo": "happy",
+  "say": "Nobody plans on an empty stomach."
+ },
+ {
+  "n": 48,
+  "scene": 12,
+  "line": 232,
+  "who": "bri",
+  "dir": "",
+  "text": "Sorry. It's very good soup.",
+  "emo": "happy",
+  "say": "Sorry. It's very good soup."
+ },
+ {
+  "n": 49,
+  "scene": 12,
+  "line": 236,
+  "who": "dot",
+  "dir": "holds it up: the white flicker on the gauntlet",
+  "text": "Mina's photo. Every core swap takes two seconds. White light. For two seconds he has nothing.",
+  "emo": "determined",
+  "say": "Mina's photo. Every core swap takes two seconds. White light. For two seconds he has nothing."
+ },
+ {
+  "n": 50,
+  "scene": 12,
+  "line": 237,
+  "who": "min",
+  "dir": "",
+  "text": "And every attack he's never used is one you have to bleed for.",
+  "emo": "sad",
+  "say": "And every attack he's never used is one you have to bleed for."
+ },
+ {
+  "n": 51,
+  "scene": 12,
+  "line": 238,
+  "who": "dot",
+  "dir": "",
+  "text": "So we don't let him choose. Brick keeps the Keepers busy. I ring the tower bell: the sound wave should scramble his visor so he can't scan you. Mina blinds him on my signal.",
+  "emo": "determined",
+  "say": "So we don't let him choose. Brick keeps the Keepers busy. I ring the tower bell: the sound wave should scramble his visor so he can't scan you. Mina blinds him on my signal."
+ },
+ {
+  "n": 52,
+  "scene": 12,
+  "line": 239,
+  "who": "ins",
+  "dir": "stands",
+  "text": "No. I go alone.",
+  "emo": "determined",
+  "say": "No. I go alone."
+ },
+ {
+  "n": 53,
+  "scene": 12,
+  "line": 240,
+  "who": "pip",
+  "dir": "from the doorway",
+  "text": "Can I\u2014",
+  "emo": "quiet",
+  "say": "Can I-"
+ },
+ {
+  "n": 54,
+  "scene": 12,
+  "line": 241,
+  "who": "ins",
+  "dir": "",
+  "text": "No.",
+  "emo": "determined",
+  "say": "No."
+ },
+ {
+  "n": 55,
+  "scene": 12,
+  "line": 247,
+  "who": "gra",
+  "dir": "beat",
+  "text": "That watch was never meant to make you strong, son. It was meant to keep you standing. Standing with someone.",
+  "emo": "tender",
+  "say": "That watch was never meant to make you strong, son. It was meant to keep you standing. Standing with someone."
+ },
+ {
+  "n": 56,
+  "scene": 14,
+  "line": 265,
+  "who": "krl",
+  "dir": "",
+  "text": "You came alone. You people always do.",
+  "emo": "cold",
+  "say": "You came alone. You people always do."
+ },
+ {
+  "n": 57,
+  "scene": 14,
+  "line": 271,
+  "who": "ins",
+  "dir": "",
+  "text": "It's over.",
+  "emo": "determined",
+  "say": "It's over."
+ },
+ {
+  "n": 58,
+  "scene": 14,
+  "line": 272,
+  "who": "krl",
+  "dir": "smiles",
+  "text": "Look behind you.",
+  "emo": "happy",
+  "say": "Look behind you."
+ },
+ {
+  "n": 59,
+  "scene": 15,
+  "line": 291,
+  "who": "ins",
+  "dir": "",
+  "text": "Pip. Pip. Look at me.",
+  "emo": "scared",
+  "say": "Pip. Pip. Look at me."
+ },
+ {
+  "n": 60,
+  "scene": 15,
+  "line": 295,
+  "who": "pip",
+  "dir": "small",
+  "text": "Sorry. I wanted to help.",
+  "emo": "crying",
+  "say": "Sorry. I wanted to help."
+ },
+ {
+  "n": 61,
+  "scene": 15,
+  "line": 299,
+  "who": "krl",
+  "dir": "",
+  "text": "Midnight, Inspector. You know where.",
+  "emo": "cold",
+  "say": "Midnight, Inspector. You know where."
+ },
+ {
+  "n": 62,
+  "scene": 16,
+  "line": 310,
+  "who": "ins",
+  "dir": "barely",
+  "text": "I can't do this alone.",
+  "emo": "quiet",
+  "say": "I can't do this alone."
+ },
+ {
+  "n": 63,
+  "scene": 16,
+  "line": 311,
+  "who": "min",
+  "dir": "",
+  "text": "You never had to.",
+  "emo": "tender",
+  "say": "You never had to."
+ },
+ {
+  "n": 64,
+  "scene": 16,
+  "line": 315,
+  "who": "gra",
+  "dir": "",
+  "text": "Then don't.",
+  "emo": "quiet",
+  "say": "Then don't."
+ },
+ {
+  "n": 65,
+  "scene": 16,
+  "line": 319,
+  "who": "dot",
+  "dir": "",
+  "text": "Two seconds. Brick, make him need them.",
+  "emo": "determined",
+  "say": "Two seconds. Brick, make him need them."
+ },
+ {
+  "n": 66,
+  "scene": 16,
+  "line": 320,
+  "who": "bri",
+  "dir": "cracks his knuckles; to a Keeper across the plaza",
+  "text": "Sorry in advance.",
+  "emo": "determined",
+  "say": "Sorry in advance."
+ },
+ {
+  "n": 67,
+  "scene": 17,
+  "line": 335,
+  "who": "bri",
+  "dir": "lifts a third overhead",
+  "text": "Sorry! Sorry! ...Not sorry.",
+  "emo": "shout",
+  "say": "Sorry! Sorry! ...Not sorry."
+ },
+ {
+  "n": 68,
+  "scene": 17,
+  "line": 341,
+  "who": "gra",
+  "dir": "",
+  "text": "Mind the step.",
+  "emo": "tender",
+  "say": "Mind the step."
+ },
+ {
+  "n": 69,
+  "scene": 18,
+  "line": 356,
+  "who": "ins",
+  "dir": "",
+  "text": "One turn is all I need.",
+  "emo": "determined",
+  "say": "One turn is all I need."
+ },
+ {
+  "n": 70,
+  "scene": 18,
+  "line": 364,
+  "who": "pip",
+  "dir": "",
+  "text": "Dad! The white light! He's switching!",
+  "emo": "shout",
+  "say": "Dad! The white light! He's switching!"
+ },
+ {
+  "n": 71,
+  "scene": 19,
+  "line": 377,
+  "who": "krl",
+  "dir": "quietly; beat",
+  "text": "Thirty days. My world has thirty days. I conquered it to keep it alive. It wasn't enough.",
+  "emo": "sad",
+  "say": "Thirty days. My world has thirty days. I conquered it to keep it alive. It wasn't enough."
+ },
+ {
+  "n": 72,
+  "scene": 19,
+  "line": 381,
+  "who": "ins",
+  "dir": "",
+  "text": "Then stop fighting us. Let us help.",
+  "emo": "determined",
+  "say": "Then stop fighting us. Let us help."
+ },
+ {
+  "n": 73,
+  "scene": 19,
+  "line": 382,
+  "who": "krl",
+  "dir": "stands, slowly",
+  "text": "Help? You couldn't even protect one boy without falling into a fountain.",
+  "emo": "angry",
+  "say": "Help? You couldn't even protect one boy without falling into a fountain."
+ },
+ {
+  "n": 74,
+  "scene": 19,
+  "line": 386,
+  "who": "krl",
+  "dir": "",
+  "text": "This was never about your town, Inspector.",
+  "emo": "cold",
+  "say": "This was never about your town, Inspector."
+ },
+ {
+  "n": 75,
+  "scene": 20,
+  "line": 397,
+  "who": "gua",
+  "dir": "still on the lamppost",
+  "text": "Can someone get me down? It's been twelve hours.",
+  "emo": "sad",
+  "say": "Can someone get me down? It's been twelve hours."
+ },
+ {
+  "n": 76,
+  "scene": 20,
+  "line": 401,
+  "who": "bri",
+  "dir": "",
+  "text": "Sorry.",
+  "emo": "sad",
+  "say": "Sorry."
+ },
+ {
+  "n": 77,
+  "scene": 20,
+  "line": 405,
+  "who": "pip",
+  "dir": "",
+  "text": "So... partners?",
+  "emo": "quiet",
+  "say": "So... partners?"
+ },
+ {
+  "n": 78,
+  "scene": 20,
+  "line": 409,
+  "who": "ins",
+  "dir": "",
+  "text": "Partners.",
+  "emo": "happy",
+  "say": "Partners."
+ },
+ {
+  "n": 79,
+  "scene": 21,
+  "line": 422,
+  "who": "dot",
+  "dir": "quietly",
+  "text": "How many people are in his world?",
+  "emo": "quiet",
+  "say": "How many people are in his world?"
+ },
+ {
+  "n": 80,
+  "scene": 21,
+  "line": 423,
+  "who": "gra",
+  "dir": "looking at the watch, not the sky",
+  "text": "All of them.",
+  "emo": "quiet",
+  "say": "All of them."
+ }
+]
