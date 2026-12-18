@@ -180,6 +180,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 83: dog shakes off rain - wet coat, shake jitter, droplet spray, C.dogShake
 - cycle 84: hot day fanning and brow wiping (moves + summer idle fidgets, sweat flick)
 - cycle 85: sparrows land on roofline/lamp heads, hop and peck, flush when someone runs past - abPerch
+- cycle 86: foreground framing element (post/sign/plant) with parallax, soft focus - abFgFrame
 ## Backlog batch 5 (added after cycle 70)
 - [x] idle variety: check watch, stretch, yawn, sneeze while waiting
 - [x] two people share an umbrella and walk together in the rain
@@ -196,4 +197,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] hot day: fan self, wipe brow
 - [x] newspaper sheet blown along the pavement in a gust (already in abGusts)
 - [x] birds land on the roofline / lamp and take off when startled
-- [ ] camera: foreground framing element (lamp post / sign edge) with slow parallax
+- [x] camera: foreground framing element (lamp post / sign edge) with slow parallax
