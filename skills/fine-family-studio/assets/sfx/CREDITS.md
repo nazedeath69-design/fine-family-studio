@@ -76,3 +76,6 @@ Not bundled (attribution-licensed or large): bell (CC BY 4.0), clash3 (CC BY 3.0
 - k_bell.wav: last strike (9.24 s) of "clock-big-bell-1_(sounds-AT-ermfilm_pl).wav" by ermfilm, CC BY 4.0, https://freesound.org/people/ermfilm/sounds/107353
 - k_shutter.wav: trim of "Camera Shutter Click" by Kodack, CC0 1.0, https://freesound.org/people/Kodack/sounds/271010
 - k_ping.wav: one beep of "Drucker_00.wav" by Noetech, CC0 1.0, https://freesound.org/people/Noetech/sounds/551186
+
+## Voices
+- Piper TTS (rhasspy/piper, MIT), model en_US-libritts_r-medium trained on LibriTTS-R (CC BY 4.0, Koizumi et al. 2023). Credit: "Voices synthesized with Piper using the LibriTTS-R dataset (CC BY 4.0)."
