@@ -2457,6 +2457,128 @@
    "traits": "window.HOLDS=[{who,k,t0,t1}] drawn at heldPos",
    "status": "built",
    "where": "assets/fine_family_pixel.html"
+  },
+  {
+   "id": "mus_family_theme",
+   "name": "Family theme (warm piano)",
+   "category": "audio",
+   "tags": [
+    "music",
+    "family",
+    "theme",
+    "warm"
+   ],
+   "traits": "assets/music/family_theme.mp3, tyops CC BY; earshot: warm piano z+3.4",
+   "status": "built",
+   "where": "assets/music/family_theme.mp3"
+  },
+  {
+   "id": "mus_krell_theme",
+   "name": "Krell theme (dark, tense)",
+   "category": "audio",
+   "tags": [
+    "music",
+    "villain",
+    "threat"
+   ],
+   "traits": "assets/music/krell_theme.mp3, PatrickLieberkind CC BY",
+   "status": "built",
+   "where": "assets/music/krell_theme.mp3"
+  },
+  {
+   "id": "mus_battle_heroic",
+   "name": "Heroic battle score",
+   "category": "audio",
+   "tags": [
+    "music",
+    "fight",
+    "heroic",
+    "orchestral"
+   ],
+   "traits": "assets/music/battle_heroic.mp3, Blaesing CC BY, 183 s",
+   "status": "built",
+   "where": "assets/music/battle_heroic.mp3"
+  },
+  {
+   "id": "mus_climax_anthem",
+   "name": "Climax anthem",
+   "category": "audio",
+   "tags": [
+    "music",
+    "climax",
+    "finisher"
+   ],
+   "traits": "assets/music/climax_anthem.mp3, SondreDrakensson CC BY",
+   "status": "built",
+   "where": "assets/music/climax_anthem.mp3"
+  },
+  {
+   "id": "mus_sad_piano",
+   "name": "Sad piano (short + long)",
+   "category": "audio",
+   "tags": [
+    "music",
+    "sad",
+    "piano"
+   ],
+   "traits": "assets/music/sad_piano.mp3 + sad_piano_long.mp3",
+   "status": "built",
+   "where": "assets/music/sad_piano.mp3 + sad_piano_long.mp3"
+  },
+  {
+   "id": "mus_sky_choir",
+   "name": "Sky choir pad",
+   "category": "audio",
+   "tags": [
+    "music",
+    "wonder",
+    "choir",
+    "sky"
+   ],
+   "traits": "assets/music/sky_choir.mp3 CC0",
+   "status": "built",
+   "where": "assets/music/sky_choir.mp3 CC0"
+  },
+  {
+   "id": "amb_set_p1",
+   "name": "Ambience set (storm, rain, kitchen, living room, wind, birds after rain, playground)",
+   "category": "audio",
+   "tags": [
+    "ambience",
+    "weather",
+    "room"
+   ],
+   "traits": "assets/music/amb_*.mp3, all CC0",
+   "status": "built",
+   "where": "assets/music/amb_*.mp3"
+  },
+  {
+   "id": "sfx_set_p1",
+   "name": "One Turn SFX set (25 real recordings)",
+   "category": "audio",
+   "tags": [
+    "sfx",
+    "foley",
+    "meme",
+    "anime"
+   ],
+   "traits": "assets/sfx/p1/: steps, keeper march, pigeons, bell, ice, splash, camera flash, meme_scratch/bonk/trombone, anime_menace/riser",
+   "status": "built",
+   "where": "assets/sfx/p1/: steps"
+  },
+  {
+   "id": "episode_mix",
+   "name": "Episode mixer + cue review",
+   "category": "tool",
+   "tags": [
+    "audio",
+    "mix",
+    "cue sheet",
+    "master"
+   ],
+   "traits": "tools/episode_mix.py (cue JSON -> master -14 LUFS, sheet, stems), tools/cue_review.py (labelled review video)",
+   "status": "built",
+   "where": "tools/episode_mix.py (cue JSON -> master -14 LUFS"
   }
  ]
 }

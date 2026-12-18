@@ -1,6 +1,19 @@
 # Asset Library Index (generated; edit catalog.json, then run: python3 tools/library.py index)
 
 
+## Audio
+
+| Name | Type | Status | Tags | Characteristics |
+|---|---|---|---|---|
+| Ambience set (storm, rain, kitchen, living room, wind, birds after rain, playground) | audio | built | ambience, weather, room | assets/music/amb_*.mp3, all CC0 |
+| Climax anthem | audio | built | music, climax, finisher | assets/music/climax_anthem.mp3, SondreDrakensson CC BY |
+| Family theme (warm piano) | audio | built | music, family, theme, warm | assets/music/family_theme.mp3, tyops CC BY; earshot: warm piano z+3.4 |
+| Heroic battle score | audio | built | music, fight, heroic, orchestral | assets/music/battle_heroic.mp3, Blaesing CC BY, 183 s |
+| Krell theme (dark, tense) | audio | built | music, villain, threat | assets/music/krell_theme.mp3, PatrickLieberkind CC BY |
+| One Turn SFX set (25 real recordings) | audio | built | sfx, foley, meme, anime | assets/sfx/p1/: steps, keeper march, pigeons, bell, ice, splash, camera flash, meme_scratch/bonk/trombone, anime_menace/riser |
+| Sad piano (short + long) | audio | built | music, sad, piano | assets/music/sad_piano.mp3 + sad_piano_long.mp3 |
+| Sky choir pad | audio | built | music, wonder, choir, sky | assets/music/sky_choir.mp3 CC0 |
+
 ## Building
 
 | Name | Type | Status | Tags | Characteristics |
@@ -258,6 +271,12 @@
 | Name | Type | Status | Tags | Characteristics |
 |---|---|---|---|---|
 | World props and interactions guide | systems/props | built | props, interaction, scale | Scale rule, how to add props/places/interactions, list of interactions. See references/world-props.md. |
+
+## Tool
+
+| Name | Type | Status | Tags | Characteristics |
+|---|---|---|---|---|
+| Episode mixer + cue review | tool | built | audio, mix, cue sheet, master | tools/episode_mix.py (cue JSON -> master -14 LUFS, sheet, stems), tools/cue_review.py (labelled review video) |
 
 ## Vehicle
 

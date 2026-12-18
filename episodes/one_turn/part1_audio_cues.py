@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+"""Builds part1_audio_cues.json: the Audio Cue Sheet for "One Turn", Part 1, on the Shot List's clock (18:23).
+Phase 3 pass A = music, ambience, foley/SFX, [MEME] and [ANIME] cues. The dialogue bus (the 80 performed lines)
+is pass B: it is added on top with the dialogue ducking rule (beds -9 dB, -15 dB in fights, 80 ms ramps).
+Run: python3 part1_audio_cues.py  ->  part1_audio_cues.json"""
+import json, os
+
+C = []
+def mm(s):  # "6:31.5" -> seconds
+    m, x = s.split(':'); return int(m) * 60 + float(x)
+def q(shot, t, layer, snd, desc, why, d=None, g=0, **k):
+    c = dict(shot=shot, t=round(mm(t) if isinstance(t, str) else t, 2), layer=layer, snd=snd, desc=desc, why=why, g=g)
+    if d: c['d'] = d
+    c.update(k); C.append(c)
+M = lambda n: f'music/{n}.mp3'
+P = lambda n: f'sfx/p1/{n}.mp3'
+X = lambda n: f'sfx/{n}'
+
+# ---------- Scene 1: cold open, storm (0:00-0:22) ----------
+q('1.1', '0:00', 'AMB', M('amb_storm'), 'Heavy rain and thunder on the square', 'The ending glimpse: night, storm, alone', d=21.5, g=-10, loop=1, fo=1.5)
+q('1.1', '0:00', 'MUS', M('threat_drone'), 'Low threat drone', 'Something huge is behind him', d=21, g=-16, fi=3, fo=2)
+q('1.1', '0:02.5', 'SFX', P('fountain_splash'), 'Knee into the puddle', 'He is down', g=-10, rate=.8)
+q('1.1', '0:05', 'SFX', P('cloth'), 'Wet coat as he rises, one foot at a time', 'Effort is audible', d=4, g=-12)
+q('1.1', '0:06', 'SFX', P('krell_hum'), 'Krell\'s visor whine far behind', 'The threat is present before he is seen', d=6, g=-18, fi=1, fo=2)
+q('1.1', '0:09', 'SFX', X('thunder.wav'), 'One thunder roll before the line', 'Punctuates the vow', g=-6)
+q('1.2', '0:13.4', 'SFX', X('w_click.wav'), 'CLICK of the watch crown', 'The hook\'s question lives in this sound', g=-2)
+q('1.2', '0:13.6', 'SFX', X('k_bell.wav'), 'Soft gold chime as the ring washes the glass', 'The power, felt not explained', g=-14)
+q('1.2', '0:14.2', 'SFX', P('clock_tick'), 'The second hand ticking (backwards)', 'Carries over the cut into Scene 2', d=10.5, g=-8, mix='continues unbroken across 0:22 (Transition Spec)')
+
+# ---------- Scene 2: bridge to morning (0:22-0:32) ----------
+q('2.1', '0:21.6', 'AMB', M('amb_birds_after_rain'), 'Morning birds, wet streets drying', 'Hook-to-story bridge: same tick, new world', d=11, g=-8, fi=1.5, fo=1)
+q('2.1', '0:22', 'MUS', M('family_theme'), 'Family theme enters on the tick', 'The family\'s theme, first statement', d=98, g=-12, fi=3, fo=4, mix='pivots in under the tick, no stop')
+q('2.1', '0:24', 'SFX', P('pigeons'), 'Pigeons lift off the tower', 'Life in the square; tilt-down motivation', g=-12)
+
+# ---------- Scene 3: kitchen (0:32-2:00) ----------
+q('3.1', '0:31.6', 'AMB', M('amb_kitchen'), 'Breakfast kitchen room tone', 'Everyday family', d=88, g=-12, loop=1, fi=.4, fo=1)
+q('3.1', '0:32', 'SFX', P('sizzle'), 'Mina\'s pan sizzling', 'Mina at the stove', d=8, g=-16, loop=1, fo=1)
+q('3.1', '0:40', 'SFX', X('page.wav'), 'Gramps turns the newspaper', 'Gramps present, half-listening', g=-14)
+q('3.1', '0:47', 'SFX', X('door.wav'), 'Pip bursts in', 'Pip\'s entrance: "Case partner, reporting!"', g=-10)
+q('3.1', '0:48', 'MUS', M('pip_cute'), 'Pip\'s music-box motif', 'Pip\'s want, played light', d=20, g=-14, fi=1, fo=3)
+q('3.2', '1:12', 'SFX', X('w_tick.wav'), 'The watch stutters: one tick backwards', 'Clue plant 1 must be heard as well as seen', g=-4)
+q('3.3', '1:36', 'MEME', P('meme_scratch'), 'Record scratch on "Before... weather?"', 'Comic beat: everyone stops', g=-10, mix='source: Freesound CC0 (musicvision31); one line to remove')
+q('3.3', '1:50', 'SFX', X('crumbs.wav'), 'Pip drops toast crumbs', 'Breakfast chaos', g=-16)
+
+# ---------- Scene 4: walk to school (2:00-3:14) ----------
+q('4.1', '1:59.6', 'AMB', M('amb_street'), 'Morning street', 'New location', d=62, g=-12, loop=1, fi=.4, fo=2)
+q('4.1', '2:00', 'MUS', M('street_day'), 'Light street groove', 'The walk; momentum', d=50, g=-14, fi=2, fo=4)
+q('4.1', '2:00', 'SFX', P('steps_pavement'), 'Two pairs of footsteps (adult + kid)', 'Footsteps on the right surface', d=24, g=-16, fo=1)
+q('4.1', '2:13', 'SFX', X('clank.wav'), 'Brick\'s sofa clangs the lamppost', 'Runner gag 1', g=-6)
+q('4.1', '2:13.3', 'MEME', P('meme_bonk'), 'Cartoon bonk', 'Comic beat: "Sorry. (to the lamppost) Sorry."', g=-10, mix='source: Freesound CC0 (box2228)')
+q('4.2', '2:25', 'SFX', X('flutter.wav'), 'Dot jogs in, notebook pages', 'Dot enters', g=-14)
+q('4.2', '2:30', 'SFX', P('clock_tick'), 'Compass needle spinning (fast ticks)', 'The case starts with a concrete clue', d=4, g=-14, rate=1.8)
+q('4.3', '2:50', 'MUS', M('family_theme'), 'Family theme, soft, solo', 'Emotional turn: "The job is to come home."', d=24, g=-14, fi=2, fo=4, off=30)
+q('4.4', '3:02', 'SFX', P('school_bell'), 'School bell', 'Location + Pip has to go in', g=-12)
+q('4.4', '3:02', 'AMB', M('amb_playground'), 'Children in the schoolyard', 'Pip alone among the noise', d=12, g=-16, fi=1, fo=1.5)
+
+# ---------- Scene 5: the square, the sky cracks (3:14-4:34) ----------
+q('5.1', '3:13.6', 'AMB', M('amb_street'), 'Noon square, pigeons', 'New location', d=26.4, g=-12, loop=1, off=20, fo=3)
+q('5.1', '3:14', 'MUS', M('pip_cute'), 'Light comic motif for the Clerk', 'Comedy before awe', d=22, g=-16, fi=1, fo=3, off=25)
+q('5.1', '3:24', 'SFX', P('pigeons'), 'The Clerk\'s backwards-pigeon flap', 'The gag\'s sound', g=-10)
+q('5.2', '3:40', 'SFX', P('clock_tick'), 'Tower clock ticks to 12:00... and no chime', 'Silence before the big moment', d=3, g=-8, fo=.3, mix='everything else drops out for 1.0 s after the last tick')
+q('5.2', '3:44', 'ANIME', P('anime_menace'), '"Menacing" rumble sting as the sky splits', 'Homage: the JoJo-style "menacing" aura cue (original recording, no copied audio)', d=10, g=-4, fi=.2, fo=3, mix='source: Freesound CC0 (mmasonghi); one line to remove')
+q('5.2', '3:44', 'SFX', P('ice_crack'), 'The sky cracks like glass', 'Inciting event', g=-4)
+q('5.2', '3:45.2', 'SFX', X('k_bell.wav'), 'Light stairs fold down, step tones', 'Otherworldly, precise', g=-16, rate=1.5)
+q('5.2', '3:44', 'AMB', M('amb_wind'), 'Wind rises over the square', 'Weather changes with the threat', d=50, g=-10, fi=4, fo=3)
+q('5.3', '3:54', 'MUS', M('krell_theme'), 'Krell\'s theme (dark, tense)', 'The villain\'s theme, first statement', d=40, g=-10, fi=2, fo=4)
+q('5.3', '3:54', 'SFX', P('krell_hum'), 'Gauntlet and visor hum as he descends', 'His signature sound', d=14, g=-16, fi=2, fo=2)
+q('5.4', '4:12', 'SFX', X('pw_hum.wav'), 'Gravity core: the Guard floats up', 'Power shown without cruelty', d=3, g=-12, fo=.5)
+q('5.4', '4:16', 'SFX', X('clank.wav'), 'Guard settles on the lamppost (soft)', 'Starts the lamppost runner', g=-14)
+q('5.5', '4:27', 'SFX', X('k_ping.wav'), 'Visor scan locks: ping', 'Act-out: "An anomaly."', g=-8)
+
+# ---------- Scene 6: the gate (4:34-5:24) ----------
+q('6.1', '4:34', 'AMB', P('crowd_scream'), 'Crowd screaming, running', 'Panic', d=10, g=-12, fo=4)
+q('6.1', '4:34', 'MUS', M('suspense'), 'Suspense bed', 'Threat closing in', d=50, g=-14, loop=1, fi=1, fo=3)
+q('6.1', '4:36', 'SFX', P('keeper_march'), 'Keepers\' heavy mechanical march', 'Keepers advancing', d=30, g=-12, loop=1, fo=2)
+q('6.1', '4:40', 'SFX', X('creak.wav'), 'Iron gate strains under Brick', 'Brick holding the gate', g=-8)
+q('6.1', '4:52', 'SFX', X('clank.wav'), 'Keeper hits the gate bars', 'Brick takes it', g=-6)
+q('6.2', '5:10', 'SFX', X('k_shutter.wav'), 'Mina\'s camera shutter', 'Clue plant: she records the tell', g=-8)
+q('6.2', '5:12', 'SFX', X('pw_charge.wav'), 'Gauntlet swap whine (2 s white tell)', 'The tell must be audible too', d=2, g=-12, fo=.3)
+
+# ---------- Scene 7: badge and round one (5:24-6:14) ----------
+q('7.1', '5:24', 'AMB', M('amb_wind'), 'Wind in the square', 'Continuity', d=50, g=-14, off=40, fi=.5, fo=2)
+q('7.1', '5:26', 'SFX', X('coin.wav'), 'Badge flips up (brass glint)', 'Human comedy: "Unlicensed universe entry"', g=-16)
+q('F1', '5:44', 'MUS', M('fight_drums'), 'Fight drums', 'Round one', d=20, g=-10, fi=.3, fo=1.5)
+q('F1', '5:47', 'SFX', X('whoosh.mp3'), 'Fine\'s dash', 'First strike', g=-8)
+q('F1', '5:50', 'SFX', X('fire.wav'), 'Fire cone roars', 'The hero loses honestly', d=3, g=-6, fo=.6)
+q('F1', '5:50.4', 'SFX', X('hit4.wav'), 'Heavy hit (hit-stop + bass on resume)', 'Every hit felt', g=-4)
+q('F1', '5:52', 'SFX', X('bodyfall.mp3'), 'Fine rolls across the cobbles', 'The fall', g=-6)
+q('7.3', '6:04', 'SFX', X('steam.wav'), 'Smoke off the coat', 'Aftermath; quiet', d=4, g=-16, fo=2)
+
+# ---------- Scene 8: the choice and the first CLICK (6:14-6:54) ----------
+q('8.1', '6:14', 'AMB', M('amb_wind'), 'Smoke and low wind over the cobbles', 'Ambience holds through the whole scene (memory beat included, filtered in pass B)', d=40, g=-16, off=10, fi=.5, fo=1)
+q('8.1', '6:14', 'MUS', M('sad_piano'), 'Sad piano, distant', 'The decision, at ground level', d=12, g=-14, fi=2, fo=1)
+q('8.2', '6:26', 'MUS', M('family_theme'), 'Family theme, warm, filtered (memory)', 'The promise: "Only when there\'s no other way."', d=5.5, g=-12, fi=.4, fo=.8, off=5, mix='memory vignette: low-pass 2.5 kHz in pass B')
+q('8.2', '6:26', 'SFX', P('clock_tick'), 'A slower, older tick under the memory', 'Ties the watch to Gramps', d=5, g=-18, rate=.8)
+q('8.3', '6:31', 'SFX', X('w_click.wav'), 'CLICK', 'The power reveal', g=-2)
+q('8.3', '6:31.2', 'ANIME', P('anime_riser'), 'Power-up rising whoosh into the gold ring', 'Homage: the transformation power-up rise (original recording, no voice)', d=4, off=13.5, g=-6, fo=.5, mix='source: Freesound CC BY (original_sound); one line to remove')
+q('8.3', '6:33', 'SFX', X('fire.wav'), 'Fire parts around him (he walks through)', 'Untouched', d=4, g=-8, fi=.2, fo=1)
+q('8.4', '6:46', 'MUS', M('sad_piano'), '(near-silence under Mina\'s MCU)', 'Trust crack; let the face carry it', d=8, g=-22, off=20, fi=.5, fo=2)
+
+# ---------- Scene 9: round two (6:54-8:44) ----------
+q('F2', '6:54', 'SFX', X('rustle.wav'), 'The scorched coat thumps down', 'Stare-down in silence', g=-6)
+q('F2', '6:56', 'MUS', M('battle_heroic'), 'Heroic battle score', 'Round two: he is learning', d=106, g=-12, fi=2, fo=4)
+q('F2', '6:56', 'AMB', M('amb_wind'), 'Smoke and wind', 'Continuity', d=108, g=-16, loop=1, fi=1, fo=3)
+q('F2', '7:00', 'SFX', X('fire.wav'), 'Fire passes around him', 'Adapted', d=3, g=-8, fo=.6)
+for i, t in enumerate(['7:06', '7:06.4', '7:07', '7:07.6']):
+    q('F2', t, 'SFX', X('pw_shieldhit.wav' if i < 2 else ('hit2.wav' if i == 2 else 'hit4.wav')), ['Block spark', 'Block spark', 'Body blow', 'HERO HIT: the hook turns Krell\'s helm'][i], 'Flurry', g=-6 if i < 3 else -3)
+q('F2', '7:14', 'SFX', X('pw_charge.wav'), 'Swap tell (white, 2 s) to frost', 'The tell', d=2, g=-12)
+q('F2', '7:17', 'SFX', P('ice_crack'), 'Frost locks his legs', 'Ice crack', g=-5)
+q('F2', '7:22', 'SFX', X('w_click.wav'), 'CLICK, then the ice shatters off', 'The rule shown again', g=-3)
+q('F2', '7:22.3', 'SFX', X('ice.wav'), 'Ice shatter', 'Freedom', g=-6)
+q('F2', '7:32', 'SFX', X('clash1.mp3'), 'Fist vs gauntlet clash', 'Exchange 3', g=-4)
+q('F2', '7:40', 'SFX', X('zap.wav'), 'Lightning drops him to one knee', 'Hero hit on Fine', g=-4)
+q('F2', '7:40.2', 'SFX', X('thunder.wav'), 'Thunder tail', 'Weight', g=-10)
+q('F2', '7:58', 'SFX', X('w_click.wav'), 'CLICK; he stands', 'Finisher of the round', g=-3)
+q('F2', '8:20', 'SFX', P('krell_hum'), 'Visor begins to glow', 'Into Scene 10', d=10, g=-16, fi=2, fo=2)
+
+# ---------- Scene 10: midpoint, the deadline (8:44-9:44) ----------
+q('10.1', '8:44', 'AMB', M('amb_street'), 'The wind drops; distant city', 'Late afternoon, uneasy calm', d=60, g=-16, loop=1, off=45, fi=2, fo=2)
+q('10.1', '8:48', 'SFX', X('xbeep.wav'), 'HUD scan over Fine', 'Krell studies him', g=-14)
+q('10.2', '9:04', 'MUS', M('threat_drone'), 'Threat drone swells', '"Then I will wound what you love."', d=14, g=-8, fi=3, fo=2)
+q('10.3', '9:18', 'MUS', M('krell_theme'), 'Krell\'s theme', 'Deadline set', d=26, g=-12, fi=1, fo=3)
+q('10.3', '9:30', 'SFX', P('tower_bell'), 'The tower clock restarts: one bell', 'Ticking clock to midnight', g=-6)
+q('10.3', '9:31', 'SFX', P('clock_tick'), 'Clock ticking again', 'Deadline', d=6, g=-12, fo=1)
+q('10.3', '9:34', 'SFX', P('keeper_march'), 'Keepers march into the hall', 'Occupation', d=8, g=-14, loop=1, fo=2)
+
+# ---------- Scene 11: living room (9:44-10:54) ----------
+q('11.1', '9:43.6', 'AMB', M('amb_living'), 'Evening living room', 'New location: home, but tense', d=70, g=-16, loop=1, fi=.4, fo=2)
+q('11.1', '9:44', 'AMB', M('amb_rain'), 'First rain on the windows (faint)', 'Weather turning', d=70, g=-24, fi=10, fo=2, off=30)
+q('11.1', '10:00', 'MUS', M('sad_piano_long'), 'Sad piano (enters only when Mina breaks)', 'The relationship conflict', d=50, g=-16, fi=6, fo=4, mix='silent under the first half of the argument')
+q('11.2', '10:44', 'SFX', P('cloth'), 'Pip takes off the paper hat (paper rustle)', 'Pip as witness', d=2, g=-18)
+
+# ---------- Scene 12: soup (10:54-12:04) ----------
+q('12.1', '10:53.6', 'AMB', M('amb_kitchen'), 'Kitchen at night', 'The quiet scene', d=70, g=-14, loop=1, off=10, fi=.4, fo=1.5)
+q('12.1', '10:54', 'AMB', M('amb_rain'), 'Rain on the kitchen window', 'Storm coming', d=70, g=-20, off=60, fi=2, fo=2)
+q('12.1', '10:56', 'MUS', M('family_theme'), 'Family theme, warm', 'Relief', d=44, g=-16, fi=3, fo=3, off=20)
+q('12.1', '11:00', 'SFX', P('spoon_bowl'), 'Soup ladled, spoons in bowls', 'The table', d=10, g=-14, fo=2)
+q('12.1', '11:18', 'SFX', P('spoon_bowl'), 'Brick\'s 4th bowl', '"Sorry. It\'s very good soup."', d=3, g=-12, off=4)
+q('12.2', '11:30', 'SFX', X('clink.wav'), 'Salt shakers moved as the plan', 'Object reveal', g=-14)
+q('12.4', '11:54', 'MUS', M('sad_piano'), 'Piano under Gramps', '"Standing with someone."', d=10, g=-16, off=40, fi=1, fo=2)
+
+# ---------- Scene 13: Pip climbs out (12:04-12:29) ----------
+q('13.1', '12:03.6', 'AMB', M('amb_rain'), 'Rain on the bedroom window', 'Night', d=25, g=-12, off=90, fi=.4, fo=1)
+q('13.1', '12:06', 'SFX', P('cloth'), 'Hat on, slingshot into a pocket', 'The silent choice', d=3, g=-16)
+q('13.1', '12:20', 'SFX', P('window_open'), 'Window slides open; rain gets louder', 'He climbs out', g=-8)
+
+# ---------- Scene 14: the trap and the fake victory (12:29-13:34) ----------
+q('14.1', '12:28.6', 'AMB', M('amb_rain'), 'Steady rain on the plaza', 'Weather', d=65, g=-8, loop=1, off=120, fi=.4)
+q('14.1', '12:29', 'MUS', M('krell_theme'), 'Krell\'s theme', '"You came alone."', d=15, g=-12, fi=1, fo=2)
+q('F3', '12:44', 'MUS', M('battle_heroic'), 'Battle score, faster section', 'The fake victory', d=48, g=-11, off=60, fi=.5, fo=.06, mix='hard cut on "Look behind you." (13:32)')
+q('F3', '12:47', 'SFX', X('zap.wav'), 'Lightning passes around him', 'Adapted', g=-8)
+q('F3', '12:55', 'SFX', X('ice.wav'), 'Frost: adapted', 'Adapted', g=-8)
+q('F3', '13:02', 'SFX', X('steam.wav'), 'Fire hisses off the puddles', 'Fire skipped off wet ground', d=3, g=-8, fo=1)
+for i, t in enumerate(['13:08', '13:08.5', '13:09', '13:09.6', '13:10.3']):
+    q('F3', t, 'SFX', X(['pw_shieldhit.wav', 'pw_shieldhit.wav', 'hit2.wav', 'hit3.wav', 'hit1.wav'][i]), 'Flurry up the steps', '5-strike flurry', g=-6)
+q('F3', '13:20', 'SFX', X('hit4.wav'), 'HERO HIT: pinned to the pillar', 'The pin', g=-3)
+q('F3', '13:20.1', 'SFX', P('stone_crumble'), 'Stone dust from the pillar', 'Weight', g=-8)
+
+# ---------- Scene 15: the dark moment (13:34-14:34) ----------
+q('15.1', '13:34', 'AMB', M('amb_rain'), 'Rain', 'Continuity', d=60, g=-8, loop=1, off=20)
+q('15.1', '13:36', 'SFX', X('steam.wav'), 'Keeper lantern beam hum', 'Pip is seen', d=2, g=-16)
+q('15.1', '13:38', 'SFX', P('steps_stone'), 'Pip slips on the wet roof', 'The slip', d=1.2, g=-10)
+q('15.1', '13:40', 'SFX', X('pw_hum.wav'), 'Gravity blast at Pip', 'The threat aimed at the child', d=1.5, g=-6)
+q('15.1', '13:41', 'SFX', P('fountain_splash'), 'Fine smashed into the fountain', 'He takes it for Pip', g=-3)
+q('15.1', '13:41.1', 'SFX', P('stone_crumble'), 'Fountain cracks', 'Weight', g=-6)
+q('15.1', '13:42', 'SFX', P('body_fall'), 'Pip falls off the roof', 'The dark moment', g=-4)
+q('15.2', '14:05', 'MUS', M('sad_piano'), 'Sad piano enters late, very soft', '"Sorry. I wanted to help."', d=17, g=-18, fi=4, fo=4, mix='music out for the first 11 s of 15.2 (rain only)')
+q('15.3', '14:22', 'SFX', P('keeper_march'), 'Krell walks away (heavy, slow)', '"Midnight, Inspector."', d=6, g=-16, rate=.8, fo=2)
+
+# ---------- Scene 16: "You never had to." (14:34-15:04) ----------
+q('16.1', '14:34', 'AMB', M('amb_rain'), 'Rain', 'Continuity', d=30, g=-10, off=80, fo=1)
+q('16.1', '14:34', 'SFX', P('steps_stone'), 'The family running in', 'They come', d=4, g=-12)
+q('16.1', '14:40', 'MUS', M('family_theme'), 'Family theme returns', 'Fine lets them in', d=24, g=-14, fi=4, fo=2, off=45)
+q('16.2', '14:56', 'SFX', X('w_tick.wav'), 'Watch ticks under both their hands', '"Then don\'t."', g=-12)
+
+# ---------- Scene 17: the bell (15:04-15:54) ----------
+q('F4', '15:04', 'AMB', M('amb_storm'), 'Storm at midnight', 'Climax weather', d=50, g=-10, loop=1)
+q('F4', '15:04', 'MUS', M('battle_heroic'), 'Battle score, full', 'Every family member gets a beat', d=48, g=-10, off=110, fi=1, fo=2)
+q('F4', '15:06', 'SFX', X('thunder.wav'), 'Thunder (not under the line)', 'Storm', g=-8)
+q('F4', '15:14', 'SFX', X('hit3.wav'), 'Brick tackles two Keepers', 'Heavy and slow', g=-4)
+q('F4', '15:14.2', 'SFX', X('clank.wav'), 'Metal clang', 'Keepers are brass', g=-6)
+q('F4', '15:22', 'SFX', P('tower_bell'), 'Dot hauls the bell: BONG', 'The plan works', g=0)
+q('F4', '15:22.1', 'SFX', X('xbeep.wav'), 'Krell\'s HUD fills with static', 'His sight is jammed', d=2, g=-12)
+q('F4', '15:27', 'SFX', P('body_fall'), 'Gramps trips a Keeper: "Mind the step."', 'Gramps\'s beat', g=-8)
+q('F4', '15:33', 'SFX', P('camera_flash'), 'Mina\'s FLASH hits the visor', 'Mina\'s beat', g=-3)
+q('F4', '15:44', 'SFX', X('pw_blast.wav'), 'Fused fire+gravity blast', 'Krell cornered', g=-3)
+q('F4', '15:45', 'SFX', P('fountain_splash'), 'Fine drops into the puddle', 'Into 18.1', g=-6, rate=.8)
+
+# ---------- Scene 18: one turn (15:54-16:34) ----------
+q('18.1', '15:54', 'AMB', M('amb_storm'), 'Storm (same as the cold open)', 'The promise paid off: it rhymes', d=40, g=-10, loop=1, fo=3)
+q('18.1', '15:54', 'MUS', M('threat_drone'), 'Threat drone (as in 1.1)', 'Rhyme with the opening', d=14, g=-16, fo=2)
+q('18.2', '16:08', 'SFX', X('w_click.wav'), 'CLICK (now ticking forward)', 'Mirror of 1.2', g=-2)
+q('18.2', '16:08.2', 'SFX', P('clock_tick'), 'Forward tick', 'The payoff', d=5, g=-8, fo=1)
+q('F5', '16:10', 'MUS', M('climax_anthem'), 'Climax anthem', 'Finisher: family-earned opening', d=19.9, g=-11, fi=.5, fo=.06, mix='drops 60 ms before the hit (16:30.0)')
+q('F5', '16:14', 'SFX', X('pw_laser.wav'), 'Fused beam roars and bends around him', 'Adapted', d=6, g=-8, fo=1)
+q('F5', '16:24', 'SFX', X('pw_charge.wav'), 'White tell: he\'s switching', 'Pip\'s line', d=2, g=-10)
+q('F5', '16:30.06', 'SFX', X('smash.wav'), 'HERO HIT: the gauntlet shatters', 'Finisher', g=0)
+q('F5', '16:30.1', 'SFX', X('boom.mp3'), 'Shockwave sub boom, delayed tail', 'Weight', g=-4)
+q('F5', '16:30.5', 'SFX', X('clink.wav'), 'Gems and shards tinkle on the cobbles', 'The cores scatter; one into the gutter', g=-10)
+
+# ---------- Scene 19: the twist (16:34-17:14) ----------
+q('19.1', '16:34', 'AMB', M('amb_rain'), 'Rain easing', 'Rain easing', d=40, g=-12, off=150, fo=10)
+q('19.1', '16:36', 'SFX', P('krell_hum'), 'Cracked visor projection flickers', 'His dying world', d=10, g=-18, fi=1, fo=2, rate=.9)
+q('19.2', '16:46', 'MUS', M('sad_piano_long'), 'Sad piano for Krell', '"Thirty days..."', d=28, g=-16, fi=2, fo=3, off=50)
+q('19.3', '17:06', 'SFX', X('k_bell.wav'), 'Light stairs, step tones as he climbs', 'He is gone', g=-18, rate=1.5)
+
+# ---------- Scene 20: morning after (17:14-17:49) ----------
+q('20.1', '17:14', 'AMB', M('amb_birds_after_rain'), 'Birds after rain, drying puddles', 'Relief', d=35, g=-12, loop=1, fo=2)
+q('20.1', '17:14', 'SFX', X('sweep.wav'), 'Townsfolk sweeping', 'The town rebuilds', d=6, g=-16, loop=1, fo=2)
+q('20.1', '17:17', 'MUS', M('family_theme'), 'Family theme, full', 'Relief, home', d=30, g=-14, fi=2, fo=4)
+q('20.1', '17:21', 'MEME', P('meme_trombone'), 'Sad trombone on "It\'s been twelve hours."', 'Runner payoff: the Guard still on the lamppost', g=-12, mix='source: Freesound CC0 (kirbydx); one line to remove')
+q('20.2', '17:33', 'SFX', X('k_bell.wav'), 'Magnifying glass catches the light', '"Partners."', g=-18, rate=2)
+q('20.3', '17:43', 'SFX', X('w_tick.wav'), 'The second hand ticks backwards once', 'Re-plants the mystery', g=-6, mix='music ducks -12 dB 17:42-17:46')
+
+# ---------- Scene 21: the sky fills (17:49-18:19) + title ----------
+q('21.1', '17:49', 'AMB', M('amb_birds_after_rain'), 'Birds thin out as the hum grows', 'Continuity into the cliffhanger', d=14, g=-14, off=35, fo=10)
+q('21.1', '17:49', 'SFX', P('krell_hum'), 'The scar hums', 'Cliffhanger begins', d=12, g=-14, fi=3, rate=.7)
+q('21.1', '17:52', 'SFX', P('ice_crack'), 'The scar splits into two lights', 'Cell-like split', g=-12, rate=1.3)
+q('21.2', '17:55', 'MUS', M('sky_choir'), 'Airy choir as the sky fills with lights', 'The strongest final image', d=24, g=-10, fi=6, fo=.06, mix='hard cut at 18:19')
+q('21.2', '17:58', 'MUS', M('threat_drone'), 'Threat drone rising under the choir', '"All of them."', d=21, g=-12, fi=8, fo=.06)
+q('title', '18:19', 'SFX', P('tower_bell'), 'One bell on the title card', 'Part 2: The Other Sky', g=-6)
+
+head = """# Audio Cue Sheet: "One Turn", Part 1
+
+Phase 3, pass A (music, ambience, foley/SFX, homage and meme cues), on the Shot List's clock (18:23).
+Pass B adds the dialogue bus (80 performed lines) with the ducking rule: beds -9 dB under lines (-15 dB in fights), 80 ms ramps.
+Every recording is real and licensed (CC0 or CC BY, Freesound via Openverse); credits in `assets/music/CREDITS.md` and `assets/sfx/CREDITS.md`.
+Fight micro-hits come from the fight renders themselves (`tools/fight_audio.py`) in the alignment phase; the key hits are placed here.
+**[MEME]** and **[ANIME]** cues can each be removed with one line in `part1_audio_cues.py` (`mute=1`).
+Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-studio/tools/episode_mix.py part1_audio_cues.json part1_audio_draft.wav --sheet part1_audio_cue_sheet.md`.
+
+"""
+for c in C:  # ambience sits under music: -4 dB trim, and no bed hotter than -8 dB
+    if c['layer'] == 'AMB': c['g'] = min(c['g'] - 4, -8)
+    if c['layer'] in ('SFX', 'MEME', 'ANIME'): c['g'] -= 5   # one-shots: keep the peak-to-loudness ratio inside 12 dB
+json.dump({'length': 18 * 60 + 23, 'lufs': -14, 'sheet_head': head, 'cues': C}, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'part1_audio_cues.json'), 'w'), indent=0)
+print(len(C), 'cues;', sum(c['layer'] == 'MEME' for c in C), 'meme;', sum(c['layer'] == 'ANIME' for c in C), 'anime')

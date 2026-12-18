@@ -37,6 +37,9 @@ Furniture, places and interactions: read references/world-props.md (scale rule 5
 - **Smoothness check** before delivering any video.
 - Shake off by default. The page has a "Steady camera" toggle.
 
+## Episode audio (Phase 3)
+Write the Audio Cue Sheet as a small Python builder (see `episodes/one_turn/part1_audio_cues.py`) on the Shot List's clock; render it with `tools/episode_mix.py cues.json out.wav --sheet sheet.md --stems DIR` (beds RMS-levelled with a crest limit, one-shots peak-levelled, bus compressor, -14 LUFS, limiter; check true peak <= -1.5 dBTP on the AAC export) and review with `tools/cue_review.py shotlist.md cues.json audio.wav review.mp4`. Real recordings only (Openverse/Freesound CC0 or CC BY via `~/.config/openverse/env` OAuth; credits in assets/*/CREDITS.md); verify each download with earshot (`python3 -m earshot match|rank|describe`). Dialogue is a separate pass on top (ducking: beds -9 dB, -15 dB in fights, 80 ms ramps).
+
 ## Rendering a video (test-run pipeline)
 Playwright (Chromium) drives the page with `performance.now`/`requestAnimationFrame` overridden for deterministic frame capture, plus a hit-stop time map; audio is synthesized with Python/numpy (blip voices, foley, music, impacts); ffmpeg muxes. Reference scripts: `tools/inject.js` (villain, weapons, test sequence), `tools/cap.js` (frame capture), `tools/audio.py` (synth). Shorts: `tools/short.py` (9:16 cut with speaker-following crop) and `tools/short_mix.py` (real-SFX mix, -14 LUFS master, encode); `NOCAP=1 DIR=framesv node cap.js` gives clean frames plus character positions. Adapt them per episode. Character voices: `tools/vo.py` (Kokoro TTS, offline, Apache-2.0, the characteristic-voice skill backend; never ElevenLabs). Voice Bible = its BIBLE table; performance marks (... — [breath] [gasp] [sigh], fillers) go in the Voice Script. Setup: `uv tool install kokoro-tts`, libportaudio2, models in ~/.cache/kokoro (kokoro-onnx releases model-files-v1.0).
 
