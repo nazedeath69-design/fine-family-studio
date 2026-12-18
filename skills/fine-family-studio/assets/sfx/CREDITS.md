@@ -67,3 +67,7 @@ Not bundled (attribution-licensed or large): bell (CC BY 4.0), clash3 (CC BY 3.0
 - `pw_whoosh.wav`: "Melee Combat Whoosh" by EminYILDIRIM is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/. Source: https://freesound.org/people/EminYILDIRIM/sounds/539172
 - `pw_tp.wav`: "teleport" by Leszek_Szary is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. Source: https://freesound.org/people/Leszek_Szary/sounds/172206
 - `pw_spell.wav`: "magic-spell-06.wav" by igroglaz is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. Source: https://freesound.org/people/igroglaz/sounds/632336
+
+## Pocket watch (One Turn)
+- w_click.wav: trim of "Opening and closing pocketwatch" by JakLocke, CC BY 4.0, https://freesound.org/s/261385/ (lid click at 8.70 s)
+- w_tick.wav: trim of "Clock Tick" by FlashTrauma, CC0 1.0, https://freesound.org/s/398275/ (tick at 5.74 s)

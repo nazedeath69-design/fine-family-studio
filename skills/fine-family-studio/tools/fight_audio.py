@@ -7,7 +7,7 @@ def load(f):
     a=np.frombuffer(r,np.float32).copy();return a/(np.abs(a).max()+1e-9)
 S={k:load(f) for k,f in {k:os.path.join(SFX,f) for k,f in dict(wh='whoosh.mp3',b1='bodyhit1.mp3',b2='bodyhit2.mp3',fall='bodyfall.mp3',boom='boom.mp3',zap='zap.wav',charge='charge.wav',tp='teleport.mp3',fire='fire.wav',ice='ice.wav',water='water.wav',steam='steam.wav',alarm='alarm.wav',rain='rain.wav',siren='siren.wav',burst='burst.wav',door='door.wav',clank='clank.wav',cuffs='cuffs.wav',cheer='cheer.wav',popper='popper.wav',thunder='thunder.wav',highfive='highfive.wav',smash='smash.wav',skid='skid.wav',gust='gust.wav',bell='bell.wav',ring='ring.wav',mail='mail.wav',bark='bark.wav',horn='horn.wav',shopbell='shopbell.wav',bounce='bounce.wav',shutter='shutter.wav',xbeep='xbeep.wav',crumbs='crumbs.wav',page='page.wav',sweep='sweep.wav',doorbell='doorbell.wav',creak='creak.wav',sneeze='sneeze.wav',coin='coin.wav',guitar='guitar.wav',snowhit='snowhit.wav',dogshake='dogshake.wav',flutter='flutter.wav',rustle='rustle.wav',clink='clink.wav',skate='skate.wav').items()}.items()}
 # real power sounds sourced from Freesound via Openverse (assets/sfx/CREDITS.md); layered over the older ones, see references/power-sound-design.md
-S.update({k:load(os.path.join(SFX,k+'.wav')) for k in ('pw_charge','pw_laser','pw_blast','pw_shieldon','pw_shieldhit','pw_slam','pw_hum','pw_whoosh','pw_tp','pw_spell') if os.path.exists(os.path.join(SFX,k+'.wav'))})
+S.update({k:load(os.path.join(SFX,k+'.wav')) for k in ('w_click','w_tick')});S.update({k:load(os.path.join(SFX,k+'.wav')) for k in ('pw_charge','pw_laser','pw_blast','pw_shieldon','pw_shieldhit','pw_slam','pw_hum','pw_whoosh','pw_tp','pw_spell') if os.path.exists(os.path.join(SFX,k+'.wav'))})
 PW=lambda k:S.get(k,S['wh'])
 ev=json.load(open('fight_events.json'));N=int(ev['frames']/30*SR)+SR;mix=np.zeros(N,np.float32);amb=np.zeros(N,np.float32)   # mix = sfx bus, amb = ambience bus (rain, hose, crowd beds)
 VOICES=[]   # (start time, id of the source array) of every one-shot placed, for overlap control
@@ -91,6 +91,9 @@ for e in ev['log']:
     elif kd=='dogshake':[put(S['dogshake'],t+o_-.3,.22) for o_ in (0,.45)];put(S['water'][int(.5*SR):int(1.6*SR)],t,.06)   # fur flaps + spray
     elif kd=='snowhit':put(S['snowhit'],t-.44,.45)   # powder crunch on the coat (peak .44 s)
     elif kd=='sbthrow':put(S['wh'][:int(.35*SR)],t-.05,.08)   # light snowball throw swish
+    elif kd=='wclick':put(S['w_click'],t,1.0);duck.append((t-.05,t+.4))   # pocket-watch CLICK: the real lid click alone, music drops out under it (a shimmer layer made it read as a record scratch)
+    elif kd=='wtick':put(S['w_tick'],t,.4)            # second hand tick
+    elif kd=='adapted':put(PW('pw_shieldhit'),t,.25,1.3,.6);put(S['w_tick'],t+.05,.35)   # an adapted hit breaks harmlessly
     elif kd=='coin':put(S['coin'],t,.18)   # coin into the guitar case
     elif kd=='guitar':   # busker: C-G-Am-F strummed from one nylon-guitar note (A3) resampled per string, D-DU-UDU pattern at 96 bpm
         h=e.get('h');L=float(h) if isinstance(h,(int,float)) else 8.0;g0=S['guitar'];bt=60/96

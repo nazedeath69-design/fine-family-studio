@@ -6,7 +6,7 @@
 //   SLOW:  [t0, t1, rate] slow-motion ramp in sim time
 const D={ballpass:.9,balltrap:1.9,phonecall:1.0,pickclue:1.6,hug:2.2,tiphat:1.1,punch:.55,cross:.6,uppercut:.7,haymaker:.75,kick:.75,highkick:.85,spinkick:1.0,swing:.8,block:.8,dodge:.9,hurt:.9,fall:1.2,getup:1.3,crouch:1.0,victory:1.5,dive:1.2,roll:.8,tackle:.9,flykick:1.0,sweep:.8,knee:.6,elbow:.55,headbutt:.7,backflip:1.0,slide:1.0,grab:1.2,thrown:1.2,tacklefall:1.4,tackled:1.0,wallkick:1.2,
   takeoff:1.0,hover:1.0,flydash:1.0,land:1.0,laser:1.4,blast:1.3,powerup:1.6,teleport:.8,blinkbehind:.8,shield:1.4,groundpound:1.2,
-  telekinesis:2.0,firebreath:1.6,icebreath:1.6,clones:1.6,beam:2.4,beamwin:2.4,beamlose:2.4,tklift:2.4,levitated:2.4,strugglewin:3.6,strugglelose:3.6,hotfoot:1.2,extinguish:2.0,slip:1.4,hoseup:1.2,hosespray:3.0,liftcarry:1.4,liftedup:1.4,carrywalk:3.0,carried:3.0,snowthrow:1.8,snowhit:.9,stumble:1.5,tieshoe:3.6,startle:.9,ladderpick:.8,laddercarry:1.8,ladderraise:.6,ladderup:3.0,ladderlook:1.6,ladderdown:2.4,stretcherlift:1.2,pushwalk:1.6,ongurney:1.2,gurneyroll:8.0,cuffed:.8,cuffwalk:8.0,cuff:1.0,cheer:1.0,clap:.6,micask:1.6,michold:2.0,tvcam:1.0,interview:3.0,wave:1.2,handshake:1.4,highfive:.9,point:1.0,nod:.8,shrug:1.2};
+  telekinesis:2.0,firebreath:1.6,icebreath:1.6,clones:1.6,beam:2.4,beamwin:2.4,beamlose:2.4,tklift:2.4,levitated:2.4,strugglewin:3.6,strugglelose:3.6,hotfoot:1.2,extinguish:2.0,slip:1.4,hoseup:1.2,hosespray:3.0,liftcarry:1.4,liftedup:1.4,carrywalk:3.0,carried:3.0,snowthrow:1.8,snowhit:.9,stumble:1.5,click:1.4,tieshoe:3.6,startle:.9,ladderpick:.8,laddercarry:1.8,ladderraise:.6,ladderup:3.0,ladderlook:1.6,ladderdown:2.4,stretcherlift:1.2,pushwalk:1.6,ongurney:1.2,gurneyroll:8.0,cuffed:.8,cuffwalk:8.0,cuff:1.0,cheer:1.0,clap:.6,micask:1.6,michold:2.0,tvcam:1.0,interview:3.0,wave:1.2,handshake:1.4,highfive:.9,point:1.0,nod:.8,shrug:1.2};
 // where a move leaves the body (px along facing) and whether it ends facing the other way; the next row starts there
 const END={flydash:90,teleport:50,blinkbehind:80,dive:62,roll:28,tackle:26,flykick:26,elbow:4,headbutt:5,backflip:-18,slide:32,tacklefall:24,wallkick:-26,hotfoot:12,carrywalk:90,laddercarry:48,pushwalk:44,stumble:10,startle:-4},FLIP={grab:1,wallkick:1,blinkbehind:1};
 const HK={punch:.4,cross:.45,uppercut:.5,haymaker:.5,kick:.45,highkick:.48,spinkick:.58,swing:.48,tackle:.5,flykick:.52,sweep:.45,knee:.45,elbow:.45,headbutt:.5,grab:.3,tacklefall:.43,wallkick:.6}; // contact fraction of each strike
@@ -163,6 +163,7 @@ function Choreo(start){
   // ---- abilities (ranged: no contact solving; the page draws beams/shots and stops them at the foe or their shield) ----
   // res: 'hit' (hurt, or fall with launch) | 'shield' (receiver raises an energy shield in time: a block)
   const ranged=(tc,a,g,res,launch,rs=1.2)=>{const r=other(a);
+    if(res==='adapt'){o.RINGS.push({who:r,t:tc,small:1});EV.push([tc,'adapted',g,a,0]);return tc;}   // adapted: the shot breaks on him, no reaction
     if(res==='shield'){o.move(r,+(tc-.3*D.shield).toFixed(3),'shield',1);EV.push([tc,'block',g,a,HT.punch,null,'ranged']);}
     else{o.move(r,tc,launch?'fall':'hurt',launch?1:rs);EV.push([tc,'hit',g,a,HT.punch,launch?'launch':null,'ranged']);}return tc;};
   const gap=a=>Math.abs(X[other(a)]-X[a]);
@@ -210,6 +211,14 @@ function Choreo(start){
   // extra people (NPCs such as the firefighters 'fir' and 'fi2'): o.add(id,x,dir) then drive them with go/guard/idle/move. Export EXTRA:C.EXTRA.
   // depth lanes: C.lane(id,t,lane,dur) moves someone to the back row (-1), main row (0) or front row (+1) over dur s (best while walking); export LANES:C.LANES
   o.LANES=[];o.lane=(id,t,l,dur=.6)=>{o.LANES.push([+(+t).toFixed(3),id,l,dur]);return o;};
+  // One Turn pocket watch. click: lift the watch, CLICK at t+.7 (gold ring, back:true = the tick mark runs backwards), lower it; returns the CLICK time.
+  // insert(t0,t1,{click,after,s0,rain}): full-frame 4x watch-face shot; the second hand ticks forward each second, then 'after' (+1/-1) per second after the CLICK.
+  // Export RINGS:C.RINGS, INSERTS:C.INSERTS, WATCH:1 (watch on its chain at Fine's vest).
+  o.RINGS=[];o.INSERTS=[];
+  o.click=(id,t,{back=true}={})=>{o.move(id,t,'click',1);const tc=+(t+.5*D.click).toFixed(3);o.RINGS.push({who:id,t:tc,back});EV.push([tc,'wclick',1,id,0]);return tc;};
+  o.insert=(t0,t1,{click=null,after=-1,s0=20,rain=false}={})=>{const ticks=[];for(let x=t0+.4;x<t1;x+=1){if(click!=null&&x>click-.2)break;ticks.push([+x.toFixed(3),1]);}
+    if(click!=null){EV.push([click,'wclick',1,'ins',0]);for(let x=click+.6;x<t1;x+=1)ticks.push([+x.toFixed(3),after]);}
+    ticks.forEach(k=>EV.push([k[0],'wtick',1,'ins',0]));o.INSERTS.push({t0,t1,click,ticks,s0,rain});return o;};
   o.add=(id,x,dir,mood='neutral',{show=null,lane=0}={})=>{S[id]=[];MOOD[id]=[];X[id]=x;DIR[id]=dir;o.EXTRA.push({id,x,dir,mood,show});if(lane)o.LANES.push([0,id,lane,.01]);S[id].push([0,'idle',x,dir]);return o;};
   // firefighter at a hydrant (a 'hydrant' prop within ~70 px): crouch and couple the hose, then spray a long arcing stream (~115 px) for d s.
   // The stream puts out props and fighters and leaves a puddle ~80-125 px ahead. hit: ids knocked back a step and sputtering (hurt rows).

@@ -1923,6 +1923,48 @@
    "traits": "hat:'crownhelm' brass helmet, 3 points (centre tallest), teal visor band",
    "status": "built",
    "where": "assets/fine_family_pixel.html hats block"
+  },
+  {
+   "id": "pocket_watch",
+   "name": "Pocket watch (Fine)",
+   "category": "item",
+   "tags": [
+    "one turn",
+    "watch",
+    "gold",
+    "click"
+   ],
+   "traits": "gold e8c25a; in hand via pose hold:'watch' (move 'click', CLICK at k=.5) with chain to the vest; on the vest chain when window.WATCHON (demo WATCH:1); 4x insert shot via C.insert (rain, ticks, CLICK, second hand runs backwards)",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html abInsert / MOVES.click"
+  },
+  {
+   "id": "gold_ring",
+   "name": "Gold adaptation ring",
+   "category": "effect",
+   "tags": [
+    "one turn",
+    "adapt",
+    "ring",
+    "click"
+   ],
+   "traits": "ffd75e 2 px ring, radius 8->40 px over .35 s, tick mark circles once (backwards if back), fades .3 s, gold outline on the wearer 1 s; small ring when an adapted hit breaks (blast/laser res:'adapt')",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html abRings / abRingGlow; C.click"
+  },
+  {
+   "id": "sfx_watch",
+   "name": "Watch click and tick",
+   "category": "sound",
+   "tags": [
+    "one turn",
+    "watch",
+    "click",
+    "tick"
+   ],
+   "traits": "w_click (real lid click, music drops out under it), w_tick (real clock tick); events wclick, wtick, adapted",
+   "status": "built",
+   "where": "assets/sfx/w_click.wav, w_tick.wav"
   }
  ]
 }

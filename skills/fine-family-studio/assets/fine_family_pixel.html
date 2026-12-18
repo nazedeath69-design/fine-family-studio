@@ -298,6 +298,7 @@ function drawChar(S,P){
  if(hasX(S,"scollar")){part(img,hexc(0x3d5a8c),function(M){mPoly(M,[[neck[0]-5*u,neck[1]-.5*u],[neck[0]+5*u,neck[1]-.5*u],[neck[0]+3*u,neck[1]+5*u],[neck[0]-3*u,neck[1]+5*u]]);},{flat:1});}
  if(hasX(S,"stripe")){var s1=Tr(-8.5,9),s2=Tr(8.5,9);part(img,[216,221,232],function(M){mCap(M,s1[0],s1[1],s2[0],s2[1],1.1,1.1);},{flat:1,noln:1});}
  if(hasX(S,"belt")){var b3=Tr(-8,0),b4=Tr(8,0);part(img,hexc(0x8b5a2b),function(M){mCap(M,b3[0],b3[1],b4[0],b4[1],1.6,1.6);},{flat:1});if(!B){var bk=Tr(F?0:3,0);dpx(img,bk[0],bk[1],[255,209,102]);dpx(img,bk[0]+1,bk[1],[255,209,102]);}}
+ if(window.WATCHON&&S===SPECS.ins&&P.hold!=="watch"&&!B&&!SD){var wa=Tr(-2,11.5),wb=Tr(2.5,9.5);part(img,hexc(0xe8c25a),function(M){mCap(M,wa[0],wa[1],wb[0],wb[1],.35,.35);mEll(M,wb[0],wb[1]+.5,1.1,1.1);},{flat:1,noln:1});}   /* pocket watch on its chain at the vest */
  if(hasX(S,"armor")){var BRc=hexc(0xb8892f);if(!B){part(img,BRc,function(M){mPoly(M,[Tr(-5.5,17),Tr(5.5,17),Tr(6,9),Tr(0,6),Tr(-6,9)]);},{hi:1,sh:1});var gm=Tr(0,12);part(img,[63,224,208],function(M){mEll(M,gm[0],gm[1],1.2,1.2);},{flat:1,noln:1});}part(img,BRc,function(M){var a=Tr(-7.5,16.5),b=Tr(7.5,16.5);mEll(M,a[0],a[1],3.2*u,2.2*u);mEll(M,b[0],b[1],3.2*u,2.2*u);},{hi:1,sh:1});}   /* Sovereign Krell: brass chest plate with a teal gem, brass pauldrons */
  if(hasX(S,"chain")&&!B){var c1=Tr(-5,16),c2=Tr(0,9),c3=Tr(5,16);part(img,hexc(0xe0b030),function(M){mCap(M,c1[0],c1[1],c2[0],c2[1],.6,.6);mCap(M,c2[0],c2[1],c3[0],c3[1],.6,.6);mEll(M,c2[0],c2[1]+1,1.5,1.5);},{flat:1,noln:1});}
  if(hasX(S,"camera")&&!B){var cp=Tr(F?0:-3,5);part(img,hexc(0x4a4f5e),function(M){mRect(M,cp[0]-3,cp[1]-2,7,5);},{hi:1,sh:1});dpx(img,cp[0],cp[1],[180,200,220]);}
@@ -373,6 +374,7 @@ function drawChar(S,P){
  if(hasX(S,"baton")){part(img,hexc(0xa9744f),function(M){mCap(M,armN.hx,armN.hy,armN.hx+6,armN.hy+7,1.1,1.1);},{flat:1});}
  if(P.hold==='box'&&!B){var bxm=(armN.hx+armF.hx)/2,bym=(armN.hy+armF.hy)/2,bw2=13*u,bh2=11*u;part(img,[196,150,96],function(M){mRect(M,bxm-bw2/2,bym-bh2*.62,bw2,bh2);},{hi:1,sh:1});part(img,[226,206,150],function(M){mRect(M,bxm-bw2/2,bym-bh2*.62+bh2*.4,bw2,1.6);},{flat:1,noln:1});}
  if(((FA&&FA.front)||P.front||P.hold)&&!B)sleeve(armN,shN,P.hdN,-1);
+ if(P.hold==='watch'&&!B){var wx=armN.hx,wy=armN.hy-2,ca=Tr(1.5,9);part(img,hexc(0xe8c25a),function(M){mCap(M,wx,wy+1,ca[0],ca[1],.35,.35);},{flat:1,noln:1});part(img,hexc(0xe8c25a),function(M){mEll(M,wx,wy,2.3,2.3);},{hi:1,sh:1});dpx(img,Math.round(wx),Math.round(wy),[250,244,226]);dpx(img,Math.round(wx)-1,Math.round(wy)-1,[255,255,255]);}   /* Fine's pocket watch in hand (One Turn) */
  if(FA&&FA.fx&&!B)faceFx(img,C,UU,FA,P,eyes,Q,F,SD);
  outlineImg(img);if(night&&window.RIM!==false)rimImg(img,[170,196,255],.42);
  function smr(x,y,d){if(!d)return;var L=Math.round(4+7*d[2]);for(var t=2;t<L;t++)for(var o=-1;o<=1;o++){if(o&&t>L*.6)continue;var px=Math.round(x-d[0]*t-d[1]*o),py=Math.round(y-d[1]*t+d[0]*o);if(px<0||py<0||px>=img.w||py>=img.h)continue;var q=(py*img.w+px)*4,a=(1-t/L)*(o?.45:.8);if(img.d[q+3]>0){img.d[q]+=(255-img.d[q])*a;img.d[q+1]+=(255-img.d[q+1])*a;img.d[q+2]+=(255-img.d[q+2])*a;}else{img.d[q]=img.d[q+1]=img.d[q+2]=255;img.d[q+3]=Math.round(a*230);}}}
@@ -1161,6 +1163,43 @@ function frame(){requestAnimationFrame(frame);var now=performance.now()/1000,dt0
  ctx=bctx;doors.forEach(function(d){if(ents.some(function(e){return e.clip===d;}))drawDoorLeaf(R2,d,night);});
  abIgnite();abProps();abSmoke();abAllVehLights();abLampLight();abFireGlow();abTruckWash();abGeyser();abLadderFront();abCuffs();abUmbrellas();abMedia();abConfetti();abFront();abFront2();fxFront(R2,T,night);ctx=fctx;drawFx();ctx=bctx;
  if(T-(cam._snapT||-9)<.05)camUpdate(dt0);compose(dt0);}
+/* ===== One Turn: gold adaptation ring (window.RINGS=[{who,t,back,small}]) ===== */
+var GOLD="255,215,94";
+function ringC(q){var e=ents.find(function(z){return z.id===q.who;});if(!e||e.hidden||!e.img)return null;var h=abHead(e);return [h[0],h[1]+12,e];}
+function abRings(){(window.RINGS||[]).forEach(function(q){var k=T-q.t,R=q.small?.6:1;if(k<0||k>.65)return;var c=ringC(q);if(!c)return;
+ var g=Math.min(1,k/.35),r=(8+32*(1-(1-g)*(1-g)))*R,al=k<.35?1:Math.max(0,1-(k-.35)/.3),n=Math.max(12,Math.round(r*4.2));
+ for(var i=0;i<n;i++){var a=i/n*6.2832;abPx(Math.round(c[0]+Math.cos(a)*r),Math.round(c[1]+Math.sin(a)*r*.9),2,2,"rgba("+GOLD+","+al.toFixed(2)+")");}
+ var ta=-1.5708+(q.back?-1:1)*6.2832*Math.min(1,k/.65);abPx(Math.round(c[0]+Math.cos(ta)*r)-1,Math.round(c[1]+Math.sin(ta)*r*.9)-1,3,3,"rgba(255,250,225,"+al.toFixed(2)+")");
+ if(k<.08)abPx(Math.round(c[0])-1,Math.round(c[1])-1,3,3,"rgba(255,255,255,.9)");});}
+function abRingGlow(){(window.RINGS||[]).forEach(function(q){var k=T-q.t;if(k<0||k>1.3||q.small)return;var c=ringC(q);if(!c)return;var e=c[2],img=e.img,al=.55*Math.min(1,k/.1)*(k<.3?1:Math.max(0,1-(k-.3)/1));if(al<=0)return;
+ var tc=abTint(img,"rgb("+GOLD+")");ctx.save();ctx.translate(Math.round(e.x),GY+Math.round(e.y));if(e.dir<0)ctx.scale(-1,1);ctx.globalAlpha=al;[[-1,0],[1,0],[0,-1],[0,1]].forEach(function(o){ctx.drawImage(tc,-img.ox+o[0],-img.oy+o[1]);});ctx.restore();});}
+(function(){var f=abFront;abFront=function(){f();abRings();};var b=abBack;abBack=function(){abRingGlow();b();};})();
+/* ===== One Turn: insert shot of the pocket watch at 4x (window.WINSERT=[{t0,t1,click,ticks:[[t,dir]],s0,rain}]) - a full-frame shot of Fine's hand ===== */
+var WIC=null;
+function abInsert(m){var q=(window.WINSERT||[]).find(function(z){return T>=z.t0&&T<z.t1;});if(!q)return;
+ if(!WIC){WIC=document.createElement("canvas");WIC.width=160;WIC.height=90;}var x=WIC.getContext("2d");x.imageSmoothingEnabled=false;
+ var P=function(px,py,w,h,c){x.fillStyle=c;x.fillRect(Math.round(px),Math.round(py),w,h);},disc=function(cx,cy,r,c){x.fillStyle=c;for(var yy=-r;yy<=r;yy++){var w=Math.round(Math.sqrt(r*r-yy*yy));x.fillRect(cx-w,cy+yy,2*w+1,1);}};
+ var g=x.createLinearGradient(0,0,0,90);g.addColorStop(0,"#1d2a33");g.addColorStop(1,"#0f1519");x.fillStyle=g;x.fillRect(0,0,160,90);
+ if(q.rain)for(var i=0;i<40;i++){var rx=(i*37+Math.floor(T*90)*7)%176-8,ry=(i*53+Math.floor(T*240))%100-8;P(rx,ry,1,4,"rgba(170,200,220,.35)");}
+ var cx=80,cy=50,R=30,pr=q.click!=null&&T>=q.click&&T<q.click+2/30?1:0;
+ P(100,58,60,32,"#24222f");P(100,58,60,2,"#33313f");                       /* coat sleeve */
+ disc(98,66,13,"#e2b48f");disc(97,64,12,"#f1c9a5");                         /* palm cradling the watch */
+ disc(cx,cy+1,R+2,"#4a3510");disc(cx,cy,R+1,"#7a5a1e");disc(cx,cy,R,"#e8c25a");disc(cx-1,cy-1,R-2,"#f2d27a");disc(cx,cy,R-3,"#b8892f");disc(cx,cy,R-4,"#f4ecd6");
+ for(var h=0;h<60;h++){var a=h/60*6.2832-1.5708,big=h%5===0,rr=R-6;P(cx+Math.cos(a)*rr-(big?1:0),cy+Math.sin(a)*rr-(big?1:0),big?2:1,big?2:1,big?"#3a2a1a":"#9a8a70");}
+ var hand=function(ang,len,w,c){for(var t=0;t<=len;t+=.5)P(cx+Math.cos(ang)*t-(w>1?.5:0),cy+Math.sin(ang)*t-(w>1?.5:0),w,w,c);};
+ var sec=q.s0||20;(q.ticks||[]).forEach(function(tk){if(T>=tk[0])sec+=tk[1];});
+ hand(2*6.2832/12-1.5708+.2,12,2,"#2a1d14");hand(10/60*6.2832-1.5708,19,2,"#2a1d14");hand(sec/60*6.2832-1.5708,23,1,"#8a2a20");disc(cx,cy,1,"#e8c25a");
+ P(cx-2,cy-R-5+pr,5,4,"#e8c25a");P(cx-2,cy-R-5+pr,5,1,"#fff0b8");P(cx-1,cy-R-8+pr,3,3,"#b8892f");          /* crown and stem */
+ x.strokeStyle="#b8892f";x.lineWidth=1;x.beginPath();x.arc(cx+.5,cy-R-11+pr,4,0,6.2832);x.stroke();       /* bow */
+ disc(cx+6,cy-R-8+pr*2,5,"#e2b48f");disc(cx+5,cy-R-9+pr*2,4,"#f1c9a5");P(cx+1,cy-R-11+pr*2,4,2,"#f6dcc2");disc(cx+13,cy-R-3,4,"#e2b48f");   /* thumb on the crown */
+ [[-9,5],[-1,5],[7,4]].forEach(function(f){disc(cx+R-1+Math.abs(f[1]-5),cy+f[0],4,"#e2b48f");disc(cx+R-2+Math.abs(f[1]-5),cy+f[0]-1,3,"#f1c9a5");});   /* fingers wrap the right rim */
+ x.fillStyle="rgba(255,255,255,.28)";for(var j=0;j<10;j++){var a2=3.6+j*.09;x.fillRect(Math.round(cx+Math.cos(a2)*(R-8)),Math.round(cy+Math.sin(a2)*(R-8)),2,1);}   /* glass highlight */
+ if(q.click!=null){var k=T-q.click;if(k>=0&&k<.65){var g2=Math.min(1,k/.35),rr2=2+(R-2)*(1-(1-g2)*(1-g2)),al=k<.35?1:Math.max(0,1-(k-.35)/.3);
+   x.fillStyle="rgba("+GOLD+","+(.35*al).toFixed(2)+")";disc(cx,cy,Math.round(rr2),x.fillStyle);
+   x.strokeStyle="rgba("+GOLD+","+al.toFixed(2)+")";x.lineWidth=2;x.beginPath();x.arc(cx,cy,rr2,0,6.2832);x.stroke();
+   var ta=-1.5708-6.2832*Math.min(1,k/.65);P(cx+Math.cos(ta)*rr2-1,cy+Math.sin(ta)*rr2-1,3,3,"rgba(255,250,225,"+al.toFixed(2)+")");}}
+ m.save();m.setTransform(1,0,0,1,0,0);m.imageSmoothingEnabled=false;m.drawImage(WIC,0,0,480,270);m.restore();}
+(function(){var c=compose;compose=function(dt){c(dt);abInsert(mctx);};})();
 function btn(p,l,fn){var b=document.createElement("button");b.textContent=l;b.onclick=fn;document.getElementById(p).appendChild(b);return b;}
 btn("who","Lineup 1",function(){showLine(1);});btn("who","Lineup 2",function(){showLine(2);});IDS.forEach(function(id){btn("who",SPECS[id].n,function(){showSolo(id);});});
 [["idle","Idle"],["wave","Wave"],["talk","Talk"],["laugh","Laugh"],["shock","Shock!"],["walk","Walk"],["stroll","Stroll"],["dance","Dance"],["cheer","Cheer"]].forEach(function(a){btn("acts",a[1],function(){act=a[0];});});
@@ -1914,6 +1953,8 @@ levitated:{v:"s",d:2.4,k:[[0,{}],[.15,{hop:4,hRel:1,hN:[.6,-.8],hF:[-.5,-.7],hdN
 (function(){var B=MOVES.beam.k,F=B[3][1];function st(bps,lns,dxs,end){var K=[[0,{}],[.07,B[1][1]],[.2,B[2][1]],[.23,mvK(Object.assign({},F,{bp:.5,e:"out"}))]];
   [.38,.52,.66,.85].forEach(function(k,i){K.push([k,mvK(Object.assign({},F,{bp:bps[i],ln:lns[i],dx:dxs[i],e:null}))]);});K.push([end,mvK(Object.assign({},F,{bp:bps[3],ln:lns[3],dx:dxs[3],beam:0,e:null}))]);K.push([1,mvK({dx:dxs[3],aura:.3})]);return {v:"s",d:3.6,k:K};}
  MOVES.strugglewin=st([.3,.62,.42,1],[.05,.3,.12,.4],[-2,1,0,5],.95);MOVES.strugglelose=st([.7,.38,.58,0],[.32,.1,.25,-.3],[2,0,1,-5],.86);})();
+(function(){var W=function(o){return mvK(Object.assign({hN:[.62,.08],hdN:"fist",hold:"watch",pitch:.35,lids:.25},o));};
+ MOVES.click={v:"q",d:1.4,k:[[0,{}],[.22,W({e:"out"})],[.46,W({})],[.5,W({bob:1,sy:1.03,lids:.1})],[.58,W({pitch:.2})],[.86,W({pitch:.15})],[1,{}]]};})();   /* One Turn: CLICK at k=.5 */
 function moveP(I,name,k,x0,dir){var M=MOVES[name],K=M.k,i=0;k=Math.max(0,Math.min(1,k));while(i<K.length-2&&K[i+1][0]<=k)i++;var A=K[i][1],B=K[i+1][1],t=mvEase((k-K[i][0])/Math.max(1e-6,K[i+1][0]-K[i][0]),B.e),
   D={ln:0,px:0,bob:0,hop:0,pitch:0,dx:0,sy:1,sx:1,reach:1,rot:0,lids:0,laser:0,glow:0,orb:0,shot:0,aura:0,shield:0,tp:0,quake:0,trail:0,tk:0,tkt:0,fire:0,ice:0,clone:0,crush:0,beam:0,bp:.5,tkheld:0,onfire:0,water:0,ext:0,slipk:0,hose:0,hosec:0,lift:0,cuffs:0,mic:0,tvcam:0,talk:0,phone:0,cup:0,letter:0,cone:0},DISC={tko:1,mouth:1,happy:1,brow:1,front:1,hold:1,hRel:1,dir:1};
  Object.keys(Object.assign({},A,B)).forEach(function(f){if(f==="e")return;var a=A[f],b=B[f];

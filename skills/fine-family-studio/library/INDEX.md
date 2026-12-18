@@ -58,6 +58,7 @@
 |---|---|---|---|---|
 | Cheering crowd | effect | built | crowd, cheer, clap, celebration | any NPCs alternating cheer/clap, staggered, crowd sound |
 | Confetti burst | effect | built | confetti, celebration, party | arcs, flutters, settles, fades |
+| Gold adaptation ring | effect | built | one turn, adapt, ring, click | ffd75e 2 px ring, radius 8->40 px over .35 s, tick mark circles once (backwards if back), fades .3 s, gold outline on the wearer 1 s; small ring when an adapted hit breaks (blast/laser res:'adapt') |
 | Mood tints | effect/mood | built | neutral, happy, sad, angry, scared, embarrassed, sleepy, love, sick, surprised, confused, excited | Body tint per mood. |
 | Street pigeons | effect | built | birds, pigeons, street, ambient | peck, scatter from movement and vehicles, land again |
 | Weather and effects set | effect | built | rain, storm, snow, fog, leaves, fireflies, campfire, smoke, birds, sun rays | Built-in toggles. Flash, shockwave and hit-stop are used in test-run sequences. |
@@ -98,6 +99,12 @@
 | Name | Type | Status | Tags | Characteristics |
 |---|---|---|---|---|
 | Crown-helm | hat | built | krell, crown, helmet | hat:'crownhelm' brass helmet, 3 points (centre tallest), teal visor band |
+
+## Item
+
+| Name | Type | Status | Tags | Characteristics |
+|---|---|---|---|---|
+| Pocket watch (Fine) | item | built | one turn, watch, gold, click | gold e8c25a; in hand via pose hold:'watch' (move 'click', CLICK at k=.5) with chain to the vest; on the vest chain when window.WATCHON (demo WATCH:1); 4x insert shot via C.insert (rain, ticks, CLICK, second hand runs backwards) |
 
 ## Items
 
@@ -194,6 +201,12 @@
 | Name | Type | Status | Tags | Characteristics |
 |---|---|---|---|---|
 | Brick's Shield | shield | built | defense, tank | Round blue shield with gold boss and bar. Absorbs big hits, shown with impact flash. |
+
+## Sound
+
+| Name | Type | Status | Tags | Characteristics |
+|---|---|---|---|---|
+| Watch click and tick | sound | built | one turn, watch, click, tick | w_click (real lid click, music drops out under it), w_tick (real clock tick); events wclick, wtick, adapted |
 
 ## Systems
 
