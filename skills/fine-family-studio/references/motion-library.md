@@ -277,3 +277,6 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 ## Handshake and hug (cycle 76)
 - `C.meet(a,b,t,'handshake'|'hug')`: both walk to the midpoint and stop face to face, handshake 24 px apart (hands meet in the middle), hug 13 px; both play the move together. EV 'grip' (soft palm, highfive at .07) or 'pat' (two back pats). Returns the end time.
 - Hug move hands lowered to wrap the partner's back at chest height (hN [.75,.12], hF [.85,.05], reach 1.1); the old high hands read as cheering.
+
+## OPEN/SHUT door card (cycle 77)
+- `C.openSign(door 0..2, open0, [flip times])`, export `OPENSIGN:C.OPENSIGN`. Page `abOpenSign` draws a 19x7 card on the door glass (hidden while the door is open). On each flip the shopkeeper's dark shape fades in behind the glass, a hand turns the card (width squashes through edge-on, face swaps at half), then the card swings on its string and settles. Letters use `envTxt` (3x5 font). EV 'cardflip' = soft page + glass tap.

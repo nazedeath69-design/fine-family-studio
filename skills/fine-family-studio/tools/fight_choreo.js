@@ -86,6 +86,8 @@ function Choreo(start){
   o.holdDoor=(h,g,t,dx)=>{const side=X[h]<dx?-1:1,hx=dx+side*13;o.go(h,t,hx);const ta=+(t+Math.abs(X[h]-hx)/40+.5).toFixed(3);X[h]=hx;DIR[h]=-side;S[h].push([ta,'holddoor',hx,-side,dx]);
    const tg=+(ta+.4).toFixed(3);o.go(g,tg,dx);const tn=+(tg+Math.abs(X[g]-dx)/40+.4).toFixed(3);X[g]=dx;EV.push([tn,'look',0,g,hx]);EV.push([tn,'look',0,h,dx]);o.move(g,tn,'nod');const te=+(tn+.9).toFixed(3);S[g].push([te,'enter',dx,DIR[g]]);(o.AWAY[g]=o.AWAY[g]||[]).push([+(te+2).toFixed(3),999]);EV.push([+(te+.4).toFixed(3),'shopbell',1,g,0]);
    const th=+(te+1.6).toFixed(3);S[h].push([th,'enter',dx,DIR[h]]);EV.push([+(th+.4).toFixed(3),'shopbell',1,h,0]);(o.AWAY[h]=o.AWAY[h]||[]).push([+(th+2).toFixed(3),999]);X[h]=dx;return +(th+2).toFixed(3);};
+  // shop door card: C.openSign(door 0..2, open at start?, [flip times]) - a hand behind the glass turns OPEN/SHUT; export OPENSIGN:C.OPENSIGN
+  o.OPENSIGN=null;o.openSign=function(door,open0,flips){o.OPENSIGN={door:door,open0:open0?1:0,flips:flips||[]};(flips||[]).forEach(function(f){o.EV.push([f,'cardflip',1,'ins',0]);});return o;};
   o.SHUTTERS=[];o.shutter=function(n,t,down){o.SHUTTERS.push({n:n,t:t,down:down?1:0});o.EV.push([t,'shutter',1,'ins',0]);return o;};
   o.honk=(t,x=120)=>{EV.push([t,'horn',1,'ins',0]);EV.push([+(t+.05).toFixed(3),'look',0,'ins',x]);return o;};
   // window shopping: walk to window x, browse for dur s (back view), then turn and point at it; returns the end time
