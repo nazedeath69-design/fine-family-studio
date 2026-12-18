@@ -184,6 +184,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 87: stumble on the kerb and recover - C.stumble, stumble move
 - cycle 88: kneel and tie a shoelace - tieshoe move
 - cycle 89: cane gait (tip plants and swings, slower shorter steps) + walkers no longer hold a fighting guard
+- cycle 90: texting walker startles at a lamp post and sidesteps it; heldPos fix for relative hands
 ## Backlog batch 5 (added after cycle 70)
 - [x] idle variety: check watch, stretch, yawn, sneeze while waiting
 - [x] two people share an umbrella and walk together in the rain
@@ -206,7 +207,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] stumble on the kerb and catch balance
 - [x] kneel and tie a shoelace
 - [x] walk with a cane (elderly gait, cane plants every other step)
-- [ ] texting while walking, nearly bumps a lamp post, sidesteps
+- [x] texting while walking, nearly bumps a lamp post, sidesteps
 - [ ] window cleaner squeegees a shop window (streaks wiped clean)
 - [ ] leaf whirl around feet in an autumn gust
 - [ ] check reflection in a shop window, straighten hat

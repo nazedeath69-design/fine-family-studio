@@ -326,3 +326,7 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 ## Cane gait + natural walking arms (cycle 89)
 - Cane: the tip no longer slides straight down from the hand. It swings past the hand (1.7x the hand's offset from the body), lifts with the far foot and plants as the hand moves back. Anyone whose SPECS include "cane" walks at 26 px/s instead of 40, which also shortens the stride.
 - REALISM FIX (all demos): 'go' rows used to start from the punch guard, so every walker carried fists at the chin. Now only a fighter (ins/vil) squared up to a visible opponent within 90 px keeps the guard; everyone else walks with relaxed, naturally swinging arms.
+
+## Texting walker nearly hits a post (cycle 90)
+- `C.textWalk(id,t,postX,x1)`: 'go' rows take an options slot r[5] = {text:1} (phone low in both hands, head down, eyes lowered, 28 px/s; page draws the phone with a lit screen, which lights the face at night) and {avoid:x} (sidestep into the back lane, y -6, while passing within 16 px of x). The walker stops 7 px short of the post, plays the new 'startle' move (jolt back 4 px, eyes wide, hands up), then edges round it and carries on texting. Street lamp/sign posts stand near x 57, 114 and 226.
+- FIX: heldPos() treated relative (hRel) hand targets as pixels, so things "in the hand" were drawn near the feet; it now converts arm-lengths from the shoulder (x scale per SPECS.s). Fixes the phone and the snowball in hand.
