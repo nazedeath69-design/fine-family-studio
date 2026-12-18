@@ -8,8 +8,9 @@ The director asked (18 Dec, evening) to keep working overnight, resume after usa
 |---|---|
 | Phase 3: voices re-recorded with the human-sounding engine | done, checked, committed (93664e9) |
 | Phase 3 gate check | done: 5 problems found and fixed (below) |
-| Phase 4: effects | started |
-| Phase 5: alignment | not started |
+| Phase 2 picture: all 21 scenes built and rendered (23 clips) | done, every scene gated (motion check + contact sheet) |
+| Phase 4: effects | done: audit only, nothing added (below) |
+| Phase 5: alignment | done: `part1_full.mp4` (1080p, 18:23) and `part1_review_720p.mp4` |
 
 ## Phase 3 gate: what the check found and what was fixed
 1. **Line 17 (Pip) was missing its first word "But".** Re-performed (take 1); now word-perfect.
@@ -23,7 +24,7 @@ Final Phase 3 numbers: the MP3 measures -14.5 LUFS with a -2.2 dBTP peak, and th
 ## Things that need your decision or ears
 - Listen to `voice_AB_example.mp3` and the new `part1_audio_mix_review.mp4`. I can't hear, so whether the voices sound human is your call. The engine verifies every word, but it can't judge the acting.
 - Whisper hears "Otto" as "Auto" and "And Mina" as "Amina". This is probably only a speech-to-text spelling, but please listen to line 11 ("Otto. It's sunny.") and line 51.
-- Loudness range is only 2.8 LU, so quiet and loud moments are close in level. I plan to widen it in alignment (Phase 5).
+- Loudness range is only 2.8 LU. I left it alone; there's an option to widen it in the Phase 4 notes below.
 - The new voices carry Resemble AI's inaudible Perth watermark, which marks the speech as AI-made.
 
 ## Log
@@ -41,3 +42,52 @@ Final Phase 3 numbers: the MP3 measures -14.5 LUFS with a -2.2 dBTP peak, and th
     - No "climbs out the window" (13.1); Pip walks out the right side.
     - Krell walks off right instead of climbing the light stairs (19.3); the crack closes behind him.
     - No slow-motion ramp on the hero punch (18): SLOW would shift every later line out of sync.
+- Fixed: rain weather made every extra open an umbrella, and in scenes 12 and 13 it rained *inside* the kitchen and bedroom.
+  - Indoor scenes no longer use rain.
+  - New renderer option NOUMB, on by default in the scene helper: the cast never opens umbrellas. Bystanders could still opt in.
+- Fixed: my own wait-for-render loop deadlocked (it matched its own command line) and cost about 15 minutes; the batch now runs directly.
+
+### Phase 4: effects audit
+No effects added beyond what the story earns. Every effect is in-engine and fires only on its beat:
+- Gold adaptation ring on each CLICK (1, 8b, 9 ×2, 18).
+- Hit-stop and impact flash on the three hero hits only: the helm hook (9), the pillar pin (14) and the gauntlet punch (18).
+- Bell sound ring (17).
+- Mina's camera flash on the visor (17).
+- Gauntlet shatter with scattering gems (18).
+- Visor projection (19).
+- Sky crack and stairs (5).
+- Constellation (21).
+- Memory vignette (8m).
+
+There is no screen shake anywhere, and no added flash or shockwave on ordinary hits.
+**Option for the director:** the mix's loudness range is 2.8 LU (flat but normal for dialogue-led YouTube). Lowering the bus compressor in episode_mix.py from 3:1 to about 1.6:1 would widen it to roughly 4–5 LU, so fights hit harder against the quiet scenes. I haven't changed it because it alters the approved sound.
+- Fixed in scenes 15, 16 and 21 after the contact-sheet check:
+  - Pip vanished after his fall in 15 (a slip move carried him off-screen); now he stumbles and falls in place.
+  - The low roof moved inward so Pip lands in frame.
+  - The Keeper now faces Pip with the lantern, then leaves before the quiet beat.
+  - Fine's kneel holds for the whole scene.
+  - Scene 16 continues from those positions.
+  - In 21 the six were bunched (Mina and Pip hidden behind Fine); they're now spread out.
+- Scene 9: the motion check flags 4 frames at 22.5 s, the frost hit's knockback. Scenes 15 and 17 have flags on the intended dashes (Fine's dive, Brick's charge). All other scenes are clean.
+
+### Phase 5: alignment
+- **Gate passed.** All 23 clips are present, and each is exactly its Shot List length (frame count checked). Picture plus the 4 s title card is 1103.00 s; the mix is 1103.04 s.
+- Export loudness is -14.5 LUFS, true peak -2.0 dBTP.
+- **Lip sync.** Every line's talking mouth starts on its voice file's start time from the cue list. Inside fights the scene helper moves each line earlier by the hit-stop frames before it, so lines don't drift after a hit.
+- **Hits measured on the finished file.** The impact flashes land within 1 frame of the cue times:
+  - helm hook 7:07.6
+  - pillar pin 13:20.0
+  - gauntlet punch 16:30.1
+
+  The hit sounds' sharpest onsets come 70-180 ms *before* the flashes, because each recording's attack sits before its impact.
+  **Please check these three with headphones.** If the sound feels early, I can slide those three SFX cues later by that amount.
+- Files: the 1080p master is not in git or the zip (217 MB); rebuild it with `scenes/render.sh` and `scenes/assemble.sh`. The 720p review copy (92 MB) is in the episode folder.
+
+## Morning checklist (watch `part1_review_720p.mp4` with headphones)
+1. 0:00-0:32: the cold open and the bridge into "That morning."
+2. 2:13: Brick's "Sorry. Sorry." **This needs your decision:** the sofa gag can't be shown yet (no big-prop carry in the engine).
+3. 7:07, 13:20, 16:30: the three hero hits. Does the sound land on the punch?
+4. 13:34 onward (scene 15): the fall and "Pip. Look at me." I re-blocked this overnight.
+5. 18:01: the sky of lights is subtle (the street set has only a thin strip of sky). Options: a night sky, or leave it for Part 2's opening.
+6. The simplifications listed in the Log above (smoke, soup, window climb, Krell's exit up the stairs, no slow motion on the last punch).
+7. Optional: widen the loudness range (Phase 4 notes).

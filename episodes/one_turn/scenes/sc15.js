@@ -4,14 +4,14 @@
 const L=require('./lib.js');
 const sc=L.scene(15,{x:{ins:150,vil:196}});const C=sc.C;
 C.weather(0,{night:1,rain:1});
-C.add('pip',12,1,'scared');C.add('kp1',60,-1,'angry');
-C.beam('kp1',1.6,4.6,{sweep:.1});C.mood('pip',2.2,'scared');C.slip('pip',4);
+C.add('pip',46,1,'scared');C.add('kp1',60,-1,'angry');
+C.turn('kp1',1);C.beam('kp1',1.6,4.6,{sweep:.1});C.mood('pip',2.2,'scared');C.move('pip',4,'hurt',1);   // caught in the lantern, he stumbles on the wet roof
 C.mood('ins',3,'scared');C.dash('ins',5.6,96);C.grav('vil','ins',6);C.move('ins',6.95,'fall',1);   // he takes the blast meant for Pip
-C.move('pip',8,'fall',1);C.mood('pip',8.5,'sad');
-C.mood('ins',14,'sad');C.go('ins',20,30);C.move('ins',27,'crouch',.15);   // crawls to him, kneels
+C.move('pip',8,'fall',1);C.go('kp1',11,262);C.mood('pip',8.5,'sad');
+C.mood('ins',14,'sad');C.go('ins',20,58);C.move('ins',25,'crouch',.05);   // crawls to him, kneels
 C.mood('pip',36,'sad');C.mood('ins',41,'sad');
 C.go('vil',46,262);C.mood('ins',50,'angry');C.mood('ins',54,'sad');
 sc.talk();
-module.exports=L.out(sc,{LOC:'street',HALL:{x:172,w:96,dust:[]},ROOF:{x:-4,w:32,h:34},FOUNTAIN:{x:84,cx:6,crack:7.1,inside:[[7,20]]},
+module.exports=L.out(sc,{LOC:'street',HALL:{x:172,w:96,dust:[]},ROOF:{x:30,w:32,h:34},FOUNTAIN:{x:84,cx:6,crack:7.1,inside:[[7,20]]},
   STAND:[{who:'pip',t0:0,t1:8},{who:'vil',t0:0,t1:46}],DAMAGE:[[8,'pip','sling']],
   SPECX:{ins:{x:['bbadge']},pip:{hat:'paperhat',hatc:0xe6e1d3,x:['cbadge']}}});

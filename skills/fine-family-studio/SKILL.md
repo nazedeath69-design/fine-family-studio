@@ -77,3 +77,15 @@ When the director asks to keep improving: research one area (characters, environ
 
 ## Style
 Be concise. If the director gives corrections, apply them directly and republish the page (the director has pre-approved changes to the page).
+
+## Building a full episode picture (One Turn pipeline)
+`episodes/<ep>/scenes/`: one `scNN.js` per scene, built with `lib.js`. Its `scene(n)` takes the window from the Shot List and the dialogue from the cue list; `talk()` lip-syncs every line; `at(o)` and `lead(m)` put fight contacts on the mix's hit cues despite hit-stops; `out()` validates moods and timing. Then:
+- `FF_PAGE=<page> ./render.sh NN ...` renders each scene (1080p, motion check, frames deleted).
+- `./assemble.sh` gates every clip's length, adds the title card and muxes the mix.
+
+Things learned:
+- No rain indoors.
+- NOUMB (on by default) keeps the cast from opening umbrellas.
+- 'chat' is a two-person activity, not a move.
+- The gravity wave targets fighters only; use `lift` for extras.
+- Big props can't be carried.

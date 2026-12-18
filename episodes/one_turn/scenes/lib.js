@@ -30,7 +30,7 @@ function out(sc,extra={}){
   for(const id in C.MOOD)C.MOOD[id].forEach(r=>{if(!MOODS.includes(r[1]))throw new Error(`scene ${sc.n}: unknown mood ${r[1]} for ${id} at ${r[0]}`);});
   const TL=sc.DUR-sc.F(1e9)/30;   // the timeline is shorter than the scene by the frozen frames
   const late=[].concat(...Object.values(C.S).map(L=>L.filter(r=>r[0]>TL)),C.EV.filter(e=>e[0]>TL));if(late.length)throw new Error(`scene ${sc.n}: rows after the timeline end (${TL.toFixed(2)} s): `+JSON.stringify(late.slice(0,3)));
-  const o={TITLE:'',SUB:'',WINNER:'',NOFADE:1,VILSPEC:'krl',WATCH:1,SLOW:null,CAM:[[0,'wide']],MUSIC:[],AMBI:null,FRAMES:Math.round(sc.DUR*30)};
+  const o={NOUMB:1,TITLE:'',SUB:'',WINNER:'',NOFADE:1,VILSPEC:'krl',WATCH:1,SLOW:null,CAM:[[0,'wide']],MUSIC:[],AMBI:null,FRAMES:Math.round(sc.DUR*30)};
   for(const k of Object.keys(C)){const v=C[k];if(/^[A-Z]+$/.test(k)&&typeof v!=='function'&&!['X','DIR'].includes(k)&&v!=null&&!(Array.isArray(v)&&!v.length)&&!(typeof v==='object'&&!Array.isArray(v)&&!Object.keys(v).length))o[k]=v;}   // only what the scene uses: empty defaults upset fight_cap
   return Object.assign(o,{EV:C.EV,S:C.S,MOOD:C.MOOD,start:sc.start},extra);}   // EV, S, MOOD are always read
 const FREEZE={1:3,2:5,3:9},FZ=e=>e[1]==='hit'?FREEZE[e[2]]:e[1]==='block'?2:e[1]==='clash'?4:e[1]==='fall'&&e[5]==='slam'?5:e[1]==='beamclash'?4:0;   // as fight_cap.js

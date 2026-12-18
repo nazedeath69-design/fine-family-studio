@@ -3,7 +3,7 @@
 // 12.4 Gramps: "...Standing *with* someone."
 const L=require('./lib.js');
 const sc=L.scene(12,{x:{ins:103,vil:400}});const C=sc.C;
-C.weather(0,{dusk:1,rain:1});
+C.weather(0,{dusk:1});   // no rain indoors: it would fall inside the room
 C.add('gra',153,-1,'neutral');C.add('min',72,1,'neutral');C.add('dot',196,-1,'neutral');C.add('bri',224,-1,'happy');
 C.add('che',290,-1,'happy');C.add('pip',290,-1,'neutral',{show:55});
 C.sit('ins',0,103);C.sit('gra',0,153);

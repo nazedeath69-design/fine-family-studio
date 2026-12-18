@@ -1,11 +1,11 @@
 // Scene 16 (14:34-15:04): 16.1 Mina, Dot, Brick and Gramps run in; Mina kneels to Pip. "I can't do this alone." "You
 // never had to." 16.2 Gramps and Fine, both hands on the watch: "Then don't."
 const L=require('./lib.js');
-const sc=L.scene(16,{x:{ins:30,vil:400}});const C=sc.C;
+const sc=L.scene(16,{x:{ins:54,vil:400}});const C=sc.C;
 C.weather(0,{night:1,rain:1});
-C.add('pip',12,1,'sad');C.move('pip',0,'fall',8);C.move('ins',0,'crouch',.12);C.mood('ins',0,'sad');
+C.add('pip',34,1,'sad');C.move('pip',0,'fall',8);C.move('ins',0,'crouch',.12);C.mood('ins',0,'sad');
 C.add('min',262,-1,'scared');C.add('dot',280,-1,'scared');C.add('bri',300,-1,'scared');C.add('gra',320,-1,'sad');
-C.go('min',0.3,40,true);C.go('dot',0.6,70,true);C.go('bri',0.9,96,true);C.go('gra',1.6,60);
+C.go('min',0.3,18,true);C.go('dot',0.6,84,true);C.go('bri',0.9,104,true);C.go('gra',1.6,72);
 C.move('min',4,'crouch',.15);C.mood('min',11,'sad');C.mood('ins',12,'sad');C.mood('gra',20,'neutral');
 C.insert(20.5,30,{after:-1,s0:20});                           // 16.2: the watch under both their hands
 sc.talk();
