@@ -48,3 +48,4 @@ Not bundled (attribution-licensed or large): bell (CC BY 4.0), clash3 (CC BY 3.0
 - sneeze.wav: earshot sneeze/person (generated)
 - guitar.wav - earshot make, design note/nylon_guitar (single A3 note; chords built in fight_audio.py). Free to use.
 - coin.wav - earshot make, design coin/drop. Free to use.
+- snowhit.wav - earshot make, design step/powder (one crunchy step in fresh snow, used as the snowball impact). Free to use.

@@ -176,6 +176,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 79: cloud shadows drift over the street on sunny days - abCloudShad, CLOUDSHAD key
 - cycle 80: window lights switch on one by one at dusk (warm fade or stuttering fluorescent) - abDuskWin
 - cycle 81: busker with guitar and open case, passers-by tip coins - abBusk, busk/tip rows, strummed chords from one earshot note
+- cycle 82: snowball scoop-pack-throw, powder burst, coat mark, flinch and laugh - C.snowball, abSnowballs
 ## Backlog batch 5 (added after cycle 70)
 - [x] idle variety: check watch, stretch, yawn, sneeze while waiting
 - [x] two people share an umbrella and walk together in the rain
@@ -187,7 +188,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] cloud shadows drifting over the street on sunny days
 - [x] upstairs/shop window lights switch on one by one at dusk
 - [x] busker playing guitar, passer-by drops a coin
-- [ ] snowball throw and hit reaction in snow
+- [x] snowball throw and hit reaction in snow
 - [ ] dog shakes off water after rain
 - [ ] hot day: fan self, wipe brow
 - [x] newspaper sheet blown along the pavement in a gust (already in abGusts)
