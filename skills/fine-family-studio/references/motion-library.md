@@ -319,3 +319,6 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 
 ## Stumble and recover (cycle 87)
 - `C.stumble(id,t)` mid-walk: move 'stumble' (1.5 s, +10 px): toe catches (rear foot left behind), body pitches forward (ln .62, pitch .45) with arms flung out front and back, long catch step absorbs (bob 5), straightens, then an embarrassed hand to the back of the head with a grin. Feet use fNt/fFt so the walk gait can't override them. EVs: two 'scuff' (short kerb scrape).
+
+## Tie a shoelace (cycle 88)
+- Move 'tieshoe' (3.6 s, quarter view): drop onto one knee (bob 12, front foot planted forward fNt [7,0], rear knee down fFt [-8,-1]), lean over, both hands at the front foot making alternating loop motions (8 beats), pull the laces tight (hands spread wide), check, stand back up.

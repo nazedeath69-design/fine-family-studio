@@ -182,6 +182,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 85: sparrows land on roofline/lamp heads, hop and peck, flush when someone runs past - abPerch
 - cycle 86: foreground framing element (post/sign/plant) with parallax, soft focus - abFgFrame
 - cycle 87: stumble on the kerb and recover - C.stumble, stumble move
+- cycle 88: kneel and tie a shoelace - tieshoe move
 ## Backlog batch 5 (added after cycle 70)
 - [x] idle variety: check watch, stretch, yawn, sneeze while waiting
 - [x] two people share an umbrella and walk together in the rain
@@ -202,7 +203,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 
 ## Backlog batch 6 (cycles 87-100)
 - [x] stumble on the kerb and catch balance
-- [ ] kneel and tie a shoelace
+- [x] kneel and tie a shoelace
 - [ ] walk with a cane (elderly gait, cane plants every other step)
 - [ ] texting while walking, nearly bumps a lamp post, sidesteps
 - [ ] window cleaner squeegees a shop window (streaks wiped clean)
