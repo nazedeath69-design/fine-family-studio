@@ -301,3 +301,6 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 ## Snowball fight (cycle 82)
 - `C.snowball(a,b,t)`, export `SNOWBALLS:C.SNOWBALLS`. Move 'snowthrow' (1.8 s): squat and scoop with both hands at the ground, stand and pack at the chest, wind the throwing hand back and up, overhand release at .72 (t+1.3), follow through. Page `abSnowballs`: packed ball shows in the hand (heldPos) for .7 s, arcs to the target's chest (flight = distance/120 s, .25-.6), bursts into white powder (PD particles now take a colour `c`), leaves a white mark on the coat that fades over 2.5 s. Move 'snowhit' (.9 s): small flinch back, eyes squeezed, then a laugh.
 - Audio: 'sbthrow' light swish, 'snowhit' = earshot step/powder (crunch peak .44 s).
+
+## Dog shakes off water (cycle 83)
+- `C.dogShake(owner,t)` on a `C.dog` dog. The coat reads wet (darker, `colWet`) from 3 s before; during the 1.3 s shake the body jitters side to side fast (amplitude swells and dies), fur puffs (body rises 1 px), and light-blue droplets fly off in arcs (coloured PD particles); afterwards the coat is dry again. Audio 'dogshake': two earshot cloth/flag flaps + a quiet water spray layer.

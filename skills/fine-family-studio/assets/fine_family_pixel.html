@@ -1508,6 +1508,9 @@ function abDogs(){(window.DOGS||[]).forEach(function(d,n){var e=null;ents.forEac
  var dt=Math.min(.1,Math.max(0,T-(d.lt==null?T:d.lt)));d.lt=T;var ex=e.x,mv=d.ex==null?0:Math.abs(ex-d.ex)/Math.max(dt,.001);d.ex=ex;d.mv=(d.mv||0)+(Math.min(mv,80)-(d.mv||0))*Math.min(1,dt*6);var moving=d.mv>6;
  var tx=ex+e.dir*(moving?22:17);if(d.x==null)d.x=tx;var ox=d.x;d.x+=(tx-d.x)*Math.min(1,dt*(moving?6:2.5));d.g=(d.g||0)+Math.abs(d.x-ox)*.55;var dir=Math.abs(d.x-ox)>.05?(d.x>ox?1:-1):(d.dir||e.dir);d.dir=dir;
  var x=Math.round(d.x),y=Math.round(GY+e.y+2),c=d.col||"#a8743c",dk="#5e3a1a",bob=moving?Math.round(Math.abs(Math.sin(d.g))):0;
+ /* shake off water (d.shakes=[t..], 1.3 s): wet dark coat before, then the body twists side to side fast (head and rump out of phase), fur puffs up, droplets fly off in arcs, coat dries lighter */
+ var shk=null;(d.shakes||[]).forEach(function(t0){if(T>=t0-3&&T<t0+1.3)shk=t0;});var sk=shk!=null&&T>=shk?(T-shk)/1.3:-1,wet=shk!=null&&T<shk+.9;if(wet)c=d.colWet||"#7a542a";
+ if(sk>=0&&sk<1){var amp=Math.sin(sk*Math.PI);x+=Math.round(Math.sin(T*46)*1.2*amp);bob-=1;if(Math.random()<.9)for(var dr2=0;dr2<3;dr2++)PD.push({x:x+rr(-5,6),y:y-6+rr(-3,2),vx:rr(-70,70),vy:rr(-60,-10),l:rr(.25,.5),t:0,c:"#9cc8f0"});}
  var bark=false;(d.barks||[]).forEach(function(b){if(T>=b&&T<b+.5)bark=true;});var sniff=!moving&&!bark&&((T+n*1.7)%5)>3.8;
  /* legs */
  for(var l=0;l<4;l++){var lx=x+(l<2?-4:3)+(l%2),ph=d.g+(l%2?Math.PI:0)+(l<2?0:Math.PI/2),lift=moving?Math.max(0,Math.round(Math.sin(ph)*1.5)):0;abPx(lx,y-3-lift,1,3-0,dk);}
