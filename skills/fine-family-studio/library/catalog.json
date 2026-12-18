@@ -2068,6 +2068,63 @@
    "traits": "C.flash(id,t): move 'snap' raises a small camera to the eye (hold:'cam'), full-screen white .25/.16/.08 over 3 frames, real shutter click",
    "status": "built",
    "where": "assets/fine_family_pixel.html abFlashOverlay, MOVES.snap"
+  },
+  {
+   "id": "iron_gate",
+   "name": "Iron gate + square wall",
+   "category": "building",
+   "tags": [
+    "one turn",
+    "gate",
+    "iron",
+    "wall",
+    "square"
+   ],
+   "traits": "window.GATE={x,open:[[t,v]..],hits:[t..]}: stone posts with brass caps, two 15 px iron leaves swinging toward camera (foreshortened), low stone wall either side, leaves rattle on hits; sfx gclang/gcreak",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html abGate"
+  },
+  {
+   "id": "fountain",
+   "name": "Plaza fountain",
+   "category": "building",
+   "tags": [
+    "one turn",
+    "fountain",
+    "water",
+    "plaza"
+   ],
+   "traits": "window.FOUNTAIN={x,w,cx,crack,burst,inside:[[t0,t1]]}: stone basin + pedestal, falling water; crack lines from cx, burst = 40 px water column + spray + spreading puddle; front wall redrawn over a body inside; sfx fcrack/fburst",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html abFountainBack/Front/Spray"
+  },
+  {
+   "id": "low_roof",
+   "name": "Low rooftop + awning",
+   "category": "building",
+   "tags": [
+    "one turn",
+    "roof",
+    "awning",
+    "brick"
+   ],
+   "traits": "window.ROOF={x,w,h}: brick shopfront with cornice, window, door and a striped scalloped awning; STAND [{who,t0,t1}] stands someone on the roof (STANDY) and drops them after t1",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html abRoof; fight_cap CH.STAND"
+  },
+  {
+   "id": "town_hall",
+   "name": "Town hall facade",
+   "category": "building",
+   "tags": [
+    "one turn",
+    "town hall",
+    "pillars",
+    "steps"
+   ],
+   "traits": "window.HALL={x,w,dust:[[t,pillar]]}: sandstone facade, pediment with brass emblem, 4 columns, double door, two window rows, 3 walkable steps (STANDY); pillar hit = stone dust + chips + a lasting crack; sfx pillar",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html abHall/abHallDust"
   }
  ]
 }

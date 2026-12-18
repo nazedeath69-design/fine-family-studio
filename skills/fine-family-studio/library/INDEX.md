@@ -7,7 +7,11 @@
 |---|---|---|---|---|
 | Clock Tower (Last Bell) | building/landmark | built | time, bell, villain-lair, climax | Tall stone tower, giant clock face, bell. Midnight deadline. Used for Tock storyline. |
 | Fine Family House | building/home | planned | home, family, door | Home base for family scenes. |
+| Iron gate + square wall | building | built | one turn, gate, iron, wall, square | window.GATE={x,open:[[t,v]..],hits:[t..]}: stone posts with brass caps, two 15 px iron leaves swinging toward camera (foreshortened), low stone wall either side, leaves rattle on hits; sfx gclang/gcreak |
 | Lighthouse | building/landmark | planned | harbor, beam | Beam is drawn in the harbor night scene; tower sprite not yet separate. |
+| Low rooftop + awning | building | built | one turn, roof, awning, brick | window.ROOF={x,w,h}: brick shopfront with cornice, window, door and a striped scalloped awning; STAND [{who,t0,t1}] stands someone on the roof (STANDY) and drops them after t1 |
+| Plaza fountain | building | built | one turn, fountain, water, plaza | window.FOUNTAIN={x,w,cx,crack,burst,inside:[[t0,t1]]}: stone basin + pedestal, falling water; crack lines from cx, burst = 40 px water column + spray + spreading puddle; front wall redrawn over a body inside; sfx fcrack/fburst |
+| Town hall facade | building | built | one turn, town hall, pillars, steps | window.HALL={x,w,dust:[[t,pillar]]}: sandstone facade, pediment with brass emblem, 4 columns, double door, two window rows, 3 walkable steps (STANDY); pillar hit = stone dust + chips + a lasting crack; sfx pillar |
 
 ## Character
 
