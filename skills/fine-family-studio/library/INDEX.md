@@ -93,6 +93,12 @@
 | Subway | environments/america | built | place, american, day-night | Pre-furnished via LOCLAY, day and night. |
 | Supermarket | environments/america | built | place, american, day-night | Pre-furnished via LOCLAY, day and night. |
 
+## Hat
+
+| Name | Type | Status | Tags | Characteristics |
+|---|---|---|---|---|
+| Crown-helm | hat | built | krell, crown, helmet | hat:'crownhelm' brass helmet, 3 points (centre tallest), teal visor band |
+
 ## Items
 
 | Name | Type | Status | Tags | Characteristics |
@@ -204,10 +210,17 @@
 | Police car | vehicle | built | police, car, siren, lights, arrest | black-and-white sedan, red/blue bar, rear door, drives in and off |
 | TV news van | vehicle | built | news, tv, van, dish, reporter | blue-and-white van, TV panel, rising satellite dish |
 
+## Villain
+
+| Name | Type | Status | Tags | Characteristics |
+|---|---|---|---|---|
+| Sovereign Krell | villain | built | krell, one turn, sovereign, brass, crown | SPECS.krl: tall (s1.18) armoured ruler; brass 3-point crown-helm with teal visor band, grey beard, black coat, brass chest plate and pauldrons; plays the vil slot via VILSPEC:'krl' |
+
 ## Weapon
 
 | Name | Type | Status | Tags | Characteristics |
 |---|---|---|---|---|
 | (slot) Add weapons here | weapon/ranged | planned |  | Bows, hammers, staffs, etc. as the story needs. |
+| Dominion Gauntlet | weapon | built | krell, gauntlet, core, blast | brass bracer over the near forearm and fist with a glowing core; window.KCORE sets the core colour (fire ff5a2a default), window.KSWAP 0..1 whitens it; powers/aura/blast of a gauntlet wearer take the core colour |
 | Inspector's Sword | weapon/melee | built | hero, steel, one-hand | Slim silver blade, gold crossguard. Elegant, precise. Pairs with Inspector Fine. |
 | Tock Blade | weapon/melee | built | villain, dark, two-hand | Long dark-violet blade with glowing red core line. Intimidating, heavy swings. |

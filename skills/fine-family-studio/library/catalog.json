@@ -1881,6 +1881,48 @@
    "traits": "cast-iron post, flickers on at night, light cone and pool",
    "status": "built",
    "where": "page abLampPosts/abLampLight; choreo C.lamps"
+  },
+  {
+   "id": "sovereign_krell",
+   "name": "Sovereign Krell",
+   "category": "villain",
+   "tags": [
+    "krell",
+    "one turn",
+    "sovereign",
+    "brass",
+    "crown"
+   ],
+   "traits": "SPECS.krl: tall (s1.18) armoured ruler; brass 3-point crown-helm with teal visor band, grey beard, black coat, brass chest plate and pauldrons; plays the vil slot via VILSPEC:'krl'",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html SPECS.krl"
+  },
+  {
+   "id": "dominion_gauntlet",
+   "name": "Dominion Gauntlet",
+   "category": "weapon",
+   "tags": [
+    "krell",
+    "gauntlet",
+    "core",
+    "blast"
+   ],
+   "traits": "brass bracer over the near forearm and fist with a glowing core; window.KCORE sets the core colour (fire ff5a2a default), window.KSWAP 0..1 whitens it; powers/aura/blast of a gauntlet wearer take the core colour",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html extra 'gauntlet'"
+  },
+  {
+   "id": "crownhelm",
+   "name": "Crown-helm",
+   "category": "hat",
+   "tags": [
+    "krell",
+    "crown",
+    "helmet"
+   ],
+   "traits": "hat:'crownhelm' brass helmet, 3 points (centre tallest), teal visor band",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html hats block"
   }
  ]
 }
