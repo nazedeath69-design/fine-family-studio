@@ -1208,7 +1208,7 @@ function abSkyCrack(){var q=window.SKYCRACK,p=skyP();if(!q||p<=0)return;var G=sk
  for(var i=0;i<G.M.length-1;i++){var u=Math.abs(i/(G.M.length-1)*2-1);if(u>p)continue;var a=G.M[i],b=G.M[i+1],th=Math.max(1,9*p*(1-u*u));
   for(var t=0;t<=1;t+=.1){var x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t;abPx(Math.round(x),Math.round(y-th/2),1,Math.round(th),"#3fe0d0");abPx(Math.round(x),Math.round(y-th/2)-1,1,1,"#ffffff");abPx(Math.round(x),Math.round(y+th/2),1,1,"#ffffff");}}
  G.B.forEach(function(br){if(br.u>p*1.05)return;var f=Math.min(1,(p-br.u*.7)/.3);for(var s2=0;s2<br.p.length-1;s2++){if(s2/(br.p.length-1)>f)break;var a=br.p[s2],b=br.p[s2+1];for(var t=0;t<=1;t+=.15)abPx(Math.round(a[0]+(b[0]-a[0])*t),Math.round(a[1]+(b[1]-a[1])*t),1,1,s2?"#bff6ef":"#ffffff");}});}
-function abSkyStairs(){var q=window.SKYCRACK;if(!q)return;var G=skyGeo(),ta=q.t0+1.2;G.st.forEach(function(s3,k){var on=T>=ta+k*.08&&(q.t1==null||T<q.t1+(9-k)*.08);if(!on)return;var f=Math.min(1,(T-ta-k*.08)/.08);
+function abSkyStairs(){var q=window.SKYCRACK;if(!q||q.steps===0)return;var G=skyGeo(),ta=q.t0+1.2;G.st.forEach(function(s3,k){var on=T>=ta+k*.08&&(q.t1==null||T<q.t1+(9-k)*.08);if(!on)return;var f=Math.min(1,(T-ta-k*.08)/.08);
   ctx.fillStyle="rgba(63,224,208,"+(.22*f).toFixed(2)+")";ctx.fillRect(s3[0]-1,s3[1]-1,16,6);abPx(s3[0],s3[1],14,3,"rgba(63,224,208,"+(.6*f).toFixed(2)+")");abPx(s3[0],s3[1],14,1,"rgba(255,255,255,"+(.9*f).toFixed(2)+")");});}
 window.STAIRY=function(x){var G=skyGeo(),best=null;G.st.forEach(function(s3){if(x>=s3[0]-2&&x<=s3[0]+15)best=best==null?s3[1]:Math.min(best,s3[1]);});return best;};
 (function(){var r=abRainbow;abRainbow=function(){r();abSkyCrack();};var f=abFront;abFront=function(){f();abSkyStairs();abKBeam();abScrap();};   /* light steps in front: the walker's shoes sit into the step */})();
@@ -1337,6 +1337,33 @@ function abGProps(){(window.GPROPS||[]).forEach(function(q){if(T<q.t)return;var 
  abPx(x-8,GY-3,17,3,"#3a3242");abPx(x-6,GY-5,11,2,"#4a4050");abPx(x+3,GY-6,4,2,"#4a5068");abPx(x-3,GY-4,6,1,"#5a5062");
  abPx(x-9,GY-3,4,3,"#1e1612");abPx(x-8,GY-4,2,1,"#1e1612");abPx(x-5,GY-2,2,1,"#1e1612");if(Math.floor(T*6)%3)abPx(x-8,GY-2,1,1,"#e07a30");
  if(k<4)for(var i=0;i<4;i++){var u=((k*.6+i*.25)%1),sx=x-8+Math.round(Math.sin(u*6+i)*2),sy=GY-5-Math.round(u*16);abPx(sx,sy,1+(i%2),1,"rgba(200,200,205,"+((1-u)*.35*(1-k/4)).toFixed(2)+")");}}});}
+/* ===== One Turn: gauntlet shatter (window.GSHATTER={who,t}: flash, 6 brass shards bounce and settle, 4 core gems roll; one drops into the gutter)
+   and the sky scar constellation (window.STARS={x,y,w,t0,dur,n}: 1 light becomes n by splitting like cells, each child drifting off its parent) ===== */
+var GSH=null;
+function gshGeo(q){if(GSH&&GSH.q===q)return GSH;var L=[];for(var i=0;i<10;i++){var gem=i>=6,a=-Math.PI/2+(abHash(i*2.3)-.5)*2.6,v=gem?28+abHash(i*5.1)*22:40+abHash(i*7.7)*45;
+ L.push({gem:gem,vx:Math.cos(a)*v*(gem?.6:1),vy:Math.sin(a)*v-(gem?10:20),c:gem?[0x9a5cff,0xffe14a,0xff5a2a,0x3fe0d0][i-6]:(i%2?0xc9a040:0x8a6a2a),gut:i===8});}
+ GSH={q:q,L:L,o:null};return GSH;}
+function abGShatter(){var q=window.GSHATTER;if(!q||T<q.t)return;var G=gshGeo(q);if(!G.o){var e=entById(q.who);if(!e)return;var p=gauntPos(e);G.o=[p[0],p[1]];}
+ var k=T-q.t,ox=G.o[0],oy=G.o[1];
+ if(k<.25){var r=Math.round(4+k*60);abPx(ox-1,oy-1,3,3,"#ffffff");for(var a=0;a<16;a++){var an=a/16*6.283;abPx(Math.round(ox+Math.cos(an)*r),Math.round(oy+Math.sin(an)*r*.7),1,1,"rgba(255,246,220,"+(1-k/.25).toFixed(2)+")");}}
+ G.L.forEach(function(s,i){var x=ox,y=oy,vx=s.vx,vy=s.vy,t=0,dt=1/60,floor=GY-1,gone=0;
+  for(;t<k&&t<6;t+=dt){vy+=260*dt;x+=vx*dt;y+=vy*dt;
+   if(s.gut&&x>0&&Math.abs(vx)>0&&t>.6){floor=GY+9;}                 // the rolling gem slips off the kerb into the gutter
+   if(y>floor){y=floor;if(vy>30){vy=-vy*(s.gem?.35:.3);vx*=.7;}else{vy=0;vx*=s.gem?.985:.9;}}}
+  if(s.gut&&y>GY+6){if(Math.floor(T*2)%3===0)abPx(Math.round(x),GY+3,1,1,"#9a5cff");return;}   // gone: only a glint from the drain
+  var X=Math.round(x),Y=Math.round(y),c="#"+s.c.toString(16).padStart(6,"0");
+  if(s.gem){abPx(X-1,Y-1,2,2,c);abPx(X-1,Y-1,1,1,"#ffffff");if(!gone&&Math.floor((T+i)*3)%5===0)abPx(X+1,Y-2,1,1,"#fffbe8");}
+  else{var rot=Math.floor((k<1.5?k*14:21)+i)%3;if(rot===0)abPx(X-1,Y,3,1,c);else if(rot===1)abPx(X,Y-1,1,3,c);else{abPx(X-1,Y-1,2,1,c);abPx(X,Y,2,1,c);}}});}
+function abSkyScar(){var q=window.SKYCRACK;if(!q||q.t1==null||T<q.t1+1.6)return;var G=skyGeo(),a=Math.min(1,(T-q.t1-1.6)/1.5)*.55;for(var i=0;i+1<G.M.length;i++){var A=G.M[i],B=G.M[i+1],n=Math.max(1,Math.round(Math.abs(B[0]-A[0])));for(var j=0;j<=n;j++){var u=j/n;abPx(Math.round(A[0]+(B[0]-A[0])*u),Math.round(A[1]+(B[1]-A[1])*u),1,1,"rgba(225,250,245,"+a.toFixed(2)+")");}}}   /* the sealed crack stays as a pale scar */
+function abStars(){var q=window.STARS;if(!q||T<q.t0)return;var n=q.n||300,D=(q.dur||18)/Math.log2(n),k=T-q.t0,a=k<.6?k/.6:1,cx=q.x,cy=q.y,W=q.w||160;
+ var P=[[cx,cy]];
+ for(var i=1;i<n;i++){var born=Math.log2(i+1)*D;var par=P[(i-1)>>1];if(k<born){P.push(null);continue;}
+  var tx=cx+(abHash(i*1.37)-.5)*W*(.25+.75*Math.min(1,Math.log2(i+1)/Math.log2(n))),ty=cy+(abHash(i*2.71)-.5)*(q.h||W*.38)*(.3+.7*Math.min(1,Math.log2(i+1)/Math.log2(n)));
+  var f=Math.min(1,(k-born)/.9);f=f*f*(3-2*f);if(!par)par=[cx,cy];P.push([par[0]+(tx-par[0])*f,par[1]+(ty-par[1])*f,f]);}
+ P.forEach(function(p,i){if(!p)return;var x=p[0]+Math.sin(T*.12+i*1.9)*2.5,y=p[1]+Math.cos(T*.09+i*2.3)*1.2,tw=.55+.45*Math.sin(T*2.3+i*4.1),wh=i%5===0;
+  var al=a*(.6+.4*tw)*(p[2]==null?1:.5+.5*p[2]),X=Math.round(x),Y=Math.round(y);abPx(X,Y,1,1,(wh?"rgba(255,255,255,":"rgba(170,255,240,")+al.toFixed(2)+")");if(i%3===0||i<8){abPx(X-1,Y,1,1,"rgba(90,230,215,"+(al*.45).toFixed(2)+")");abPx(X+1,Y,1,1,"rgba(90,230,215,"+(al*.45).toFixed(2)+")");abPx(X,Y-1,1,1,"rgba(90,230,215,"+(al*.45).toFixed(2)+")");abPx(X,Y+1,1,1,"rgba(90,230,215,"+(al*.45).toFixed(2)+")");}
+  if(i===0||(i%37===0&&tw>.9))abPx(Math.round(x)-1,Math.round(y),3,1,"rgba(200,255,245,"+(a*.35).toFixed(2)+")");});}
+(function(){var r=abRainbow;abRainbow=function(){r();abSkyScar();abStars();};var f=abFront;abFront=function(){f();abGShatter();};})();
 /* a small prop passed hand to hand (window.GIVE=[{k:'watch',from,to,t0,t1}]: in from's hand t0..t1, then in to's) */
 function abGive(){(window.GIVE||[]).forEach(function(q){if(T<q.t0)return;var e=entById(T<q.t1?q.from:q.to);if(!e||e.hidden)return;var h=heldPos(e),x=Math.round(h[0]),y=Math.round(h[1]);
  abPx(x-1,y-1,3,3,"#c9a040");abPx(x,y,1,1,"#fff6d0");abPx(x,y-2,1,1,"#e8c25a");if(Math.floor(T*4)%4===0)abPx(x+2,y-3,1,1,"#fffbe8");});}

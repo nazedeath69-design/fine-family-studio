@@ -2269,6 +2269,50 @@
    "traits": "CH.REACH hand poses + window.GIVE [{k,from,to,t0,t1}]",
    "status": "built",
    "where": "assets/fine_family_pixel.html"
+  },
+  {
+   "id": "gauntlet_shatter",
+   "name": "Gauntlet shatter",
+   "category": "effect",
+   "tags": [
+    "gauntlet",
+    "shatter",
+    "shards",
+    "gems",
+    "gutter"
+   ],
+   "traits": "window.GSHATTER {who,t}: flash ring, 6 brass shards bounce and settle, 4 core gems roll, one into the gutter; DAMAGE '-gauntlet' removes it; SFX gshatter",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html"
+  },
+  {
+   "id": "sky_scar",
+   "name": "Sky scar",
+   "category": "effect",
+   "tags": [
+    "sky",
+    "crack",
+    "scar",
+    "seal"
+   ],
+   "traits": "sealed SKYCRACK leaves a pale scar line (SKYCRACK.steps=0 = crack without light stairs)",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html"
+  },
+  {
+   "id": "portal_constellation",
+   "name": "Portal-light constellation",
+   "category": "effect",
+   "tags": [
+    "stars",
+    "lights",
+    "portal",
+    "cells",
+    "sky"
+   ],
+   "traits": "window.STARS {x,y,w,h,t0,dur,n}: 1 light doubles like cells to n over dur, children drift off parents; SFX stars",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html"
   }
  ]
 }

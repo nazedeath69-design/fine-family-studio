@@ -70,6 +70,7 @@
 | Costume damage flags | effect | built | dent, scorch, bandage, sling, paperhat, badge | x flags dent/scorch/bandage/sling/cbadge/bbadge, hat paperhat; CH.SPECX at start, CH.DAMAGE [[t,id,flag or key:value]] over time |
 | Fused fire+gravity beam | effect | built | one turn, fused, beam, gauntlet, krell | C.fused(who,tgt,t0,dur,{adapt}) -> window.KFUSED: 7 px beam of scrolling red/violet bands with a white core and impact flare; adapt=bends around him in two streams; sfx kfused |
 | Gauntlet core timeline | effect | built | one turn, gauntlet, core, swap, frost, lightning | C.cores([[t,0xhex],...]): 2 s white glow (bracer whitens + halo) centred on each swap, then the new core colour drives aura/blasts; crystalline hum |
+| Gauntlet shatter | effect | built | gauntlet, shatter, shards, gems, gutter | window.GSHATTER {who,t}: flash ring, 6 brass shards bounce and settle, 4 core gems roll, one into the gutter; DAMAGE '-gauntlet' removes it; SFX gshatter |
 | Gold adaptation ring | effect | built | one turn, adapt, ring, click | ffd75e 2 px ring, radius 8->40 px over .35 s, tick mark circles once (backwards if back), fades .3 s, gold outline on the wearer 1 s; small ring when an adapted hit breaks (blast/laser res:'adapt') |
 | Gravity core wave + lift | effect | built | one turn, gravity, gauntlet, core, float, krell | C.grav(who,tgt,t0,{adapt}) -> window.KGRAV: violet arcs travel 0.35 s then press the target down (ground rings, motes); C.lift(id,[[t,y]..],{by}) floats someone with a violet glow; idle: pebbles hover around Krell; sfx kgrav/kfloat |
 | Krell visor projection | effect | built | one turn, krell, projection, dying world | C.proj(who,t0,t1): 70x40 flickering teal panel in front of him: their sky with a crack, a tiny city whose windows go out, scanlines |
@@ -77,7 +78,9 @@
 | Lightning core bolt | effect | built | one turn, lightning, gauntlet, core, krell | C.bolt(who,tgt,t0,dur,{adapt}) -> window.KBOLT: jagged yellow-white bolt from the gauntlet palm (re-forks 24x/s, flickers), body crackles on the target; adapt=splits around him into the ground; idle crackle on the gauntlet while the core is active; sfx kbolt (zap crackle + thunder tail) |
 | Memory vignette | effect | built | memory, flashback, warm, oval | window.MEMORY=[[t0,t1]] warm multiply tint + cream oval edge, .35 s fades |
 | Mood tints | effect/mood | built | neutral, happy, sad, angry, scared, embarrassed, sleepy, love, sick, surprised, confused, excited | Body tint per mood. |
+| Portal-light constellation | effect | built | stars, lights, portal, cells, sky | window.STARS {x,y,w,h,t0,dur,n}: 1 light doubles like cells to n over dur, children drift off parents; SFX stars |
 | Sky crack + light stairs | effect | built | one turn, sky, crack, stairs, portal | C.sky(x,y,t0,{w,h,dir,t1}): teal/white crack opens over 1.2 s behind the rooftops; 10 light steps 14x3 fold down one per .08 s in front; t1 reverses; C.descend(id,t0,t1) walks someone down the steps (hidden until t0) |
+| Sky scar | effect | built | sky, crack, scar, seal | sealed SKYCRACK leaves a pale scar line (SKYCRACK.steps=0 = crack without light stairs) |
 | Street pigeons | effect | built | birds, pigeons, street, ambient | peck, scatter from movement and vehicles, land again |
 | Weather and effects set | effect | built | rain, storm, snow, fog, leaves, fireflies, campfire, smoke, birds, sun rays | Built-in toggles. Flash, shockwave and hit-stop are used in test-run sequences. |
 

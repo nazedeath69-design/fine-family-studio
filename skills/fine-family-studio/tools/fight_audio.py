@@ -98,6 +98,8 @@ for e in ev['log']:
     elif kd=='kgrav':put(S['boom'],t+.3,.35 if e['g']>2 else .18,.55);put(PW('pw_hum'),t,.08,.5,.5);duck.append((t+.3,t+.5))   # gravity: low pressure thump
     elif kd=='kfused':h=e.get('h');L=float(h) if isinstance(h,(int,float)) else 1.6;put(PW('pw_blast'),t,.5,.8);put(S['fire'][:int(L*SR)],t,.25,.9,L);put(PW('pw_hum'),t,.12,.45,L);duck.append((t,t+.25))   # fused beam: blast + fire roar + low hum
     elif kd=='kfloat':put(PW('pw_hum'),t,.05,.7,1.2)   # gentle gravity lift
+    elif kd=='gshatter':put(S['smash'],t,.5,1.15);put(S['clank'],t+.02,.3,1.3);[put(S['clink'],t+.35+i*.23,.22-.03*i,1.1+.15*i) for i in range(5)];duck.append((t,t+.25))   # gauntlet bursts: metal smash, then shards and gems tinkling as they land
+    elif kd=='stars':[put(S['k_ping'],t+i*2.19,.10+.012*i,1.0+.06*i) for i in range(8)]   # one soft ping per doubling of the lights
     elif kd=='gclang':put(S['clank'],t,.7 if e['g']>2 else .45,.7);put(S['b1'],t,.35,.8);duck.append((t,t+.1))   # iron gate hit / slammed shut: heavy low clank
     elif kd=='gcreak':c=S['creak'][int(1.25*SR):int(2.25*SR)].copy();n=int(.15*SR);c[:n]*=np.linspace(0,1,n);c[-n:]*=np.linspace(1,0,n);put(c,t,.4,.8)   # gate hinge creak (lower than the sign)
     elif kd=='fcrack':put(S['smash'],t,.35,1.3)   # stone basin cracks
