@@ -7,7 +7,7 @@
   "dir": "quiet",
   "text": "One turn is all I need.",
   "emo": "quiet",
-  "say": "One turn is all I need."
+  "say": "[breath] One turn... is all I need."
  },
  {
   "n": 2,
@@ -17,7 +17,7 @@
   "dir": "",
   "text": "Every family has a secret. This one fits in a pocket.",
   "emo": "neutral",
-  "say": "Every family has a secret. This one fits in a pocket."
+  "say": "Every family has a secret... This one fits in a pocket."
  },
  {
   "n": 3,
@@ -27,7 +27,7 @@
   "dir": "",
   "text": "Case partner, reporting for duty!",
   "emo": "excited",
-  "say": "Case partner, reporting for duty!"
+  "say": "Case partner! Reporting for duty!"
  },
  {
   "n": 4,
@@ -36,8 +36,8 @@
   "who": "ins",
   "dir": "not looking up",
   "text": "School partner, reporting for school.",
-  "emo": "neutral",
-  "say": "School partner, reporting for school."
+  "emo": "amused",
+  "say": "Mm. School partner... reporting for school."
  },
  {
   "n": 5,
@@ -46,8 +46,8 @@
   "who": "pip",
   "dir": "",
   "text": "Dad. I found Mrs. Pell's cat yesterday. Alone.",
-  "emo": "happy",
-  "say": "Dad. I found Mrs. Pell's cat yesterday. Alone."
+  "emo": "excited",
+  "say": "Dad. Dad! I found Mrs. Pell's cat yesterday. Alone."
  },
  {
   "n": 6,
@@ -56,8 +56,8 @@
   "who": "min",
   "dir": "",
   "text": "He found it in our laundry basket.",
-  "emo": "happy",
-  "say": "He found it in our laundry basket."
+  "emo": "amused",
+  "say": "Heh. He found it in our laundry basket."
  },
  {
   "n": 7,
@@ -76,8 +76,8 @@
   "who": "min",
   "dir": "",
   "text": "That old thing still running late?",
-  "emo": "neutral",
-  "say": "That old thing still running late?"
+  "emo": "happy",
+  "say": "Hm. That old thing still running late?"
  },
  {
   "n": 9,
@@ -86,7 +86,7 @@
   "who": "ins",
   "dir": "",
   "text": "Running... differently.",
-  "emo": "neutral",
+  "emo": "quiet",
   "say": "Running... differently."
  },
  {
@@ -97,7 +97,7 @@
   "dir": "behind the paper",
   "text": "Watches do that. Before weather.",
   "emo": "neutral",
-  "say": "Watches do that. Before weather."
+  "say": "Mm. Watches do that... Before weather."
  },
  {
   "n": 11,
@@ -106,8 +106,8 @@
   "who": "min",
   "dir": "",
   "text": "It's sunny, Otto.",
-  "emo": "happy",
-  "say": "It's sunny, Otto."
+  "emo": "amused",
+  "say": "Otto. It's sunny."
  },
  {
   "n": 12,
@@ -116,8 +116,8 @@
   "who": "gra",
   "dir": "beat",
   "text": "Before weather.",
-  "emo": "neutral",
-  "say": "Before weather."
+  "emo": "tender",
+  "say": "...Before weather."
  },
  {
   "n": 13,
@@ -127,7 +127,7 @@
   "dir": "to the lamppost",
   "text": "Sorry. Sorry.",
   "emo": "neutral",
-  "say": "Sorry. Sorry."
+  "say": "Oh\u2014 sorry. [breath] Sorry."
  },
  {
   "n": 14,
@@ -136,8 +136,8 @@
   "who": "dot",
   "dir": "holds up a compass; the needle spins in circles",
   "text": "Power cut on Bell Street at 6:04. Bakery ovens died. And this. It's pointing at the clock tower. All of them are.",
-  "emo": "neutral",
-  "say": "Power cut on Bell Street at six oh four. Bakery ovens died. And this. It's pointing at the clock tower. All of them are."
+  "emo": "determined",
+  "say": "Power cut on Bell Street, six oh four. Bakery ovens, dead. And this... It's pointing at the clock tower. All of them are."
  },
  {
   "n": 15,
@@ -147,7 +147,7 @@
   "dir": "",
   "text": "A case! A real case!",
   "emo": "excited",
-  "say": "A case! A real case!"
+  "say": "Oh! A case! A real case!"
  },
  {
   "n": 16,
@@ -156,8 +156,8 @@
   "who": "ins",
   "dir": "",
   "text": "A school day. A real school day.",
-  "emo": "happy",
-  "say": "A school day. A real school day."
+  "emo": "amused",
+  "say": "A school day. A real... school day."
  },
  {
   "n": 17,
@@ -166,8 +166,8 @@
   "who": "pip",
   "dir": "",
   "text": "You always say the job is to help people.",
-  "emo": "neutral",
-  "say": "You always say the job is to help people."
+  "emo": "sad",
+  "say": "But you always say... the job is to help people."
  },
  {
   "n": 18,
@@ -177,7 +177,7 @@
   "dir": "stops, kneels to Pip's height",
   "text": "The job is to come home. Every day. That's the whole job.",
   "emo": "tender",
-  "say": "The job is to come home. Every day. That's the whole job."
+  "say": "Hey. Hey... The job is to come home. Every day. [breath] That's the whole job."
  },
  {
   "n": 19,
@@ -187,7 +187,7 @@
   "dir": "",
   "text": "The clock stopped at twelve. Then the pigeons flew. Backwards.",
   "emo": "scared",
-  "say": "The clock stopped at twelve. Then the pigeons flew. Backwards."
+  "say": "The clock stopped at twelve. And then\u2014 then the pigeons flew. Backwards."
  },
  {
   "n": 20,
@@ -197,7 +197,7 @@
   "dir": "",
   "text": "Backwards how?",
   "emo": "surprised",
-  "say": "Backwards how?"
+  "say": "Backwards... how?"
  },
  {
   "n": 21,
@@ -206,8 +206,8 @@
   "who": "cle",
   "dir": "flaps his arms in reverse; gives up",
   "text": "...Wrong.",
-  "emo": "sad",
-  "say": "...Wrong."
+  "emo": "tired",
+  "say": "Uh... wrong."
  },
  {
   "n": 22,
@@ -217,7 +217,7 @@
   "dir": "",
   "text": "Citizens. Do not be afraid. I have come to save you.",
   "emo": "cold",
-  "say": "Citizens. Do not be afraid. I have come to save you."
+  "say": "Citizens. Do not be afraid... I have come to save you."
  },
  {
   "n": 23,
@@ -227,7 +227,7 @@
   "dir": "",
   "text": "Sir, any gathering over twelve people needs a perm\u2014",
   "emo": "angry",
-  "say": "Sir, any gathering over twelve people needs a perm-"
+  "say": "Sir! Sir, any gathering over twelve people needs a perm\u2014"
  },
  {
   "n": 24,
@@ -236,8 +236,8 @@
   "who": "gua",
   "dir": "from the lamppost",
   "text": "...I'll come back to that.",
-  "emo": "sad",
-  "say": "...I'll come back to that."
+  "emo": "tired",
+  "say": "[sigh] ...I'll come back to that."
  },
  {
   "n": 25,
@@ -247,7 +247,7 @@
   "dir": "tilts his head",
   "text": "Interesting. An anomaly.",
   "emo": "cold",
-  "say": "Interesting. An anomaly."
+  "say": "Hm. Interesting... An anomaly."
  },
  {
   "n": 26,
@@ -257,7 +257,7 @@
   "dir": "a woman squeezes under his arm; a kid; the Keeper",
   "text": "Everybody out! Out! Sorry! Sorry! ...Not sorry.",
   "emo": "shout",
-  "say": "Everybody out! Out! Sorry! Sorry! ...Not sorry."
+  "say": "Everybody out! Out! Oh\u2014 sorry! Sorry! ...Not sorry."
  },
  {
   "n": 27,
@@ -266,8 +266,8 @@
   "who": "dot",
   "dir": "",
   "text": "Forty-one, forty-two. Brick, eight more!",
-  "emo": "excited",
-  "say": "Forty-one, forty-two. Brick, eight more!"
+  "emo": "determined",
+  "say": "Forty-one... forty-two. Brick! Eight more!"
  },
  {
   "n": 28,
@@ -276,8 +276,8 @@
   "who": "bri",
   "dir": "straining",
   "text": "I can do... eight more...",
-  "emo": "determined",
-  "say": "I can do... eight more..."
+  "emo": "sad",
+  "say": "[breath] I can do... [breath] eight more..."
  },
  {
   "n": 29,
@@ -287,7 +287,7 @@
   "dir": "",
   "text": "Sovereign whoever-you-are. You're under arrest.",
   "emo": "determined",
-  "say": "Sovereign whoever-you-are. You're under arrest."
+  "say": "Sovereign... whoever-you-are. You're under arrest."
  },
  {
   "n": 30,
@@ -307,7 +307,7 @@
   "dir": "beat",
   "text": "Unlicensed... universe entry.",
   "emo": "neutral",
-  "say": "Unlicensed... universe entry."
+  "say": "...Unlicensed. Universe entry."
  },
  {
   "n": 32,
@@ -316,8 +316,8 @@
   "who": "krl",
   "dir": "almost amused",
   "text": "You have a law for that?",
-  "emo": "cold",
-  "say": "You have a law for that?"
+  "emo": "amused",
+  "say": "Heh. You have a law for that?"
  },
  {
   "n": 33,
@@ -326,7 +326,7 @@
   "who": "ins",
   "dir": "",
   "text": "I'm writing it now.",
-  "emo": "happy",
+  "emo": "amused",
   "say": "I'm writing it now."
  },
  {
@@ -337,7 +337,7 @@
   "dir": "turning away",
   "text": "Rest, Inspector. I'll fix your world for you.",
   "emo": "cold",
-  "say": "Rest, Inspector. I'll fix your world for you."
+  "say": "Rest, Inspector... I'll fix your world for you."
  },
  {
   "n": 35,
@@ -347,7 +347,7 @@
   "dir": "",
   "text": "Only when there's no other way.",
   "emo": "tender",
-  "say": "Only when there's no other way."
+  "say": "Only when... there's no other way."
  },
  {
   "n": 36,
@@ -357,7 +357,7 @@
   "dir": "from the gate",
   "text": "...Since when can he do that?",
   "emo": "surprised",
-  "say": "...Since when can he do that?"
+  "say": "Whoa... Since when can he do that?"
  },
  {
   "n": 37,
@@ -366,8 +366,8 @@
   "who": "min",
   "dir": "from cover, to herself",
   "text": "He has to get hit first. Every time. He has to get hurt first.",
-  "emo": "scared",
-  "say": "He has to get hit first. Every time. He has to get hurt first."
+  "emo": "crying",
+  "say": "He has to get hit first. Every time... [breath] He has to get hurt first."
  },
  {
   "n": 38,
@@ -377,7 +377,7 @@
   "dir": "looks up",
   "text": "Adaptive response. Triggered by injury. You adapt to what wounds you.",
   "emo": "cold",
-  "say": "Adaptive response. Triggered by injury. You adapt to what wounds you."
+  "say": "Adaptive response... Triggered by injury. Hm. You adapt... to what wounds you."
  },
  {
   "n": 39,
@@ -387,7 +387,7 @@
   "dir": "",
   "text": "Then I will wound what you love.",
   "emo": "cold",
-  "say": "Then I will wound what you love."
+  "say": "Then I will wound... what you love."
  },
  {
   "n": 40,
@@ -397,7 +397,7 @@
   "dir": "",
   "text": "Stop! Stop! The town hall is yours. Just... stop.",
   "emo": "scared",
-  "say": "Stop! Stop! The town hall is yours. Just... stop."
+  "say": "Stop! Stop! [gasp] The town hall is yours! Just... stop."
  },
  {
   "n": 41,
@@ -407,7 +407,7 @@
   "dir": "to Fine",
   "text": "Wise. Bring me the watch by midnight, Inspector. Or I take your town one street at a time.",
   "emo": "cold",
-  "say": "Wise. Bring me the watch by midnight, Inspector. Or I take your town one street at a time."
+  "say": "Wise. [breath] Bring me the watch by midnight, Inspector... Or I take your town. One street at a time."
  },
  {
   "n": 42,
@@ -426,8 +426,8 @@
   "who": "ins",
   "dir": "",
   "text": "Since I was Pip's age.",
-  "emo": "quiet",
-  "say": "Since I was Pip's age."
+  "emo": "sad",
+  "say": "[sigh] Since I was Pip's age."
  },
  {
   "n": 44,
@@ -436,8 +436,8 @@
   "who": "min",
   "dir": "",
   "text": "Twenty-five years. Our whole marriage.",
-  "emo": "sad",
-  "say": "Twenty-five years. Our whole marriage."
+  "emo": "angry",
+  "say": "Twenty-five years. Our whole... marriage."
  },
  {
   "n": 45,
@@ -446,8 +446,8 @@
   "who": "ins",
   "dir": "",
   "text": "Telling you made you a target.",
-  "emo": "neutral",
-  "say": "Telling you made you a target."
+  "emo": "sad",
+  "say": "Telling you... made you a target."
  },
  {
   "n": 46,
@@ -457,7 +457,7 @@
   "dir": "",
   "text": "We were already a target. We're your family. That's what a target is.",
   "emo": "angry",
-  "say": "We were already a target. We're your family. That's what a target is."
+  "say": "We were already a target! We're your family... That's what a target is."
  },
  {
   "n": 47,
@@ -467,7 +467,7 @@
   "dir": "",
   "text": "Nobody plans on an empty stomach.",
   "emo": "happy",
-  "say": "Nobody plans on an empty stomach."
+  "say": "Ah. Nobody plans on an empty stomach."
  },
  {
   "n": 48,
@@ -477,7 +477,7 @@
   "dir": "",
   "text": "Sorry. It's very good soup.",
   "emo": "happy",
-  "say": "Sorry. It's very good soup."
+  "say": "Oh\u2014 sorry. It's very good soup."
  },
  {
   "n": 49,
@@ -487,7 +487,7 @@
   "dir": "holds it up: the white flicker on the gauntlet",
   "text": "Mina's photo. Every core swap takes two seconds. White light. For two seconds he has nothing.",
   "emo": "determined",
-  "say": "Mina's photo. Every core swap takes two seconds. White light. For two seconds he has nothing."
+  "say": "Mina's photo. Look. Every core swap takes two seconds. White light... For two seconds, he has nothing."
  },
  {
   "n": 50,
@@ -497,7 +497,7 @@
   "dir": "",
   "text": "And every attack he's never used is one you have to bleed for.",
   "emo": "sad",
-  "say": "And every attack he's never used is one you have to bleed for."
+  "say": "And every attack he's never used... is one you have to bleed for."
  },
  {
   "n": 51,
@@ -507,7 +507,7 @@
   "dir": "",
   "text": "So we don't let him choose. Brick keeps the Keepers busy. I ring the tower bell: the sound wave should scramble his visor so he can't scan you. Mina blinds him on my signal.",
   "emo": "determined",
-  "say": "So we don't let him choose. Brick keeps the Keepers busy. I ring the tower bell: the sound wave should scramble his visor so he can't scan you. Mina blinds him on my signal."
+  "say": "So we don't let him choose. Brick keeps the Keepers busy. I ring the tower bell... the sound should scramble his visor, so he can't scan you. And Mina blinds him. On my signal."
  },
  {
   "n": 52,
@@ -517,7 +517,7 @@
   "dir": "stands",
   "text": "No. I go alone.",
   "emo": "determined",
-  "say": "No. I go alone."
+  "say": "No. [breath] I go alone."
  },
  {
   "n": 53,
@@ -526,8 +526,8 @@
   "who": "pip",
   "dir": "from the doorway",
   "text": "Can I\u2014",
-  "emo": "quiet",
-  "say": "Can I-"
+  "emo": "excited",
+  "say": "Can I\u2014"
  },
  {
   "n": 54,
@@ -536,7 +536,7 @@
   "who": "ins",
   "dir": "",
   "text": "No.",
-  "emo": "determined",
+  "emo": "angry",
   "say": "No."
  },
  {
@@ -547,7 +547,7 @@
   "dir": "beat",
   "text": "That watch was never meant to make you strong, son. It was meant to keep you standing. Standing with someone.",
   "emo": "tender",
-  "say": "That watch was never meant to make you strong, son. It was meant to keep you standing. Standing with someone."
+  "say": "Hmm. That watch was never meant to make you strong, son... It was meant to keep you standing. [breath] Standing... with someone."
  },
  {
   "n": 56,
@@ -557,7 +557,7 @@
   "dir": "",
   "text": "You came alone. You people always do.",
   "emo": "cold",
-  "say": "You came alone. You people always do."
+  "say": "You came alone... You people always do."
  },
  {
   "n": 57,
@@ -566,8 +566,8 @@
   "who": "ins",
   "dir": "",
   "text": "It's over.",
-  "emo": "determined",
-  "say": "It's over."
+  "emo": "tired",
+  "say": "[breath] It's over."
  },
  {
   "n": 58,
@@ -576,8 +576,8 @@
   "who": "krl",
   "dir": "smiles",
   "text": "Look behind you.",
-  "emo": "happy",
-  "say": "Look behind you."
+  "emo": "amused",
+  "say": "Look... behind you."
  },
  {
   "n": 59,
@@ -586,8 +586,8 @@
   "who": "ins",
   "dir": "",
   "text": "Pip. Pip. Look at me.",
-  "emo": "scared",
-  "say": "Pip. Pip. Look at me."
+  "emo": "crying",
+  "say": "Pip. Pip... Look at me. Look at me."
  },
  {
   "n": 60,
@@ -597,7 +597,7 @@
   "dir": "small",
   "text": "Sorry. I wanted to help.",
   "emo": "crying",
-  "say": "Sorry. I wanted to help."
+  "say": "Sorry... [breath] I wanted to help."
  },
  {
   "n": 61,
@@ -616,8 +616,8 @@
   "who": "ins",
   "dir": "barely",
   "text": "I can't do this alone.",
-  "emo": "quiet",
-  "say": "I can't do this alone."
+  "emo": "crying",
+  "say": "[sigh] I can't... I can't do this alone."
  },
  {
   "n": 63,
@@ -636,7 +636,7 @@
   "who": "gra",
   "dir": "",
   "text": "Then don't.",
-  "emo": "quiet",
+  "emo": "tender",
   "say": "Then don't."
  },
  {
@@ -647,7 +647,7 @@
   "dir": "",
   "text": "Two seconds. Brick, make him need them.",
   "emo": "determined",
-  "say": "Two seconds. Brick, make him need them."
+  "say": "Two seconds. Brick... make him need them."
  },
  {
   "n": 66,
@@ -656,8 +656,8 @@
   "who": "bri",
   "dir": "cracks his knuckles; to a Keeper across the plaza",
   "text": "Sorry in advance.",
-  "emo": "determined",
-  "say": "Sorry in advance."
+  "emo": "amused",
+  "say": "Sorry... in advance."
  },
  {
   "n": 67,
@@ -667,7 +667,7 @@
   "dir": "lifts a third overhead",
   "text": "Sorry! Sorry! ...Not sorry.",
   "emo": "shout",
-  "say": "Sorry! Sorry! ...Not sorry."
+  "say": "Sorry! Sorry! [breath] ...Not sorry."
  },
  {
   "n": 68,
@@ -676,7 +676,7 @@
   "who": "gra",
   "dir": "",
   "text": "Mind the step.",
-  "emo": "tender",
+  "emo": "amused",
   "say": "Mind the step."
  },
  {
@@ -687,7 +687,7 @@
   "dir": "",
   "text": "One turn is all I need.",
   "emo": "determined",
-  "say": "One turn is all I need."
+  "say": "[breath] One turn... is all I need."
  },
  {
   "n": 70,
@@ -706,8 +706,8 @@
   "who": "krl",
   "dir": "quietly; beat",
   "text": "Thirty days. My world has thirty days. I conquered it to keep it alive. It wasn't enough.",
-  "emo": "sad",
-  "say": "Thirty days. My world has thirty days. I conquered it to keep it alive. It wasn't enough."
+  "emo": "tired",
+  "say": "Thirty days. [breath] My world has thirty days... I conquered it to keep it alive. [sigh] It wasn't enough."
  },
  {
   "n": 72,
@@ -716,8 +716,8 @@
   "who": "ins",
   "dir": "",
   "text": "Then stop fighting us. Let us help.",
-  "emo": "determined",
-  "say": "Then stop fighting us. Let us help."
+  "emo": "tender",
+  "say": "Then stop fighting us... Let us help."
  },
  {
   "n": 73,
@@ -727,7 +727,7 @@
   "dir": "stands, slowly",
   "text": "Help? You couldn't even protect one boy without falling into a fountain.",
   "emo": "angry",
-  "say": "Help? You couldn't even protect one boy without falling into a fountain."
+  "say": "Help? [breath] You couldn't even protect one boy... without falling into a fountain."
  },
  {
   "n": 74,
@@ -746,8 +746,8 @@
   "who": "gua",
   "dir": "still on the lamppost",
   "text": "Can someone get me down? It's been twelve hours.",
-  "emo": "sad",
-  "say": "Can someone get me down? It's been twelve hours."
+  "emo": "tired",
+  "say": "Uh... can someone get me down? It's been twelve hours."
  },
  {
   "n": 76,
@@ -756,7 +756,7 @@
   "who": "bri",
   "dir": "",
   "text": "Sorry.",
-  "emo": "sad",
+  "emo": "amused",
   "say": "Sorry."
  },
  {
@@ -776,8 +776,8 @@
   "who": "ins",
   "dir": "",
   "text": "Partners.",
-  "emo": "happy",
-  "say": "Partners."
+  "emo": "tender",
+  "say": "[breath] ...Partners."
  },
  {
   "n": 79,
@@ -787,7 +787,7 @@
   "dir": "quietly",
   "text": "How many people are in his world?",
   "emo": "quiet",
-  "say": "How many people are in his world?"
+  "say": "How many people... are in his world?"
  },
  {
   "n": 80,
@@ -796,7 +796,7 @@
   "who": "gra",
   "dir": "looking at the watch, not the sky",
   "text": "All of them.",
-  "emo": "quiet",
-  "say": "All of them."
+  "emo": "sad",
+  "say": "[sigh] ...All of them."
  }
 ]

@@ -1,79 +1,121 @@
-# Character voices with Piper TTS (offline, free; voice set en_US-libritts_r-medium, dataset LibriTTS-R, CC BY 4.0).
-# Not ElevenLabs. Each character has a fixed speaker, pace and pitch (the Voice Bible below) so voices stay identical across episodes.
-#   python3 vo.py say <char> <emotion> "<text>" out.wav     one line
-#   python3 vo.py prep lines.json out.json                  [{who,text,emo}] -> [{file,dur}] (cached in $FF_VO_CACHE)
-#   python3 vo.py reel out.wav                               audition reel: every character's signature line
-# Model: $PIPER_MODEL or ~/.cache/piper/en_US-libritts_r-medium.onnx
-#   (download: https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts_r/medium)
-import sys, os, json, wave, hashlib, subprocess, tempfile
-MODEL = os.environ.get('PIPER_MODEL', os.path.expanduser('~/.cache/piper/en_US-libritts_r-medium.onnx'))
-CACHE = os.environ.get('FF_VO_CACHE', os.path.expanduser('~/.cache/ff_vo'))
-# speaker: libritts_r speaker index; ls: pace (length_scale, >1 slower); st: pitch shift in semitones; fx: extra ffmpeg filter
+# Character voices with Kokoro TTS (offline, free, Apache-2.0 model; backend of the characteristic-voice skill).
+# Not ElevenLabs. Each character has a fixed voice blend, pace and pitch (the Voice Bible below) so voices stay identical across episodes.
+#   vo.py say <char> <emotion> "<text>" out.wav     one line
+#   vo.py prep lines.json out.json                  [{who,text,emo}] -> [{file,dur}] (cached in $FF_VO_CACHE)
+#   vo.py reel out.wav                              audition reel: every character's signature line
+# Performance marks inside the text (characteristic-voice skill: fillers + emotion; real breaths, never synthesized):
+#   [breath] [gasp] [sigh]   real CC0 breath recordings (assets/sfx/vo_*.wav)
+#   ...                      a held pause (longer when sad/tender, shorter when excited)
+#   —  (at a segment's end)  cut off mid-word: no pause, hard stop
+#   fillers are plain words: hmm, ah, oh, uh, heh, ha, whew (2-4 per line at most, at natural pauses)
+# Models: ~/.cache/kokoro/kokoro-v1.0.onnx + voices-v1.0.bin (github.com/thewh1teagle/kokoro-onnx releases model-files-v1.0)
+# Runs under the kokoro-tts tool's Python (uv tool install kokoro-tts); re-executes itself there if needed.
+import sys, os, json, re, hashlib, subprocess, tempfile
+KPY = os.environ.get('KOKORO_PY', os.path.expanduser('~/.local/share/uv/tools/kokoro-tts/bin/python'))
+try:
+    import numpy as np, soundfile as sf
+    from kokoro_onnx import Kokoro
+except ImportError:
+    if os.path.exists(KPY) and not os.environ.get('_VO_REEXEC'):
+        os.environ['_VO_REEXEC'] = '1'; os.execv(KPY, [KPY] + sys.argv)
+    raise
+KDIR = os.environ.get('KOKORO_DIR', os.path.expanduser('~/.cache/kokoro'))
+CACHE = os.environ.get('FF_VO_CACHE', os.path.expanduser('~/.cache/ff_vo2'))
+SFX = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'sfx')
+SR = 24000
+# voice: Kokoro voice or blend "a:60,b:40"; sp: speed (>1 faster); st: pitch shift in semitones; fx: extra ffmpeg filter
 BIBLE = {
- 'ins': dict(name='Inspector Fine', speaker=90,  ls=1.10, st=0,   fx=''),                    # calm dry baritone (106 Hz, dark)
- 'min': dict(name='Mina',           speaker=864, ls=0.95, st=0,   fx=''),                    # warm mezzo (211 Hz)
- 'pip': dict(name='Pip',            speaker=60,  ls=0.90, st=3,   fx=''),                    # synthetic kid: a 263 Hz adult voice raised 3 semitones
- 'gra': dict(name='Gramps Otto',    speaker=870, ls=1.22, st=-1,  fx='lowpass=f=6500,vibrato=f=5.5:d=0.06'),   # slow, aged tremor (lowpass AFTER vibrato blows up: keep it first)
- 'dot': dict(name='Dot',            speaker=894, ls=0.90, st=0,   fx=''),                    # even, clipped (202 Hz)
- 'bri': dict(name='Brick',          speaker=186, ls=1.12, st=-1,  fx=''),                    # deep, heavy (93 Hz)
- 'vil': dict(name='Sovereign Krell',speaker=36,  ls=1.06, st=-2,  fx='aecho=0.8:0.5:28|56:0.22|0.12,highpass=f=70,volume=9dB'),   # calm menace through a metal visor
- 'nar': dict(name='Narrator',       speaker=228, ls=1.00, st=0,   fx=''),                    # warm female narrator (227 Hz), apart from the family
- 'may': dict(name='Mayor',          speaker=822, ls=0.92, st=1,   fx=''),                    # NPC: flustered
+ 'ins': dict(name='Inspector Fine', voice='am_onyx:60,am_michael:40', sp=0.92, st=0,  fx=''),   # calm low baritone, dry
+ 'min': dict(name='Mina',           voice='af_heart',                 sp=1.00, st=0,  fx=''),   # warm, direct
+ 'pip': dict(name='Pip',            voice='am_puck:50,af_sky:50',     sp=1.06, st=4,  fx=''),   # synthetic kid: adult blend raised 4 st, not a child's recording
+ 'gra': dict(name='Gramps Otto',    voice='bm_daniel',                sp=0.93, st=-1, fx='lowpass=f=6500,vibrato=f=5:d=0.02'),  # aged, kind (lowpass BEFORE vibrato)
+ 'dot': dict(name='Dot',            voice='bf_emma',                  sp=1.06, st=0,  fx=''),   # even, clipped, precise
+ 'bri': dict(name='Brick',          voice='am_fenrir',                sp=0.92, st=-1, fx=''),   # deep, heavy, apologetic
+ 'vil': dict(name='Sovereign Krell',voice='bm_george:70,am_onyx:30',  sp=0.95, st=-2, fx='aecho=0.8:0.5:28|56:0.22|0.12,highpass=f=70,volume=6dB'),  # calm menace through a visor
+ 'nar': dict(name='Narrator',       voice='bf_isabella',              sp=0.96, st=0,  fx=''),   # warm storyteller, apart from the family
+ 'may': dict(name='Mayor',          voice='am_santa',                 sp=1.08, st=1,  fx=''),   # NPC: flustered
+ 'cle': dict(name='Clerk',          voice='am_echo',                  sp=1.04, st=1,  fx=''),   # NPC: rattled
+ 'gua': dict(name='Guard',          voice='am_eric',                  sp=1.00, st=-1, fx=''),   # NPC: by-the-book
+ 'che': dict(name='Chef',           voice='am_adam',                  sp=0.96, st=0,  fx=''),   # NPC: easy, warm
+ 'ygr': dict(name='Young Gramps',   voice='bm_lewis:50,bm_fable:50',  sp=0.92, st=0,  fx='lowpass=f=5000,aecho=0.8:0.6:60:0.15'),  # memory-soft
 }
-BIBLE.update(
- cle=dict(name='Clerk',        speaker=642, ls=0.95, st=1,  fx=''),                     # NPC: nasal, rattled (113 Hz, bright)
- gua=dict(name='Guard',        speaker=132, ls=1.00, st=0,  fx=''),                     # NPC: deep, by-the-book (94 Hz)
- che=dict(name='Chef',         speaker=474, ls=1.05, st=0,  fx=''),                     # NPC: easy, warm (119 Hz)
- ygr=dict(name='Young Gramps', speaker=870, ls=1.08, st=0,  fx='lowpass=f=5000,aecho=0.8:0.6:60:0.15'))   # same man 25 years younger, memory-soft
 BIBLE['krl'] = BIBLE['vil']
-# emotion -> pace multiplier, extra semitones, gain dB, piper noise_scale (expressiveness)
-EMO = {'neutral':(1,0,0,.667),'happy':(.94,.5,1,.75),'excited':(.88,1,2,.8),'sad':(1.15,-.5,-3,.55),'crying':(1.2,0,-3,.8),
-       'angry':(.95,0,2,.7),'cold':(1.1,-.5,-1,.5),'scared':(.9,1,-1,.8),'surprised':(.92,1,1,.75),'tender':(1.1,0,-4,.55),
-       'determined':(1.05,-.3,0,.6),'quiet':(1.08,0,-5,.6),'shout':(.92,.7,4,.75)}
-_V = None
-def voice():
-    global _V
-    if _V is None:
-        from piper import PiperVoice
-        _V = PiperVoice.load(MODEL)
-    return _V
+# emotion -> speed mult, semitones, gain dB, pause mult, tremble depth (0 none), breath before the line
+EMO = {'neutral':(1,0,0,1,0,''), 'happy':(1.05,.5,1,.9,0,''), 'excited':(1.04,1.2,2,.7,0,''), 'sad':(.92,-.6,-3,1.4,.02,'breath'),
+       'crying':(.9,.3,-2,1.5,.045,'breath'), 'angry':(1.04,.3,3,.7,0,''), 'cold':(.97,-.4,0,1.2,0,''), 'scared':(1.12,1,-1,.6,.03,'gasp'),
+       'surprised':(1.04,1,1,.8,0,'gasp'), 'tender':(.94,0,-3,1.3,0,''), 'determined':(.96,-.3,1,1.1,0,'breath'),
+       'quiet':(.92,-.2,-5,1.4,0,''), 'shout':(1.06,1,4,.6,0,'breath'), 'amused':(1.0,.4,0,1,0,''), 'tired':(.92,-.6,-3,1.4,0,'sigh')}
+_K = None
+def kok():
+    global _K
+    if _K is None: _K = Kokoro(os.path.join(KDIR, 'kokoro-v1.0.onnx'), os.path.join(KDIR, 'voices-v1.0.bin'))
+    return _K
+def style(v):
+    parts = [p.split(':') for p in v.split(',')]
+    if len(parts) == 1: return parts[0][0]
+    w = np.array([float(p[1]) for p in parts], np.float32); w /= w.sum()
+    return sum(wi * kok().get_voice_style(p[0]) for wi, p in zip(w, parts)).astype(np.float32)
+def breath(kind):
+    x, sr = sf.read(os.path.join(SFX, f'vo_{kind}.wav'))
+    return np.interp(np.arange(0, len(x), sr / SR), np.arange(len(x)), x)   # to 24 kHz
+def segments(text):
+    # -> list of ('say', text, cut) | ('pause',) | ('br', kind)
+    out = []
+    for tok in re.split(r'(\[(?:breath|gasp|sigh)\]|\.\.\.|…)', text):
+        tok = tok.strip()
+        if not tok: continue
+        if tok in ('...', '…'): out.append(('pause',))
+        elif tok.startswith('['): out.append(('br', tok[1:-1]))
+        else: out.append(('say', tok.rstrip('—-').strip() or tok, tok.endswith(('—', '-'))))
+    return out
 def say(who, emo, text, out):
-    from piper.config import SynthesisConfig
-    b = BIBLE[who]; m, st2, gain, ns = EMO.get(emo, EMO['neutral'])
-    raw = tempfile.mktemp(suffix='.wav')
-    with wave.open(raw, 'wb') as w:
-        voice().synthesize_wav(text, w, syn_config=SynthesisConfig(speaker_id=b['speaker'], length_scale=b['ls'] * m, noise_scale=ns))
-    st = b['st'] + st2; f = ['aformat=sample_fmts=fltp', 'volume=-6dB']  # float + headroom: raw piper peaks hit full scale
+    b = BIBLE[who]; m, st2, gain, pm, trem, pre = EMO.get(emo, EMO['neutral'])
+    sty = style(b['voice']); x = []
+    if pre and not text.lstrip().startswith('['): x += [breath(pre), np.zeros(int(.06 * SR))]
+    for s in segments(text):
+        if s[0] == 'pause': x.append(np.zeros(int(.26 * pm * SR)))
+        elif s[0] == 'br': x += [breath(s[1]), np.zeros(int(.05 * SR))]
+        else:
+            t = s[1] if s[1][-1] in '.!?,' or s[2] else s[1] + '.'
+            a, _ = kok().create(t, voice=sty, speed=max(.86, b['sp'] * m), lang='en-us')
+            nz = np.nonzero(np.abs(a) > .01 * np.abs(a).max())[0]   # trim Kokoro's own lead/tail air, keep 25 ms
+            a = a[max(0, nz[0] - 600):nz[-1] + 600]
+            if s[2] and len(a) > SR * .2:   # cut off: drop the tail and stop hard
+                a = a[:-int(.12 * SR)].copy(); a[-int(.015 * SR):] *= np.linspace(1, 0, int(.015 * SR))
+            if t.endswith('!'): a = a * 10 ** (1.5 / 20)
+            x += [a, np.zeros(int((.02 if s[2] else .09 * pm) * SR))]
+    y = np.concatenate([np.zeros(int(.08 * SR))] + x)   # lead pad; the first 50 ms is trimmed after the limiter (start-up click)
+    raw = tempfile.mktemp(suffix='.wav'); sf.write(raw, y, SR, subtype='FLOAT')
+    st = b['st'] + st2; f = ['aformat=sample_fmts=fltp', 'volume=-6dB']   # float + headroom
     if st: f.append(f'rubberband=pitch={2 ** (st / 12):.4f}')
     if b['fx']: f.append(b['fx'])
-    f += [f'volume={gain + 6}dB', 'alimiter=limit=0.7:level=0:attack=2:release=40', 'afade=t=in:d=0.01', 'areverse,afade=t=in:d=0.04,areverse']
+    if trem: f.append(f'vibrato=f=6.5:d={trem}')
+    f += [f'volume={gain + 6}dB', 'alimiter=limit=0.7:level=0:attack=2:release=40', 'atrim=start=0.05', 'asetpts=N/SR/TB', 'afade=t=in:d=0.01', 'areverse,afade=t=in:d=0.04,areverse']
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', raw, '-af', ','.join(f), '-ac', '1', '-ar', '48000', out], check=True)
     os.remove(raw)
-    with wave.open(out) as w: return w.getnframes() / w.getframerate()
+    return sf.info(out).duration
 def cached(who, emo, text):
     os.makedirs(CACHE, exist_ok=True)
-    key = hashlib.sha1(json.dumps([who, emo, text, BIBLE[who], EMO.get(emo)], sort_keys=True).encode()).hexdigest()[:16]
+    key = hashlib.sha1(json.dumps([who, emo, text, BIBLE[who], EMO.get(emo), 2], sort_keys=True).encode()).hexdigest()[:16]
     fn = os.path.join(CACHE, f'{who}_{key}.wav')
-    if os.path.exists(fn):
-        with wave.open(fn) as w: return fn, w.getnframes() / w.getframerate()
-    return fn, say(who, emo, text, fn)
-REEL = [('nar','neutral','Every family has a secret. This one fits in a pocket.'),
-        ('ins','quiet','One turn is all I need.'),
-        ('ins','determined','The job is to come home. Every day. That\'s the whole job.'),
-        ('min','neutral','We were already a target. We\'re your family. That\'s what a target is.'),
-        ('pip','excited','A case! A real case!'),
-        ('gra','tender','That watch was never meant to make you strong, son. It was meant to keep you standing.'),
-        ('dot','neutral','Two seconds. Brick, make him need them.'),
-        ('bri','shout','Everybody out! Out! Sorry!'),
-        ('vil','cold','Interesting. An anomaly.'),
-        ('vil','cold','Citizens. Do not be afraid. I have come to save you.'),
-        ('may','scared','Stop! Stop! The town hall is yours.')]
+    return (fn, sf.info(fn).duration) if os.path.exists(fn) else (fn, say(who, emo, text, fn))
+REEL = [('nar','neutral','Every family has a secret... This one fits in a pocket.'),
+        ('ins','quiet','[breath] One turn... is all I need.'),
+        ('ins','tender','Hey. Hey... The job is to come home. Every day. That\'s the whole job.'),
+        ('min','angry','We were already a target. We\'re your family... That\'s what a target is.'),
+        ('pip','excited','Oh! A case! A real case!'),
+        ('gra','tender','Hmm. That watch was never meant to make you strong, son... It was meant to keep you standing.'),
+        ('dot','determined','Two seconds. Brick... make him need them.'),
+        ('bri','shout','Everybody out! Out! Oh— sorry! Sorry!'),
+        ('krl','cold','Hm. Interesting... An anomaly.'),
+        ('krl','cold','Citizens. Do not be afraid... I have come to save you.'),
+        ('may','scared','Stop! Stop! The town hall is yours. Just... stop.')]
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'say': print(round(say(sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5]), 3))
     elif cmd == 'prep':
-        L = json.load(open(sys.argv[2])); out = []
-        for q in L:
+        out = []
+        for q in json.load(open(sys.argv[2])):
             fn, d = cached(q['who'], q.get('emo', 'neutral'), q['text']); out.append({'file': fn, 'dur': round(d, 3)})
         json.dump(out, open(sys.argv[3], 'w'))
     elif cmd == 'reel':

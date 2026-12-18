@@ -78,4 +78,7 @@ Not bundled (attribution-licensed or large): bell (CC BY 4.0), clash3 (CC BY 3.0
 - k_ping.wav: one beep of "Drucker_00.wav" by Noetech, CC0 1.0, https://freesound.org/people/Noetech/sounds/551186
 
 ## Voices
-- Piper TTS (rhasspy/piper, MIT), model en_US-libritts_r-medium trained on LibriTTS-R (CC BY 4.0, Koizumi et al. 2023). Credit: "Voices synthesized with Piper using the LibriTTS-R dataset (CC BY 4.0)."
+- Kokoro TTS (hexgrad/Kokoro-82M, Apache-2.0) via kokoro-onnx (MIT). Credit: "Voices: Kokoro TTS (Apache-2.0)."
+- (v1, retired) Piper TTS with LibriTTS-R (CC BY 4.0); credit it if any v1 voice is used.
+- vo_breath.wav, vo_gasp.wav: "Inhale_10115b" / "Inhale_10115a" by otherthings, CC0, https://freesound.org/people/otherthings/sounds/65621 and /65620
+- vo_sigh.wav: "Deep Inhale & Exhale 1" by EverydayEldritch.com, CC0, https://freesound.org/people/EverydayEldritch.com/sounds/615047
