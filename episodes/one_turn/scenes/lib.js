@@ -1,0 +1,32 @@
+// Scene helpers for "One Turn" Part 1: each scene file is a fight_cap demo on the episode clock.
+//   const L=require('./lib.js'); const sc=L.scene(3,{x:{ins:120,vil:400}}); const C=sc.C; ... ; module.exports=L.out(sc,{LOC:'kitchen'});
+// scene(n): window [T0, T0+DUR) from the Shot List; talk() puts a talking mouth on every dialogue line of the window
+// (start and length from part1_audio_cues.json and the voice files, so lip movement follows the mix).
+// Render: FF_PAGE=<page> node tools/fight_cap.js <outdir> scenes/scNN.js  (frames only; sound comes from the episode mix)
+const fs=require('fs'),path=require('path'),cp=require('child_process');
+const EP=path.resolve(__dirname,'..'),TOOLS=path.resolve(EP,'../../skills/fine-family-studio/tools');
+const {Choreo}=require(path.join(TOOLS,'fight_choreo.js'));
+const ID={Fine:'ins',Mina:'min',Pip:'pip',Gramps:'gra','Young Gramps':'ygr',Dot:'dot',Brick:'bri',Krell:'vil',Mayor:'may',Chef:'che',Clerk:'cle',Guard:'gua'};
+function windows(){  // scene -> [start, end] from the Shot List main table
+  const st={};let last=null;
+  for(const l of fs.readFileSync(path.join(EP,'part1_shotlist.md'),'utf8').split('\n')){const c=l.split('|').map(x=>x.trim());
+    if(c.length>12&&/^\d+:\d\d$/.test(c[3])){const [m,s]=c[3].split(':').map(Number),t=m*60+s;if(!(c[1] in st))st[c[1]]=[t,null];if(last&&last!==c[1]&&st[last][1]==null)st[last][1]=t;last=c[1];}}
+  return st;}
+const dur=f=>+cp.execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',f]).toString();
+function scene(n,opts){
+  const W=windows()[String(n)];if(!W)throw new Error('no scene '+n);const [T0,T1]=W,DUR=+(T1-T0).toFixed(2);
+  const C=Choreo(opts);
+  const lines=JSON.parse(fs.readFileSync(path.join(EP,'part1_audio_cues.json'))).cues.filter(c=>c.layer==='DLG'&&c.t>=T0&&c.t<T1&&!c.mute)
+    .map(c=>{const who=c.desc.split(':')[0];return {t:+(c.t-T0).toFixed(2),who,id:ID[who],text:c.desc.slice(who.length+2),d:+dur(path.join(EP,c.snd)).toFixed(2)};});
+  const talk=(skip=[])=>{lines.forEach(q=>{if(q.id&&!skip.includes(q.who))C.EV.push([+(q.t+.08).toFixed(2),'talk',1,q.id,0,+Math.max(.3,q.d-.15).toFixed(2)]);});return lines;};
+  return {n,C,T0,DUR,lines,talk,start:{ins:opts.x.ins,vil:opts.x.vil}};}
+function out(sc,extra={}){
+  const C=sc.C;Object.keys(C.S).forEach(id=>{if(!C.S[id].some(r=>r[0]<=0))C.S[id].push([0,'idle',sc.start[id]??C.X[id],id==='vil'?-1:1]);});   // no row at t=0 -> the character drifts
+  Object.keys(C.S).forEach(id=>C.S[id].sort((a,b)=>a[0]-b[0]));C.EV.sort((a,b)=>a[0]-b[0]);
+  const MOODS=['angry','confused','embarrassed','excited','happy','love','neutral','sad','scared','sick','sleepy','surprised'];   // the page's moods; anything else silently falls back
+  for(const id in C.MOOD)C.MOOD[id].forEach(r=>{if(!MOODS.includes(r[1]))throw new Error(`scene ${sc.n}: unknown mood ${r[1]} for ${id} at ${r[0]}`);});
+  const late=[].concat(...Object.values(C.S).map(L=>L.filter(r=>r[0]>sc.DUR)),C.EV.filter(e=>e[0]>sc.DUR));if(late.length)throw new Error(`scene ${sc.n}: rows after the scene end (${sc.DUR} s): `+JSON.stringify(late.slice(0,3)));
+  const o={TITLE:'',SUB:'',WINNER:'',NOFADE:1,VILSPEC:'krl',WATCH:1,SLOW:null,CAM:[[0,'wide']],MUSIC:[],AMBI:null,FRAMES:Math.round(sc.DUR*30)};
+  for(const k of Object.keys(C)){const v=C[k];if(/^[A-Z]+$/.test(k)&&typeof v!=='function'&&!['X','DIR'].includes(k)&&v!=null&&!(Array.isArray(v)&&!v.length)&&!(typeof v==='object'&&!Array.isArray(v)&&!Object.keys(v).length))o[k]=v;}   // only what the scene uses: empty defaults upset fight_cap
+  return Object.assign(o,{EV:C.EV,S:C.S,MOOD:C.MOOD,start:sc.start},extra);}   // EV, S, MOOD are always read
+module.exports={scene,out,ID};
