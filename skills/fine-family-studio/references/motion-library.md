@@ -280,3 +280,6 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 
 ## OPEN/SHUT door card (cycle 77)
 - `C.openSign(door 0..2, open0, [flip times])`, export `OPENSIGN:C.OPENSIGN`. Page `abOpenSign` draws a 19x7 card on the door glass (hidden while the door is open). On each flip the shopkeeper's dark shape fades in behind the glass, a hand turns the card (width squashes through edge-on, face swaps at half), then the card swings on its string and settles. Letters use `envTxt` (3x5 font). EV 'cardflip' = soft page + glass tap.
+
+## Car parks, driver gets out (cycle 78)
+- `C.parkCar(driver,t,x,dir,col)` (driver = an extra from C.add), export `PARK:C.PARK`. Page `abParked`: small sedan on the kerb lane (same baseline as the police car), eases in over 3 s with wheel spin slowing, brake lights glow while braking; front door opens (dark cabin + door slab), the driver fades in and climbs out ('carout' row, mirror of carin: small and raised -> full size on the kerb), steps clear, door shuts, indicators blink twice for the lock. EVs: door x2, carlock (chirp-chirp), carroll (soft tyre squeak). Returns the time the driver can walk off.

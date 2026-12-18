@@ -172,6 +172,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 75: hold the door open - C.holdDoor + 'holddoor' row (door kept open, arm on the leaf, guest nods, both go in)
 - cycle 76: handshake and hug - C.meet helper, spacing per greeting, hug arms wrap the back, grip/pat sounds
 - cycle 77: shopkeeper flips the OPEN/SHUT card - abOpenSign, C.openSign, cardflip sound
+- cycle 78: car parks, driver climbs out, door shuts, blinkers lock - abParked, carout row, C.parkCar
 ## Backlog batch 5 (added after cycle 70)
 - [x] idle variety: check watch, stretch, yawn, sneeze while waiting
 - [x] two people share an umbrella and walk together in the rain
@@ -179,7 +180,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] hold the door open for someone (polite nod)
 - [x] handshake and hug interactions
 - [x] shopkeeper flips the OPEN/CLOSED sign
-- [ ] car parks at the kerb, driver gets out, door shuts, lights blink locked
+- [x] car parks at the kerb, driver gets out, door shuts, lights blink locked
 - [ ] cloud shadows drifting over the street on sunny days
 - [ ] upstairs/shop window lights switch on one by one at dusk
 - [ ] busker playing guitar, passer-by drops a coin
