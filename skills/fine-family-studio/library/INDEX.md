@@ -82,6 +82,7 @@
 | Sky crack + light stairs | effect | built | one turn, sky, crack, stairs, portal | C.sky(x,y,t0,{w,h,dir,t1}): teal/white crack opens over 1.2 s behind the rooftops; 10 light steps 14x3 fold down one per .08 s in front; t1 reverses; C.descend(id,t0,t1) walks someone down the steps (hidden until t0) |
 | Sky scar | effect | built | sky, crack, scar, seal | sealed SKYCRACK leaves a pale scar line (SKYCRACK.steps=0 = crack without light stairs) |
 | Street pigeons | effect | built | birds, pigeons, street, ambient | peck, scatter from movement and vehicles, land again |
+| Viewfinder overlay | effect | built | viewfinder, camera, pov, overlay | window.VIEWFINDER=[[t0,t1]] corner brackets, centre cross, blinking REC dot |
 | Weather and effects set | effect | built | rain, storm, snow, fog, leaves, fireflies, campfire, smoke, birds, sun rays | Built-in toggles. Flash, shockwave and hit-stop are used in test-run sequences. |
 
 ## Environment
@@ -126,13 +127,18 @@
 | Name | Type | Status | Tags | Characteristics |
 |---|---|---|---|---|
 | Hand-to-hand prop pass | interaction | built | give, hand, watch | CH.REACH hand poses + window.GIVE [{k,from,to,t0,t1}] |
+| Held small props | interaction | built | hold, item, hand | window.HOLDS=[{who,k,t0,t1}] drawn at heldPos |
 
 ## Item
 
 | Name | Type | Status | Tags | Characteristics |
 |---|---|---|---|---|
+| Compass | item | built | compass, needle, held | regI compass 5x5; needle spins in abHolds |
 | Dropped scorched coat | item | built | coat, burnt, smoke, ground | window.GPROPS [{k:'coat',x,t}] heap with ember + smoke |
+| Magnifying glass | item | built | magnifier, detective, held | regI magnifier 5x8 |
 | Pocket watch (Fine) | item | built | one turn, watch, gold, click | gold e8c25a; in hand via pose hold:'watch' (move 'click', CLICK at k=.5) with chain to the vest; on the vest chain when window.WATCHON (demo WATCH:1); 4x insert shot via C.insert (rain, ticks, CLICK, second hand runs backwards) |
+| Slingshot | item | built | slingshot, pip, held | regI slingshot 5x6, drawn 1.5x; hold with window.HOLDS |
+| White napkin flag | item | built | flag, surrender, napkin, held | regI napkinflag 8x14 |
 
 ## Items
 
@@ -179,9 +185,14 @@
 | Crate | prop | built | wood, box, push, pull | 22x24 wooden crate for push and pull |
 | Door (closed/open) | prop | built | door, entrance, interior | 30x62 framed door; door and dooropen states |
 | Fire truck ground ladder | prop | built | ladder, climb, fire truck | taken off the truck roof, carried overhead, raised face-on against a wall, climbed |
+| Fruit cart | prop | built | fruit, cart, market, street | regI fruitcart 32x22 prop |
 | Handcuffs | prop | built | cuffs, arrest, police | drawn behind the back while the pose has cuffs>.5; cuff/cuffed/cuffwalk moves |
 | Ladder | prop | built | climb, wood | 12x96 ladder for climb |
 | Parcel | prop | built | box, carry, throw, pickup | 12x10 cardboard parcel for pick up and throw |
+| Salt and pepper shakers | prop | built | salt, pepper, table | regI saltshakers 8x7 floor/table prop |
+| School sign | prop | built | school, sign | regI schoolsign 28x24 prop, pixel-font SCHOOL |
+| Soup bowls | prop | built | bowl, soup | regI bowls 14x5 prop (two bowls) |
+| Soup pot | prop | built | soup, pot, kitchen | regI soupot 15x11 prop |
 | Street lamp | prop | built | lamp, street, night, light | cast-iron post, flickers on at night, light cone and pool |
 | Wheeled stretcher | prop | built | stretcher, gurney, rescue, medic | rolls on a keyed path, carries a lying character, loaded at the ambulance door |
 

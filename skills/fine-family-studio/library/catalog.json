@@ -2313,6 +2313,150 @@
    "traits": "window.STARS {x,y,w,h,t0,dur,n}: 1 light doubles like cells to n over dur, children drift off parents; SFX stars",
    "status": "built",
    "where": "assets/fine_family_pixel.html"
+  },
+  {
+   "id": "slingshot",
+   "name": "Slingshot",
+   "category": "item",
+   "tags": [
+    "slingshot",
+    "pip",
+    "held"
+   ],
+   "traits": "regI slingshot 5x6, drawn 1.5x; hold with window.HOLDS",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html"
+  },
+  {
+   "id": "magnifier",
+   "name": "Magnifying glass",
+   "category": "item",
+   "tags": [
+    "magnifier",
+    "detective",
+    "held"
+   ],
+   "traits": "regI magnifier 5x8",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html"
+  },
+  {
+   "id": "compass",
+   "name": "Compass",
+   "category": "item",
+   "tags": [
+    "compass",
+    "needle",
+    "held"
+   ],
+   "traits": "regI compass 5x5; needle spins in abHolds",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html"
+  },
+  {
+   "id": "napkin_flag",
+   "name": "White napkin flag",
+   "category": "item",
+   "tags": [
+    "flag",
+    "surrender",
+    "napkin",
+    "held"
+   ],
+   "traits": "regI napkinflag 8x14",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html"
+  },
+  {
+   "id": "salt_shakers",
+   "name": "Salt and pepper shakers",
+   "category": "prop",
+   "tags": [
+    "salt",
+    "pepper",
+    "table"
+   ],
+   "traits": "regI saltshakers 8x7 floor/table prop",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html"
+  },
+  {
+   "id": "soup_pot",
+   "name": "Soup pot",
+   "category": "prop",
+   "tags": [
+    "soup",
+    "pot",
+    "kitchen"
+   ],
+   "traits": "regI soupot 15x11 prop",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html"
+  },
+  {
+   "id": "bowls",
+   "name": "Soup bowls",
+   "category": "prop",
+   "tags": [
+    "bowl",
+    "soup"
+   ],
+   "traits": "regI bowls 14x5 prop (two bowls)",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html"
+  },
+  {
+   "id": "fruit_cart",
+   "name": "Fruit cart",
+   "category": "prop",
+   "tags": [
+    "fruit",
+    "cart",
+    "market",
+    "street"
+   ],
+   "traits": "regI fruitcart 32x22 prop",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html"
+  },
+  {
+   "id": "school_sign",
+   "name": "School sign",
+   "category": "prop",
+   "tags": [
+    "school",
+    "sign"
+   ],
+   "traits": "regI schoolsign 28x24 prop, pixel-font SCHOOL",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html"
+  },
+  {
+   "id": "viewfinder",
+   "name": "Viewfinder overlay",
+   "category": "effect",
+   "tags": [
+    "viewfinder",
+    "camera",
+    "pov",
+    "overlay"
+   ],
+   "traits": "window.VIEWFINDER=[[t0,t1]] corner brackets, centre cross, blinking REC dot",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html"
+  },
+  {
+   "id": "held_props",
+   "name": "Held small props",
+   "category": "interaction",
+   "tags": [
+    "hold",
+    "item",
+    "hand"
+   ],
+   "traits": "window.HOLDS=[{who,k,t0,t1}] drawn at heldPos",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html"
   }
  ]
 }

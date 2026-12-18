@@ -826,6 +826,18 @@ regI("hydrant",11,18,function(i){bx(i,2,5,7,12,[210,50,50]);bx(i,1,2,9,4,[230,70
 regI("bench",46,24,function(i){bx(i,0,0,46,4,WD);bx(i,0,4,46,4,[130,88,54]);bx(i,0,12,46,4,WD);bx(i,3,16,4,8,[50,52,60],{flat:1});bx(i,39,16,4,8,[50,52,60],{flat:1});bx(i,0,9,3,8,[50,52,60],{flat:1});bx(i,43,9,3,8,[50,52,60],{flat:1});},1);
 regI("vending",28,54,function(i){bx(i,0,0,28,54,[200,50,60]);fl(i,2,3,17,34,[40,50,70]);var cc=[[240,200,60],[80,170,230],[250,250,250],[90,200,110]];for(var r=0;r<4;r++)for(var c=0;c<3;c++)fl(i,3+c*5,5+r*8,4,6,cc[(r+c)%4]);fl(i,21,5,5,12,[60,60,70]);fl(i,22,21,3,3,[240,200,60]);fl(i,3,42,19,8,[20,20,28]);},1);
 regI("cart",30,28,function(i){bx(i,3,3,25,11,[196,202,212],{flat:1});for(var x=5;x<28;x+=3)fl(i,x,3,1,11,[110,116,130]);fl(i,3,8,25,1,[110,116,130]);fl(i,0,0,5,1,[150,156,170]);fl(i,0,0,1,8,[150,156,170]);fl(i,6,14,2,10,[150,156,170]);fl(i,23,14,2,10,[150,156,170]);bx(i,4,23,5,4,K0,{flat:1});bx(i,22,23,5,4,K0,{flat:1});},1);
+/* One Turn small props (scale 52 px person): held items slingshot, magnifier, compass (needle spins: abCompass), napkin flag; floor props salt shakers, soup pot, bowls, fruit cart, school sign */
+regI("slingshot",5,6,function(i){fl(i,2,3,1,3,WD);fl(i,0,0,1,3,WD);fl(i,4,0,1,3,WD);fl(i,1,2,3,1,WD);fl(i,1,0,3,1,[200,70,60]);});
+regI("magnifier",5,8,function(i){fl(i,0,0,5,1,[200,170,80]);fl(i,0,4,5,1,[200,170,80]);fl(i,0,1,1,3,[200,170,80]);fl(i,4,1,1,3,[200,170,80]);fl(i,1,1,3,3,[190,225,240]);fl(i,1,1,1,1,[255,255,255]);fl(i,2,5,1,3,[90,60,40]);});
+regI("compass",5,5,function(i){fl(i,1,0,3,5,[200,160,70]);fl(i,0,1,5,3,[200,160,70]);fl(i,1,1,3,3,[245,240,225]);});
+regI("napkinflag",8,14,function(i){fl(i,0,0,1,14,WD);fl(i,1,0,6,5,[250,250,248]);fl(i,2,5,4,1,[250,250,248]);fl(i,3,1,3,1,[225,225,222]);fl(i,1,4,2,1,[225,225,222]);});
+regI("saltshakers",8,7,function(i){fl(i,0,2,3,5,[240,240,236]);fl(i,0,0,3,2,[180,184,196]);fl(i,5,2,3,5,[70,60,56]);fl(i,5,0,3,2,[180,184,196]);},1);
+regI("soupot",15,11,function(i){bx(i,1,2,13,9,[120,124,136]);fl(i,0,3,1,2,K0);fl(i,14,3,1,2,K0);fl(i,2,1,11,1,[150,154,166]);fl(i,6,0,3,1,K0);fl(i,3,2,9,1,[210,120,60]);},1);
+regI("bowls",14,5,function(i){[0,8].forEach(function(x){fl(i,x,1,6,2,[236,232,222]);fl(i,x+1,3,4,1,[236,232,222]);fl(i,x+2,4,2,1,[200,196,186]);fl(i,x+1,1,4,1,[210,120,60]);});},1);
+regI("fruitcart",32,22,function(i){bx(i,2,7,28,8,WD);fl(i,2,10,28,1,[120,80,48]);[[4,4,[220,60,50]],[8,4,[240,150,40]],[12,3,[230,200,60]],[16,4,[120,180,60]],[20,4,[220,60,50]],[24,3,[240,150,40]],[6,2,[230,200,60]],[14,1,[220,60,50]],[22,2,[120,180,60]],[10,2,[240,150,40]],[18,2,[220,60,50]]].forEach(function(f){fl(i,f[0],f[1]+1,3,3,f[2]);fl(i,f[0],f[1]+1,1,1,[255,240,220]);});fl(i,0,6,2,1,WD);fl(i,0,6,1,8,WD);bx(i,5,15,7,7,K0,{flat:1});fl(i,7,17,3,3,[110,116,130]);bx(i,21,15,7,7,K0,{flat:1});fl(i,23,17,3,3,[110,116,130]);},1);
+regI("schoolsign",28,24,function(i){fl(i,4,10,2,14,GR);fl(i,22,10,2,14,GR);bx(i,0,0,28,11,[40,110,70]);fl(i,1,1,26,9,[48,128,82]);
+ var G={S:["111","100","111","001","111"],C:["111","100","100","100","111"],H:["101","101","111","101","101"],O:["111","101","101","101","111"],L:["100","100","100","100","111"]};
+ "SCHOOL".split("").forEach(function(ch,k){G[ch].forEach(function(row,y){for(var x=0;x<3;x++)if(row[x]==="1")fl(i,2+k*4+x,3+y,1,1,[245,245,235]);});});},1);
 regI("lockers",30,54,function(i){for(var k=0;k<3;k++){bx(i,k*10,0,10,54,[60,110,190]);for(var v=0;v<4;v++)fl(i,k*10+2,3+v*2,6,1,[30,60,110]);fl(i,k*10+7,27,2,5,[190,196,210]);fl(i,k*10+1,16,8,1,[40,80,150]);}},1);
 regI("cooler",14,36,function(i){bx(i,1,14,12,22,[230,232,240]);bx(i,3,0,8,15,[150,200,240]);fl(i,4,19,2,2,[60,130,230]);fl(i,8,19,2,2,[230,70,70]);fl(i,3,30,8,1,GR);},1);
 regI("piano",46,38,function(i){bx(i,0,2,46,36,[50,36,30]);bx(i,4,20,38,6,[246,246,246]);for(var x=6;x<40;x+=4)fl(i,x,20,2,4,K0);fl(i,6,6,34,10,[34,24,20]);fl(i,2,32,3,6,K0);fl(i,41,32,3,6,K0);},1);
@@ -1364,6 +1376,14 @@ function abStars(){var q=window.STARS;if(!q||T<q.t0)return;var n=q.n||300,D=(q.d
   var al=a*(.6+.4*tw)*(p[2]==null?1:.5+.5*p[2]),X=Math.round(x),Y=Math.round(y);abPx(X,Y,1,1,(wh?"rgba(255,255,255,":"rgba(170,255,240,")+al.toFixed(2)+")");if(i%3===0||i<8){abPx(X-1,Y,1,1,"rgba(90,230,215,"+(al*.45).toFixed(2)+")");abPx(X+1,Y,1,1,"rgba(90,230,215,"+(al*.45).toFixed(2)+")");abPx(X,Y-1,1,1,"rgba(90,230,215,"+(al*.45).toFixed(2)+")");abPx(X,Y+1,1,1,"rgba(90,230,215,"+(al*.45).toFixed(2)+")");}
   if(i===0||(i%37===0&&tw>.9))abPx(Math.round(x)-1,Math.round(y),3,1,"rgba(200,255,245,"+(a*.35).toFixed(2)+")");});}
 (function(){var r=abRainbow;abRainbow=function(){r();abSkyScar();abStars();};var f=abFront;abFront=function(){f();abGShatter();};})();
+/* compass needle spins (fast, then settles toward q.north) on any held or placed compass; viewfinder overlay window.VIEWFINDER=[[t0,t1]]: corner brackets, centre cross, REC dot */
+["magnifier","compass","napkinflag"].forEach(function(k){ISC[k]=1;});ISC.slingshot=1.5;   /* drawn 1:1, already at person scale */
+function abHolds(){(window.HOLDS||[]).forEach(function(q){if(T<q.t0||(q.t1!=null&&T>=q.t1))return;var e=entById(q.who);if(!e||e.hidden)return;var p=heldPos(e);drawItemAt({k:q.k},p[0],p[1],e.dir<0,1,0);
+ if(q.k==="compass"){var x=Math.round(p[0]),y=Math.round(p[1]),a=T*9+Math.sin(T*2.1)*2,dx=Math.round(Math.cos(a)),dy=Math.round(Math.sin(a));abPx(x+dx,y+dy,1,1,"#d23a2a");abPx(x-dx,y-dy,1,1,"#3a3a48");}});}   /* small held props (window.HOLDS=[{who,k,t0,t1}]) drawn at the hand; the compass needle spins */
+function abViewfinder(c){(window.VIEWFINDER||[]).forEach(function(v){if(T<v[0]||T>v[1])return;var W=c.canvas.width,H=c.canvas.height,m=Math.round(H*.08),L=Math.round(H*.12),t=Math.max(2,Math.round(H/135));c.save();c.fillStyle="rgba(255,255,255,.9)";
+ [[m,m,1,1],[W-m,m,-1,1],[m,H-m,1,-1],[W-m,H-m,-1,-1]].forEach(function(k){c.fillRect(k[2]>0?k[0]:k[0]-L,k[3]>0?k[1]:k[1]-t,L,t);c.fillRect(k[2]>0?k[0]:k[0]-t,k[3]>0?k[1]:k[1]-L,t,L);});
+ c.fillRect(W/2-L/3,H/2-t/2,L*2/3,t);c.fillRect(W/2-t/2,H/2-L/3,t,L*2/3);if(Math.floor(T*1.5)%2===0){c.fillStyle="#e03a2a";c.beginPath();c.arc(m+L*.55,m+L*.75,t*1.6,0,6.283);c.fill();}c.restore();});}
+(function(){var f=abFront;abFront=function(){f();abHolds();};var c=compose;compose=function(dt){c(dt);abViewfinder(mctx);};})();
 /* a small prop passed hand to hand (window.GIVE=[{k:'watch',from,to,t0,t1}]: in from's hand t0..t1, then in to's) */
 function abGive(){(window.GIVE||[]).forEach(function(q){if(T<q.t0)return;var e=entById(T<q.t1?q.from:q.to);if(!e||e.hidden)return;var h=heldPos(e),x=Math.round(h[0]),y=Math.round(h[1]);
  abPx(x-1,y-1,3,3,"#c9a040");abPx(x,y,1,1,"#fff6d0");abPx(x,y-2,1,1,"#e8c25a");if(Math.floor(T*4)%4===0)abPx(x+2,y-3,1,1,"#fffbe8");});}
