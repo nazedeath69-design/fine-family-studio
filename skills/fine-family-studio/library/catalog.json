@@ -2125,6 +2125,66 @@
    "traits": "window.HALL={x,w,dust:[[t,pillar]]}: sandstone facade, pediment with brass emblem, 4 columns, double door, two window rows, 3 walkable steps (STANDY); pillar hit = stone dust + chips + a lasting crack; sfx pillar",
    "status": "built",
    "where": "assets/fine_family_pixel.html abHall/abHallDust"
+  },
+  {
+   "id": "lightning_core",
+   "name": "Lightning core bolt",
+   "category": "effect",
+   "tags": [
+    "one turn",
+    "lightning",
+    "gauntlet",
+    "core",
+    "krell"
+   ],
+   "traits": "C.bolt(who,tgt,t0,dur,{adapt}) -> window.KBOLT: jagged yellow-white bolt from the gauntlet palm (re-forks 24x/s, flickers), body crackles on the target; adapt=splits around him into the ground; idle crackle on the gauntlet while the core is active; sfx kbolt (zap crackle + thunder tail)",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html abKBolt; fight_choreo o.bolt"
+  },
+  {
+   "id": "gravity_core",
+   "name": "Gravity core wave + lift",
+   "category": "effect",
+   "tags": [
+    "one turn",
+    "gravity",
+    "gauntlet",
+    "core",
+    "float",
+    "krell"
+   ],
+   "traits": "C.grav(who,tgt,t0,{adapt}) -> window.KGRAV: violet arcs travel 0.35 s then press the target down (ground rings, motes); C.lift(id,[[t,y]..],{by}) floats someone with a violet glow; idle: pebbles hover around Krell; sfx kgrav/kfloat",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html abKGrav/abKFloat/abCoreAura; fight_cap CH.LIFT"
+  },
+  {
+   "id": "fused_blast",
+   "name": "Fused fire+gravity beam",
+   "category": "effect",
+   "tags": [
+    "one turn",
+    "fused",
+    "beam",
+    "gauntlet",
+    "krell"
+   ],
+   "traits": "C.fused(who,tgt,t0,dur,{adapt}) -> window.KFUSED: 7 px beam of scrolling red/violet bands with a white core and impact flare; adapt=bends around him in two streams; sfx kfused",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html abKFused; fight_choreo o.fused"
+  },
+  {
+   "id": "gcast",
+   "name": "Gauntlet cast pose",
+   "category": "move",
+   "tags": [
+    "one turn",
+    "cast",
+    "pose",
+    "gauntlet"
+   ],
+   "traits": "MOVES.gcast d 1.2: wind-up, open-palm thrust at .3, held to .85; core helpers time it so the thrust lands on the effect and the palm holds through it",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html MOVES.gcast"
   }
  ]
 }

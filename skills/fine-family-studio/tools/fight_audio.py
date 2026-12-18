@@ -94,6 +94,10 @@ for e in ev['log']:
     elif kd=='wclick':put(S['w_click'],t,1.0);duck.append((t-.05,t+.4))   # pocket-watch CLICK: the real lid click alone, music drops out under it (a shimmer layer made it read as a record scratch)
     elif kd=='wtick':put(S['w_tick'],t,.4)            # second hand tick
     elif kd=='adapted':put(PW('pw_shieldhit'),t,.25,1.3,.6);put(S['w_tick'],t+.05,.35)   # an adapted hit breaks harmlessly
+    elif kd=='kbolt':h=e.get('h');L=float(h) if isinstance(h,(int,float)) else .6;put(S['zap'],t,.55 if e['g']>2 else .3);[put(S['zap'],t+x,.18,1.3+.2*(i%2),.12) for i,x in enumerate(np.arange(.12,L,.11))];(put(S['thunder'][:int(1.5*SR)],t+.05,.25,1.0) if e['g']>2 else None);duck.append((t,t+.12))   # lightning: crack + crackle (+ a thunder tail on a real hit)
+    elif kd=='kgrav':put(S['boom'],t+.3,.35 if e['g']>2 else .18,.55);put(PW('pw_hum'),t,.08,.5,.5);duck.append((t+.3,t+.5))   # gravity: low pressure thump
+    elif kd=='kfused':h=e.get('h');L=float(h) if isinstance(h,(int,float)) else 1.6;put(PW('pw_blast'),t,.5,.8);put(S['fire'][:int(L*SR)],t,.25,.9,L);put(PW('pw_hum'),t,.12,.45,L);duck.append((t,t+.25))   # fused beam: blast + fire roar + low hum
+    elif kd=='kfloat':put(PW('pw_hum'),t,.05,.7,1.2)   # gentle gravity lift
     elif kd=='gclang':put(S['clank'],t,.7 if e['g']>2 else .45,.7);put(S['b1'],t,.35,.8);duck.append((t,t+.1))   # iron gate hit / slammed shut: heavy low clank
     elif kd=='gcreak':c=S['creak'][int(1.25*SR):int(2.25*SR)].copy();n=int(.15*SR);c[:n]*=np.linspace(0,1,n);c[-n:]*=np.linspace(1,0,n);put(c,t,.4,.8)   # gate hinge creak (lower than the sign)
     elif kd=='fcrack':put(S['smash'],t,.35,1.3)   # stone basin cracks

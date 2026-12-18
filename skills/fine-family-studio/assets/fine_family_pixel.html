@@ -1282,6 +1282,46 @@ function abHallDust(){var q=window.HALL;if(!q||!q.dust)return;var G=hallGeo(),fl
  for(var j=0;j<6;j++){var vx=(abHash(j*5.3+d[0])-.5)*40,vy=10+abHash(j*2.1)*25,cx=px+vx*k,cy=py-vy*k+120*k*k;if(cy<GY)abPx(Math.round(cx),Math.round(cy),1,1,"#8a847c");}});}
 window.STANDY=function(x){var best=null,q=window.ROOF;if(q&&x>=q.x-2&&x<=q.x+(q.w||44)+2)best=GY-(q.h||34)-3;var H=window.HALL;if(H){var G=hallGeo();[[0,GY-3,G.w],[4,GY-6,G.w-8],[8,GY-9,G.w-16]].forEach(function(s){if(x>=G.x0+s[0]&&x<G.x0+s[0]+s[2])best=best==null?s[1]:Math.min(best,s[1]);});}return best;};
 (function(){var b=abBack;abBack=function(){abHall();abRoof();abGate();abFountainBack();b();};var f=abFront;abFront=function(){f();abFountainFront(true);abFountainSpray();abHallDust();};})();
+/* ===== One Turn cores: lightning bolt (window.KBOLT=[{who,tgt,t0,t1,adapt}]), gravity wave (window.KGRAV=[{who,tgt,t0,t1,adapt}]),
+   fused red-violet beam (window.KFUSED=[{who,tgt,t0,t1,adapt}]), gravity float glow (window.KFLOAT=[{who,t0,t1}]), idle core aura on the gauntlet ===== */
+var KC={fire:0xff5a2a,frost:0x9fe6ff,grav:0x9a5cff,bolt:0xffe14a};
+function entById(id){return ents.find(function(z){return z.id===id;});}
+function gauntPos(e){var p=heldPos(e);return [p[0],p[1]];}
+function zig(x0,y0,x1,y1,seed,n,amp){var P=[[x0,y0]];for(var i=1;i<n;i++){var k=i/n;P.push([x0+(x1-x0)*k+(abHash(seed+i*1.3)-.5)*amp*.5,y0+(y1-y0)*k+(abHash(seed*1.7+i)-.5)*amp]);}P.push([x1,y1]);return P;}
+function strokeP(P,c,w){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(Math.round(P[0][0])+.5,Math.round(P[0][1])+.5);for(var i=1;i<P.length;i++)ctx.lineTo(Math.round(P[i][0])+.5,Math.round(P[i][1])+.5);ctx.stroke();}
+function boltDraw(P){strokeP(P,"rgba(255,225,74,.35)",3);strokeP(P,"#ffe14a",1.4);strokeP(P,"#ffffff",.8);}
+function sides(e,E){var B=abBox(E),f=e.x<E.x?B.x0:B.x1,b=e.x<E.x?B.x1:B.x0;return {B:B,f:f,b:b,cy:B.top+(B.bot-B.top)*.38};}
+function abKBolt(){(window.KBOLT||[]).forEach(function(q,qi){if(T<q.t0||T>q.t1)return;var e=entById(q.who),E=entById(q.tgt);if(!e||!E||e.hidden||E.hidden||!e.img||!E.img)return;
+ var g=gauntPos(e),S2=sides(e,E),seed=Math.floor(T*24)+qi*97,k=T-q.t0;if(Math.floor(T*30)%4===3&&k>.15)return;   /* flicker: one frame in four drops out */
+ var n=Math.max(4,Math.round(Math.abs(S2.f-g[0])/9));
+ if(q.adapt){var F=[S2.f-(e.x<E.x?3:-3),S2.cy];boltDraw(zig(g[0],g[1],F[0],F[1],seed,n,10));
+  boltDraw(zig(F[0],F[1],S2.b+(e.x<E.x?6:-6),S2.B.top-3,seed+5,4,5));boltDraw(zig(F[0],F[1],S2.b+(e.x<E.x?6:-6),S2.B.bot,seed+9,4,5));   /* it splits and runs around him into the ground */
+  abPx(Math.round(S2.b+(e.x<E.x?5:-7)),S2.B.bot-1,3,2,"#ffffff");return;}
+ var tx=(S2.B.x0+S2.B.x1)/2;boltDraw(zig(g[0],g[1],tx,S2.cy,seed,n,12));if(abHash(seed*3.1)>.4)boltDraw(zig(g[0]+(tx-g[0])*.5,g[1]+(S2.cy-g[1])*.5,tx+(abHash(seed)-.5)*20,S2.B.bot,seed+3,3,6));
+ for(var i=0;i<3;i++){var cx=S2.B.x0+abHash(seed+i*7)*(S2.B.x1-S2.B.x0),cy=S2.B.top+abHash(seed+i*11)*(S2.B.bot-S2.B.top);strokeP(zig(cx,cy,cx+(abHash(seed+i)-.5)*10,cy+(abHash(seed+i*2)-.5)*10,seed+i*13,3,4),"#fff3a0",1);}});}
+function abKGrav(){(window.KGRAV||[]).forEach(function(q){if(T<q.t0||T>q.t1)return;var e=entById(q.who),E=entById(q.tgt);if(!e||!E||e.hidden||!e.img||!E.img)return;
+ var g=gauntPos(e),S2=sides(e,E),k=T-q.t0,trav=.35,d=e.x<E.x?1:-1,cx=(S2.B.x0+S2.B.x1)/2;
+ if(k<trav){var u=k/trav,x=g[0]+(S2.f-g[0])*u,y=g[1]+(S2.cy-g[1])*u;for(var r=0;r<3;r++){var rr=4+r*3+u*3,al=(.75-r*.2);ctx.strokeStyle="rgba(154,92,255,"+al.toFixed(2)+")";ctx.lineWidth=1;ctx.beginPath();ctx.arc(Math.round(x-d*r*3)+.5,Math.round(y)+.5,rr,d>0?-1.1:Math.PI-1.1,d>0?1.1:Math.PI+1.1);ctx.stroke();}
+  ctx.fillStyle="rgba(60,20,110,.25)";ctx.beginPath();ctx.arc(x,y,6+u*3,0,7);ctx.fill();return;}
+ var h=k-trav,al=Math.max(0,1-h/(q.t1-q.t0-trav));if(q.adapt){[0,1].forEach(function(s){ctx.strokeStyle="rgba(154,92,255,"+(.6*al).toFixed(2)+")";ctx.beginPath();ctx.arc(cx,S2.cy,14+h*30+s*5,0,7);ctx.stroke();});return;}   /* adapted: the wave rolls past him */
+ for(var r=0;r<3;r++){var rr=(h*40+r*6)%24;ctx.strokeStyle="rgba(154,92,255,"+(.7*al*(1-rr/24)).toFixed(2)+")";ctx.beginPath();ctx.ellipse(cx,S2.B.bot,4+rr,1+rr*.25,0,0,7);ctx.stroke();}
+ for(var i=0;i<6;i++){var px=S2.B.x0-6+abHash(i*4.7)*(S2.B.x1-S2.B.x0+12),py=S2.B.bot-1-((h*14+abHash(i*2.3)*6)%8);abPx(Math.round(px),Math.round(py),1,1,"rgba(200,180,255,"+al.toFixed(2)+")");}});}   /* pressed-down dust ring + motes */
+function abKFused(){(window.KFUSED||[]).forEach(function(q,qi){if(T<q.t0||T>q.t1)return;var e=entById(q.who),E=entById(q.tgt);if(!e||!E||e.hidden||!e.img||!E.img)return;
+ var g=gauntPos(e),S2=sides(e,E),k=T-q.t0,d=e.x<E.x?1:-1,ramp=Math.min(1,k/.15,(q.t1-T)/.15),hw=Math.max(1,Math.round(3.5*ramp)),end=q.adapt?S2.f-d*2:(S2.B.x0+S2.B.x1)/2,y0=g[1],y1=S2.cy;
+ var x0=Math.round(g[0]),x1=Math.round(end),n=Math.abs(x1-x0);
+ for(var i=0;i<=n;i++){var x=x0+d*i,y=Math.round(y0+(y1-y0)*i/Math.max(1,n)+Math.sin(i*.5-T*30)*.6*ramp),band=Math.floor((i-T*140*d*d+1000)/4)%2,c=band?"#ff5a2a":"#9a5cff";
+  abPx(x,y-hw-1,1,2*hw+3,"rgba("+(band?"255,90,42":"154,92,255")+",.25)");abPx(x,y-hw,1,2*hw+1,c);abPx(x,y,1,1,"#ffffff");if(hw>2)abPx(x,y-1,1,1,"#ffe0f0");}
+ var fx=x1,fy=Math.round(y1),fr=Math.round(4+Math.sin(T*40)*1.5)*ramp;ctx.fillStyle="rgba(255,255,255,.85)";ctx.beginPath();ctx.arc(fx,fy,fr,0,7);ctx.fill();
+ if(q.adapt)[-1,1].forEach(function(s){var L=Math.round(S2.B.x1-S2.B.x0+10);for(var i=0;i<L;i++){var x=fx+d*i,y=Math.round(fy+s*(Math.min(i,6)*1.6+Math.sin(i*.6-T*28)*.5)),band=Math.floor((i+T*140+1000)/3)%2;abPx(x,y-1,1,2,band?"#ff5a2a":"#9a5cff");}});   /* the beam bends around him in two streams */
+ else for(var j=0;j<5;j++){var a=abHash(j+Math.floor(T*20))*6.28;abPx(Math.round(fx+Math.cos(a)*6),Math.round(fy+Math.sin(a)*6),1,1,j%2?"#ff5a2a":"#9a5cff");}});}
+function abKFloat(){(window.KFLOAT||[]).forEach(function(q){if(T<q.t0||T>q.t1)return;var e=entById(q.who);if(!e||e.hidden||!e.img)return;var B=abBox(e),al=Math.min(1,(T-q.t0)/.4,(q.t1-T)/.4),cx=(B.x0+B.x1)/2;
+ for(var r=0;r<2;r++){ctx.strokeStyle="rgba(154,92,255,"+(.55*al).toFixed(2)+")";ctx.beginPath();ctx.ellipse(cx,B.bot+2+r*2,7+r*3+Math.sin(T*6+r)*1,1.5+r,0,0,7);ctx.stroke();}
+ for(var i=0;i<5;i++){var py=B.bot-((T*10+i*7)%(B.bot-B.top));abPx(Math.round(B.x0-2+abHash(i*3.9)*(B.x1-B.x0+4)),Math.round(py),1,1,"rgba(200,170,255,"+al.toFixed(2)+")");}});}
+function abCoreAura(){var k=window.KCORE,sw=window.KSWAP||0;if(sw>.3)return;ents.forEach(function(e){if(e.hidden||!e.img||!SPECS[e.id]||!hasX(SPECS[e.id],"gauntlet"))return;var g=gauntPos(e),seed=Math.floor(T*12);
+ if(k===KC.bolt&&abHash(seed*1.9)>.45)strokeP(zig(g[0]-3,g[1]-2,g[0]+(abHash(seed)-.5)*12,g[1]+(abHash(seed+1)-.5)*10,seed,3,4),"#fff3a0",1);
+ if(k===KC.grav){for(var i=0;i<5;i++){var ph=T*1.2+i*1.3,px=e.x+(abHash(i*5.1)-.5)*26,py=GY+e.y-2-((Math.sin(ph)+1)*5+abHash(i)*4);abPx(Math.round(px),Math.round(py),i%2?2:1,1,"#6e6a64");}   /* pebbles lift off the ground and hover */
+  ctx.fillStyle="rgba(154,92,255,.18)";ctx.beginPath();ctx.arc(g[0],g[1],4+Math.sin(T*5),0,7);ctx.fill();}});}
+(function(){var f=abFront;abFront=function(){f();abCoreAura();abKFloat();abKGrav();abKBolt();abKFused();};})();
 /* ===== One Turn: insert shot of the pocket watch at 4x (window.WINSERT=[{t0,t1,click,ticks:[[t,dir]],s0,rain}]) - a full-frame shot of Fine's hand ===== */
 var WIC=null;
 function abInsert(m){var q=(window.WINSERT||[]).find(function(z){return T>=z.t0&&T<z.t1;});if(!q)return;
@@ -1456,6 +1496,7 @@ hover:{v:"s",d:1.0,k:[[0,mvK({hop:40,fNt:[-2,-3],fFt:[3,-4],hN:[.5,.3],hF:[-.5,.
 flydash:{v:"s",d:1.0,k:[[0,mvK({hop:40,fNt:[-2,-3],fFt:[3,-4],hN:[.5,.3],hF:[-.5,.3],aura:.3})],[.2,mvK({rot:1.5708,hop:38,dx:-14,hN:[.25,-1.15],hF:[0,.9],aura:.5,trail:1,e:"out"})],[.85,mvK({rot:1.5708,hop:38,dx:66,hN:[.25,-1.15],hF:[0,.9],aura:.5,trail:1})],[1,mvK({hop:40,dx:90,fNt:[-2,-3],fFt:[3,-4],hN:[.5,.3],hF:[-.5,.3],aura:.3})]]},
 land:{v:"s",d:1.0,k:[[0,mvK({hop:40,fNt:[-2,-3],fFt:[3,-4],hN:[.5,.3],hF:[-.5,.3],aura:.3})],[.45,mvK({hop:6,sy:1.08,hN:[.6,-.8],hF:[-.5,-.6],aura:.4,trail:.6,quake:0,e:"in"})],[.5,mvK({bob:12,sy:.8,sx:1.12,ln:.35,fFt:[8,-1],hN:[.8,1],hF:[-.4,.2],aura:.4,quake:.02,brow:2})],[.78,mvK({bob:11,sy:.84,ln:.3,fFt:[8,-1],hN:[.8,1],hF:[-.4,.2],aura:.2,quake:.99,brow:2})],[.79,mvK({bob:11,sy:.84,ln:.3,fFt:[8,-1],hN:[.8,1],hF:[-.4,.2],quake:0,brow:2})],[1,mvK({})]]},
 laser:{v:"s",d:1.4,k:[[0,{}],[.25,mvK({ln:-.1,hN:[.35,-.95],hF:[.25,-.9],hdN:"open",hdF:"open",brow:2,mouth:4,glow:1})],[.35,mvK({ln:-.18,dx:-2,hN:[.35,-.95],hF:[.25,-.9],hdN:"open",hdF:"open",brow:2,mouth:4,glow:1,laser:1})],[.8,mvK({ln:-.15,dx:-3,hN:[.35,-.95],hF:[.25,-.9],hdN:"open",hdF:"open",brow:2,mouth:4,glow:1,laser:1})],[.88,mvK({ln:-.05,dx:-3,glow:.3,laser:0})],[1,mvK({dx:-3})]]},
+gcast:{v:"s",d:1.2,k:[[0,{}],[.15,mvK({ln:-.1,hN:[-.45,.15],hF:[-.4,.2],hdN:"fist",brow:2})],[.3,mvK({ln:.22,dx:2,hN:[1.1,-.3],hF:[-.3,.25],hdN:"open",brow:2,mouth:4,e:"out"})],[.85,mvK({ln:.22,dx:2,hN:[1.1,-.3],hF:[-.3,.25],hdN:"open",brow:2,mouth:4})],[1,mvK({dx:2})]]},   /* gauntlet cast: wind up, thrust the open palm at .3, hold to .85 (no orb/shot: core FX draw the power) */
 blast:{v:"s",d:1.3,k:[[0,{}],[.15,mvK({bob:4,ln:-.1,hN:[-.45,.15],hF:[-.5,.2],hdN:"open",hdF:"open",orb:.2,brow:2})],[.55,mvK({bob:5,ln:-.15,hN:[-.45,.15],hF:[-.5,.2],hdN:"open",hdF:"open",orb:1,glow:.5,brow:2,mouth:4})],[.62,mvK({ln:.3,dx:3,hN:[1.1,-.3],hF:[1.05,-.25],hdN:"open",hdF:"open",orb:1,shot:.01,brow:2,mouth:5,e:"out"})],[.8,mvK({ln:.25,dx:3,hN:[1.05,-.3],hF:[1,-.25],hdN:"open",hdF:"open",orb:1,shot:.5,brow:2})],[1,mvK({dx:3,orb:1,shot:1})]]},
 powerup:{v:"s",d:1.6,k:[[0,{}],[.2,mvK({bob:6,sy:.9,hN:[.3,.6],hF:[-.3,.6],brow:2,mouth:4,aura:.4,glow:.5})],[.6,mvK({bob:4,sy:1.04,sx:1.04,hN:[.35,.55],hF:[-.35,.55],brow:2,mouth:5,aura:1,glow:1})],[.85,mvK({hop:2,sy:1.08,hN:[.6,-1.1],hF:[-.4,-1.1],brow:2,mouth:5,aura:1,glow:1,quake:.02})],[.99,mvK({sy:1.02,hN:[.5,.2],hF:[-.4,.25],aura:.7,glow:.7,quake:.6})],[1,mvK({hN:[.5,.2],hF:[-.4,.25],aura:.6,glow:.6,quake:0})]]},
 teleport:{v:"s",d:.8,k:[[0,{}],[.2,mvK({tp:.5,sx:.6,sy:1.15})],[.42,mvK({tp:1,sx:.08,sy:1.4})],[.5,mvK({tp:1,sx:.08,sy:1.4})],[.51,mvK({tp:1,sx:.08,sy:1.4,dx:50})],[.62,mvK({tp:1,sx:.08,sy:1.4,dx:50})],[.82,mvK({tp:.5,sx:.8,sy:1.1,dx:50})],[1,mvK({tp:0,dx:50})]]},

@@ -225,6 +225,12 @@ function Choreo(start){
   o.scan=(who,tgt,t,{dur=3,jam=null}={})=>{o.VSCAN.push({who,tgt,t,dur,jam});EV.push([t,'scan',1,who,0]);EV.push([+(t+.6).toFixed(3),'ping',1,who,0]);if(jam)EV.push([jam[0],'jam',1,who,0,+(jam[1]-jam[0]).toFixed(2)]);return o;};
   o.proj=(who,t0,t1)=>{o.VPROJ.push({who,t0,t1});EV.push([t0,'proj',1,who,0,+(t1-t0).toFixed(2)]);return o;};
   o.cores=(L)=>{o.KCORES=L;L.slice(1).forEach(q=>EV.push([+(q[0]-1).toFixed(3),'kswap',1,'vil',0]));return o;};
+  o.KBOLT=[];o.KGRAV=[];o.KFUSED=[];o.KFLOAT=[];o.LIFT=[];
+  const cast=(who,t0,dur)=>{const L=Math.max(1.2,dur/.55+.15);o.move(who,+(t0-.3*L).toFixed(3),'gcast',1.2/L);};   // the thrust lands on t0, the palm holds through the effect
+  o.bolt=(who,tgt,t0,dur=.6,{adapt=false}={})=>{cast(who,t0,dur);o.KBOLT.push({who,tgt,t0,t1:+(t0+dur).toFixed(3),adapt});EV.push([t0,'kbolt',adapt?1:3,who,0,dur]);return +(t0+.05).toFixed(3);};   // lightning: returns the hit time
+  o.grav=(who,tgt,t0,{dur=1.2,adapt=false}={})=>{cast(who,t0,.5);o.KGRAV.push({who,tgt,t0,t1:+(t0+dur).toFixed(3),adapt});EV.push([t0,'kgrav',adapt?1:3,who,0]);return +(t0+.35).toFixed(3);};    // gravity wave: returns the arrival time
+  o.fused=(who,tgt,t0,dur=1.6,{adapt=false}={})=>{cast(who,t0,dur);o.KFUSED.push({who,tgt,t0,t1:+(t0+dur).toFixed(3),adapt});EV.push([t0,'kfused',adapt?1:3,who,0,dur]);return +(t0+.12).toFixed(3);};
+  o.lift=(id,keys,{bob=true,glow=true,by=null}={})=>{if(by)cast(by,keys[0][0],keys[keys.length-1][0]-keys[0][0]);o.LIFT.push({who:id,keys,bob});if(glow)o.KFLOAT.push({who:id,t0:keys[0][0],t1:keys[keys.length-1][0]+1.5});EV.push([keys[0][0],'kfloat',1,id,0]);return o;};
   o.bell=(t,x,y)=>{o.BELLRING.push({x,y,t});EV.push([t,'bell',3,'ins',0]);return o;};
   o.flash=(id,t)=>{o.move(id,t,'snap',1);const tf=+(t+.5*1.2).toFixed(3);o.FLASHES.push(tf);EV.push([tf,'flash',2,id,0]);return tf;};
   o.KBEAM=[];o.SCRAP=[];o.SKYCRACK=null;o.STAIRWALK=[];o.SHOW={};o.HIDE={};

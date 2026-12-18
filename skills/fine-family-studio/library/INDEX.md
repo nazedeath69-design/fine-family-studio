@@ -65,10 +65,13 @@
 | Camera flash strobe + snap move | effect | built | one turn, mina, camera, flash | C.flash(id,t): move 'snap' raises a small camera to the eye (hold:'cam'), full-screen white .25/.16/.08 over 3 frames, real shutter click |
 | Cheering crowd | effect | built | crowd, cheer, clap, celebration | any NPCs alternating cheer/clap, staggered, crowd sound |
 | Confetti burst | effect | built | confetti, celebration, party | arcs, flutters, settles, fades |
+| Fused fire+gravity beam | effect | built | one turn, fused, beam, gauntlet, krell | C.fused(who,tgt,t0,dur,{adapt}) -> window.KFUSED: 7 px beam of scrolling red/violet bands with a white core and impact flare; adapt=bends around him in two streams; sfx kfused |
 | Gauntlet core timeline | effect | built | one turn, gauntlet, core, swap, frost, lightning | C.cores([[t,0xhex],...]): 2 s white glow (bracer whitens + halo) centred on each swap, then the new core colour drives aura/blasts; crystalline hum |
 | Gold adaptation ring | effect | built | one turn, adapt, ring, click | ffd75e 2 px ring, radius 8->40 px over .35 s, tick mark circles once (backwards if back), fades .3 s, gold outline on the wearer 1 s; small ring when an adapted hit breaks (blast/laser res:'adapt') |
+| Gravity core wave + lift | effect | built | one turn, gravity, gauntlet, core, float, krell | C.grav(who,tgt,t0,{adapt}) -> window.KGRAV: violet arcs travel 0.35 s then press the target down (ground rings, motes); C.lift(id,[[t,y]..],{by}) floats someone with a violet glow; idle: pebbles hover around Krell; sfx kgrav/kfloat |
 | Krell visor projection | effect | built | one turn, krell, projection, dying world | C.proj(who,t0,t1): 70x40 flickering teal panel in front of him: their sky with a crack, a tiny city whose windows go out, scanlines |
 | Krell visor scan + HUD | effect | built | one turn, krell, visor, scan, hud | C.scan(who,tgt,t,{dur,jam}): 1 px teal scan line sweeps the target over .6 s with a faint wedge from the visor, reticle brackets, 40x24 HUD typed in an invented alphabet + bar graph; static noise + broken beeps while jammed; real device ping |
+| Lightning core bolt | effect | built | one turn, lightning, gauntlet, core, krell | C.bolt(who,tgt,t0,dur,{adapt}) -> window.KBOLT: jagged yellow-white bolt from the gauntlet palm (re-forks 24x/s, flickers), body crackles on the target; adapt=splits around him into the ground; idle crackle on the gauntlet while the core is active; sfx kbolt (zap crackle + thunder tail) |
 | Mood tints | effect/mood | built | neutral, happy, sad, angry, scared, embarrassed, sleepy, love, sick, surprised, confused, excited | Body tint per mood. |
 | Sky crack + light stairs | effect | built | one turn, sky, crack, stairs, portal | C.sky(x,y,t0,{w,h,dir,t1}): teal/white crack opens over 1.2 s behind the rooftops; 10 light steps 14x3 fold down one per .08 s in front; t1 reverses; C.descend(id,t0,t1) walks someone down the steps (hidden until t0) |
 | Street pigeons | effect | built | birds, pigeons, street, ambient | peck, scatter from movement and vehicles, land again |
@@ -148,6 +151,12 @@
 | toaster | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
 | trophy | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
 | wrench | items/daily | built | item, held, american | Carried and used by the cast (default use: hold and look). |
+
+## Move
+
+| Name | Type | Status | Tags | Characteristics |
+|---|---|---|---|---|
+| Gauntlet cast pose | move | built | one turn, cast, pose, gauntlet | MOVES.gcast d 1.2: wind-up, open-palm thrust at .3, held to .85; core helpers time it so the thrust lands on the effect and the palm holds through it |
 
 ## Prop
 
