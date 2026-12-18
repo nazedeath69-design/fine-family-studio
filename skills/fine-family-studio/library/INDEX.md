@@ -21,6 +21,7 @@
 | Gramps Otto | character/main | built | family, elder, ectomorph | Thin, slightly short (th .35, s .95). White hair and mustache, flat cap. Wise, gravelly. |
 | Guard | character/npc | built | security, mesomorph | Tall, V-taper (vt .6, s 1.07). |
 | Inspector Fine | character/main | built | hero, mesomorph, sleeper-build, detective | Black bowler hat, red bow tie, monocle. Hidden lean muscular build under clothes, tall (s 1.05). Calm, precise, quietly strong. |
+| Keepers (kp1-kp4) | character | built | one turn, keeper, robot, brass, krell | 1.15x biped brass robots: face plate, teal lantern eye, mouth grille, black elbow joints, lantern-finial helm; 30 px/s stiff march; lantern beam cone C.beam (teal .25, sweeps); C.scrap falls apart into brass pieces + the lantern rolls (clank) |
 | Mayor | character/npc | built | authority, endomorph | Largest build (fat 1, mus .25, s .97). |
 | Mina | character/main | built | family, ectomorph | Slim, slightly short (th .12, s .94). Sharp, quick, protective of Pip. |
 | Paramedics | character | built | npc, medic, ambulance | med and me2, green jackets |
@@ -60,6 +61,7 @@
 | Confetti burst | effect | built | confetti, celebration, party | arcs, flutters, settles, fades |
 | Gold adaptation ring | effect | built | one turn, adapt, ring, click | ffd75e 2 px ring, radius 8->40 px over .35 s, tick mark circles once (backwards if back), fades .3 s, gold outline on the wearer 1 s; small ring when an adapted hit breaks (blast/laser res:'adapt') |
 | Mood tints | effect/mood | built | neutral, happy, sad, angry, scared, embarrassed, sleepy, love, sick, surprised, confused, excited | Body tint per mood. |
+| Sky crack + light stairs | effect | built | one turn, sky, crack, stairs, portal | C.sky(x,y,t0,{w,h,dir,t1}): teal/white crack opens over 1.2 s behind the rooftops; 10 light steps 14x3 fold down one per .08 s in front; t1 reverses; C.descend(id,t0,t1) walks someone down the steps (hidden until t0) |
 | Street pigeons | effect | built | birds, pigeons, street, ambient | peck, scatter from movement and vehicles, land again |
 | Weather and effects set | effect | built | rain, storm, snow, fog, leaves, fireflies, campfire, smoke, birds, sun rays | Built-in toggles. Flash, shockwave and hit-stop are used in test-run sequences. |
 

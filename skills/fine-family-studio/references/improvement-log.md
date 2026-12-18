@@ -223,3 +223,8 @@ Sourcing real music and power SFX: Openverse anonymous search quota exhausted (1
 Power-sound layering reference: `references/power-sound-design.md`.
 
 - Regression fixes after the pass: holdDoor, meet, cross and tip measured walk time after `o.go` had already moved the walker (distance 0), so walkers dashed 40-75 px in half a second; now timed before the move at WS() speed. The door holder walks into the doorway before `enter` (was a 16 px snap). motion_check exempts car/truck door exits ('door' event) and carried bodies ('carried' event from C.carry). Grapple's visual change is the contact solver re-fitting to the new hand shapes.
+
+## One Turn Phase 2 assets (Krell, watch, Keepers, sky)
+- New: Sovereign Krell (SPECS.krl, crown-helm, armour, Dominion Gauntlet), pocket watch (hand, vest chain, 4x insert), gold adaptation ring, adapted hits, Keepers (kp1-4) with lantern beams and scrap, sky crack + light stairs with a stair walk.
+- Fixes found in look tests: gauntlet at the chin read as a pipe (now a forearm bracer); the watch hid under the sleeve (drawn after it); a shimmer layer made the CLICK sound like a record scratch (removed, music drops out under the click); stairs drawn behind the walker made him float (stairs now in front); Keeper punches must not use 'hit' events (the contact solver and camera punch-in assume ins vs vil) - use 'kphit'; a sped-up hum gave true-peak overs.
+- motion_check: 'appear' events exempt pop-in and the first 6 frames of the fade-in.

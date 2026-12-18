@@ -350,6 +350,10 @@ function drawChar(S,P){
   if(hasX(S,"glasses")){var gc=hexc(S.shirt===0x3fa66b?0xffffff:0x2a2a33);eyes.forEach(function(e){var gx=Math.round(e.x-1),gy=Math.round(e.y-1),gw=e.w+2,gh=e.h+2;drect(img,gx,gy,gw,1,gc);drect(img,gx,gy+gh-1,gw,1,gc);drect(img,gx,gy,1,gh,gc);drect(img,gx+gw-1,gy,1,gh,gc);});if(F)drect(img,Math.round(C[0]-1),Math.round(eyes[0].y+1),2,1,gc);}
   if(hasX(S,"monocle")&&eyes.length){var e2=eyes[eyes.length-1],mx2=Math.round(e2.x-1),my2=Math.round(e2.y-1),gold=[224,176,48];drect(img,mx2,my2,e2.w+2,1,gold);drect(img,mx2,my2+e2.h+1,e2.w+2,1,gold);drect(img,mx2,my2,1,e2.h+2,gold);drect(img,mx2+e2.w+1,my2,1,e2.h+2,gold);for(var q=0;q<5;q++)dpx(img,mx2+e2.w+2,my2+e2.h+2+q,gold);}
   if(hasX(S,"shades")){eyes.forEach(function(e){drect(img,Math.round(e.x-1),Math.round(e.y),e.w+2,e.h,[20,20,28]);dpx(img,e.x+1,e.y+1,[120,140,170]);});if(eyes.length>1)drect(img,Math.round(eyes[0].x+eyes[0].w+1),Math.round(eyes[0].y+1),Math.max(1,Math.round(eyes[1].x-eyes[0].x-eyes[0].w-1)),1,[20,20,28]);}}
+ if(hasX(S,"robot")){part(img,hexc(0xb8892f),function(M){var c=HP([0,3]);mEll(M,c[0],c[1],10.5*UU,9.5*UU);},{hi:1,sh:1});
+  if(!B){var le=HP([F?0:SD?6:4,2]);part(img,[20,22,28],function(M){mEll(M,le[0],le[1],3.4*UU,3*UU);},{flat:1});part(img,[63,224,208],function(M){mEll(M,le[0],le[1],2.2*UU,2*UU);},{flat:1,noln:1});dpx(img,Math.round(le[0]-UU),Math.round(le[1]-UU),[220,255,250]);
+   var g1=HP([F?-5:-2,8.5]),g2=HP([F?5:8,8.5]);part(img,[20,22,28],function(M){mCap(M,g1[0],g1[1],g2[0],g2[1],.5,.5);},{flat:1,noln:1});[-7,7].forEach(function(rx){if(SD&&rx<0)return;var rv=HP([rx,-1]);dpx(img,Math.round(rv[0]),Math.round(rv[1]),[232,200,110]);});}
+  [armN,armF].forEach(function(ar){part(img,[20,22,28],function(M){mEll(M,ar.ex,ar.ey,1.4,1.4);},{flat:1});});}   /* Keeper: brass face plate, teal lantern eye, mouth grille, black elbow joints */
  // ----- hats -----
  HLX=-cs*.5;HLY=Math.max(-1.6,Math.min(1.6,(P.cy||0)*.9));
  var ht=P.nohat?null:S.hat,hatC=hexc(S.hatc||0x888888);
@@ -365,6 +369,7 @@ function drawChar(S,P){
  else if(ht==="hardhat"){poly(hatC,[[-11,-5],[-11,-11],[-6,-16],[6,-16],[11,-11],[11.5,-5]]);poly(hatC,[[-13,-6],[16,-6],[16,-3.5],[-13,-3.5]]);poly(lit(hatC,.3),[[-1.5,-16.5],[1.5,-16.5],[1.5,-11],[-1.5,-11]],{flat:1,noln:1});}
  else if(ht==="tophat"){poly(hatC,[[-7.5,-6],[-8,-24],[7.5,-24],[7.5,-6]]);ell(hatC,0,-6,12.5,2.4);poly(hexc(0xbfc4d4),[[-7.8,-10.5],[7.8,-10.5],[7.8,-8],[-7.8,-8]],{flat:1,noln:1});}
  else if(ht==="crownhelm"){poly(hatC,[[-11,-3],[-11.5,-12],[-6,-16.5],[6,-16.5],[11.5,-12],[11,-3]]);[[-8,-6,-3],[-3,0,3],[3,6,8]].forEach(function(p,k){poly(k===1?lit(hatC,.12):hatC,[[p[0],-15.5],[p[1],k===1?-25:-22],[p[2],-15.5]]);});if(!B){poly(hexc(0x3fe0d0),[[-10.5,-7],[11.5,-7],[11.5,-4.2],[-10.5,-4.2]],{flat:1,noln:1});poly(hexc(0xc8fff6),[[-9,-6.6],[-3,-6.6],[-3,-6],[-9,-6]],{flat:1,noln:1});}}   /* Sovereign Krell crown-helm: 3 brass points, teal visor band */
+ else if(ht==="lanternhelm"){poly(hatC,[[-11,-3],[-11,-10],[-6,-15],[6,-15],[11,-10],[11,-3]]);poly(drk(hatC,.35),[[-11.5,-5.5],[11.5,-5.5],[11.5,-3],[-11.5,-3]],{flat:1,noln:1});poly(drk(hatC,.2),[[-1.5,-15],[1.5,-15],[1.5,-19],[-1.5,-19]]);ell(hexc(0x3fe0d0),0,-20,1.6,1.6,{flat:1});}   /* Keeper helm: dome, rivet band, lantern finial */
  else if(ht==="toque"){ell(hatC,0,-17,10.5,7.5);poly(hatC,[[-8,-12],[8,-12],[9,-5],[-9,-5]]);}
  else if(ht==="sunhat"){poly(hatC,[[-10,-6],[-9,-12],[0,-15],[9,-12],[10,-6]]);ell(hatC,0,-6.5,20,3.6);part(img,hexc(0x3fa66b),function(M){var a=HP([-9.5,-9.5]);mRect(M,a[0],a[1],19*UU,2*UU);},{flat:1,noln:1});}
  else if(ht==="visor"){part(img,hatC,function(M){mPoly(M,HPs([[-11,-4],[12,-4],[15,-1],[-11,-1]]));},{hi:1,sh:1});part(img,hatC,function(M){mRect(M,C[0]-11*UU,C[1]-5*UU,23*UU,1.5*UU);},{flat:1});}
@@ -1174,6 +1179,30 @@ function abRings(){(window.RINGS||[]).forEach(function(q){var k=T-q.t,R=q.small?
 function abRingGlow(){(window.RINGS||[]).forEach(function(q){var k=T-q.t;if(k<0||k>1.3||q.small)return;var c=ringC(q);if(!c)return;var e=c[2],img=e.img,al=.55*Math.min(1,k/.1)*(k<.3?1:Math.max(0,1-(k-.3)/1));if(al<=0)return;
  var tc=abTint(img,"rgb("+GOLD+")");ctx.save();ctx.translate(Math.round(e.x),GY+Math.round(e.y));if(e.dir<0)ctx.scale(-1,1);ctx.globalAlpha=al;[[-1,0],[1,0],[0,-1],[0,1]].forEach(function(o){ctx.drawImage(tc,-img.ox+o[0],-img.oy+o[1]);});ctx.restore();});}
 (function(){var f=abFront;abFront=function(){f();abRings();};var b=abBack;abBack=function(){abRingGlow();b();};})();
+/* ===== One Turn: Keeper lantern beams (window.KBEAM=[{who,t0,t1,len,sweep}]) and Keepers falling apart (window.SCRAP=[{who,t}]) ===== */
+function abKBeam(){(window.KBEAM||[]).forEach(function(q){if(T<q.t0||T>q.t1)return;var e=ents.find(function(z){return z.id===q.who;});if(!e||e.hidden||!e.img)return;var h=abHead(e),d=e.dir,ex=h[0]+d*4,ey=h[1]+2,L=q.len||80,
+  on=Math.min(1,(T-q.t0)/.25,(q.t1-T)/.25),a=.35+(q.sweep||0)*Math.sin((T-q.t0)*1.6),tx=ex+d*L*Math.cos(a),ty=ey+L*Math.sin(a),sp=L*.22;
+ ctx.save();ctx.globalAlpha=on;ctx.fillStyle="rgba(63,224,208,.25)";ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(tx-Math.sin(a)*sp*d,ty+Math.cos(a)*sp*.5);ctx.lineTo(tx+Math.sin(a)*sp*d,ty-Math.cos(a)*sp*.5);ctx.closePath();ctx.fill();
+ if(ty>=GY-6){ctx.fillStyle="rgba(63,224,208,.22)";ctx.beginPath();ctx.ellipse(Math.round(ex+d*(GY-ey)/Math.tan(Math.max(.2,a))),GY+1,10,2.5,0,0,6.2832);ctx.fill();}ctx.restore();});}
+function abScrap(){(window.SCRAP||[]).forEach(function(q,qi){if(T<q.t)return;var e=ents.find(function(z){return z.id===q.who;});if(q.x==null){if(!e)return;q.x=e.x;q.y=GY+e.y-14;q.d=e.dir||1;}var k=T-q.t;
+ for(var i=0;i<11;i++){var vx=(abHash(i+qi*31)-.5)*90,vy=-40-abHash(i*7+qi)*70,px=q.x+vx*k,py=q.y-12+i*2.4+vy*k+170*k*k,gy=GY-(i===0?3:1);if(py>gy){var tl=Math.max(0,(-vy+Math.sqrt(Math.max(0,vy*vy+4*170*(gy-q.y+12-i*2.4))))/340);px=q.x+vx*tl+(i===0?q.d*14*Math.min(1,(k-tl)/.8):0);py=gy;}
+  var c=i===0?"#3fe0d0":i%3===0?"#1c1c22":i%2?"#b8892f":"#8a6a24",w=i===0?3:i%4===0?4:2,hh=i===0?3:2;abPx(Math.round(px),Math.round(py)-hh,w,hh,c);if(i===0)abPx(Math.round(px),Math.round(py)-hh,1,1,"#dcfffa");}
+ if(k<.25){ctx.fillStyle="rgba(255,236,170,"+(1-k/.25).toFixed(2)+")";ctx.beginPath();ctx.arc(q.x,q.y,4+30*k,0,6.2832);ctx.fill();}});}
+/* ===== One Turn: sky crack and light stairs (window.SKYCRACK={x,y,w,h,t0,t1,dir,steps}) - crack opens like glass over 1.2 s behind the rooftops, then 10 light steps fold down one per .08 s; t1 reverses ===== */
+var SKC=null;
+function skyGeo(){var q=window.SKYCRACK;if(SKC&&SKC.q===q)return SKC;var n=9,M=[],B=[];for(var i=0;i<=n;i++){var u=i/n*2-1;M.push([q.x+u*q.w/2+(abHash(i*1.7)-.5)*3,q.y+(abHash(i*3.1)-.5)*q.h*.4*(Math.abs(u)<.95?1:0)]);}
+ for(var b=0;b<7;b++){var j=1+Math.floor(abHash(b*5.7)*(n-1)),L=4+abHash(b*2.3)*q.h*.5,an=(abHash(b*9.1)<.5?-1:1)*(.6+abHash(b)*1.2),p=[M[j]];for(var s2=1;s2<=3;s2++)p.push([M[j][0]+Math.cos(an+(abHash(b*s2)-.5)*.8)*L*s2/3,M[j][1]+Math.sin(an)*L*s2/3]);B.push({p:p,u:Math.abs(j/n*2-1)});}
+ var st=[],sy=q.y+q.h*.35,rise=(GY-3-sy)/9;for(var k=0;k<10;k++)st.push([q.x+q.dir*k*10-7,Math.round(sy+k*rise)]);SKC={q:q,M:M,B:B,st:st,rise:rise};return SKC;}
+function skyP(){var q=window.SKYCRACK;if(!q||T<q.t0)return 0;var p=Math.min(1,(T-q.t0)/1.2);if(q.t1!=null&&T>q.t1+.9)p=Math.min(p,Math.max(0,1-(T-q.t1-.9)/1.2));return p;}
+function abSkyCrack(){var q=window.SKYCRACK,p=skyP();if(!q||p<=0)return;var G=skyGeo();
+ ctx.fillStyle="rgba(63,224,208,"+(.18*p).toFixed(2)+")";ctx.beginPath();ctx.ellipse(q.x,q.y,q.w*.6*p,q.h*.6*p,0,0,6.2832);ctx.fill();
+ for(var i=0;i<G.M.length-1;i++){var u=Math.abs(i/(G.M.length-1)*2-1);if(u>p)continue;var a=G.M[i],b=G.M[i+1],th=Math.max(1,9*p*(1-u*u));
+  for(var t=0;t<=1;t+=.1){var x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t;abPx(Math.round(x),Math.round(y-th/2),1,Math.round(th),"#3fe0d0");abPx(Math.round(x),Math.round(y-th/2)-1,1,1,"#ffffff");abPx(Math.round(x),Math.round(y+th/2),1,1,"#ffffff");}}
+ G.B.forEach(function(br){if(br.u>p*1.05)return;var f=Math.min(1,(p-br.u*.7)/.3);for(var s2=0;s2<br.p.length-1;s2++){if(s2/(br.p.length-1)>f)break;var a=br.p[s2],b=br.p[s2+1];for(var t=0;t<=1;t+=.15)abPx(Math.round(a[0]+(b[0]-a[0])*t),Math.round(a[1]+(b[1]-a[1])*t),1,1,s2?"#bff6ef":"#ffffff");}});}
+function abSkyStairs(){var q=window.SKYCRACK;if(!q)return;var G=skyGeo(),ta=q.t0+1.2;G.st.forEach(function(s3,k){var on=T>=ta+k*.08&&(q.t1==null||T<q.t1+(9-k)*.08);if(!on)return;var f=Math.min(1,(T-ta-k*.08)/.08);
+  ctx.fillStyle="rgba(63,224,208,"+(.22*f).toFixed(2)+")";ctx.fillRect(s3[0]-1,s3[1]-1,16,6);abPx(s3[0],s3[1],14,3,"rgba(63,224,208,"+(.6*f).toFixed(2)+")");abPx(s3[0],s3[1],14,1,"rgba(255,255,255,"+(.9*f).toFixed(2)+")");});}
+window.STAIRY=function(x){var G=skyGeo(),best=null;G.st.forEach(function(s3){if(x>=s3[0]-2&&x<=s3[0]+15)best=best==null?s3[1]:Math.min(best,s3[1]);});return best;};
+(function(){var r=abRainbow;abRainbow=function(){r();abSkyCrack();};var f=abFront;abFront=function(){f();abSkyStairs();abKBeam();abScrap();};   /* light steps in front: the walker's shoes sit into the step */})();
 /* ===== One Turn: insert shot of the pocket watch at 4x (window.WINSERT=[{t0,t1,click,ticks:[[t,dir]],s0,rain}]) - a full-frame shot of Fine's hand ===== */
 var WIC=null;
 function abInsert(m){var q=(window.WINSERT||[]).find(function(z){return T>=z.t0&&T<z.t1;});if(!q)return;
@@ -1240,6 +1269,7 @@ fxInit();setBG();showSolo("ins");frame();
 
 /* ===== Warden Tock, weapons, shield, "The Last Bell" sequence (ported from test run) ===== */
 /* ===== TEST RUN: "The Last Bell" 60s ===== */
+["kp1","kp2","kp3","kp4"].forEach(function(id){SPECS[id]={hand:"fist",mus:.45,vt:1,w:1.05,s:1.15,n:"Keeper",skin:0xb8892f,hair:"none",hc:0x15151a,eye:0x3fe0d0,brow:0x7a5a1e,lip:0x7a5a1e,outfit:"suit",shirt:0x9a7228,pants:0x1a1a1f,shoe:0x15151a,hat:"lanternhelm",hatc:0x8a6a24,x:["robot"],mc:0x15151a};});   /* Krell's Keepers: brass bipeds, black joints, one teal lantern eye */
 SPECS.krl={hand:"fist",mus:.8,vt:1,w:1.12,s:1.18,fat:.15,n:"Sovereign Krell",skin:0xe8d2bc,hair:"short",hc:0x9a9aa2,eye:0x3fe0d0,brow:0x8a8a92,lip:0x9a6a5a,outfit:"coat",shirt:0x1a1a22,pants:0x1a1a22,shoe:0x2a2018,hat:"crownhelm",hatc:0xb8892f,x:["beard","sharp","armor","gauntlet"],mc:0xa8a8b0};
 SPECS.vil={hand:"fist",mus:.9,vt:1,w:1.08,s:1.14,n:"Warden Tock",skin:0x8e86a8,hair:"none",hc:0x15101c,eye:0xff3a52,brow:0x15101c,lip:0x40283a,outfit:"coat",shirt:0x2b1f45,pants:0x15101f,shoe:0x15101f,hat:"tophat",hatc:0x1b1230,x:["sharp","bigbrow"],mc:0x15101c};
 (function(){var _mk=mkItemImg;mkItemImg=function(k,open){var img;

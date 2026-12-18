@@ -94,6 +94,12 @@ for e in ev['log']:
     elif kd=='wclick':put(S['w_click'],t,1.0);duck.append((t-.05,t+.4))   # pocket-watch CLICK: the real lid click alone, music drops out under it (a shimmer layer made it read as a record scratch)
     elif kd=='wtick':put(S['w_tick'],t,.4)            # second hand tick
     elif kd=='adapted':put(PW('pw_shieldhit'),t,.25,1.3,.6);put(S['w_tick'],t+.05,.35)   # an adapted hit breaks harmlessly
+    elif kd=='kphit':put(S['b1'],t,.6);put(S['clank'],t+.01,.5,1.1);duck.append((t,t+.1))   # fist on a brass Keeper
+    elif kd=='scrap':put(S['clank'],t,.7);put(S['smash'],t+.02,.35,1.2);put(S['clank'],t+.25,.35,.8);duck.append((t,t+.12))   # Keeper falls apart: metal clank + debris
+    elif kd=='lantern':put(S['clink'],t,.18,.8)          # lantern eye switches on (a sped-up hum here made true-peak overs)
+    elif kd=='skycrack':put(S['ice'],t,.32,.7);put(PW('pw_charge'),t+.2,.1,.6,1.2)   # the sky cracks like glass (ice crack slowed), low swell
+    elif kd=='stairs':[put(PW('pw_spell'),t+k*.08,.04,1.0+k*.05,.15) for k in range(10)]   # each light step chimes as it folds down
+    elif kd=='step':put(S['clink'],t,.12,.7)               # boot on a light step
     elif kd=='coin':put(S['coin'],t,.18)   # coin into the guitar case
     elif kd=='guitar':   # busker: C-G-Am-F strummed from one nylon-guitar note (A3) resampled per string, D-DU-UDU pattern at 96 bpm
         h=e.get('h');L=float(h) if isinstance(h,(int,float)) else 8.0;g0=S['guitar'];bt=60/96

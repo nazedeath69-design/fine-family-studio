@@ -13,7 +13,7 @@ try:EVL=json.load(open(os.path.join(d,'fight_events.json')))['log']
 except Exception:EVL=[]
 TPF=[round(e['t']*30) for e in EVL if e.get('k') in ('tp','teleport','blink')]   # an intended teleport power may jump
 CRF=[(round(e['t']*30),e.get('who')) for e in EVL if e.get('k')=='carried']   # a carried body follows the carrier's shoulder, its x is not where it is drawn
-DRF=[(round(e['t']*30),e.get('who')) for e in EVL if e.get('k')=='door']   # a driver climbing out of a car door appears there
+DRF=[(round(e['t']*30),e.get('who')) for e in EVL if e.get('k') in('door','appear')]   # someone stepping out of the sky crack, or a driver climbing out of a car door appears there
 ids=set(k for f in T for k in f)
 DOORS=(41,117,196)
 for i in ids:
@@ -28,7 +28,7 @@ for i in ids:
         if h:prev=None;sgn=[];continue
         if prev is not None:
             dx=x-prev[0];dy=y-prev[1]
-            if (abs(dx)>lim or abs(dy)>lim+3) and not any(abs(n-q)<=3 for q in TPF) and not any(0<=n-f<=90 and d==i for f,d in CRF):issues.append(f"TELEPORT {i} f{n} jumped {dx:+.1f},{dy:+.1f} px")
+            if (abs(dx)>lim or abs(dy)>lim+3) and not any(abs(n-q)<=3 for q in TPF) and not any(0<=n-f<=90 and d==i for f,d in CRF) and not any(0<=n-f<=6 and d==i for f,d in DRF):issues.append(f"TELEPORT {i} f{n} jumped {dx:+.1f},{dy:+.1f} px")
             s=(1 if dx>.3 else -1 if dx<-.3 else 0)
             if s:sgn.append((n,s));sgn=[q for q in sgn if n-q[0]<8]
             flips=sum(1 for a,b in zip(sgn,sgn[1:]) if a[1]!=b[1])

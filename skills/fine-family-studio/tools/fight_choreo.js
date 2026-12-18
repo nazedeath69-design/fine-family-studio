@@ -215,6 +215,15 @@ function Choreo(start){
   // insert(t0,t1,{click,after,s0,rain}): full-frame 4x watch-face shot; the second hand ticks forward each second, then 'after' (+1/-1) per second after the CLICK.
   // Export RINGS:C.RINGS, INSERTS:C.INSERTS, WATCH:1 (watch on its chain at Fine's vest).
   o.RINGS=[];o.INSERTS=[];
+  // Keepers (kp1..kp4: o.add them first). beam: teal lantern cone from t0 to t1 (sweep: radians of slow sweep). scrap: the Keeper falls apart into brass pieces at t.
+  // sky(x,y,t0,{w,h,dir,t1}): crack opens over 1.2 s, 10 light steps fold down after it (t1: reverse). descend(id,t0,t1): walk down the steps (hidden until t0 via SHOW).
+  // Export KBEAM:C.KBEAM, SCRAP:C.SCRAP, SNAPHIDE:C.SNAPHIDE, SKYCRACK:C.SKYCRACK, STAIRWALK:C.STAIRWALK, SHOW:C.SHOW, HIDE:C.HIDE.
+  o.KBEAM=[];o.SCRAP=[];o.SKYCRACK=null;o.STAIRWALK=[];o.SHOW={};o.HIDE={};
+  o.beam=(id,t0,t1,{len=80,sweep=.15}={})=>{o.KBEAM.push({who:id,t0,t1,len,sweep});EV.push([t0,'lantern',1,id,0]);return o;};
+  o.SNAPHIDE={};o.scrap=(id,t)=>{o.SCRAP.push({who:id,t});o.HIDE[id]=+(t+.03).toFixed(3);o.SNAPHIDE[id]=1;EV.push([t,'scrap',2,id,0]);return o;};
+  o.sky=(x,y,t0,{w=60,h=26,dir=-1,t1=null}={})=>{o.SKYCRACK={x,y,w,h,t0,t1,dir};EV.push([t0,'skycrack',1,'ins',0]);EV.push([+(t0+1.2).toFixed(3),'stairs',1,'ins',0]);return o;};
+  o.descend=(id,t0,t1)=>{const q=o.SKYCRACK,x0=q.x,x1=q.x+q.dir*90+q.dir*10;o.SHOW[id]=t0;EV.push([t0,'appear',0,id,0]);o.STAIRWALK.push({who:id,t0,t1,x0,x1});X[id]=x1;DIR[id]=q.dir;S[id].push([t0,'idle',x0,q.dir]);S[id].push([+(t1+.05).toFixed(3),'idle',x1,q.dir]);
+    for(let k=0;k<10;k++)EV.push([+(t0+(t1-t0)*(k+.5)/10).toFixed(3),'step',1,id,0]);return o;};
   o.click=(id,t,{back=true}={})=>{o.move(id,t,'click',1);const tc=+(t+.5*D.click).toFixed(3);o.RINGS.push({who:id,t:tc,back});EV.push([tc,'wclick',1,id,0]);return tc;};
   o.insert=(t0,t1,{click=null,after=-1,s0=20,rain=false}={})=>{const ticks=[];for(let x=t0+.4;x<t1;x+=1){if(click!=null&&x>click-.2)break;ticks.push([+x.toFixed(3),1]);}
     if(click!=null){EV.push([click,'wclick',1,'ins',0]);for(let x=click+.6;x<t1;x+=1)ticks.push([+x.toFixed(3),after]);}

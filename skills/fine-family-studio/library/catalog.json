@@ -1965,6 +1965,36 @@
    "traits": "w_click (real lid click, music drops out under it), w_tick (real clock tick); events wclick, wtick, adapted",
    "status": "built",
    "where": "assets/sfx/w_click.wav, w_tick.wav"
+  },
+  {
+   "id": "keepers",
+   "name": "Keepers (kp1-kp4)",
+   "category": "character",
+   "tags": [
+    "one turn",
+    "keeper",
+    "robot",
+    "brass",
+    "krell"
+   ],
+   "traits": "1.15x biped brass robots: face plate, teal lantern eye, mouth grille, black elbow joints, lantern-finial helm; 30 px/s stiff march; lantern beam cone C.beam (teal .25, sweeps); C.scrap falls apart into brass pieces + the lantern rolls (clank)",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html SPECS.kp1-4, extra 'robot', hat 'lanternhelm', abKBeam/abScrap"
+  },
+  {
+   "id": "sky_crack",
+   "name": "Sky crack + light stairs",
+   "category": "effect",
+   "tags": [
+    "one turn",
+    "sky",
+    "crack",
+    "stairs",
+    "portal"
+   ],
+   "traits": "C.sky(x,y,t0,{w,h,dir,t1}): teal/white crack opens over 1.2 s behind the rooftops; 10 light steps 14x3 fold down one per .08 s in front; t1 reverses; C.descend(id,t0,t1) walks someone down the steps (hidden until t0)",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html abSkyCrack/abSkyStairs, STAIRY; fight_cap STAIRWALK"
   }
  ]
 }
