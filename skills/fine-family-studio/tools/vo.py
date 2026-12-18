@@ -3,7 +3,7 @@
 # and Pip stays synthetic); 'kokoro' = Kokoro TTS alone (Apache-2.0; backend of the characteristic-voice skill), faster, flatter.
 # Not ElevenLabs. Each character has a fixed voice blend, pace and pitch (the Voice Bible below) so voices stay identical across episodes.
 #   vo.py say <char> <emotion> "<text>" out.wav     one line
-#   vo.py prep lines.json out.json                  [{who,text,emo}] -> [{file,dur}] (cached in $FF_VO_CACHE)
+#   vo.py prep lines.json out.json                  [{who,text,emo,take?}] (take N: a different performance) -> [{file,dur}] (cached in $FF_VO_CACHE)
 #   vo.py reel out.wav                              audition reel: every character's signature line
 # Performance marks inside the text (characteristic-voice skill: fillers + emotion; real breaths, never synthesized):
 #   [breath] [gasp] [sigh]   real CC0 breath recordings (assets/sfx/vo_*.wav)
@@ -56,17 +56,30 @@ def cbx(text, ref, ex, cfg, seed):
     if _W is None:
         _W = subprocess.Popen([CBX_PY, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cbx_worker.py')], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
         json.loads(_W.stdout.readline())
-    out = tempfile.mktemp(suffix='.wav'); words = lambda t: re.findall(r"[a-z0-9']+", t.lower().replace('-', ' '))
-    for k in range(4):  # take check: Whisper must hear exactly the scripted words, else a new seed (4 takes max, then the closest)
-        _W.stdin.write(json.dumps(dict(text=text, ref=ref, ex=ex, cfg=cfg, seed=seed + k, out=out, check=1)) + '\n'); _W.stdin.flush()
-        r = json.loads(_W.stdout.readline()); h = r['heard']; a, sr = sf.read(out)
-        if r['end']: a = a[:int((r['end'] + .18) * sr)]   # cut stray sounds the model adds after the last scripted word ("um", hums)
-        miss = len(set(enumerate(words(text))) ^ set(enumerate(words(h))))
+    out = tempfile.mktemp(suffix='.wav'); n = len(words(text))
+    # take check: Whisper must hear the scripted words, else a new seed; a 1-2 word line that still flubs after 4 takes
+    # is said twice ("Alone! Alone!": the model needs context for a lone word) and only the first saying is kept
+    for k in range(8 if n <= 2 else 4):
+        twice = n <= 2 and k >= 4; t = f'{text} {text}' if twice else text
+        _W.stdin.write(json.dumps(dict(text=t, ref=ref, ex=ex, cfg=cfg, seed=seed + k, out=out, check=1)) + '\n'); _W.stdin.flush()
+        r = json.loads(_W.stdout.readline()); h, ws = r['heard'], r['words']; a, sr = sf.read(out)
+        hw = words(h); want = words(t)
+        miss = len(set(enumerate(want)) ^ set(enumerate(hw)))
+        if ws:  # cut stray sounds before the first and after the last scripted word ("um", yells); a skipped lead filler is kept
+            e = ws[n - 1][2] if twice and len(ws) >= n else ws[-1][2]
+            s0 = ws[0][1] - .1 if hw[:1] == want[:1] and ws[0][1] > .25 else 0
+            a = a[int(max(0, s0) * sr):int((e + .18) * sr)]
         if k == 0 or miss < best[0]: best = (miss, a)
         if miss == 0: break
-        print(f'  retake {k + 1}: heard "{h}" for "{text}"', file=sys.stderr)
+        print(f'  retake {k + 1}: heard "{h}" for "{t}"', file=sys.stderr)
     a = best[1]; os.remove(out)
     return np.interp(np.arange(0, len(a), sr / SR), np.arange(len(a)), a) if sr != SR else a
+NUM = dict(zip('0 1 2 3 4 5 6 7 8 9 10 11 12 20 25 30 40 41 42 100'.split(), 'zero one two three four five six seven eight nine ten eleven twelve twenty twentyfive thirty forty fortyone fortytwo hundred'.split()))
+def words(t):  # words as Whisper may spell them: digits -> words, hm/hmm/mm/mmm -> one filler, hyphenated numbers joined
+    t = re.sub(r'(twenty|thirty|forty|fifty)[- ](one|two|three|four|five|six|seven|eight|nine)', r'\1\2', t.lower())
+    w = [NUM.get(x, x) for x in re.findall(r"[a-z0-9']+", t.replace('-', ' '))]
+    return ['hm' if re.fullmatch(r'h?m+|hm+', x) else x for x in w]
+assert words('Hmm, 41 and Mm. forty-one') == ['hm', 'fortyone', 'and', 'hm', 'fortyone']
 def ref(who):  # the character's timbre: a neutral Kokoro read in its Voice Bible voice (pitch included)
     os.makedirs(CACHE, exist_ok=True)
     key = hashlib.sha1(json.dumps([REFTXT, BIBLE[who]], sort_keys=True).encode()).hexdigest()[:10]
@@ -100,7 +113,7 @@ def segments(text):
         elif tok.startswith('['): out.append(('br', tok[1:-1]))
         else: out.append(('say', tok.rstrip('—-').strip() or tok, tok.endswith(('—', '-'))))
     return out
-def say(who, emo, text, out, engine=None):
+def say(who, emo, text, out, engine=None, take=0):  # take: another performance of the same line (new seeds)
     engine = engine or ENGINE
     b = BIBLE[who]; m, st2, gain, pm, trem, pre = EMO.get(emo, EMO['neutral'])
     sty = style(b['voice']) if engine == 'kokoro' else None; x = []
@@ -112,7 +125,7 @@ def say(who, emo, text, out, engine=None):
         else:
             t = s[1] if s[1][-1] in '.!?,' or s[2] else s[1] + '.'
             if engine == 'cbx':
-                a = cbx(t, rf, ex, cfg, int(hashlib.sha1((who + emo + t).encode()).hexdigest()[:8], 16))
+                a = cbx(t, rf, ex, cfg, int(hashlib.sha1((who + emo + t).encode()).hexdigest()[:8], 16) + 1000 * take)
             else: a, _ = kok().create(t, voice=sty, speed=max(.86, b['sp'] * m), lang='en-us')
             nz = np.nonzero(np.abs(a) > .01 * np.abs(a).max())[0]   # trim Kokoro's own lead/tail air, keep 25 ms
             a = a[max(0, nz[0] - 600):nz[-1] + 600]
@@ -130,11 +143,11 @@ def say(who, emo, text, out, engine=None):
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', raw, '-af', ','.join(f), '-ac', '1', '-ar', '48000', out], check=True)
     os.remove(raw)
     return sf.info(out).duration
-def cached(who, emo, text):
+def cached(who, emo, text, take=0):
     os.makedirs(CACHE, exist_ok=True)
-    key = hashlib.sha1(json.dumps([who, emo, text, BIBLE[who], EMO.get(emo), 2] + ([ENGINE, CBX.get(emo), 'chk2'] if ENGINE != 'kokoro' else []), sort_keys=True).encode()).hexdigest()[:16]
+    key = hashlib.sha1(json.dumps([who, emo, text, BIBLE[who], EMO.get(emo), 2] + ([ENGINE, CBX.get(emo), 'chk2'] if ENGINE != 'kokoro' else []) + ([take] if take else []), sort_keys=True).encode()).hexdigest()[:16]
     fn = os.path.join(CACHE, f'{who}_{key}.wav')
-    return (fn, sf.info(fn).duration) if os.path.exists(fn) else (fn, say(who, emo, text, fn))
+    return (fn, sf.info(fn).duration) if os.path.exists(fn) else (fn, say(who, emo, text, fn, take=take))
 REEL = [('nar','neutral','Every family has a secret... This one fits in a pocket.'),
         ('ins','quiet','[breath] One turn... is all I need.'),
         ('ins','tender','Hey. Hey... The job is to come home. Every day. That\'s the whole job.'),
@@ -152,7 +165,7 @@ if __name__ == '__main__':
     elif cmd == 'prep':
         out = []
         for q in json.load(open(sys.argv[2])):
-            fn, d = cached(q['who'], q.get('emo', 'neutral'), q['text']); out.append({'file': fn, 'dur': round(d, 3)})
+            fn, d = cached(q['who'], q.get('emo', 'neutral'), q['text'], q.get('take', 0)); out.append({'file': fn, 'dur': round(d, 3)})
         json.dump(out, open(sys.argv[3], 'w'))
     elif cmd == 'reel':
         parts = []

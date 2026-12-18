@@ -127,7 +127,7 @@
   "dir": "to the lamppost",
   "text": "Sorry. Sorry.",
   "emo": "neutral",
-  "say": "Oh\u2014 sorry. [breath] Sorry."
+  "say": "Oh— sorry. [breath] Sorry."
  },
  {
   "n": 14,
@@ -167,7 +167,8 @@
   "dir": "",
   "text": "You always say the job is to help people.",
   "emo": "sad",
-  "say": "But you always say... the job is to help people."
+  "say": "But you always say... the job is to help people.",
+  "take": 1
  },
  {
   "n": 18,
@@ -187,7 +188,7 @@
   "dir": "",
   "text": "The clock stopped at twelve. Then the pigeons flew. Backwards.",
   "emo": "scared",
-  "say": "The clock stopped at twelve. And then\u2014 then the pigeons flew. Backwards."
+  "say": "The clock stopped at twelve. And then— then the pigeons flew. Backwards."
  },
  {
   "n": 20,
@@ -197,7 +198,8 @@
   "dir": "",
   "text": "Backwards how?",
   "emo": "surprised",
-  "say": "Backwards... how?"
+  "say": "Backwards... how?",
+  "take": 1
  },
  {
   "n": 21,
@@ -225,9 +227,9 @@
   "line": 95,
   "who": "gua",
   "dir": "",
-  "text": "Sir, any gathering over twelve people needs a perm\u2014",
+  "text": "Sir, any gathering over twelve people needs a perm—",
   "emo": "angry",
-  "say": "Sir! Sir, any gathering over twelve people needs a perm\u2014"
+  "say": "Sir! Sir, any gathering over twelve people needs a perm—"
  },
  {
   "n": 24,
@@ -257,7 +259,7 @@
   "dir": "a woman squeezes under his arm; a kid; the Keeper",
   "text": "Everybody out! Out! Sorry! Sorry! ...Not sorry.",
   "emo": "shout",
-  "say": "Everybody out! Out! Oh\u2014 sorry! Sorry! ...Not sorry."
+  "say": "Everybody out! Out! Oh— sorry! Sorry! ...Not sorry."
  },
  {
   "n": 27,
@@ -477,7 +479,7 @@
   "dir": "",
   "text": "Sorry. It's very good soup.",
   "emo": "happy",
-  "say": "Oh\u2014 sorry. It's very good soup."
+  "say": "Oh— sorry. It's very good soup."
  },
  {
   "n": 49,
@@ -525,9 +527,9 @@
   "line": 240,
   "who": "pip",
   "dir": "from the doorway",
-  "text": "Can I\u2014",
+  "text": "Can I—",
   "emo": "excited",
-  "say": "Can I\u2014"
+  "say": "Can I—"
  },
  {
   "n": 54,

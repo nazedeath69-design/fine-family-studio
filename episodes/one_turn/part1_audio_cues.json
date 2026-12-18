@@ -104,7 +104,7 @@
 "shot": "1.1",
 "t": 6.5,
 "layer": "SFX",
-"snd": "sfx/thunder.wav",
+"snd": "sfx/p1/thunder_short.mp3",
 "desc": "One thunder roll before the line",
 "why": "Punctuates the vow",
 "g": -11
@@ -201,7 +201,7 @@
 "shot": "3.1",
 "t": 40.0,
 "layer": "SFX",
-"snd": "sfx/page.wav",
+"snd": "sfx/p1/newspaper.mp3",
 "desc": "Gramps turns the newspaper",
 "why": "Gramps present, half-listening",
 "g": -19
@@ -210,7 +210,7 @@
 "shot": "3.1",
 "t": 47.0,
 "layer": "SFX",
-"snd": "sfx/door.wav",
+"snd": "sfx/p1/door_slam.mp3",
 "desc": "Pip bursts in",
 "why": "Pip's entrance: \"Case partner, reporting!\"",
 "g": -15
@@ -250,7 +250,7 @@
 "shot": "3.3",
 "t": 110.0,
 "layer": "SFX",
-"snd": "sfx/crumbs.wav",
+"snd": "sfx/p1/bread_break.mp3",
 "desc": "Pip drops toast crumbs",
 "why": "Breakfast chaos",
 "g": -21
@@ -295,7 +295,7 @@
 "shot": "4.1",
 "t": 133.0,
 "layer": "SFX",
-"snd": "sfx/clank.wav",
+"snd": "sfx/p1/metal_clang2.mp3",
 "desc": "Brick's sofa clangs the lamppost",
 "why": "Runner gag 1",
 "g": -11
@@ -314,7 +314,7 @@
 "shot": "4.2",
 "t": 145.0,
 "layer": "SFX",
-"snd": "sfx/flutter.wav",
+"snd": "sfx/p1/pages_flip.mp3",
 "desc": "Dot jogs in, notebook pages",
 "why": "Dot enters",
 "g": -19
@@ -494,7 +494,7 @@
 "shot": "5.4",
 "t": 256.0,
 "layer": "SFX",
-"snd": "sfx/clank.wav",
+"snd": "sfx/p1/metal_clang.mp3",
 "desc": "Guard settles on the lamppost (soft)",
 "why": "Starts the lamppost runner",
 "g": -19
@@ -548,7 +548,7 @@
 "shot": "6.1",
 "t": 280.0,
 "layer": "SFX",
-"snd": "sfx/creak.wav",
+"snd": "sfx/p1/gate_creak.mp3",
 "desc": "Iron gate strains under Brick",
 "why": "Brick holding the gate",
 "g": -13
@@ -557,7 +557,7 @@
 "shot": "6.1",
 "t": 292.0,
 "layer": "SFX",
-"snd": "sfx/clank.wav",
+"snd": "sfx/p1/metal_clang2.mp3",
 "desc": "Keeper hits the gate bars",
 "why": "Brick takes it",
 "g": -11
@@ -599,7 +599,7 @@
 "shot": "7.1",
 "t": 326.0,
 "layer": "SFX",
-"snd": "sfx/coin.wav",
+"snd": "sfx/p1/coin_flip.mp3",
 "desc": "Badge flips up (brass glint)",
 "why": "Human comedy: \"Unlicensed universe entry\"",
 "g": -21
@@ -629,7 +629,7 @@
 "shot": "F1",
 "t": 350.0,
 "layer": "SFX",
-"snd": "sfx/fire.wav",
+"snd": "sfx/p1/fire_whoosh.mp3",
 "desc": "Fire cone roars",
 "why": "The hero loses honestly",
 "g": -11,
@@ -658,7 +658,7 @@
 "shot": "7.3",
 "t": 364.0,
 "layer": "SFX",
-"snd": "sfx/steam.wav",
+"snd": "sfx/p1/sizzle.mp3",
 "desc": "Smoke off the coat",
 "why": "Aftermath; quiet",
 "g": -21,
@@ -741,7 +741,7 @@
 "shot": "8.3",
 "t": 393.0,
 "layer": "SFX",
-"snd": "sfx/fire.wav",
+"snd": "sfx/p1/fire_whoosh.mp3",
 "desc": "Fire parts around him (he walks through)",
 "why": "Untouched",
 "g": -13,
@@ -766,7 +766,7 @@
 "shot": "F2",
 "t": 414.0,
 "layer": "SFX",
-"snd": "sfx/rustle.wav",
+"snd": "sfx/p1/cloth.mp3",
 "desc": "The scorched coat thumps down",
 "why": "Stare-down in silence",
 "g": -11
@@ -800,7 +800,7 @@
 "shot": "F2",
 "t": 420.0,
 "layer": "SFX",
-"snd": "sfx/fire.wav",
+"snd": "sfx/p1/fire_whoosh.mp3",
 "desc": "Fire passes around him",
 "why": "Adapted",
 "g": -13,
@@ -875,7 +875,7 @@
 "shot": "F2",
 "t": 442.3,
 "layer": "SFX",
-"snd": "sfx/ice.wav",
+"snd": "sfx/p1/ice_crack.mp3",
 "desc": "Ice shatter",
 "why": "Freedom",
 "g": -11
@@ -893,7 +893,7 @@
 "shot": "F2",
 "t": 460.0,
 "layer": "SFX",
-"snd": "sfx/zap.wav",
+"snd": "sfx/p1/electric_zap.mp3",
 "desc": "Lightning drops him to one knee",
 "why": "Hero hit on Fine",
 "g": -9
@@ -902,7 +902,7 @@
 "shot": "F2",
 "t": 460.2,
 "layer": "SFX",
-"snd": "sfx/thunder.wav",
+"snd": "sfx/p1/thunder_roll.mp3",
 "desc": "Thunder tail",
 "why": "Weight",
 "g": -15
@@ -946,7 +946,7 @@
 "shot": "10.1",
 "t": 528.0,
 "layer": "SFX",
-"snd": "sfx/xbeep.wav",
+"snd": "sfx/p1/scifi_scan.mp3",
 "desc": "HUD scan over Fine",
 "why": "Krell studies him",
 "g": -19
@@ -1122,7 +1122,7 @@
 "shot": "12.2",
 "t": 690.0,
 "layer": "SFX",
-"snd": "sfx/clink.wav",
+"snd": "sfx/p1/salt_clink.mp3",
 "desc": "Salt shakers moved as the plan",
 "why": "Object reveal",
 "g": -19
@@ -1215,7 +1215,7 @@
 "shot": "F3",
 "t": 767.0,
 "layer": "SFX",
-"snd": "sfx/zap.wav",
+"snd": "sfx/p1/electric_zap2.mp3",
 "desc": "Lightning passes around him",
 "why": "Adapted",
 "g": -13
@@ -1224,7 +1224,7 @@
 "shot": "F3",
 "t": 775.0,
 "layer": "SFX",
-"snd": "sfx/ice.wav",
+"snd": "sfx/p1/ice_chip.mp3",
 "desc": "Frost: adapted",
 "why": "Adapted",
 "g": -13
@@ -1233,7 +1233,7 @@
 "shot": "F3",
 "t": 782.0,
 "layer": "SFX",
-"snd": "sfx/steam.wav",
+"snd": "sfx/p1/sizzle.mp3",
 "desc": "Fire hisses off the puddles",
 "why": "Fire skipped off wet ground",
 "g": -13,
@@ -1319,7 +1319,7 @@
 "shot": "15.1",
 "t": 816.0,
 "layer": "SFX",
-"snd": "sfx/steam.wav",
+"snd": "sfx/p1/krell_hum.mp3",
 "desc": "Keeper lantern beam hum",
 "why": "Pip is seen",
 "g": -21,
@@ -1469,7 +1469,7 @@
 "shot": "F4",
 "t": 906.0,
 "layer": "SFX",
-"snd": "sfx/thunder.wav",
+"snd": "sfx/p1/thunder_roll.mp3",
 "desc": "Thunder (not under the line)",
 "why": "Storm",
 "g": -13
@@ -1487,7 +1487,7 @@
 "shot": "F4",
 "t": 914.2,
 "layer": "SFX",
-"snd": "sfx/clank.wav",
+"snd": "sfx/p1/metal_clang2.mp3",
 "desc": "Metal clang",
 "why": "Keepers are brass",
 "g": -11
@@ -1505,7 +1505,7 @@
 "shot": "F4",
 "t": 922.1,
 "layer": "SFX",
-"snd": "sfx/xbeep.wav",
+"snd": "sfx/p1/scifi_scan.mp3",
 "desc": "Krell's HUD fills with static",
 "why": "His sight is jammed",
 "g": -17,
@@ -1629,7 +1629,7 @@
 "shot": "F5",
 "t": 990.06,
 "layer": "SFX",
-"snd": "sfx/smash.wav",
+"snd": "sfx/p1/glass_smash.mp3",
 "desc": "HERO HIT: the gauntlet shatters",
 "why": "Finisher",
 "g": -5
@@ -1647,7 +1647,7 @@
 "shot": "F5",
 "t": 990.5,
 "layer": "SFX",
-"snd": "sfx/clink.wav",
+"snd": "sfx/p1/glass_tinkle.mp3",
 "desc": "Gems and shards tinkle on the cobbles",
 "why": "The cores scatter; one into the gutter",
 "g": -15
@@ -1716,7 +1716,7 @@
 "shot": "20.1",
 "t": 1034.0,
 "layer": "SFX",
-"snd": "sfx/sweep.wav",
+"snd": "sfx/p1/broom_sweep.mp3",
 "desc": "Townsfolk sweeping",
 "why": "The town rebuilds",
 "g": -21,
@@ -1881,7 +1881,7 @@
 },
 {
 "shot": "3",
-"t": 58.3,
+"t": 59.15,
 "layer": "DLG",
 "snd": "./voice/line_06.flac",
 "desc": "Mina: He found it in our laundry basket.",
@@ -1890,7 +1890,7 @@
 },
 {
 "shot": "3",
-"t": 61.2,
+"t": 61.88,
 "layer": "DLG",
 "snd": "./voice/line_07.flac",
 "desc": "Pip: Alone!",
@@ -1962,7 +1962,7 @@
 },
 {
 "shot": "4",
-"t": 155.6,
+"t": 155.8,
 "layer": "DLG",
 "snd": "./voice/line_15.flac",
 "desc": "Pip: A case! A real case!",
@@ -1971,7 +1971,7 @@
 },
 {
 "shot": "4",
-"t": 157.8,
+"t": 158.81,
 "layer": "DLG",
 "snd": "./voice/line_16.flac",
 "desc": "Fine: A school day. A real school day.",
@@ -1980,7 +1980,7 @@
 },
 {
 "shot": "4",
-"t": 162.0,
+"t": 162.07,
 "layer": "DLG",
 "snd": "./voice/line_17.flac",
 "desc": "Pip: You always say the job is to help people.",
@@ -2007,7 +2007,7 @@
 },
 {
 "shot": "5",
-"t": 202.8,
+"t": 203.01,
 "layer": "DLG",
 "snd": "./voice/line_20.flac",
 "desc": "Mina: Backwards how?",
@@ -2277,7 +2277,7 @@
 },
 {
 "shot": "12",
-"t": 693.8,
+"t": 695.45,
 "layer": "DLG",
 "snd": "./voice/line_50.flac",
 "desc": "Mina: And every attack he's never used is one you have to bleed for.",
@@ -2286,7 +2286,7 @@
 },
 {
 "shot": "12",
-"t": 699.0,
+"t": 700.96,
 "layer": "DLG",
 "snd": "./voice/line_51.flac",
 "desc": "Dot: So we don't let him choose. Brick keeps the Keepers busy. I ring the tower bell: the sound wave should scramble his visor so he can't scan you. Mina blinds him on my signal.",
@@ -2295,7 +2295,7 @@
 },
 {
 "shot": "12",
-"t": 710.2,
+"t": 712.28,
 "layer": "DLG",
 "snd": "./voice/line_52.flac",
 "desc": "Fine: No. I go alone.",
@@ -2304,7 +2304,7 @@
 },
 {
 "shot": "12",
-"t": 714.2,
+"t": 715.55,
 "layer": "DLG",
 "snd": "./voice/line_53.flac",
 "desc": "Pip: Can I\u2014",
@@ -2313,7 +2313,7 @@
 },
 {
 "shot": "12",
-"t": 715.0,
+"t": 716.27,
 "layer": "DLG",
 "snd": "./voice/line_54.flac",
 "desc": "Fine: No.",
@@ -2322,7 +2322,7 @@
 },
 {
 "shot": "12",
-"t": 716.0,
+"t": 717.15,
 "layer": "DLG",
 "snd": "./voice/line_55.flac",
 "desc": "Gramps: That watch was never meant to make you strong, son. It was meant to keep you standing. Standing with someone.",

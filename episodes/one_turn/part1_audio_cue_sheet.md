@@ -14,7 +14,7 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 1.1 | 0:02.5 | one-shot | SFX | Knee into the puddle (`fountain_splash.mp3`) | -15 dB | He is down |
 | 1.1 | 0:05.0 | 4 s | SFX | Wet coat as he rises, one foot at a time (`cloth.mp3`) | -17 dB | Effort is audible |
 | 1.1 | 0:06.0 | 6 s | SFX | Krell's visor whine far behind (`krell_hum.mp3`) | -23 dB, fade in 1 s, fade out 2 s | The threat is present before he is seen |
-| 1.1 | 0:06.5 | one-shot | SFX | One thunder roll before the line (`thunder.wav`) | -11 dB | Punctuates the vow |
+| 1.1 | 0:06.5 | one-shot | SFX | One thunder roll before the line (`thunder_short.mp3`) | -11 dB | Punctuates the vow |
 | 1 | 0:08.8 | one-shot | DLG | Fine: One turn is all I need. (`line_01.flac`) | +0 dB | line 1 (quiet) |
 | 1.2 | 0:13.4 | one-shot | SFX | CLICK of the watch crown (`w_click.wav`) | -7 dB | The hook's question lives in this sound |
 | 1.2 | 0:13.6 | one-shot | SFX | Soft gold chime as the ring washes the glass (`k_bell.wav`) | -19 dB | The power, felt not explained |
@@ -25,14 +25,14 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 2 | 0:25.0 | one-shot | DLG | Narrator: Every family has a secret. This one fits in a pocket. (`line_02.flac`) | +0 dB | line 2 (neutral) |
 | 3.1 | 0:31.6 | 88 s | AMB | Breakfast kitchen room tone (`amb_kitchen.mp3`) | -16 dB, fade in 0.4 s, fade out 1 s, loop | Everyday family |
 | 3.1 | 0:32.0 | 8 s | SFX | Mina's pan sizzling (`sizzle.mp3`) | -21 dB, fade out 1 s, loop | Mina at the stove |
-| 3.1 | 0:40.0 | one-shot | SFX | Gramps turns the newspaper (`page.wav`) | -19 dB | Gramps present, half-listening |
-| 3.1 | 0:47.0 | one-shot | SFX | Pip bursts in (`door.wav`) | -15 dB | Pip's entrance: "Case partner, reporting!" |
+| 3.1 | 0:40.0 | one-shot | SFX | Gramps turns the newspaper (`newspaper.mp3`) | -19 dB | Gramps present, half-listening |
+| 3.1 | 0:47.0 | one-shot | SFX | Pip bursts in (`door_slam.mp3`) | -15 dB | Pip's entrance: "Case partner, reporting!" |
 | 3 | 0:47.4 | one-shot | DLG | Pip: Case partner, reporting for duty! (`line_03.flac`) | +0 dB | line 3 (excited) |
 | 3.1 | 0:48.0 | 20 s | MUS | Pip's music-box motif (`pip_cute.mp3`) | -14 dB, fade in 1 s, fade out 3 s | Pip's want, played light |
 | 3 | 0:50.0 | one-shot | DLG | Fine: School partner, reporting for school. (`line_04.flac`) | +0 dB | line 4 (amused) |
 | 3 | 0:54.5 | one-shot | DLG | Pip: Dad. I found Mrs. Pell's cat yesterday. Alone. (`line_05.flac`) | +0 dB | line 5 (excited) |
-| 3 | 0:58.3 | one-shot | DLG | Mina: He found it in our laundry basket. (`line_06.flac`) | +0 dB | line 6 (amused) |
-| 3 | 1:01.2 | one-shot | DLG | Pip: Alone! (`line_07.flac`) | +0 dB | line 7 (excited) |
+| 3 | 0:59.1 | one-shot | DLG | Mina: He found it in our laundry basket. (`line_06.flac`) | +0 dB | line 6 (amused) |
+| 3 | 1:01.9 | one-shot | DLG | Pip: Alone! (`line_07.flac`) | +0 dB | line 7 (excited) |
 | 3.2 | 1:12.0 | one-shot | SFX | The watch stutters: one tick backwards (`w_tick.wav`) | -9 dB | Clue plant 1 must be heard as well as seen |
 | 3 | 1:22.5 | one-shot | DLG | Mina: That old thing still running late? (`line_08.flac`) | +0 dB | line 8 (happy) |
 | 3 | 1:25.6 | one-shot | DLG | Fine: Running... differently. (`line_09.flac`) | +0 dB | line 9 (quiet) |
@@ -40,19 +40,19 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 3 | 1:33.4 | one-shot | DLG | Mina: It's sunny, Otto. (`line_11.flac`) | +0 dB | line 11 (amused) |
 | 3 | 1:35.8 | one-shot | DLG | Gramps: Before weather. (`line_12.flac`) | +0 dB | line 12 (tender) |
 | 3.3 | 1:37.8 | one-shot | MEME | Record scratch on "Before... weather?" **[MEME]** (`meme_scratch.mp3`) | -15 dB; source: Freesound CC0 (musicvision31); one line to remove | Comic beat: everyone stops |
-| 3.3 | 1:50.0 | one-shot | SFX | Pip drops toast crumbs (`crumbs.wav`) | -21 dB | Breakfast chaos |
+| 3.3 | 1:50.0 | one-shot | SFX | Pip drops toast crumbs (`bread_break.mp3`) | -21 dB | Breakfast chaos |
 | 4.1 | 1:59.6 | 62 s | AMB | Morning street (`amb_street.mp3`) | -16 dB, fade in 0.4 s, fade out 2 s, loop | New location |
 | 4.1 | 2:00.0 | 50 s | MUS | Light street groove (`street_day.mp3`) | -14 dB, fade in 2 s, fade out 4 s | The walk; momentum |
 | 4.1 | 2:00.0 | 24 s | SFX | Two pairs of footsteps (adult + kid) (`steps_pavement.mp3`) | -21 dB, fade out 1 s | Footsteps on the right surface |
-| 4.1 | 2:13.0 | one-shot | SFX | Brick's sofa clangs the lamppost (`clank.wav`) | -11 dB | Runner gag 1 |
+| 4.1 | 2:13.0 | one-shot | SFX | Brick's sofa clangs the lamppost (`metal_clang2.mp3`) | -11 dB | Runner gag 1 |
 | 4.1 | 2:13.3 | one-shot | MEME | Cartoon bonk **[MEME]** (`meme_bonk.mp3`) | -15 dB; source: Freesound CC0 (box2228) | Comic beat: "Sorry. (to the lamppost) Sorry." |
 | 4 | 2:13.6 | one-shot | DLG | Brick: Sorry. Sorry. (`line_13.flac`) | +0 dB | line 13 (neutral) |
-| 4.2 | 2:25.0 | one-shot | SFX | Dot jogs in, notebook pages (`flutter.wav`) | -19 dB | Dot enters |
+| 4.2 | 2:25.0 | one-shot | SFX | Dot jogs in, notebook pages (`pages_flip.mp3`) | -19 dB | Dot enters |
 | 4 | 2:27.0 | one-shot | DLG | Dot: Power cut on Bell Street at 6:04. Bakery ovens died. And this. It's pointing at the clock tower. All of them are. (`line_14.flac`) | +0 dB | line 14 (determined) |
 | 4.2 | 2:30.0 | 4 s | SFX | Compass needle spinning (fast ticks) (`clock_tick.mp3`) | -19 dB | The case starts with a concrete clue |
-| 4 | 2:35.6 | one-shot | DLG | Pip: A case! A real case! (`line_15.flac`) | +0 dB | line 15 (excited) |
-| 4 | 2:37.8 | one-shot | DLG | Fine: A school day. A real school day. (`line_16.flac`) | +0 dB | line 16 (amused) |
-| 4 | 2:42.0 | one-shot | DLG | Pip: You always say the job is to help people. (`line_17.flac`) | +0 dB | line 17 (sad) |
+| 4 | 2:35.8 | one-shot | DLG | Pip: A case! A real case! (`line_15.flac`) | +0 dB | line 15 (excited) |
+| 4 | 2:38.8 | one-shot | DLG | Fine: A school day. A real school day. (`line_16.flac`) | +0 dB | line 16 (amused) |
+| 4 | 2:42.1 | one-shot | DLG | Pip: You always say the job is to help people. (`line_17.flac`) | +0 dB | line 17 (sad) |
 | 4.3 | 2:50.0 | 24 s | MUS | Family theme, soft, solo (`family_theme.mp3`) | -14 dB, fade in 2 s, fade out 4 s | Emotional turn: "The job is to come home." |
 | 4 | 2:51.0 | one-shot | DLG | Fine: The job is to come home. Every day. That's the whole job. (`line_18.flac`) | +0 dB | line 18 (tender) |
 | 4.4 | 3:02.0 | one-shot | SFX | School bell (`school_bell.mp3`) | -17 dB | Location + Pip has to go in |
@@ -60,7 +60,7 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 5.1 | 3:13.6 | 26.4 s | AMB | Noon square, pigeons (`amb_street.mp3`) | -16 dB, fade out 3 s, loop | New location |
 | 5.1 | 3:14.0 | 22 s | MUS | Light comic motif for the Clerk (`pip_cute.mp3`) | -16 dB, fade in 1 s, fade out 3 s | Comedy before awe |
 | 5 | 3:17.0 | one-shot | DLG | Clerk: The clock stopped at twelve. Then the pigeons flew. Backwards. (`line_19.flac`) | +0 dB | line 19 (scared) |
-| 5 | 3:22.8 | one-shot | DLG | Mina: Backwards how? (`line_20.flac`) | +0 dB | line 20 (surprised) |
+| 5 | 3:23.0 | one-shot | DLG | Mina: Backwards how? (`line_20.flac`) | +0 dB | line 20 (surprised) |
 | 5.1 | 3:24.0 | one-shot | SFX | The Clerk's backwards-pigeon flap (`pigeons.mp3`) | -15 dB | The gag's sound |
 | 5 | 3:26.4 | one-shot | DLG | Clerk: ...Wrong. (`line_21.flac`) | +0 dB | line 21 (tired) |
 | 5.2 | 3:40.0 | 3 s | SFX | Tower clock ticks to 12:00... and no chime (`clock_tick.mp3`) | -13 dB, fade out 0.3 s; everything else drops out for 1.0 s after the last tick | Silence before the big moment |
@@ -73,7 +73,7 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 5 | 3:58.5 | one-shot | DLG | Krell: Citizens. Do not be afraid. I have come to save you. (`line_22.flac`) | +0 dB | line 22 (cold) |
 | 5 | 4:11.0 | one-shot | DLG | Guard: Sir, any gathering over twelve people needs a perm— (`line_23.flac`) | +0 dB | line 23 (angry) |
 | 5.4 | 4:12.0 | 3 s | SFX | Gravity core: the Guard floats up (`pw_hum.wav`) | -22 dB, fade out 0.5 s | Power shown without cruelty |
-| 5.4 | 4:16.0 | one-shot | SFX | Guard settles on the lamppost (soft) (`clank.wav`) | -19 dB | Starts the lamppost runner |
+| 5.4 | 4:16.0 | one-shot | SFX | Guard settles on the lamppost (soft) (`metal_clang.mp3`) | -19 dB | Starts the lamppost runner |
 | 5 | 4:17.5 | one-shot | DLG | Guard: ...I'll come back to that. (`line_24.flac`) | +0 dB | line 24 (tired) |
 | 5.5 | 4:27.0 | one-shot | SFX | Visor scan locks: ping (`k_ping.wav`) | -13 dB | Act-out: "An anomaly." |
 | 5 | 4:28.0 | one-shot | DLG | Krell: Interesting. An anomaly. (`line_25.flac`) | +0 dB | line 25 (cold) |
@@ -81,14 +81,14 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 6.1 | 4:34.0 | 50 s | MUS | Suspense bed (`suspense.mp3`) | -14 dB, fade in 1 s, fade out 3 s, loop | Threat closing in |
 | 6.1 | 4:36.0 | 30 s | SFX | Keepers' heavy mechanical march (`keeper_march.mp3`) | -17 dB, fade out 2 s, loop | Keepers advancing |
 | 6 | 4:37.0 | one-shot | DLG | Brick: Everybody out! Out! Sorry! Sorry! ...Not sorry. (`line_26.flac`) | +0 dB | line 26 (shout) |
-| 6.1 | 4:40.0 | one-shot | SFX | Iron gate strains under Brick (`creak.wav`) | -13 dB | Brick holding the gate |
+| 6.1 | 4:40.0 | one-shot | SFX | Iron gate strains under Brick (`gate_creak.mp3`) | -13 dB | Brick holding the gate |
 | 6 | 4:46.0 | one-shot | DLG | Dot: Forty-one, forty-two. Brick, eight more! (`line_27.flac`) | +0 dB | line 27 (determined) |
-| 6.1 | 4:52.0 | one-shot | SFX | Keeper hits the gate bars (`clank.wav`) | -11 dB | Brick takes it |
+| 6.1 | 4:52.0 | one-shot | SFX | Keeper hits the gate bars (`metal_clang2.mp3`) | -11 dB | Brick takes it |
 | 6 | 4:55.0 | one-shot | DLG | Brick: I can do... eight more... (`line_28.flac`) | +0 dB | line 28 (sad) |
 | 6.2 | 5:10.0 | one-shot | SFX | Mina's camera shutter (`k_shutter.wav`) | -13 dB | Clue plant: she records the tell |
 | 6.2 | 5:12.0 | 2 s | SFX | Gauntlet swap whine (2 s white tell) (`pw_charge.wav`) | -17 dB, fade out 0.3 s | The tell must be audible too |
 | 7.1 | 5:24.0 | 50 s | AMB | Wind in the square (`amb_wind.mp3`) | -18 dB, fade in 0.5 s, fade out 2 s | Continuity |
-| 7.1 | 5:26.0 | one-shot | SFX | Badge flips up (brass glint) (`coin.wav`) | -21 dB | Human comedy: "Unlicensed universe entry" |
+| 7.1 | 5:26.0 | one-shot | SFX | Badge flips up (brass glint) (`coin_flip.mp3`) | -21 dB | Human comedy: "Unlicensed universe entry" |
 | 7 | 5:27.0 | one-shot | DLG | Fine: Sovereign whoever-you-are. You're under arrest. (`line_29.flac`) | +0 dB | line 29 (determined) |
 | 7 | 5:32.0 | one-shot | DLG | Krell: On what charge? (`line_30.flac`) | +0 dB | line 30 (cold) |
 | 7 | 5:34.2 | one-shot | DLG | Fine: Unlicensed... universe entry. (`line_31.flac`) | +0 dB | line 31 (neutral) |
@@ -96,10 +96,10 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 7 | 5:40.2 | one-shot | DLG | Fine: I'm writing it now. (`line_33.flac`) | +0 dB | line 33 (amused) |
 | F1 | 5:44.0 | 20 s | MUS | Fight drums (`fight_drums.mp3`) | -10 dB, fade in 0.3 s, fade out 1.5 s | Round one |
 | F1 | 5:47.0 | one-shot | SFX | Fine's dash (`whoosh.mp3`) | -13 dB | First strike |
-| F1 | 5:50.0 | 3 s | SFX | Fire cone roars (`fire.wav`) | -11 dB, fade out 0.6 s | The hero loses honestly |
+| F1 | 5:50.0 | 3 s | SFX | Fire cone roars (`fire_whoosh.mp3`) | -11 dB, fade out 0.6 s | The hero loses honestly |
 | F1 | 5:50.4 | one-shot | SFX | Heavy hit (hit-stop + bass on resume) (`hit4.wav`) | -9 dB | Every hit felt |
 | F1 | 5:52.0 | one-shot | SFX | Fine rolls across the cobbles (`bodyfall.mp3`) | -11 dB | The fall |
-| 7.3 | 6:04.0 | 4 s | SFX | Smoke off the coat (`steam.wav`) | -21 dB, fade out 2 s | Aftermath; quiet |
+| 7.3 | 6:04.0 | 4 s | SFX | Smoke off the coat (`sizzle.mp3`) | -21 dB, fade out 2 s | Aftermath; quiet |
 | 7 | 6:06.0 | one-shot | DLG | Krell: Rest, Inspector. I'll fix your world for you. (`line_34.flac`) | +0 dB | line 34 (cold) |
 | 8.1 | 6:14.0 | 40 s | AMB | Smoke and low wind over the cobbles (`amb_wind.mp3`) | -20 dB, fade in 0.5 s, fade out 1 s | Ambience holds through the whole scene (memory beat included, filtered in pass B) |
 | 8.1 | 6:14.0 | 12 s | MUS | Sad piano, distant (`sad_piano.mp3`) | -14 dB, fade in 2 s, fade out 1 s | The decision, at ground level |
@@ -108,13 +108,13 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 8 | 6:26.8 | one-shot | DLG | Young Gramps: Only when there's no other way. (`line_35.flac`) | +0 dB | line 35 (tender) |
 | 8.3 | 6:31.0 | one-shot | SFX | CLICK (`w_click.wav`) | -7 dB | The power reveal |
 | 8.3 | 6:31.2 | 4 s | ANIME | Power-up rising whoosh into the gold ring **[ANIME]** (`anime_riser.mp3`) | -11 dB, fade out 0.5 s; source: Freesound CC BY (original_sound); one line to remove | Homage: the transformation power-up rise (original recording, no voice) |
-| 8.3 | 6:33.0 | 4 s | SFX | Fire parts around him (he walks through) (`fire.wav`) | -13 dB, fade in 0.2 s, fade out 1 s | Untouched |
+| 8.3 | 6:33.0 | 4 s | SFX | Fire parts around him (he walks through) (`fire_whoosh.mp3`) | -13 dB, fade in 0.2 s, fade out 1 s | Untouched |
 | 8 | 6:40.0 | one-shot | DLG | Brick: ...Since when can he do that? (`line_36.flac`) | +0 dB | line 36 (surprised) |
 | 8.4 | 6:46.0 | 8 s | MUS | (near-silence under Mina's MCU) (`sad_piano.mp3`) | -22 dB, fade in 0.5 s, fade out 2 s | Trust crack; let the face carry it |
-| F2 | 6:54.0 | one-shot | SFX | The scorched coat thumps down (`rustle.wav`) | -11 dB | Stare-down in silence |
+| F2 | 6:54.0 | one-shot | SFX | The scorched coat thumps down (`cloth.mp3`) | -11 dB | Stare-down in silence |
 | F2 | 6:56.0 | 106 s | MUS | Heroic battle score (`battle_heroic.mp3`) | -12 dB, fade in 2 s, fade out 4 s | Round two: he is learning |
 | F2 | 6:56.0 | 108 s | AMB | Smoke and wind (`amb_wind.mp3`) | -20 dB, fade in 1 s, fade out 3 s, loop | Continuity |
-| F2 | 7:00.0 | 3 s | SFX | Fire passes around him (`fire.wav`) | -13 dB, fade out 0.6 s | Adapted |
+| F2 | 7:00.0 | 3 s | SFX | Fire passes around him (`fire_whoosh.mp3`) | -13 dB, fade out 0.6 s | Adapted |
 | F2 | 7:06.0 | one-shot | SFX | Block spark (`pw_shieldhit.wav`) | -11 dB | Flurry |
 | F2 | 7:06.4 | one-shot | SFX | Block spark (`pw_shieldhit.wav`) | -11 dB | Flurry |
 | F2 | 7:07.0 | one-shot | SFX | Body blow (`hit2.wav`) | -11 dB | Flurry |
@@ -122,15 +122,15 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | F2 | 7:14.0 | 2 s | SFX | Swap tell (white, 2 s) to frost (`pw_charge.wav`) | -17 dB | The tell |
 | F2 | 7:17.0 | one-shot | SFX | Frost locks his legs (`ice_crack.mp3`) | -10 dB | Ice crack |
 | F2 | 7:22.0 | one-shot | SFX | CLICK, then the ice shatters off (`w_click.wav`) | -8 dB | The rule shown again |
-| F2 | 7:22.3 | one-shot | SFX | Ice shatter (`ice.wav`) | -11 dB | Freedom |
+| F2 | 7:22.3 | one-shot | SFX | Ice shatter (`ice_crack.mp3`) | -11 dB | Freedom |
 | F2 | 7:32.0 | one-shot | SFX | Fist vs gauntlet clash (`clash1.mp3`) | -9 dB | Exchange 3 |
-| F2 | 7:40.0 | one-shot | SFX | Lightning drops him to one knee (`zap.wav`) | -9 dB | Hero hit on Fine |
-| F2 | 7:40.2 | one-shot | SFX | Thunder tail (`thunder.wav`) | -15 dB | Weight |
+| F2 | 7:40.0 | one-shot | SFX | Lightning drops him to one knee (`electric_zap.mp3`) | -9 dB | Hero hit on Fine |
+| F2 | 7:40.2 | one-shot | SFX | Thunder tail (`thunder_roll.mp3`) | -15 dB | Weight |
 | 9 | 7:45.0 | one-shot | DLG | Mina: He has to get hit first. Every time. He has to get hurt first. (`line_37.flac`) | +0 dB | line 37 (crying) |
 | F2 | 7:58.0 | one-shot | SFX | CLICK; he stands (`w_click.wav`) | -8 dB | Finisher of the round |
 | F2 | 8:20.0 | 10 s | SFX | Visor begins to glow (`krell_hum.mp3`) | -21 dB, fade in 2 s, fade out 2 s | Into Scene 10 |
 | 10.1 | 8:44.0 | 60 s | AMB | The wind drops; distant city (`amb_street.mp3`) | -20 dB, fade in 2 s, fade out 2 s, loop | Late afternoon, uneasy calm |
-| 10.1 | 8:48.0 | one-shot | SFX | HUD scan over Fine (`xbeep.wav`) | -19 dB | Krell studies him |
+| 10.1 | 8:48.0 | one-shot | SFX | HUD scan over Fine (`scifi_scan.mp3`) | -19 dB | Krell studies him |
 | 10.2 | 9:04.0 | 14 s | MUS | Threat drone swells (`threat_drone.mp3`) | -8 dB, fade in 3 s, fade out 2 s | "Then I will wound what you love." |
 | 10 | 9:04.5 | one-shot | DLG | Krell: Adaptive response. Triggered by injury. You adapt to what wounds you. (`line_38.flac`) | +0 dB | line 38 (cold) |
 | 10 | 9:13.0 | one-shot | DLG | Krell: Then I will wound what you love. (`line_39.flac`) | +0 dB | line 39 (cold) |
@@ -157,14 +157,14 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 12.1 | 11:18.0 | 3 s | SFX | Brick's 4th bowl (`spoon_bowl.mp3`) | -17 dB | "Sorry. It's very good soup." |
 | 12 | 11:18.5 | one-shot | DLG | Brick: Sorry. It's very good soup. (`line_48.flac`) | +0 dB | line 48 (happy) |
 | 12 | 11:26.5 | one-shot | DLG | Dot: Mina's photo. Every core swap takes two seconds. White light. For two seconds he has nothing. (`line_49.flac`) | +0 dB | line 49 (determined) |
-| 12.2 | 11:30.0 | one-shot | SFX | Salt shakers moved as the plan (`clink.wav`) | -19 dB | Object reveal |
-| 12 | 11:33.8 | one-shot | DLG | Mina: And every attack he's never used is one you have to bleed for. (`line_50.flac`) | +0 dB | line 50 (sad) |
-| 12 | 11:39.0 | one-shot | DLG | Dot: So we don't let him choose. Brick keeps the Keepers busy. I ring the tower bell: the sound wave should scramble his visor so he can't scan you. Mina blinds him on my signal. (`line_51.flac`) | +0 dB | line 51 (determined) |
-| 12 | 11:50.2 | one-shot | DLG | Fine: No. I go alone. (`line_52.flac`) | +0 dB | line 52 (determined) |
+| 12.2 | 11:30.0 | one-shot | SFX | Salt shakers moved as the plan (`salt_clink.mp3`) | -19 dB | Object reveal |
+| 12 | 11:35.5 | one-shot | DLG | Mina: And every attack he's never used is one you have to bleed for. (`line_50.flac`) | +0 dB | line 50 (sad) |
+| 12 | 11:41.0 | one-shot | DLG | Dot: So we don't let him choose. Brick keeps the Keepers busy. I ring the tower bell: the sound wave should scramble his visor so he can't scan you. Mina blinds him on my signal. (`line_51.flac`) | +0 dB | line 51 (determined) |
+| 12 | 11:52.3 | one-shot | DLG | Fine: No. I go alone. (`line_52.flac`) | +0 dB | line 52 (determined) |
 | 12.4 | 11:54.0 | 10 s | MUS | Piano under Gramps (`sad_piano.mp3`) | -16 dB, fade in 1 s, fade out 2 s | "Standing with someone." |
-| 12 | 11:54.2 | one-shot | DLG | Pip: Can I— (`line_53.flac`) | +0 dB | line 53 (excited) |
-| 12 | 11:55.0 | one-shot | DLG | Fine: No. (`line_54.flac`) | +0 dB | line 54 (angry) |
-| 12 | 11:56.0 | one-shot | DLG | Gramps: That watch was never meant to make you strong, son. It was meant to keep you standing. Standing with someone. (`line_55.flac`) | +0 dB | line 55 (tender) |
+| 12 | 11:55.5 | one-shot | DLG | Pip: Can I— (`line_53.flac`) | +0 dB | line 53 (excited) |
+| 12 | 11:56.3 | one-shot | DLG | Fine: No. (`line_54.flac`) | +0 dB | line 54 (angry) |
+| 12 | 11:57.1 | one-shot | DLG | Gramps: That watch was never meant to make you strong, son. It was meant to keep you standing. Standing with someone. (`line_55.flac`) | +0 dB | line 55 (tender) |
 | 13.1 | 12:03.6 | 25 s | AMB | Rain on the bedroom window (`amb_rain.mp3`) | -16 dB, fade in 0.4 s, fade out 1 s | Night |
 | 13.1 | 12:06.0 | 3 s | SFX | Hat on, slingshot into a pocket (`cloth.mp3`) | -21 dB | The silent choice |
 | 13.1 | 12:20.0 | one-shot | SFX | Window slides open; rain gets louder (`window_open.mp3`) | -13 dB | He climbs out |
@@ -172,9 +172,9 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 14.1 | 12:29.0 | 15 s | MUS | Krell's theme (`krell_theme.mp3`) | -12 dB, fade in 1 s, fade out 2 s | "You came alone." |
 | 14 | 12:34.0 | one-shot | DLG | Krell: You came alone. You people always do. (`line_56.flac`) | +0 dB | line 56 (cold) |
 | F3 | 12:44.0 | 48 s | MUS | Battle score, faster section (`battle_heroic.mp3`) | -11 dB, fade in 0.5 s, fade out 0.06 s; hard cut on "Look behind you." (13:32) | The fake victory |
-| F3 | 12:47.0 | one-shot | SFX | Lightning passes around him (`zap.wav`) | -13 dB | Adapted |
-| F3 | 12:55.0 | one-shot | SFX | Frost: adapted (`ice.wav`) | -13 dB | Adapted |
-| F3 | 13:02.0 | 3 s | SFX | Fire hisses off the puddles (`steam.wav`) | -13 dB, fade out 1 s | Fire skipped off wet ground |
+| F3 | 12:47.0 | one-shot | SFX | Lightning passes around him (`electric_zap2.mp3`) | -13 dB | Adapted |
+| F3 | 12:55.0 | one-shot | SFX | Frost: adapted (`ice_chip.mp3`) | -13 dB | Adapted |
+| F3 | 13:02.0 | 3 s | SFX | Fire hisses off the puddles (`sizzle.mp3`) | -13 dB, fade out 1 s | Fire skipped off wet ground |
 | F3 | 13:08.0 | one-shot | SFX | Flurry up the steps (`pw_shieldhit.wav`) | -11 dB | 5-strike flurry |
 | F3 | 13:08.5 | one-shot | SFX | Flurry up the steps (`pw_shieldhit.wav`) | -11 dB | 5-strike flurry |
 | F3 | 13:09.0 | one-shot | SFX | Flurry up the steps (`hit2.wav`) | -11 dB | 5-strike flurry |
@@ -185,7 +185,7 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 14 | 13:25.5 | one-shot | DLG | Fine: It's over. (`line_57.flac`) | +0 dB | line 57 (tired) |
 | 14 | 13:29.0 | one-shot | DLG | Krell: Look behind you. (`line_58.flac`) | +0 dB | line 58 (amused) |
 | 15.1 | 13:34.0 | 60 s | AMB | Rain (`amb_rain.mp3`) | -12 dB, loop | Continuity |
-| 15.1 | 13:36.0 | 2 s | SFX | Keeper lantern beam hum (`steam.wav`) | -21 dB | Pip is seen |
+| 15.1 | 13:36.0 | 2 s | SFX | Keeper lantern beam hum (`krell_hum.mp3`) | -21 dB | Pip is seen |
 | 15.1 | 13:38.0 | 1.2 s | SFX | Pip slips on the wet roof (`steps_stone.mp3`) | -15 dB | The slip |
 | 15.1 | 13:40.0 | 1.5 s | SFX | Gravity blast at Pip (`pw_hum.wav`) | -11 dB | The threat aimed at the child |
 | 15.1 | 13:41.0 | one-shot | SFX | Fine smashed into the fountain (`fountain_splash.mp3`) | -8 dB | He takes it for Pip |
@@ -205,14 +205,14 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 16 | 14:56.5 | one-shot | DLG | Gramps: Then don't. (`line_64.flac`) | +0 dB | line 64 (tender) |
 | F4 | 15:04.0 | 50 s | AMB | Storm at midnight (`amb_storm.mp3`) | -14 dB, loop | Climax weather |
 | F4 | 15:04.0 | 48 s | MUS | Battle score, full (`battle_heroic.mp3`) | -10 dB, fade in 1 s, fade out 2 s | Every family member gets a beat |
-| F4 | 15:06.0 | one-shot | SFX | Thunder (not under the line) (`thunder.wav`) | -13 dB | Storm |
+| F4 | 15:06.0 | one-shot | SFX | Thunder (not under the line) (`thunder_roll.mp3`) | -13 dB | Storm |
 | 16 | 15:06.0 | one-shot | DLG | Dot: Two seconds. Brick, make him need them. (`line_65.flac`) | +0 dB | line 65 (determined) |
 | 16 | 15:10.5 | one-shot | DLG | Brick: Sorry in advance. (`line_66.flac`) | +0 dB | line 66 (amused) |
 | F4 | 15:14.0 | one-shot | SFX | Brick tackles two Keepers (`hit3.wav`) | -9 dB | Heavy and slow |
-| F4 | 15:14.2 | one-shot | SFX | Metal clang (`clank.wav`) | -11 dB | Keepers are brass |
+| F4 | 15:14.2 | one-shot | SFX | Metal clang (`metal_clang2.mp3`) | -11 dB | Keepers are brass |
 | 17 | 15:16.0 | one-shot | DLG | Brick: Sorry! Sorry! ...Not sorry. (`line_67.flac`) | +0 dB | line 67 (shout) |
 | F4 | 15:22.0 | one-shot | SFX | Dot hauls the bell: BONG (`tower_bell.mp3`) | -5 dB | The plan works |
-| F4 | 15:22.1 | 2 s | SFX | Krell's HUD fills with static (`xbeep.wav`) | -17 dB | His sight is jammed |
+| F4 | 15:22.1 | 2 s | SFX | Krell's HUD fills with static (`scifi_scan.mp3`) | -17 dB | His sight is jammed |
 | F4 | 15:27.0 | one-shot | SFX | Gramps trips a Keeper: "Mind the step." (`body_fall.mp3`) | -13 dB | Gramps's beat |
 | 17 | 15:27.6 | one-shot | DLG | Gramps: Mind the step. (`line_68.flac`) | +0 dB | line 68 (amused) |
 | F4 | 15:33.0 | one-shot | SFX | Mina's FLASH hits the visor (`camera_flash.mp3`) | -8 dB | Mina's beat |
@@ -227,9 +227,9 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | F5 | 16:14.0 | 6 s | SFX | Fused beam roars and bends around him (`pw_laser.wav`) | -13 dB, fade out 1 s | Adapted |
 | F5 | 16:24.0 | 2 s | SFX | White tell: he's switching (`pw_charge.wav`) | -15 dB | Pip's line |
 | 18 | 16:24.5 | one-shot | DLG | Pip: Dad! The white light! He's switching! (`line_70.flac`) | +0 dB | line 70 (shout) |
-| F5 | 16:30.1 | one-shot | SFX | HERO HIT: the gauntlet shatters (`smash.wav`) | -5 dB | Finisher |
+| F5 | 16:30.1 | one-shot | SFX | HERO HIT: the gauntlet shatters (`glass_smash.mp3`) | -5 dB | Finisher |
 | F5 | 16:30.1 | one-shot | SFX | Shockwave sub boom, delayed tail (`boom.mp3`) | -9 dB | Weight |
-| F5 | 16:30.5 | one-shot | SFX | Gems and shards tinkle on the cobbles (`clink.wav`) | -15 dB | The cores scatter; one into the gutter |
+| F5 | 16:30.5 | one-shot | SFX | Gems and shards tinkle on the cobbles (`glass_tinkle.mp3`) | -15 dB | The cores scatter; one into the gutter |
 | 19.1 | 16:34.0 | 40 s | AMB | Rain easing (`amb_rain.mp3`) | -16 dB, fade out 10 s | Rain easing |
 | 19.1 | 16:36.0 | 10 s | SFX | Cracked visor projection flickers (`krell_hum.mp3`) | -23 dB, fade in 1 s, fade out 2 s | His dying world |
 | 19.2 | 16:46.0 | 28 s | MUS | Sad piano for Krell (`sad_piano_long.mp3`) | -16 dB, fade in 2 s, fade out 3 s | "Thirty days..." |
@@ -239,7 +239,7 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 19.3 | 17:06.0 | one-shot | SFX | Light stairs, step tones as he climbs (`k_bell.wav`) | -23 dB | He is gone |
 | 19 | 17:10.4 | one-shot | DLG | Krell: This was never about your town, Inspector. (`line_74.flac`) | +0 dB | line 74 (cold) |
 | 20.1 | 17:14.0 | 35 s | AMB | Birds after rain, drying puddles (`amb_birds_after_rain.mp3`) | -16 dB, fade out 2 s, loop | Relief |
-| 20.1 | 17:14.0 | 6 s | SFX | Townsfolk sweeping (`sweep.wav`) | -21 dB, fade out 2 s, loop | The town rebuilds |
+| 20.1 | 17:14.0 | 6 s | SFX | Townsfolk sweeping (`broom_sweep.mp3`) | -21 dB, fade out 2 s, loop | The town rebuilds |
 | 20.1 | 17:17.0 | 30 s | MUS | Family theme, full (`family_theme.mp3`) | -14 dB, fade in 2 s, fade out 4 s | Relief, home |
 | 20 | 17:17.5 | one-shot | DLG | Guard: Can someone get me down? It's been twelve hours. (`line_75.flac`) | +0 dB | line 75 (tired) |
 | 20.1 | 17:23.0 | one-shot | MEME | Sad trombone on "It's been twelve hours." **[MEME]** (`meme_trombone.mp3`) | -17 dB; source: Freesound CC0 (kirbydx); one line to remove | Runner payoff: the Guard still on the lamppost |
