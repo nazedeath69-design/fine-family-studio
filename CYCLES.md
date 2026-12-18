@@ -173,6 +173,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 76: handshake and hug - C.meet helper, spacing per greeting, hug arms wrap the back, grip/pat sounds
 - cycle 77: shopkeeper flips the OPEN/SHUT card - abOpenSign, C.openSign, cardflip sound
 - cycle 78: car parks, driver climbs out, door shuts, blinkers lock - abParked, carout row, C.parkCar
+- cycle 79: cloud shadows drift over the street on sunny days - abCloudShad, CLOUDSHAD key
 ## Backlog batch 5 (added after cycle 70)
 - [x] idle variety: check watch, stretch, yawn, sneeze while waiting
 - [x] two people share an umbrella and walk together in the rain
@@ -181,7 +182,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] handshake and hug interactions
 - [x] shopkeeper flips the OPEN/CLOSED sign
 - [x] car parks at the kerb, driver gets out, door shuts, lights blink locked
-- [ ] cloud shadows drifting over the street on sunny days
+- [x] cloud shadows drifting over the street on sunny days
 - [ ] upstairs/shop window lights switch on one by one at dusk
 - [ ] busker playing guitar, passer-by drops a coin
 - [ ] snowball throw and hit reaction in snow

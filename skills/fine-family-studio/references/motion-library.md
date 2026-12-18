@@ -283,3 +283,6 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 
 ## Car parks, driver gets out (cycle 78)
 - `C.parkCar(driver,t,x,dir,col)` (driver = an extra from C.add), export `PARK:C.PARK`. Page `abParked`: small sedan on the kerb lane (same baseline as the police car), eases in over 3 s with wheel spin slowing, brake lights glow while braking; front door opens (dark cabin + door slab), the driver fades in and climbs out ('carout' row, mirror of carin: small and raised -> full size on the kerb), steps clear, door shuts, indicators blink twice for the lock. EVs: door x2, carlock (chirp-chirp), carroll (soft tyre squeak). Returns the time the driver can walk off.
+
+## Cloud shadows (cycle 79)
+- Page `abCloudShad` (front layer, in abProps): on sunny days (FXS.summer, or demo key `CLOUDSHAD:{n,spd,a}`), n big soft cool-blue multiply blobs drift left to right across facades, pavement and people; off at night, in rain/storm/fog/snow and indoors. Defaults n 2, spd 5 px/s, a .22.
