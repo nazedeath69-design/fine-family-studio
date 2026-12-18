@@ -23,3 +23,12 @@ Page (interactive viewer)
 - "Fullscreen / TV" button: black background, largest whole-number scale that fits the screen.
 - Touch devices: buttons at least 44 px tall; no horizontal scroll; tap targets spaced.
 - Verified sizes: 390x844 (phone), 1440x900, 1920x1080, 3840x2160.
+
+## Audio master (improvement pass)
+`tools/fight_audio.py` masters the soundtrack itself: gain to -14 LUFS integrated, true-peak limiter, re-measure and
+trim (up to 5 passes), landing within +-0.5 LU and <= -1.5 dBTP. Mux with plain AAC (no volume or limiter filter):
+`ffmpeg -framerate 30 -i f%05d.jpg -f f32le -ar 48000 -ac 1 -i fight.f32 -vf scale=1920:1080:flags=neighbor -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest out.mp4`
+then check the MP4: `ffmpeg -i out.mp4 -af ebur128=peak=true -f null -` (I about -14.5, Peak <= -1.5).
+Buses: sfx (overlap control: the same sound restarted within 60 ms -6 dB, more than 4 one-shots in 250 ms pulled down,
+repeats varied +-1.5 dB / +-3 % pitch), ambience (rain beds), music (real tracks named by the demo's `MUSIC`,
+crossfaded loops, sidechain-ducked up to 8 dB under the sfx bus and dropped through hit-stops).

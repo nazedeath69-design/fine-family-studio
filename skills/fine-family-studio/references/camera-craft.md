@@ -26,3 +26,10 @@ Sources
 - Game Developer, Camera logic in a 2D platformer: https://gamedeveloper.com/design/camera-logic-in-a-2d-platformer
 - Adobe, What is the 180 degree rule: https://www.adobe.com/creativecloud/video/discover/what-is-the-180-degree-rule
 - Toon Boom, Adding ease-in and ease-out to a camera animation: https://docs.toonboom.com/help/storyboard-pro-20/storyboard/camera/add-ease.html
+
+## Shot types in fight_cap (improvement pass)
+`wide`, `two` (o.a/o.b), `track`, `push` (slow push-in), `single` (o.who at z 2, lead room, feet in; `x` locks it on a
+spot the subject walks into), `insert` (close on o.who's hand or o.x/o.y, z 3.2), `face`, `floor`, `ots`, `low`.
+All steady. The capture prints `camera:` warnings for shots under 10 s or more than 6 cuts a minute (fights opt out per
+shot with `{ok:1}`), and the regression counts them. Pattern for street scenes: wide (establish) -> single on the
+moment that needs reading (a reflection, a face) -> wide (the next action), each 10 s or more.

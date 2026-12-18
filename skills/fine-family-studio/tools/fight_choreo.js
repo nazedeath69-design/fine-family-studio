@@ -59,7 +59,7 @@ function Choreo(start){
   // car horn at t: everyone not mid-move flinches (STARTLE) and turns toward x for 2.5 s
   o.XING=null;o.crossing=(x,green)=>{o.XING={x,green};green.forEach(g=>{for(let b=g[0];b<g[1]-.1;b+=.5)EV.push([+b.toFixed(3),'xbeep',1,'ins',0]);});return o;};
   // walk to the kerb at the crossing, wait for the walk light (look at the signal), then cross toward camera and leave the frame; returns the time they are gone
-  o.cross=(id,t,tg,off=0)=>{const x=o.XING.x+off;o.go(id,t,x);const tw=+(t+Math.abs(X[id]-x)/40+.4).toFixed(3);S[id].push([tw,'idle',x,DIR[id]]);EV.push([tw,'look',0,id,o.XING.x+17]);S[id].push([tg,'cross',x,DIR[id],'out']);o.hide(id,+(tg+2.7).toFixed(3));return +(tg+2.7).toFixed(3);};
+  o.cross=(id,t,tg,off=0)=>{const x=o.XING.x+off,tw=+(t+Math.abs(X[id]-x)/WS(id)+.4).toFixed(3);o.go(id,t,x);S[id].push([tw,'idle',x,DIR[id]]);EV.push([tw,'look',0,id,o.XING.x+17]);S[id].push([tg,'cross',x,DIR[id],'out']);o.hide(id,+(tg+2.7).toFixed(3));return +(tg+2.7).toFixed(3);};
   o.crossIn=(id,t,off=0)=>{const x=o.XING.x+off;X[id]=x;S[id].push([t,'cross',x,DIR[id],'in']);S[id].push([+(t+2.7).toFixed(3),'idle',x,DIR[id]]);return +(t+2.7).toFixed(3);};
   o.FEED=null;// feed pigeons: id sits at bx (bench) turned dir, tossing crumbs for d s; n extra pigeons fly in
   o.feedPigeons=(id,t,bx,dir,d=8,n=4)=>{X[id]=bx;DIR[id]=dir;S[id].push([t,'feed',bx,dir]);S[id].push([+(t+d).toFixed(3),'sit',bx,dir]);o.FEED={t,x:bx,dir,d,id};for(let i=0;i<n;i++)o.PIGEONS.push({x:bx+dir*(14+((i*37)%18)),at:+(t+1.2+i*.7).toFixed(3)});for(let k=0;k<d;k+=1.6)EV.push([+(t+k+.25).toFixed(3),'crumbs',1,id,0]);return o;};
@@ -83,11 +83,11 @@ function Choreo(start){
   // hold the door: h walks to the side of the shop door at dx and holds it open; g walks up, nods thanks, goes in; h follows. Returns the time h is inside.
 // meet: a and b walk toward each other, stop face to face (handshake 24 px apart, hug 13 px) and play the move together. Returns when it ends.
   o.meet=(a,b,t,kind='handshake')=>{const gap=kind==='hug'?13:24,mx=(X[a]+X[b])/2,sa=X[a]<X[b]?-1:1,xa=Math.round(mx+sa*gap/2),xb=Math.round(mx-sa*gap/2);
-   o.go(a,t,xa);o.go(b,t,xb);const ta=+(t+Math.max(Math.abs(X[a]-xa),Math.abs(X[b]-xb))/40+.6).toFixed(3);X[a]=xa;X[b]=xb;DIR[a]=-sa;DIR[b]=sa;
+   const ta=+(t+Math.max(Math.abs(X[a]-xa)/WS(a),Math.abs(X[b]-xb)/WS(b))+.6).toFixed(3);o.go(a,t,xa);o.go(b,t,xb);X[a]=xa;X[b]=xb;DIR[a]=-sa;DIR[b]=sa;
    o.move(a,ta,kind);o.move(b,ta,kind);EV.push([+(ta+(kind==='hug'?.7:.5)).toFixed(3),kind==='hug'?'pat':'grip',1,a,0]);return +(ta+(kind==='hug'?2.3:1.5)).toFixed(3);};
-  o.holdDoor=(h,g,t,dx)=>{const side=X[h]<dx?-1:1,hx=dx+side*13;o.go(h,t,hx);const ta=+(t+Math.abs(X[h]-hx)/40+.5).toFixed(3);X[h]=hx;DIR[h]=-side;S[h].push([ta,'holddoor',hx,-side,dx]);
-   const tg=+(ta+.4).toFixed(3);o.go(g,tg,dx);const tn=+(tg+Math.abs(X[g]-dx)/40+.4).toFixed(3);X[g]=dx;EV.push([tn,'look',0,g,hx]);EV.push([tn,'look',0,h,dx]);o.move(g,tn,'nod');const te=+(tn+.9).toFixed(3);S[g].push([te,'enter',dx,DIR[g]]);(o.AWAY[g]=o.AWAY[g]||[]).push([+(te+2).toFixed(3),999]);EV.push([+(te+.4).toFixed(3),'shopbell',1,g,0]);
-   const th=+(te+1.6).toFixed(3);S[h].push([th,'enter',dx,DIR[h]]);EV.push([+(th+.4).toFixed(3),'shopbell',1,h,0]);(o.AWAY[h]=o.AWAY[h]||[]).push([+(th+2).toFixed(3),999]);X[h]=dx;return +(th+2).toFixed(3);};
+  o.holdDoor=(h,g,t,dx)=>{const side=X[h]<dx?-1:1,hx=dx+side*13,ta=+(t+Math.abs(X[h]-hx)/WS(h)+.5).toFixed(3);o.go(h,t,hx);X[h]=hx;DIR[h]=-side;S[h].push([ta,'holddoor',hx,-side,dx]);
+   const tg=+(ta+.4).toFixed(3),tn=+(tg+Math.abs(X[g]-dx)/WS(g)+.4).toFixed(3);o.go(g,tg,dx);X[g]=dx;EV.push([tn,'look',0,g,hx]);EV.push([tn,'look',0,h,dx]);o.move(g,tn,'nod');const te=+(tn+.9).toFixed(3);S[g].push([te,'enter',dx,DIR[g]]);(o.AWAY[g]=o.AWAY[g]||[]).push([+(te+2).toFixed(3),999]);EV.push([+(te+.4).toFixed(3),'shopbell',1,g,0]);
+   const tw=+(te+1.6).toFixed(3),th=+(tw+Math.abs(hx-dx)/WS(h)+.3).toFixed(3);DIR[h]=Math.sign(dx-hx)||DIR[h];o.go(h,tw,dx);S[h].push([th,'enter',dx,DIR[h]]);EV.push([+(th+.4).toFixed(3),'shopbell',1,h,0]);(o.AWAY[h]=o.AWAY[h]||[]).push([+(th+2).toFixed(3),999]);X[h]=dx;return +(th+2).toFixed(3);};
   // shop door card: C.openSign(door 0..2, open at start?, [flip times]) - a hand behind the glass turns OPEN/SHUT; export OPENSIGN:C.OPENSIGN
   // park a car: C.parkCar(driverId,t,x,dir,col) - car rolls in from off screen over 3 s and stops at x; the driver (an extra added with C.add) climbs out at the front door, shuts it, steps clear, the car blinks locked. Export PARK:C.PARK. Returns the time the driver is free to walk.
   // busker: C.busker(id,t0,t1) plays guitar at X[id] facing DIR[id] (case in front); C.tip(id,t,busker) walks to the case, drops a coin, returns the time it's done. Export BUSK:C.BUSK,TIPS:C.TIPS.
@@ -105,11 +105,11 @@ function Choreo(start){
   // cafe table: C.cafeSit(id,t,x,dir,dur) - walks to the bistro chair at x, sits facing dir with a small table in front, and every 6 s reaches for the cup, sips, sets it down with a clink; export CAFESET:C.CAFESET. Returns the time they stand.
   o.CAFESET=[];o.cafeSit=(id,t,x,dir=1,dur=12)=>{const ts=+(t+Math.abs(X[id]-x)/WS(id)+.5).toFixed(3);o.go(id,t,x);DIR[id]=dir;S[id].push([ts,'sit',x,dir,undefined,{cafe:1}]);o.CAFESET.push({id,x,dir});for(let k=0;k+3<dur;k+=6)EV.push([+(ts+1+k+2.9).toFixed(3),'clink',1,id,0]);S[id].push([+(ts+dur).toFixed(3),'idle',x,dir]);return +(ts+dur).toFixed(3);};
   // skateboarder: C.skate(id,t,x0,x1,{carve}) - shows at x0 on a board, pushes off, rolls to x1 (62 px/s), carves out round a pedestrian standing at carve; hides at the end if x1 is off screen. Returns the arrival time.
-  o.skate=(id,t,x0,x1,{carve=null}={})=>{const dir=x1>x0?1:-1,dur=+(Math.abs(x1-x0)/62+.5).toFixed(3);X[id]=x1;DIR[id]=dir;S[id].push([t,'skate',x0,x1,dir,{t0:t,carve}]);EV.push([+(t+.1).toFixed(3),'skate',1,id,0,dur]);for(let k=0;k*1.5+.9<dur&&k<6;k++)EV.push([+(t+k*1.5+.45).toFixed(3),'scuff',1,id,0]);if(carve!=null){const tc=t+.45+Math.abs(carve-x0)/62;EV.push([+(tc-.5).toFixed(3),'look',1,id,carve-dir*20]);EV.push([+(tc+.5).toFixed(3),'look',1,id,carve+dir*40]);}if(x1<-20||x1>260)o.hide(id,+(t+dur).toFixed(3));return +(t+dur).toFixed(3);};
+  o.skate=(id,t,x0,x1,{carve=null}={})=>{const dir=x1>x0?1:-1,dur=+(Math.abs(x1-x0)/62+.5).toFixed(3);X[id]=x1;DIR[id]=dir;S[id].push([t,'skate',x0,x1,dir,{t0:t,carve}]);EV.push([+(t+.1).toFixed(3),'skate',1,id,0,dur]);for(let k=0;k*1.5+.9<dur&&k<6;k++)EV.push([+(t+k*1.5+.45).toFixed(3),'scuff',1,id,0]);if(carve!=null){const tc=t+.45+Math.abs(carve-x0)/62;o.lane(id,tc-.9,-1,.7);o.lane(id,tc+.5,0,.8);EV.push([+(tc-.5).toFixed(3),'look',1,id,carve-dir*20]);EV.push([+(tc+.5).toFixed(3),'look',1,id,carve+dir*40]);}if(x1<-20||x1>260)o.hide(id,+(t+dur).toFixed(3));return +(t+dur).toFixed(3);};
   const WS=id=>id==='gra'?26:40;   // walk speed: Gramps walks with his cane at 26 px/s (fight_cap 'go')
   o.WINCLEAN=null;o.cleanWindow=(id,t,wx,dur=8)=>{const ta=+(t+Math.abs(X[id]-wx)/WS(id)+.5).toFixed(3);o.go(id,t,wx);X[id]=wx;S[id].push([ta,'squeegee',wx,DIR[id]]);o.WINCLEAN={x:wx,t0:+(ta+.4).toFixed(3),t1:+(ta+.4+dur).toFixed(3)};for(let k=0;k<dur;k+=1.1)EV.push([+(ta+.5+k).toFixed(3),'squeak',1,id,0]);S[id].push([+(ta+.6+dur).toFixed(3),'idle',wx,DIR[id]]);return +(ta+.6+dur).toFixed(3);};
   o.BUSK=null;o.TIPS=[];o.busker=(id,t0,t1)=>{o.BUSK={id,t0,t1};S[id].push([t0,'busk',X[id],DIR[id]]);S[id].push([t1,'idle',X[id],DIR[id]]);EV.push([t0,'guitar',1,id,0,+(t1-t0).toFixed(2)]);return o;};
-  o.tip=(id,t,b)=>{const cx=X[b]+15*DIR[b],side=DIR[b],tx=cx+side*16;o.go(id,t,tx);const ta=+(t+Math.abs(X[id]-tx)/40+.5).toFixed(3);X[id]=tx;DIR[id]=-side;S[id].push([ta,'tip',tx,-side]);o.TIPS.push({id,t:+(ta+.35).toFixed(3)});EV.push([+(ta+.9).toFixed(3),'coin',1,id,0]);return +(ta+1.1).toFixed(3);};
+  o.tip=(id,t,b)=>{const cx=X[b]+15*DIR[b],side=DIR[b],tx=cx+side*16,ta=+(t+Math.abs(X[id]-tx)/WS(id)+.5).toFixed(3);o.go(id,t,tx);X[id]=tx;DIR[id]=-side;S[id].push([ta,'tip',tx,-side]);o.TIPS.push({id,t:+(ta+.35).toFixed(3)});EV.push([+(ta+.9).toFixed(3),'coin',1,id,0]);return +(ta+1.1).toFixed(3);};
   o.PARK=[];o.parkCar=(id,t,x,dir=1,col)=>{const D=3,ta=+(t+D+.5).toFixed(3),dx=x+10*dir,q=o.EXTRA.find(e=>e.id===id);if(q){q.show=ta;q.x=dx;q.dir=-dir;}X[id]=dx;DIR[id]=dir;
    o.PARK.push({t,x0:dir>0?-45:285,x1:x,d:D,dir,col,door:[+(ta-.3).toFixed(3),+(ta+1.3).toFixed(3)],lock:+(ta+2.6).toFixed(3)});S[id].push([ta,'carout',dx,dir]);
    EV.push([+(ta-.1).toFixed(3),'door',1,id,0]);EV.push([+(ta+1.3).toFixed(3),'door',1,id,0]);EV.push([+(ta+2.6).toFixed(3),'carlock',1,id,0]);EV.push([t,'carroll',1,id,0]);
@@ -208,7 +208,9 @@ function Choreo(start){
   // sprinkler on the shop front at x, with a fire alarm bell 18 px to its right ringing from t-.5 ({alarm:false} for none): sprays down for d s from t, puts out fire and fighters within 30 px and leaves a puddle. Export SPRINK:C.SPRINK.
   o.sprinkler=(t,x,d=6,{alarm=true}={})=>{o.SPRINK.push({x,t,d,alarm});if(alarm)EV.push([+(t-.5).toFixed(3),'alarm',1,'ins',0,+(d+.5).toFixed(2)]);EV.push([t,'water',1,'ins',0]);EV.push([+(t+.4).toFixed(3),'steam',1,'ins',0]);EV.push([+(t+2.5).toFixed(3),'water',1,'ins',0]);return o;};
   // extra people (NPCs such as the firefighters 'fir' and 'fi2'): o.add(id,x,dir) then drive them with go/guard/idle/move. Export EXTRA:C.EXTRA.
-  o.add=(id,x,dir,mood='neutral',{show=null}={})=>{S[id]=[];MOOD[id]=[];X[id]=x;DIR[id]=dir;o.EXTRA.push({id,x,dir,mood,show});S[id].push([0,'idle',x,dir]);return o;};
+  // depth lanes: C.lane(id,t,lane,dur) moves someone to the back row (-1), main row (0) or front row (+1) over dur s (best while walking); export LANES:C.LANES
+  o.LANES=[];o.lane=(id,t,l,dur=.6)=>{o.LANES.push([+(+t).toFixed(3),id,l,dur]);return o;};
+  o.add=(id,x,dir,mood='neutral',{show=null,lane=0}={})=>{S[id]=[];MOOD[id]=[];X[id]=x;DIR[id]=dir;o.EXTRA.push({id,x,dir,mood,show});if(lane)o.LANES.push([0,id,lane,.01]);S[id].push([0,'idle',x,dir]);return o;};
   // firefighter at a hydrant (a 'hydrant' prop within ~70 px): crouch and couple the hose, then spray a long arcing stream (~115 px) for d s.
   // The stream puts out props and fighters and leaves a puddle ~80-125 px ahead. hit: ids knocked back a step and sputtering (hurt rows).
   o.hoseUp=(id,t)=>{o.move(id,t,'hoseup',1);return +(t+D.hoseup).toFixed(3);};
@@ -226,7 +228,7 @@ function Choreo(start){
   // turns to dirW and walks 90 px (3 s) with r over the shoulder - off screen if the truck is that way. Returns the end time.
   const KB0=r=>-12*DIR[r];
   o.carrySpot=(r,{kb=KB0(r)}={})=>X[r]+kb-38*DIR[r];
-  o.carry=(c,r,t,{dirW=1,kb=KB0(r)}={})=>{const cx=o.carrySpot(r,{kb}),dr=DIR[r];X[c]=cx;S[c].push([t,'m','liftcarry',cx,DIR[c],1]);S[r].push([t,'m','liftedup',X[r],dr,1]);
+  o.carry=(c,r,t,{dirW=1,kb=KB0(r)}={})=>{const cx=o.carrySpot(r,{kb}),dr=DIR[r];X[c]=cx;S[c].push([t,'m','liftcarry',cx,DIR[c],1]);S[r].push([t,'m','liftedup',X[r],dr,1]);EV.push([t,'carried',0,r,0]);
     const t1=+(t+D.liftcarry).toFixed(3);DIR[c]=dirW;DIR[r]=dirW;S[c].push([t1,'m','carrywalk',cx,dirW,1]);S[r].push([t1,'m','carried',cx-kb,dirW,1]);X[c]=cx+90*dirW;X[r]=X[c];return +(t1+D.carrywalk).toFixed(3);};
   // ambulance: drives from x0 to x1 over d s from t (siren at t-.8), lights flash; the side door (x = o.ambDoor()) opens at t+d+.4.
   // o.ambLeave(t,x2,{d}) closes the door at t-.4 and drives off to x2 with the siren. Export AMB:C.AMB.

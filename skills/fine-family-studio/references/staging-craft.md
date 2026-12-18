@@ -18,3 +18,10 @@
 
 ## Entrance beat template (use in every shot list)
 Who enters | From (left/right/door) | Reason | Speed | Mark | What they do on arrival (turn, greet, freeze) | Who reacts
+
+## Depth lanes (improvement pass)
+Three rows on the pavement: back (-1), main (0), front (+1). Back stands 4 px further up and 8% smaller, front 4 px
+lower and 8% larger; drawn back to front. `C.add(id,x,dir,mood,{lane})` places someone in a row, `C.lane(id,t,lane,dur)`
+moves them (best while walking: it reads as a step aside); export `LANES:C.LANES`. Use it to stop people stacking on
+one line: passers-by in the back row, someone walking close to camera in the front row, and to let a skater or
+runner pass *behind* someone (the skater's carve does this itself). Held items follow the lane (heldPos).

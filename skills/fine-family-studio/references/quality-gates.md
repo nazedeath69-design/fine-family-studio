@@ -34,3 +34,9 @@ Camera audit (run before delivering; the page enforces it, verify anyway)
 - [ ] Afterimages sit behind the dashing fighter (never tint the fighter himself); launched fighters land inside the frame.
 - [ ] Fight camera: cut-ins keep the face in frame (not during a dash); punch-ins return to the base shot; launches and the victory jump stay fully in frame.
 
+
+## Automated checks (improvement pass) - run `tools/regress.sh [page] [out] [baseline]`
+Per demo: page errors, frame count, camera-rule warnings, `motion_check.py` (TELEPORT > 7 px a frame, JITTER x flips,
+POP-IN a character appearing mid-screen away from a door) and `visual_diff.py` against the stored baseline (mean pixel
+difference > 6 on any sampled frame = CHANGED, with a before|after sheet diff.jpg). A CHANGED demo is looked at, not
+auto-failed: intended changes become the new baseline with `REBASE=1`.

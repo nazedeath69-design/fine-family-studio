@@ -30,3 +30,10 @@ Places: bathroom, library, hospital, airport, bank (17 places in total with the 
 - Glossy floors (`GLOSS`: kitchen, diner, supermarket, hospital, airport, bank, subway, bathroom, classroom, office) mirror characters and props faintly.
 - Rooms (`INT`) get a depth pass in `depthPass`: dark ceiling and corners, floor falloff, perspective floor lines, a window light patch.
 - Wheels turn with the distance travelled (`WHEELS`, `wheelsFx`): taxi (bar spokes and tread), bike (spokes and pedals), cart, wheelchair. The taxi bounces and kicks dust while driving. To give a new wheeled prop spinning wheels, add an entry to `WHEELS` with wheel centres in sprite pixels.
+
+## Prop contrast rule (improvement pass)
+A prop must read against what is directly behind it. Check with `tools/contrast_audit.py frame.jpg name:x,y,w,h ...`
+(world px): it passes with brightness contrast >= 1.6 OR colour difference (CIE76 dE) >= 25 against a 3 px ring
+round the prop. A failing prop gets a 1 px dark outline (pixel-art selout) or a different colour. Examples: the cafe
+cup (white on pale glass, 1.09) got a dark outline (7.0); the pink hopscotch chalk passes on hue (dE 31) though its
+brightness matches the pavement.

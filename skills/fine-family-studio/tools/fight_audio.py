@@ -6,11 +6,26 @@ def load(f):
     r=subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
     a=np.frombuffer(r,np.float32).copy();return a/(np.abs(a).max()+1e-9)
 S={k:load(f) for k,f in {k:os.path.join(SFX,f) for k,f in dict(wh='whoosh.mp3',b1='bodyhit1.mp3',b2='bodyhit2.mp3',fall='bodyfall.mp3',boom='boom.mp3',zap='zap.wav',charge='charge.wav',tp='teleport.mp3',fire='fire.wav',ice='ice.wav',water='water.wav',steam='steam.wav',alarm='alarm.wav',rain='rain.wav',siren='siren.wav',burst='burst.wav',door='door.wav',clank='clank.wav',cuffs='cuffs.wav',cheer='cheer.wav',popper='popper.wav',thunder='thunder.wav',highfive='highfive.wav',smash='smash.wav',skid='skid.wav',gust='gust.wav',bell='bell.wav',ring='ring.wav',mail='mail.wav',bark='bark.wav',horn='horn.wav',shopbell='shopbell.wav',bounce='bounce.wav',shutter='shutter.wav',xbeep='xbeep.wav',crumbs='crumbs.wav',page='page.wav',sweep='sweep.wav',doorbell='doorbell.wav',creak='creak.wav',sneeze='sneeze.wav',coin='coin.wav',guitar='guitar.wav',snowhit='snowhit.wav',dogshake='dogshake.wav',flutter='flutter.wav',rustle='rustle.wav',clink='clink.wav',skate='skate.wav').items()}.items()}
-ev=json.load(open('fight_events.json'));N=int(ev['frames']/30*SR)+SR;mix=np.zeros(N,np.float32)
-def put(a,t,g,rate=1.0,cut=None):
+ev=json.load(open('fight_events.json'));N=int(ev['frames']/30*SR)+SR;mix=np.zeros(N,np.float32);amb=np.zeros(N,np.float32)   # mix = sfx bus, amb = ambience bus (rain, hose, crowd beds)
+VOICES=[]   # (start time, id of the source array) of every one-shot placed, for overlap control
+RNG=np.random.default_rng(7)
+def put(a,t,g,rate=1.0,cut=None,bus=None):
+    """place a sound on a bus (sfx by default). Overlap control: the same source restarted within 60 ms is pulled
+    down 6 dB (no flamming / phasing), and past 4 one-shots in 250 ms each extra one is pulled down 3 dB more.
+    A short source repeated often (steps, scuffs) gets +-1.5 dB and +-3 % pitch so repeats never sound identical."""
+    if t<0:a=a[int(-t*SR):];t=0
+    src=id(a);bus=mix if bus is None else bus
+    if bus is mix and len(a)<3*SR:
+        same=[v for v in VOICES if v[1]==src and 0<=t-v[0]<.06]
+        if same:g*=.5
+        near=sum(1 for v in VOICES if 0<=t-v[0]<.25)
+        if near>=4:g*=.7**(near-3)
+        if sum(1 for v in VOICES if v[1]==src)>=2:g*=10**(RNG.uniform(-1.5,1.5)/20);rate*=RNG.uniform(.97,1.03)
+        VOICES.append((t,src))
     if rate!=1.0:a=np.interp(np.arange(0,len(a),rate),np.arange(len(a)),a).astype(np.float32)
     if cut:a=a[:int(cut*SR)]*np.minimum(1,np.linspace(4,0,int(min(cut,len(a)/SR)*SR))[:len(a[:int(cut*SR)])])
-    i=int(t*SR);n=min(len(a),N-i);mix[i:i+n]+=a[:n]*g
+    i=int(t*SR);n=min(len(a),N-i)
+    if n>0:bus[i:i+n]+=a[:n]*g
 pr={'punch':1.25,'cross':1.15,'uppercut':1.05,'haymaker':.85,'kick':1.0,'highkick':.95,'spinkick':.9,'swing':.8}
 k=0;duck=[]
 for e in ev['log']:
@@ -48,7 +63,7 @@ for e in ev['log']:
         if kd=='hose':src=np.interp(np.arange(0,len(src),.8),np.arange(len(src)),src).astype(np.float32)
         a=np.tile(src,int(L*SR/len(src))+1)[:int(L*SR)].copy();f=min(int(.8*SR),len(a)//3);a[:f]*=np.linspace(0,1,f);a[-f:]*=np.linspace(1,0,f);RK=[(x['t'],float(x.get('h'))) for x in ev['log'] if x.get('k')=='rk' and isinstance(x.get('h'),(int,float))] if kd=='rain' else []
         if RK:kt,kv=zip(*sorted(RK));a*=np.clip(np.interp(t+np.arange(len(a))/SR,kt,kv),0,2.2).astype(np.float32)*.55+.08   # follows the rain intensity ramp
-        put(a,t,.75 if kd=='hose' else .9)
+        put(a,t,.75 if kd=='hose' else .9,bus=None if kd=='hose' else amb)   # rain is a bed: ambience bus, no ducking trigger
     elif kd=='cuffs':c=S['cuffs'][:int(.62*SR)].copy();f=int(.12*SR);c[-f:]*=np.linspace(1,0,f);put(c,t-.3,.6)   # handcuffs ratchet (peak at .34 s)
     elif kd=='cheer':  # crowd cheering and clapping, looped for tag seconds with fades
         h=e.get('h');L=float(h) if isinstance(h,(int,float)) else 4.0;a=np.tile(S['cheer'],int(L*SR/len(S['cheer']))+1)[:int(L*SR)].copy();f=min(int(.6*SR),len(a)//3);a[:f]*=np.linspace(0,1,f);a[-f:]*=np.linspace(1,0,f);put(a,t,.55)
@@ -115,16 +130,61 @@ for e in ev['log']:
     elif kd=='burst':put(S['burst'],t,.8);put(S['b2'],t+.02,.4,.7)   # hydrant cap pops off
     elif kd=='steam':put(S['steam'],t,.6,1.0,1.2)    # fire going out
     elif kd=='beamclash':put(S['boom'],t,.5,.8,1.2);put(S['zap'],t,.4,.8,1.0);duck.append((t,t+e.get('fz',0)+.3))
-# light percussion bed: low kick on beats at 120bpm + hat, ducked under hits
-tt=np.arange(N)/SR;bed=np.zeros(N,np.float32)
-for b in np.arange(0.0,ev['frames']/30-2.5,.375):   # 160 bpm: fast fight tempo, to the end of the video
-    i=int(b*SR);n=int(.18*SR);x=np.arange(n)/SR
-    bed[i:i+n]+=np.sin(2*np.pi*(55+60*np.exp(-x*30))*x)*np.exp(-x*18)*.5
-    j=int((b+.1875)*SR);h=np.random.default_rng(int(b*10)).standard_normal(int(.04*SR))*np.exp(-np.arange(int(.04*SR))/SR*90)*.08;bed[j:j+len(h)]+=h
-fs=int((ev['frames']/30-2.4)*SR);bed[fs:]*=np.linspace(1,0,N-fs)
+# ---- music bus: real licensed tracks named by the demo (MUSIC=[[t, name, gain dB], ...] -> assets/music/<name>.*),
+# looped with 1.5 s crossfades and faded out over the last 2.4 s; a fight demo with no MUSIC falls back to the old
+# kick/hat bed (temporary, until its track is sourced); calm demos get no music rather than a fight beat.
+MUSDIR=os.environ.get('FF_MUSIC',os.path.join(SFX,'..','music'));L=ev['frames']/30
+def music_track(name):
+    for ext in ('.mp3','.ogg','.wav','.flac'):
+        f=os.path.join(MUSDIR,name+ext)
+        if os.path.exists(f):return load(f)
+    print('music: missing',name,'in',MUSDIR);return None
+def loop_to(a,n,xf):
+    """a looped to n samples with xf-sample crossfades at each seam"""
+    if len(a)>=n:return a[:n].copy()
+    xf=min(xf,len(a)//3);out=a.copy()
+    while len(out)<n:out=np.concatenate([out[:-xf],out[-xf:]*np.linspace(1,0,xf)+a[:xf]*np.linspace(0,1,xf),a[xf:]])
+    return out[:n].astype(np.float32)
+assert len(loop_to(np.ones(100,np.float32),350,10))==350 and abs(loop_to(np.ones(100,np.float32),350,10)-1).max()<1e-6   # seams sum to unity
+mus=np.zeros(N,np.float32);plan=ev.get('music') or []
+for j,(t0,name,gdb) in enumerate(plan):
+    t1=plan[j+1][0] if j+1<len(plan) else L;a=music_track(name)
+    if a is None or name=='none':continue
+    xf=int(1.5*SR);n=min(int((t1-t0+(1.5 if j+1<len(plan) else 0))*SR),N-int(t0*SR));out=loop_to(a,n,xf)
+    rms=np.sqrt(np.mean(out**2))+1e-9;out=out*(.1/rms)*10**(gdb/20)   # every track to the same bed level, then the demo's trim (dB)
+    fi=min(int(.8*SR),n);out[:fi]*=np.linspace(0,1,fi)
+    if j+1<len(plan) and n>xf:out[-xf:]*=np.linspace(1,0,xf)   # crossfade into the next cue
+    i0=int(t0*SR);mus[i0:i0+n]+=out
+if not plan and any(e['k'] in ('hit','clash','swish') for e in ev['log']):   # temporary fight fallback
+    for b in np.arange(0.0,L-2.5,.375):
+        i=int(b*SR);n=int(.18*SR);x=np.arange(n)/SR
+        mus[i:i+n]+=np.sin(2*np.pi*(55+60*np.exp(-x*30))*x)*np.exp(-x*18)*.3
+        j=int((b+.1875)*SR);h=np.random.default_rng(int(b*10)).standard_normal(int(.04*SR))*np.exp(-np.arange(int(.04*SR))/SR*90)*.05;mus[j:j+len(h)]+=h
+fs=int((L-2.4)*SR);mus[fs:]*=np.linspace(1,0,N-fs)
+# ---- ducking: hard drop through hit-stops (duck list) + sidechain: music follows the sfx bus down by up to 8 dB
 env=np.ones(N,np.float32)
 for a,b in duck:
     i,j=int(a*SR),int(b*SR);env[i:j]=0.08;r=int(.15*SR);env[j:j+r]=np.minimum(env[j:j+r],np.linspace(.08,1,len(env[j:j+r])))
-mix+=bed*.6*env
-pk=np.abs(mix).max();mix=mix/pk*0.89
-mix.astype(np.float32).tofile('fight.f32')
+hop=int(.01*SR);fr=np.sqrt(np.convolve(mix**2,np.ones(int(.05*SR))/int(.05*SR),'same')[::hop])+1e-9
+db=20*np.log10(fr);red=np.clip((db+30)/12,0,1)*8   # sfx above -30 dBFS starts pulling the music, full 8 dB at -18
+sm=np.zeros_like(red);g=0
+for i,v in enumerate(red):g=v if v>g else g+(v-g)*(hop/SR)/.3;sm[i]=g   # instant attack, 300 ms release
+sc=10**(-np.repeat(sm,hop)[:N]/20);sc=np.pad(sc,(0,max(0,N-len(sc))),constant_values=1)
+mix=mix+amb*.9+mus*env*sc
+# ---- master: gain to -14 LUFS integrated (YouTube's reference), true-peak limiter at -1.5 dBTP, re-measure and trim
+# twice (sparse street mixes are peaky: plain normalisation would stop at the peak ceiling, several LU short)
+import tempfile
+def meas(path):
+    m=subprocess.run(['ffmpeg','-hide_banner','-f','f32le','-ar',str(SR),'-ac','1','-i',path,'-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr
+    I=float(m[m.rfind('I:'):].split()[1]);P=float(m[m.rfind('Peak:'):].split()[1]);return I,P
+tmp=tempfile.mkdtemp();raw=os.path.join(tmp,'raw.f32');mix.astype(np.float32).tofile(raw);cur=raw
+if np.abs(mix).max()>0:
+    I0,P0=meas(raw);gain=-14-I0
+    for k in range(5):
+        nxt=os.path.join(tmp,f'm{k}.f32')
+        subprocess.run(['ffmpeg','-loglevel','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i',raw,'-af',f'volume={gain:.2f}dB,alimiter=limit={10**(-3.0/20):.4f}:attack=1:release=60:level=disabled:asc=1','-f','f32le','-ar',str(SR),'-ac','1',nxt],check=True)
+        I,Pk=meas(nxt);cur=nxt
+        if abs(I+14)<=.4:break
+        gain+=-14-I
+    print(f'master: in {I0:.1f} LUFS -> {I:.1f} LUFS, true peak {Pk:.1f} dBTP')
+import shutil;shutil.copy(cur,'fight.f32')

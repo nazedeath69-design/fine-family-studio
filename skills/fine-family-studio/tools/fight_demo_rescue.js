@@ -4,6 +4,7 @@ const {Choreo}=require('./fight_choreo.js');
 const C=Choreo({x:{ins:50,vil:120}});
 const ta=C.truck(1.0,300,205,{d:2.5,dir:-1,lights:14});    // arrives at 3.5
 C.add('fir',178,-1,'neutral',{show:ta+.2}).add('fi2',196,-1,'neutral',{show:ta+.5});
+C.EV.push([+(ta+.1).toFixed(3),'door',1,'fir',0],[+(ta+.4).toFixed(3),'door',1,'fi2',0]);   // cab doors as the crew climbs out
 C.mood('ins',0,'angry').mood('vil',0,'angry');
 C.guard('ins',0).guard('vil',0);
 C.breath(.3,'vil',{res:'shield'});                         // the crate between them catches

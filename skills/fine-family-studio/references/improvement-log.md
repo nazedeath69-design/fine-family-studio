@@ -208,3 +208,18 @@ Next: hat and hood lag on jumps, scarf and tie flutter, sleeves bunching at the 
 - Added police car, arrest (cuff/cuffed with drawn cuffs), perp walk into the car, cheering/clapping crowd, two officer NPCs; earshot cuffs (ratchet) and crowd cheer sounds.
 - Fixed: crowd packed too tight (merged silhouettes) -> ~25 px spacing; second officer used as crowd control so the perp-walk path stays clear.
 - Next ideas: news van and reporter, confetti, Tock escaping from the car (Part 2 hook).
+
+## Improvement pass after the 100 cycles (director: "go until 8, skip the voices", better audio)
+1. Depth lanes (back/main/front rows, `C.lane`, `LANES`); the skater now carves behind people via the back lane.
+2. Hands: spread finger-tips on open hands, knuckle line on fists, new `grip` for held cups/tools; skater balance arms low and open.
+3. Prop contrast rule + `tools/contrast_audit.py` (brightness 1.6 or colour dE 25); cafe cup outlined.
+4. Shop-window reflection masked to real glass pixels (doorways cut out), no more ghost on the door.
+6. Audio master: -14 LUFS / <= -1.5 dBTP measured on the MP4; buses, overlap control, sidechain ducking, real-music plan (`MUSIC`).
+7. Shot types `single` and `insert`; capture warns on shots under 10 s; showcase re-cut wide / single / wide.
+8. `motion_check.py` (teleport, jitter, pop-in), `visual_diff.py` (baseline compare), `regress.sh` runs both per demo.
+   First catch: ambulance demo - the firefighter was shuffled aside by the vehicle "parting" rule for a truck already
+   parked at the start, then snapped back 12 px; parting now skips vehicles present when the scene opens.
+Sourcing real music and power SFX: Openverse anonymous search quota exhausted (10/day, shared); resumes at the reset.
+Power-sound layering reference: `references/power-sound-design.md`.
+
+- Regression fixes after the pass: holdDoor, meet, cross and tip measured walk time after `o.go` had already moved the walker (distance 0), so walkers dashed 40-75 px in half a second; now timed before the move at WS() speed. The door holder walks into the doorway before `enter` (was a 16 px snap). motion_check exempts car/truck door exits ('door' event) and carried bodies ('carried' event from C.carry). Grapple's visual change is the contact solver re-fitting to the new hand shapes.
