@@ -19,7 +19,7 @@ What changed from v1 (Piper): a more natural voice model; performance marks in t
 | Clerk | am_echo | 1.04 | +1 st | none | Rattled. |
 | Guard | am_eric | 1.00 | −1 st | none | By the book, then a tired sigh. |
 | Chef | am_adam | 0.96 | 0 | none | Easy and warm. |
-| Young Gramps | bm_daniel-style blend (bm_lewis 50 + bm_fable 50) | 0.92 | 0 | soft memory echo | Gentle, from far away. |
+| Young Gramps | bm_lewis 50 + bm_fable 50 | 0.92 | 0 | soft memory echo | Gentle, from far away. |
 
 **Emotion tags:** neutral, happy, amused, excited, sad, crying, angry, cold, scared, surprised, tender, determined, quiet, shout, tired.
 **Performance marks:** `...` held beat · `—` cut off mid-word · `[breath]` `[gasp]` `[sigh]` real breath recordings · fillers hmm/oh/heh/uh, 2–4 per line at most.
