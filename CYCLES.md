@@ -196,6 +196,8 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 
 - cycle 98: cafe table - sit, reach, sip, set the cup down with a clink (bistro set prop)
 
+- cycle 99: skateboarder rolls by, pushes off, carves round a pedestrian (deck prop, ride/push moves, wheel loop)
+
 ## Backlog batch 5 (added after cycle 70)
 - [x] idle variety: check watch, stretch, yawn, sneeze while waiting
 - [x] two people share an umbrella and walk together in the rain
@@ -227,5 +229,5 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] night headlights sweep across the facades
 - [x] awning flaps and ripples in gusts
 - [x] cafe table: sit, sip, cup down with a clink
-- [ ] skateboarder rolls by, pushes off, carves round a pedestrian
+- [x] skateboarder rolls by, pushes off, carves round a pedestrian
 - [ ] final pass: regression, showcase demo of batch 6, package

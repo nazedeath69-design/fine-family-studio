@@ -5,7 +5,7 @@ SR=48000
 def load(f):
     r=subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
     a=np.frombuffer(r,np.float32).copy();return a/(np.abs(a).max()+1e-9)
-S={k:load(f) for k,f in {k:os.path.join(SFX,f) for k,f in dict(wh='whoosh.mp3',b1='bodyhit1.mp3',b2='bodyhit2.mp3',fall='bodyfall.mp3',boom='boom.mp3',zap='zap.wav',charge='charge.wav',tp='teleport.mp3',fire='fire.wav',ice='ice.wav',water='water.wav',steam='steam.wav',alarm='alarm.wav',rain='rain.wav',siren='siren.wav',burst='burst.wav',door='door.wav',clank='clank.wav',cuffs='cuffs.wav',cheer='cheer.wav',popper='popper.wav',thunder='thunder.wav',highfive='highfive.wav',smash='smash.wav',skid='skid.wav',gust='gust.wav',bell='bell.wav',ring='ring.wav',mail='mail.wav',bark='bark.wav',horn='horn.wav',shopbell='shopbell.wav',bounce='bounce.wav',shutter='shutter.wav',xbeep='xbeep.wav',crumbs='crumbs.wav',page='page.wav',sweep='sweep.wav',doorbell='doorbell.wav',creak='creak.wav',sneeze='sneeze.wav',coin='coin.wav',guitar='guitar.wav',snowhit='snowhit.wav',dogshake='dogshake.wav',flutter='flutter.wav',rustle='rustle.wav',clink='clink.wav').items()}.items()}
+S={k:load(f) for k,f in {k:os.path.join(SFX,f) for k,f in dict(wh='whoosh.mp3',b1='bodyhit1.mp3',b2='bodyhit2.mp3',fall='bodyfall.mp3',boom='boom.mp3',zap='zap.wav',charge='charge.wav',tp='teleport.mp3',fire='fire.wav',ice='ice.wav',water='water.wav',steam='steam.wav',alarm='alarm.wav',rain='rain.wav',siren='siren.wav',burst='burst.wav',door='door.wav',clank='clank.wav',cuffs='cuffs.wav',cheer='cheer.wav',popper='popper.wav',thunder='thunder.wav',highfive='highfive.wav',smash='smash.wav',skid='skid.wav',gust='gust.wav',bell='bell.wav',ring='ring.wav',mail='mail.wav',bark='bark.wav',horn='horn.wav',shopbell='shopbell.wav',bounce='bounce.wav',shutter='shutter.wav',xbeep='xbeep.wav',crumbs='crumbs.wav',page='page.wav',sweep='sweep.wav',doorbell='doorbell.wav',creak='creak.wav',sneeze='sneeze.wav',coin='coin.wav',guitar='guitar.wav',snowhit='snowhit.wav',dogshake='dogshake.wav',flutter='flutter.wav',rustle='rustle.wav',clink='clink.wav',skate='skate.wav').items()}.items()}
 ev=json.load(open('fight_events.json'));N=int(ev['frames']/30*SR)+SR;mix=np.zeros(N,np.float32)
 def put(a,t,g,rate=1.0,cut=None):
     if rate!=1.0:a=np.interp(np.arange(0,len(a),rate),np.arange(len(a)),a).astype(np.float32)
@@ -102,6 +102,8 @@ for e in ev['log']:
     elif kd=='bark':put(S['bark'],t,.35)             # small dog bark
     elif kd=='mail':put(S['mail'],t,.4)             # letter into the post-box slot
     elif kd=='bell':put(S['bell'][:int(1.2*SR)],t,.35)   # bicycle bell (first ring)
+    elif kd=='skate':
+        h=e.get('h');L=int(SR*(float(h) if isinstance(h,(int,float)) else 3));a=np.tile(S['skate'],L//len(S['skate'])+1)[:L].copy();f=min(len(a),int(.4*SR));a[:f]*=np.linspace(0,1,f);a[-f:]*=np.linspace(1,0,f);put(a,t,.22)   # wheels roll for the ride
     elif kd=='clink':put(S['clink'],t,.35)   # cup set down on its saucer
     elif kd=='rustle':put(S['rustle'],t,.4)   # leaves lifted in a whirl
     elif kd=='gust':put(S['gust'],t-.3,.5)          # wind gust (paper tumbles)
