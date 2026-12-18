@@ -198,3 +198,19 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] newspaper sheet blown along the pavement in a gust (already in abGusts)
 - [x] birds land on the roofline / lamp and take off when startled
 - [x] camera: foreground framing element (lamp post / sign edge) with slow parallax
+
+## Backlog batch 6 (cycles 87-100)
+- [ ] stumble on the kerb and catch balance
+- [ ] kneel and tie a shoelace
+- [ ] walk with a cane (elderly gait, cane plants every other step)
+- [ ] texting while walking, nearly bumps a lamp post, sidesteps
+- [ ] window cleaner squeegees a shop window (streaks wiped clean)
+- [ ] leaf whirl around feet in an autumn gust
+- [ ] check reflection in a shop window, straighten hat
+- [ ] rolling ball stopped by a foot and kicked back
+- [ ] hopscotch chalk grid and a child hopping it
+- [ ] night headlights sweep across the facades
+- [ ] awning flaps and ripples in gusts
+- [ ] cafe table: sit, sip, cup down with a clink
+- [ ] skateboarder rolls by, pushes off, carves round a pedestrian
+- [ ] final pass: regression, showcase demo of batch 6, package
