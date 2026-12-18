@@ -104,6 +104,7 @@ for e in ev['log']:
     elif kd=='bell':put(S['bell'][:int(1.2*SR)],t,.35)   # bicycle bell (first ring)
     elif kd=='skate':
         h=e.get('h');L=int(SR*(float(h) if isinstance(h,(int,float)) else 3));a=np.tile(S['skate'],L//len(S['skate'])+1)[:L].copy();f=min(len(a),int(.4*SR));a[:f]*=np.linspace(0,1,f);a[-f:]*=np.linspace(1,0,f);put(a,t,.22)   # wheels roll for the ride
+    elif kd=='cloth':put(S['dogshake'][:int(.25*SR)],t,.12)   # small fabric rustle (hat set straight)
     elif kd=='clink':put(S['clink'],t,.35)   # cup set down on its saucer
     elif kd=='rustle':put(S['rustle'],t,.4)   # leaves lifted in a whirl
     elif kd=='gust':put(S['gust'],t-.3,.5)          # wind gust (paper tumbles)

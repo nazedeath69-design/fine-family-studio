@@ -198,6 +198,8 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 
 - cycle 99: skateboarder rolls by, pushes off, carves round a pedestrian (deck prop, ride/push moves, wheel loop)
 
+- cycle 100: batch 6 showcase demo (fight_demo_batch6.js), cane-speed fix in walk-in helpers, cloth sound mapped; final regression of all 25 demos, package rebuilt
+
 ## Backlog batch 5 (added after cycle 70)
 - [x] idle variety: check watch, stretch, yawn, sneeze while waiting
 - [x] two people share an umbrella and walk together in the rain
@@ -230,4 +232,4 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] awning flaps and ripples in gusts
 - [x] cafe table: sit, sip, cup down with a clink
 - [x] skateboarder rolls by, pushes off, carves round a pedestrian
-- [ ] final pass: regression, showcase demo of batch 6, package
+- [x] final pass: regression, showcase demo of batch 6, package
