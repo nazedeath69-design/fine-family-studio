@@ -289,3 +289,7 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 
 ## Dusk windows switch on (cycle 80)
 - Page `abDuskWin` (back layer, before abDuskLamps): with FXS.dusk on the street, window glass is found in the backdrop (blue glass pixels, flood-filled; parts >420 px or wider than 30 px are walls and skipped; panes within 4 px merge into one window). Each window switches on at its own time between 1.2 and 7.2 s after dusk starts: most fade up warm (.35 s); every third one is a fluorescent that stutters on cool white.
+
+## FIX: carried legs dangle, straight elbows allowed (user notes)
+- Fireman's carry ('carried' move): legs no longer stick out stiff. Moves must set feet with `fNt`/`fFt` (plain fN/fF are overwritten by the walk gait whenever the body is moving, which made the carried legs pedal and kick up). Carried keys now fold the knees so the shins hang over the carrier's front, swinging ±1.2 px opposite each step, and the arms sway with the steps.
+- Elbows: resting arms hang almost straight (rest hand 17.8u / 17.4u of an 18.4u arm instead of 16.5u, which kept every idle arm bent ~50°). Front/back views no longer force an outward kink (.5u instead of 1.7u). Rule stays: an arm may be straight or fold forward (anatomical flexion), never bend backwards.
