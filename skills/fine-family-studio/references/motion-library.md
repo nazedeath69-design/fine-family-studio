@@ -322,3 +322,7 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 
 ## Tie a shoelace (cycle 88)
 - Move 'tieshoe' (3.6 s, quarter view): drop onto one knee (bob 12, front foot planted forward fNt [7,0], rear knee down fFt [-8,-1]), lean over, both hands at the front foot making alternating loop motions (8 beats), pull the laces tight (hands spread wide), check, stand back up.
+
+## Cane gait + natural walking arms (cycle 89)
+- Cane: the tip no longer slides straight down from the hand. It swings past the hand (1.7x the hand's offset from the body), lifts with the far foot and plants as the hand moves back. Anyone whose SPECS include "cane" walks at 26 px/s instead of 40, which also shortens the stride.
+- REALISM FIX (all demos): 'go' rows used to start from the punch guard, so every walker carried fists at the chin. Now only a fighter (ins/vil) squared up to a visible opponent within 90 px keeps the guard; everyone else walks with relaxed, naturally swinging arms.

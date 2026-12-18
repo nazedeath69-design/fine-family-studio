@@ -363,7 +363,7 @@ function drawChar(S,P){
  else if(ht==="sunhat"){poly(hatC,[[-10,-6],[-9,-12],[0,-15],[9,-12],[10,-6]]);ell(hatC,0,-6.5,20,3.6);part(img,hexc(0x3fa66b),function(M){var a=HP([-9.5,-9.5]);mRect(M,a[0],a[1],19*UU,2*UU);},{flat:1,noln:1});}
  else if(ht==="visor"){part(img,hatC,function(M){mPoly(M,HPs([[-11,-4],[12,-4],[15,-1],[-11,-1]]));},{hi:1,sh:1});part(img,hatC,function(M){mRect(M,C[0]-11*UU,C[1]-5*UU,23*UU,1.5*UU);},{flat:1});}
  HLX=0;HLY=0;
- if(hasX(S,"cane")){var cx=armN.hx+1,top=armN.hy;part(img,hexc(0xa9744f),function(M){mCap(M,cx,top,cx,oy,.9,.9);mCap(M,cx-2,top-.5,cx,top,.8,.8);},{flat:1});}
+ if(hasX(S,"cane")){var cx=armN.hx+1,top=armN.hy,tl=P.fF?Math.max(0,-P.fF[1])*.55:0,tx=FB?cx:ox+(cx-ox)*1.7;part(img,hexc(0xa9744f),function(M){mCap(M,cx,top,tx,oy-tl,.9,.9);mCap(M,cx-2,top-.5,cx,top,.8,.8);},{flat:1});}   /* cane: the tip swings past the hand (1.7x the hand offset), lifts with the far foot and plants as the hand moves back, so it is planted, not dragged */
  if(hasX(S,"baton")){part(img,hexc(0xa9744f),function(M){mCap(M,armN.hx,armN.hy,armN.hx+6,armN.hy+7,1.1,1.1);},{flat:1});}
  if(P.hold==='box'&&!B){var bxm=(armN.hx+armF.hx)/2,bym=(armN.hy+armF.hy)/2,bw2=13*u,bh2=11*u;part(img,[196,150,96],function(M){mRect(M,bxm-bw2/2,bym-bh2*.62,bw2,bh2);},{hi:1,sh:1});part(img,[226,206,150],function(M){mRect(M,bxm-bw2/2,bym-bh2*.62+bh2*.4,bw2,1.6);},{flat:1,noln:1});}
  if(((FA&&FA.front)||P.front||P.hold)&&!B)sleeve(armN,shN,P.hdN,-1);
