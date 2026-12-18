@@ -184,7 +184,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] shopkeeper flips the OPEN/CLOSED sign
 - [x] car parks at the kerb, driver gets out, door shuts, lights blink locked
 - [x] cloud shadows drifting over the street on sunny days
-- [ ] upstairs/shop window lights switch on one by one at dusk
+- [x] upstairs/shop window lights switch on one by one at dusk
 - [ ] busker playing guitar, passer-by drops a coin
 - [ ] snowball throw and hit reaction in snow
 - [ ] dog shakes off water after rain
