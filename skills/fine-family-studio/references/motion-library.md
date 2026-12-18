@@ -339,3 +339,4 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - **Hopscotch** `C.hopscotch(id,t,x,dir)` + `HOPSCOTCH`: pink chalk grid (1-2-3, 4|5, 6, 7|8, 9 loop), one-foot hops on singles (`hopone`), two-foot landings on doubles (`hoptwo`), turns in the loop and hops back.
 - **Headlight sweep**: at night each TRAFFIC car throws a warm stretched light pool that slides along the facades ahead of it.
 - **Awning ripple**: during a gust (or storm) the awning hems flap in a travelling wave (column resample of the drawn awning).
+- **Cafe table** `C.cafeSit(id,t,x,dir,dur)` + `CAFESET`: bistro chair and a dark metal table (top at seated-elbow height, 23 px) with cup and saucer; every 6 s the sitter reaches, lifts, sips with the head tipped, lowers and sets the cup back (clink), hand returns to the lap. The cup shows on the table only while not in hand.

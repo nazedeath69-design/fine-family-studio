@@ -194,6 +194,8 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 97: awnings flap and ripple in gusts and storms
 - regression after cycle 90 (walking arms + heldPos): 24/24 demos err=0
 
+- cycle 98: cafe table - sit, reach, sip, set the cup down with a clink (bistro set prop)
+
 ## Backlog batch 5 (added after cycle 70)
 - [x] idle variety: check watch, stretch, yawn, sneeze while waiting
 - [x] two people share an umbrella and walk together in the rain
@@ -224,6 +226,6 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] hopscotch chalk grid and a child hopping it
 - [x] night headlights sweep across the facades
 - [x] awning flaps and ripples in gusts
-- [ ] cafe table: sit, sip, cup down with a clink
+- [x] cafe table: sit, sip, cup down with a clink
 - [ ] skateboarder rolls by, pushes off, carves round a pedestrian
 - [ ] final pass: regression, showcase demo of batch 6, package
