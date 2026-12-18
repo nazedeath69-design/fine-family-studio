@@ -169,11 +169,12 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - elbow fix: anatomical single-direction elbow bend in side views, outward in front/back views
 - cycle 74: character reflections on wet ground
 
+- cycle 75: hold the door open - C.holdDoor + 'holddoor' row (door kept open, arm on the leaf, guest nods, both go in)
 ## Backlog batch 5 (added after cycle 70)
 - [x] idle variety: check watch, stretch, yawn, sneeze while waiting
 - [x] two people share an umbrella and walk together in the rain
 - [x] character reflections in puddles on wet ground
-- [ ] hold the door open for someone (polite nod)
+- [x] hold the door open for someone (polite nod)
 - [ ] handshake and hug interactions
 - [ ] shopkeeper flips the OPEN/CLOSED sign
 - [ ] car parks at the kerb, driver gets out, door shuts, lights blink locked

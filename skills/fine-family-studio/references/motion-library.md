@@ -269,3 +269,7 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 - C.copsBoard(c,c2,tl): both officers walk to their car doors and climb in (used by police + night demos). On-duty crews (cop/co2/med/fir) and busy rows never open auto-umbrellas.
 - ELBOW FIX (director note): elbows only fold one way. Side / three-quarter views always use the anatomical bend (forearm folds forward, elbow points back/down, never hyperextended) - the earlier 'lower elbow' rule was wrong for raised arms. Front/back views put the elbow on the outside of the body, flare softened 30%.
 - abWetRefl: on wet ground every character gets a rippling, squashed, depth-faded mirror image under the feet (alpha follows WET).
+
+## Hold the door (cycle 75)
+- `C.holdDoor(holder,guest,t,doorX)`: holder walks to the door side (doorX ∓ 13), row `[t,'holddoor',x,dir,doorX]` keeps that door open, quarter view turned to the door, near arm out flat on the leaf (hN [1.15,.3], reach 1.05), no fidgets, smiles once the guest arrives. Guest walks up, both look at each other, guest nods, enters (shop bell, AWAY); holder follows 1.6 s later. Returns the time the holder is inside.
+- Demos using enter/hold must export `AWAY:C.AWAY`, or entered characters reappear in the doorway.
