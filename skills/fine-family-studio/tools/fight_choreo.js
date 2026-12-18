@@ -88,6 +88,9 @@ function Choreo(start){
    const th=+(te+1.6).toFixed(3);S[h].push([th,'enter',dx,DIR[h]]);EV.push([+(th+.4).toFixed(3),'shopbell',1,h,0]);(o.AWAY[h]=o.AWAY[h]||[]).push([+(th+2).toFixed(3),999]);X[h]=dx;return +(th+2).toFixed(3);};
   // shop door card: C.openSign(door 0..2, open at start?, [flip times]) - a hand behind the glass turns OPEN/SHUT; export OPENSIGN:C.OPENSIGN
   // park a car: C.parkCar(driverId,t,x,dir,col) - car rolls in from off screen over 3 s and stops at x; the driver (an extra added with C.add) climbs out at the front door, shuts it, steps clear, the car blinks locked. Export PARK:C.PARK. Returns the time the driver is free to walk.
+  // busker: C.busker(id,t0,t1) plays guitar at X[id] facing DIR[id] (case in front); C.tip(id,t,busker) walks to the case, drops a coin, returns the time it's done. Export BUSK:C.BUSK,TIPS:C.TIPS.
+  o.BUSK=null;o.TIPS=[];o.busker=(id,t0,t1)=>{o.BUSK={id,t0,t1};S[id].push([t0,'busk',X[id],DIR[id]]);S[id].push([t1,'idle',X[id],DIR[id]]);EV.push([t0,'guitar',1,id,0,+(t1-t0).toFixed(2)]);return o;};
+  o.tip=(id,t,b)=>{const cx=X[b]+15*DIR[b],side=DIR[b],tx=cx+side*16;o.go(id,t,tx);const ta=+(t+Math.abs(X[id]-tx)/40+.5).toFixed(3);X[id]=tx;DIR[id]=-side;S[id].push([ta,'tip',tx,-side]);o.TIPS.push({id,t:+(ta+.35).toFixed(3)});EV.push([+(ta+.9).toFixed(3),'coin',1,id,0]);return +(ta+1.1).toFixed(3);};
   o.PARK=[];o.parkCar=(id,t,x,dir=1,col)=>{const D=3,ta=+(t+D+.5).toFixed(3),dx=x+10*dir,q=o.EXTRA.find(e=>e.id===id);if(q){q.show=ta;q.x=dx;q.dir=-dir;}X[id]=dx;DIR[id]=dir;
    o.PARK.push({t,x0:dir>0?-45:285,x1:x,d:D,dir,col,door:[+(ta-.3).toFixed(3),+(ta+1.3).toFixed(3)],lock:+(ta+2.6).toFixed(3)});S[id].push([ta,'carout',dx,dir]);
    EV.push([+(ta-.1).toFixed(3),'door',1,id,0]);EV.push([+(ta+1.3).toFixed(3),'door',1,id,0]);EV.push([+(ta+2.6).toFixed(3),'carlock',1,id,0]);EV.push([t,'carroll',1,id,0]);

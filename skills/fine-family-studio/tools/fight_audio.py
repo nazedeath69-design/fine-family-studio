@@ -5,7 +5,7 @@ SR=48000
 def load(f):
     r=subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
     a=np.frombuffer(r,np.float32).copy();return a/(np.abs(a).max()+1e-9)
-S={k:load(f) for k,f in {k:os.path.join(SFX,f) for k,f in dict(wh='whoosh.mp3',b1='bodyhit1.mp3',b2='bodyhit2.mp3',fall='bodyfall.mp3',boom='boom.mp3',zap='zap.wav',charge='charge.wav',tp='teleport.mp3',fire='fire.wav',ice='ice.wav',water='water.wav',steam='steam.wav',alarm='alarm.wav',rain='rain.wav',siren='siren.wav',burst='burst.wav',door='door.wav',clank='clank.wav',cuffs='cuffs.wav',cheer='cheer.wav',popper='popper.wav',thunder='thunder.wav',highfive='highfive.wav',smash='smash.wav',skid='skid.wav',gust='gust.wav',bell='bell.wav',ring='ring.wav',mail='mail.wav',bark='bark.wav',horn='horn.wav',shopbell='shopbell.wav',bounce='bounce.wav',shutter='shutter.wav',xbeep='xbeep.wav',crumbs='crumbs.wav',page='page.wav',sweep='sweep.wav',doorbell='doorbell.wav',creak='creak.wav',sneeze='sneeze.wav').items()}.items()}
+S={k:load(f) for k,f in {k:os.path.join(SFX,f) for k,f in dict(wh='whoosh.mp3',b1='bodyhit1.mp3',b2='bodyhit2.mp3',fall='bodyfall.mp3',boom='boom.mp3',zap='zap.wav',charge='charge.wav',tp='teleport.mp3',fire='fire.wav',ice='ice.wav',water='water.wav',steam='steam.wav',alarm='alarm.wav',rain='rain.wav',siren='siren.wav',burst='burst.wav',door='door.wav',clank='clank.wav',cuffs='cuffs.wav',cheer='cheer.wav',popper='popper.wav',thunder='thunder.wav',highfive='highfive.wav',smash='smash.wav',skid='skid.wav',gust='gust.wav',bell='bell.wav',ring='ring.wav',mail='mail.wav',bark='bark.wav',horn='horn.wav',shopbell='shopbell.wav',bounce='bounce.wav',shutter='shutter.wav',xbeep='xbeep.wav',crumbs='crumbs.wav',page='page.wav',sweep='sweep.wav',doorbell='doorbell.wav',creak='creak.wav',sneeze='sneeze.wav',coin='coin.wav',guitar='guitar.wav').items()}.items()}
 ev=json.load(open('fight_events.json'));N=int(ev['frames']/30*SR)+SR;mix=np.zeros(N,np.float32)
 def put(a,t,g,rate=1.0,cut=None):
     if rate!=1.0:a=np.interp(np.arange(0,len(a),rate),np.arange(len(a)),a).astype(np.float32)
@@ -61,6 +61,19 @@ for e in ev['log']:
         for k in range(int(L*5.5)):
             tb=t+k/5.5+(.04 if k%3==1 else 0);n=int(.07*SR);x=np.arange(n)/SR;fq=f0*(1+.12*((k*7)%5-2)/2);put((np.sign(np.sin(2*np.pi*fq*x))*.5+np.sin(2*np.pi*fq*2*x)*.3)*np.exp(-x*25)*.35,tb,.5)
     elif kd=='door':put(S['door'],t-.6,.5)           # ambulance side door (peak at .68 s)
+    elif kd=='coin':put(S['coin'],t,.18)   # coin into the guitar case
+    elif kd=='guitar':   # busker: C-G-Am-F strummed from one nylon-guitar note (A3) resampled per string, D-DU-UDU pattern at 96 bpm
+        h=e.get('h');L=float(h) if isinstance(h,(int,float)) else 8.0;g0=S['guitar'];bt=60/96
+        CH=[[130.8,164.8,196.0,261.6,329.6],[98.0,123.5,146.8,196.0,246.9],[110.0,164.8,220.0,261.6,329.6],[87.3,130.8,174.6,220.0,261.6]]
+        def strum(fr,tt,amp,up):
+            for j,f in enumerate(fr[::-1] if up else fr):
+                r=f/220.0;n=int(len(g0)/r);x=np.interp(np.arange(n)*r,np.arange(len(g0)),g0);x=x[:int(1.6*SR)];x[-int(.2*SR):]*=np.linspace(1,0,int(.2*SR));put(x,tt+j*.012,amp)
+        pat=[(0,1,0),(1,.8,0),(1.5,.45,1),(2.5,.45,1),(3,.8,0),(3.5,.45,1)];b=0
+        while b*4*bt<L:
+            for o_,a_,u_ in pat:
+                tt=t+(b*4+o_)*bt
+                if tt<t+L:strum(CH[b%4],tt,.035*a_,u_)
+            b+=1
     elif kd=='carlock':[put(S['xbeep'][:int(.09*SR)],t+o,.1) for o in (0,.23)]   # lock chirp-chirp with the blinkers
     elif kd=='carroll':put(S['skid'][:int(.5*SR)],t+2.4,.05)   # soft tyre squeak as it stops
     elif kd=='cardflip':put(S['page'],t,.12);put(S['highfive'],t+.5,.04)   # card turned, taps the glass
