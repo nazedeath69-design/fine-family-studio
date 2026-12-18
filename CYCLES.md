@@ -178,6 +178,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - cycle 81: busker with guitar and open case, passers-by tip coins - abBusk, busk/tip rows, strummed chords from one earshot note
 - cycle 82: snowball scoop-pack-throw, powder burst, coat mark, flinch and laugh - C.snowball, abSnowballs
 - cycle 83: dog shakes off rain - wet coat, shake jitter, droplet spray, C.dogShake
+- cycle 84: hot day fanning and brow wiping (moves + summer idle fidgets, sweat flick)
 ## Backlog batch 5 (added after cycle 70)
 - [x] idle variety: check watch, stretch, yawn, sneeze while waiting
 - [x] two people share an umbrella and walk together in the rain
@@ -191,7 +192,7 @@ camera for staged scenes `CAM:[[0,'wide',{x:120}]]`. Page backups /tmp/vid/page_
 - [x] busker playing guitar, passer-by drops a coin
 - [x] snowball throw and hit reaction in snow
 - [x] dog shakes off water after rain
-- [ ] hot day: fan self, wipe brow
+- [x] hot day: fan self, wipe brow
 - [x] newspaper sheet blown along the pavement in a gust (already in abGusts)
 - [ ] birds land on the roofline / lamp and take off when startled
 - [ ] camera: foreground framing element (lamp post / sign edge) with slow parallax

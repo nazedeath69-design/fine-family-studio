@@ -304,3 +304,7 @@ Beams only clash when the two fighters face each other. Helpers: `C.telekinesis`
 
 ## Dog shakes off water (cycle 83)
 - `C.dogShake(owner,t)` on a `C.dog` dog. The coat reads wet (darker, `colWet`) from 3 s before; during the 1.3 s shake the body jitters side to side fast (amplitude swells and dies), fur puffs (body rises 1 px), and light-blue droplets fly off in arcs (coloured PD particles); afterwards the coat is dry again. Audio 'dogshake': two earshot cloth/flag flaps + a quiet water spray layer.
+
+## Hot day: fan self, wipe brow (cycle 84)
+- Moves 'fanself' (2 s: open hand flaps beside the face 7 times, heavy lids, open mouth) and 'wipebrow' (1.6 s: back of the wrist drags across the forehead, then flicks out and down; a few sweat drops fly off the hand at the flick).
+- On summer days idle extras' fidgets switch to fanself / wipebrow / watch instead of stretch / yawn / sneeze.
