@@ -1995,6 +1995,79 @@
    "traits": "C.sky(x,y,t0,{w,h,dir,t1}): teal/white crack opens over 1.2 s behind the rooftops; 10 light steps 14x3 fold down one per .08 s in front; t1 reverses; C.descend(id,t0,t1) walks someone down the steps (hidden until t0)",
    "status": "built",
    "where": "assets/fine_family_pixel.html abSkyCrack/abSkyStairs, STAIRY; fight_cap STAIRWALK"
+  },
+  {
+   "id": "visor_scan",
+   "name": "Krell visor scan + HUD",
+   "category": "effect",
+   "tags": [
+    "one turn",
+    "krell",
+    "visor",
+    "scan",
+    "hud"
+   ],
+   "traits": "C.scan(who,tgt,t,{dur,jam}): 1 px teal scan line sweeps the target over .6 s with a faint wedge from the visor, reticle brackets, 40x24 HUD typed in an invented alphabet + bar graph; static noise + broken beeps while jammed; real device ping",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html abVScan"
+  },
+  {
+   "id": "visor_projection",
+   "name": "Krell visor projection",
+   "category": "effect",
+   "tags": [
+    "one turn",
+    "krell",
+    "projection",
+    "dying world"
+   ],
+   "traits": "C.proj(who,t0,t1): 70x40 flickering teal panel in front of him: their sky with a crack, a tiny city whose windows go out, scanlines",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html abVProj"
+  },
+  {
+   "id": "core_swap",
+   "name": "Gauntlet core timeline",
+   "category": "effect",
+   "tags": [
+    "one turn",
+    "gauntlet",
+    "core",
+    "swap",
+    "frost",
+    "lightning"
+   ],
+   "traits": "C.cores([[t,0xhex],...]): 2 s white glow (bracer whitens + halo) centred on each swap, then the new core colour drives aura/blasts; crystalline hum",
+   "status": "built",
+   "where": "fight_cap KCORES; page gauntlet extra"
+  },
+  {
+   "id": "bell_ring",
+   "name": "Bell sound ring",
+   "category": "effect",
+   "tags": [
+    "one turn",
+    "bell",
+    "ring",
+    "tower"
+   ],
+   "traits": "C.bell(t,x,y): real tower bell strike (k_bell) + white ring radius 10->140 px over .8 s",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html abBellRing"
+  },
+  {
+   "id": "camera_flash",
+   "name": "Camera flash strobe + snap move",
+   "category": "effect",
+   "tags": [
+    "one turn",
+    "mina",
+    "camera",
+    "flash"
+   ],
+   "traits": "C.flash(id,t): move 'snap' raises a small camera to the eye (hold:'cam'), full-screen white .25/.16/.08 over 3 frames, real shutter click",
+   "status": "built",
+   "where": "assets/fine_family_pixel.html abFlashOverlay, MOVES.snap"
   }
  ]
 }

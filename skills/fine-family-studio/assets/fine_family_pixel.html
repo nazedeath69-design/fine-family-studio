@@ -375,10 +375,12 @@ function drawChar(S,P){
  else if(ht==="visor"){part(img,hatC,function(M){mPoly(M,HPs([[-11,-4],[12,-4],[15,-1],[-11,-1]]));},{hi:1,sh:1});part(img,hatC,function(M){mRect(M,C[0]-11*UU,C[1]-5*UU,23*UU,1.5*UU);},{flat:1});}
  HLX=0;HLY=0;
  if(hasX(S,"cane")){var cx=armN.hx+1,top=armN.hy,tl=P.fF?Math.max(0,-P.fF[1])*.55:0,tx=FB?cx:ox+(cx-ox)*1.7;part(img,hexc(0xa9744f),function(M){mCap(M,cx,top,tx,oy-tl,.9,.9);mCap(M,cx-2,top-.5,cx,top,.8,.8);},{flat:1});}   /* cane: the tip swings past the hand (1.7x the hand offset), lifts with the far foot and plants as the hand moves back, so it is planted, not dragged */
- if(hasX(S,"gauntlet")){var gx=armN.hx,gy=armN.hy,kc=hexc(window.KCORE||0xff5a2a),kw=window.KSWAP||0;if(kw>0)kc=[kc[0]+(255-kc[0])*kw,kc[1]+(255-kc[1])*kw,kc[2]+(255-kc[2])*kw].map(Math.round);var bx0=armN.ex+(gx-armN.ex)*.25,by0=armN.ey+(gy-armN.ey)*.25;part(img,hexc(0xb8892f),function(M){mCap(M,bx0,by0,gx,gy,2.7,3.1);},{hi:1,sh:1});var cxm=(bx0+gx)/2,cym=(by0+gy)/2;part(img,kc,function(M){mEll(M,cxm,cym,1.5,1.5);},{flat:1,noln:1});dpx(img,Math.round(cxm),Math.round(cym),[255,255,255]);}   /* Dominion Gauntlet: brass bracer from mid-forearm over the fist, glowing core on the forearm (reads as armour, not a prop at the mouth) */
+ if(hasX(S,"gauntlet")){var gx=armN.hx,gy=armN.hy,kc=hexc(window.KCORE||0xff5a2a),kw=window.KSWAP||0;if(kw>0)kc=[kc[0]+(255-kc[0])*kw,kc[1]+(255-kc[1])*kw,kc[2]+(255-kc[2])*kw].map(Math.round);var bx0=armN.ex+(gx-armN.ex)*.25,by0=armN.ey+(gy-armN.ey)*.25;if(kw>.3)part(img,[255,255,255],function(M){mCap(M,bx0,by0,gx,gy,3.9,4.4);},{flat:1});   /* swap glow: white halo round the whole gauntlet */
+ var brc=hexc(0xb8892f);if(kw>0)brc=brc.map(function(v){return Math.round(v+(255-v)*kw*.85);});part(img,brc,function(M){mCap(M,bx0,by0,gx,gy,2.7,3.1);},{hi:1,sh:1});var cxm=(bx0+gx)/2,cym=(by0+gy)/2;part(img,kc,function(M){mEll(M,cxm,cym,1.5,1.5);},{flat:1,noln:1});dpx(img,Math.round(cxm),Math.round(cym),[255,255,255]);}   /* Dominion Gauntlet: brass bracer from mid-forearm over the fist, glowing core on the forearm (reads as armour, not a prop at the mouth) */
  if(hasX(S,"baton")){part(img,hexc(0xa9744f),function(M){mCap(M,armN.hx,armN.hy,armN.hx+6,armN.hy+7,1.1,1.1);},{flat:1});}
  if(P.hold==='box'&&!B){var bxm=(armN.hx+armF.hx)/2,bym=(armN.hy+armF.hy)/2,bw2=13*u,bh2=11*u;part(img,[196,150,96],function(M){mRect(M,bxm-bw2/2,bym-bh2*.62,bw2,bh2);},{hi:1,sh:1});part(img,[226,206,150],function(M){mRect(M,bxm-bw2/2,bym-bh2*.62+bh2*.4,bw2,1.6);},{flat:1,noln:1});}
  if(((FA&&FA.front)||P.front||P.hold)&&!B)sleeve(armN,shN,P.hdN,-1);
+ if(P.hold==='cam'&&!B){var kx=(armN.hx+armF.hx)/2,ky=(armN.hy+armF.hy)/2-1;part(img,hexc(0x2e3340),function(M){mRect(M,kx-3,ky-2,6,4);},{hi:1,sh:1});part(img,[160,190,210],function(M){mEll(M,kx+2,ky,1.1,1.1);},{flat:1,noln:1});dpx(img,Math.round(kx-2),Math.round(ky-3),[230,230,235]);}   /* Mina's camera at her eye */
  if(P.hold==='watch'&&!B){var wx=armN.hx,wy=armN.hy-2,ca=Tr(1.5,9);part(img,hexc(0xe8c25a),function(M){mCap(M,wx,wy+1,ca[0],ca[1],.35,.35);},{flat:1,noln:1});part(img,hexc(0xe8c25a),function(M){mEll(M,wx,wy,2.3,2.3);},{hi:1,sh:1});dpx(img,Math.round(wx),Math.round(wy),[250,244,226]);dpx(img,Math.round(wx)-1,Math.round(wy)-1,[255,255,255]);}   /* Fine's pocket watch in hand (One Turn) */
  if(FA&&FA.fx&&!B)faceFx(img,C,UU,FA,P,eyes,Q,F,SD);
  outlineImg(img);if(night&&window.RIM!==false)rimImg(img,[170,196,255],.42);
@@ -1203,6 +1205,32 @@ function abSkyStairs(){var q=window.SKYCRACK;if(!q)return;var G=skyGeo(),ta=q.t0
   ctx.fillStyle="rgba(63,224,208,"+(.22*f).toFixed(2)+")";ctx.fillRect(s3[0]-1,s3[1]-1,16,6);abPx(s3[0],s3[1],14,3,"rgba(63,224,208,"+(.6*f).toFixed(2)+")");abPx(s3[0],s3[1],14,1,"rgba(255,255,255,"+(.9*f).toFixed(2)+")");});}
 window.STAIRY=function(x){var G=skyGeo(),best=null;G.st.forEach(function(s3){if(x>=s3[0]-2&&x<=s3[0]+15)best=best==null?s3[1]:Math.min(best,s3[1]);});return best;};
 (function(){var r=abRainbow;abRainbow=function(){r();abSkyCrack();};var f=abFront;abFront=function(){f();abSkyStairs();abKBeam();abScrap();};   /* light steps in front: the walker's shoes sit into the step */})();
+/* ===== One Turn: visor scan + HUD (window.VSCAN=[{who,tgt,t,dur,jam:[t0,t1]}]), visor projection (window.VPROJ=[{who,t0,t1}]), bell sound ring (window.BELLRING=[{x,y,t}]), camera flash (window.FLASHES=[t]) ===== */
+var TEAL="63,224,208";
+function abBox(e){var h=abHead(e),w=11*e.S.s;return {x0:e.x-w,x1:e.x+w,top:h[1]-14*e.S.s,bot:GY+e.y};}   /* body box from the head anchor (the sprite canvas has padding) */
+function hudGlyph(x,y,seed,c){for(var b=0;b<12;b++)if(abHash(seed*13.7+b)>.55)abPx(x+(b%3),y+Math.floor(b/3),1,1,c);}
+function abVScan(){(window.VSCAN||[]).forEach(function(q,qi){var k=T-q.t;if(k<0||k>q.dur)return;var K=ents.find(function(z){return z.id===q.who;}),E=ents.find(function(z){return z.id===q.tgt;});if(!K||!E||!E.img||K.hidden||E.hidden)return;
+ var B=abBox(E),jam=q.jam&&T>=q.jam[0]&&T<q.jam[1],h=abHead(K),vx=h[0]+K.dir*5,vy=h[1]-4;
+ if(k<.6){var ly=Math.round(B.top+(B.bot-B.top)*(k/.6));ctx.strokeStyle="rgba("+TEAL+",.18)";ctx.beginPath();ctx.moveTo(vx,vy);ctx.lineTo(B.x0,ly);ctx.moveTo(vx,vy);ctx.lineTo(B.x1,ly);ctx.stroke();
+  abPx(Math.round(B.x0),ly-1,Math.round(B.x1-B.x0),3,"rgba("+TEAL+",.25)");abPx(Math.round(B.x0),ly,Math.round(B.x1-B.x0),1,"rgba("+TEAL+",.95)");}
+ if(k<.3)return;var al=Math.min(1,(k-.3)/.15,(q.dur-k)/.25),hx=Math.round(Math.max(2,Math.min(SW-42,(E.x<K.x?B.x1+3:B.x0-43)))),hy=Math.round(Math.max(2,B.top-28));   /* HUD above the target, on the scanner's side */
+ [[B.x0-2,B.top-2,1,1],[B.x1+2,B.top-2,-1,1],[B.x0-2,B.bot,1,-1],[B.x1+2,B.bot,-1,-1]].forEach(function(c){abPx(Math.round(c[0]),Math.round(c[1]),3*c[2],1,"rgba("+TEAL+","+al.toFixed(2)+")");abPx(Math.round(c[0]),Math.round(c[1]),1,3*c[3],"rgba("+TEAL+","+al.toFixed(2)+")");});   /* reticle brackets */
+ var jx=jam?Math.round((abHash(Math.floor(T*30)+qi)-.5)*2):0;ctx.fillStyle="rgba(8,34,36,"+(.45*al).toFixed(2)+")";ctx.fillRect(hx+jx,hy,40,24);ctx.strokeStyle="rgba("+TEAL+","+(.85*al).toFixed(2)+")";ctx.strokeRect(hx+jx+.5,hy+.5,39,23);
+ var c="rgba("+TEAL+","+al.toFixed(2)+")",n=Math.floor((k-.3)*30);
+ if(jam){for(var i=0;i<90;i++){var sx=Math.floor(abHash(i*3.3+Math.floor(T*30))*38),sy=Math.floor(abHash(i*7.1+Math.floor(T*30)*1.3)*22);abPx(hx+jx+1+sx,hy+1+sy,1,1,i%3?"rgba(220,255,250,"+(.8*al).toFixed(2)+")":c);}for(var r=0;r<3;r++)abPx(hx+jx+1,hy+3+Math.floor(abHash(r+Math.floor(T*30))*20),38,1,"rgba(220,255,250,"+(.5*al).toFixed(2)+")");return;}
+ for(var g=0;g<Math.min(n,18);g++)hudGlyph(hx+3+(g%6)*6,hy+3+Math.floor(g/6)*6,g+qi*31,c);   /* invented alphabet, typed in */
+ for(var b2=0;b2<5;b2++){var bh=2+Math.round(abHash(b2+qi)*5*Math.min(1,(k-.3)/.6));abPx(hx+30+b2*2,hy+21-bh,1,bh,c);}
+ if(Math.floor(T*4)%2)abPx(hx+35,hy+3,2,2,c);});}
+function abVProj(){(window.VPROJ||[]).forEach(function(q){if(T<q.t0||T>q.t1)return;var K=ents.find(function(z){return z.id===q.who;});if(!K||K.hidden)return;var al=Math.min(1,(T-q.t0)/.5,(q.t1-T)/.5),fl=.75+.25*abHash(Math.floor(T*12)),A=al*fl,
+ x0=Math.round(K.x+K.dir*14+(K.dir<0?-70:0)),y0=Math.round(GY+K.y-72),c=function(a){return "rgba("+TEAL+","+(a*A).toFixed(2)+")";};
+ ctx.fillStyle=c(.12);ctx.fillRect(x0,y0,70,40);
+ var h=abHead(K);ctx.fillStyle=c(.07);ctx.beginPath();ctx.moveTo(h[0]+K.dir*5,h[1]-4);ctx.lineTo(x0+(K.dir>0?0:70),y0);ctx.lineTo(x0+(K.dir>0?0:70),y0+40);ctx.closePath();ctx.fill();   /* light from the cracked visor */
+ var px=null;for(var i=0;i<14;i++){var xx=x0+5*i,yy=y0+8+Math.round((abHash(i*2.7)-.5)*8);if(px)for(var t=0;t<=1;t+=.2)abPx(Math.round(px[0]+(xx-px[0])*t),Math.round(px[1]+(yy-px[1])*t),1,1,"rgba(235,255,252,"+(.85*A).toFixed(2)+")");px=[xx,yy];}   /* the crack across their sky */
+ for(var b=0;b<12;b++){var bw=3+Math.floor(abHash(b*4.1)*4),bh=5+Math.floor(abHash(b*1.9)*16),bx=x0+2+b*5.6;abPx(Math.round(bx),y0+40-bh,bw,bh,c(.55));if(abHash(b+Math.floor(T*2))>.6)abPx(Math.round(bx)+1,y0+40-bh+2,1,1,"rgba(235,255,252,"+(.7*A).toFixed(2)+")");}   /* tiny city, windows going out */
+ for(var r=0;r<40;r+=2)abPx(x0,y0+r,70,1,"rgba(0,0,0,"+(.12*A).toFixed(2)+")");ctx.strokeStyle=c(.6);ctx.strokeRect(x0+.5,y0+.5,69,39);});}
+function abBellRing(){(window.BELLRING||[]).forEach(function(q){var k=(T-q.t)/.8;if(k<0||k>1)return;var r=10+130*(1-(1-k)*(1-k)),al=.35*(1-k),n=Math.round(r*3);for(var i=0;i<n;i++){var a=i/n*6.2832;abPx(Math.round(q.x+Math.cos(a)*r),Math.round(q.y+Math.sin(a)*r*.8),2,2,"rgba(255,255,255,"+al.toFixed(2)+")");}});}
+function abFlashOverlay(m){(window.FLASHES||[]).forEach(function(t){var f=Math.floor((T-t)*30);if(f<0||f>2)return;m.save();m.setTransform(1,0,0,1,0,0);m.fillStyle="rgba(255,255,255,"+[.25,.16,.08][f]+")";m.fillRect(0,0,480,270);m.restore();});}
+(function(){var f=abFront;abFront=function(){f();abBellRing();abVProj();abVScan();};var c=compose;compose=function(dt){c(dt);abFlashOverlay(mctx);};})();
 /* ===== One Turn: insert shot of the pocket watch at 4x (window.WINSERT=[{t0,t1,click,ticks:[[t,dir]],s0,rain}]) - a full-frame shot of Fine's hand ===== */
 var WIC=null;
 function abInsert(m){var q=(window.WINSERT||[]).find(function(z){return T>=z.t0&&T<z.t1;});if(!q)return;
@@ -1985,6 +2013,8 @@ levitated:{v:"s",d:2.4,k:[[0,{}],[.15,{hop:4,hRel:1,hN:[.6,-.8],hF:[-.5,-.7],hdN
  MOVES.strugglewin=st([.3,.62,.42,1],[.05,.3,.12,.4],[-2,1,0,5],.95);MOVES.strugglelose=st([.7,.38,.58,0],[.32,.1,.25,-.3],[2,0,1,-5],.86);})();
 (function(){var W=function(o){return mvK(Object.assign({hN:[.62,.08],hdN:"fist",hold:"watch",pitch:.35,lids:.25},o));};
  MOVES.click={v:"q",d:1.4,k:[[0,{}],[.22,W({e:"out"})],[.46,W({})],[.5,W({bob:1,sy:1.03,lids:.1})],[.58,W({pitch:.2})],[.86,W({pitch:.15})],[1,{}]]};})();   /* One Turn: CLICK at k=.5 */
+(function(){var Cm=function(o){return mvK(Object.assign({hN:[.55,-.55],hF:[.5,-.5],hdN:"fist",hdF:"fist",hold:"cam",lids:.3},o));};
+ MOVES.snap={v:"q",d:1.2,k:[[0,{}],[.3,Cm({e:"out"})],[.5,Cm({lids:.6})],[.56,Cm({bob:1})],[.85,Cm({})],[1,{}]]};})();   /* camera flash at k=.5 */
 function moveP(I,name,k,x0,dir){var M=MOVES[name],K=M.k,i=0;k=Math.max(0,Math.min(1,k));while(i<K.length-2&&K[i+1][0]<=k)i++;var A=K[i][1],B=K[i+1][1],t=mvEase((k-K[i][0])/Math.max(1e-6,K[i+1][0]-K[i][0]),B.e),
   D={ln:0,px:0,bob:0,hop:0,pitch:0,dx:0,sy:1,sx:1,reach:1,rot:0,lids:0,laser:0,glow:0,orb:0,shot:0,aura:0,shield:0,tp:0,quake:0,trail:0,tk:0,tkt:0,fire:0,ice:0,clone:0,crush:0,beam:0,bp:.5,tkheld:0,onfire:0,water:0,ext:0,slipk:0,hose:0,hosec:0,lift:0,cuffs:0,mic:0,tvcam:0,talk:0,phone:0,cup:0,letter:0,cone:0},DISC={tko:1,mouth:1,happy:1,brow:1,front:1,hold:1,hRel:1,dir:1};
  Object.keys(Object.assign({},A,B)).forEach(function(f){if(f==="e")return;var a=A[f],b=B[f];

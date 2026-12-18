@@ -71,3 +71,8 @@ Not bundled (attribution-licensed or large): bell (CC BY 4.0), clash3 (CC BY 3.0
 ## Pocket watch (One Turn)
 - w_click.wav: trim of "Opening and closing pocketwatch" by JakLocke, CC BY 4.0, https://freesound.org/s/261385/ (lid click at 8.70 s)
 - w_tick.wav: trim of "Clock Tick" by FlashTrauma, CC0 1.0, https://freesound.org/s/398275/ (tick at 5.74 s)
+
+## One Turn batch 3 (via Openverse)
+- k_bell.wav: last strike (9.24 s) of "clock-big-bell-1_(sounds-AT-ermfilm_pl).wav" by ermfilm, CC BY 4.0, https://freesound.org/people/ermfilm/sounds/107353
+- k_shutter.wav: trim of "Camera Shutter Click" by Kodack, CC0 1.0, https://freesound.org/people/Kodack/sounds/271010
+- k_ping.wav: one beep of "Drucker_00.wav" by Noetech, CC0 1.0, https://freesound.org/people/Noetech/sounds/551186

@@ -6,7 +6,7 @@
 //   SLOW:  [t0, t1, rate] slow-motion ramp in sim time
 const D={ballpass:.9,balltrap:1.9,phonecall:1.0,pickclue:1.6,hug:2.2,tiphat:1.1,punch:.55,cross:.6,uppercut:.7,haymaker:.75,kick:.75,highkick:.85,spinkick:1.0,swing:.8,block:.8,dodge:.9,hurt:.9,fall:1.2,getup:1.3,crouch:1.0,victory:1.5,dive:1.2,roll:.8,tackle:.9,flykick:1.0,sweep:.8,knee:.6,elbow:.55,headbutt:.7,backflip:1.0,slide:1.0,grab:1.2,thrown:1.2,tacklefall:1.4,tackled:1.0,wallkick:1.2,
   takeoff:1.0,hover:1.0,flydash:1.0,land:1.0,laser:1.4,blast:1.3,powerup:1.6,teleport:.8,blinkbehind:.8,shield:1.4,groundpound:1.2,
-  telekinesis:2.0,firebreath:1.6,icebreath:1.6,clones:1.6,beam:2.4,beamwin:2.4,beamlose:2.4,tklift:2.4,levitated:2.4,strugglewin:3.6,strugglelose:3.6,hotfoot:1.2,extinguish:2.0,slip:1.4,hoseup:1.2,hosespray:3.0,liftcarry:1.4,liftedup:1.4,carrywalk:3.0,carried:3.0,snowthrow:1.8,snowhit:.9,stumble:1.5,click:1.4,tieshoe:3.6,startle:.9,ladderpick:.8,laddercarry:1.8,ladderraise:.6,ladderup:3.0,ladderlook:1.6,ladderdown:2.4,stretcherlift:1.2,pushwalk:1.6,ongurney:1.2,gurneyroll:8.0,cuffed:.8,cuffwalk:8.0,cuff:1.0,cheer:1.0,clap:.6,micask:1.6,michold:2.0,tvcam:1.0,interview:3.0,wave:1.2,handshake:1.4,highfive:.9,point:1.0,nod:.8,shrug:1.2};
+  telekinesis:2.0,firebreath:1.6,icebreath:1.6,clones:1.6,beam:2.4,beamwin:2.4,beamlose:2.4,tklift:2.4,levitated:2.4,strugglewin:3.6,strugglelose:3.6,hotfoot:1.2,extinguish:2.0,slip:1.4,hoseup:1.2,hosespray:3.0,liftcarry:1.4,liftedup:1.4,carrywalk:3.0,carried:3.0,snowthrow:1.8,snowhit:.9,stumble:1.5,click:1.4,snap:1.2,tieshoe:3.6,startle:.9,ladderpick:.8,laddercarry:1.8,ladderraise:.6,ladderup:3.0,ladderlook:1.6,ladderdown:2.4,stretcherlift:1.2,pushwalk:1.6,ongurney:1.2,gurneyroll:8.0,cuffed:.8,cuffwalk:8.0,cuff:1.0,cheer:1.0,clap:.6,micask:1.6,michold:2.0,tvcam:1.0,interview:3.0,wave:1.2,handshake:1.4,highfive:.9,point:1.0,nod:.8,shrug:1.2};
 // where a move leaves the body (px along facing) and whether it ends facing the other way; the next row starts there
 const END={flydash:90,teleport:50,blinkbehind:80,dive:62,roll:28,tackle:26,flykick:26,elbow:4,headbutt:5,backflip:-18,slide:32,tacklefall:24,wallkick:-26,hotfoot:12,carrywalk:90,laddercarry:48,pushwalk:44,stumble:10,startle:-4},FLIP={grab:1,wallkick:1,blinkbehind:1};
 const HK={punch:.4,cross:.45,uppercut:.5,haymaker:.5,kick:.45,highkick:.48,spinkick:.58,swing:.48,tackle:.5,flykick:.52,sweep:.45,knee:.45,elbow:.45,headbutt:.5,grab:.3,tacklefall:.43,wallkick:.6}; // contact fraction of each strike
@@ -218,6 +218,15 @@ function Choreo(start){
   // Keepers (kp1..kp4: o.add them first). beam: teal lantern cone from t0 to t1 (sweep: radians of slow sweep). scrap: the Keeper falls apart into brass pieces at t.
   // sky(x,y,t0,{w,h,dir,t1}): crack opens over 1.2 s, 10 light steps fold down after it (t1: reverse). descend(id,t0,t1): walk down the steps (hidden until t0 via SHOW).
   // Export KBEAM:C.KBEAM, SCRAP:C.SCRAP, SNAPHIDE:C.SNAPHIDE, SKYCRACK:C.SKYCRACK, STAIRWALK:C.STAIRWALK, SHOW:C.SHOW, HIDE:C.HIDE.
+  // Krell's visor: scan(who,tgt,t,{dur,jam:[t0,t1]}) scan line sweeps the target over .6 s, then a HUD (static while jammed); proj(who,t0,t1) projects his dying world.
+  // cores([[t,0xhex],...]) gauntlet core timeline (first entry = start colour; each later one = 2 s white swap glow centred on t).
+  // bell(t,x,y): BONG + a sound ring; flash(id,t): camera raised (move 'snap'), white strobe at t+.6. Export VSCAN, VPROJ, KCORES, BELLRING, FLASHES.
+  o.VSCAN=[];o.VPROJ=[];o.KCORES=null;o.BELLRING=[];o.FLASHES=[];
+  o.scan=(who,tgt,t,{dur=3,jam=null}={})=>{o.VSCAN.push({who,tgt,t,dur,jam});EV.push([t,'scan',1,who,0]);EV.push([+(t+.6).toFixed(3),'ping',1,who,0]);if(jam)EV.push([jam[0],'jam',1,who,0,+(jam[1]-jam[0]).toFixed(2)]);return o;};
+  o.proj=(who,t0,t1)=>{o.VPROJ.push({who,t0,t1});EV.push([t0,'proj',1,who,0,+(t1-t0).toFixed(2)]);return o;};
+  o.cores=(L)=>{o.KCORES=L;L.slice(1).forEach(q=>EV.push([+(q[0]-1).toFixed(3),'kswap',1,'vil',0]));return o;};
+  o.bell=(t,x,y)=>{o.BELLRING.push({x,y,t});EV.push([t,'bell',3,'ins',0]);return o;};
+  o.flash=(id,t)=>{o.move(id,t,'snap',1);const tf=+(t+.5*1.2).toFixed(3);o.FLASHES.push(tf);EV.push([tf,'flash',2,id,0]);return tf;};
   o.KBEAM=[];o.SCRAP=[];o.SKYCRACK=null;o.STAIRWALK=[];o.SHOW={};o.HIDE={};
   o.beam=(id,t0,t1,{len=80,sweep=.15}={})=>{o.KBEAM.push({who:id,t0,t1,len,sweep});EV.push([t0,'lantern',1,id,0]);return o;};
   o.SNAPHIDE={};o.scrap=(id,t)=>{o.SCRAP.push({who:id,t});o.HIDE[id]=+(t+.03).toFixed(3);o.SNAPHIDE[id]=1;EV.push([t,'scrap',2,id,0]);return o;};

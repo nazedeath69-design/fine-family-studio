@@ -57,9 +57,14 @@
 
 | Name | Type | Status | Tags | Characteristics |
 |---|---|---|---|---|
+| Bell sound ring | effect | built | one turn, bell, ring, tower | C.bell(t,x,y): real tower bell strike (k_bell) + white ring radius 10->140 px over .8 s |
+| Camera flash strobe + snap move | effect | built | one turn, mina, camera, flash | C.flash(id,t): move 'snap' raises a small camera to the eye (hold:'cam'), full-screen white .25/.16/.08 over 3 frames, real shutter click |
 | Cheering crowd | effect | built | crowd, cheer, clap, celebration | any NPCs alternating cheer/clap, staggered, crowd sound |
 | Confetti burst | effect | built | confetti, celebration, party | arcs, flutters, settles, fades |
+| Gauntlet core timeline | effect | built | one turn, gauntlet, core, swap, frost, lightning | C.cores([[t,0xhex],...]): 2 s white glow (bracer whitens + halo) centred on each swap, then the new core colour drives aura/blasts; crystalline hum |
 | Gold adaptation ring | effect | built | one turn, adapt, ring, click | ffd75e 2 px ring, radius 8->40 px over .35 s, tick mark circles once (backwards if back), fades .3 s, gold outline on the wearer 1 s; small ring when an adapted hit breaks (blast/laser res:'adapt') |
+| Krell visor projection | effect | built | one turn, krell, projection, dying world | C.proj(who,t0,t1): 70x40 flickering teal panel in front of him: their sky with a crack, a tiny city whose windows go out, scanlines |
+| Krell visor scan + HUD | effect | built | one turn, krell, visor, scan, hud | C.scan(who,tgt,t,{dur,jam}): 1 px teal scan line sweeps the target over .6 s with a faint wedge from the visor, reticle brackets, 40x24 HUD typed in an invented alphabet + bar graph; static noise + broken beeps while jammed; real device ping |
 | Mood tints | effect/mood | built | neutral, happy, sad, angry, scared, embarrassed, sleepy, love, sick, surprised, confused, excited | Body tint per mood. |
 | Sky crack + light stairs | effect | built | one turn, sky, crack, stairs, portal | C.sky(x,y,t0,{w,h,dir,t1}): teal/white crack opens over 1.2 s behind the rooftops; 10 light steps 14x3 fold down one per .08 s in front; t1 reverses; C.descend(id,t0,t1) walks someone down the steps (hidden until t0) |
 | Street pigeons | effect | built | birds, pigeons, street, ambient | peck, scatter from movement and vehicles, land again |

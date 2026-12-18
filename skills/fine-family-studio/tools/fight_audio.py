@@ -7,7 +7,7 @@ def load(f):
     a=np.frombuffer(r,np.float32).copy();return a/(np.abs(a).max()+1e-9)
 S={k:load(f) for k,f in {k:os.path.join(SFX,f) for k,f in dict(wh='whoosh.mp3',b1='bodyhit1.mp3',b2='bodyhit2.mp3',fall='bodyfall.mp3',boom='boom.mp3',zap='zap.wav',charge='charge.wav',tp='teleport.mp3',fire='fire.wav',ice='ice.wav',water='water.wav',steam='steam.wav',alarm='alarm.wav',rain='rain.wav',siren='siren.wav',burst='burst.wav',door='door.wav',clank='clank.wav',cuffs='cuffs.wav',cheer='cheer.wav',popper='popper.wav',thunder='thunder.wav',highfive='highfive.wav',smash='smash.wav',skid='skid.wav',gust='gust.wav',bell='bell.wav',ring='ring.wav',mail='mail.wav',bark='bark.wav',horn='horn.wav',shopbell='shopbell.wav',bounce='bounce.wav',shutter='shutter.wav',xbeep='xbeep.wav',crumbs='crumbs.wav',page='page.wav',sweep='sweep.wav',doorbell='doorbell.wav',creak='creak.wav',sneeze='sneeze.wav',coin='coin.wav',guitar='guitar.wav',snowhit='snowhit.wav',dogshake='dogshake.wav',flutter='flutter.wav',rustle='rustle.wav',clink='clink.wav',skate='skate.wav').items()}.items()}
 # real power sounds sourced from Freesound via Openverse (assets/sfx/CREDITS.md); layered over the older ones, see references/power-sound-design.md
-S.update({k:load(os.path.join(SFX,k+'.wav')) for k in ('w_click','w_tick')});S.update({k:load(os.path.join(SFX,k+'.wav')) for k in ('pw_charge','pw_laser','pw_blast','pw_shieldon','pw_shieldhit','pw_slam','pw_hum','pw_whoosh','pw_tp','pw_spell') if os.path.exists(os.path.join(SFX,k+'.wav'))})
+S.update({k:load(os.path.join(SFX,k+'.wav')) for k in ('w_click','w_tick','k_bell','k_shutter','k_ping')});S.update({k:load(os.path.join(SFX,k+'.wav')) for k in ('pw_charge','pw_laser','pw_blast','pw_shieldon','pw_shieldhit','pw_slam','pw_hum','pw_whoosh','pw_tp','pw_spell') if os.path.exists(os.path.join(SFX,k+'.wav'))})
 PW=lambda k:S.get(k,S['wh'])
 ev=json.load(open('fight_events.json'));N=int(ev['frames']/30*SR)+SR;mix=np.zeros(N,np.float32);amb=np.zeros(N,np.float32)   # mix = sfx bus, amb = ambience bus (rain, hose, crowd beds)
 VOICES=[]   # (start time, id of the source array) of every one-shot placed, for overlap control
@@ -95,6 +95,13 @@ for e in ev['log']:
     elif kd=='wtick':put(S['w_tick'],t,.4)            # second hand tick
     elif kd=='adapted':put(PW('pw_shieldhit'),t,.25,1.3,.6);put(S['w_tick'],t+.05,.35)   # an adapted hit breaks harmlessly
     elif kd=='kphit':put(S['b1'],t,.6);put(S['clank'],t+.01,.5,1.1);duck.append((t,t+.1))   # fist on a brass Keeper
+    elif kd=='scan':put(PW('pw_charge'),t,.07,1.5,.6)       # visor scan sweep: a thin rising whine
+    elif kd=='ping':put(S['k_ping'],t,.35)                  # scan lock: real device beep
+    elif kd=='jam':[put(S['k_ping'],t+k*.11,.12,.7+.3*((k*7)%3),.06) for k in range(int(e.get('h',1.5)/.11))]   # HUD static: broken beeps
+    elif kd=='proj':put(PW('pw_hum'),t,.03,.7,min(4.0,e.get('h',3)))   # projection: a low unsteady hum
+    elif kd=='kswap':put(PW('pw_shieldon'),t,.35,1.2);put(PW('pw_spell'),t+.3,.06,1.4,.6)   # core swap: crystalline hum
+    elif kd=='bell':put(S['k_bell'],t,1.0);duck.append((t,t+.6))   # the tower bell: BONG
+    elif kd=='flash':put(S['k_shutter'],t-.03,.8)            # camera shutter on the flash
     elif kd=='scrap':put(S['clank'],t,.7);put(S['smash'],t+.02,.35,1.2);put(S['clank'],t+.25,.35,.8);duck.append((t,t+.12))   # Keeper falls apart: metal clank + debris
     elif kd=='lantern':put(S['clink'],t,.18,.8)          # lantern eye switches on (a sped-up hum here made true-peak overs)
     elif kd=='skycrack':put(S['ice'],t,.32,.7);put(PW('pw_charge'),t+.2,.1,.6,1.2)   # the sky cracks like glass (ice crack slowed), low swell
