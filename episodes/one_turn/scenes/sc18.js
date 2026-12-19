@@ -10,8 +10,9 @@ C.mood('vil',0,'angry');C.guard('vil',0);C.cores([[0,0xff5a2a],[31,0xffffff]]);
 C.insert(13.6,19.6,{click:14,after:1,s0:20,rain:true});      // 18.2: forward this time
 C.fused('vil','ins',20,9,{adapt:true});C.go('ins',20.4,150);  // the beam bends around him
 C.mood('pip',30,'excited');C.mood('vil',30.5,'surprised');
-C.strike(+(T(36.1)-L.lead('cross')).toFixed(3),'ins','cross',{g:3});   // HERO: the gauntlet shatters
+const tc=+(T(36.1)-.5*(1/.3-1)).toFixed(3);sc.slow=[+(tc-.5).toFixed(3),tc,.3];   // slow-motion ramp: the last 0.5 s before contact at 0.3x
+C.strike(+(tc-L.lead('cross')).toFixed(3),'ins','cross',{g:3});   // HERO: the gauntlet shatters
 C.move('vil',T(37.4),'crouch',.2);C.mood('vil',T(37.4),'sad');C.mood('ins',T(38),'neutral');
 sc.talk();
-module.exports=L.out(sc,{LOC:'street',GSHATTER:{who:'vil',t:T(36.1)},DAMAGE:[[0,'ins','dent'],[0,'ins','scorch']],
+module.exports=L.out(sc,{LOC:'street',GSHATTER:{who:'vil',t:tc},DAMAGE:[[0,'ins','dent'],[0,'ins','scorch']],
   SPECX:{ins:{x:['bbadge']},pip:{hat:'paperhat',hatc:0xe6e1d3,x:['cbadge']}}});

@@ -3,6 +3,7 @@
 // swap tell 20, frost 23, CLICK 28, clash 38, lightning to one knee 46, Mina's rule 51, CLICK 64, visor glow 86.
 const L=require('./lib.js');
 const sc=L.scene(9,{x:{ins:72,vil:168}});const C=sc.C,T=sc.at;
+C.weather(0,{fog:1});C.weather(60,{leaves:1});   // smoke, then the afternoon wind clears it
 const hit=(o,m,opt={})=>C.strike(+(T(o)-L.lead(m,opt.spd||1)).toFixed(3),'ins',m,opt);
 C.add('min',226,-1,'scared');                                 // at cover by the shop door
 C.mood('ins',0,'angry');C.mood('vil',0,'neutral');C.guard('vil',0);C.guard('ins',1.2);

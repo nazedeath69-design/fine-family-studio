@@ -2,6 +2,7 @@
 // he walks through it; Brick: "Since when...?" 8.4 Mina lowers the camera, hurt, not relieved.
 const L=require('./lib.js');
 const sc=L.scene(8,{x:{ins:58,vil:150},win:[17,40]});const C=sc.C;
+C.weather(0,{fog:1});   // smoke
 C.add('min',214,-1,'scared');C.add('bri',16,1,'surprised');
 C.move('ins',0,'fall',8);C.mood('ins',0,'angry');C.mood('vil',0,'angry');C.guard('vil',0.2);   // aiming at Mina
 C.standUp('ins',1);const tc=C.click('ins',3.2);C.guard('ins',tc+.6);

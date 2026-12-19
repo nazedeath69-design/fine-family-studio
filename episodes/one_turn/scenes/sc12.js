@@ -6,6 +6,7 @@ const sc=L.scene(12,{x:{ins:103,vil:400}});const C=sc.C;
 C.weather(0,{dusk:1});   // no rain indoors: it would fall inside the room
 C.add('gra',153,-1,'neutral');C.add('min',72,1,'neutral');C.add('dot',196,-1,'neutral');C.add('bri',224,-1,'happy');
 C.add('che',290,-1,'happy');C.add('pip',290,-1,'neutral',{show:55});
+C.PROPS.push({k:'soupot',x:121,y:3,z:20},{k:'bowls',x:138,y:3,z:20});   // on the table (top ~20 px up)
 C.sit('ins',0,103);C.sit('gra',0,153);
 C.go('che',0.5,186);C.mood('che',3,'happy');C.go('che',9,290);   // brings the soup and goes
 C.mood('bri',24,'embarrassed');C.mood('dot',30,'excited');C.mood('min',41,'angry');C.mood('dot',46,'excited');

@@ -6,6 +6,6 @@ C.weather(0,{night:1,rain:1});C.sky(232,13,-3,{dir:-1,t1:38});
 C.move('vil',0,'crouch',.08);C.mood('vil',0,'sad');C.mood('ins',0,'neutral');
 C.proj('vil',2,12);
 C.mood('ins',24,'sad');C.mood('vil',30,'angry');C.mood('vil',36,'sad');
-C.go('vil',32,262);C.hide('vil',36.8);
+C.go('vil',30,134);C.STAIRWALK.push({who:'vil',t0:32,t1:37,x0:134,x1:230});C.hide('vil',36.95);   // back up the light stairs; the crack closes behind him
 sc.talk();
 module.exports=L.out(sc,{LOC:'street',GSHATTER:{who:'vil',t:-6},DAMAGE:[[0,'ins','dent'],[0,'ins','scorch']],SPECX:{ins:{x:['bbadge']}}});

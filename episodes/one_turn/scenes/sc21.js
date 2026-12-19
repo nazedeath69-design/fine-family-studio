@@ -6,5 +6,5 @@ C.weather(0,{dawn:1});   // same morning as scene 20C.hide('vil',0);
 C.add('dot',36,1,'surprised');C.add('pip',68,1,'surprised');C.add('min',132,-1,'surprised');C.add('gra',162,-1,'neutral');C.add('bri',196,-1,'surprised');
 C.mood('ins',2,'surprised');C.mood('ins',20,'neutral');C.mood('gra',22,'sad');
 sc.talk();
-module.exports=L.out(sc,{LOC:'street',STARS:{x:120,y:6,w:220,t0:3,dur:24,n:300},DAMAGE:[[0,'pip','sling']],
+module.exports=L.out(sc,{LOC:'street',STARS:{x:120,y:9,w:236,h:22,t0:3,dur:24,n:300,big:1},DAMAGE:[[0,'pip','sling']],
   SPECX:{ins:{x:['bbadge']},pip:{hat:'paperhat',hatc:0xe6e1d3,x:['cbadge']}}});
