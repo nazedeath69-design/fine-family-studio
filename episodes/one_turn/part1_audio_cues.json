@@ -64,7 +64,7 @@
 "snd": "music/amb_storm.mp3",
 "desc": "Heavy rain and thunder on the square",
 "why": "The ending glimpse: night, storm, alone",
-"g": -14,
+"g": -17,
 "d": 21.5,
 "loop": 1,
 "fo": 1.5
@@ -1075,7 +1075,7 @@
 "snd": "music/amb_rain.mp3",
 "desc": "First rain on the windows (faint)",
 "why": "Weather turning",
-"g": -28,
+"g": -31,
 "d": 70,
 "fi": 10,
 "fo": 2,
@@ -1125,7 +1125,7 @@
 "snd": "music/amb_rain.mp3",
 "desc": "Rain on the kitchen window",
 "why": "Storm coming",
-"g": -24,
+"g": -27,
 "d": 70,
 "off": 60,
 "fi": 2,
@@ -1195,7 +1195,7 @@
 "snd": "music/amb_rain.mp3",
 "desc": "Rain on the bedroom window",
 "why": "Night",
-"g": -16,
+"g": -19,
 "d": 25,
 "off": 90,
 "fi": 0.4,
@@ -1227,7 +1227,7 @@
 "snd": "music/amb_rain.mp3",
 "desc": "Steady rain on the plaza",
 "why": "Weather",
-"g": -12,
+"g": -15,
 "d": 65,
 "loop": 1,
 "off": 120,
@@ -1360,7 +1360,7 @@
 "snd": "music/amb_rain.mp3",
 "desc": "Rain",
 "why": "Continuity",
-"g": -12,
+"g": -15,
 "d": 60,
 "loop": 1,
 "off": 20
@@ -1552,7 +1552,7 @@
 "snd": "music/amb_rain.mp3",
 "desc": "Rain",
 "why": "Continuity",
-"g": -14,
+"g": -17,
 "d": 30,
 "off": 80,
 "fo": 1
@@ -1596,7 +1596,7 @@
 "snd": "music/amb_storm.mp3",
 "desc": "Storm at midnight",
 "why": "Climax weather",
-"g": -14,
+"g": -17,
 "d": 50,
 "loop": 1
 },
@@ -1677,7 +1677,7 @@
 "snd": "music/amb_storm.mp3",
 "desc": "Storm (same as the cold open)",
 "why": "The promise paid off: it rhymes",
-"g": -14,
+"g": -17,
 "d": 40,
 "loop": 1,
 "fo": 3
@@ -1783,7 +1783,7 @@
 "snd": "music/amb_rain.mp3",
 "desc": "Rain easing",
 "why": "Rain easing",
-"g": -16,
+"g": -19,
 "d": 40,
 "off": 150,
 "fo": 10
@@ -2056,7 +2056,7 @@
 },
 {
 "shot": "09",
-"t": 447.07,
+"t": 447.1,
 "layer": "SFX",
 "snd": "sfx/hit2.wav",
 "desc": "Hit (ins on vil, grade 1)",
@@ -2075,7 +2075,7 @@
 },
 {
 "shot": "09",
-"t": 455.87,
+"t": 455.9,
 "layer": "SFX",
 "snd": "sfx/bodyhit1.mp3",
 "desc": "Hit (ins on vil, grade 2)",
@@ -2084,7 +2084,7 @@
 },
 {
 "shot": "09",
-"t": 456.77,
+"t": 456.7,
 "layer": "SFX",
 "snd": "sfx/hit2.wav",
 "desc": "Hit (vil on ins, grade 2)",
@@ -2093,7 +2093,7 @@
 },
 {
 "shot": "09",
-"t": 488.97,
+"t": 489,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2103,7 +2103,7 @@
 },
 {
 "shot": "09",
-"t": 489.97,
+"t": 490,
 "layer": "SFX",
 "snd": "sfx/hit2.wav",
 "desc": "Hit (ins on vil, grade 2)",
@@ -2148,6 +2148,63 @@
 },
 {
 "shot": "14",
+"t": 769.3,
+"layer": "SFX",
+"snd": "sfx/hit1.wav",
+"desc": "Blocked",
+"why": "Guard takes it",
+"g": -19,
+"rate": 1.15
+},
+{
+"shot": "14",
+"t": 769.79,
+"layer": "SFX",
+"snd": "sfx/whoosh.mp3",
+"desc": "Swing misses",
+"why": "Near miss",
+"g": -21,
+"rate": 1.3
+},
+{
+"shot": "14",
+"t": 770.67,
+"layer": "SFX",
+"snd": "sfx/hit3.wav",
+"desc": "Hit (vil on ins, grade 3)",
+"why": "Every blow is heard",
+"g": -11
+},
+{
+"shot": "14",
+"t": 771.5,
+"layer": "SFX",
+"snd": "sfx/p1/body_fall.mp3",
+"desc": "Body hits the ground",
+"why": "Weight",
+"g": -13
+},
+{
+"shot": "14",
+"t": 777.43,
+"layer": "SFX",
+"snd": "sfx/hit1.wav",
+"desc": "Blocked",
+"why": "Guard takes it",
+"g": -19,
+"rate": 1.15
+},
+{
+"shot": "14",
+"t": 778.1,
+"layer": "SFX",
+"snd": "sfx/bodyhit1.mp3",
+"desc": "Hit (vil on ins, grade 2)",
+"why": "Every blow is heard",
+"g": -14
+},
+{
+"shot": "14",
 "t": 790.87,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
@@ -2168,7 +2225,7 @@
 },
 {
 "shot": "17",
-"t": 914.07,
+"t": 914.03,
 "layer": "SFX",
 "snd": "sfx/hit3.wav",
 "desc": "Hit (bri on kp1, grade 3)",
@@ -2177,7 +2234,7 @@
 },
 {
 "shot": "17",
-"t": 914.08,
+"t": 914.04,
 "layer": "SFX",
 "snd": "sfx/p1/metal_clang.mp3",
 "desc": "Brass rings under the blow",
@@ -2186,7 +2243,16 @@
 },
 {
 "shot": "17",
-"t": 914.87,
+"t": 914.47,
+"layer": "SFX",
+"snd": "sfx/clash1.mp3",
+"desc": "Fists meet",
+"why": "Clash",
+"g": -12
+},
+{
+"shot": "17",
+"t": 914.93,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2196,115 +2262,7 @@
 },
 {
 "shot": "17",
-"t": 915.3,
-"layer": "SFX",
-"snd": "sfx/hit2.wav",
-"desc": "Hit (bri on kp2, grade 2)",
-"why": "Every blow is heard",
-"g": -14
-},
-{
-"shot": "17",
-"t": 915.31,
-"layer": "SFX",
-"snd": "sfx/p1/metal_clang.mp3",
-"desc": "Brass rings under the blow",
-"why": "Keepers are metal",
-"g": -18
-},
-{
-"shot": "17",
-"t": 915.7,
-"layer": "SFX",
-"snd": "sfx/bodyhit2.mp3",
-"desc": "Hit (bri on kp2, grade 3)",
-"why": "Every blow is heard",
-"g": -11
-},
-{
-"shot": "17",
-"t": 915.71,
-"layer": "SFX",
-"snd": "sfx/p1/metal_clang2.mp3",
-"desc": "Brass rings under the blow",
-"why": "Keepers are metal",
-"g": -15
-},
-{
-"shot": "17",
-"t": 916.87,
-"layer": "SFX",
-"snd": "sfx/smash.wav",
-"desc": "Keeper breaks apart",
-"why": "Scrap",
-"g": -12
-},
-{
-"shot": "17",
-"t": 917.37,
-"layer": "SFX",
-"snd": "sfx/pw_whoosh.wav",
-"desc": "Keeper boot jets fire",
-"why": "Take-off",
-"g": -16
-},
-{
-"shot": "17",
-"t": 917.47,
-"layer": "SFX",
-"snd": "sfx/smash.wav",
-"desc": "Keeper breaks apart",
-"why": "Scrap",
-"g": -12
-},
-{
-"shot": "17",
-"t": 918.6,
-"layer": "SFX",
-"snd": "sfx/hit2.wav",
-"desc": "Hit (kp3 on bri, grade 1)",
-"why": "Every blow is heard",
-"g": -18
-},
-{
-"shot": "17",
-"t": 920,
-"layer": "SFX",
-"snd": "sfx/p1/body_fall.mp3",
-"desc": "Body hits the ground",
-"why": "Weight",
-"g": -13
-},
-{
-"shot": "17",
-"t": 920.27,
-"layer": "SFX",
-"snd": "sfx/bodyhit2.mp3",
-"desc": "Hit (bri on kp3, grade 3)",
-"why": "Every blow is heard",
-"g": -11
-},
-{
-"shot": "17",
-"t": 920.28,
-"layer": "SFX",
-"snd": "sfx/p1/metal_clang2.mp3",
-"desc": "Brass rings under the blow",
-"why": "Keepers are metal",
-"g": -15
-},
-{
-"shot": "17",
-"t": 921.63,
-"layer": "SFX",
-"snd": "sfx/smash.wav",
-"desc": "Keeper breaks apart",
-"why": "Scrap",
-"g": -12
-},
-{
-"shot": "17",
-"t": 925.19,
+"t": 915.22,
 "layer": "SFX",
 "snd": "sfx/whoosh.mp3",
 "desc": "Swing misses",
@@ -2314,16 +2272,16 @@
 },
 {
 "shot": "17",
-"t": 926.1,
+"t": 915.37,
 "layer": "SFX",
 "snd": "sfx/hit2.wav",
-"desc": "Hit (gra on kp4, grade 2)",
+"desc": "Hit (bri on kp2, grade 2)",
 "why": "Every blow is heard",
 "g": -14
 },
 {
 "shot": "17",
-"t": 926.11,
+"t": 915.38,
 "layer": "SFX",
 "snd": "sfx/p1/metal_clang.mp3",
 "desc": "Brass rings under the blow",
@@ -2332,7 +2290,55 @@
 },
 {
 "shot": "17",
-"t": 926.73,
+"t": 915.77,
+"layer": "SFX",
+"snd": "sfx/bodyhit2.mp3",
+"desc": "Hit (bri on kp2, grade 3)",
+"why": "Every blow is heard",
+"g": -11
+},
+{
+"shot": "17",
+"t": 915.78,
+"layer": "SFX",
+"snd": "sfx/p1/metal_clang2.mp3",
+"desc": "Brass rings under the blow",
+"why": "Keepers are metal",
+"g": -15
+},
+{
+"shot": "17",
+"t": 916.13,
+"layer": "SFX",
+"snd": "sfx/hit1.wav",
+"desc": "Blocked",
+"why": "Guard takes it",
+"g": -19,
+"rate": 1.15
+},
+{
+"shot": "17",
+"t": 916.05,
+"layer": "SFX",
+"snd": "sfx/whoosh.mp3",
+"desc": "Swing misses",
+"why": "Near miss",
+"g": -21,
+"rate": 1.3
+},
+{
+"shot": "17",
+"t": 916.87,
+"layer": "SFX",
+"snd": "sfx/hit1.wav",
+"desc": "Blocked",
+"why": "Guard takes it",
+"g": -19,
+"rate": 1.15
+},
+{
+"shot": "17",
+"t": 916.97,
 "layer": "SFX",
 "snd": "sfx/bodyhit1.mp3",
 "desc": "Hit (gra on kp4, grade 2)",
@@ -2341,7 +2347,7 @@
 },
 {
 "shot": "17",
-"t": 926.74,
+"t": 916.98,
 "layer": "SFX",
 "snd": "sfx/p1/metal_clang2.mp3",
 "desc": "Brass rings under the blow",
@@ -2350,16 +2356,89 @@
 },
 {
 "shot": "17",
-"t": 928.4,
+"t": 917.07,
+"layer": "SFX",
+"snd": "sfx/smash.wav",
+"desc": "Keeper breaks apart",
+"why": "Scrap",
+"g": -12
+},
+{
+"shot": "17",
+"t": 917.57,
+"layer": "SFX",
+"snd": "sfx/pw_whoosh.wav",
+"desc": "Keeper boot jets fire",
+"why": "Take-off",
+"g": -16
+},
+{
+"shot": "17",
+"t": 917.67,
+"layer": "SFX",
+"snd": "sfx/smash.wav",
+"desc": "Keeper breaks apart",
+"why": "Scrap",
+"g": -12
+},
+{
+"shot": "17",
+"t": 918.2,
+"layer": "SFX",
+"snd": "sfx/bodyhit1.mp3",
+"desc": "Hit (ins on vil, grade 2)",
+"why": "Every blow is heard",
+"g": -14
+},
+{
+"shot": "17",
+"t": 918.67,
+"layer": "SFX",
+"snd": "sfx/hit1.wav",
+"desc": "Hit (kp3 on bri, grade 1)",
+"why": "Every blow is heard",
+"g": -18
+},
+{
+"shot": "17",
+"t": 919.1,
+"layer": "SFX",
+"snd": "sfx/hit1.wav",
+"desc": "Blocked",
+"why": "Guard takes it",
+"g": -19,
+"rate": 1.15
+},
+{
+"shot": "17",
+"t": 919.47,
+"layer": "SFX",
+"snd": "sfx/hit2.wav",
+"desc": "Hit (ins on vil, grade 2)",
+"why": "Every blow is heard",
+"g": -14
+},
+{
+"shot": "17",
+"t": 920.17,
+"layer": "SFX",
+"snd": "sfx/p1/body_fall.mp3",
+"desc": "Body hits the ground",
+"why": "Weight",
+"g": -13
+},
+{
+"shot": "17",
+"t": 920.33,
 "layer": "SFX",
 "snd": "sfx/hit3.wav",
-"desc": "Hit (gra on kp4, grade 3)",
+"desc": "Hit (bri on kp3, grade 3)",
 "why": "Every blow is heard",
 "g": -11
 },
 {
 "shot": "17",
-"t": 928.41,
+"t": 920.34,
 "layer": "SFX",
 "snd": "sfx/p1/metal_clang.mp3",
 "desc": "Brass rings under the blow",
@@ -2368,12 +2447,225 @@
 },
 {
 "shot": "17",
-"t": 929.7,
+"t": 920.7,
+"layer": "SFX",
+"snd": "sfx/hit1.wav",
+"desc": "Blocked",
+"why": "Guard takes it",
+"g": -19,
+"rate": 1.15
+},
+{
+"shot": "17",
+"t": 922.8,
+"layer": "SFX",
+"snd": "sfx/hit1.wav",
+"desc": "Hit (ins on vil, grade 1)",
+"why": "Every blow is heard",
+"g": -18
+},
+{
+"shot": "17",
+"t": 923.03,
+"layer": "SFX",
+"snd": "sfx/bodyhit1.mp3",
+"desc": "Hit (gra on kp4, grade 2)",
+"why": "Every blow is heard",
+"g": -14
+},
+{
+"shot": "17",
+"t": 923.04,
+"layer": "SFX",
+"snd": "sfx/p1/metal_clang2.mp3",
+"desc": "Brass rings under the blow",
+"why": "Keepers are metal",
+"g": -18
+},
+{
+"shot": "17",
+"t": 923.27,
+"layer": "SFX",
+"snd": "sfx/hit2.wav",
+"desc": "Hit (ins on vil, grade 2)",
+"why": "Every blow is heard",
+"g": -14
+},
+{
+"shot": "17",
+"t": 923.6,
+"layer": "SFX",
+"snd": "sfx/bodyhit2.mp3",
+"desc": "Hit (ins on vil, grade 3)",
+"why": "Every blow is heard",
+"g": -11
+},
+{
+"shot": "17",
+"t": 924.37,
+"layer": "SFX",
+"snd": "sfx/p1/body_fall.mp3",
+"desc": "Body hits the ground",
+"why": "Weight",
+"g": -13
+},
+{
+"shot": "17",
+"t": 924.73,
+"layer": "SFX",
+"snd": "sfx/bodyhit2.mp3",
+"desc": "Hit (gra on kp4, grade 3)",
+"why": "Every blow is heard",
+"g": -11
+},
+{
+"shot": "17",
+"t": 924.74,
+"layer": "SFX",
+"snd": "sfx/p1/metal_clang2.mp3",
+"desc": "Brass rings under the blow",
+"why": "Keepers are metal",
+"g": -15
+},
+{
+"shot": "17",
+"t": 926.4,
 "layer": "SFX",
 "snd": "sfx/smash.wav",
 "desc": "Keeper breaks apart",
 "why": "Scrap",
 "g": -12
+},
+{
+"shot": "17",
+"t": 926.83,
+"layer": "SFX",
+"snd": "sfx/hit1.wav",
+"desc": "Blocked",
+"why": "Guard takes it",
+"g": -19,
+"rate": 1.15
+},
+{
+"shot": "17",
+"t": 929.2,
+"layer": "SFX",
+"snd": "sfx/hit1.wav",
+"desc": "Blocked",
+"why": "Guard takes it",
+"g": -19,
+"rate": 1.15
+},
+{
+"shot": "17",
+"t": 930.9,
+"layer": "SFX",
+"snd": "sfx/bodyhit2.mp3",
+"desc": "Hit (vil on ins, grade 3)",
+"why": "Every blow is heard",
+"g": -11
+},
+{
+"shot": "17",
+"t": 931.63,
+"layer": "SFX",
+"snd": "sfx/p1/body_fall.mp3",
+"desc": "Body hits the ground",
+"why": "Weight",
+"g": -13
+},
+{
+"shot": "17",
+"t": 934.2,
+"layer": "SFX",
+"snd": "sfx/bodyhit2.mp3",
+"desc": "Hit (ins on vil, grade 3)",
+"why": "Every blow is heard",
+"g": -11
+},
+{
+"shot": "17",
+"t": 935,
+"layer": "SFX",
+"snd": "sfx/p1/body_fall.mp3",
+"desc": "Body hits the ground",
+"why": "Weight",
+"g": -13
+},
+{
+"shot": "17",
+"t": 940.1,
+"layer": "SFX",
+"snd": "sfx/clash1.mp3",
+"desc": "Fists meet",
+"why": "Clash",
+"g": -12
+},
+{
+"shot": "17",
+"t": 940.93,
+"layer": "SFX",
+"snd": "sfx/hit2.wav",
+"desc": "Hit (vil on ins, grade 2)",
+"why": "Every blow is heard",
+"g": -14
+},
+{
+"shot": "17",
+"t": 942.37,
+"layer": "SFX",
+"snd": "sfx/hit1.wav",
+"desc": "Blocked",
+"why": "Guard takes it",
+"g": -19,
+"rate": 1.15
+},
+{
+"shot": "18",
+"t": 985.59,
+"layer": "SFX",
+"snd": "sfx/whoosh.mp3",
+"desc": "Swing misses",
+"why": "Near miss",
+"g": -21,
+"rate": 1.3
+},
+{
+"shot": "18",
+"t": 986.5,
+"layer": "SFX",
+"snd": "sfx/bodyhit1.mp3",
+"desc": "Hit (ins on vil, grade 2)",
+"why": "Every blow is heard",
+"g": -14
+},
+{
+"shot": "18",
+"t": 987.2,
+"layer": "SFX",
+"snd": "sfx/hit1.wav",
+"desc": "Blocked",
+"why": "Guard takes it",
+"g": -19,
+"rate": 1.15
+},
+{
+"shot": "18",
+"t": 988.13,
+"layer": "SFX",
+"snd": "sfx/bodyhit1.mp3",
+"desc": "Hit (ins on vil, grade 2)",
+"why": "Every blow is heard",
+"g": -14
+},
+{
+"shot": "18",
+"t": 989.67,
+"layer": "SFX",
+"snd": "sfx/hit3.wav",
+"desc": "Hit (ins on vil, grade 3)",
+"why": "Every blow is heard",
+"g": -11
 },
 {
 "shot": "1",
@@ -2980,7 +3272,7 @@
 },
 {
 "shot": "17",
-"t": 927.6,
+"t": 922.6,
 "layer": "DLG",
 "snd": "./voice/line_68.flac",
 "desc": "Gramps: Mind the step.",

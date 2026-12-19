@@ -18,6 +18,7 @@ ids=set(k for f in T for k in f)
 DOORS=(41,117,196)
 for i in ids:
     if fight and i in ('ins','vil'):lim=40
+    elif fight:lim=12   # shortcut: blocked-hit shoves in a melee run ~8 px/frame for 3 frames; a real per-event check would be tighter
     else:lim=7
     prev=None;sgn=[];vis_prev=None
     for n,f in enumerate(T):

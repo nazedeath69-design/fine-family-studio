@@ -1294,8 +1294,18 @@ function abKBeam(){(window.KBEAM||[]).forEach(function(q){if(T<q.t0||T>q.t1)retu
  ctx.save();ctx.globalAlpha=on;ctx.fillStyle="rgba(63,224,208,.25)";ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(tx-Math.sin(a)*sp*d,ty+Math.cos(a)*sp*.5);ctx.lineTo(tx+Math.sin(a)*sp*d,ty-Math.cos(a)*sp*.5);ctx.closePath();ctx.fill();
  if(ty>=GY-6){ctx.fillStyle="rgba(63,224,208,.22)";ctx.beginPath();ctx.ellipse(Math.round(ex+d*(GY-ey)/Math.tan(Math.max(.2,a))),GY+1,10,2.5,0,0,6.2832);ctx.fill();}ctx.restore();});}
 function abScrap(){(window.SCRAP||[]).forEach(function(q,qi){if(T<q.t)return;var e=ents.find(function(z){return z.id===q.who;});if(q.x==null){if(!e)return;q.x=e.x;q.y=GY+e.y-14;q.d=e.dir||1;}var k=T-q.t;
- for(var i=0;i<11;i++){var vx=(abHash(i+qi*31)-.5)*90,vy=-40-abHash(i*7+qi)*70,px=q.x+vx*k,py=q.y-12+i*2.4+vy*k+170*k*k,gy=GY-(i===0?3:1);if(py>gy){var tl=Math.max(0,(-vy+Math.sqrt(Math.max(0,vy*vy+4*170*(gy-q.y+12-i*2.4))))/340);px=q.x+vx*tl+(i===0?q.d*14*Math.min(1,(k-tl)/.8):0);py=gy;}
-  var c=i===0?"#3fe0d0":i%3===0?"#1c1c22":i%2?"#b8892f":"#8a6a24",w=i===0?3:i%4===0?4:2,hh=i===0?3:2;abPx(Math.round(px),Math.round(py)-hh,w,hh,c);if(i===0)abPx(Math.round(px),Math.round(py)-hh,1,1,"#dcfffa");}
+ /* R10 scrap: 18 parts (lantern head, 4 tumbling limbs, plates, loose bolts) fly, land and bounce once; sparks for .45 s; the lantern
+    flickers out on the cobbles; a smoke column rises for 2.4 s */
+ if(k>.2&&k<2.6)for(var j=0;j<5;j++){var sk=k-.2,sa=.32*(1-sk/2.4);ctx.fillStyle="rgba(70,66,64,"+sa.toFixed(2)+")";ctx.beginPath();ctx.arc(q.x+(abHash(j*3+qi)-.5)*16+Math.sin(k*2+j)*3,GY-4-sk*14-j*3,3+sk*2.5,0,6.2832);ctx.fill();}
+ for(var i=0;i<18;i++){var big=i<11,vx=(abHash(i+qi*31)-.5)*(big?90:130),vy=-40-abHash(i*7+qi)*(big?70:95),y0=q.y-12+(i%11)*2.4,gy=GY-(i===0?3:1),px=q.x+vx*k,py=y0+vy*k+170*k*k,landed=false;
+  if(py>gy){var tl=Math.max(0,(-vy+Math.sqrt(Math.max(0,vy*vy+4*170*(gy-y0))))/340),kb=Math.min(k-tl,.3);landed=k-tl>.3;px=q.x+vx*tl+vx*.25*kb+(i===0?q.d*14*Math.min(1,(k-tl)/.8):0);py=gy-(landed?0:Math.round(5*Math.sin(Math.PI*kb/.3)*(i%2?1:.5)));}
+  var ph=Math.floor(k*9+i)%2,c,w,hh;
+  if(i===0){var out=k>1.4&&(k>2.2||Math.floor(k*14)%2);c=out?"#1d4f4a":"#3fe0d0";w=3;hh=3;}
+  else if(i<5){c=i%2?"#b8892f":"#8a6a24";if(landed||ph){w=5;hh=2;}else{w=2;hh=5;}}
+  else if(big){c=i%3===0?"#1c1c22":i%2?"#b8892f":"#8a6a24";w=i%4===0?4:2;hh=2;}
+  else{c=i%2?"#e8c25a":"#2a2a30";w=1;hh=1;}
+  abPx(Math.round(px),Math.round(py)-hh,w,hh,c);if(i===0&&c==="#3fe0d0")abPx(Math.round(px),Math.round(py)-hh,1,1,"#dcfffa");}
+ if(k<.45)for(var s=0;s<14;s++){var a=abHash(s*13+qi)*6.2832,v=50+abHash(s*5+qi)*80,sx=q.x+Math.cos(a)*v*k,sy=q.y+Math.sin(a)*v*k+120*k*k;abPx(Math.round(sx),Math.round(sy),1,1,"#fff6c0");abPx(Math.round(sx-Math.cos(a)*2),Math.round(sy-Math.sin(a)*2),1,1,"#ffb02e");}
  if(k<.25){ctx.fillStyle="rgba(255,236,170,"+(1-k/.25).toFixed(2)+")";ctx.beginPath();ctx.arc(q.x,q.y,4+30*k,0,6.2832);ctx.fill();}});}
 /* ===== One Turn: sky crack and light stairs (window.SKYCRACK={x,y,w,h,t0,t1,dir,steps}) - crack opens like glass over 1.2 s behind the rooftops, then 10 light steps fold down one per .08 s; t1 reverses ===== */
 var SKC=null;
@@ -2425,7 +2435,17 @@ levitated:{v:"s",d:2.4,k:[[0,{}],[.15,{hop:4,hRel:1,hN:[.6,-.8],hF:[-.5,-.7],hdN
  MOVES.click={v:"q",d:1.4,k:[[0,{}],[.22,W({e:"out"})],[.46,W({})],[.5,W({bob:1,sy:1.03,lids:.1})],[.58,W({pitch:.2})],[.86,W({pitch:.15})],[1,{}]]};})();   /* One Turn: CLICK at k=.5 */
 (function(){var Cm=function(o){return mvK(Object.assign({hN:[.55,-.55],hF:[.5,-.5],hdN:"fist",hdF:"fist",hold:"cam",lids:.3},o));};
  MOVES.snap={v:"q",d:1.2,k:[[0,{}],[.3,Cm({e:"out"})],[.5,Cm({lids:.6})],[.56,Cm({bob:1})],[.85,Cm({})],[1,{}]]};})();   /* camera flash at k=.5 */
-function moveP(I,name,k,x0,dir){var M=MOVES[name],K=M.k,i=0;k=Math.max(0,Math.min(1,k));while(i<K.length-2&&K[i+1][0]<=k)i++;var A=K[i][1],B=K[i+1][1],t=mvEase((k-K[i][0])/Math.max(1e-6,K[i+1][0]-K[i][0]),B.e),
+/* R10 key poses: each strike gets an anticipation HOLD (the coil is held, then snaps to contact - a shorter, sharper release)
+   and a weight SETTLE pose between follow-through and guard. Contact key times are unchanged, so fight_choreo's HK stays true. */
+function kpPass(M){M._kp=1;if(window.KEYPOSE===false)return;var K=M.k,c=-1;for(var j=0;j<K.length;j++)if((K[j][1].hk||0)>=55){c=j;break;}
+ if(c<2||!K[c-1])return;var W=K[c-1],Cn=K[c],tw=W[0]+(Cn[0]-W[0])*.5,hold=Object.assign({},W[1]);delete hold.e;
+ hold.bob=(hold.bob||0)+1.5;hold.sy=(hold.sy||1)*.95;hold.sx=(hold.sx||1)*1.03;hold.ln=(hold.ln||0)-.04;
+ var ins=[[c,[+tw.toFixed(3),hold]]];
+ if(c+2<K.length){var F=K[c+1],E=K[c+2],ts=F[0]+(E[0]-F[0])*.45,st=Object.assign({},F[1]);delete st.e;delete st.hk;
+  ["hN","hF"].forEach(function(h){if(st[h]&&MV_G[h])st[h]=[st[h][0]*.55+MV_G[h][0]*.45,st[h][1]*.55+MV_G[h][1]*.45];});
+  if(st.reach)st.reach=1+(st.reach-1)*.4;st.ln=(st.ln||0)*.45;st.px=(st.px||0)*.45;st.bob=(st.bob||0)+2;st.sy=(st.sy||1)*.96;ins.push([c+2,[+ts.toFixed(3),st]]);}
+ for(var q=ins.length-1;q>=0;q--)K.splice(ins[q][0],0,ins[q][1]);}
+function moveP(I,name,k,x0,dir){var M=MOVES[name],K=M.k,i=0;if(!M._kp&&M.v==="s")kpPass(M);k=Math.max(0,Math.min(1,k));while(i<K.length-2&&K[i+1][0]<=k)i++;var A=K[i][1],B=K[i+1][1],t=mvEase((k-K[i][0])/Math.max(1e-6,K[i+1][0]-K[i][0]),B.e),
   D={ln:0,px:0,bob:0,hop:0,pitch:0,dx:0,sy:1,sx:1,reach:1,rot:0,lids:0,laser:0,glow:0,orb:0,shot:0,aura:0,shield:0,tp:0,quake:0,trail:0,tk:0,tkt:0,fire:0,ice:0,clone:0,crush:0,beam:0,bp:.5,tkheld:0,onfire:0,water:0,ext:0,slipk:0,hose:0,hosec:0,lift:0,cuffs:0,mic:0,tvcam:0,talk:0,phone:0,cup:0,letter:0,cone:0},DISC={tko:1,mouth:1,happy:1,brow:1,front:1,hold:1,hRel:1,dir:1};
  Object.keys(Object.assign({},A,B)).forEach(function(f){if(f==="e")return;var a=A[f],b=B[f];
   if(DISC[f]){I[f]=(t<.5&&a!=null)?a:(b!=null?b:a);if(I[f]==null)delete I[f];}

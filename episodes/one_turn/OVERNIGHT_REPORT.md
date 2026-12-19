@@ -202,3 +202,46 @@ From a frame-every-20-seconds audit of the whole episode:
   in the whole episode). The last failure at 10:16.9 was the face-insert dark overlay dropping out during the hit freeze; it now holds.
 - **Next ideas:** micro-asymmetry and rim light on faces, a diegetic watch cooldown meter, Keeper unit marks, J/L audio leads at cuts,
   3-lane NPC depth, smoother sc17 knockback steps, and the length (14:47) is still under the 15-minute target.
+
+## Round 9 (19 Dec): faces, watch meter, Keeper marks, depth lanes, split edits, 15 minutes, subtitles
+- **Faces:** a one-pixel brow asymmetry when the main cast emote (a natural, lopsided look), and a warm daytime rim light on the main cast.
+- **Watch cooldown meter:** 12 pips round the rim of the watch insert. They are lit before the click, drain over 0.65 s after it,
+  and flicker on a backward tick. The meter lives on the watch itself, with no floating HUD panel.
+- **Keeper unit marks:** Keepers 1 to 4 carry 1 to 4 stencilled bars on the cheek, so you can tell them apart in the melee.
+- **3-lane NPC depth:** clerk, student, tourist and mayor stand in back lanes (sc02, sc05, sc06, sc20).
+- **Knockback:** the push-back now drains over 0.45 s instead of snapping back on the next step (this caused the 7-12 px jumps in sc17).
+- **J/L split edits:** at 17 scene and shot changes the next place's ambience starts 0.6 s early and the old one trails 0.5 s
+  ([StudioBinder: J and L cuts](https://www.studiobinder.com/blog/j-cut-and-l-cut/), Walter Murch's "In the Blink of an Eye").
+- **Story (+15 s):** a quiet supper beat in sc12 ("You haven't touched your soup, son." / "I keep hearing it ticking." / "Then
+  listen to us instead. Eat.") and Pip's "Everyone gets to help... but me." in sc13 (lines 88-91, with lip sync), plus smiles after Brick's gag.
+- **Subtitles** (`tools/make_srt.py`, rewritten): at most 2 lines of 42 characters, at most 17 characters a second, 5/6 s minimum, a
+  2-frame gap, balanced line breaks at punctuation, long speeches split at sentences, a quick exchange shown as one two-speaker
+  subtitle with dashes, grey sound captions ("[watch clicks]", "[bell tolls]") only in gaps, and a coloured `.ass` version (Fine
+  white, Pip yellow, Mina cyan, Gramps green, Dot pink, Brick orange, Krell red) that is burned into the review copy. Sources:
+  [Netflix Timed Text Style Guide](https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide),
+  [BBC Subtitle Guidelines](https://www.bbc.co.uk/accessibility/forproducts/guides/subtitles/).
+
+## Round 10 (19-20 Dec, overnight): the final battle, longer fights, key poses
+- **Rain:** rain and storm beds 3 dB quieter.
+- **Final battle (sc17) rebuilt:** on "Keepers. Bring me the watch." all four Keepers AND Krell charge at once and the family runs to
+  meet them, three fights at the same time with their own part of the street. Gramps fights Keeper 4 on the left (ducks a swing, cane
+  across the faceplate, "Mind the step." sweep, scrap). Brick fights Keepers 1+2 in the middle (shoulder tackle, block, cross,
+  uppercut), then Keeper 3 strafes him with its laser from the air until his pipe brings it down. Fine and Krell trade blows on the
+  right (clash, weave, blocks, parry, high kick, elbow). Dot's bell jams Krell's scan and Fine's flurry launches him. When the last
+  Keeper is scrap it narrows to the 1v1: gravity pull, flying kick parried, punch caught, Fine hurled across the square, Mina's
+  flash, a flying kick through the cobbles, a missed bolt that wrecks the bakery facade, a clash, a knee, and the fused attack.
+- **Keeper destruction:** each Keeper now comes apart: the lantern head flickers out, the limbs and plates tumble and bounce once,
+  bolts scatter, there are sparks and a smoke column.
+- **sc18:** five more exchanges in the 1v1 before the finish.
+- **sc14:** two new exchanges. Fine rushes the steps, Krell slaps the jab away, slips the cross and backhands him down the plaza
+  (flight, crash and get-up). Then a second rush: a kick into Krell's guard, a knee to the ribs, and Fine backs off. A Keeper that
+  stood in front of Krell now waits in the back lane by the steps.
+- **Key poses on every strike (engine):** every punch, kick, swing, elbow, knee etc. now has an anticipation HOLD (the coil is held,
+  then snaps to contact, so the release is sharper) and a weight-SETTLE pose between follow-through and guard. Contact times are
+  unchanged, so hit sounds still land on the frame. We stay at 30 fps: more drawn poses, not more frames.
+- **Fine looks at Pip:** in sc15 Fine turns to Pip when Pip is shot and kneels by him; in sc16 he faces Pip, and Mina turns to Pip
+  before she kneels.
+- **Checks:** all 8 changed scenes re-rendered; the motion check now allows short melee shoves in fight scenes (up to 12 px a
+  frame); flash safety 0 failing windows (18 flashes); assemble OK (picture = mix, 909.8 s). **Length 15:09.8.**
+- **Not checked by ear:** the new fight hit sounds land on the frames by design, but I can't hear the result. Please listen to the
+  final battle (12:05 to 13:25) and the plaza fight (9:50 to 10:46) with headphones.

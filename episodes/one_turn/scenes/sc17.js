@@ -14,8 +14,8 @@ C.lane('min',0.5,-1,1);C.lane('dot',0.7,-1,1);   // the two non-fighters keep to
 C.mood('vil',0,'angry');C.cores([[0,0xff5a2a],[37,0xff5a2a]]);
 C.beam('kp1',4.2,6.4,{len:70,sweep:.25});C.beam('kp3',5.6,7.8,{len:70,sweep:.2});   // lantern sweeps while the family walks in
 // ---- 9.0 THE CHARGE: "Keepers. Bring me the watch." (8.0). Every Keeper and Krell run at once; the family runs to meet them ----
-C.go('kp1',9.0,92,true);C.go('kp2',9.2,104,true);C.go('kp4',9.1,42,true);C.go('kp3',9.3,150,true);C.dash('vil',9.4,146);
-C.go('bri',9.3,74,true);C.go('ins',9.5,124,true);C.mood('ins',9.5,'angry');
+C.go('kp1',9.0,92,true);C.go('kp2',9.2,104,true);C.go('kp4',9.1,42,true);C.go('kp3',9.3,128,true);C.dash('vil',9.4,186);   // R10b: the duel takes the right third, Brick the middle, Gramps the left
+C.go('bri',9.3,74,true);C.go('ins',9.5,162,true);C.mood('ins',9.5,'angry');
 // Brick vs Keepers 1 + 2 (left of centre)
 let t=sc.on(10,'tackle');C.strike(t,'bri','tackle',{to:'kp1',g:3,launch:true});   // shoulder-first into Keeper 1
 t=sc.on(10.85,'punch');C.strike(t,'kp2','punch',{to:'bri',res:'block'});C.mood('bri',t,'angry');   // Keeper 2 swings back, forearms up
@@ -48,23 +48,23 @@ t=sc.on(19.1,'cross');C.strike(t,'ins','cross',{g:2});
 t=sc.on(19.7,'uppercut');C.knockFly(t,'ins','uppercut',{dist:30,air:18,dur:.6,g:3,getup:.6});   // Krell lifted off the cobbles
 // ---- 21.5 the Keepers are scrap: the 1v1. The family pulls back to the edges and watches ----
 C.go('bri',21.4,40);C.mood('bri',21.6,'scared');C.mood('min',21.6,'scared');C.mood('gra',22,'scared');
-C.dash('vil',22.0,146);C.mood('vil',22,'angry');   // scan back, adapted, straight back in
+C.dash('vil',22.0,186);C.mood('vil',22,'angry');   // scan back, adapted, straight back in
 t=sc.on(22.7,'haymaker');C.strike(t,'vil','haymaker',{res:'block',rs:1.2});
 C.grav('vil','ins',23.6,{dur:1.2});
 t=sc.on(25.4,'flykick');C.strike(t,'ins','flykick',{res:'parry'});
 t=sc.on(26.2,'punch');C.strike(t,'ins','punch',{res:'catch'});C.mood('ins',26.4,'scared');   // he catches Fine's fist...
 t=sc.on(27.0,'haymaker');C.knockFly(t,'vil','haymaker',{dist:54,air:16,dur:.6,g:3,getup:.7,crash:{y:-8}});   // ...and hurls him across the square
-C.mood('ins',28.4,'angry');C.go('vil',28.0,98);
+C.mood('ins',28.4,'angry');C.go('vil',28.0,134);
 const tf=C.flash('min',29);C.mood('vil',tf,'surprised');C.move('vil',tf+.05,'hurt');   // Mina's FLASH on Dot's signal
 t=sc.on(30.4,'flykick');C.knockFly(t,'ins','flykick',{dist:58,air:20,dur:.65,g:3,getup:.9,crash:{y:-12,big:1}});   // through the cobbles
-C.mood('vil',32,'angry');C.dash('ins',32.4,128);
+C.mood('vil',32,'angry');C.dash('ins',32.4,166);
 C.bolt('vil','ins',33.8,.6);C.move('ins',33.75,'dodge',1);   // the bolt goes past him...
 C.wreck('vil',34.6,{x:40,y:-60,power:.9,dir:-1});           // ...and into the bakery facade behind
 t=sc.on(36.0,'cross',1.3);C.clash(+(t+L.lead('cross',1.3)).toFixed(3),'cross',1.3);
 t=sc.on(37.0,'knee');C.strike(t,'vil','knee',{g:2});C.mood('ins',37.2,'sad');C.mood('ins',38,'angry');
 t=sc.on(38.2,'punch');C.strike(t,'ins','punch',{res:'block'});
 C.fused('vil','ins',39.9,1.6);C.move('ins',41,'fall',1);C.mood('ins',41,'sad');['min','pip','gra','dot','bri'].forEach(id=>C.S[id]&&C.mood(id,41.5,'scared'));
-C.go('vil',43,188);   // back toward the steps (where 18 opens on him)
+C.go('vil',43,196);   // back toward the steps (where 18 opens on him)
 // camera: wide for the all-at-once melee, the two-shot for the 1v1, wide for the big throws and the wreck
 C.shot(0,'wide');C.shot(21.6,'two',{a:'ins',b:'vil',z:1.45,ok:1});C.shot(26.8,'wide',{ok:1});C.shot(35.6,'two',{a:'ins',b:'vil',z:1.45,ok:1});C.shot(39.4,'wide',{ok:1});
 sc.talk();

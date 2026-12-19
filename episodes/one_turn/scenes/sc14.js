@@ -5,7 +5,7 @@ const L=require('./lib.js');
 const sc=L.scene(14,{x:{ins:-20,vil:190}});const C=sc.C,T=sc.at;
 const hit=(o,m,opt={})=>C.strike(+(T(o)-L.lead(m,opt.spd||1)).toFixed(3),'ins',m,opt);
 C.weather(0,{night:1,rain:1});
-C.add('kp1',16,1,'angry');C.add('kp2',212,-1,'angry');C.fly('kp2',2,'takeoff');[3,4,5,6].forEach(t=>C.move('kp2',t,'hover'));C.fly('kp2',7,'land');   // R7: a Keeper rises on its jets over the plaza and settles again - they can fly
+C.add('kp1',16,1,'angry');C.add('kp2',212,-1,'angry');C.fly('kp2',2,'takeoff');[3,4,5,6].forEach(t=>C.move('kp2',t,'hover'));C.fly('kp2',7,'land');C.go('kp2',8.2,236);C.lane('kp2',8.2,-1,.8);   /* R10: out of the duel's line, back lane by the steps */   // R7: a Keeper rises on its jets over the plaza and settles again - they can fly
 C.go('ins',0.5,100);C.mood('ins',0,'angry');C.mood('vil',0,'happy');C.guard('vil',8);C.guard('ins',10);C.go('ins',12.4,112);   // R7: "Then let's finish this." (10.8) - a step in
 C.cores([[0,0xffe14a],[22.5,0x9fe6ff],[29.5,0xff5a2a]]);
 C.bolt('vil','ins',T(17.95),.6,{adapt:true});
