@@ -13,11 +13,8 @@ C.fused('vil','ins',20,9,{adapt:true});C.go('ins',20.4,150);  // the beam bends 
 C.mood('pip',30,'excited');C.mood('vil',30.5,'surprised');
 // R10 1v1: the cores go white and for two seconds he has nothing, so it is fists: Krell steps in swinging, Fine answers
 C.go('vil',30.8,172);C.mood('vil',31.4,'angry');
-let t=+(31.7-L.lead('haymaker')).toFixed(3);C.strike(t,'vil','haymaker',{res:'weave'});
-t=+(32.5-L.lead('punch')).toFixed(3);C.strike(t,'ins','punch',{g:2});
-t=+(33.2-L.lead('kick')).toFixed(3);C.strike(t,'vil','kick',{res:'block'});
-t=+(34.0-L.lead('elbow')).toFixed(3);C.strike(t,'ins','elbow',{g:2});
-t=+(34.7-L.lead('punch')).toFixed(3);C.strike(t,'vil','punch',{res:'parry'});   // his last swing knocked off line: the opening
+C.trade(31.6,[['vil','haymaker','weave'],['ins','punch','hit',1],['vil','cross','block'],['ins','elbow','hit',2],['vil','kick','block'],['ins','uppercut','parry']]);   // R12: blow for blow on the beat
+let t=+(34.6-L.lead('punch')).toFixed(3);C.strike(t,'vil','punch',{res:'parry'});   // his last swing knocked off line: the opening
 const tc=+(T(36.1)-.5*(1/.3-1)).toFixed(3);sc.slow=[+(tc-.5).toFixed(3),tc,.3];   // slow-motion ramp: the last 0.5 s before contact at 0.3x
 C.strike(+(tc-L.lead('cross')).toFixed(3),'ins','cross',{g:3});   // HERO: the gauntlet shatters
 C.move('vil',T(37.4),'crouch',.2);C.mood('vil',T(37.4),'sad');C.mood('ins',T(38),'neutral');

@@ -60,12 +60,14 @@ t=sc.on(30.4,'flykick');C.knockFly(t,'ins','flykick',{dist:58,air:20,dur:.65,g:3
 C.mood('vil',32,'angry');C.dash('ins',32.4,166);
 C.bolt('vil','ins',33.8,.6);C.move('ins',33.75,'dodge',1);   // the bolt goes past him...
 C.wreck('vil',34.6,{x:40,y:-60,power:.9,dir:-1});           // ...and into the bakery facade behind
-t=sc.on(36.0,'cross',1.3);C.clash(+(t+L.lead('cross',1.3)).toFixed(3),'cross',1.3);
-t=sc.on(37.0,'knee');C.strike(t,'vil','knee',{g:2});C.mood('ins',37.2,'sad');C.mood('ins',38,'angry');
-t=sc.on(38.2,'punch');C.strike(t,'ins','punch',{res:'block'});
+const O=x=>+(x+sc.F(x)/30).toFixed(3);   // R12: scene time -> output time, so beat-snapped moves land AFTER the wreck cast (34.6), not on it
+t=sc.on(O(35.3),'cross',1.3);C.clash(+(t+L.lead('cross',1.3)).toFixed(3),'cross',1.3);
+// R12: out of the clash they stand toe to toe and trade on every beat until the knee breaks it
+C.trade(sc.on(O(35.75),'punch')+L.lead('punch'),[['ins','punch','block'],['vil','cross','parry'],['ins','uppercut','hit',1],['vil','haymaker','weave'],['ins','elbow','block'],['vil','kick','block'],['ins','cross','hit',1],['vil','knee','hit',2]]);
+C.mood('ins',38.6,'sad');C.mood('ins',39.3,'angry');
 C.fused('vil','ins',39.9,1.6);C.move('ins',41,'fall',1);C.mood('ins',41,'sad');['min','pip','gra','dot','bri'].forEach(id=>C.S[id]&&C.mood(id,41.5,'scared'));
 C.go('vil',43,196);   // back toward the steps (where 18 opens on him)
 // camera: wide for the all-at-once melee, the two-shot for the 1v1, wide for the big throws and the wreck
-C.shot(0,'wide');C.shot(21.6,'two',{a:'ins',b:'vil',z:1.45,ok:1});C.shot(26.8,'wide',{ok:1});C.shot(35.6,'two',{a:'ins',b:'vil',z:1.45,ok:1});C.shot(39.4,'wide',{ok:1});
+C.shot(0,'wide');C.shot(21.6,'two',{a:'ins',b:'vil',z:1.45,ok:1});C.shot(26.8,'wide',{ok:1});C.shot(34.85,'two',{a:'ins',b:'vil',z:1.45,ok:1});C.shot(39.4,'wide',{ok:1});
 sc.talk();
 module.exports=L.out(sc,{LOC:'street',STREET:'plaza',RUIN:L.ruin(2),HOLDS:[{who:'min',k:'camera',t0:0},{who:'bri',k:'pipe',t0:15.6,t1:17.6}],DAMAGE:[[0,'ins','dent'],[0,'ins','scorch']],SPECX:{ins:{x:['bbadge']}}});

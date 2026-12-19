@@ -24,7 +24,7 @@ hit(33.1,'punch',{g:1});C.X.ins=112;C.go('vil',T(34.2),190);C.guard('vil',T(35.2
 C.dash('ins',T(36.4),150);C.clash(T(38),'punch');C.go('ins',T(39),128);C.go('vil',T(39),196);   // fist vs gauntlet, both slide apart
 // R6: Krell presses: spinning kick over Fine's head, Fine's uppercut, Krell's elbow back - then they part for the lightning
 C.go('vil',T(39.6),164);C.strike(sc.on(41.2,'spinkick'),'vil','spinkick',{res:'duck'});C.strike(sc.on(41.9,'uppercut'),'ins','uppercut',{g:2});
-C.strike(sc.on(42.6,'elbow'),'vil','elbow',{g:2});C.go('vil',T(43.6),196);C.go('ins',T(43.8),128);C.guard('ins',T(44.8));C.guard('vil',T(44.6));
+C.strike(sc.on(42.6,'elbow'),'vil','elbow',{g:2});C.trade(sc.on(43.0,'punch')+L.lead('punch'),[['ins','punch','block'],['vil','cross','weave'],['ins','kick','hit',1],['vil','punch','parry']]);C.go('vil',T(44.8),196);C.go('ins',T(44.9),128);   // R12: they keep trading on the beat before parting for the lightningC.guard('ins',T(45.6));
 C.bolt('vil','ins',T(45.95),.6);C.move('ins',T(46.4),'crouch',.25);C.mood('ins',T(46.2),'sad');   // lightning drops him to one knee
 C.mood('min',T(50),'sad');C.mood('min',T(58),'neutral');
 C.mood('ins',T(62),'angry');C.click('ins',T(63.7));C.guard('ins',T(65));   // CLICK; he stands

@@ -253,3 +253,19 @@ From a frame-every-20-seconds audit of the whole episode:
 - **sc14:** the Keeper that hovered in the duel's tracking shot now walks to the back lane on Fine's side, so the whole plaza
   fight reads as Fine vs Krell.
 - **Re-rendered** sc07, sc09, sc14, sc17, sc18 (motion checks clean); mix, subtitles and assembly rebuilt (picture = mix, 910.8 s, **15:10.8**); flash safety 0 failing windows (16 flashes); continuity 0 flags over 22 cuts.
+
+## Round 12 (20 Dec): fast exchanges on the beat, more powers
+- **Fast trades (director: "a fast base fight where they keep exchanging blows"):** a new `C.trade()` in the choreography tool
+  makes Fine and Krell swap blows on every beat of the fight score (0.418 s contact to contact, moves at 1.3x speed): each blow
+  is answered (block, weave, parry or a landed hit) and the next comes straight back from the other side.
+  - sc09 (about 6:20): after the elbow, four more blows on the beat before they part for the lightning.
+  - sc14 plaza (about 10:18): eight blows toe to toe, ended by Krell's knee to the ribs.
+  - sc17 final battle (about 12:45): out of the clash, eight blows on the beat in the close two-shot, ended by the knee, then the fused attack.
+  - sc18 (about 13:20): six blows on the beat before the parry and the slow-motion gauntlet punch.
+- **Power: ground pound.** In the plaza fight Krell's gauntlet glows, he leaps and slams the steps; the shockwave rolls out and
+  Fine backflips over it, then dashes straight back in for his flurry. (New: ranged attacks can now be side-stepped or backflipped.)
+- **Fixed on the way:** in sc17 the clash after the bolt was landing on top of Krell's wreck cast (two clocks mixed); it now comes
+  after it, and the close two-shot starts with the clash so the trade fills the frame.
+- **Checks:** motion checks clean except one "jitter" flag in sc17, which is Krell rocking back and forth inside the trade (checked
+  on the frames: it reads as blows landing, not a shake). Assemble OK (picture = mix, 912.5 s, **15:12.5**); flash safety 0 failing windows (16 flashes);
+  continuity 0 flags over 22 cuts; -15.1 LUFS, LRA 5.7 LU; 382 sound cues (the new blows get their own hit sounds).

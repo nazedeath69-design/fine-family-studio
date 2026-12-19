@@ -241,3 +241,9 @@ Power-sound layering reference: `references/power-sound-design.md`.
 - **motion_check `--fight`:** non-lead characters may move 12 px a frame in fight scenes (blocked-hit shoves); render.sh passes
   `--fight` when the scene has strikes.
 - **Keeper scrap:** 18 parts (flickering lantern head, tumbling limbs, plates, bolts) land, bounce once and rest; sparks, smoke column.
+- **R12 trade:** `C.trade(firstContact,[[attacker,move,res,g],...],{gap=.418,spd=1.3})` alternates blows on the fight score's beat;
+  snap the first contact with `sc.on(o,'punch')+L.lead('punch')`. Use g1 hits, blocks, weaves and parries inside a trade (no hit-stop,
+  no impact frame, so it stays fast and flash-safe) and end it with one g2 blow. In a scene that mixes raw scene times and
+  `sc.on` output times, convert with `O=x=>x+sc.F(x)/30` so beat-snapped moves do not land on top of raw-timed casts.
+- **Ranged res 'dodge' / 'flip':** any ranged power (laser, blast, ground pound, telekinesis) can be side-stepped or backflipped;
+  `groundPound` takes `res`.
