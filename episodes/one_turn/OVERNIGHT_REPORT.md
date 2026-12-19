@@ -114,3 +114,19 @@ There is no screen shake anywhere, and no added flash or shockwave on ordinary h
 - Mix: -14.3 LUFS, peak -1.9 dBTP.
 - Assemble gate: OK.
 - Overlook zoom bug: fixed, and scenes 6 and 21 re-rendered.
+
+## Round 4 (sofa gag, cooking, wider sound, upload package)
+
+**Changes**
+- Scene 4: new street-lamp prop; Brick's sofa now hits it on "Sorry. Sorry." (2:13).
+- Scene 3: Mina's pan sits on the hob (it was at face height).
+- Final punch (16:30): the slow-motion ramp was already in place and in sync; the earlier "no slow motion" note was out of date.
+- Mix: bus compressor off (ratio 1.0). Loudness range 3.6 → 5.1 LU, so fights hit harder against quiet scenes. -14.6 LUFS, peak -2.1 dBTP.
+- Upload package: `part1_packaging.md` (6 title options, 3 thumbnail concepts, description with chapters and all 16 CC BY credits, pinned comment, end-screen line) and `part1_thumbnail.jpg`.
+
+**Checks**
+- Krell theme realness: real or pro-produced (p_real 0.93; 0 of 30 windows lean synthetic).
+- Scenes 3 and 4 motion check OK; assemble gate OK (picture 1103.00 s, mix 1103.04 s).
+- Credits: every sound the mix uses has a credit line; hit1-4 are CC0.
+
+**Desktop (DESKTOP-5MU4NMR)**: installed Git, Python 3.12, Node.js, FFmpeg and uv. Blender was not installed: the admin prompt was declined, and the Intel HD Graphics 3000 (OpenGL 3.1) can't run current Blender, which needs OpenGL 4.3. So a Blender MCP can't work on that PC.

@@ -5,12 +5,12 @@ const sc=L.scene(4,{x:{ins:-20,vil:400}});const C=sc.C;
 C.weather(0,{leaves:1});C.pigeons(200);
 C.add('pip',-40,1,'happy');C.add('bri',290,-1,'neutral');C.add('dot',300,-1,'excited');
 C.go('ins',0.5,96);C.go('pip',0.5,76);                       // Fine and Pip walk in
-C.go('bri',4,140);C.move('bri',12.9,'hurt',1.2);C.mood('bri',13.2,'embarrassed');   // the sofa clips the lamppost (x 148) on 'Sorry. Sorry.'
+C.prop('streetlamp',112);C.go('bri',7,140);C.move('bri',12.9,'hurt',1.2);C.mood('bri',13.2,'embarrassed');   // the sofa clips the lamppost (x 148) on 'Sorry. Sorry.'
 C.go('bri',17,-60);C.mood('pip',12.5,'surprised');C.mood('pip',15,'happy');
 C.go('dot',25,140,true);C.mood('dot',25,'excited');C.mood('pip',27,'excited');   // "A case! A real case!"
 C.mood('ins',36,'neutral');C.move('ins',38.6,'crouch',.3);  // kneels to Pip's level
 C.mood('ins',42,'happy');C.mood('pip',42,'sad');C.mood('ins',51,'neutral');
-C.prop('schoolsign',40);C.mood('pip',58,'neutral');
+C.prop('schoolsign',40);   // shortcut: the sign is up for the whole scene (props have no show time)C.mood('pip',58,'neutral');
 C.go('ins',60,280);C.go('dot',60.4,295);C.go('pip',63,52);C.mood('pip',64,'sad'); // Pip watches them go
 // camera, from the shot list
 C.shot(0,'dolly',{who:'ins',z:1.5});C.shot(25,'wide');C.shot(50,'two',{a:'ins',b:'pip',z:2});C.shot(62,'wide');

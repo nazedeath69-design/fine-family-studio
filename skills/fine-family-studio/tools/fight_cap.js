@@ -113,7 +113,7 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
   (CH.REACH||[]).forEach(q=>{if(q.who===e.id&&t>=q.t0&&t<q.t1){I.hN=q.hN;I.hdN=q.hd||'open';}});   /* hold a hand out: [{who,t0,t1,hN:[x,y],hd}] (giving / taking) */
   (CH.LIFT||[]).forEach(q=>{if(q.who!==e.id||t<q.keys[0][0])return;const K=q.keys;let y=K[K.length-1][1];for(let i=0;i<K.length-1;i++)if(t<K[i+1][0]){let k=(t-K[i][0])/(K[i+1][0]-K[i][0]);k=k*k*(3-2*k);y=K[i][1]+(K[i+1][1]-K[i][1])*k;break;}e.y=y+(q.bob&&y<-2?Math.sin(t*3)*1:0);I.y=e.y;});   /* gravity lift: eased height keys [[t,y]] (negative = up) */
   (CH.COOK||[]).forEach(q=>{if(q.who!==e.id||t<q.t0||t>=q.t1||r[1]==='m')return;const w=(t-q.t0)*3.4,tp=(t-q.t0)%4.2,ts=tp<.5?Math.sin(Math.PI*tp/.5):0;I.dir=q.dir;I.hRel=1;
-    I.hN=[.66+.07*Math.cos(w),-.44+.035*Math.sin(w)-.2*ts];I.hF=[.46+.1*Math.sin(w*1.4),-.34+.05*Math.cos(w*1.4)];I.hdN='fist';I.hdF='fist';
+    I.hN=[.66+.07*Math.cos(w),.22+.035*Math.sin(w)-.2*ts];I.hF=[.46+.1*Math.sin(w*1.4),.26+.05*Math.cos(w*1.4)];I.hdN='fist';I.hdF='fist';
     if(ts>.5&&(e._stm||0)<t-.25&&typeof steamAt==='function'){e._stm=t;steamAt(e.x+q.dir*16,GY-30);}});   /* cooking: pan hand circles over the hob, the other stirs; a toss every 4.2 s; steam */
   if(/^kp\d/.test(e.id)&&(r[1]==='idle'||r[1]==='guard')&&!I.hN){const ph=(e.id.charCodeAt(2)%7)*.8,cy=(t+ph)%5.5;I.hop=(I.hop||0)+(Math.floor((t+ph)*2)%2?.5:0);   /* Keeper idle: stepped servo bob, no breathing */
     if(cy>2.4&&cy<2.75){I.hRel=1;I.hN=[.35,-.2];I.hdN='fist';}   /* arm servo twitch */
