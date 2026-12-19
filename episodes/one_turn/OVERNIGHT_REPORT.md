@@ -140,3 +140,9 @@ From a frame-every-20-seconds audit of the whole episode:
 - **Freeze frames on hits halved** (they read as lag): light 3→1, medium 5→2, heavy 9→4 frames; block 2→1, clash 4→2, slam 5→2. `lib.js` uses the same table, so contacts still land on their sounds. Scenes 7, 9, 14 and 18 re-rendered.
 - Brick holds a soup bowl instead of a mug for "It's very good soup."
 - Stale notes: the soup pot, smoke, Krell's stair exit and the slow-motion punch were all already in the episode.
+
+## Round 7 (ruined-city music)
+- Director picked option 2: cue 6.1 (4:34, 50 s) now plays `war_braams.mp3` (Lost_Dream "Viking.wav", 47.5-99.5 s), gain -12 dB, no loop. The old 31 s suspense loop is gone from that scene.
+- Trim checked real (p_real 0.87, 0 of 13 windows synthetic). Mix: -14.9 LUFS, true peak -2.1 dBFS, LRA 6.2; ruin stretch -14.8 LUFS.
+- Credit added to CREDITS.md and the description. Licence version still to confirm on freesound.org (blocked by the network allowlist).
+- Options 1-7 and the original theme script stay in `ruin_music_choices/` for later.

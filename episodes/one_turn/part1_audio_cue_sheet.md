@@ -88,7 +88,7 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 5.5 | 4:27.0 | one-shot | SFX | Visor scan locks: ping (`k_ping.wav`) | -13 dB | Act-out: "An anomaly." |
 | 5 | 4:28.0 | one-shot | DLG | Krell: Interesting. An anomaly. (`line_25.flac`) | +0 dB | line 25 (cold) |
 | 6.1 | 4:34.0 | 10 s | AMB | Crowd screaming, running (`crowd_scream.mp3`) | -16 dB, fade out 4 s | Panic |
-| 6.1 | 4:34.0 | 50 s | MUS | Suspense bed (`suspense.mp3`) | -14 dB, fade in 1 s, fade out 3 s, loop | Threat closing in |
+| 6.1 | 4:34.0 | 50 s | MUS | Dark war braams over the ruins (`war_braams.mp3`) | -12 dB, fade in 1 s, fade out 3 s | Invasion: deep and menacing |
 | 6.1 | 4:36.0 | 30 s | SFX | Keepers' heavy mechanical march (`keeper_march.mp3`) | -17 dB, fade out 2 s, loop | Keepers advancing |
 | 6 | 4:37.0 | one-shot | DLG | Brick: Everybody out! Out! Sorry! Sorry! ...Not sorry. (`line_26.flac`) | +0 dB | line 26 (shout) |
 | 6.1 | 4:40.0 | one-shot | SFX | Iron gate strains under Brick (`gate_creak.mp3`) | -13 dB | Brick holding the gate |

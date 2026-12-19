@@ -22,3 +22,4 @@
 - `amb_birds_after_rain.mp3`: "Birds Chirping After Rain Storm Early Morning Sound Effect" by deleted_user_7146007 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. Source: https://freesound.org/people/deleted_user_7146007/sounds/383232
 - `amb_playground.mp3`: "children playing" by goldkelchen is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. Source: https://freesound.org/people/goldkelchen/sounds/371377
 - `boss_battle.mp3`: "Boss Battle Loop #3" by Sirkoto51 is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/. Source: https://freesound.org/people/Sirkoto51/sounds/443128
+- `war_braams.mp3`: "Viking.wav" by Lost_Dream is licensed under CC BY (version to confirm on the source page). Trimmed 47.5-99.5 s and loudness-normalised. Source: https://freesound.org/people/Lost_Dream/sounds/576581

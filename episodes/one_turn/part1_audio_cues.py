@@ -71,7 +71,7 @@ q('5.5', '4:27', 'SFX', X('k_ping.wav'), 'Visor scan locks: ping', 'Act-out: "An
 
 # ---------- Scene 6: the gate (4:34-5:24) ----------
 q('6.1', '4:34', 'AMB', P('crowd_scream'), 'Crowd screaming, running', 'Panic', d=10, g=-12, fo=4)
-q('6.1', '4:34', 'MUS', M('suspense'), 'Suspense bed', 'Threat closing in', d=50, g=-14, loop=1, fi=1, fo=3)
+q('6.1', '4:34', 'MUS', M('war_braams'), 'Dark war braams over the ruins', 'Invasion: deep and menacing', d=50, g=-12, fi=1, fo=3)
 q('6.1', '4:36', 'SFX', P('keeper_march'), 'Keepers\' heavy mechanical march', 'Keepers advancing', d=30, g=-12, loop=1, fo=2)
 q('6.1', '4:40', 'SFX', P('gate_creak'), 'Iron gate strains under Brick', 'Brick holding the gate', g=-8)
 q('6.1', '4:52', 'SFX', P('metal_clang2'), 'Keeper hits the gate bars', 'Brick takes it', g=-6)
