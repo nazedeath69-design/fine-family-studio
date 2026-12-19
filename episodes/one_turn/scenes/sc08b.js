@@ -10,5 +10,7 @@ C.turn('vil',4.6);C.mood('vil',4.6,'surprised');C.mood('vil',5.8,'angry');
 C.cores([[0,0xff5a2a]]);C.blast(6.2,'vil',{res:'adapt',launch:false});   // the fire breaks harmlessly on him
 C.go('ins',8.4,104);C.mood('bri',9,'surprised');
 C.mood('min',15,'sad');C.mood('ins',17,'neutral');
+// camera, from the shot list
+C.shot(0,'wide');C.shot(15,'single',{who:'min',z:2.4,ok:1});
 sc.talk();
-module.exports=L.out(sc,{LOC:'street',HOLDS:[{who:'min',k:'camera',t0:0,t1:16}],DAMAGE:[[0,'ins','scorch']],SPECX:{ins:{x:['bbadge']}}});
+module.exports=L.out(sc,{LOC:'street',RUIN:L.ruin(2),HOLDS:[{who:'min',k:'camera',t0:0,t1:16}],DAMAGE:[[0,'ins','scorch']],SPECX:{ins:{x:['bbadge']}}});

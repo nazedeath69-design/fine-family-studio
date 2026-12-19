@@ -9,6 +9,8 @@ C.add('pip',80,-1,'happy');C.add('min',22,1,'neutral');C.add('gra',36,1,'neutral
 C.lift('gua',[[0,-44],[10.6,-44],[12,0]],{glow:false});C.go('bri',9.6,136);C.mood('bri',12,'embarrassed');
 C.mood('pip',17,'happy');C.mood('ins',22,'happy');C.mood('min',24,'happy');
 C.insert(27,35,{after:-1,s0:20});                             // 20.3 the watch: one tick backwards
+// camera, from the shot list
+C.shot(0,'wide');C.shot(15,'two',{a:'ins',b:'pip',z:1.8});C.shot(27,'single',{who:'gra',z:2.4,ok:1});
 sc.talk();
-module.exports=L.out(sc,{LOC:'street',HOLDS:[{who:'ins',k:'magnifier',t0:18}],DAMAGE:[[0,'ins','bandage'],[0,'pip','sling']],
+module.exports=L.out(sc,{LOC:'street',RUIN:L.ruin(1),HOLDS:[{who:'ins',k:'magnifier',t0:18}],DAMAGE:[[0,'ins','bandage'],[0,'pip','sling']],
   SPECX:{ins:{x:['bbadge']},pip:{hat:'paperhat',hatc:0xe6e1d3,x:['cbadge']}}});

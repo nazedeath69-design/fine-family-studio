@@ -71,6 +71,16 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 5.3 | 3:54.0 | 40 s | MUS | Krell's theme (dark, tense) (`krell_theme.mp3`) | -10 dB, fade in 2 s, fade out 4 s | The villain's theme, first statement |
 | 5.3 | 3:54.0 | 14 s | SFX | Gauntlet and visor hum as he descends (`krell_hum.mp3`) | -21 dB, fade in 2 s, fade out 2 s | His signature sound |
 | 5 | 3:58.5 | one-shot | DLG | Krell: Citizens. Do not be afraid. I have come to save you. (`line_22.flac`) | +0 dB | line 22 (cold) |
+| 5.3 | 4:03.2 | one-shot | SFX | Gauntlet bolt into the clockmaker upper floor (`electric_zap2.mp3`) | -13 dB | He shows what "save you" means |
+| 5.3 | 4:03.3 | one-shot | SFX | The wall breaks: clockmaker upper floor (`stone_crumble.mp3`) | -11 dB | The city broken before the fight |
+| 5.3 | 4:04.4 | one-shot | SFX | Gauntlet bolt into the clockmaker shop window (`electric_zap2.mp3`) | -13 dB | He shows what "save you" means |
+| 5.3 | 4:04.5 | one-shot | SFX | The wall breaks: clockmaker shop window (`glass_smash2.mp3`) | -11 dB | The city broken before the fight |
+| 5.3 | 4:04.6 | 9 s | SFX | Fires take hold in the broken shops (`fire.wav`) | -19 dB, fade in 1.5 s, fade out 3 s | The street burning from here on |
+| 5.3 | 4:05.0 | 8 s | AMB | Screams across the square (`crowd_scream.mp3`) | -16 dB, fade in 0.5 s, fade out 3 s | Panic, under Krell |
+| 5.3 | 4:05.8 | one-shot | SFX | Gauntlet bolt into the Fine Print upper floor (`electric_zap2.mp3`) | -13 dB | He shows what "save you" means |
+| 5.3 | 4:05.9 | one-shot | SFX | The wall breaks: Fine Print upper floor (`stone_crumble.mp3`) | -11 dB | The city broken before the fight |
+| 5.3 | 4:06.9 | one-shot | SFX | Last bolt into the cobbles (`electric_zap.mp3`) | -13 dB | At their feet |
+| 5.3 | 4:07.0 | one-shot | SFX | Crater in the cobbles (`boom.mp3`) | -11 dB | Weight |
 | 5 | 4:11.0 | one-shot | DLG | Guard: Sir, any gathering over twelve people needs a perm— (`line_23.flac`) | +0 dB | line 23 (angry) |
 | 5.4 | 4:12.0 | 3 s | SFX | Gravity core: the Guard floats up (`pw_hum.wav`) | -22 dB, fade out 0.5 s | Power shown without cruelty |
 | 5.4 | 4:16.0 | one-shot | SFX | Guard settles on the lamppost (soft) (`metal_clang.mp3`) | -19 dB | Starts the lamppost runner |
@@ -95,6 +105,7 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 7 | 5:37.6 | one-shot | DLG | Krell: You have a law for that? (`line_32.flac`) | +0 dB | line 32 (amused) |
 | 7 | 5:40.2 | one-shot | DLG | Fine: I'm writing it now. (`line_33.flac`) | +0 dB | line 33 (amused) |
 | F1 | 5:44.0 | 20 s | MUS | Fight drums (`fight_drums.mp3`) | -10 dB, fade in 0.3 s, fade out 1.5 s | Round one |
+| F1 | 5:46.8 | one-shot | SFX | Krell catches the fist (grip) (`bodyhit1.mp3`) | -15 dB | Punch catch |
 | F1 | 5:47.0 | one-shot | SFX | Fine's dash (`whoosh.mp3`) | -13 dB | First strike |
 | F1 | 5:50.0 | 3 s | SFX | Fire cone roars (`fire_whoosh.mp3`) | -11 dB, fade out 0.6 s | The hero loses honestly |
 | F1 | 5:50.4 | one-shot | SFX | Heavy hit (hit-stop + bass on resume) (`hit4.wav`) | -9 dB | Every hit felt |
@@ -123,18 +134,25 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | F2 | 7:17.0 | one-shot | SFX | Frost locks his legs (`ice_crack.mp3`) | -10 dB | Ice crack |
 | F2 | 7:22.0 | one-shot | SFX | CLICK, then the ice shatters off (`w_click.wav`) | -8 dB | The rule shown again |
 | F2 | 7:22.3 | one-shot | SFX | Ice shatter (`ice_crack.mp3`) | -11 dB | Freedom |
+| F2 | 7:25.2 | one-shot | SFX | Krell's cross misses: Fine weaves under it (`whoosh.mp3`) | -17 dB | Dodge |
+| F2 | 7:26.4 | one-shot | SFX | Forearm parry of the haymaker (`pw_shieldhit.wav`) | -13 dB | Block |
+| F2 | 7:27.1 | one-shot | SFX | Counter punch into the opening (`hit2.wav`) | -11 dB | Answer |
 | F2 | 7:32.0 | one-shot | SFX | Fist vs gauntlet clash (`clash1.mp3`) | -9 dB | Exchange 3 |
 | F2 | 7:40.0 | one-shot | SFX | Lightning drops him to one knee (`electric_zap.mp3`) | -9 dB | Hero hit on Fine |
 | F2 | 7:40.2 | one-shot | SFX | Thunder tail (`thunder_roll.mp3`) | -15 dB | Weight |
 | 9 | 7:45.0 | one-shot | DLG | Mina: He has to get hit first. Every time. He has to get hurt first. (`line_37.flac`) | +0 dB | line 37 (crying) |
 | F2 | 7:58.0 | one-shot | SFX | CLICK; he stands (`w_click.wav`) | -8 dB | Finisher of the round |
+| F2 | 8:12.4 | one-shot | SFX | Fine catches Krell's cross (grip) (`bodyhit1.mp3`) | -15 dB | Punch catch |
+| F2 | 8:13.3 | one-shot | SFX | Haymaker: Krell flies into the clockmaker's wall (`hit4.wav`) | -10 dB | Toss |
+| F2 | 8:14.0 | one-shot | SFX | The shopfront breaks around him (`smash.wav`) | -11 dB | Environment destruction |
+| F2 | 8:14.1 | one-shot | SFX | Masonry falls on him (`stone_crumble.mp3`) | -13 dB | Weight |
 | F2 | 8:20.0 | 10 s | SFX | Visor begins to glow (`krell_hum.mp3`) | -21 dB, fade in 2 s, fade out 2 s | Into Scene 10 |
 | 10.1 | 8:44.0 | 60 s | AMB | The wind drops; distant city (`amb_street.mp3`) | -20 dB, fade in 2 s, fade out 2 s, loop | Late afternoon, uneasy calm |
 | 10.1 | 8:48.0 | one-shot | SFX | HUD scan over Fine (`scifi_scan.mp3`) | -19 dB | Krell studies him |
 | 10.2 | 9:04.0 | 14 s | MUS | Threat drone swells (`threat_drone.mp3`) | -8 dB, fade in 3 s, fade out 2 s | "Then I will wound what you love." |
 | 10 | 9:04.5 | one-shot | DLG | Krell: Adaptive response. Triggered by injury. You adapt to what wounds you. (`line_38.flac`) | +0 dB | line 38 (cold) |
 | 10 | 9:13.0 | one-shot | DLG | Krell: Then I will wound what you love. (`line_39.flac`) | +0 dB | line 39 (cold) |
-| 10.3 | 9:18.0 | 26 s | MUS | Krell's theme (`krell_theme.mp3`) | -12 dB, fade in 1 s, fade out 3 s | Deadline set |
+| 10.3 | 9:18.0 | 26 s | MUS | Krell's theme (second statement) (`krell_theme.mp3`) | -12 dB, fade in 1 s, fade out 3 s | Deadline set |
 | 10 | 9:20.0 | one-shot | DLG | Mayor: Stop! Stop! The town hall is yours. Just... stop. (`line_40.flac`) | +0 dB | line 40 (scared) |
 | 10 | 9:27.5 | one-shot | DLG | Krell: Wise. Bring me the watch by midnight, Inspector. Or I take your town one street at a time. (`line_41.flac`) | +0 dB | line 41 (cold) |
 | 10.3 | 9:36.5 | one-shot | SFX | The tower clock restarts: one bell (`tower_bell.mp3`) | -11 dB | Ticking clock to midnight |
@@ -169,7 +187,7 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 13.1 | 12:06.0 | 3 s | SFX | Hat on, slingshot into a pocket (`cloth.mp3`) | -21 dB | The silent choice |
 | 13.1 | 12:20.0 | one-shot | SFX | Window slides open; rain gets louder (`window_open.mp3`) | -13 dB | He climbs out |
 | 14.1 | 12:28.6 | 65 s | AMB | Steady rain on the plaza (`amb_rain.mp3`) | -12 dB, fade in 0.4 s, loop | Weather |
-| 14.1 | 12:29.0 | 15 s | MUS | Krell's theme (`krell_theme.mp3`) | -12 dB, fade in 1 s, fade out 2 s | "You came alone." |
+| 14.1 | 12:29.0 | 15 s | MUS | Krell's theme (third statement) (`krell_theme.mp3`) | -12 dB, fade in 1 s, fade out 2 s | "You came alone." |
 | 14 | 12:34.0 | one-shot | DLG | Krell: You came alone. You people always do. (`line_56.flac`) | +0 dB | line 56 (cold) |
 | F3 | 12:44.0 | 48 s | MUS | Battle score, faster section (`battle_heroic.mp3`) | -11 dB, fade in 0.5 s, fade out 0.06 s; hard cut on "Look behind you." (13:32) | The fake victory |
 | F3 | 12:47.0 | one-shot | SFX | Lightning passes around him (`electric_zap2.mp3`) | -13 dB | Adapted |
@@ -180,6 +198,7 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | F3 | 13:09.0 | one-shot | SFX | Flurry up the steps (`hit2.wav`) | -11 dB | 5-strike flurry |
 | F3 | 13:09.6 | one-shot | SFX | Flurry up the steps (`hit3.wav`) | -11 dB | 5-strike flurry |
 | F3 | 13:10.3 | one-shot | SFX | Flurry up the steps (`hit1.wav`) | -11 dB | 5-strike flurry |
+| F3 | 13:10.9 | one-shot | SFX | Forearm parry of Krell's answer (`pw_shieldhit.wav`) | -13 dB | Block |
 | F3 | 13:20.0 | one-shot | SFX | HERO HIT: pinned to the pillar (`hit4.wav`) | -8 dB | The pin |
 | F3 | 13:20.1 | one-shot | SFX | Stone dust from the pillar (`stone_crumble.mp3`) | -13 dB | Weight |
 | 14 | 13:25.5 | one-shot | DLG | Fine: It's over. (`line_57.flac`) | +0 dB | line 57 (tired) |
@@ -194,6 +213,7 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 15.2 | 14:05.0 | 17 s | MUS | Sad piano enters late, very soft (`sad_piano.mp3`) | -18 dB, fade in 4 s, fade out 4 s; music out for the first 11 s of 15.2 (rain only) | "Sorry. I wanted to help." |
 | 15 | 14:05.0 | one-shot | DLG | Fine: Pip. Pip. Look at me. (`line_59.flac`) | +0 dB | line 59 (crying) |
 | 15 | 14:10.5 | one-shot | DLG | Pip: Sorry. I wanted to help. (`line_60.flac`) | +0 dB | line 60 (crying) |
+| 15.3 | 14:22.0 | 12 s | MUS | Krell's theme, low, as he leaves (`krell_theme.mp3`) | -18 dB, fade in 1.5 s, fade out 3 s | "Midnight, Inspector." |
 | 15.3 | 14:22.0 | 6 s | SFX | Krell walks away (heavy, slow) (`keeper_march.mp3`) | -21 dB, fade out 2 s | "Midnight, Inspector." |
 | 15 | 14:24.0 | one-shot | DLG | Krell: Midnight, Inspector. You know where. (`line_61.flac`) | +0 dB | line 61 (cold) |
 | 16.1 | 14:34.0 | 30 s | AMB | Rain (`amb_rain.mp3`) | -14 dB, fade out 1 s | Continuity |

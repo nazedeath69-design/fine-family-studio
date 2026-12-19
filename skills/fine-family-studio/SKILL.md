@@ -89,3 +89,9 @@ Things learned:
 - 'chat' is a two-person activity, not a move.
 - The gravity wave targets fighters only; use `lift` for extras.
 - Big props can't be carried.
+- Camera angles: every scene follows its Shot List rows with `C.shot(t,type,{...})` (timeline seconds; `sc.at(o)` converts mix seconds). Dialogue scenes keep >= 10 s shots; fights cut on beats with `{ok:1}`. Still no shake, handheld or whip pan.
+- Street scale: `STREETB` in the page holds the three shop fronts at 1.5 storeys (door 70 px against a 52-56 px person, first-floor windows running out of frame) with alleys between them for sky and the far city. Doors, awnings, neon, drips and shutters read from it.
+- City damage: `C.wreck(who,t,{x,y,power})` = gauntlet bolt (`KBLAST`) + a wall hole (`SMASH`, keep power <= 1.2: holes arch, no building falls) + `RUIN` (first hit lv 1, later hits lv 2 at `t2`; fires spread over ~3 s). Later scenes carry the damage with `RUIN:L.ruin(lv)` (static holes, crater, soot, fires). `CRASH` with `ground:1` is a cobble crater. No `COLLAPSE` (the director removed whole-building collapse).
+- `OVERLOOK:{t0,t1,day|dawn,calm,stars}`: full-frame city panorama (burning by default; `calm` no fires; `stars` draws STARS over it).
+- Fight moves: `strike(...,{res:'weave'|'parry'|'catch'})`, `knockFly`, `throwInto` (a body into a wall). Cooking: `C.cook(id,t0,t1,dir)` + `C.prop('stove',x)`.
+- Stills: `FF_ONLY=300,900 node tools/fight_cap.js . scNN.js` saves only those output frames. Subtitles: `python3 tools/make_srt.py part1_audio_cues.json part1_subtitles.srt`.

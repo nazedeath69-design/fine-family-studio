@@ -91,3 +91,26 @@ There is no screen shake anywhere, and no added flash or shockwave on ordinary h
 5. 18:01: the sky of lights is subtle (the street set has only a thin strip of sky). Options: a night sky, or leave it for Part 2's opening.
 6. The simplifications listed in the Log above (smoke, soup, window climb, Krell's exit up the stairs, no slow motion on the last punch).
 7. Optional: widen the loudness range (Phase 4 notes).
+
+## Round 3 (1.5-storey street, Krell wrecks the city, fights, cooking, subtitles, Krell theme)
+
+**Changes**
+- Street: realistic 1.5-storey shops (70 px doors, awnings, signs, display windows, first-floor windows), with alleys between buildings so sky and the far city show through.
+- Scene 5: Krell turns and blasts three buildings, then cracks the road (crater). Only the walls break; no building falls down.
+- The city stays in ruins after that: the same holes, fire and crater appear in every later scene (scenes 1 and 6-19 burning; 20-21 smouldering).
+- Scene 6 opens on a smoky daytime overlook of the ruined city; scene 21 ends on the calm overlook under the stars.
+- Fights: weaves, parries, a punch catch (scene 7), a throw into a wall that breaks (scene 9) and a parry in the hall (scene 14). Every scene now has its own camera plan (wide, two-shot, low angle, push-in, tracking, singles). No shake.
+- Cooking: Mina stirs at the stove in scene 3.
+- Subtitles: `part1_subtitles.srt` (80 lines). They are burned into `part1_review_720p.mp4`.
+- Krell theme: replaced with "Epic Dark Fantasy" by Daniel Prellball (CC0). It plays at 3:54, 9:18, 12:29 and 14:22.
+- Correction to the earlier hit-sync note: the hero-hit sounds already land on the contact frames, so no shift was needed.
+
+**Depth decision**: 2.5D was left off. The street is flat, and sky shows only through the alleys.
+
+**Checks**
+- Stills checked for scenes 3, 5, 6, 7, 9, 14 and 21.
+- Character snapping fixed in scenes 9 and 14. The slides that remain are deliberate (lunge, clash slide, flight into the wall).
+- Every new sound effect sits at least 3 dB under the voices.
+- Mix: -14.3 LUFS, peak -1.9 dBTP.
+- Assemble gate: OK.
+- Overlook zoom bug: fixed, and scenes 6 and 21 re-rendered.

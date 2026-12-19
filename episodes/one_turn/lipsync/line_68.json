@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "soundFile": "/tmp/claude-0/s/087405508710/scratchpad/lp.wav",
+    "duration": 0.77
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.04, "value": "X" },
+    { "start": 0.04, "end": 0.12, "value": "A" },
+    { "start": 0.12, "end": 0.38, "value": "B" },
+    { "start": 0.38, "end": 0.52, "value": "C" },
+    { "start": 0.52, "end": 0.66, "value": "A" },
+    { "start": 0.66, "end": 0.77, "value": "X" }
+  ]
+}

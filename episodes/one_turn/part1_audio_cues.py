@@ -119,7 +119,7 @@ q('F2', '8:20', 'SFX', P('krell_hum'), 'Visor begins to glow', 'Into Scene 10', 
 q('10.1', '8:44', 'AMB', M('amb_street'), 'The wind drops; distant city', 'Late afternoon, uneasy calm', d=60, g=-16, loop=1, off=45, fi=2, fo=2)
 q('10.1', '8:48', 'SFX', P('scifi_scan'), 'HUD scan over Fine', 'Krell studies him', g=-14)
 q('10.2', '9:04', 'MUS', M('threat_drone'), 'Threat drone swells', '"Then I will wound what you love."', d=14, g=-8, fi=3, fo=2)
-q('10.3', '9:18', 'MUS', M('krell_theme'), 'Krell\'s theme', 'Deadline set', d=26, g=-12, fi=1, fo=3)
+q('10.3', '9:18', 'MUS', M('krell_theme'), 'Krell\'s theme (second statement)', 'Deadline set', d=26, g=-12, fi=1, fo=3, off=42)
 q('10.3', 576.5, 'SFX', P('tower_bell'), 'The tower clock restarts: one bell', 'Ticking clock to midnight', g=-6)
 q('10.3', 577.5, 'SFX', P('clock_tick'), 'Clock ticking again', 'Deadline', d=6, g=-12, fo=1)
 q('10.3', 580, 'SFX', P('keeper_march'), 'Keepers march into the hall', 'Occupation', d=8, g=-14, loop=1, fo=2)
@@ -146,7 +146,7 @@ q('13.1', '12:20', 'SFX', P('window_open'), 'Window slides open; rain gets loude
 
 # ---------- Scene 14: the trap and the fake victory (12:29-13:34) ----------
 q('14.1', '12:28.6', 'AMB', M('amb_rain'), 'Steady rain on the plaza', 'Weather', d=65, g=-8, loop=1, off=120, fi=.4)
-q('14.1', '12:29', 'MUS', M('krell_theme'), 'Krell\'s theme', '"You came alone."', d=15, g=-12, fi=1, fo=2)
+q('14.1', '12:29', 'MUS', M('krell_theme'), 'Krell\'s theme (third statement)', '"You came alone."', d=15, g=-12, fi=1, fo=2, off=84)
 q('F3', '12:44', 'MUS', M('battle_heroic'), 'Battle score, faster section', 'The fake victory', d=48, g=-11, off=60, fi=.5, fo=.06, mix='hard cut on "Look behind you." (13:32)')
 q('F3', '12:47', 'SFX', P('electric_zap2'), 'Lightning passes around him', 'Adapted', g=-8)
 q('F3', '12:55', 'SFX', P('ice_chip'), 'Frost: adapted', 'Adapted', g=-8)
@@ -165,6 +165,7 @@ q('15.1', '13:41', 'SFX', P('fountain_splash'), 'Fine smashed into the fountain'
 q('15.1', '13:41.1', 'SFX', P('stone_crumble'), 'Fountain cracks', 'Weight', g=-6)
 q('15.1', '13:42', 'SFX', P('body_fall'), 'Pip falls off the roof', 'The dark moment', g=-4)
 q('15.2', '14:05', 'MUS', M('sad_piano'), 'Sad piano enters late, very soft', '"Sorry. I wanted to help."', d=17, g=-18, fi=4, fo=4, mix='music out for the first 11 s of 15.2 (rain only)')
+q('15.3', '14:22', 'MUS', M('krell_theme'), 'Krell\'s theme, low, as he leaves', '"Midnight, Inspector."', d=12, g=-18, fi=1.5, fo=3, off=100)
 q('15.3', '14:22', 'SFX', P('keeper_march'), 'Krell walks away (heavy, slow)', '"Midnight, Inspector."', d=6, g=-16, rate=.8, fo=2)
 
 # ---------- Scene 16: "You never had to." (14:34-15:04) ----------
@@ -232,6 +233,25 @@ VS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pa
 assert len(STARTS) == len(VS) == 80 and STARTS == sorted(STARTS)
 for t, v in zip(STARTS, VS):
     q(str(v['scene']), t, 'DLG', f"./voice/line_{v['n']:02d}.flac", f"{WHO[v['who']]}: {v['text']}", f"line {v['n']} ({v['emo']})")
+
+# ---------- Round 3 additions: Krell wrecks the street (5.3b), new fight moves (weave, parry, catch, wall smash) ----------
+# Times are the renders' output seconds (scene start + output time of the contact, hit-stops included).
+for i, (t, x) in enumerate([(243.2, 'clockmaker upper floor'), (244.4, 'clockmaker shop window'), (245.8, 'Fine Print upper floor')]):
+    q('5.3', t, 'SFX', P('electric_zap2'), f'Gauntlet bolt into the {x}', 'He shows what "save you" means', g=-8)
+    q('5.3', round(t + .12, 2), 'SFX', P('glass_smash2') if i == 1 else P('stone_crumble'), f'The wall breaks: {x}', 'The city broken before the fight', g=-6)
+q('5.3', 246.9, 'SFX', P('electric_zap'), 'Last bolt into the cobbles', 'At their feet', g=-8)
+q('5.3', 247.02, 'SFX', X('boom.mp3'), 'Crater in the cobbles', 'Weight', g=-6)
+q('5.3', 244.6, 'SFX', X('fire.wav'), 'Fires take hold in the broken shops', 'The street burning from here on', d=9, g=-14, fi=1.5, fo=3)
+q('5.3', 245.0, 'AMB', P('crowd_scream'), 'Screams across the square', 'Panic, under Krell', d=8, g=-12, fi=.5, fo=3)
+q('F1', 346.82, 'SFX', X('bodyhit1.mp3'), 'Krell catches the fist (grip)', 'Punch catch', g=-10)
+q('F2', 445.2, 'SFX', X('whoosh.mp3'), 'Krell\'s cross misses: Fine weaves under it', 'Dodge', g=-12)
+q('F2', 446.4, 'SFX', X('pw_shieldhit.wav'), 'Forearm parry of the haymaker', 'Block', g=-8)
+q('F2', 447.1, 'SFX', X('hit2.wav'), 'Counter punch into the opening', 'Answer', g=-6)
+q('F2', 492.4, 'SFX', X('bodyhit1.mp3'), 'Fine catches Krell\'s cross (grip)', 'Punch catch', g=-10)
+q('F2', 493.3, 'SFX', X('hit4.wav'), 'Haymaker: Krell flies into the clockmaker\'s wall', 'Toss', g=-5)
+q('F2', 494.0, 'SFX', X('smash.wav'), 'The shopfront breaks around him', 'Environment destruction', g=-6)
+q('F2', 494.05, 'SFX', P('stone_crumble'), 'Masonry falls on him', 'Weight', g=-8)
+q('F3', 790.9, 'SFX', X('pw_shieldhit.wav'), 'Forearm parry of Krell\'s answer', 'Block', g=-8)
 
 head = """# Audio Cue Sheet: "One Turn", Part 1
 

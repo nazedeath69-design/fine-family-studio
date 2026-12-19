@@ -4,5 +4,7 @@ const sc=L.scene(8,{x:{ins:58,vil:150},win:[0,12]});const C=sc.C;
 C.weather(0,{fog:1});   // smoke from the fire hangs over the square
 C.move('ins',0,'fall',8);C.mood('ins',0,'sad');C.mood('vil',0,'neutral');C.turn('vil',0.1);   // already down; Krell faces away
 C.insert(5,12,{after:-1,s0:20});                             // the watch, no click yet
+// camera, from the shot list
+C.shot(0,'floor',{who:'ins'});
 sc.talk();
-module.exports=L.out(sc,{LOC:'street',DAMAGE:[[0,'ins','scorch']],SPECX:{ins:{x:['bbadge']}}});
+module.exports=L.out(sc,{LOC:'street',RUIN:L.ruin(2),DAMAGE:[[0,'ins','scorch']],SPECX:{ins:{x:['bbadge']}}});

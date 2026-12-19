@@ -169,6 +169,10 @@ function Choreo(start){
     if(crash)o.CRASH.push({t:land,x:x1+dir*6,y:crash.y||-22,big:crash.big?1:0});if(getup!=null)rise(r,+(land+getup).toFixed(3),0,false);return {tc,land};};
   // knocked into a building and through its wall: the body flies to the frontage at bx (bw x bh px), the wall breaks where it hits (physics
   // destruction: cells, support, falling chunks, rubble; power ~1 normal, 2 huge). Pass SMASH:C.SMASH. Returns {tc,land}.
+  // wreck: who casts a gauntlet bolt at a building (x, y above the street); the wall breaks there (SMASH) and the street starts burning (RUIN).
+  // No whole-building collapse: keep power <= 1.2 so it is a hole and falling masonry, not a fallen building.
+  o.KBLAST=[];o.RUIN=null;o.wreck=(who,t0,{x,y=-60,w=26,h=null,power=1,dir=1,lv=2,c}={})=>{cast(who,t0,.5);const hit=+(t0+.12).toFixed(3);o.KBLAST.push({who,t0,t1:+(t0+.45).toFixed(3),x,y});
+    o.SMASH.push({t:hit,x,w,h:h||Math.min(118,-y+14),ix:x,iy:y,dir,power,c});if(!o.RUIN)o.RUIN={t:hit,lv:1};else if(o.RUIN.lv<lv){o.RUIN.lv=lv;o.RUIN.t2=hit;}return hit;};
   o.SMASH=[];o.throwInto=(t0,a,m,{bx,bw=44,bh=66,power=1.3,air=16,dur=.55,getup=null,c,iy=-16}={})=>{const dir=DIR[a],r=other(a),dist=Math.max(20,(bx-X[r])*dir);
     const f=o.knockFly(t0,a,m,{dist,air,dur,getup});o.SMASH.push({t:+(f.land-.06).toFixed(3),x:bx,w:bw,h:bh,ix:bx-dir*bw*.2,iy,dir,power,c});return f;};
   // a building comes down: x centre, w, h px, starting at t (cracks 0.6 s, then sinks in slices over ~2 s, dust cloud, rubble). Pass COLLAPSE:C.COLLAPSE.

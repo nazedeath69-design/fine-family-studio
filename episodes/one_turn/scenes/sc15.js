@@ -11,7 +11,9 @@ C.move('pip',8,'fall',1);C.go('kp1',11,262);C.mood('pip',8.5,'sad');
 C.mood('ins',14,'sad');C.go('ins',20,58);C.move('ins',25,'crouch',.05);   // crawls to him, kneels
 C.mood('pip',36,'sad');C.mood('ins',41,'sad');
 C.go('vil',46,262);C.mood('ins',50,'angry');C.mood('ins',54,'sad');
+// camera, from the shot list
+C.shot(0,'wide');C.shot(20,'push',{who:'ins',z0:1.25,z1:1.5,d:20});C.shot(48,'wide');
 sc.talk();
-module.exports=L.out(sc,{LOC:'street',HALL:{x:172,w:96,dust:[]},ROOF:{x:30,w:32,h:34},FOUNTAIN:{x:84,cx:6,crack:7.1,inside:[[7,20]]},
+module.exports=L.out(sc,{LOC:'street',RUIN:L.ruin(2),HALL:{x:172,w:96,dust:[]},ROOF:{x:30,w:32,h:34},FOUNTAIN:{x:84,cx:6,crack:7.1,inside:[[7,20]]},
   STAND:[{who:'pip',t0:0,t1:8},{who:'vil',t0:0,t1:46}],DAMAGE:[[8,'pip','sling']],
   SPECX:{ins:{x:['bbadge']},pip:{hat:'paperhat',hatc:0xe6e1d3,x:['cbadge']}}});

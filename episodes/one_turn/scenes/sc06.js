@@ -13,5 +13,5 @@ C.mood('bri',3,'embarrassed');C.mood('bri',6,'angry');C.mood('dot',12,'excited')
 C.cores([[0,0xff5a2a],[38.5,0xff5a2a]]);                     // 6.2: the core-swap tell, white for 2 s, back to red
 C.mood('min',36,'neutral');C.mood('min',45,'confused');
 sc.talk();
-module.exports=L.out(sc,{LOC:'street',GATE:{x:74,open:[[0,1]],hits:[]},VIEWFINDER:[[36,45]],
+module.exports=L.out(sc,{LOC:'street',RUIN:L.ruin(2),OVERLOOK:{t0:0,t1:3,day:1},GATE:{x:74,open:[[0,1]],hits:[]},VIEWFINDER:[[36,45]],
   HOLDS:[{who:'min',k:'camera',t0:0},{who:'dot',k:'book',t0:0}],SPECX:{ins:{x:['bbadge']}}});

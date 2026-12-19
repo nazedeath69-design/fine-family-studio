@@ -972,12 +972,13 @@
 "t": 558.0,
 "layer": "MUS",
 "snd": "music/krell_theme.mp3",
-"desc": "Krell's theme",
+"desc": "Krell's theme (second statement)",
 "why": "Deadline set",
 "g": -12,
 "d": 26,
 "fi": 1,
-"fo": 3
+"fo": 3,
+"off": 42
 },
 {
 "shot": "10.3",
@@ -1194,12 +1195,13 @@
 "t": 749.0,
 "layer": "MUS",
 "snd": "music/krell_theme.mp3",
-"desc": "Krell's theme",
+"desc": "Krell's theme (third statement)",
 "why": "\"You came alone.\"",
 "g": -12,
 "d": 15,
 "fi": 1,
-"fo": 2
+"fo": 2,
+"off": 84
 },
 {
 "shot": "F3",
@@ -1389,6 +1391,19 @@
 "fi": 4,
 "fo": 4,
 "mix": "music out for the first 11 s of 15.2 (rain only)"
+},
+{
+"shot": "15.3",
+"t": 862.0,
+"layer": "MUS",
+"snd": "music/krell_theme.mp3",
+"desc": "Krell's theme, low, as he leaves",
+"why": "\"Midnight, Inspector.\"",
+"g": -18,
+"d": 12,
+"fi": 1.5,
+"fo": 3,
+"off": 100
 },
 {
 "shot": "15.3",
@@ -2559,6 +2574,183 @@
 "desc": "Gramps: All of them.",
 "why": "line 80 (sad)",
 "g": 0
+},
+{
+"shot": "5.3",
+"t": 243.2,
+"layer": "SFX",
+"snd": "sfx/p1/electric_zap2.mp3",
+"desc": "Gauntlet bolt into the clockmaker upper floor",
+"why": "He shows what \"save you\" means",
+"g": -13
+},
+{
+"shot": "5.3",
+"t": 243.32,
+"layer": "SFX",
+"snd": "sfx/p1/stone_crumble.mp3",
+"desc": "The wall breaks: clockmaker upper floor",
+"why": "The city broken before the fight",
+"g": -11
+},
+{
+"shot": "5.3",
+"t": 244.4,
+"layer": "SFX",
+"snd": "sfx/p1/electric_zap2.mp3",
+"desc": "Gauntlet bolt into the clockmaker shop window",
+"why": "He shows what \"save you\" means",
+"g": -13
+},
+{
+"shot": "5.3",
+"t": 244.52,
+"layer": "SFX",
+"snd": "sfx/p1/glass_smash2.mp3",
+"desc": "The wall breaks: clockmaker shop window",
+"why": "The city broken before the fight",
+"g": -11
+},
+{
+"shot": "5.3",
+"t": 245.8,
+"layer": "SFX",
+"snd": "sfx/p1/electric_zap2.mp3",
+"desc": "Gauntlet bolt into the Fine Print upper floor",
+"why": "He shows what \"save you\" means",
+"g": -13
+},
+{
+"shot": "5.3",
+"t": 245.92,
+"layer": "SFX",
+"snd": "sfx/p1/stone_crumble.mp3",
+"desc": "The wall breaks: Fine Print upper floor",
+"why": "The city broken before the fight",
+"g": -11
+},
+{
+"shot": "5.3",
+"t": 246.9,
+"layer": "SFX",
+"snd": "sfx/p1/electric_zap.mp3",
+"desc": "Last bolt into the cobbles",
+"why": "At their feet",
+"g": -13
+},
+{
+"shot": "5.3",
+"t": 247.02,
+"layer": "SFX",
+"snd": "sfx/boom.mp3",
+"desc": "Crater in the cobbles",
+"why": "Weight",
+"g": -11
+},
+{
+"shot": "5.3",
+"t": 244.6,
+"layer": "SFX",
+"snd": "sfx/fire.wav",
+"desc": "Fires take hold in the broken shops",
+"why": "The street burning from here on",
+"g": -19,
+"d": 9,
+"fi": 1.5,
+"fo": 3
+},
+{
+"shot": "5.3",
+"t": 245.0,
+"layer": "AMB",
+"snd": "sfx/p1/crowd_scream.mp3",
+"desc": "Screams across the square",
+"why": "Panic, under Krell",
+"g": -16,
+"d": 8,
+"fi": 0.5,
+"fo": 3
+},
+{
+"shot": "F1",
+"t": 346.82,
+"layer": "SFX",
+"snd": "sfx/bodyhit1.mp3",
+"desc": "Krell catches the fist (grip)",
+"why": "Punch catch",
+"g": -15
+},
+{
+"shot": "F2",
+"t": 445.2,
+"layer": "SFX",
+"snd": "sfx/whoosh.mp3",
+"desc": "Krell's cross misses: Fine weaves under it",
+"why": "Dodge",
+"g": -17
+},
+{
+"shot": "F2",
+"t": 446.4,
+"layer": "SFX",
+"snd": "sfx/pw_shieldhit.wav",
+"desc": "Forearm parry of the haymaker",
+"why": "Block",
+"g": -13
+},
+{
+"shot": "F2",
+"t": 447.1,
+"layer": "SFX",
+"snd": "sfx/hit2.wav",
+"desc": "Counter punch into the opening",
+"why": "Answer",
+"g": -11
+},
+{
+"shot": "F2",
+"t": 492.4,
+"layer": "SFX",
+"snd": "sfx/bodyhit1.mp3",
+"desc": "Fine catches Krell's cross (grip)",
+"why": "Punch catch",
+"g": -15
+},
+{
+"shot": "F2",
+"t": 493.3,
+"layer": "SFX",
+"snd": "sfx/hit4.wav",
+"desc": "Haymaker: Krell flies into the clockmaker's wall",
+"why": "Toss",
+"g": -10
+},
+{
+"shot": "F2",
+"t": 494.0,
+"layer": "SFX",
+"snd": "sfx/smash.wav",
+"desc": "The shopfront breaks around him",
+"why": "Environment destruction",
+"g": -11
+},
+{
+"shot": "F2",
+"t": 494.05,
+"layer": "SFX",
+"snd": "sfx/p1/stone_crumble.mp3",
+"desc": "Masonry falls on him",
+"why": "Weight",
+"g": -13
+},
+{
+"shot": "F3",
+"t": 790.9,
+"layer": "SFX",
+"snd": "sfx/pw_shieldhit.wav",
+"desc": "Forearm parry of Krell's answer",
+"why": "Block",
+"g": -13
 }
 ]
 }

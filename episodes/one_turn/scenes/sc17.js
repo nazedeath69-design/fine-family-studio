@@ -15,5 +15,7 @@ C.go('gra',20,104);C.scrap('kp4',23);C.mood('gra',23.4,'happy');
 C.go('min',26,150);const tf=C.flash('min',29);C.mood('vil',tf,'surprised');C.move('vil',tf+.05,'hurt');C.guard('vil',tf+1.2);
 C.mood('vil',34,'angry');C.cores([[0,0xff5a2a],[37,0xff5a2a]]);
 C.fused('vil','ins',39.9,1.6);C.move('ins',41,'fall',1);C.mood('ins',41,'sad');['min','pip','gra','dot'].forEach(id=>C.S[id]&&C.mood(id,41.5,'scared'));
+// camera, from the shot list
+C.shot(0,'wide');C.shot(9.2,'two',{a:'bri',b:'kp1',z:1.6,ok:1});C.shot(13.2,'two',{a:'bri',b:'kp3',z:1.6,ok:1});C.shot(17.4,'wide',{ok:1});C.shot(22.4,'two',{a:'gra',b:'kp4',z:1.7,ok:1});C.shot(28.5,'face',{who:'min',ok:1});C.shot(29.1,'wide',{ok:1});
 sc.talk();
-module.exports=L.out(sc,{LOC:'street',HOLDS:[{who:'min',k:'camera',t0:0}],DAMAGE:[[0,'ins','dent'],[0,'ins','scorch']],SPECX:{ins:{x:['bbadge']}}});
+module.exports=L.out(sc,{LOC:'street',RUIN:L.ruin(2),HOLDS:[{who:'min',k:'camera',t0:0}],DAMAGE:[[0,'ins','dent'],[0,'ins','scorch']],SPECX:{ins:{x:['bbadge']}}});

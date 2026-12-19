@@ -41,4 +41,6 @@ function out(sc,extra={}){
   return Object.assign(o,{EV:C.EV,S:C.S,MOOD:C.MOOD,start:sc.start},extra);}   // EV, S, MOOD are always read
 const FREEZE={1:3,2:5,3:9},FZ=e=>e[1]==='hit'?FREEZE[e[2]]:e[1]==='block'?2:e[1]==='clash'?4:e[1]==='fall'&&e[5]==='slam'?5:e[1]==='beamclash'?4:0;   // as fight_cap.js
 const lead=(m,spd=1)=>Choreo({x:{ins:0,vil:50}}).strike(0,'ins',m,{spd});   // seconds from a strike's start to its contact
-module.exports={scene,out,ID,lead};
+// the street after Krell's attack in scene 5: the holes he blasted (x, y above the street, radius) and the crater in the cobbles stay in every later scene
+const ruin=(lv=2)=>({t:-10,lv,holes:[[192,-94,13],[175,-42,11],[24,-94,13]],craters:[[96,1]]});
+module.exports={scene,out,ID,lead,ruin};

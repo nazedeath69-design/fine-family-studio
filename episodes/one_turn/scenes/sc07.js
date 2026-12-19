@@ -7,10 +7,16 @@ C.mood('ins',0,'neutral');C.mood('vil',0,'neutral');C.move('ins',2.6,'tiphat'); 
 C.mood('ins',10,'angry');C.mood('vil',13.4,'happy');C.mood('ins',16,'angry');
 C.cores([[0,0xff5a2a]]);C.guard('vil',19);C.guard('ins',20);  // F1 stare-down, the red core lights
 C.dash('ins',21.5,136);C.move('ins',22,'punch');C.move('vil',22,'dodge');
-C.breath(23.6,'vil',{g:3});                                  // the fire cone catches him mid-step
+const tcat=C.strike(22.55,'ins','cross',{res:'catch'});   // the follow-up cross: Krell catches the fist and holds him there...
+C.breath(23.6,'vil',{g:3});   // ...and the fire cone catches him point-blank                                  // the fire cone catches him mid-step
 C.blast(25,'vil',{g:3,launch:true});                         // launched across the cobbles
 C.mood('ins',25.5,'sad');C.turn('vil',30);C.mood('vil',31,'neutral');
 C.mood('pip',40,'scared');C.mood('pip',44,'sad');
+// camera (shot list 7.1, F1, 7.3): two-shot for the arrest exchange; the fight tracks them, a face cut on Krell as he catches the fist,
+// wide for the launch so the whole flight reads; Pip's reaction single behind the fruit cart
+C.shot(0,'two',{a:'ins',b:'vil'});C.shot(19,'two',{a:'ins',b:'vil',z:1.5});C.shot(21.3,'track',{a:'ins',b:'vil',ok:1});
+C.shot(+(tcat-.05).toFixed(2),'face',{who:'vil',ok:1});C.shot(23.45,'track',{a:'ins',b:'vil',ok:1});C.shot(24.8,'wide',{ok:1});
+C.shot(sc.at(40),'single',{who:'pip',ok:1});
 sc.talk();
-module.exports=L.out(sc,{LOC:'street',GPROPS:[],SPECX:{ins:{x:['bbadge']},pip:{hat:'paperhat',hatc:0xe6e1d3,x:['cbadge']}},
+module.exports=L.out(sc,{LOC:'street',RUIN:L.ruin(2),GPROPS:[],SPECX:{ins:{x:['bbadge']},pip:{hat:'paperhat',hatc:0xe6e1d3,x:['cbadge']}},
   DAMAGE:[[23.7,'ins','scorch']]});

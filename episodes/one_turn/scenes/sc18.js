@@ -13,6 +13,9 @@ C.mood('pip',30,'excited');C.mood('vil',30.5,'surprised');
 const tc=+(T(36.1)-.5*(1/.3-1)).toFixed(3);sc.slow=[+(tc-.5).toFixed(3),tc,.3];   // slow-motion ramp: the last 0.5 s before contact at 0.3x
 C.strike(+(tc-L.lead('cross')).toFixed(3),'ins','cross',{g:3});   // HERO: the gauntlet shatters
 C.move('vil',T(37.4),'crouch',.2);C.mood('vil',T(37.4),'sad');C.mood('ins',T(38),'neutral');
+// camera (18.1, F5): the cold-open framing with a slow push, track as he walks into the beam, Pip's line, push through the slow-motion, wide after
+C.shot(0,'push',{who:'ins',z0:1,z1:1.1,d:13});C.shot(20,'track',{a:'ins',b:'vil',ok:1});C.shot(26,'two',{a:'ins',b:'vil',ok:1});
+C.shot(29.6,'single',{who:'pip',z:2,ok:1});C.shot(31.6,'two',{a:'ins',b:'vil',ok:1});C.shot(+(tc-.6).toFixed(2),'push',{x:170,z0:1.6,z1:2,d:3});C.shot(T(37),'wide',{ok:1});
 sc.talk();
-module.exports=L.out(sc,{LOC:'street',GSHATTER:{who:'vil',t:tc},DAMAGE:[[0,'ins','dent'],[0,'ins','scorch']],
+module.exports=L.out(sc,{LOC:'street',RUIN:L.ruin(2),GSHATTER:{who:'vil',t:tc},DAMAGE:[[0,'ins','dent'],[0,'ins','scorch']],
   SPECX:{ins:{x:['bbadge']},pip:{hat:'paperhat',hatc:0xe6e1d3,x:['cbadge']}}});
