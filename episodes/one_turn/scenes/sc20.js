@@ -4,7 +4,7 @@
 const L=require('./lib.js');
 const sc=L.scene(20,{x:{ins:60,vil:400}});const C=sc.C;
 C.weather(0,{dawn:1});C.hide('vil',0);
-C.add('gua',148,-1,'embarrassed');C.add('may',204,-1,'happy');C.add('stu',226,-1,'neutral');C.add('bri',112,1,'happy');
+C.add('gua',148,-1,'embarrassed');C.add('may',204,-1,'happy');C.add('stu',226,-1,'neutral');C.lane('may',0,-.5,.01);C.lane('stu',0,-1,.01);/* R9: NPC depth lanes */C.add('bri',112,1,'happy');
 C.add('pip',80,-1,'happy');C.add('min',22,1,'neutral');C.add('gra',36,1,'neutral');
 C.lift('gua',[[0,-44],[10.6,-44],[12,0]],{glow:false});C.go('bri',9.6,136);C.mood('bri',12,'embarrassed');
 C.mood('pip',17,'happy');C.mood('ins',22,'happy');C.mood('min',24,'happy');

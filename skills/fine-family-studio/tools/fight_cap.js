@@ -124,7 +124,7 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
   (CH.FLY||[]).forEach(q=>{if(q.who!==e.id||t<q.t0)return;if(q.until==null){const ts=(CH.S[q.who]||[]).map(z=>z[0]).filter(z=>z>q.t0+.01);q.until=ts.length?Math.min(...ts):1e9;}if(t>=q.until)return;
     const k=Math.min(1,(t-q.t0)/(q.t1-q.t0));I.x=q.x0+(q.x1-q.x0)*(1-(1-k)*(1-k));if(k<1)I.hop=(I.hop||0)+q.air*Math.sin(Math.PI*k);});   /* knocked flying: eased arc, held at the landing spot until the next row */
   // weight: knockback slide (held until the receiver's next walk row) + squash on impact
-  KB.filter(k=>k.who===e.id&&t>=k.t&&t<k.until).forEach(k=>{const q=Math.min(1,(t-k.t)/(k.air?.5:.3));I.x+=k.amt*(1-(1-q)*(1-q)*(1-q));if(k.air)I.hop=(I.hop||0)+k.air*Math.sin(Math.PI*Math.min(1,(t-k.t)/.5));const s=k.sq*Math.exp(-(t-k.t)/.09);I.sx=(I.sx||1)*(1+s);I.sy=(I.sy||1)*(1-s*.7);});
+  KB.filter(k=>k.who===e.id&&t>=k.t&&t<k.until+.45).forEach(k=>{const q=Math.min(1,(t-k.t)/(k.air?.5:.3)),fo=t<k.until?1:(u=>1-u*u*(3-2*u))((t-k.until)/.45);I.x+=k.amt*(1-(1-q)*(1-q)*(1-q))*fo;   /* R9: the push drains over 0.45 s into the next walk instead of snapping back */if(k.air)I.hop=(I.hop||0)+k.air*Math.sin(Math.PI*Math.min(1,(t-k.t)/.5));const s=k.sq*Math.exp(-(t-k.t)/.09);I.sx=(I.sx||1)*(1+s);I.sy=(I.sy||1)*(1-s*.7);});
   return I;};
  // knockback table: [grade] -> world px pushed in the attacker's facing direction
  const KBA={1:3,2:7,3:12};window.KB=[];EV.forEach((ev,j)=>{if(ev[1]==='clash'){['ins','vil'].forEach(id=>{let until=99;S[id].forEach(q=>{if((q[1]==='go'||q[1]==='dash')&&q[0]>ev[0]+.4&&q[0]<until)until=q[0];});KB.push({who:id,t:ev[0],until,amt:id==='ins'?-6:6,sq:.08});});return;}

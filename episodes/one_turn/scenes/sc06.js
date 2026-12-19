@@ -6,7 +6,7 @@ C.weather(0,{leaves:1});
 C.add('bri',74,1,'angry');C.add('dot',96,-1,'excited');C.add('min',14,1,'scared');
 C.add('kp1',262,-1,'angry',{show:0});C.add('kp2',280,-1,'angry',{show:0});
 C.add('stu',190,-1,'scared');C.add('tou',214,-1,'scared');   // the crowd runs out through the gate
-C.go('stu',1,-40,true);C.go('tou',2.2,-40,true);
+C.go('stu',1,-40,true);C.go('tou',2.2,-40,true);C.lane('stu',0,-1,.01);C.lane('tou',0,-.5,.01);   // R9: crowd on two back lanes
 C.guard('ins',0);C.mood('ins',0,'angry');C.mood('vil',0,'neutral');C.guard('bri',0.5);
 C.go('kp1',2,200);C.go('kp1',9,108);const lk=(m,o)=>+(sc.at(o)-L.lead(m)).toFixed(3),g1=sc.at(18),g2=sc.at(19.4),g3=sc.at(20.6);   // blows on the BARS, not on Brick: plain moves (no contact solving pulls the Keeper into him)
 C.move('kp1',lk('haymaker',18),'haymaker');C.move('bri',+(g1-.3).toFixed(3),'block');C.move('kp1',lk('punch',19.4),'punch');C.move('bri',+(g2-.3).toFixed(3),'block');

@@ -9,7 +9,10 @@ C.add('kp1',16,1,'angry');C.add('kp2',212,-1,'angry');C.fly('kp2',2,'takeoff');[
 C.go('ins',0.5,100);C.mood('ins',0,'angry');C.mood('vil',0,'happy');C.guard('vil',8);C.guard('ins',10);C.go('ins',12.4,112);   // R7: "Then let's finish this." (10.8) - a step in
 C.cores([[0,0xffe14a],[22.5,0x9fe6ff],[29.5,0xff5a2a]]);
 C.bolt('vil','ins',T(17.95),.6,{adapt:true});
-C.breath(T(25.6),'vil',{ice:true,res:'adapt'});C.breath(T(32.6),'vil',{res:'adapt'});
+C.dash('ins',T(19.4),172);hit(20.3,'punch',{res:'parry'});hit(20.9,'cross',{res:'weave'});   // R10: Fine rushes the steps through the smoke; Krell slaps the jab off line, slips the cross
+C.knockFly(+(T(21.7)-L.lead('haymaker')).toFixed(3),'vil','haymaker',{dist:56,dur:.7,g:3,crash:{y:-6},getup:.6});C.mood('vil',T(22.4),'happy');   // ...and backhands him down the plaza
+C.breath(T(25.6),'vil',{ice:true,res:'adapt'});C.dash('ins',T(27.6),174);hit(28.5,'kick',{res:'block'});C.strike(+(T(29.2)-L.lead('knee')).toFixed(3),'vil','knee',{g:2});C.go('ins',T(30.2),120);   // R10: second rush, a kick into Krell's guard, a knee to the ribs, Fine backs off
+C.breath(T(32.6),'vil',{res:'adapt'});
 C.go('ins',T(34),160);C.mood('vil',T(35),'surprised');
 hit(39,'punch',{res:'block'});hit(39.5,'kick',{res:'block'});hit(40,'uppercut',{g:2});hit(40.6,'cross',{g:2});hit(41.3,'elbow',{g:1});   // R6: jab, low kick, uppercut, cross, elbow (the mix's hit cues)
 C.X.ins=171;C.X.vil=219;   // where the flurry's knockback left them (track), so the new rows do not snap

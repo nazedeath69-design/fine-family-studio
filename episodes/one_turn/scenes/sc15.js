@@ -11,7 +11,7 @@ C.move('pip',3.9,'hurt',1);C.go('pip',4.5,40);C.move('pip',4.75,'crouch',1.6);  
 C.mood('ins',3,'scared');C.dash('ins',5.6,96);C.grav('vil','ins',6);C.move('ins',6.95,'fall',1);   // he takes the blast meant for Pip
 sc.slow=[5.2,6.95,.35];   // R6: slow motion from the moment he sees Pip in the lantern until the blast smashes him down (+3.25 s)
 C.move('pip',8,'fall',1);C.go('kp1',11,262);C.mood('pip',8.5,'sad');
-C.mood('ins',14,'sad');C.go('ins',20,58);C.move('ins',25,'crouch',.05);   // crawls to him, kneels
+C.mood('ins',14,'sad');C.move('ins',18.5,'getup',1);C.turn('ins',19.9);C.go('ins',20,58);C.move('ins',25,'crouch',.05);   // crawls to him, kneels - R10: turned toward Pip (he faced away)
 C.mood('pip',36,'sad');C.mood('ins',41,'sad');
 C.go('vil',46,262);C.mood('ins',50,'angry');C.mood('ins',54,'sad');
 // camera, from the shot list

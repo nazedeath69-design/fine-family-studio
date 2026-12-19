@@ -3,7 +3,7 @@
 Phase 3 pass A = music, ambience, foley/SFX, [MEME] and [ANIME] cues. The dialogue bus (the 80 performed lines)
 is pass B: it is added on top with the dialogue ducking rule (beds -9 dB, -15 dB in fights, 80 ms ramps).
 Run: python3 part1_audio_cues.py  ->  part1_audio_cues.json"""
-import json, os
+import json, re, os
 
 C = []
 def mm(s):  # "6:31.5" -> seconds
@@ -23,7 +23,7 @@ q('1.1', '0:02.5', 'SFX', P('fountain_splash'), 'Knee into the puddle', 'He is d
 q('1.1', '0:05', 'SFX', P('cloth'), 'Wet coat as he rises, one foot at a time', 'Effort is audible', d=4, g=-12)
 q('1.1', '0:06', 'SFX', P('krell_hum'), 'Krell\'s visor whine far behind', 'The threat is present before he is seen', d=6, g=-18, fi=1, fo=2)
 q('1.1', 6.5, 'SFX', P('thunder_short'), 'One thunder roll before the line', 'Punctuates the vow', g=-6)
-q('1.2', '0:13.4', 'SFX', X('w_click.wav'), 'CLICK of the watch crown', 'The hook\'s question lives in this sound', g=-2)
+q('1.2', '0:13.4', 'SFX', X('w_click.wav'), 'CLICK of the watch crown', 'The hook\'s question lives in this sound', g=-2, cc='[watch clicks]')
 q('1.2', '0:13.6', 'SFX', X('k_bell.wav'), 'Soft gold chime as the ring washes the glass', 'The power, felt not explained', g=-14)
 q('1.2', '0:14.2', 'SFX', P('clock_tick'), 'The second hand ticking (backwards)', 'Carries over the cut into Scene 2', d=10.5, g=-8, mix='continues unbroken across 0:22 (Transition Spec)')
 
@@ -38,7 +38,7 @@ q('3.1', '0:32', 'SFX', P('sizzle'), 'Mina\'s pan sizzling', 'Mina at the stove'
 q('3.1', '0:40', 'SFX', P('newspaper'), 'Gramps turns the newspaper', 'Gramps present, half-listening', g=-14)
 q('3.1', '0:47', 'SFX', P('door_slam'), 'Pip bursts in', 'Pip\'s entrance: "Case partner, reporting!"', g=-10)
 q('3.1', '0:48', 'MUS', M('pip_cute'), 'Pip\'s music-box motif', 'Pip\'s want, played light', d=20, g=-14, fi=1, fo=3)
-q('3.2', '1:12', 'SFX', X('w_tick.wav'), 'The watch stutters: one tick backwards', 'Clue plant 1 must be heard as well as seen', g=-4)
+q('3.2', '1:12', 'SFX', X('w_tick.wav'), 'The watch stutters: one tick backwards', 'Clue plant 1 must be heard as well as seen', g=-4, cc='[watch ticks backwards]')
 q('3.3', 97.8, 'MEME', P('meme_scratch'), 'Record scratch on "Before... weather?"', 'Comic beat: everyone stops', g=-10, mix='source: Freesound CC0 (musicvision31); one line to remove')
 q('3.3', '1:50', 'SFX', P('bread_break'), 'Pip drops toast crumbs', 'Breakfast chaos', g=-16)
 
@@ -51,7 +51,7 @@ q('4.1', '2:13.3', 'MEME', P('meme_bonk'), 'Cartoon bonk', 'Comic beat: "Sorry. 
 q('4.2', '2:25', 'SFX', P('pages_flip'), 'Dot jogs in, notebook pages', 'Dot enters', g=-14)
 q('4.2', '2:30', 'SFX', P('clock_tick'), 'Compass needle spinning (fast ticks)', 'The case starts with a concrete clue', d=4, g=-14, rate=1.8)
 q('4.3', '2:50', 'MUS', M('family_theme'), 'Family theme, soft, solo', 'Emotional turn: "The job is to come home."', d=24, g=-14, fi=2, fo=4, off=30)
-q('4.4', '3:02', 'SFX', P('school_bell'), 'School bell', 'Location + Pip has to go in', g=-12)
+q('4.4', '3:02', 'SFX', P('school_bell'), 'School bell', 'Location + Pip has to go in', g=-12, cc='[school bell rings]')
 q('4.4', '3:02', 'AMB', M('amb_playground'), 'Children in the schoolyard', 'Pip alone among the noise', d=12, g=-16, fi=1, fo=1.5)
 
 # ---------- Scene 5: the square, the sky cracks (3:14-4:34) ----------
@@ -96,7 +96,7 @@ q('8.1', '6:14', 'AMB', M('amb_wind'), 'Smoke and low wind over the cobbles', 'A
 q('8.1', '6:14', 'MUS', M('sad_piano'), 'Sad piano, distant', 'The decision, at ground level', d=12, g=-14, fi=2, fo=1)
 q('8.2', '6:26', 'MUS', M('family_theme'), 'Family theme, warm, filtered (memory)', 'The promise: "Only when there\'s no other way."', d=5.5, g=-12, fi=.4, fo=.8, off=5, mix='memory vignette: low-pass 2.5 kHz in pass B')
 q('8.2', '6:26', 'SFX', P('clock_tick'), 'A slower, older tick under the memory', 'Ties the watch to Gramps', d=5, g=-18, rate=.8)
-q('8.3', '6:31', 'SFX', X('w_click.wav'), 'CLICK', 'The power reveal', g=-2)
+q('8.3', '6:31', 'SFX', X('w_click.wav'), 'CLICK', 'The power reveal', g=-2, cc='[watch clicks]')
 q('8.3', '6:31.2', 'ANIME', P('anime_riser'), 'Power-up rising whoosh into the gold ring', 'Homage: the transformation power-up rise (original recording, no voice)', d=4, off=13.5, g=-6, fo=.5, mix='source: Freesound CC BY (original_sound); one line to remove')
 q('8.3', '6:33', 'SFX', P('fire_whoosh'), 'Fire parts around him (he walks through)', 'Untouched', d=4, g=-8, fi=.2, fo=1)
 q('8.4', '6:46', 'MUS', M('sad_piano'), '(near-silence under Mina\'s MCU)', 'Trust crack; let the face carry it', d=8, g=-22, off=20, fi=.5, fo=2)
@@ -123,7 +123,7 @@ q('10.1', '8:44', 'AMB', M('amb_street'), 'The wind drops; distant city', 'Late 
 q('10.1', '8:48', 'SFX', P('scifi_scan'), 'HUD scan over Fine', 'Krell studies him', g=-14)
 q('10.2', '9:04', 'MUS', M('threat_drone'), 'Threat drone swells', '"Then I will wound what you love."', d=14, g=-8, fi=3, fo=2)
 q('10.3', '9:18', 'MUS', M('krell_theme'), 'Krell\'s theme (second statement)', 'Deadline set', d=26, g=-12, fi=1, fo=3, off=42)
-q('10.3', 576.5, 'SFX', P('tower_bell'), 'The tower clock restarts: one bell', 'Ticking clock to midnight', g=-6)
+q('10.3', 576.5, 'SFX', P('tower_bell'), 'The tower clock restarts: one bell', 'Ticking clock to midnight', g=-6, cc='[tower bell tolls]')
 q('10.3', 577.5, 'SFX', P('clock_tick'), 'Clock ticking again', 'Deadline', d=6, g=-12, fo=1)
 q('10.3', 580, 'SFX', P('keeper_march'), 'Keepers march into the hall', 'Occupation', d=8, g=-14, loop=1, fo=2)
 
@@ -190,7 +190,7 @@ q('16.2', '14:56', 'SFX', X('w_tick.wav'), 'Watch ticks under both their hands',
 q('F4', '15:04', 'AMB', M('amb_storm'), 'Storm at midnight', 'Climax weather', d=50, g=-10, loop=1)
 q('F4', '15:04', 'MUS', M('boss_battle'), 'Battle score, full', 'Every family member gets a beat', d=48, g=-10, off=110, fi=1, fo=2)
 q('F4', '15:06', 'SFX', P('thunder_roll'), 'Thunder (not under the line)', 'Storm', g=-8)
-q('F4', '15:22', 'SFX', P('tower_bell'), 'Dot hauls the bell: BONG', 'The plan works', g=0)
+q('F4', '15:22', 'SFX', P('tower_bell'), 'Dot hauls the bell: BONG', 'The plan works', g=0, cc='[bell tolls]')
 q('F4', '15:22.1', 'SFX', P('scifi_scan'), 'Krell\'s HUD fills with static', 'His sight is jammed', d=2, g=-12)
 q('F4', '15:33', 'SFX', P('camera_flash'), 'Mina\'s FLASH hits the visor', 'Mina\'s beat', g=-3)
 q('F4', '15:44', 'SFX', X('pw_blast.wav'), 'Fused fire+gravity blast', 'Krell cornered', g=-3)
@@ -199,7 +199,7 @@ q('F4', '15:45', 'SFX', P('fountain_splash'), 'Fine drops into the puddle', 'Int
 # ---------- Scene 18: one turn (15:54-16:34) ----------
 q('18.1', '15:54', 'AMB', M('amb_storm'), 'Storm (same as the cold open)', 'The promise paid off: it rhymes', d=40, g=-10, loop=1, fo=3)
 q('18.1', '15:54', 'MUS', M('threat_drone'), 'Threat drone (as in 1.1)', 'Rhyme with the opening', d=14, g=-16, fo=2)
-q('18.2', '16:08', 'SFX', X('w_click.wav'), 'CLICK (now ticking forward)', 'Mirror of 1.2', g=-2)
+q('18.2', '16:08', 'SFX', X('w_click.wav'), 'CLICK (now ticking forward)', 'Mirror of 1.2', g=-2, cc='[watch clicks, ticking forward]')
 q('18.2', '16:08.2', 'SFX', P('clock_tick'), 'Forward tick', 'The payoff', d=5, g=-8, fo=1)
 q('F5', '16:10', 'MUS', M('climax_anthem'), 'Climax anthem', 'Finisher: family-earned opening', d=19.9, g=-11, fi=.5, fo=.06, mix='drops 60 ms before the hit (16:30.0)')
 q('F5', '16:14', 'SFX', X('pw_laser.wav'), 'Fused beam roars and bends around him', 'Adapted', d=6, g=-8, fo=1)
@@ -220,7 +220,7 @@ q('20.1', '17:14', 'SFX', P('broom_sweep'), 'Townsfolk sweeping', 'The town rebu
 q('20.1', '17:17', 'MUS', M('family_theme'), 'Family theme, full', 'Relief, home', d=30, g=-14, fi=2, fo=4)
 q('20.1', 1043.0, 'MEME', P('meme_trombone'), 'Sad trombone on "It\'s been twelve hours."', 'Runner payoff: the Guard still on the lamppost', g=-12, mix='source: Freesound CC0 (kirbydx); one line to remove')
 q('20.2', '17:33', 'SFX', X('k_bell.wav'), 'Magnifying glass catches the light', '"Partners."', g=-18, rate=2)
-q('20.3', '17:43', 'SFX', X('w_tick.wav'), 'The second hand ticks backwards once', 'Re-plants the mystery', g=-6, mix='music ducks -12 dB 17:42-17:46')
+q('20.3', '17:43', 'SFX', X('w_tick.wav'), 'The second hand ticks backwards once', 'Re-plants the mystery', g=-6, mix='music ducks -12 dB 17:42-17:46', cc='[watch ticks backwards]')
 
 # ---------- Scene 21: the sky fills (17:49-18:19) + title ----------
 q('21.1', '17:49', 'AMB', M('amb_birds_after_rain'), 'Birds thin out as the hum grows', 'Continuity into the cliffhanger', d=14, g=-14, off=35, fo=10)
@@ -236,7 +236,7 @@ WHO = dict(ins='Fine', min='Mina', pip='Pip', gra='Gramps', ygr='Young Gramps', 
 STARTS = [8.8, 25.0, 47.4, 50.0, 54.5, 59.15, 61.88, 82.5, 85.6, 89.0, 93.4, 95.8, 133.6, 147.0, 155.8, 158.81, 162.07,
           171.0, 197.0, 203.01, 206.4, 238.5, 251.0, 257.5, 268.0, 277, 286, 295, 327, 332, 334.2, 337.6, 340.2, 366,
           386.8, 400, 465, 544.5, 553, 560, 567.5, 588, 590, 595, 599.5, 605, 657, 678.5, 686.5, 695.45, 700.96, 712.28,
-          715.55, 716.27, 717.15, 754, 805.5, 809, 845, 850.5, 864, 880, 885.4, 896.5, 906, 910.5, 916, 927.6, 959,
+          715.55, 716.27, 717.15, 754, 805.5, 809, 845, 850.5, 864, 880, 885.4, 896.5, 906, 910.5, 916, 922.6, 959,
           984.5, 1007, 1020.3, 1024.2, 1030.4, 1037.5, 1046, 1052, 1056.5, 1085, 1089.5]
 # ---------- every fight hit gets a real impact, from the renders' own event lists (scenes/events/scNN.json, written by render.sh) ----------
 import glob
@@ -268,7 +268,10 @@ for t, v in zip(STARTS, VS):
 # R7: short lines that start an action (an exit, an attack), only where the action needed a reason
 for sc_, t, n, who, text in [(3, 108.2, 81, 'ins', "Come on, partner. We'll be late."), (4, 177.3, 82, 'ins', 'See you after school, partner.'),
                              (9, 415.6, 83, 'krl', 'You should have stayed down.'), (13, 734.0, 84, 'pip', "Hold on, Dad. I'm coming."),
-                             (14, 759.8, 85, 'ins', "Then let's finish this."), (17, 912.0, 86, 'krl', 'Keepers. Bring me the watch.'), (15, 818.9, 87, 'ins', 'Pip! No!')]:
+                             (14, 759.8, 85, 'ins', "Then let's finish this."), (17, 912.0, 86, 'krl', 'Keepers. Bring me the watch.'), (15, 818.9, 87, 'ins', 'Pip! No!'),
+                             # R9 story beats (kept from the dead time): the family makes Fine eat; Pip left out
+                             (12, 667.2, 88, 'gra', "You haven't touched your soup, son."), (12, 669.8, 89, 'ins', 'I keep hearing it ticking.'),
+                             (12, 672.7, 90, 'min', 'Then listen to us instead. Eat.'), (13, 724.6, 91, 'pip', 'Everyone gets to help... but me.')]:
     q(str(sc_), t, 'DLG', f'./voice/line_{n}.flac', f'{WHO[who]}: {text}', f'line {n} (R7 motivating line)')
 
 # ---------- Round 3 additions: Krell wrecks the street (5.3b), new fight moves (weave, parry, catch, wall smash) ----------
@@ -302,6 +305,7 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 """
 for c in C:  # ambience sits under music: -4 dB trim, and no bed hotter than -8 dB
     if c['layer'] == 'AMB': c['g'] = min(c['g'] - 4, -8)
+    if c['layer'] == 'AMB' and ('amb_rain' in c['snd'] or 'amb_storm' in c['snd']): c['g'] -= 3   # R10: director: the rain is too loud
     if c['layer'] in ('SFX', 'MEME', 'ANIME'): c['g'] -= 5   # one-shots: keep the peak-to-loudness ratio inside 12 dB
 for c in C:
     if 'HERO' in c.get('desc', ''): c['hero'] = 1   # hero hits may sit 1 dB closer to the voices
@@ -320,6 +324,21 @@ for c in C:
     n = dict(c); n['t'] = cut(c['t'])
     if c.get('d'): n['d'] = round(max(.3, cut(c['t'] + c['d']) - cut(c['t'])), 2)
     CC.append(n)
+# R9 J/L split edits at location cuts (sound leads the picture in, trails it out): an ambience that hard-starts on a cut
+# (fade-in <= 0.5 s) starts 0.6 s early under the outgoing shot with a 0.9 s fade-in (J-cut); the ambience it replaces carries
+# 0.5 s past the cut and fades out over at least 0.9 s (L-cut). Murch/StudioBinder split-edit practice; nothing else moves.
+SCN = set()   # scene starts on the cut clock, from the Shot List main table (as scenes/lib.js windows())
+for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'part1_shotlist.md')).read().split('\n'):
+    c = [x.strip() for x in l.split('|')]
+    if len(c) > 12 and re.match(r'^\d+:\d\d$', c[3]): SCN.add(cut(int(c[3].split(':')[0]) * 60 + int(c[3].split(':')[1])))
+JL = 0
+for n in CC:
+    if n['layer'] == 'AMB' and n['t'] > 1 and n.get('fi', 0) <= .5 and min(abs(n['t'] - x) for x in SCN) < .5:
+        t0 = n['t']; n['t'] = round(t0 - .6, 3); n['d'] = round(n['d'] + .6, 2); n['fi'] = .9; JL += 1
+        for o in CC:
+            if o is not n and o['layer'] == 'AMB' and o.get('d') and abs(o['t'] + o['d'] - t0) < .35:
+                o['d'] = round(o['d'] + .5, 2); o['fo'] = max(o.get('fo', 0), .9)
+print('J/L split edits:', JL)
 cfg = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'part1_audio_cues.json')))
 R = lambda L: [[cut(a), cut(b)] + list(x) for a, b, *x in L]
 cfg.update(cues=CC, length=round(cut(cfg['length']), 2), fights=R(cfg['fights']), dips=R(cfg['dips']), lowpass=R(cfg['lowpass']))

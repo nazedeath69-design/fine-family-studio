@@ -6,7 +6,7 @@ C.weather(0,{});C.pigeons(186,204);
 C.add('min',62,1,'neutral');C.add('cle',150,-1,'confused');C.add('dot',-36,1,'happy');C.add('gua',290,-1,'neutral');
 C.go('ins',1,40);C.go('dot',1.3,22);C.mood('ins',3,'neutral');C.mood('dot',8,'confused');
 C.mood('min',9,'confused');C.mood('cle',12.4,'embarrassed');
-C.go('cle',18,262);                                          // he hurries off before the noon bell
+C.go('cle',18,262);C.lane('cle',18,-1,.8);   // R9: steps to the back lane as he leaves                                          // he hurries off before the noon bell
 C.weather(26,{leaves:1});                                    // 5.2: the wind rises
 C.sky(230,13,28,{dir:-1});['ins','min','dot'].forEach(id=>C.mood(id,28.5,'surprised'));
 C.descend('vil',40,45);C.mood('vil',40,'neutral');           // 5.3: he walks down the light stairs, lands at x 130

@@ -129,7 +129,8 @@
 "snd": "sfx/w_click.wav",
 "desc": "CLICK of the watch crown",
 "why": "The hook's question lives in this sound",
-"g": -7
+"g": -7,
+"cc": "[watch clicks]"
 },
 {
 "shot": "1.2",
@@ -247,7 +248,8 @@
 "snd": "sfx/w_tick.wav",
 "desc": "The watch stutters: one tick backwards",
 "why": "Clue plant 1 must be heard as well as seen",
-"g": -9
+"g": -9,
+"cc": "[watch ticks backwards]"
 },
 {
 "shot": "3.3",
@@ -363,7 +365,8 @@
 "snd": "sfx/p1/school_bell.mp3",
 "desc": "School bell",
 "why": "Location + Pip has to go in",
-"g": -17
+"g": -17,
+"cc": "[school bell rings]"
 },
 {
 "shot": "4.4",
@@ -762,7 +765,8 @@
 "snd": "sfx/w_click.wav",
 "desc": "CLICK",
 "why": "The power reveal",
-"g": -7
+"g": -7,
+"cc": "[watch clicks]"
 },
 {
 "shot": "8.3",
@@ -1025,7 +1029,8 @@
 "snd": "sfx/p1/tower_bell.mp3",
 "desc": "The tower clock restarts: one bell",
 "why": "Ticking clock to midnight",
-"g": -11
+"g": -11,
+"cc": "[tower bell tolls]"
 },
 {
 "shot": "10.3",
@@ -1624,7 +1629,8 @@
 "snd": "sfx/p1/tower_bell.mp3",
 "desc": "Dot hauls the bell: BONG",
 "why": "The plan works",
-"g": -5
+"g": -5,
+"cc": "[bell tolls]"
 },
 {
 "shot": "F4",
@@ -1694,7 +1700,8 @@
 "snd": "sfx/w_click.wav",
 "desc": "CLICK (now ticking forward)",
 "why": "Mirror of 1.2",
-"g": -7
+"g": -7,
+"cc": "[watch clicks, ticking forward]"
 },
 {
 "shot": "18.2",
@@ -1881,7 +1888,8 @@
 "desc": "The second hand ticks backwards once",
 "why": "Re-plants the mystery",
 "g": -11,
-"mix": "music ducks -12 dB 17:42-17:46"
+"mix": "music ducks -12 dB 17:42-17:46",
+"cc": "[watch ticks backwards]"
 },
 {
 "shot": "21.1",
@@ -3148,6 +3156,42 @@
 "snd": "./voice/line_87.flac",
 "desc": "Fine: Pip! No!",
 "why": "line 87 (R7 motivating line)",
+"g": 0
+},
+{
+"shot": "12",
+"t": 667.2,
+"layer": "DLG",
+"snd": "./voice/line_88.flac",
+"desc": "Gramps: You haven't touched your soup, son.",
+"why": "line 88 (R7 motivating line)",
+"g": 0
+},
+{
+"shot": "12",
+"t": 669.8,
+"layer": "DLG",
+"snd": "./voice/line_89.flac",
+"desc": "Fine: I keep hearing it ticking.",
+"why": "line 89 (R7 motivating line)",
+"g": 0
+},
+{
+"shot": "12",
+"t": 672.7,
+"layer": "DLG",
+"snd": "./voice/line_90.flac",
+"desc": "Mina: Then listen to us instead. Eat.",
+"why": "line 90 (R7 motivating line)",
+"g": 0
+},
+{
+"shot": "13",
+"t": 724.6,
+"layer": "DLG",
+"snd": "./voice/line_91.flac",
+"desc": "Pip: Everyone gets to help... but me.",
+"why": "line 91 (R7 motivating line)",
 "g": 0
 },
 {
