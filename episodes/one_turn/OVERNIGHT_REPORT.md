@@ -242,6 +242,7 @@ From a frame-every-20-seconds audit of the whole episode:
 - **Fine looks at Pip:** in sc15 Fine turns to Pip when Pip is shot and kneels by him; in sc16 he faces Pip, and Mina turns to Pip
   before she kneels.
 - **Checks:** all 8 changed scenes re-rendered; the motion check now allows short melee shoves in fight scenes (up to 12 px a
-  frame); flash safety 0 failing windows (18 flashes); assemble OK (picture = mix, 909.8 s). **Length 15:09.8.**
+  frame); flash safety 0 failing windows (18 flashes); assemble OK (picture = mix, 909.8 s). **Length 15:09.8.** Continuity 0 flags over 22 cuts; identity audit 0 issues;
+  loudness -15.1 LUFS, LRA 5.7 LU, peak -2.9 dBFS.
 - **Not checked by ear:** the new fight hit sounds land on the frames by design, but I can't hear the result. Please listen to the
   final battle (12:05 to 13:25) and the plaza fight (9:50 to 10:46) with headphones.
