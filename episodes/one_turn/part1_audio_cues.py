@@ -82,7 +82,7 @@ q('6.2', '5:12', 'SFX', X('pw_charge.wav'), 'Gauntlet swap whine (2 s white tell
 # ---------- Scene 7: badge and round one (5:24-6:14) ----------
 q('7.1', '5:24', 'AMB', M('amb_wind'), 'Wind in the square', 'Continuity', d=50, g=-22, off=40, fi=.5, fo=2)
 q('7.1', '5:26', 'SFX', P('coin_flip'), 'Badge flips up (brass glint)', 'Human comedy: "Unlicensed universe entry"', g=-16)
-q('F1', '5:44', 'MUS', M('boss_battle'), 'Boss battle loop', 'Round one', d=20, g=-10, fi=.3, fo=1.5)
+q('F1', '5:44', 'MUS', M('boss_battle'), 'Boss battle loop', 'Round one', d=20, g=-10, off=.02, fi=.3, fo=1.5)
 q('F1', '5:44.6', 'SFX', X('whoosh.mp3'), 'Fine\'s dash', 'First strike', g=-8)
 q('F1', '5:50', 'SFX', P('fire_whoosh'), 'Fire cone roars', 'The hero loses honestly', d=3, g=-6, fo=.6)
 q('F1', '5:50.4', 'SFX', X('hit4.wav'), 'Heavy hit (hit-stop + bass on resume)', 'Every hit felt', g=-4)
@@ -101,7 +101,7 @@ q('8.4', '6:46', 'MUS', M('sad_piano'), '(near-silence under Mina\'s MCU)', 'Tru
 
 # ---------- Scene 9: round two (6:54-8:44) ----------
 q('F2', '6:54', 'SFX', P('cloth'), 'The scorched coat thumps down', 'Stare-down in silence', g=-6)
-q('F2', '6:56', 'MUS', M('boss_battle'), 'Heroic battle score', 'Round two: he is learning', d=106, g=-12, fi=2, fo=4)
+q('F2', '6:56', 'MUS', M('boss_battle'), 'Heroic battle score', 'Round two: he is learning', d=106, g=-12, off=.11, fi=2, fo=4)
 q('F2', '6:56', 'AMB', M('amb_wind'), 'Smoke and wind', 'Continuity', d=108, g=-24, loop=1, fi=1, fo=3)
 q('F2', '7:00', 'SFX', P('fire_whoosh'), 'Fire passes around him', 'Adapted', d=3, g=-8, fo=.6)
 for i, t in enumerate(['7:06', '7:06.4', '7:07', '7:07.6']):
@@ -148,7 +148,7 @@ q('13.1', '12:20', 'SFX', P('window_open'), 'Window slides open; rain gets loude
 # ---------- Scene 14: the trap and the fake victory (12:29-13:34) ----------
 q('14.1', '12:28.6', 'AMB', M('amb_rain'), 'Steady rain on the plaza', 'Weather', d=65, g=-8, loop=1, off=120, fi=.4)
 q('14.1', '12:29', 'MUS', M('krell_theme'), 'Krell\'s theme (third statement)', '"You came alone."', d=15, g=-12, fi=1, fo=2, off=84)
-q('F3', '12:44', 'MUS', M('boss_battle'), 'Battle score, faster section', 'The fake victory', d=48, g=-11, off=60, fi=.5, fo=.06, mix='hard cut on "Look behind you." (13:32)')
+q('F3', '12:44', 'MUS', M('boss_battle'), 'Battle score, faster section', 'The fake victory', d=48, g=-11, off=59.86, fi=.5, fo=.06, mix='hard cut on "Look behind you." (13:32)')
 q('F3', '12:47', 'SFX', P('electric_zap2'), 'Lightning passes around him', 'Adapted', g=-8)
 q('F3', '12:55', 'SFX', P('ice_chip'), 'Frost: adapted', 'Adapted', g=-8)
 q('F3', '13:02', 'SFX', P('sizzle'), 'Fire hisses off the puddles', 'Fire skipped off wet ground', d=3, g=-8, fo=1)
