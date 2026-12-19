@@ -47,6 +47,7 @@ Part 2: The Other Sky. [link when published]
 Voices are synthetic (AI-generated). Music and sound effects are real recordings under free licences:
 - "Boss Battle Loop #3" by Sirkoto51 (CC BY 4.0) https://freesound.org/people/Sirkoto51/sounds/443128
 - "Viking.wav" by Lost_Dream (CC BY 4.0) https://freesound.org/people/Lost_Dream/sounds/576581
+- "Heartbeats 61.wav" by patobottos (CC0) https://freesound.org/people/patobottos/sounds/369017
 - "Binaural Thunder A - Short.wav" by digifishmusic (CC BY 4.0) https://freesound.org/people/digifishmusic/sounds/34777
 - "Chipping large Ice Block 1.wav" by kev_durr (CC BY 4.0) https://freesound.org/people/kev_durr/sounds/426205
 - "Distant Sad Piano" by PatrickLieberkind (CC BY 4.0) https://freesound.org/people/PatrickLieberkind/sounds/216669

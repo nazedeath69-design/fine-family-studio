@@ -157,3 +157,6 @@ Total speech: 4.8 min across 80 lines.
 | 84 | 13 | 12:14.0 | Pip | neutral | Hold on, Dad. I'm coming. | Pip goes for the window |
 | 85 | 14 | 12:39.8 | Fine | angry | Then let's finish this. | Fine steps in; Krell answers with lightning |
 | 86 | 17 | 15:12.0 | Krell | cold | Keepers. Bring me the watch. | the Keepers attack the family |
+
+R8 line (the hostage beat, sc15):
+| 87 | Fine | shout | Pip! No! |

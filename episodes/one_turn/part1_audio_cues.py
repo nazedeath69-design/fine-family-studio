@@ -163,6 +163,7 @@ q('F3', '13:20.1', 'SFX', P('stone_crumble'), 'Stone dust from the pillar', 'Wei
 q('15.1', '13:34', 'AMB', M('amb_rain'), 'Rain', 'Continuity', d=60, g=-8, loop=1, off=20)
 q('15.1', '13:36', 'SFX', P('krell_hum'), 'Keeper lantern beam hum', 'Pip is seen', d=2, g=-16)
 q('15.1', '13:38', 'SFX', P('steps_stone'), 'Pip slips on the wet roof', 'The slip', d=1.2, g=-10)
+q('15.1', 816.4, 'SFX', P('heartbeat'), 'Heartbeat as Krell turns on Pip', 'Hostage: time stretches, the world goes quiet', d=8.2, g=-7, fi=.4, fo=1.5)
 q('15.1', '13:40.2', 'SFX', X('pw_hum.wav'), 'Gravity blast at Pip (slowed: slow motion)', 'The threat aimed at the child', d=3.2, g=-6, rate=.6)
 q('15.1', '13:40.3', 'SFX', X('pw_whoosh.wav'), 'Fine dives in, slowed', 'Slow motion', g=-10, rate=.5)
 q('15.1', '13:44.2', 'SFX', P('fountain_splash'), 'Fine smashed into the fountain', 'He takes it for Pip', g=-3, rate=.8)
@@ -239,8 +240,6 @@ for i, f in enumerate(sorted(glob.glob(os.path.join(os.path.dirname(os.path.absp
     E = json.load(open(f)); sid = os.path.basename(f)[2:-5]; n = 0
     for e in E['log']:
         t = round(E['T0'] + e['t'], 3); k = e['k']; g = e.get('g') or 1
-        if k in ('zap', 'fire', 'ice', 'kbolt', 'kgrav'):   # R7: the power charges before it fires
-            q(sid, round(t - .7, 3), 'SFX', X('pw_hum.wav'), f'{k} charges up', 'Charge before release', d=.75, g=-15, fi=.5, fo=.1)
         if any(abs(t - h) < .12 for h in HAND): continue   # a hand-placed sound already sits on this frame
         if k == 'whoosh': q(sid, t, 'SFX', X('pw_whoosh.wav'), 'Keeper boot jets fire', 'Take-off', g=-11); n += 1; continue
         rcv = e.get('rcv') or ''
@@ -262,7 +261,7 @@ for t, v in zip(STARTS, VS):
 # R7: short lines that start an action (an exit, an attack), only where the action needed a reason
 for sc_, t, n, who, text in [(3, 108.2, 81, 'ins', "Come on, partner. We'll be late."), (4, 177.3, 82, 'ins', 'See you after school, partner.'),
                              (9, 415.6, 83, 'krl', 'You should have stayed down.'), (13, 734.0, 84, 'pip', "Hold on, Dad. I'm coming."),
-                             (14, 759.8, 85, 'ins', "Then let's finish this."), (17, 912.0, 86, 'krl', 'Keepers. Bring me the watch.')]:
+                             (14, 759.8, 85, 'ins', "Then let's finish this."), (17, 912.0, 86, 'krl', 'Keepers. Bring me the watch.'), (15, 818.9, 87, 'ins', 'Pip! No!')]:
     q(str(sc_), t, 'DLG', f'./voice/line_{n}.flac', f'{WHO[who]}: {text}', f'line {n} (R7 motivating line)')
 
 # ---------- Round 3 additions: Krell wrecks the street (5.3b), new fight moves (weave, parry, catch, wall smash) ----------
@@ -299,7 +298,7 @@ for c in C:  # ambience sits under music: -4 dB trim, and no bed hotter than -8 
     if c['layer'] in ('SFX', 'MEME', 'ANIME'): c['g'] -= 5   # one-shots: keep the peak-to-loudness ratio inside 12 dB
 for c in C:
     if 'HERO' in c.get('desc', ''): c['hero'] = 1   # hero hits may sit 1 dB closer to the voices
-json.dump({'length': 18 * 60 + 23, 'lufs': -13.7, 'bus_ratio': 1.0, 'sfx_cap': -23, 'sfx_duck': -6, 'fights': [[344, 364], [414, 524], [764, 812], [904, 954], [970, 994]], 'dips': [[72, 80, -10], [819.3, 824.2, -9], [1062, 1066, -12]], 'lowpass': [[386, 391.5, 2500]], 'sheet_head': head, 'cues': C}, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'part1_audio_cues.json'), 'w'), indent=0)
+json.dump({'length': 18 * 60 + 23, 'lufs': -13.7, 'bus_ratio': 1.0, 'sfx_cap': -23, 'sfx_duck': -6, 'fights': [[344, 364], [414, 524], [764, 812], [904, 954], [970, 994]], 'dips': [[72, 80, -10], [819.2, 824.4, -26], [819.3, 824.2, -9], [1062, 1066, -12]], 'lowpass': [[386, 391.5, 2500]], 'sheet_head': head, 'cues': C}, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'part1_audio_cues.json'), 'w'), indent=0)
 print(len(C), 'cues;', sum(c['layer'] == 'MEME' for c in C), 'meme;', sum(c['layer'] == 'ANIME' for c in C), 'anime')
 
 # ---------- R7 continuous flow: the edit removes dead time (cuts.json from scenes/cutplan.js); the mix and the subtitles run on the cut clock ----------

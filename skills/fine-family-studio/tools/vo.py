@@ -91,9 +91,10 @@ def ref(who):  # the character's timbre: a neutral Kokoro read in its Voice Bibl
     if not os.path.exists(fn): say(who, 'neutral', REFTXT, fn, engine='kokoro')
     return fn
 EMO = {'neutral':(1,0,0,1,0,''), 'happy':(1.05,.5,1,.9,0,''), 'excited':(1.04,1.2,2,.7,0,''), 'sad':(.92,-.6,-3,1.4,.02,'breath'),
-       'crying':(.9,.3,-2,1.5,.045,'breath'), 'angry':(1.04,.3,3,.7,0,''), 'cold':(.97,-.4,0,1.2,0,''), 'scared':(1.12,1,-1,.6,.03,'gasp'),
-       'surprised':(1.04,1,1,.8,0,'gasp'), 'tender':(.94,0,-3,1.3,0,''), 'determined':(.96,-.3,1,1.1,0,'breath'),
+       'crying':(.9,.3,-2,1.5,.045,'breath'), 'angry':(1.04,.3,3,.7,0,''), 'cold':(.97,-.4,0,1.2,0,''), 'scared':(1.12,1,-1,.6,.03,''),
+       'surprised':(1.04,1,1,.8,0,''), 'tender':(.94,0,-3,1.3,0,''), 'determined':(.96,-.3,1,1.1,0,'breath'),
        'quiet':(.92,-.2,-5,1.4,0,''), 'shout':(1.06,1,4,.6,0,'breath'), 'amused':(1.0,.4,0,1,0,''), 'tired':(.92,-.6,-3,1.4,0,'sigh')}
+# R8: no automatic gasp on scared/surprised lines: the same recording on every such line repeated audibly; write [gasp] where a line needs one
 _K = None
 def kok():
     global _K

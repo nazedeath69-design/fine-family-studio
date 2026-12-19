@@ -4,7 +4,8 @@
 const L=require('./lib.js');
 const sc=L.scene(18,{x:{ins:96,vil:196}});const C=sc.C,T=sc.at;
 C.weather(0,{night:1,rain:1,storm:1});
-C.add('pip',22,1,'scared');C.add('min',40,1,'scared');
+C.add('pip',22,1,'scared');C.add('min',150,1,'scared');C.go('min',0.3,40,true);   // R8 continuity: from where 17 left her, back to Pip
+
 C.move('ins',0,'crouch',.22);C.mood('ins',0,'sad');C.mood('ins',4.6,'angry');C.guard('ins',6);
 C.mood('vil',0,'angry');C.guard('vil',0);C.cores([[0,0xff5a2a],[31,0xffffff]]);
 C.insert(13.6,19.6,{click:14,after:1,s0:20,rain:true});      // 18.2: forward this time

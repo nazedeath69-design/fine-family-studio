@@ -6,7 +6,7 @@ usage: episode_mix.py cues.json out.wav [--sheet sheet.md] [--stems DIR]
 cues.json = {"length": seconds, "lufs": -14, "fights": [[t0,t1]], "dips": [[t0,t1,dB]], "lowpass": [[t0,t1,Hz]],
              "cues": [{"shot","t","d","layer","snd","g","fi","fo","loop","off","rate","desc","why"}, ...]}
   layer: MUS | AMB | SFX | MEME | ANIME | DLG    snd: path under assets/ (e.g. "music/family_theme.mp3", "sfx/p1/pigeons.mp3")
-  DLG cues: snd "./voice/line_01.wav" (relative to the cue file); music and ambience duck under them (-9 dB, -15 dB in fights, 80 ms ramps)
+  DLG cues: snd "./voice/line_01.wav" (relative to the cue file); music and ambience duck once per conversation (-9 dB, -15 dB in fights; 0.6 s ramps, 0.4 s hold, gaps < 3 s bridged)
   d: seconds to play (default: the file's length once; with loop the file repeats with 1.5 s crossfades)
   g: gain dB (default 0)   fi/fo: fade in/out s   off: start offset in the file   rate: playback-rate resample
 Each source file is peak-normalised to -3 dBFS (one-shots) or -6 dBFS RMS, crest held to 12 dB (MUS/AMB beds) before g is applied,
@@ -99,23 +99,29 @@ def post(cfg, buses):
     N = len(buses['music']); T = N * 1000 // SR
     fights = cfg.get('fights', [])
     duck = np.zeros(T)
-    if cfg.get('duck', True):  # beds dip under every line: -9 dB, -15 dB inside fights; 80 ms ramps (lead 60 ms, hold 150 ms)
-        for c in cfg['cues']:
-            if c['layer'] != 'DLG' or c.get('mute'): continue
+    if cfg.get('duck', True):
+        # R8 smooth ducking (no pumping): lines less than GAP s apart are one conversation; the beds go down once for the whole
+        # conversation at ONE depth (the median of its lines' needs), 0.6 s fade down before the first word, 0.4 s hold after the
+        # last, then ~1 s back up. Refs: hold time stops pumping in short speech gaps (Logic Ducker; Salford TV ducking study),
+        # long release keeps music from creeping up between words (Adobe Audition auto-ducking).
+        GAP = cfg.get('duck_gap', 3.0); lines = []
+        for c in sorted((c for c in cfg['cues'] if c['layer'] == 'DLG' and not c.get('mute')), key=lambda c: c['t']):
             depth = -15 if any(a <= c['t'] < b for a, b in fights) else cfg.get('duck_db', -9)
             s0, s1 = int(c['t'] * SR), int(c['_end'] * SR)
             rms = lambda x: 20 * np.log10(np.sqrt(np.mean(x[s0:s1] ** 2)) + 1e-9)
             bed = 10 ** (rms(buses['music']) / 10) + 10 ** (rms(buses['ambience']) / 10)
-            # deeper (to -20 dB at most) when music + ambience would sit within 10 dB of the line
-            depth = max(-20, min(depth, rms(buses['dialogue']) - 10 * np.log10(bed) - 10))
-            a, b = int((c['t'] - .06) * 1000), int((c['_end'] + .15) * 1000)
-            duck[max(0, a):min(T, b)] = np.minimum(duck[max(0, a):min(T, b)], depth)
+            depth = max(-20, min(depth, rms(buses['dialogue']) - 10 * np.log10(bed) - 10))   # deeper when the beds would sit within 10 dB of the line
+            if lines and c['t'] - lines[-1][-1][1] < GAP: lines[-1].append((c['t'], c['_end'], depth))
+            else: lines.append([(c['t'], c['_end'], depth)])
+        for conv in lines:
+            d = float(np.median([x[2] for x in conv])); a, b = int((conv[0][0] - .35) * 1000), int((max(x[1] for x in conv) + .4) * 1000)
+            duck[max(0, a):min(T, b)] = np.minimum(duck[max(0, a):min(T, b)], d)
     mus = duck.copy()
     for a, b, db in cfg.get('dips', []):  # extra music dips (story beats): [[t0, t1, dB]]
         mus[int(a * 1000):int(b * 1000)] = np.minimum(mus[int(a * 1000):int(b * 1000)], db)
-    g = ramp_db(duck)[:N]; gm = ramp_db(mus)[:N]
+    g = ramp_db(duck, 600)[:N]; gm = ramp_db(mus, 600)[:N]
     buses['ambience'][:len(g)] *= g; buses['music'][:len(gm)] *= gm
-    if cfg.get('sfx_duck'): buses['sfx'][:len(g)] *= ramp_db(np.maximum(duck, cfg['sfx_duck']))[:N]   # effects dip too while someone speaks (shallower than the beds)
+    if cfg.get('sfx_duck'): buses['sfx'][:len(g)] *= ramp_db(np.maximum(duck, cfg['sfx_duck']), 600)[:N]   # effects dip too while someone speaks (shallower than the beds)
     for a, b, hz in cfg.get('lowpass', []):  # memory / muffled regions on the music bus: [[t0, t1, Hz]], 0.1 s crossfades
         s0, s1 = int(a * SR), min(N, int(b * SR)); seg = buses['music'][s0:s1]
         raw = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'lowpass=f={hz},lowpass=f={hz}', '-f', 'f32le', '-'],

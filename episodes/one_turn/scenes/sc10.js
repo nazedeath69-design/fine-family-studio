@@ -3,7 +3,8 @@
 // the tower clock restarts; the Keepers march off into the town hall.
 const L=require('./lib.js');
 const sc=L.scene(10,{x:{ins:96,vil:168}});const C=sc.C;
-C.add('min',30,1,'scared');C.add('pip',46,1,'scared');C.add('may',290,-1,'scared');
+C.add('min',226,1,'scared');C.go('min',0.3,30,true);   // R8 continuity: she was at the shop door in 9; she runs to Pip
+C.add('pip',46,1,'scared');C.add('may',290,-1,'scared');
 C.add('kp1',282,-1,'angry',{show:44});C.add('kp2',300,-1,'angry',{show:44});
 C.mood('ins',0,'angry');C.guard('ins',0);C.mood('vil',0,'neutral');
 C.scan('vil','ins',0.6,{dur:5});C.cores([[0,0xb48cff]]);

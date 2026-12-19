@@ -33,6 +33,11 @@
 -10
 ],
 [
+631.9,
+637.1,
+-26
+],
+[
 632.0,
 636.9,
 -9
@@ -1377,6 +1382,18 @@
 },
 {
 "shot": "15.1",
+"t": 629.1,
+"layer": "SFX",
+"snd": "sfx/p1/heartbeat.mp3",
+"desc": "Heartbeat as Krell turns on Pip",
+"why": "Hostage: time stretches, the world goes quiet",
+"g": -12,
+"d": 8.2,
+"fi": 0.4,
+"fo": 1.5
+},
+{
+"shot": "15.1",
 "t": 632.9,
 "layer": "SFX",
 "snd": "sfx/pw_hum.wav",
@@ -1904,18 +1921,6 @@
 },
 {
 "shot": "07",
-"t": 290.733,
-"layer": "SFX",
-"snd": "sfx/pw_hum.wav",
-"desc": "fire charges up",
-"why": "Charge before release",
-"g": -20,
-"d": 0.75,
-"fi": 0.5,
-"fo": 0.1
-},
-{
-"shot": "07",
 "t": 291.463,
 "layer": "SFX",
 "snd": "sfx/bodyhit2.mp3",
@@ -1925,48 +1930,12 @@
 },
 {
 "shot": "07",
-"t": 292.563,
-"layer": "SFX",
-"snd": "sfx/pw_hum.wav",
-"desc": "zap charges up",
-"why": "Charge before release",
-"g": -20,
-"d": 0.75,
-"fi": 0.5,
-"fo": 0.1
-},
-{
-"shot": "07",
 "t": 293.903,
 "layer": "SFX",
 "snd": "sfx/p1/body_fall.mp3",
 "desc": "Body hits the ground",
 "why": "Weight",
 "g": -13
-},
-{
-"shot": "08b",
-"t": 325.933,
-"layer": "SFX",
-"snd": "sfx/pw_hum.wav",
-"desc": "zap charges up",
-"why": "Charge before release",
-"g": -20,
-"d": 0.75,
-"fi": 0.5,
-"fo": 0.1
-},
-{
-"shot": "09",
-"t": 344.433,
-"layer": "SFX",
-"snd": "sfx/pw_hum.wav",
-"desc": "fire charges up",
-"why": "Charge before release",
-"g": -20,
-"d": 0.75,
-"fi": 0.5,
-"fo": 0.1
 },
 {
 "shot": "09",
@@ -1986,18 +1955,6 @@
 "desc": "Hit (ins on vil, grade 2)",
 "why": "Every blow is heard",
 "g": -14
-},
-{
-"shot": "09",
-"t": 359.133,
-"layer": "SFX",
-"snd": "sfx/pw_hum.wav",
-"desc": "ice charges up",
-"why": "Charge before release",
-"g": -20,
-"d": 0.75,
-"fi": 0.5,
-"fo": 0.1
 },
 {
 "shot": "09",
@@ -2067,30 +2024,6 @@
 },
 {
 "shot": "09",
-"t": 380.697,
-"layer": "SFX",
-"snd": "sfx/pw_hum.wav",
-"desc": "kbolt charges up",
-"why": "Charge before release",
-"g": -20,
-"d": 0.75,
-"fi": 0.5,
-"fo": 0.1
-},
-{
-"shot": "09",
-"t": 399.733,
-"layer": "SFX",
-"snd": "sfx/pw_hum.wav",
-"desc": "kbolt charges up",
-"why": "Charge before release",
-"g": -20,
-"d": 0.75,
-"fi": 0.5,
-"fo": 0.1
-},
-{
-"shot": "09",
 "t": 403.737,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
@@ -2146,42 +2079,6 @@
 },
 {
 "shot": "14",
-"t": 592.73,
-"layer": "SFX",
-"snd": "sfx/pw_hum.wav",
-"desc": "kbolt charges up",
-"why": "Charge before release",
-"g": -20,
-"d": 0.75,
-"fi": 0.5,
-"fo": 0.1
-},
-{
-"shot": "14",
-"t": 597.133,
-"layer": "SFX",
-"snd": "sfx/pw_hum.wav",
-"desc": "ice charges up",
-"why": "Charge before release",
-"g": -20,
-"d": 0.75,
-"fi": 0.5,
-"fo": 0.1
-},
-{
-"shot": "14",
-"t": 601.633,
-"layer": "SFX",
-"snd": "sfx/pw_hum.wav",
-"desc": "fire charges up",
-"why": "Charge before release",
-"g": -20,
-"d": 0.75,
-"fi": 0.5,
-"fo": 0.1
-},
-{
-"shot": "14",
 "t": 609.437,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
@@ -2199,18 +2096,6 @@
 "why": "Near miss",
 "g": -21,
 "rate": 1.3
-},
-{
-"shot": "15",
-"t": 633.4,
-"layer": "SFX",
-"snd": "sfx/pw_hum.wav",
-"desc": "kgrav charges up",
-"why": "Charge before release",
-"g": -20,
-"d": 0.75,
-"fi": 0.5,
-"fo": 0.1
 },
 {
 "shot": "17",
@@ -2302,18 +2187,6 @@
 "desc": "Keeper breaks apart",
 "why": "Scrap",
 "g": -12
-},
-{
-"shot": "17",
-"t": 719.467,
-"layer": "SFX",
-"snd": "sfx/pw_hum.wav",
-"desc": "zap charges up",
-"why": "Charge before release",
-"g": -20,
-"d": 0.75,
-"fi": 0.5,
-"fo": 0.1
 },
 {
 "shot": "17",
@@ -3205,6 +3078,15 @@
 "snd": "./voice/line_86.flac",
 "desc": "Krell: Keepers. Bring me the watch.",
 "why": "line 86 (R7 motivating line)",
+"g": 0
+},
+{
+"shot": "15",
+"t": 631.6,
+"layer": "DLG",
+"snd": "./voice/line_87.flac",
+"desc": "Fine: Pip! No!",
+"why": "line 87 (R7 motivating line)",
 "g": 0
 },
 {
