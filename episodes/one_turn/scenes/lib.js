@@ -27,7 +27,12 @@ function scene(n,opts){
     const lp=path.join(EP,'lipsync',path.basename(q.snd).replace(/\.\w+$/,'.json'));
     if(fs.existsSync(lp))lips.push({who:q.id,cues:JSON.parse(fs.readFileSync(lp)).mouthCues.map(m=>[at(q.t+m.start),m.value]).concat([[at(q.t+q.d),'X']])});
     else console.error('lipsync: missing',lp);});return lines;};   // call last: after every hit is placed
-  const sc={n,C,T0,DUR,lines,lips,talk,at,F,X,slow:null,start:{ins:opts.x.ins,vil:opts.x.vil}};return sc;}
+  // fight on the beat: scene-local output times of the fight score's beats (any MUS cue with a <name>.beats.json next to it)
+  const beats=[];JSON.parse(fs.readFileSync(path.join(EP,'part1_audio_cues.json'))).cues.filter(c=>c.layer==='MUS').forEach(c=>{const bf=path.join(TOOLS,'..','assets',c.snd).replace(/\.\w+$/,'.beats.json');if(!fs.existsSync(bf))return;
+    const off=c.off||0;JSON.parse(fs.readFileSync(bf)).forEach(b=>{const t=+(c.t+b-off-T0).toFixed(3);if(b>=off&&b-off<(c.d||1e9)&&t>=0&&t<DUR)beats.push(t);});});beats.sort((a,b)=>a-b);
+  // on(o,m,spd): timeline start of strike m so its contact plays on the beat nearest output time o (call in time order: earlier hit-stops count)
+  const on=(o,m,spd=1)=>{const b=beats.length?beats.reduce((p,q)=>Math.abs(q-o)<Math.abs(p-o)?q:p):o;return +(at(b)-lead(m,spd)).toFixed(3);};
+  const sc={n,C,T0,DUR,lines,lips,talk,at,F,X,beats,on,slow:null,start:{ins:opts.x.ins,vil:opts.x.vil}};return sc;}
 function out(sc,extra={}){
   const C=sc.C;Object.keys(C.S).forEach(id=>{if(!C.S[id].some(r=>r[0]<=0))C.S[id].push([0,'idle',sc.start[id]??C.X[id],id==='vil'?-1:1]);});   // no row at t=0 -> the character drifts
   Object.keys(C.S).forEach(id=>C.S[id].sort((a,b)=>a[0]-b[0]));C.EV.sort((a,b)=>a[0]-b[0]);
@@ -38,9 +43,9 @@ function out(sc,extra={}){
   const o={NOUMB:1,TITLE:'',SUB:'',WINNER:'',NOFADE:1,VILSPEC:'krl',WATCH:1,SLOW:null,CAM:[[0,'wide']],MUSIC:[],AMBI:null,FRAMES:Math.round(sc.DUR*30)};
   for(const k of Object.keys(C)){const v=C[k];if(/^[A-Z]+$/.test(k)&&typeof v!=='function'&&!['X','DIR'].includes(k)&&v!=null&&!(Array.isArray(v)&&!v.length)&&!(typeof v==='object'&&!Array.isArray(v)&&!Object.keys(v).length))o[k]=v;}   // only what the scene uses: empty defaults upset fight_cap
   if(sc.slow)o.SLOW=sc.slow;if(sc.lips.length)o.LIPS=sc.lips;
-  return Object.assign(o,{EV:C.EV,S:C.S,MOOD:C.MOOD,start:sc.start},extra);}   // EV, S, MOOD are always read
-const FREEZE={1:1,2:2,3:4},FZ=e=>e[1]==='hit'?FREEZE[e[2]]:e[1]==='block'?1:e[1]==='clash'?2:e[1]==='fall'&&e[5]==='slam'?2:e[1]==='beamclash'?2:0;   // as fight_cap.js
-const lead=(m,spd=1)=>Choreo({x:{ins:0,vil:50}}).strike(0,'ins',m,{spd});   // seconds from a strike's start to its contact
+  return Object.assign(o,{EV:C.EV,S:C.S,MOOD:C.MOOD,start:sc.start,T0:sc.T0},extra);}   // EV, S, MOOD are always read
+const FREEZE={1:0,2:2,3:4},FZ=e=>e[1]==='hit'?FREEZE[e[2]]:e[1]==='block'?1:e[1]==='clash'?2:e[1]==='fall'&&e[5]==='slam'?2:e[1]==='beamclash'?2:0;   // as fight_cap.js
+const lead=(m,spd=1)=>{const c=Choreo({x:{ins:0,vil:50}});return ['laser','blast'].includes(m)?c[m](0,'ins'):c.strike(0,'ins',m,{spd});};   // laser/blast: time to the shot landing   // seconds from a strike's start to its contact
 // the street after Krell's attack in scene 5: the holes he blasted (x, y above the street, radius) and the crater in the cobbles stay in every later scene
 const ruin=(lv=2)=>({t:-10,lv,holes:[[192,-94,13],[175,-42,11],[24,-94,13]],craters:[[96,1]]});
 module.exports={scene,out,ID,lead,ruin};

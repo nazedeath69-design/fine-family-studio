@@ -138,8 +138,9 @@ function Choreo(start){
   o.move=(id,t,m,spd=1)=>{S[id].push([t,'m',m,X[id],DIR[id],spd]);X[id]+=(END[m]||0)*DIR[id];if(FLIP[m])DIR[id]*=-1;return o;};
   o.mood=(id,t,m)=>{MOOD[id].push([t,m]);return o;};
   // one exchange; returns the contact time
-  o.strike=(t0,a,m,{spd=1,res='hit',g=1,launch=false,rs=1.4}={})=>{
-    const r=other(a),tc=+(t0+HK[m]*D[m]/spd).toFixed(3);o.move(a,t0,m,spd);
+  // to: any receiver (default the 1v1 opponent); its id goes in EV[7] so knockback and hit FX land on it
+  o.strike=(t0,a,m,{spd=1,res='hit',g=1,launch=false,rs=1.4,to=null}={})=>{
+    const r=to||other(a),tc=+(t0+HK[m]*D[m]/spd).toFixed(3),n0=EV.length;o.move(a,t0,m,spd);
     if(res==='hit'){if(launch)o.move(r,tc,'fall',1);else o.move(r,tc,'hurt',rs);EV.push([tc,'hit',g,a,HT[m]].concat(launch?['launch']:[]));}
     else if(res==='block'){o.move(r,+(tc-.46*D.block/rs).toFixed(3),'block',rs);EV.push([tc,'block',g,a,HT[m]]);}
     else if(res==='dodge'){o.move(r,+(tc-.25*D.dodge).toFixed(3),'dodge',1);EV.push([tc,'whiff',g,a,HT[m]]);}
@@ -147,6 +148,7 @@ function Choreo(start){
     else if(res==='weave'){o.move(r,+(tc-.19).toFixed(3),'weave',1);EV.push([tc,'whiff',g,a,HT[m]]);}   // bob and weave under it
     else if(res==='catch'){o.move(r,+(tc-.3).toFixed(3),'catchp',1);o.move(a,tc,'caught',1);EV.push([tc,'catch',1,a,HT[m]]);}   // palm meets the fist and holds it ~0.6 s: follow with a throw or a counter
     else if(res==='duck'){o.move(r,+(tc-.25).toFixed(3),'crouch',1.3);EV.push([tc,'whiff',g,a,HT[m]]);}
+    if(to)EV.slice(n0).forEach(e=>{while(e.length<7)e.push(null);e[7]=to;});
     return tc;};
   // both throw the same strike and the fists meet
   o.clash=(t,m,spd=1.3)=>{const t0=+(t-HK[m]*D[m]/spd).toFixed(3);o.move('ins',t0,m,spd);o.move('vil',t0,m,spd);EV.push([t,'clash',2,'ins',HT[m]]);return o;};
@@ -182,14 +184,14 @@ function Choreo(start){
   o.wallKick=(t0,a,opts={})=>{DIR[a]*=-1;return o.strike(t0,a,'wallkick',opts);};
   // ---- abilities (ranged: no contact solving; the page draws beams/shots and stops them at the foe or their shield) ----
   // res: 'hit' (hurt, or fall with launch) | 'shield' (receiver raises an energy shield in time: a block)
-  const ranged=(tc,a,g,res,launch,rs=1.2)=>{const r=other(a);
+  const ranged=(tc,a,g,res,launch,rs=1.2,to=null)=>{const r=to||other(a),n0=EV.length;const fin=()=>{if(to)EV.slice(n0).forEach(e=>{while(e.length<7)e.push(null);e[7]=to;});return tc;};
     if(res==='adapt'){o.RINGS.push({who:r,t:tc,small:1});EV.push([tc,'adapted',g,a,0]);return tc;}   // adapted: the shot breaks on him, no reaction
     if(res==='shield'){o.move(r,+(tc-.3*D.shield).toFixed(3),'shield',1);EV.push([tc,'block',g,a,HT.punch,null,'ranged']);}
-    else{o.move(r,tc,launch?'fall':'hurt',launch?1:rs);EV.push([tc,'hit',g,a,HT.punch,launch?'launch':null,'ranged']);}return tc;};
-  const gap=a=>Math.abs(X[other(a)]-X[a]);
-  o.laser=(t0,a,{g=2,res='hit',launch=false}={})=>{o.move(a,t0,'laser',1);EV.push([+(t0+.35*D.laser).toFixed(3),'zap',g,a,0]);return ranged(+(t0+.36*D.laser).toFixed(3),a,g,res,launch);};
-  o.blast=(t0,a,{g=3,res='hit',launch=true}={})=>{o.move(a,t0,'blast',1);EV.push([+(t0+.15*D.blast).toFixed(3),'charge',1,a,0]);EV.push([+(t0+.62*D.blast).toFixed(3),'zap',1,a,0]);
-    const tc=+(t0+.62*D.blast+Math.max(0,gap(a)-28)/(170/(.38*D.blast))).toFixed(3);return ranged(tc,a,g,res,launch);};
+    else{o.move(r,tc,launch?'fall':'hurt',launch?1:rs);EV.push([tc,'hit',g,a,HT.punch,launch?'launch':null,'ranged']);}return fin();};
+  const gap=(a,to)=>Math.abs(X[to||other(a)]-X[a]);
+  o.laser=(t0,a,{g=2,res='hit',launch=false,to=null}={})=>{o.move(a,t0,'laser',1);EV.push([+(t0+.35*D.laser).toFixed(3),'zap',g,a,0]);return ranged(+(t0+.36*D.laser).toFixed(3),a,g,res,launch,1.2,to);};
+  o.blast=(t0,a,{g=3,res='hit',launch=true,to=null}={})=>{o.move(a,t0,'blast',1);EV.push([+(t0+.15*D.blast).toFixed(3),'charge',1,a,0]);EV.push([+(t0+.62*D.blast).toFixed(3),'zap',1,a,0]);
+    const tc=+(t0+.62*D.blast+Math.max(0,gap(a,to)-28)/(170/(.38*D.blast))).toFixed(3);return ranged(tc,a,g,res,launch,1.2,to);};
   o.groundPound=(t0,a,{g=3,reach=75}={})=>{o.move(a,t0,'groundpound',1);const ts=+(t0+.58*D.groundpound).toFixed(3);EV.push([ts,'fall',3,a,0,'slam']);
     const d=gap(a);return d<=reach?ranged(+(ts+Math.max(0,d-8)/(70/(.37*D.groundpound))).toFixed(3),a,g,'hit',true):ts;};
   // telekinesis: a crate rises ~30 px in front of the attacker and is hurled (~280 px/s); keep the foe >50 px away

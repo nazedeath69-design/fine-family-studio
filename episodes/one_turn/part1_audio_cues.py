@@ -62,7 +62,7 @@ q('5.2', '3:40', 'SFX', P('clock_tick'), 'Tower clock ticks to 12:00... and no c
 q('5.2', '3:44', 'ANIME', P('anime_menace'), '"Menacing" rumble sting as the sky splits', 'Homage: the JoJo-style "menacing" aura cue (original recording, no copied audio)', d=10, g=-4, fi=.2, fo=3, mix='source: Freesound CC0 (mmasonghi); one line to remove')
 q('5.2', '3:44', 'SFX', P('ice_crack'), 'The sky cracks like glass', 'Inciting event', g=-4)
 q('5.2', '3:45.2', 'SFX', X('k_bell.wav'), 'Light stairs fold down, step tones', 'Otherworldly, precise', g=-16, rate=1.5)
-q('5.2', '3:44', 'AMB', M('amb_wind'), 'Wind rises over the square', 'Weather changes with the threat', d=50, g=-10, fi=4, fo=3)
+q('5.2', '3:44', 'AMB', M('amb_wind'), 'Wind rises over the square', 'Weather changes with the threat', d=50, g=-18, fi=4, fo=3)
 q('5.3', '3:54', 'MUS', M('krell_theme'), 'Krell\'s theme (dark, tense)', 'The villain\'s theme, first statement', d=40, g=-10, fi=2, fo=4)
 q('5.3', '3:54', 'SFX', P('krell_hum'), 'Gauntlet and visor hum as he descends', 'His signature sound', d=14, g=-16, fi=2, fo=2)
 q('5.4', '4:12', 'SFX', X('pw_hum.wav'), 'Gravity core: the Guard floats up', 'Power shown without cruelty', d=3, g=-17, fo=.5)
@@ -75,13 +75,14 @@ q('6.1', '4:34', 'MUS', M('suspense'), 'Suspense bed', 'Threat closing in', d=50
 q('6.1', '4:36', 'SFX', P('keeper_march'), 'Keepers\' heavy mechanical march', 'Keepers advancing', d=30, g=-12, loop=1, fo=2)
 q('6.1', '4:40', 'SFX', P('gate_creak'), 'Iron gate strains under Brick', 'Brick holding the gate', g=-8)
 q('6.1', '4:52', 'SFX', P('metal_clang2'), 'Keeper hits the gate bars', 'Brick takes it', g=-6)
+q('6.1', '4:53.4', 'SFX', P('metal_clang'), 'Second blow on the gate', 'Brick holds', g=-7)
 q('6.2', '5:10', 'SFX', X('k_shutter.wav'), 'Mina\'s camera shutter', 'Clue plant: she records the tell', g=-8)
 q('6.2', '5:12', 'SFX', X('pw_charge.wav'), 'Gauntlet swap whine (2 s white tell)', 'The tell must be audible too', d=2, g=-12, fo=.3)
 
 # ---------- Scene 7: badge and round one (5:24-6:14) ----------
-q('7.1', '5:24', 'AMB', M('amb_wind'), 'Wind in the square', 'Continuity', d=50, g=-14, off=40, fi=.5, fo=2)
+q('7.1', '5:24', 'AMB', M('amb_wind'), 'Wind in the square', 'Continuity', d=50, g=-22, off=40, fi=.5, fo=2)
 q('7.1', '5:26', 'SFX', P('coin_flip'), 'Badge flips up (brass glint)', 'Human comedy: "Unlicensed universe entry"', g=-16)
-q('F1', '5:44', 'MUS', M('fight_drums'), 'Fight drums', 'Round one', d=20, g=-10, fi=.3, fo=1.5)
+q('F1', '5:44', 'MUS', M('boss_battle'), 'Boss battle loop', 'Round one', d=20, g=-10, fi=.3, fo=1.5)
 q('F1', '5:47', 'SFX', X('whoosh.mp3'), 'Fine\'s dash', 'First strike', g=-8)
 q('F1', '5:50', 'SFX', P('fire_whoosh'), 'Fire cone roars', 'The hero loses honestly', d=3, g=-6, fo=.6)
 q('F1', '5:50.4', 'SFX', X('hit4.wav'), 'Heavy hit (hit-stop + bass on resume)', 'Every hit felt', g=-4)
@@ -89,7 +90,7 @@ q('F1', '5:52', 'SFX', X('bodyfall.mp3'), 'Fine rolls across the cobbles', 'The 
 q('7.3', '6:04', 'SFX', P('sizzle'), 'Smoke off the coat', 'Aftermath; quiet', d=4, g=-16, fo=2)
 
 # ---------- Scene 8: the choice and the first CLICK (6:14-6:54) ----------
-q('8.1', '6:14', 'AMB', M('amb_wind'), 'Smoke and low wind over the cobbles', 'Ambience holds through the whole scene (memory beat included, filtered in pass B)', d=40, g=-16, off=10, fi=.5, fo=1)
+q('8.1', '6:14', 'AMB', M('amb_wind'), 'Smoke and low wind over the cobbles', 'Ambience holds through the whole scene (memory beat included, filtered in pass B)', d=40, g=-24, off=10, fi=.5, fo=1)
 q('8.1', '6:14', 'MUS', M('sad_piano'), 'Sad piano, distant', 'The decision, at ground level', d=12, g=-14, fi=2, fo=1)
 q('8.2', '6:26', 'MUS', M('family_theme'), 'Family theme, warm, filtered (memory)', 'The promise: "Only when there\'s no other way."', d=5.5, g=-12, fi=.4, fo=.8, off=5, mix='memory vignette: low-pass 2.5 kHz in pass B')
 q('8.2', '6:26', 'SFX', P('clock_tick'), 'A slower, older tick under the memory', 'Ties the watch to Gramps', d=5, g=-18, rate=.8)
@@ -100,8 +101,8 @@ q('8.4', '6:46', 'MUS', M('sad_piano'), '(near-silence under Mina\'s MCU)', 'Tru
 
 # ---------- Scene 9: round two (6:54-8:44) ----------
 q('F2', '6:54', 'SFX', P('cloth'), 'The scorched coat thumps down', 'Stare-down in silence', g=-6)
-q('F2', '6:56', 'MUS', M('battle_heroic'), 'Heroic battle score', 'Round two: he is learning', d=106, g=-12, fi=2, fo=4)
-q('F2', '6:56', 'AMB', M('amb_wind'), 'Smoke and wind', 'Continuity', d=108, g=-16, loop=1, fi=1, fo=3)
+q('F2', '6:56', 'MUS', M('boss_battle'), 'Heroic battle score', 'Round two: he is learning', d=106, g=-12, fi=2, fo=4)
+q('F2', '6:56', 'AMB', M('amb_wind'), 'Smoke and wind', 'Continuity', d=108, g=-24, loop=1, fi=1, fo=3)
 q('F2', '7:00', 'SFX', P('fire_whoosh'), 'Fire passes around him', 'Adapted', d=3, g=-8, fo=.6)
 for i, t in enumerate(['7:06', '7:06.4', '7:07', '7:07.6']):
     q('F2', t, 'SFX', X('pw_shieldhit.wav' if i < 2 else ('hit2.wav' if i == 2 else 'hit4.wav')), ['Block spark', 'Block spark', 'Body blow', 'HERO HIT: the hook turns Krell\'s helm'][i], 'Flurry', g=-6 if i < 3 else -3)
@@ -147,7 +148,7 @@ q('13.1', '12:20', 'SFX', P('window_open'), 'Window slides open; rain gets loude
 # ---------- Scene 14: the trap and the fake victory (12:29-13:34) ----------
 q('14.1', '12:28.6', 'AMB', M('amb_rain'), 'Steady rain on the plaza', 'Weather', d=65, g=-8, loop=1, off=120, fi=.4)
 q('14.1', '12:29', 'MUS', M('krell_theme'), 'Krell\'s theme (third statement)', '"You came alone."', d=15, g=-12, fi=1, fo=2, off=84)
-q('F3', '12:44', 'MUS', M('battle_heroic'), 'Battle score, faster section', 'The fake victory', d=48, g=-11, off=60, fi=.5, fo=.06, mix='hard cut on "Look behind you." (13:32)')
+q('F3', '12:44', 'MUS', M('boss_battle'), 'Battle score, faster section', 'The fake victory', d=48, g=-11, off=60, fi=.5, fo=.06, mix='hard cut on "Look behind you." (13:32)')
 q('F3', '12:47', 'SFX', P('electric_zap2'), 'Lightning passes around him', 'Adapted', g=-8)
 q('F3', '12:55', 'SFX', P('ice_chip'), 'Frost: adapted', 'Adapted', g=-8)
 q('F3', '13:02', 'SFX', P('sizzle'), 'Fire hisses off the puddles', 'Fire skipped off wet ground', d=3, g=-8, fo=1)
@@ -160,10 +161,11 @@ q('F3', '13:20.1', 'SFX', P('stone_crumble'), 'Stone dust from the pillar', 'Wei
 q('15.1', '13:34', 'AMB', M('amb_rain'), 'Rain', 'Continuity', d=60, g=-8, loop=1, off=20)
 q('15.1', '13:36', 'SFX', P('krell_hum'), 'Keeper lantern beam hum', 'Pip is seen', d=2, g=-16)
 q('15.1', '13:38', 'SFX', P('steps_stone'), 'Pip slips on the wet roof', 'The slip', d=1.2, g=-10)
-q('15.1', '13:40', 'SFX', X('pw_hum.wav'), 'Gravity blast at Pip', 'The threat aimed at the child', d=1.5, g=-6)
-q('15.1', '13:41', 'SFX', P('fountain_splash'), 'Fine smashed into the fountain', 'He takes it for Pip', g=-3)
-q('15.1', '13:41.1', 'SFX', P('stone_crumble'), 'Fountain cracks', 'Weight', g=-6)
-q('15.1', '13:42', 'SFX', P('body_fall'), 'Pip falls off the roof', 'The dark moment', g=-4)
+q('15.1', '13:40.2', 'SFX', X('pw_hum.wav'), 'Gravity blast at Pip (slowed: slow motion)', 'The threat aimed at the child', d=3.2, g=-6, rate=.6)
+q('15.1', '13:40.3', 'SFX', X('pw_whoosh.wav'), 'Fine dives in, slowed', 'Slow motion', g=-10, rate=.5)
+q('15.1', '13:44.2', 'SFX', P('fountain_splash'), 'Fine smashed into the fountain', 'He takes it for Pip', g=-3, rate=.8)
+q('15.1', '13:44.3', 'SFX', P('stone_crumble'), 'Fountain cracks', 'Weight', g=-6)
+q('15.1', '13:45.25', 'SFX', P('body_fall'), 'Pip falls off the roof', 'The dark moment', g=-4)
 q('15.2', '14:05', 'MUS', M('sad_piano'), 'Sad piano enters late, very soft', '"Sorry. I wanted to help."', d=17, g=-18, fi=4, fo=4, mix='music out for the first 11 s of 15.2 (rain only)')
 q('15.3', '14:22', 'MUS', M('krell_theme'), 'Krell\'s theme, low, as he leaves', '"Midnight, Inspector."', d=12, g=-18, fi=1.5, fo=3, off=100)
 q('15.3', '14:22', 'SFX', P('keeper_march'), 'Krell walks away (heavy, slow)', '"Midnight, Inspector."', d=6, g=-16, rate=.8, fo=2)
@@ -176,13 +178,10 @@ q('16.2', '14:56', 'SFX', X('w_tick.wav'), 'Watch ticks under both their hands',
 
 # ---------- Scene 17: the bell (15:04-15:54) ----------
 q('F4', '15:04', 'AMB', M('amb_storm'), 'Storm at midnight', 'Climax weather', d=50, g=-10, loop=1)
-q('F4', '15:04', 'MUS', M('battle_heroic'), 'Battle score, full', 'Every family member gets a beat', d=48, g=-10, off=110, fi=1, fo=2)
+q('F4', '15:04', 'MUS', M('boss_battle'), 'Battle score, full', 'Every family member gets a beat', d=48, g=-10, off=110, fi=1, fo=2)
 q('F4', '15:06', 'SFX', P('thunder_roll'), 'Thunder (not under the line)', 'Storm', g=-8)
-q('F4', '15:14', 'SFX', X('hit3.wav'), 'Brick tackles two Keepers', 'Heavy and slow', g=-4)
-q('F4', '15:14.2', 'SFX', P('metal_clang2'), 'Metal clang', 'Keepers are brass', g=-6)
 q('F4', '15:22', 'SFX', P('tower_bell'), 'Dot hauls the bell: BONG', 'The plan works', g=0)
 q('F4', '15:22.1', 'SFX', P('scifi_scan'), 'Krell\'s HUD fills with static', 'His sight is jammed', d=2, g=-12)
-q('F4', '15:27', 'SFX', P('body_fall'), 'Gramps trips a Keeper: "Mind the step."', 'Gramps\'s beat', g=-8)
 q('F4', '15:33', 'SFX', P('camera_flash'), 'Mina\'s FLASH hits the visor', 'Mina\'s beat', g=-3)
 q('F4', '15:44', 'SFX', X('pw_blast.wav'), 'Fused fire+gravity blast', 'Krell cornered', g=-3)
 q('F4', '15:45', 'SFX', P('fountain_splash'), 'Fine drops into the puddle', 'Into 18.1', g=-6, rate=.8)
@@ -229,6 +228,28 @@ STARTS = [8.8, 25.0, 47.4, 50.0, 54.5, 59.15, 61.88, 82.5, 85.6, 89.0, 93.4, 95.
           386.8, 400, 465, 544.5, 553, 560, 567.5, 588, 590, 595, 599.5, 605, 657, 678.5, 686.5, 695.45, 700.96, 712.28,
           715.55, 716.27, 717.15, 754, 805.5, 809, 845, 850.5, 864, 880, 885.4, 896.5, 906, 910.5, 916, 927.6, 959,
           984.5, 1007, 1020.3, 1024.2, 1030.4, 1037.5, 1046, 1052, 1056.5, 1085, 1089.5]
+# ---------- every fight hit gets a real impact, from the renders' own event lists (scenes/events/scNN.json, written by render.sh) ----------
+import glob
+HAND = [c['t'] for c in C if c['layer'] == 'SFX']
+HP = {1: [(X('hit1.wav'), -13), (X('hit2.wav'), -13)], 2: [(X('hit2.wav'), -9), (X('bodyhit1.mp3'), -9)], 3: [(X('hit3.wav'), -6), (X('bodyhit2.mp3'), -6)]}
+MET = [P('metal_clang'), P('metal_clang2')]
+for i, f in enumerate(sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scenes', 'events', 'sc*.json')))):
+    E = json.load(open(f)); sid = os.path.basename(f)[2:-5]; n = 0
+    for e in E['log']:
+        t = round(E['T0'] + e['t'], 3); k = e['k']; g = e.get('g') or 1
+        if any(abs(t - h) < .12 for h in HAND): continue   # a hand-placed sound already sits on this frame
+        rcv = e.get('rcv') or ''
+        if k == 'hit':
+            s_, gg = HP.get(g, HP[1])[n % 2]; q(sid, t, 'SFX', s_, f'Hit ({e["who"]} on {rcv or "?"}, grade {g})', 'Every blow is heard', g=gg)
+            if rcv.startswith('kp'): q(sid, t + .01, 'SFX', MET[n % 2], 'Brass rings under the blow', 'Keepers are metal', g=gg - 4)
+        elif k == 'block': q(sid, t, 'SFX', X('hit1.wav'), 'Blocked', 'Guard takes it', g=-14, rate=1.15)
+        elif k == 'clash': q(sid, t, 'SFX', X('clash1.mp3'), 'Fists meet', 'Clash', g=-7)
+        elif k == 'whiff': q(sid, t - .08, 'SFX', X('whoosh.mp3'), 'Swing misses', 'Near miss', g=-16, rate=1.3)
+        elif k == 'fall': q(sid, t, 'SFX', P('body_fall'), 'Body hits the ground', 'Weight', g=-8 if e.get('h') == 'slam' else -11)
+        elif k == 'scrap': q(sid, t, 'SFX', X('smash.wav'), 'Keeper breaks apart', 'Scrap', g=-7)
+        else: continue
+        n += 1
+
 VS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'part1_voice_script.json')))
 assert len(STARTS) == len(VS) == 80 and STARTS == sorted(STARTS)
 for t, v in zip(STARTS, VS):
@@ -268,5 +289,5 @@ for c in C:  # ambience sits under music: -4 dB trim, and no bed hotter than -8 
     if c['layer'] in ('SFX', 'MEME', 'ANIME'): c['g'] -= 5   # one-shots: keep the peak-to-loudness ratio inside 12 dB
 for c in C:
     if 'HERO' in c.get('desc', ''): c['hero'] = 1   # hero hits may sit 1 dB closer to the voices
-json.dump({'length': 18 * 60 + 23, 'lufs': -13.7, 'bus_ratio': 1.0, 'sfx_cap': -23, 'sfx_duck': -6, 'fights': [[344, 364], [414, 524], [764, 812], [904, 954], [970, 994]], 'dips': [[72, 80, -10], [1062, 1066, -12]], 'lowpass': [[386, 391.5, 2500]], 'sheet_head': head, 'cues': C}, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'part1_audio_cues.json'), 'w'), indent=0)
+json.dump({'length': 18 * 60 + 23, 'lufs': -13.7, 'bus_ratio': 1.0, 'sfx_cap': -23, 'sfx_duck': -6, 'fights': [[344, 364], [414, 524], [764, 812], [904, 954], [970, 994]], 'dips': [[72, 80, -10], [819.3, 824.2, -9], [1062, 1066, -12]], 'lowpass': [[386, 391.5, 2500]], 'sheet_head': head, 'cues': C}, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'part1_audio_cues.json'), 'w'), indent=0)
 print(len(C), 'cues;', sum(c['layer'] == 'MEME' for c in C), 'meme;', sum(c['layer'] == 'ANIME' for c in C), 'anime')

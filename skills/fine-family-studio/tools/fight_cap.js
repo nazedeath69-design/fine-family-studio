@@ -3,7 +3,7 @@ const {chromium}=require('playwright');const fs=require('fs');const PAGE='file:/
 const INIT=()=>{window.__now=0;performance.now=()=>window.__now*1000;window.__cb=null;window.requestAnimationFrame=cb=>{window.__cb=cb;return 1;};Math.random=(function(){let s=99;return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296;};})();};
 async function newPage(b){const p=await b.newPage({viewport:{width:1000,height:900}});p.on('pageerror',e=>console.log('PAGEERR',e.message));await p.addInitScript(INIT);await p.goto(PAGE);await p.waitForTimeout(500);return p;}
 const CH=Object.fromEntries(Object.entries(require(require('path').resolve(process.argv[3]||__dirname+'/fight_choreo.js'))).filter(([k,v])=>typeof v!=='function'));   // helpers such as Choreo cannot cross into the page
-const FREEZE={1:1,2:2,3:4},FZ=e=>e[1]==='hit'?FREEZE[e[2]]:e[1]==='block'?1:e[1]==='clash'?2:e[1]==='fall'&&e[5]==='slam'?2:e[1]==='beamclash'?2:0;
+const FREEZE={1:0,2:2,3:4},FZ=e=>e[1]==='hit'?FREEZE[e[2]]:e[1]==='block'?1:e[1]==='clash'?2:e[1]==='fall'&&e[5]==='slam'?2:e[1]==='beamclash'?2:0;
 // sim length so the output is exactly FRAMES (default 900) frames: hit-stop frames and the slow-mo stretch both add output time
 const SLOWX=CH.SLOW?(CH.SLOW[1]-CH.SLOW[0])*(1/CH.SLOW[2]-1):0;
 const FRAMES=CH.FRAMES||900,DUR=(FRAMES-CH.EV.reduce((a,e)=>a+FZ(e),0))/30-SLOWX;
@@ -115,9 +115,12 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
   (CH.COOK||[]).forEach(q=>{if(q.who!==e.id||t<q.t0||t>=q.t1||r[1]==='m')return;const w=(t-q.t0)*3.4,tp=(t-q.t0)%4.2,ts=tp<.5?Math.sin(Math.PI*tp/.5):0;I.dir=q.dir;I.hRel=1;
     I.hN=[.66+.07*Math.cos(w),.22+.035*Math.sin(w)-.2*ts];I.hF=[.46+.1*Math.sin(w*1.4),.26+.05*Math.cos(w*1.4)];I.hdN='fist';I.hdF='fist';
     if(ts>.5&&(e._stm||0)<t-.25&&typeof steamAt==='function'){e._stm=t;steamAt(e.x+q.dir*16,GY-30);}});   /* cooking: pan hand circles over the hob, the other stirs; a toss every 4.2 s; steam */
-  if(/^kp\d/.test(e.id)&&(r[1]==='idle'||r[1]==='guard')&&!I.hN){const ph=(e.id.charCodeAt(2)%7)*.8,cy=(t+ph)%5.5;I.hop=(I.hop||0)+(Math.floor((t+ph)*2)%2?.5:0);   /* Keeper idle: stepped servo bob, no breathing */
-    if(cy>2.4&&cy<2.75){I.hRel=1;I.hN=[.35,-.2];I.hdN='fist';}   /* arm servo twitch */
-    if(cy>4.2&&cy<5.1)I.dir=-(I.dir||1);}   /* lantern sweep: snaps to look behind, then back */
+  if(/^kp\d/.test(e.id)&&(r[1]==='idle'||r[1]==='guard')&&!I.hN){const ph=(e.id.charCodeAt(2)%7)*1.37,cy=(t+ph)%7,st=k=>Math.round(k*4)/4;I.hop=(I.hop||0)+(Math.floor((t+ph)*2)%2?.5:0);   /* Keeper guard routine (7 s, offset per bot, stepped like servos, no breathing) */
+    if(cy<1.4)I.pitch=st(.18*Math.sin(cy/1.4*Math.PI*2));   /* head scan: tilts down, then up, in servo steps */
+    if(cy>1.7&&cy<2.15){I.hRel=1;I.hN=[.35,-.2];I.hdN='fist';}   /* arm servo twitch */
+    if(cy>2.6&&cy<3.6)I.x=(I.x||e.x)+(cy<3.1?2:1)*(ph%2.74<1.37?1:-1);   /* weight shift: one heavy step, settles back */
+    if(cy>4.0&&cy<4.9)I.dir=-(I.dir||1);   /* look behind, then snap back */
+    if(cy>5.5&&cy<6.5){I.hRel=1;const k=Math.min(1,(cy-5.5)/.2);I.hN=[.42,-.32*k];I.hF=[.3,-.26*k];I.hdN='fist';I.hdF='fist';if(cy>5.9&&cy<6.1)I.hop+=.5;}}   /* knuckle crack: both fists up, a jolt */
   (CH.FLY||[]).forEach(q=>{if(q.who!==e.id||t<q.t0)return;if(q.until==null){const ts=(CH.S[q.who]||[]).map(z=>z[0]).filter(z=>z>q.t0+.01);q.until=ts.length?Math.min(...ts):1e9;}if(t>=q.until)return;
     const k=Math.min(1,(t-q.t0)/(q.t1-q.t0));I.x=q.x0+(q.x1-q.x0)*(1-(1-k)*(1-k));if(k<1)I.hop=(I.hop||0)+q.air*Math.sin(Math.PI*k);});   /* knocked flying: eased arc, held at the landing spot until the next row */
   // weight: knockback slide (held until the receiver's next walk row) + squash on impact
@@ -125,7 +128,7 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
   return I;};
  // knockback table: [grade] -> world px pushed in the attacker's facing direction
  const KBA={1:3,2:7,3:12};window.KB=[];EV.forEach((ev,j)=>{if(ev[1]==='clash'){['ins','vil'].forEach(id=>{let until=99;S[id].forEach(q=>{if((q[1]==='go'||q[1]==='dash')&&q[0]>ev[0]+.4&&q[0]<until)until=q[0];});KB.push({who:id,t:ev[0],until,amt:id==='ins'?-6:6,sq:.08});});return;}
-  if(ev[1]!=='hit'&&ev[1]!=='block'||ev[5]==='nokb')return;const rid=ev[3]==='ins'?'vil':'ins',adir=(()=>{let d=ev[3]==='ins'?1:-1;S[ev[3]].forEach(q=>{if(q[0]<=ev[0])d=q[1]==='m'?q[4]:q[3];});return d;})(),th=(ADJ.__t&&ADJ.__t[j]!=null)?ADJ.__t[j]:ev[0];
+  if(ev[1]!=='hit'&&ev[1]!=='block'||ev[5]==='nokb')return;const rid=ev[7]||(ev[3]==='ins'?'vil':'ins'),adir=(()=>{let d=ev[3]==='ins'?1:-1;S[ev[3]].forEach(q=>{if(q[0]<=ev[0])d=q[1]==='m'?q[4]:q[3];});return d;})(),th=(ADJ.__t&&ADJ.__t[j]!=null)?ADJ.__t[j]:ev[0];
   let until=99;S[rid].forEach(q=>{if((q[1]==='go'||q[1]==='dash')&&q[0]>th+.4&&q[0]<until)until=q[0];});
   const L=ev[5]==='launch';KB.push({who:rid,t:th,until,amt:adir*(ev[1]==='block'?2:L?12:KBA[ev[2]]),air:L?20:0,sq:ev[1]==='block'?.04:.06*ev[2]});});
  // silhouette of a fighter's current sprite in one colour (white flash, black impact frame, afterimage)
@@ -208,9 +211,9 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
  while(out<FRAMES){const st=await p.evaluate(()=>{const t=STEP();MEASURE();return t;});TRACK.push(await p.evaluate(()=>{const o={};ents.forEach(e=>{o[e.id]=[+e.x.toFixed(2),+(e.y||0).toFixed(2),e.hidden?1:0,+(typeof laneZ==='function'?laneZ(e):0).toFixed(2),e.abI&&e.abI.skate?1:0];});return o;}));
   if(CH.SLOW&&!slowLogged&&st>=CH.SLOW[0]){slowLogged=true;log.push({t:out/30,k:'slow',g:0,who:'',fz:(CH.SLOW[1]-CH.SLOW[0])/CH.SLOW[2]});}
   const thn=await p.evaluate(()=>{const n=(window.THUNDER||[]).length;window.THUNDER=[];return n;});for(let q=0;q<thn;q++)log.push({t:out/30,k:'thunder',g:0,who:'',fz:0});const sfq=await p.evaluate(()=>{const n=window.SFXQ||[];window.SFXQ=[];return n;});sfq.forEach(k=>log.push({t:out/30,k,g:0,who:'',fz:0}));
-  let fr=0;const fired=await p.evaluate(({st})=>{const o=[];EV.forEach((e,j)=>{if(!e.done&&(ADJ.__t[j]!=null?ADJ.__t[j]:e[0])<=st){e.done=1;const atk=ents.find(q=>q.id===e[3]),rcv=ents.find(q=>q.id!==e[3]);const m=ADJ.__fx[j];const x=m?m[0]:(e[1]==='fall'?rcv.x:rcv.x-atk.dir*7),y=m?m[1]:GY+rcv.y+e[4];if(['hit','block','clash','fall'].includes(e[1]))FX.push({k:e[1],g:e[2],t:st,x:x,y:y,dir:atk.dir,rid:rcv.id});o.push(e.slice(0,4).concat([rcv.id,e[5]]));}});
+  let fr=0;const fired=await p.evaluate(({st})=>{const o=[];EV.forEach((e,j)=>{if(!e.done&&(ADJ.__t[j]!=null?ADJ.__t[j]:e[0])<=st){e.done=1;const atk=ents.find(q=>q.id===e[3]),rcv=ents.find(q=>e[7]?q.id===e[7]:q.id!==e[3]);const m=ADJ.__fx[j];const x=m?m[0]:(e[1]==='fall'?rcv.x:rcv.x-atk.dir*7),y=m?m[1]:GY+rcv.y+e[4];if(['hit','block','clash','fall'].includes(e[1]))FX.push({k:e[1],g:e[2],t:st,x:x,y:y,dir:atk.dir,rid:rcv.id});o.push(e.slice(0,4).concat([rcv.id,e[5]]));}});
     ATK.forEach(a=>{if(!a.done&&a[0]<=st){a.done=1;o.push([a[0],'swish',a[1],a[2]]);}});return o;},{st});
-  let fg=0,fw=null;fired.forEach(e=>{const z=FZ(e);if(z>fr){fr=z;fg=e[1]==='hit'?e[2]:0;fw=e[1]==='clash'?'both':e[4];}log.push({t:out/30,k:e[1],g:e[2],who:e[3],h:e[5],fz:z/30});});
+  let fg=0,fw=null;fired.forEach(e=>{const z=FZ(e);if(z>fr){fr=z;fg=e[1]==='hit'?e[2]:0;fw=e[1]==='clash'?'both':e[4];}log.push({t:out/30,k:e[1],g:e[2],who:e[3],rcv:e[4],h:e[5],fz:z/30});});
   const pa=fg>2?.45:(fg===2||fw==='both')?.25:0,pt=fired.find(e=>e[1]==='hit'||e[1]==='clash');
   for(let r=0;r<=fr&&out<FRAMES;r++){if(ONLY&&!ONLY.has(out)){out++;continue;}const img=await p.evaluate(([r,fr,fg,fw,pa])=>{if(pa&&r>0){const f=FX[FX.length-1];PUNCH={x:f.x,y:f.y,a:pa,k:Math.min(1,r/2),hold:r<fr};window.__cb();}else if(PUNCH&&r===fr)PUNCH.hold=false;return drawOv(fr?r:-1,fg,fw);},[r,fr,fg,fw,pa]);fs.writeFileSync(`${DIR}/f${String(out).padStart(5,'0')}.jpg`,Buffer.from(img,'base64'));out++;}}
  const fin=await p.evaluate(()=>CON.map(c=>c.who[0]+c.ri+':'+(c.gap+2).toFixed(1)));console.log('final render, px off target per strike:',fin.join(' '));fs.writeFileSync('fight_events.json',JSON.stringify({frames:out,log,adj:ADJ,music:CH.MUSIC||null,ambi:CH.AMBI||null}));fs.writeFileSync('fight_track.json',JSON.stringify(TRACK));   /* per-frame positions for motion_check.py */console.log('frames',out,'dur',(out/30).toFixed(2));await b.close();})();

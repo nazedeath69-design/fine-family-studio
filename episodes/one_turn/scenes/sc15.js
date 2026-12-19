@@ -7,12 +7,13 @@ C.weather(0,{night:1,rain:1});
 C.add('pip',46,1,'scared');C.add('kp1',60,-1,'angry');
 C.turn('kp1',1);C.beam('kp1',1.6,4.6,{sweep:.1});C.mood('pip',2.2,'scared');C.move('pip',4,'hurt',1);   // caught in the lantern, he stumbles on the wet roof
 C.mood('ins',3,'scared');C.dash('ins',5.6,96);C.grav('vil','ins',6);C.move('ins',6.95,'fall',1);   // he takes the blast meant for Pip
+sc.slow=[5.2,6.95,.35];   // R6: slow motion from the moment he sees Pip in the lantern until the blast smashes him down (+3.25 s)
 C.move('pip',8,'fall',1);C.go('kp1',11,262);C.mood('pip',8.5,'sad');
 C.mood('ins',14,'sad');C.go('ins',20,58);C.move('ins',25,'crouch',.05);   // crawls to him, kneels
 C.mood('pip',36,'sad');C.mood('ins',41,'sad');
 C.go('vil',46,262);C.mood('ins',50,'angry');C.mood('ins',54,'sad');
 // camera, from the shot list
-C.shot(0,'wide');C.shot(20,'push',{who:'ins',z0:1.25,z1:1.5,d:20});C.shot(48,'wide');
+C.shot(0,'wide');C.shot(5.2,'push',{who:'ins',z0:1,z1:1.7,d:1.75});C.shot(8.6,'wide',{ok:1});C.shot(20,'push',{who:'ins',z0:1.25,z1:1.5,d:20});C.shot(48,'wide');
 sc.talk();
 module.exports=L.out(sc,{LOC:'street',RUIN:L.ruin(2),HALL:{x:172,w:120,dust:[]},ROOF:{x:30,w:32,h:34},FOUNTAIN:{x:84,cx:6,crack:7.1,inside:[[7,20]]},
   STAND:[{who:'pip',t0:0,t1:8},{who:'vil',t0:0,t1:46}],DAMAGE:[[8,'pip','sling']],

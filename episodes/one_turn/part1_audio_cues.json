@@ -33,6 +33,11 @@
 -10
 ],
 [
+819.3,
+824.2,
+-9
+],
+[
 1062,
 1066,
 -12
@@ -453,7 +458,7 @@
 "snd": "music/amb_wind.mp3",
 "desc": "Wind rises over the square",
 "why": "Weather changes with the threat",
-"g": -14,
+"g": -22,
 "d": 50,
 "fi": 4,
 "fo": 3
@@ -566,6 +571,15 @@
 "g": -11
 },
 {
+"shot": "6.1",
+"t": 293.4,
+"layer": "SFX",
+"snd": "sfx/p1/metal_clang.mp3",
+"desc": "Second blow on the gate",
+"why": "Brick holds",
+"g": -12
+},
+{
 "shot": "6.2",
 "t": 310.0,
 "layer": "SFX",
@@ -592,7 +606,7 @@
 "snd": "music/amb_wind.mp3",
 "desc": "Wind in the square",
 "why": "Continuity",
-"g": -18,
+"g": -26,
 "d": 50,
 "off": 40,
 "fi": 0.5,
@@ -611,8 +625,8 @@
 "shot": "F1",
 "t": 344.0,
 "layer": "MUS",
-"snd": "music/fight_drums.mp3",
-"desc": "Fight drums",
+"snd": "music/boss_battle.mp3",
+"desc": "Boss battle loop",
 "why": "Round one",
 "g": -10,
 "d": 20,
@@ -675,7 +689,7 @@
 "snd": "music/amb_wind.mp3",
 "desc": "Smoke and low wind over the cobbles",
 "why": "Ambience holds through the whole scene (memory beat included, filtered in pass B)",
-"g": -20,
+"g": -28,
 "d": 40,
 "off": 10,
 "fi": 0.5,
@@ -778,7 +792,7 @@
 "shot": "F2",
 "t": 416.0,
 "layer": "MUS",
-"snd": "music/battle_heroic.mp3",
+"snd": "music/boss_battle.mp3",
 "desc": "Heroic battle score",
 "why": "Round two: he is learning",
 "g": -12,
@@ -793,7 +807,7 @@
 "snd": "music/amb_wind.mp3",
 "desc": "Smoke and wind",
 "why": "Continuity",
-"g": -20,
+"g": -28,
 "d": 108,
 "loop": 1,
 "fi": 1,
@@ -1207,7 +1221,7 @@
 "shot": "F3",
 "t": 764.0,
 "layer": "MUS",
-"snd": "music/battle_heroic.mp3",
+"snd": "music/boss_battle.mp3",
 "desc": "Battle score, faster section",
 "why": "The fake victory",
 "g": -11,
@@ -1344,26 +1358,38 @@
 },
 {
 "shot": "15.1",
-"t": 820.0,
+"t": 820.2,
 "layer": "SFX",
 "snd": "sfx/pw_hum.wav",
-"desc": "Gravity blast at Pip",
+"desc": "Gravity blast at Pip (slowed: slow motion)",
 "why": "The threat aimed at the child",
 "g": -11,
-"d": 1.5
+"d": 3.2,
+"rate": 0.6
 },
 {
 "shot": "15.1",
-"t": 821.0,
+"t": 820.3,
+"layer": "SFX",
+"snd": "sfx/pw_whoosh.wav",
+"desc": "Fine dives in, slowed",
+"why": "Slow motion",
+"g": -15,
+"rate": 0.5
+},
+{
+"shot": "15.1",
+"t": 824.2,
 "layer": "SFX",
 "snd": "sfx/p1/fountain_splash.mp3",
 "desc": "Fine smashed into the fountain",
 "why": "He takes it for Pip",
-"g": -8
+"g": -8,
+"rate": 0.8
 },
 {
 "shot": "15.1",
-"t": 821.1,
+"t": 824.3,
 "layer": "SFX",
 "snd": "sfx/p1/stone_crumble.mp3",
 "desc": "Fountain cracks",
@@ -1372,7 +1398,7 @@
 },
 {
 "shot": "15.1",
-"t": 822.0,
+"t": 825.25,
 "layer": "SFX",
 "snd": "sfx/p1/body_fall.mp3",
 "desc": "Pip falls off the roof",
@@ -1476,7 +1502,7 @@
 "shot": "F4",
 "t": 904.0,
 "layer": "MUS",
-"snd": "music/battle_heroic.mp3",
+"snd": "music/boss_battle.mp3",
 "desc": "Battle score, full",
 "why": "Every family member gets a beat",
 "g": -10,
@@ -1496,24 +1522,6 @@
 },
 {
 "shot": "F4",
-"t": 914.0,
-"layer": "SFX",
-"snd": "sfx/hit3.wav",
-"desc": "Brick tackles two Keepers",
-"why": "Heavy and slow",
-"g": -9
-},
-{
-"shot": "F4",
-"t": 914.2,
-"layer": "SFX",
-"snd": "sfx/p1/metal_clang2.mp3",
-"desc": "Metal clang",
-"why": "Keepers are brass",
-"g": -11
-},
-{
-"shot": "F4",
 "t": 922.0,
 "layer": "SFX",
 "snd": "sfx/p1/tower_bell.mp3",
@@ -1530,15 +1538,6 @@
 "why": "His sight is jammed",
 "g": -17,
 "d": 2
-},
-{
-"shot": "F4",
-"t": 927.0,
-"layer": "SFX",
-"snd": "sfx/p1/body_fall.mp3",
-"desc": "Gramps trips a Keeper: \"Mind the step.\"",
-"why": "Gramps's beat",
-"g": -13
 },
 {
 "shot": "F4",
