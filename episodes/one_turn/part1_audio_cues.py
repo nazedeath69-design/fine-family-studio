@@ -83,7 +83,7 @@ q('6.2', '5:12', 'SFX', X('pw_charge.wav'), 'Gauntlet swap whine (2 s white tell
 q('7.1', '5:24', 'AMB', M('amb_wind'), 'Wind in the square', 'Continuity', d=50, g=-22, off=40, fi=.5, fo=2)
 q('7.1', '5:26', 'SFX', P('coin_flip'), 'Badge flips up (brass glint)', 'Human comedy: "Unlicensed universe entry"', g=-16)
 q('F1', '5:44', 'MUS', M('boss_battle'), 'Boss battle loop', 'Round one', d=20, g=-10, fi=.3, fo=1.5)
-q('F1', '5:47', 'SFX', X('whoosh.mp3'), 'Fine\'s dash', 'First strike', g=-8)
+q('F1', '5:44.6', 'SFX', X('whoosh.mp3'), 'Fine\'s dash', 'First strike', g=-8)
 q('F1', '5:50', 'SFX', P('fire_whoosh'), 'Fire cone roars', 'The hero loses honestly', d=3, g=-6, fo=.6)
 q('F1', '5:50.4', 'SFX', X('hit4.wav'), 'Heavy hit (hit-stop + bass on resume)', 'Every hit felt', g=-4)
 q('F1', '5:52', 'SFX', X('bodyfall.mp3'), 'Fine rolls across the cobbles', 'The fall', g=-6)

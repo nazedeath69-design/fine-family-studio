@@ -6,11 +6,11 @@ const sc=L.scene(17,{x:{ins:-20,vil:196}});const C=sc.C;
 C.weather(0,{night:1,rain:1,storm:1});C.lamps(72,148,232);
 C.add('min',-40,1,'angry');C.add('dot',-58,1,'angry');C.add('bri',-76,1,'angry');C.add('gra',-94,1,'angry');
 ['kp1','kp2','kp3','kp4'].forEach((k,i)=>C.add(k,[150,184,226,120][i],-1,'angry'));
-C.go('ins',0.3,96);C.go('min',0.5,74);C.go('dot',0.7,54);C.go('bri',0.9,112);C.go('gra',1.1,20);
+C.go('ins',0.3,96);C.go('min',0.5,74);C.go('dot',0.7,54);C.go('bri',0.9,90);C.go('gra',1.1,20);
 C.mood('vil',0,'angry');C.cores([[0,0xff5a2a]]);
 // R6: real exchanges, every contact on a beat of the fight score (sc.on); a Keeper only breaks after it has been beaten
 C.beam('kp1',4.2,6.4,{len:70,sweep:.25});C.beam('kp3',5.6,7.8,{len:70,sweep:.2});   // lantern sweeps while the family walks in
-C.dash('bri',9.1,96);let t=sc.on(10,'tackle');C.strike(t,'bri','tackle',{to:'kp1',g:3,launch:true});   // shoulder-first into Keeper 1
+C.go('kp2',9.4,170);let t=sc.on(10,'tackle');C.strike(t,'bri','tackle',{to:'kp1',g:3,launch:true});   // shoulder-first into Keeper 1
 t=sc.on(10.85,'punch');C.strike(t,'kp2','punch',{to:'bri',res:'block'});C.mood('bri',t,'angry');   // Keeper 2 swings back, forearms up
 t=sc.on(11.3,'cross',1.2);C.strike(t,'bri','cross',{to:'kp2',g:2,spd:1.2});   // hook
 t=sc.on(11.75,'uppercut');C.strike(t,'bri','uppercut',{to:'kp2',g:3,launch:true});   // uppercut lifts it off its feet

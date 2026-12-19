@@ -6,9 +6,10 @@ C.add('pip',22,1,'scared',{show:39});C.prop('fruitcart',30);
 C.mood('ins',0,'neutral');C.mood('vil',0,'neutral');C.move('ins',2.6,'tiphat');   // the badge
 C.mood('ins',10,'angry');C.mood('vil',13.4,'happy');C.mood('ins',16,'angry');
 C.cores([[0,0xff5a2a]]);C.guard('vil',19);C.guard('ins',20);  // F1 stare-down, the red core lights
-C.dash('ins',21.5,136);C.move('ins',22,'punch');C.move('vil',22,'dodge');
+C.dash('ins',20.6,136);   // R6 round one, on the beat: jab slipped, low kick checked, cross caught, knee while he holds him
+C.strike(sc.on(21.3,'punch'),'ins','punch',{res:'dodge'});C.strike(sc.on(21.75,'kick'),'ins','kick',{res:'block'});
 const tcat=C.strike(22.55,'ins','cross',{res:'catch'});   // the follow-up cross: Krell catches the fist and holds him there...
-C.breath(23.6,'vil',{g:3});   // ...and the fire cone catches him point-blank                                  // the fire cone catches him mid-step
+C.strike(sc.on(23.2,'knee'),'vil','knee',{g:2});C.breath(23.6,'vil',{g:3});   // ...and the fire cone catches him point-blank                                  // the fire cone catches him mid-step
 C.blast(25,'vil',{g:3,launch:true});                         // launched across the cobbles
 C.mood('ins',25.5,'sad');C.turn('vil',30);C.mood('vil',31,'neutral');
 C.mood('pip',40,'scared');C.mood('pip',44,'sad');

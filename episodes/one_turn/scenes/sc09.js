@@ -12,6 +12,8 @@ C.breath(T(5.4),'vil',{res:'adapt'});C.go('ins',T(6.4),130);  // fire parts arou
 hit(12,'punch',{res:'block'});hit(12.4,'cross',{res:'block'});hit(13,'punch',{g:2});hit(13.6,'haymaker',{g:3});   // HERO: the helm turns
 C.mood('vil',T(14),'surprised');C.go('vil',T(16),190);C.mood('vil',T(17.5),'angry');C.guard('vil',T(18.5));   // he steps back, first time
 C.X.ins=146.8;   // where the flurry left him (track), so the frost rows do not snap
+// R6: Krell answers at once - a cross Fine slips, and Fine's body kick lands in the opening (on the beat)
+C.go('vil',T(18.6),178);C.strike(sc.on(19.4,'cross'),'vil','cross',{res:'weave'});C.strike(sc.on(19.85,'kick'),'ins','kick',{g:2});C.go('vil',T(20.6),190);C.guard('vil',T(21.2));
 C.breath(T(22.6),'vil',{ice:true,g:2});C.mood('ins',T(23.4),'angry');   // frost locks his legs
 C.click('ins',T(27.7));C.guard('ins',T(29));
 // exchange after the frost: Krell comes to him now - Fine weaves under the cross, parries the haymaker and answers into the opening
@@ -19,6 +21,9 @@ C.X.ins=136;C.go('vil',T(29.6),176);C.guard('vil',T(30.6));
 C.strike(+(T(31.2)-L.lead('cross')).toFixed(3),'vil','cross',{res:'weave'});C.strike(+(T(32.4)-L.lead('haymaker')).toFixed(3),'vil','haymaker',{res:'parry'});
 hit(33.1,'punch',{g:1});C.X.ins=112;C.go('vil',T(34.2),190);C.guard('vil',T(35.2));
 C.dash('ins',T(36.4),150);C.clash(T(38),'punch');C.go('ins',T(39),128);C.go('vil',T(39),196);   // fist vs gauntlet, both slide apart
+// R6: Krell presses: spinning kick over Fine's head, Fine's uppercut, Krell's elbow back - then they part for the lightning
+C.go('vil',T(39.6),164);C.strike(sc.on(41.2,'spinkick'),'vil','spinkick',{res:'duck'});C.strike(sc.on(41.9,'uppercut'),'ins','uppercut',{g:2});
+C.strike(sc.on(42.6,'elbow'),'vil','elbow',{g:2});C.go('vil',T(43.6),196);C.go('ins',T(43.8),128);C.guard('ins',T(44.8));C.guard('vil',T(44.6));
 C.bolt('vil','ins',T(45.95),.6);C.move('ins',T(46.4),'crouch',.25);C.mood('ins',T(46.2),'sad');   // lightning drops him to one knee
 C.mood('min',T(50),'sad');C.mood('min',T(58),'neutral');
 C.mood('ins',T(62),'angry');C.click('ins',T(63.7));C.guard('ins',T(65));   // CLICK; he stands
