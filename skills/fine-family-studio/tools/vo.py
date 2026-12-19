@@ -46,9 +46,13 @@ BIBLE['krl'] = BIBLE['vil']
 ENGINE = os.environ.get('FF_VO_ENGINE', 'cbx')
 CBX_PY = os.environ.get('CBX_PY', '/opt/cbx/bin/python')
 # Chatterbox: emotion -> exaggeration (expressiveness), cfg weight (lower = slower, steadier pacing when exaggeration is high)
-CBX = {'neutral':(.5,.5), 'happy':(.6,.5), 'excited':(.75,.35), 'sad':(.6,.4), 'crying':(.85,.3), 'angry':(.8,.35), 'cold':(.35,.5),
-       'scared':(.75,.35), 'surprised':(.7,.4), 'tender':(.5,.4), 'determined':(.6,.45), 'quiet':(.4,.4), 'shout':(.9,.3),
-       'amused':(.55,.45), 'tired':(.45,.4)}
+CBX = {'neutral':(.5,.5), 'happy':(.6,.5), 'excited':(1.0,.3), 'sad':(.6,.4), 'crying':(1.1,.25), 'angry':(1.05,.3), 'cold':(.35,.5),
+       'scared':(1.05,.3), 'surprised':(.95,.35), 'tender':(.5,.4), 'determined':(.6,.45), 'quiet':(.4,.4), 'shout':(1.2,.25),
+       'amused':(.55,.45), 'tired':(.45,.4)}   # intense emotions pushed harder (director: "just the intense ones")
+# Chatterbox performance layer per emotion: (semitones, tremble Hz, tremble depth, tempo, extra ffmpeg filter)
+CBXFX = {'excited':(.6,0,0,1.04,'treble=g=2'), 'crying':(-.3,5.5,.05,.94,''),
+         'angry':(-.4,0,0,1.0,'acompressor=threshold=-22dB:ratio=4:attack=3:release=60,treble=g=3'), 'scared':(.7,7,.04,1.05,''),
+         'surprised':(.5,0,0,1.0,''), 'shout':(.3,0,0,1.0,'acompressor=threshold=-22dB:ratio=4:attack=3:release=60,treble=g=3')}
 REFTXT = "Well, it's been a long day. I walked down to the square, the rain had stopped, and the whole town was quiet. Hmm. Funny how that happens."
 _W = None
 def cbx(text, ref, ex, cfg, seed):
@@ -139,13 +143,19 @@ def say(who, emo, text, out, engine=None, take=0):  # take: another performance 
     if st: f.append(f'rubberband=pitch={2 ** (st / 12):.4f}')
     if b['fx']: f.append(b['fx'])
     if trem and engine == 'kokoro': f.append(f'vibrato=f=6.5:d={trem}')
+    if engine == 'cbx' and emo in CBXFX:   # the take's own emotion, pushed further: pitch, tremble (fear, tears), pace, edge
+        cst, vf, vd, tp, xf = CBXFX[emo]
+        if cst: f.append(f'rubberband=pitch={2 ** (cst / 12):.4f}')
+        if vd: f.append(f'vibrato=f={vf}:d={vd}')
+        if tp != 1: f.append(f'atempo={tp}')
+        if xf: f.append(xf)
     f += [f'volume={gain + 6}dB', 'alimiter=limit=0.7:level=0:attack=2:release=40', 'atrim=start=0.05', 'asetpts=N/SR/TB', 'afade=t=in:d=0.01', 'areverse,afade=t=in:d=0.04,areverse']
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', raw, '-af', ','.join(f), '-ac', '1', '-ar', '48000', out], check=True)
     os.remove(raw)
     return sf.info(out).duration
 def cached(who, emo, text, take=0):
     os.makedirs(CACHE, exist_ok=True)
-    key = hashlib.sha1(json.dumps([who, emo, text, BIBLE[who], EMO.get(emo), 2] + ([ENGINE, CBX.get(emo), 'chk2'] if ENGINE != 'kokoro' else []) + ([take] if take else []), sort_keys=True).encode()).hexdigest()[:16]
+    key = hashlib.sha1(json.dumps([who, emo, text, BIBLE[who], EMO.get(emo), 2] + ([ENGINE, CBX.get(emo)] + ([CBXFX[emo]] if emo in CBXFX else []) + ['chk2'] if ENGINE != 'kokoro' else []) + ([take] if take else []), sort_keys=True).encode()).hexdigest()[:16]
     fn = os.path.join(CACHE, f'{who}_{key}.wav')
     return (fn, sf.info(fn).duration) if os.path.exists(fn) else (fn, say(who, emo, text, fn, take=take))
 REEL = [('nar','neutral','Every family has a secret... This one fits in a pocket.'),

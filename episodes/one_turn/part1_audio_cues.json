@@ -1,6 +1,9 @@
 {
 "length": 1103,
 "lufs": -13.7,
+"bus_ratio": 1.6,
+"sfx_cap": -23,
+"sfx_duck": -6,
 "fights": [
 [
 344,
@@ -841,7 +844,8 @@
 "snd": "sfx/hit4.wav",
 "desc": "HERO HIT: the hook turns Krell's helm",
 "why": "Flurry",
-"g": -8
+"g": -8,
+"hero": 1
 },
 {
 "shot": "F2",
@@ -1292,7 +1296,8 @@
 "snd": "sfx/hit4.wav",
 "desc": "HERO HIT: pinned to the pillar",
 "why": "The pin",
-"g": -8
+"g": -8,
+"hero": 1
 },
 {
 "shot": "F3",
@@ -1632,7 +1637,8 @@
 "snd": "sfx/p1/glass_smash.mp3",
 "desc": "HERO HIT: the gauntlet shatters",
 "why": "Finisher",
-"g": -5
+"g": -5,
+"hero": 1
 },
 {
 "shot": "F5",

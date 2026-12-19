@@ -4,7 +4,7 @@
 //   S[id]: rows [t,'m',move,x,dir,spd] | [t,'go',x,dir,run] | [t,'dash',x,dir] | [t,'guard',x,dir] | [t,'idle',x,dir]
 //   EV:    [t, hit|block|whiff|clash|fall, grade 1-3, attacker, height, 'launch'?]
 //   SLOW:  [t0, t1, rate] slow-motion ramp in sim time
-const D={ballpass:.9,balltrap:1.9,phonecall:1.0,pickclue:1.6,hug:2.2,tiphat:1.1,punch:.55,cross:.6,uppercut:.7,haymaker:.75,kick:.75,highkick:.85,spinkick:1.0,swing:.8,block:.8,dodge:.9,hurt:.9,fall:1.2,getup:1.3,crouch:1.0,victory:1.5,dive:1.2,roll:.8,tackle:.9,flykick:1.0,sweep:.8,knee:.6,elbow:.55,headbutt:.7,backflip:1.0,slide:1.0,grab:1.2,thrown:1.2,tacklefall:1.4,tackled:1.0,wallkick:1.2,
+const D={parry:.5,weave:.55,catchp:1,caught:1,ballpass:.9,balltrap:1.9,phonecall:1.0,pickclue:1.6,hug:2.2,tiphat:1.1,punch:.55,cross:.6,uppercut:.7,haymaker:.75,kick:.75,highkick:.85,spinkick:1.0,swing:.8,block:.8,dodge:.9,hurt:.9,fall:1.2,getup:1.3,crouch:1.0,victory:1.5,dive:1.2,roll:.8,tackle:.9,flykick:1.0,sweep:.8,knee:.6,elbow:.55,headbutt:.7,backflip:1.0,slide:1.0,grab:1.2,thrown:1.2,tacklefall:1.4,tackled:1.0,wallkick:1.2,
   takeoff:1.0,hover:1.0,flydash:1.0,land:1.0,laser:1.4,blast:1.3,powerup:1.6,teleport:.8,blinkbehind:.8,shield:1.4,groundpound:1.2,
   telekinesis:2.0,firebreath:1.6,icebreath:1.6,clones:1.6,beam:2.4,beamwin:2.4,beamlose:2.4,tklift:2.4,levitated:2.4,strugglewin:3.6,strugglelose:3.6,hotfoot:1.2,extinguish:2.0,slip:1.4,hoseup:1.2,hosespray:3.0,liftcarry:1.4,liftedup:1.4,carrywalk:3.0,carried:3.0,snowthrow:1.8,snowhit:.9,stumble:1.5,click:1.4,snap:1.2,tieshoe:3.6,startle:.9,ladderpick:.8,laddercarry:1.8,ladderraise:.6,ladderup:3.0,ladderlook:1.6,ladderdown:2.4,stretcherlift:1.2,pushwalk:1.6,ongurney:1.2,gurneyroll:8.0,cuffed:.8,cuffwalk:8.0,cuff:1.0,cheer:1.0,clap:.6,micask:1.6,michold:2.0,tvcam:1.0,interview:3.0,wave:1.2,handshake:1.4,highfive:.9,point:1.0,nod:.8,shrug:1.2};
 // where a move leaves the body (px along facing) and whether it ends facing the other way; the next row starts there
@@ -143,6 +143,9 @@ function Choreo(start){
     if(res==='hit'){if(launch)o.move(r,tc,'fall',1);else o.move(r,tc,'hurt',rs);EV.push([tc,'hit',g,a,HT[m]].concat(launch?['launch']:[]));}
     else if(res==='block'){o.move(r,+(tc-.46*D.block/rs).toFixed(3),'block',rs);EV.push([tc,'block',g,a,HT[m]]);}
     else if(res==='dodge'){o.move(r,+(tc-.25*D.dodge).toFixed(3),'dodge',1);EV.push([tc,'whiff',g,a,HT[m]]);}
+    else if(res==='parry'){o.move(r,+(tc-.15).toFixed(3),'parry',1);EV.push([tc,'block',1,a,HT[m],'nokb']);}   // forearm knocks the strike off line: attacker is left open
+    else if(res==='weave'){o.move(r,+(tc-.19).toFixed(3),'weave',1);EV.push([tc,'whiff',g,a,HT[m]]);}   // bob and weave under it
+    else if(res==='catch'){o.move(r,+(tc-.3).toFixed(3),'catchp',1);o.move(a,tc,'caught',1);EV.push([tc,'catch',1,a,HT[m]]);}   // palm meets the fist and holds it ~0.6 s: follow with a throw or a counter
     else if(res==='duck'){o.move(r,+(tc-.25).toFixed(3),'crouch',1.3);EV.push([tc,'whiff',g,a,HT[m]]);}
     return tc;};
   // both throw the same strike and the fists meet
@@ -159,6 +162,15 @@ function Choreo(start){
     o.move(a,t0,'tacklefall',1);o.move(r,tc,'tackled',1);EV.push([tc,'hit',3,a,HT.tacklefall,'nokb']);EV.push([+(tc+.6*D.tackled).toFixed(3),'fall',2,a,0,'slam']);
     o.guard(a,+(t0+D.tacklefall).toFixed(3));const te=+(tc+D.tackled).toFixed(3);return getup?rise(r,+(te+lie).toFixed(3),-16,false):te;};
   // run at a wall behind you (attacker must face AWAY from the receiver, ~12 px from the wall), kick off it, fly back with a kick
+  // knocked flying: dist px in the attacker's facing, an arc air px high over dur s, a 'fall' slam on landing; crash:{y,big} leaves a crater and
+  // debris on the wall at the landing spot (y = height above the street, negative). getup: seconds lying before rising. Returns {tc,land}.
+  o.FLY=[];o.CRASH=[];o.knockFly=(t0,a,m,{dist=80,air=24,dur=.75,spd=1,g=3,crash=null,getup=null}={})=>{const r=other(a),tc=+(t0+HK[m]*D[m]/spd).toFixed(3),dir=DIR[a],x0=X[r],x1=x0+dir*dist,land=+(tc+dur).toFixed(3);
+    o.move(a,t0,m,spd);S[r].push([tc,'m','fall',x0,DIR[r],1]);X[r]=x1;o.FLY.push({who:r,t0:tc,t1:land,x0,x1,air});EV.push([tc,'hit',g,a,HT[m],'nokb']);EV.push([land,'fall',3,a,0,'slam']);
+    if(crash)o.CRASH.push({t:land,x:x1+dir*6,y:crash.y||-22,big:crash.big?1:0});if(getup!=null)rise(r,+(land+getup).toFixed(3),0,false);return {tc,land};};
+  // a building comes down: x centre, w, h px, starting at t (cracks 0.6 s, then sinks in slices over ~2 s, dust cloud, rubble). Pass COLLAPSE:C.COLLAPSE.
+  o.COLLAPSE=[];o.collapse=(t,x,w=40,h=60,c)=>{o.COLLAPSE.push({t,x,w,h,c});return o;};
+  // cooking at a stove: who stirs a pan (hold k 'pan') facing dir from t0 to t1, with a toss every ~4 s and steam. Pass COOK:C.COOK.
+  o.COOK=[];o.cook=(id,t0,t1,dir=-1)=>{o.COOK.push({who:id,t0,t1,dir});(o.HOLDS=o.HOLDS||[]).push({who:id,k:'pan',t0,t1});return o;};
   o.wallKick=(t0,a,opts={})=>{DIR[a]*=-1;return o.strike(t0,a,'wallkick',opts);};
   // ---- abilities (ranged: no contact solving; the page draws beams/shots and stops them at the foe or their shield) ----
   // res: 'hit' (hurt, or fall with launch) | 'shield' (receiver raises an energy shield in time: a block)

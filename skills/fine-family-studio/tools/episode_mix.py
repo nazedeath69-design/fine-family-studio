@@ -77,6 +77,10 @@ def render(cfg):
         if fi: a[:min(fi, n)] *= np.linspace(0, 1, min(fi, n), dtype=np.float32)
         if fo: a[-min(fo, n):] *= np.linspace(1, 0, min(fo, n), dtype=np.float32)
         a *= 10 ** (c.get('g', 0) / 20)
+        if BUS[c['layer']] == 'sfx' and len(a) and cfg.get('sfx_cap') is not None:  # effects stay under the voices: loudest 400 ms RMS capped (hero hits 'hero':1 get 1 dB more)
+            w = min(len(a), int(.4 * SR)); cs = np.cumsum(np.r_[0, a.astype(np.float64) ** 2]); top = 10 * np.log10(((cs[w:] - cs[:-w]) / w).max() + 1e-12)
+            cap = cfg['sfx_cap'] + (1 if c.get('hero') else 0)
+            if top > cap: a *= 10 ** ((cap - top) / 20)
         s = int(c['t'] * SR); e = min(N, s + n)
         if e > s: buses[BUS[c['layer']]][s:e] += a[:e - s]
         if c['layer'] == 'DLG': c['_end'] = c['t'] + n / SR
@@ -111,6 +115,7 @@ def post(cfg, buses):
         mus[int(a * 1000):int(b * 1000)] = np.minimum(mus[int(a * 1000):int(b * 1000)], db)
     g = ramp_db(duck)[:N]; gm = ramp_db(mus)[:N]
     buses['ambience'][:len(g)] *= g; buses['music'][:len(gm)] *= gm
+    if cfg.get('sfx_duck'): buses['sfx'][:len(g)] *= ramp_db(np.maximum(duck, cfg['sfx_duck']))[:N]   # effects dip too while someone speaks (shallower than the beds)
     for a, b, hz in cfg.get('lowpass', []):  # memory / muffled regions on the music bus: [[t0, t1, Hz]], 0.1 s crossfades
         s0, s1 = int(a * SR), min(N, int(b * SR)); seg = buses['music'][s0:s1]
         raw = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'lowpass=f={hz},lowpass=f={hz}', '-f', 'f32le', '-'],
@@ -127,11 +132,11 @@ def lufs(x):
     return float(I.split()[1])
 
 
-def master(mix, target):
+def master(mix, target, ratio=3):
     """gain to the target loudness, then ffmpeg's limiter with a -2 dB ceiling (leaves room for AAC/true-peak overshoot)"""
     # bus compressor first (3:1 above -28 dBFS, 30 ms / 400 ms): narrows the range between quiet rooms and storms
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af',
-                          'acompressor=threshold=0.04:ratio=3:attack=30:release=400:knee=4', '-f', 'f32le', '-'],
+                          f'acompressor=threshold=0.04:ratio={ratio}:attack=30:release=400:knee=4', '-f', 'f32le', '-'],
                          input=mix.astype(np.float32).tobytes(), capture_output=True, check=True).stdout
     mix = np.frombuffer(raw, np.float32)
     y = mix * 10 ** ((target - lufs(mix)) / 20)
@@ -161,7 +166,7 @@ def sheet(cfg, path):
 if __name__ == '__main__':
     cfg = json.load(open(sys.argv[1])); out = sys.argv[2]; BASE = os.path.dirname(os.path.abspath(sys.argv[1]))
     buses = render(cfg); mix = sum(buses.values())
-    y = master(mix, cfg.get('lufs', -14))
+    y = master(mix, cfg.get('lufs', -14), cfg.get('bus_ratio', 3))   # bus_ratio: lower = wider loudness range
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', out], input=y.tobytes(), check=True)
     if '--sheet' in sys.argv: sheet(cfg, sys.argv[sys.argv.index('--sheet') + 1])
     if '--stems' in sys.argv:

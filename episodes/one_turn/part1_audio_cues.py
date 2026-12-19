@@ -246,5 +246,7 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 for c in C:  # ambience sits under music: -4 dB trim, and no bed hotter than -8 dB
     if c['layer'] == 'AMB': c['g'] = min(c['g'] - 4, -8)
     if c['layer'] in ('SFX', 'MEME', 'ANIME'): c['g'] -= 5   # one-shots: keep the peak-to-loudness ratio inside 12 dB
-json.dump({'length': 18 * 60 + 23, 'lufs': -13.7, 'fights': [[344, 364], [414, 524], [764, 812], [904, 954], [970, 994]], 'dips': [[72, 80, -10], [1062, 1066, -12]], 'lowpass': [[386, 391.5, 2500]], 'sheet_head': head, 'cues': C}, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'part1_audio_cues.json'), 'w'), indent=0)
+for c in C:
+    if 'HERO' in c.get('desc', ''): c['hero'] = 1   # hero hits may sit 1 dB closer to the voices
+json.dump({'length': 18 * 60 + 23, 'lufs': -13.7, 'bus_ratio': 1.6, 'sfx_cap': -23, 'sfx_duck': -6, 'fights': [[344, 364], [414, 524], [764, 812], [904, 954], [970, 994]], 'dips': [[72, 80, -10], [1062, 1066, -12]], 'lowpass': [[386, 391.5, 2500]], 'sheet_head': head, 'cues': C}, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'part1_audio_cues.json'), 'w'), indent=0)
 print(len(C), 'cues;', sum(c['layer'] == 'MEME' for c in C), 'meme;', sum(c['layer'] == 'ANIME' for c in C), 'anime')

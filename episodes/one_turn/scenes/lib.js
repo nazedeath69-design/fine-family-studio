@@ -18,20 +18,26 @@ function scene(n,opts){
   const T0=W[0]+(opts.win?opts.win[0]:0),T1=opts.win?W[0]+opts.win[1]:W[1],DUR=+(T1-T0).toFixed(2);if(T1>W[1]||T0>=T1)throw new Error('bad win');
   const C=Choreo(opts);
   const lines=JSON.parse(fs.readFileSync(path.join(EP,'part1_audio_cues.json'))).cues.filter(c=>c.layer==='DLG'&&c.t>=T0&&c.t<T1&&!c.mute)
-    .map(c=>{const who=c.desc.split(':')[0];return {t:+(c.t-T0).toFixed(2),who,id:ID[who],text:c.desc.slice(who.length+2),d:+dur(path.join(EP,c.snd)).toFixed(2)};});
+    .map(c=>{const who=c.desc.split(':')[0];return {t:+(c.t-T0).toFixed(2),who,id:ID[who],snd:c.snd,text:c.desc.slice(who.length+2),d:+dur(path.join(EP,c.snd)).toFixed(2)};});
   // hit-stops freeze frames, so timeline time t plays at output time t+F(t)/30; at(o) gives the timeline time that plays at output o
-  const F=t=>C.EV.reduce((a,e)=>a+(e[0]<t?FZ(e):0),0),at=o=>{let t=o;for(let i=0;i<8;i++)t=o-F(t)/30;return +t.toFixed(3);};
-  const talk=(skip=[])=>{lines.forEach(q=>{if(q.id&&!skip.includes(q.who))C.EV.push([at(q.t+.08),'talk',1,q.id,0,+Math.max(.3,q.d-.15).toFixed(2)]);});return lines;};   // call last: after every hit is placed
-  return {n,C,T0,DUR,lines,talk,at,F,start:{ins:opts.x.ins,vil:opts.x.vil}};}
+  const F=t=>C.EV.reduce((a,e)=>a+(e[0]<t?FZ(e):0),0),X=t=>{const w=sc.slow;return w?Math.min(Math.max(t-w[0],0),w[1]-w[0])*(1/w[2]-1):0;},
+    outT=t=>t+F(t)/30+X(t),at=o=>{let lo=0,hi=o;for(let i=0;i<50;i++){const m=(lo+hi)/2;if(outT(m)<o)lo=m;else hi=m;}return +lo.toFixed(3);};   // sc.slow=[t0,t1,rate] (slow motion) also counts; bisection: output time only grows
+  // mouth shapes from the real voice take (Rhubarb Lip Sync, ../lipsync/line_NN.json: A-H, X); times go through at() like every event
+  const lips=[];const talk=(skip=[])=>{lines.forEach(q=>{if(!q.id||skip.includes(q.who))return;C.EV.push([at(q.t+.08),'talk',1,q.id,0,+Math.max(.3,q.d-.15).toFixed(2)]);
+    const lp=path.join(EP,'lipsync',path.basename(q.snd).replace(/\.\w+$/,'.json'));
+    if(fs.existsSync(lp))lips.push({who:q.id,cues:JSON.parse(fs.readFileSync(lp)).mouthCues.map(m=>[at(q.t+m.start),m.value]).concat([[at(q.t+q.d),'X']])});
+    else console.error('lipsync: missing',lp);});return lines;};   // call last: after every hit is placed
+  const sc={n,C,T0,DUR,lines,lips,talk,at,F,X,slow:null,start:{ins:opts.x.ins,vil:opts.x.vil}};return sc;}
 function out(sc,extra={}){
   const C=sc.C;Object.keys(C.S).forEach(id=>{if(!C.S[id].some(r=>r[0]<=0))C.S[id].push([0,'idle',sc.start[id]??C.X[id],id==='vil'?-1:1]);});   // no row at t=0 -> the character drifts
   Object.keys(C.S).forEach(id=>C.S[id].sort((a,b)=>a[0]-b[0]));C.EV.sort((a,b)=>a[0]-b[0]);
   const MOODS=['angry','confused','embarrassed','excited','happy','love','neutral','sad','scared','sick','sleepy','surprised'];   // the page's moods; anything else silently falls back
   for(const id in C.MOOD)C.MOOD[id].forEach(r=>{if(!MOODS.includes(r[1]))throw new Error(`scene ${sc.n}: unknown mood ${r[1]} for ${id} at ${r[0]}`);});
-  const TL=sc.DUR-sc.F(1e9)/30;   // the timeline is shorter than the scene by the frozen frames
+  const TL=sc.DUR-sc.F(1e9)/30-sc.X(1e9);   // the timeline is shorter than the scene by the frozen frames
   const late=[].concat(...Object.values(C.S).map(L=>L.filter(r=>r[0]>TL)),C.EV.filter(e=>e[0]>TL));if(late.length)throw new Error(`scene ${sc.n}: rows after the timeline end (${TL.toFixed(2)} s): `+JSON.stringify(late.slice(0,3)));
   const o={NOUMB:1,TITLE:'',SUB:'',WINNER:'',NOFADE:1,VILSPEC:'krl',WATCH:1,SLOW:null,CAM:[[0,'wide']],MUSIC:[],AMBI:null,FRAMES:Math.round(sc.DUR*30)};
   for(const k of Object.keys(C)){const v=C[k];if(/^[A-Z]+$/.test(k)&&typeof v!=='function'&&!['X','DIR'].includes(k)&&v!=null&&!(Array.isArray(v)&&!v.length)&&!(typeof v==='object'&&!Array.isArray(v)&&!Object.keys(v).length))o[k]=v;}   // only what the scene uses: empty defaults upset fight_cap
+  if(sc.slow)o.SLOW=sc.slow;if(sc.lips.length)o.LIPS=sc.lips;
   return Object.assign(o,{EV:C.EV,S:C.S,MOOD:C.MOOD,start:sc.start},extra);}   // EV, S, MOOD are always read
 const FREEZE={1:3,2:5,3:9},FZ=e=>e[1]==='hit'?FREEZE[e[2]]:e[1]==='block'?2:e[1]==='clash'?4:e[1]==='fall'&&e[5]==='slam'?5:e[1]==='beamclash'?4:0;   // as fight_cap.js
 const lead=(m,spd=1)=>Choreo({x:{ins:0,vil:50}}).strike(0,'ins',m,{spd});   // seconds from a strike's start to its contact
