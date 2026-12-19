@@ -53,169 +53,169 @@ Before weather.
 Come on, partner. We'll be late.
 
 14
-00:01:50,075 --> 00:01:52,818
+00:01:50,067 --> 00:01:52,810
 Sorry. Sorry.
 
 15
-00:02:01,775 --> 00:02:10,525
+00:02:01,767 --> 00:02:10,517
 Power cut on Bell Street at 6:04. Bakery ovens died. And
 this. It's pointing at the clock tower. All of them are.
 
 16
-00:02:10,575 --> 00:02:13,300
+00:02:10,567 --> 00:02:13,292
 A case! A real case!
 
 17
-00:02:13,585 --> 00:02:16,795
+00:02:13,577 --> 00:02:16,787
 A school day. A real school day.
 
 18
-00:02:16,845 --> 00:02:21,274
+00:02:16,837 --> 00:02:21,266
 You always say the job is to help people.
 
 19
-00:02:22,305 --> 00:02:28,555
+00:02:22,300 --> 00:02:28,550
 The job is to come home. Every day. That's
 the whole job.
 
 20
-00:02:28,605 --> 00:02:30,543
+00:02:28,600 --> 00:02:30,538
 See you after school, partner.
 
 21
-00:02:40,205 --> 00:02:45,898
+00:02:40,200 --> 00:02:45,893
 The clock stopped at twelve. Then the
 pigeons flew. Backwards.
 
 22
-00:02:46,215 --> 00:02:49,555
+00:02:46,210 --> 00:02:49,550
 Backwards how?
 
 23
-00:02:49,605 --> 00:02:52,803
+00:02:49,600 --> 00:02:52,798
 ...Wrong.
 
 24
-00:03:07,435 --> 00:03:12,109
+00:03:07,433 --> 00:03:12,107
 Citizens. Do not be afraid. I have come to
 save you.
 
 25
-00:03:19,935 --> 00:03:24,168
+00:03:19,933 --> 00:03:24,166
 Sir, any gathering over twelve people
 needs a perm—
 
 26
-00:03:26,435 --> 00:03:29,488
+00:03:26,433 --> 00:03:29,486
 ...I'll come back to that.
 
 27
-00:03:36,935 --> 00:03:39,722
+00:03:36,933 --> 00:03:39,720
 Interesting. An anomaly.
 
 28
-00:03:45,935 --> 00:03:52,287
+00:03:45,933 --> 00:03:52,285
 Everybody out! Out! Sorry! Sorry! ...Not
 sorry.
 
 29
-00:03:54,935 --> 00:03:59,102
+00:03:54,933 --> 00:03:59,100
 Forty-one, forty-two. Brick, eight more!
 
 30
-00:04:03,935 --> 00:04:08,411
+00:04:03,933 --> 00:04:08,409
 I can do... eight more...
 
 31
-00:04:30,245 --> 00:04:35,063
+00:04:30,233 --> 00:04:35,051
 Sovereign whoever-you-are. You're under
 arrest.
 
 32
-00:04:35,245 --> 00:04:36,620
+00:04:35,233 --> 00:04:36,608
 On what charge?
 
 33
-00:04:37,445 --> 00:04:40,224
+00:04:37,433 --> 00:04:40,212
 Unlicensed... universe entry.
 
 34
-00:04:40,845 --> 00:04:42,737
+00:04:40,833 --> 00:04:42,725
 You have a law for that?
 
 35
-00:04:43,445 --> 00:04:44,840
+00:04:43,433 --> 00:04:44,828
 I'm writing it now.
 
 36
-00:05:02,139 --> 00:05:05,933
+00:05:02,133 --> 00:05:05,927
 Rest, Inspector. I'll fix your world for
 you.
 
 37
-00:05:15,426 --> 00:05:18,102
+00:05:15,433 --> 00:05:18,109
 Only when there's no other way.
 
 38
-00:05:28,626 --> 00:05:32,723
+00:05:28,633 --> 00:05:32,730
 ...Since when can he do that?
 
 39
-00:05:40,826 --> 00:05:42,663
+00:05:40,833 --> 00:05:42,670
 You should have stayed down.
 
 40
-00:06:26,464 --> 00:06:33,377
+00:06:26,467 --> 00:06:33,380
 He has to get hit first. Every time. He
 has to get hurt first.
 
 41
-00:07:09,993 --> 00:07:17,483
+00:07:10,000 --> 00:07:17,490
 Adaptive response. Triggered by injury.
 You adapt to what wounds you.
 
 42
-00:07:18,493 --> 00:07:21,373
+00:07:18,500 --> 00:07:21,380
 Then I will wound what you love.
 
 43
-00:07:24,003 --> 00:07:31,294
+00:07:24,000 --> 00:07:31,291
 Stop! Stop! The town hall is yours.
 Just... stop.
 
 44
-00:07:31,503 --> 00:07:39,651
+00:07:31,500 --> 00:07:39,648
 Wise. Bring me the watch by midnight,
 Inspector. Or I take your town one street at a
 time.
 
 45
-00:07:50,603 --> 00:07:51,651
+00:07:50,600 --> 00:07:51,648
 How long?
 
 46
-00:07:52,603 --> 00:07:55,636
+00:07:52,600 --> 00:07:55,633
 Since I was Pip's age.
 
 47
-00:07:57,603 --> 00:08:01,474
+00:07:57,600 --> 00:08:01,471
 Twenty-five years. Our whole marriage.
 
 48
-00:08:02,103 --> 00:08:05,426
+00:08:02,100 --> 00:08:05,423
 Telling you made you a target.
 
 49
-00:08:07,603 --> 00:08:12,092
+00:08:07,600 --> 00:08:12,089
 We were already a target. We're your
 family. That's what a target is.
 
 50
-00:08:29,723 --> 00:08:32,519
+00:08:29,733 --> 00:08:32,529
 Nobody plans on an empty stomach.
 
 51
-00:08:37,553 --> 00:08:40,801
+00:08:37,567 --> 00:08:40,815
 Sorry. It's very good soup.
 
 52
@@ -263,106 +263,106 @@ You came alone. You people always do.
 Then let's finish this.
 
 62
-00:10:21,132 --> 00:10:22,979
+00:10:21,133 --> 00:10:22,980
 It's over.
 
 63
-00:10:24,632 --> 00:10:26,596
+00:10:24,633 --> 00:10:26,597
 Look behind you.
 
 64
-00:10:55,956 --> 00:11:00,480
+00:10:55,967 --> 00:11:00,491
 Pip. Pip. Look at me.
 
 65
-00:11:01,456 --> 00:11:05,583
+00:11:01,467 --> 00:11:05,594
 Sorry. I wanted to help.
 
 66
-00:11:14,956 --> 00:11:17,305
+00:11:14,967 --> 00:11:17,316
 Midnight, Inspector. You know where.
 
 67
-00:11:26,356 --> 00:11:30,753
+00:11:26,367 --> 00:11:30,764
 I can't do this alone.
 
 68
-00:11:31,756 --> 00:11:33,139
+00:11:31,767 --> 00:11:33,150
 You never had to.
 
 69
-00:11:38,056 --> 00:11:39,162
+00:11:38,067 --> 00:11:39,173
 Then don't.
 
 70
-00:11:47,556 --> 00:11:51,774
+00:11:47,567 --> 00:11:51,785
 Two seconds. Brick, make him need them.
 
 71
-00:11:52,056 --> 00:11:53,506
+00:11:52,067 --> 00:11:53,517
 Sorry in advance.
 
 72
-00:11:53,556 --> 00:11:55,944
+00:11:53,567 --> 00:11:55,955
 Keepers. Bring me the watch.
 
 73
-00:11:57,556 --> 00:12:02,279
+00:11:57,567 --> 00:12:02,290
 Sorry! Sorry! ...Not sorry.
 
 74
-00:12:09,156 --> 00:12:10,231
+00:12:09,167 --> 00:12:10,242
 Mind the step.
 
 75
-00:12:31,360 --> 00:12:34,764
+00:12:31,367 --> 00:12:34,771
 One turn is all I need.
 
 76
-00:12:52,290 --> 00:12:55,364
+00:12:52,300 --> 00:12:55,374
 Dad! The white light! He's switching!
 
 77
-00:13:14,790 --> 00:13:25,167
+00:13:14,800 --> 00:13:25,177
 Thirty days. My world has thirty days. I
 conquered it to keep it alive. It wasn't
 enough.
 
 78
-00:13:28,090 --> 00:13:30,993
+00:13:28,100 --> 00:13:31,003
 Then stop fighting us. Let us help.
 
 79
-00:13:31,990 --> 00:13:37,329
+00:13:32,000 --> 00:13:37,339
 Help? You couldn't even protect one boy
 without falling into a fountain.
 
 80
-00:13:38,190 --> 00:13:40,990
+00:13:38,200 --> 00:13:40,000
 This was never about your town, Inspector.
 
 81
-00:13:45,290 --> 00:13:51,102
+00:13:45,300 --> 00:13:51,112
 Can someone get me down? It's been twelve
 hours.
 
 82
-00:13:53,790 --> 00:13:54,832
+00:13:53,800 --> 00:13:54,842
 Sorry.
 
 83
-00:13:57,990 --> 00:13:59,995
+00:13:58,000 --> 00:14:00,005
 So... partners?
 
 84
-00:14:01,290 --> 00:14:03,340
+00:14:01,300 --> 00:14:03,350
 Partners.
 
 85
-00:14:28,590 --> 00:14:31,416
+00:14:28,600 --> 00:14:31,426
 How many people are in his world?
 
 86
-00:14:33,090 --> 00:14:35,860
+00:14:33,100 --> 00:14:35,870
 All of them.
 
