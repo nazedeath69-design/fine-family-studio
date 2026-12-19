@@ -76,6 +76,8 @@ q('6.1', '4:36', 'SFX', P('keeper_march'), 'Keepers\' heavy mechanical march', '
 q('6.1', '4:40', 'SFX', P('gate_creak'), 'Iron gate strains under Brick', 'Brick holding the gate', g=-8)
 q('6.1', '4:52', 'SFX', P('metal_clang2'), 'Keeper hits the gate bars', 'Brick takes it', g=-6)
 q('6.1', '4:53.4', 'SFX', P('metal_clang'), 'Second blow on the gate', 'Brick holds', g=-7)
+q('6.1', '4:54.6', 'SFX', X('hit2.wav'), 'Brick punches back through the bars', 'He answers', g=-9)
+q('6.1', '4:54.61', 'SFX', P('metal_clang'), 'Brass rings under the blow', 'Keepers are metal', g=-13)
 q('6.2', '5:10', 'SFX', X('k_shutter.wav'), 'Mina\'s camera shutter', 'Clue plant: she records the tell', g=-8)
 q('6.2', '5:12', 'SFX', X('pw_charge.wav'), 'Gauntlet swap whine (2 s white tell)', 'The tell must be audible too', d=2, g=-12, fo=.3)
 

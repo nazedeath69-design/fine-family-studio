@@ -95,6 +95,8 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 6 | 4:46.0 | one-shot | DLG | Dot: Forty-one, forty-two. Brick, eight more! (`line_27.flac`) | +0 dB | line 27 (determined) |
 | 6.1 | 4:52.0 | one-shot | SFX | Keeper hits the gate bars (`metal_clang2.mp3`) | -11 dB | Brick takes it |
 | 6.1 | 4:53.4 | one-shot | SFX | Second blow on the gate (`metal_clang.mp3`) | -12 dB | Brick holds |
+| 6.1 | 4:54.6 | one-shot | SFX | Brick punches back through the bars (`hit2.wav`) | -14 dB | He answers |
+| 6.1 | 4:54.6 | one-shot | SFX | Brass rings under the blow (`metal_clang.mp3`) | -18 dB | Keepers are metal |
 | 6 | 4:55.0 | one-shot | DLG | Brick: I can do... eight more... (`line_28.flac`) | +0 dB | line 28 (sad) |
 | 6.2 | 5:10.0 | one-shot | SFX | Mina's camera shutter (`k_shutter.wav`) | -13 dB | Clue plant: she records the tell |
 | 6.2 | 5:12.0 | 2 s | SFX | Gauntlet swap whine (2 s white tell) (`pw_charge.wav`) | -17 dB, fade out 0.3 s | The tell must be audible too |

@@ -580,6 +580,24 @@
 "g": -12
 },
 {
+"shot": "6.1",
+"t": 294.6,
+"layer": "SFX",
+"snd": "sfx/hit2.wav",
+"desc": "Brick punches back through the bars",
+"why": "He answers",
+"g": -14
+},
+{
+"shot": "6.1",
+"t": 294.61,
+"layer": "SFX",
+"snd": "sfx/p1/metal_clang.mp3",
+"desc": "Brass rings under the blow",
+"why": "Keepers are metal",
+"g": -18
+},
+{
 "shot": "6.2",
 "t": 310.0,
 "layer": "SFX",

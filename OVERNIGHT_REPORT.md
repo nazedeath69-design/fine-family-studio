@@ -8,6 +8,6 @@
 - sc17: Brick tackles Keeper 1, blocks Keeper 2 and drops it with a hook and uppercut, takes Keeper 3's laser, grabs a scrap pipe (new prop) and smashes it. Gramps ducks, cracks a Keeper with his cane, sweeps it ("Mind the step") and finishes it on the ground. Lantern sweeps on the walk in. Keepers only break after visible blows.
 - Fine vs Krell: sc07 jab slipped, low kick checked, cross caught, knee, fire; sc09 Krell's cross slipped + body kick, spinning kick ducked, uppercut, elbow back; sc14 flurry of jab, low kick, uppercut, cross, elbow, and Krell's high kick ducked. sc18 unchanged.
 - sc15: slow motion (0.35x) from Fine seeing Pip in the lantern to the blast, push-in on Fine, rain dipped, sounds moved and slowed.
-- sc06: a Keeper pounds the gate twice while Brick braces (reads small; it is lost in the crowd).
+- sc06: Dot steps clear, a two-shot on Brick and the Keeper (16.6-26.8 s); the Keeper pounds the gate bars twice (plain moves, so the contact solver no longer pulls it behind Brick), Brick braces, then punches back through the bars and it staggers off.
 - Light hits: no freeze. Wind 8 dB lower.
 - Checks: every changed scene viewed as stills; jump flags down to 7-8 px quick steps (Fine's dash in sc07 is meant to be fast). Mix -14.9 LUFS, peak -2.2, LRA 6.3; limiter catches 1.9% of samples (fight peaks). Only the finisher at 16:30 sits near the voices (intended). Assemble OK, 1103.00 / 1103.04 s.
