@@ -180,7 +180,7 @@ async function setup(p,ADJ){await p.evaluate(([ADJ,DUR_,CH])=>{window.ADJ=ADJ;wi
    if(f.k==='hit'&&f.g>2&&d<.25){const rr=8+d*150;c.strokeStyle='rgba(255,250,230,'+(1-d/.25)+')';c.lineWidth=3;c.beginPath();c.arc(x,y,rr,0,6.283);c.stroke();}
    if(f.k==='hit'&&f.g>=2&&d<.6){for(let i=0;i<(f.g>2?7:4);i++){const vx=f.dir*(90+i*37%80),vy=-120+i*53%90,px=x+vx*d*2.2,py=y+(vy*d+260*d*d)*2.2;c.fillStyle=i%2?'rgba(200,235,255,'+(1-d/.6)+')':'rgba(255,255,255,'+(1-d/.6)+')';c.fillRect(Math.round(px),Math.round(py),6,6);}}
    if(f.k==='hit'&&d>.02&&d<.45){const rc=ents.find(q=>q.id===f.rid);if(rc){const [fx,fy]=W2O(rc.x-f.dir*6,GY+rc.y);c.fillStyle='rgba(225,215,195,'+(.6*(1-d/.45))+')';for(let i=0;i<4;i++)c.fillRect(Math.round(fx-f.dir*(i*14+d*50)),Math.round(fy-6-i*3-d*25),8,8);}}});
-  if(CAMTY==='face'&&CAMWHO&&fz<0){c.fillStyle='rgba(12,10,28,.62)';c.fillRect(0,0,960,540);SIL(c,CAMWHO,null,1);}
+  if(CAMTY==='face'&&CAMWHO){   /* R8 strobe QC: the face insert's dark stays through the hit freeze (it used to pop bright for the freeze) */c.fillStyle='rgba(12,10,28,.62)';c.fillRect(0,0,960,540);SIL(c,CAMWHO,null,1);}
   // weight: white silhouette on whoever is hit (both on a clash)
   if(fz>=0&&who&&fz<(fg>2?3:2))ents.filter(q=>who==='both'||q.id===who).forEach(q=>SIL(c,q,'#fff',fz===0?.85:.5));
   // impact frame on hero hits, localized (epilepsy-safe, blueprint 5/6): ONE frame of black silhouettes on white with speed lines aimed

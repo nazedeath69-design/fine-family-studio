@@ -94,6 +94,9 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 6.1 | 3:44.9 | 28.7 s | SFX | Keepers' heavy mechanical march (`keeper_march.mp3`) | -17 dB, fade out 2 s, loop | Keepers advancing |
 | 6 | 3:45.9 | one-shot | DLG | Brick: Everybody out! Out! Sorry! Sorry! ...Not sorry. (`line_26.flac`) | +0 dB | line 26 (shout) |
 | 6.1 | 3:48.9 | one-shot | SFX | Iron gate strains under Brick (`gate_creak.mp3`) | -13 dB | Brick holding the gate |
+| 6.1 | 3:48.9 | 30.7 s | AMB | Distant sirens across the ruined city (`siren_distant.mp3`) | -20 dB, fade in 2 s, fade out 3 s | Persistent world state: the city answering |
+| 6.1 | 3:50.7 | one-shot | SFX | Keeper lantern head swings round (`servo.mp3`) | -19 dB | Optic acting: the machine turns |
+| 6.1 | 3:51.7 | one-shot | SFX | Second Keeper turns its lantern (`servo.mp3`) | -21 dB | Squad |
 | 6 | 3:54.9 | one-shot | DLG | Dot: Forty-one, forty-two. Brick, eight more! (`line_27.flac`) | +0 dB | line 27 (determined) |
 | 6.1 | 4:00.9 | one-shot | SFX | Keeper hits the gate bars (`metal_clang2.mp3`) | -11 dB | Brick takes it |
 | 6.1 | 4:02.3 | one-shot | SFX | Second blow on the gate (`metal_clang.mp3`) | -12 dB | Brick holds |
@@ -115,9 +118,7 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 07 | 4:48.8 | one-shot | SFX | Blocked (`hit1.wav`) | -19 dB | Guard takes it |
 | F1 | 4:50.1 | one-shot | SFX | Krell catches the fist (grip) (`bodyhit1.mp3`) | -15 dB | Punch catch |
 | 07 | 4:50.5 | one-shot | SFX | Hit (vil on ins, grade 2) (`hit2.wav`) | -14 dB | Every blow is heard |
-| 07 | 4:50.7 | 0.75 s | SFX | fire charges up (`pw_hum.wav`) | -20 dB, fade in 0.5 s, fade out 0.1 s | Charge before release |
 | 07 | 4:51.5 | one-shot | SFX | Hit (vil on ins, grade 3) (`bodyhit2.mp3`) | -11 dB | Every blow is heard |
-| 07 | 4:52.6 | 0.75 s | SFX | zap charges up (`pw_hum.wav`) | -20 dB, fade in 0.5 s, fade out 0.1 s | Charge before release |
 | F1 | 4:53.2 | 3.0 s | SFX | Fire cone roars (`fire_whoosh.mp3`) | -11 dB, fade out 0.6 s | The hero loses honestly |
 | F1 | 4:53.6 | one-shot | SFX | Heavy hit (hit-stop + bass on resume) (`hit4.wav`) | -9 dB | Every hit felt |
 | 07 | 4:53.9 | one-shot | SFX | Body hits the ground (`body_fall.mp3`) | -13 dB | Weight |
@@ -132,14 +133,12 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 8.3 | 5:19.6 | one-shot | SFX | CLICK (`w_click.wav`) | -7 dB | The power reveal |
 | 8.3 | 5:19.8 | 4.0 s | ANIME | Power-up rising whoosh into the gold ring **[ANIME]** (`anime_riser.mp3`) | -11 dB, fade out 0.5 s; source: Freesound CC BY (original_sound); one line to remove | Homage: the transformation power-up rise (original recording, no voice) |
 | 8.3 | 5:21.6 | 4.0 s | SFX | Fire parts around him (he walks through) (`fire_whoosh.mp3`) | -13 dB, fade in 0.2 s, fade out 1 s | Untouched |
-| 08b | 5:25.9 | 0.75 s | SFX | zap charges up (`pw_hum.wav`) | -20 dB, fade in 0.5 s, fade out 0.1 s | Charge before release |
 | 8 | 5:28.6 | one-shot | DLG | Brick: ...Since when can he do that? (`line_36.flac`) | +0 dB | line 36 (surprised) |
 | 8.4 | 5:34.6 | 4.6 s | MUS | (near-silence under Mina's MCU) (`sad_piano.mp3`) | -22 dB, fade in 0.5 s, fade out 2 s | Trust crack; let the face carry it |
 | F2 | 5:39.2 | one-shot | SFX | The scorched coat thumps down (`cloth.mp3`) | -11 dB | Stare-down in silence |
 | 9 | 5:40.8 | one-shot | DLG | Krell: You should have stayed down. (`line_83.flac`) | +0 dB | line 83 (R7 motivating line) |
 | F2 | 5:41.2 | 81.67 s | MUS | Heroic battle score (`boss_battle.mp3`) | -12 dB, fade in 2 s, fade out 4 s | Round two: he is learning |
 | F2 | 5:41.2 | 81.67 s | AMB | Smoke and wind (`amb_wind.mp3`) | -28 dB, fade in 1 s, fade out 3 s, loop | Continuity |
-| 09 | 5:44.4 | 0.75 s | SFX | fire charges up (`pw_hum.wav`) | -20 dB, fade in 0.5 s, fade out 0.1 s | Charge before release |
 | F2 | 5:45.2 | 2.73 s | SFX | Fire passes around him (`fire_whoosh.mp3`) | -13 dB, fade out 0.6 s | Adapted |
 | F2 | 5:48.7 | one-shot | SFX | Block spark (`pw_shieldhit.wav`) | -11 dB | Flurry |
 | F2 | 5:49.1 | one-shot | SFX | Block spark (`pw_shieldhit.wav`) | -11 dB | Flurry |
@@ -148,7 +147,6 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 09 | 5:56.1 | one-shot | SFX | Swing misses (`whoosh.mp3`) | -21 dB | Near miss |
 | 09 | 5:56.5 | one-shot | SFX | Hit (ins on vil, grade 2) (`bodyhit1.mp3`) | -14 dB | Every blow is heard |
 | F2 | 5:56.7 | 2.0 s | SFX | Swap tell (white, 2 s) to frost (`pw_charge.wav`) | -17 dB | The tell |
-| 09 | 5:59.1 | 0.75 s | SFX | ice charges up (`pw_hum.wav`) | -20 dB, fade in 0.5 s, fade out 0.1 s | Charge before release |
 | F2 | 5:59.7 | one-shot | SFX | Frost locks his legs (`ice_crack.mp3`) | -10 dB | Ice crack |
 | 09 | 5:59.9 | one-shot | SFX | Hit (vil on ins, grade 2) (`hit2.wav`) | -14 dB | Every blow is heard |
 | F2 | 6:03.5 | one-shot | SFX | CLICK, then the ice shatters off (`w_click.wav`) | -8 dB | The rule shown again |
@@ -163,12 +161,10 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 09 | 6:16.5 | one-shot | SFX | Swing misses (`whoosh.mp3`) | -21 dB | Near miss |
 | 09 | 6:17.3 | one-shot | SFX | Hit (ins on vil, grade 2) (`bodyhit1.mp3`) | -14 dB | Every blow is heard |
 | 09 | 6:18.2 | one-shot | SFX | Hit (vil on ins, grade 2) (`hit2.wav`) | -14 dB | Every blow is heard |
-| 09 | 6:20.7 | 0.75 s | SFX | kbolt charges up (`pw_hum.wav`) | -20 dB, fade in 0.5 s, fade out 0.1 s | Charge before release |
 | F2 | 6:21.5 | one-shot | SFX | Lightning drops him to one knee (`electric_zap.mp3`) | -9 dB | Hero hit on Fine |
 | F2 | 6:21.7 | one-shot | SFX | Thunder tail (`thunder_roll.mp3`) | -15 dB | Weight |
 | 9 | 6:26.5 | one-shot | DLG | Mina: He has to get hit first. Every time. He has to get hurt first. (`line_37.flac`) | +0 dB | line 37 (crying) |
 | F2 | 6:37.4 | one-shot | SFX | CLICK; he stands (`w_click.wav`) | -8 dB | Finisher of the round |
-| 09 | 6:39.7 | 0.75 s | SFX | kbolt charges up (`pw_hum.wav`) | -20 dB, fade in 0.5 s, fade out 0.1 s | Charge before release |
 | 09 | 6:43.7 | one-shot | SFX | Blocked (`hit1.wav`) | -19 dB | Guard takes it |
 | 09 | 6:44.7 | one-shot | SFX | Hit (ins on vil, grade 2) (`hit2.wav`) | -14 dB | Every blow is heard |
 | F2 | 6:47.2 | one-shot | SFX | Fine catches Krell's cross (grip) (`bodyhit1.mp3`) | -15 dB | Punch catch |
@@ -186,6 +182,7 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 10.3 | 7:22.0 | 26.0 s | MUS | Krell's theme (second statement) (`krell_theme.mp3`) | -12 dB, fade in 1 s, fade out 3 s | Deadline set |
 | 10 | 7:24.0 | one-shot | DLG | Mayor: Stop! Stop! The town hall is yours. Just... stop. (`line_40.flac`) | +0 dB | line 40 (scared) |
 | 10 | 7:31.5 | one-shot | DLG | Krell: Wise. Bring me the watch by midnight, Inspector. Or I take your town one street at a time. (`line_41.flac`) | +0 dB | line 41 (cold) |
+| 10.1 | 7:34.0 | one-shot | SFX | Keepers step in, servos whir (`servo.mp3`) | -20 dB | Pressure |
 | 10.3 | 7:40.5 | one-shot | SFX | The tower clock restarts: one bell (`tower_bell.mp3`) | -11 dB | Ticking clock to midnight |
 | 10.3 | 7:41.5 | 6.0 s | SFX | Clock ticking again (`clock_tick.mp3`) | -17 dB, fade out 1 s | Deadline |
 | 10.3 | 7:44.0 | 6.6 s | SFX | Keepers march into the hall (`keeper_march.mp3`) | -19 dB, fade out 2 s, loop | Occupation |
@@ -221,15 +218,13 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 14.1 | 9:37.0 | 49.67 s | AMB | Steady rain on the plaza (`amb_rain.mp3`) | -12 dB, fade in 0.4 s, loop | Weather |
 | 14.1 | 9:37.0 | 13.47 s | MUS | Krell's theme (third statement) (`krell_theme.mp3`) | -12 dB, fade in 1 s, fade out 2 s | "You came alone." |
 | 14 | 9:39.4 | one-shot | SFX | Keeper boot jets fire (`pw_whoosh.wav`) | -16 dB | Take-off |
+| 14.1 | 9:41.0 | 24.2 s | AMB | Sirens far off under the rain (`siren_distant.mp3`) | -26 dB, fade in 3 s, fade out 3 s | The city is still hurt |
 | 14 | 9:42.0 | one-shot | DLG | Krell: You came alone. You people always do. (`line_56.flac`) | +0 dB | line 56 (cold) |
 | 14 | 9:44.5 | one-shot | SFX | Body hits the ground (`body_fall.mp3`) | -13 dB | Weight |
 | 14 | 9:47.8 | one-shot | DLG | Fine: Then let's finish this. (`line_85.flac`) | +0 dB | line 85 (R7 motivating line) |
 | F3 | 9:50.5 | 36.2 s | MUS | Battle score, faster section (`boss_battle.mp3`) | -11 dB, fade in 0.5 s, fade out 0.06 s; hard cut on "Look behind you." (13:32) | The fake victory |
-| 14 | 9:52.7 | 0.75 s | SFX | kbolt charges up (`pw_hum.wav`) | -20 dB, fade in 0.5 s, fade out 0.1 s | Charge before release |
 | F3 | 9:53.5 | one-shot | SFX | Lightning passes around him (`electric_zap2.mp3`) | -13 dB | Adapted |
-| 14 | 9:57.1 | 0.75 s | SFX | ice charges up (`pw_hum.wav`) | -20 dB, fade in 0.5 s, fade out 0.1 s | Charge before release |
 | F3 | 9:57.7 | one-shot | SFX | Frost: adapted (`ice_chip.mp3`) | -13 dB | Adapted |
-| 14 | 10:01.6 | 0.75 s | SFX | fire charges up (`pw_hum.wav`) | -20 dB, fade in 0.5 s, fade out 0.1 s | Charge before release |
 | F3 | 10:02.2 | 3.0 s | SFX | Fire hisses off the puddles (`sizzle.mp3`) | -13 dB, fade out 1 s | Fire skipped off wet ground |
 | F3 | 10:06.6 | one-shot | SFX | Flurry up the steps (`pw_shieldhit.wav`) | -11 dB | 5-strike flurry |
 | F3 | 10:07.1 | one-shot | SFX | Flurry up the steps (`pw_shieldhit.wav`) | -11 dB | 5-strike flurry |
@@ -244,11 +239,13 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 14 | 10:21.1 | one-shot | DLG | Fine: It's over. (`line_57.flac`) | +0 dB | line 57 (tired) |
 | 14 | 10:24.6 | one-shot | DLG | Krell: Look behind you. (`line_58.flac`) | +0 dB | line 58 (amused) |
 | 15.1 | 10:26.7 | 53.67 s | AMB | Rain (`amb_rain.mp3`) | -12 dB, loop | Continuity |
+| 15.1 | 10:27.7 | one-shot | SFX | The Keeper's lantern swings to Pip (`servo.mp3`) | -18 dB | Pip is seen |
 | 15.1 | 10:28.7 | 2.0 s | SFX | Keeper lantern beam hum (`krell_hum.mp3`) | -21 dB | Pip is seen |
+| 15.1 | 10:29.1 | 8.2 s | SFX | Heartbeat as Krell turns on Pip (`heartbeat.mp3`) | -12 dB, fade in 0.4 s, fade out 1.5 s | Hostage: time stretches, the world goes quiet |
 | 15.1 | 10:30.7 | 1.2 s | SFX | Pip slips on the wet roof (`steps_stone.mp3`) | -15 dB | The slip |
+| 15 | 10:31.6 | one-shot | DLG | Fine: Pip! No! (`line_87.flac`) | +0 dB | line 87 (R7 motivating line) |
 | 15.1 | 10:32.9 | 3.2 s | SFX | Gravity blast at Pip (slowed: slow motion) (`pw_hum.wav`) | -11 dB | The threat aimed at the child |
 | 15.1 | 10:33.0 | one-shot | SFX | Fine dives in, slowed (`pw_whoosh.wav`) | -15 dB | Slow motion |
-| 15 | 10:33.4 | 0.75 s | SFX | kgrav charges up (`pw_hum.wav`) | -20 dB, fade in 0.5 s, fade out 0.1 s | Charge before release |
 | 15.1 | 10:36.9 | one-shot | SFX | Fine smashed into the fountain (`fountain_splash.mp3`) | -8 dB | He takes it for Pip |
 | 15.1 | 10:37.0 | one-shot | SFX | Fountain cracks (`stone_crumble.mp3`) | -11 dB | Weight |
 | 15.1 | 10:38.0 | one-shot | SFX | Pip falls off the roof (`body_fall.mp3`) | -9 dB | The dark moment |
@@ -282,7 +279,6 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 17 | 11:58.4 | one-shot | SFX | Keeper breaks apart (`smash.wav`) | -12 dB | Scrap |
 | 17 | 11:58.9 | one-shot | SFX | Keeper boot jets fire (`pw_whoosh.wav`) | -16 dB | Take-off |
 | 17 | 11:59.0 | one-shot | SFX | Keeper breaks apart (`smash.wav`) | -12 dB | Scrap |
-| 17 | 11:59.5 | 0.75 s | SFX | zap charges up (`pw_hum.wav`) | -20 dB, fade in 0.5 s, fade out 0.1 s | Charge before release |
 | 17 | 12:00.2 | one-shot | SFX | Hit (kp3 on bri, grade 1) (`hit2.wav`) | -18 dB | Every blow is heard |
 | 17 | 12:01.6 | one-shot | SFX | Body hits the ground (`body_fall.mp3`) | -13 dB | Weight |
 | 17 | 12:01.8 | one-shot | SFX | Hit (bri on kp3, grade 3) (`bodyhit2.mp3`) | -11 dB | Every blow is heard |

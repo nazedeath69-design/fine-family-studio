@@ -1393,6 +1393,67 @@
 "fo": 1.5
 },
 {
+"shot": "6.1",
+"t": 280.0,
+"layer": "AMB",
+"snd": "sfx/p1/siren_distant.mp3",
+"desc": "Distant sirens across the ruined city",
+"why": "Persistent world state: the city answering",
+"g": -20,
+"d": 32,
+"fi": 2,
+"fo": 3
+},
+{
+"shot": "14.1",
+"t": 753.0,
+"layer": "AMB",
+"snd": "sfx/p1/siren_distant.mp3",
+"desc": "Sirens far off under the rain",
+"why": "The city is still hurt",
+"g": -26,
+"d": 32,
+"fi": 3,
+"fo": 3
+},
+{
+"shot": "6.1",
+"t": 281.8,
+"layer": "SFX",
+"snd": "sfx/p1/servo.mp3",
+"desc": "Keeper lantern head swings round",
+"why": "Optic acting: the machine turns",
+"g": -19
+},
+{
+"shot": "6.1",
+"t": 282.8,
+"layer": "SFX",
+"snd": "sfx/p1/servo.mp3",
+"desc": "Second Keeper turns its lantern",
+"why": "Squad",
+"g": -21,
+"rate": 0.92
+},
+{
+"shot": "10.1",
+"t": 570.0,
+"layer": "SFX",
+"snd": "sfx/p1/servo.mp3",
+"desc": "Keepers step in, servos whir",
+"why": "Pressure",
+"g": -20
+},
+{
+"shot": "15.1",
+"t": 815.0,
+"layer": "SFX",
+"snd": "sfx/p1/servo.mp3",
+"desc": "The Keeper's lantern swings to Pip",
+"why": "Pip is seen",
+"g": -18
+},
+{
 "shot": "15.1",
 "t": 820.2,
 "layer": "SFX",

@@ -173,3 +173,32 @@ From a frame-every-20-seconds audit of the whole episode:
   the free hand grips the wrist to brace it. The arm recoils through the hold, then flicks up. Blast: the hands gather the charge to the chest,
   sink to the hip, thrust, and the recoil kicks them up. Keeper laser: fists clench, fingers go to the temple, and the free hand points the beam
   and shakes with it. Fire/ice breath: the hands cup at the mouth, then open forward around the stream. Re-rendered sc05, 07, 08b, 09, 14, 15 and 17.
+
+## Round 8 (19 Dec): continuity, bigger arms, hostage, ducking, gasps, trees, Master Fix blueprint, faces
+- **Continuity (Pip on the right, then on the left):** `scenes/continuity.js` runs every scene headless and compares each character's
+  last frame in one scene with their first in the next: screen side and world position (teleport), left/right order, facing, and the
+  exit/entrance rule (leave frame right, enter from the left). Sources: screen direction and the 180-degree rule (Videomaker,
+  StudioBinder, Wikipedia). Fixed sc09 (Krell still faces Mina, then turns on Fine), sc10 (Mina runs from the shop door to Pip),
+  sc18 (Mina comes back to Pip from where 17 left her) and sc21 (everyone where 20 left them; Dot walks in). **0 flags over 22 cuts.**
+- **Arms:** ability poses 35 % wider (gauntlet, blast, laser, fire and ice breath).
+- **Pip hostage:** the Keeper's lantern pins Pip, Krell walks at him, a push-in on Pip's face, a real heartbeat (CC0) and Fine's
+  "Pip! No!" (line 87); the music dips under it.
+- **Music ducking (loud, then silent):** lines less than 3 s apart are one conversation with ONE duck depth, held through the gaps
+  and released slowly (0.6 s), following ducker hold/release practice (Logic Ducker hold, Adobe Audition auto-ducking, the Salford
+  study, BBC's ~4 dB guidance). Measured: between lines the bed now stays 5.5 dB lower than R7 (no swell), and stretches with no
+  talking are unchanged (-13.1 vs -13.2 dBFS). Mix -14.8 LUFS, true peak -2.1 dBFS, LRA 6.1.
+- **Gasps:** `vo.py` added a gasp to every scared/surprised line by itself, so the same breath repeated. That is turned off, and
+  the 10 repeated gasps in lines 22-71 are 14 dB softer.
+- **Trees:** layered canopy (dark underside, mid, lit top), a lit trunk, limbs, a ragged rim and day/night palettes.
+- **Master Fix Directory + Facial Expression Mission** (director's blueprints): see `skills/fine-family-studio/references/master-fix-blueprint.md`.
+  Identity lock bible plus `tools/identity_audit.js` (0 drift, 0 adjacent clones); NPCs 22 % less saturated with staggered startles;
+  pixel-quantized circles and dithered smoke; pulsing beams; no floating HUD panel or "!" stamps; jagged breach holes, cracks before a
+  wall shatters and a dust hold inside; impact frames now ONE localized frame (no full-screen strobe) checked by `tools/strobe_qc.py`;
+  face ceilings per character, a blink on every mood change, 3-shape lip sync, Keeper optic acting (slit / flicker / dim bar);
+  real CC0 distant sirens and Keeper servo whirs. Kept the director's no-shake rule where the blueprint allowed shake.
+- **Installed:** VoiceStudio (API on :3900; models not downloaded, licence not accepted) and Open-Higgsfield / Open Generative AI
+  (studio on :3000; needs a paid Muapi.ai key). Neither is used in the episode.
+- **Flash safety (WCAG 2.3.1, max 3 flashes a second):** R7 had 4 failing windows (34 flashes). R8 has 0 failing windows (12 flashes
+  in the whole episode). The last failure at 10:16.9 was the face-insert dark overlay dropping out during the hit freeze; it now holds.
+- **Next ideas:** micro-asymmetry and rim light on faces, a diegetic watch cooldown meter, Keeper unit marks, J/L audio leads at cuts,
+  3-lane NPC depth, smoother sc17 knockback steps, and the length (14:47) is still under the 15-minute target.
