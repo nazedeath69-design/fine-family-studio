@@ -167,3 +167,9 @@ From a frame-every-20-seconds audit of the whole episode:
   breakdown, befores & afters "The feel of flight", ILM.
 - Checks: 20 scenes re-rendered, no render errors; motion flags are the known 7-9 px steps and the intended dash in sc07.
   Mix -14.7 LUFS, peak -2.1 dBFS; only the hero gauntlet hit sits near voice level (intended).
+- **Arm movement on every ability (director's note, mid-round):** built on anticipation → release → follow-through
+  (Animation Mentor spell-cast walkthrough, Last Epoch skill-feel breakdown, posemy.art casting poses: the arms show where
+  the energy comes from and where it goes). Krell's gauntlet: the arm sweeps up and back, the free hand aims, the palm thrusts, and
+  the free hand grips the wrist to brace it. The arm recoils through the hold, then flicks up. Blast: the hands gather the charge to the chest,
+  sink to the hip, thrust, and the recoil kicks them up. Keeper laser: fists clench, fingers go to the temple, and the free hand points the beam
+  and shakes with it. Fire/ice breath: the hands cup at the mouth, then open forward around the stream. Re-rendered sc05, 07, 08b, 09, 14, 15 and 17.
