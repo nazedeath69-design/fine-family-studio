@@ -167,6 +167,10 @@ function Choreo(start){
   o.FLY=[];o.CRASH=[];o.knockFly=(t0,a,m,{dist=80,air=24,dur=.75,spd=1,g=3,crash=null,getup=null}={})=>{const r=other(a),tc=+(t0+HK[m]*D[m]/spd).toFixed(3),dir=DIR[a],x0=X[r],x1=x0+dir*dist,land=+(tc+dur).toFixed(3);
     o.move(a,t0,m,spd);S[r].push([tc,'m','fall',x0,DIR[r],1]);X[r]=x1;o.FLY.push({who:r,t0:tc,t1:land,x0,x1,air});EV.push([tc,'hit',g,a,HT[m],'nokb']);EV.push([land,'fall',3,a,0,'slam']);
     if(crash)o.CRASH.push({t:land,x:x1+dir*6,y:crash.y||-22,big:crash.big?1:0});if(getup!=null)rise(r,+(land+getup).toFixed(3),0,false);return {tc,land};};
+  // knocked into a building and through its wall: the body flies to the frontage at bx (bw x bh px), the wall breaks where it hits (physics
+  // destruction: cells, support, falling chunks, rubble; power ~1 normal, 2 huge). Pass SMASH:C.SMASH. Returns {tc,land}.
+  o.SMASH=[];o.throwInto=(t0,a,m,{bx,bw=44,bh=66,power=1.3,air=16,dur=.55,getup=null,c,iy=-16}={})=>{const dir=DIR[a],r=other(a),dist=Math.max(20,(bx-X[r])*dir);
+    const f=o.knockFly(t0,a,m,{dist,air,dur,getup});o.SMASH.push({t:+(f.land-.06).toFixed(3),x:bx,w:bw,h:bh,ix:bx-dir*bw*.2,iy,dir,power,c});return f;};
   // a building comes down: x centre, w, h px, starting at t (cracks 0.6 s, then sinks in slices over ~2 s, dust cloud, rubble). Pass COLLAPSE:C.COLLAPSE.
   o.COLLAPSE=[];o.collapse=(t,x,w=40,h=60,c)=>{o.COLLAPSE.push({t,x,w,h,c});return o;};
   // cooking at a stove: who stirs a pan (hold k 'pan') facing dir from t0 to t1, with a toss every ~4 s and steam. Pass COOK:C.COOK.

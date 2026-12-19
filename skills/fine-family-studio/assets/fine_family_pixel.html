@@ -1351,7 +1351,7 @@ function abCoreAura(){var k=window.KCORE,sw=window.KSWAP||0;if(sw>.3)return;ents
 function skyDraw(){var k=window.DEPTH||0;if(!k){ctx.drawImage(bgSky,0,0);animBG(R2,SW,SH,GY,loc,night,T,1);return;}
  var z=Math.max(1,cam.z),s=1.3*Math.pow(z,-.5*k),o=(cam.x-120)*.6*k+(window.ARCOFF||0),hw=120/(z*s),hh=67.5/(z*s),ax=Math.min(SW-hw,Math.max(hw,cam.x-o)),ay=Math.min(SH-hh,Math.max(hh,cam.y));
  ctx.save();ctx.translate(cam.x,cam.y);ctx.scale(s,s);ctx.translate(-ax,-ay);ctx.drawImage(bgSky,0,0);animBG(R2,SW,SH,GY,loc,night,T,1);if(!INT[loc])farCity();ctx.restore();}
-function farCity(){var x=-30,j=0,hz=GY-62,col=night?"#1c2236":"#a9b6c8",lit=night?"rgba(255,200,110,.8)":"rgba(255,255,255,.35)";while(x<SW+30){var bw=8+hsh(j*7+3)*12,bh=10+hsh(j*13+5)*26;ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(hz-bh),Math.round(bw),Math.round(bh+30));
+function farCity(){var RU=ruinOn(),x=-30,j=0,hz=GY-62,col=RU?"#3a2a2e":night?"#1c2236":"#a9b6c8",lit=night?"rgba(255,200,110,.8)":"rgba(255,255,255,.35)";while(x<SW+30){var bw=8+hsh(j*7+3)*12,bh=10+hsh(j*13+5)*26;ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(hz-bh),Math.round(bw),Math.round(bh+30));
  if(hsh(j*5)>.7)ctx.fillRect(Math.round(x+bw/2),Math.round(hz-bh-4),1,4);for(var wy=hz-bh+3;wy<hz+20;wy+=4)for(var wx=x+2;wx<x+bw-1;wx+=3)if(hsh(Math.round(wx*5+wy*11))>.8){ctx.fillStyle=lit;ctx.fillRect(Math.round(wx),Math.round(wy),1,1);}x+=bw+2+hsh(j)*4;j++;}}   /* hazy distant towers, only with DEPTH: they slide with the sky layer */   /* far layer: drifts with 60% of the camera travel and zooms half as much */
 function abCrash(){(window.CRASH||[]).forEach(function(q,i){var k=T-(window.MT0||0)-q.t;if(k<0)return;var x=q.x,y=GY+q.y,R=q.big?13:9,c;ctx.fillStyle="rgba(196,184,168,.9)";ctx.beginPath();ctx.ellipse(x,y,R*.95,R*.8,0,0,6.283);ctx.fill();   /* knocked-off plaster ring */
  ctx.fillStyle="rgba(22,17,18,.85)";for(c=0;c<10;c++){var an=c/10*6.283,rr=R*(.55+.35*hsh(i*13+c));ctx.fillRect(Math.round(x+Math.cos(an)*rr*.5-1),Math.round(y+Math.sin(an)*rr*.6-1),3,3);}
@@ -1371,6 +1371,55 @@ function abCollapse(){(window.COLLAPSE||[]).forEach(function(q,i){var k=T-(windo
  if(k>0&&k<1){ctx.strokeStyle="rgba(20,14,12,.9)";ctx.lineWidth=.7;var cr=Math.min(1,k/.6);for(var c=0;c<4;c++){var cx=x0+w*(.2+.2*c),py=GY-h*.15;ctx.beginPath();ctx.moveTo(cx,py);for(var zz=1;zz<=5;zz++)ctx.lineTo(cx+(hsh(c*9+zz)-.5)*8,py-h*.7*cr*zz/5);ctx.stroke();}}
  if(pile>0){ctx.fillStyle=dk;ctx.beginPath();ctx.moveTo(x0-12,GY);ctx.quadraticCurveTo(q.x,GY-pile*2,x0+w+12,GY);ctx.fill();for(var p=0;p<26;p++){var bx=x0-8+hsh(p*5+i)*(w+16);ctx.fillStyle=p%3?col:"#6e5a4a";ctx.fillRect(Math.round(bx),Math.round(GY-hsh(p*3)*pile*Math.sin(Math.PI*Math.min(1,Math.max(0,(bx-x0+12)/(w+24)))))-2,2+(p%3),2);}}
  if(k>.6){var kk=k-.6,al=Math.max(.14,.7*Math.exp(-kk/3));for(var d=0;d<14;d++){ctx.fillStyle="rgba(150,138,124,"+(al*(.6+.4*hsh(d))).toFixed(3)+")";ctx.beginPath();ctx.arc(q.x+(hsh(d*7+i)-.5)*w*(1+Math.min(kk,4)*.4),GY-4-hsh(d*3+i)*h*Math.min(1,kk/2)*.9,(6+hsh(d*13)*10)*(1+Math.min(kk,3)*.5),0,6.283);ctx.fill();}}});}
+/* ===== physics destruction: window.SMASH=[{t,x,w,h,ix,iy,dir,power,c}] - a facade built of 4x3 px brick cells (glass where the windows are).
+   At t a body hits it at (ix, iy above the street): cells within the blast radius break off with an impulse away from the hit (falloff with distance),
+   then support is solved every frame: a cell stays only if the cell under it stands, or a side neighbour is supported (one cell of overhang),
+   so the storeys above a hole crack loose after a short creak and come down in order (progressive collapse). Chunks are rigid bodies:
+   gravity, spin, bounce 0.25, friction; they settle on a rubble height map so the pile grows where they land. Glass breaks into small shards. ===== */
+function smashStep(q,i,tl){var S=q._s,CW=4,CH=3;
+ if(!S||tl<S.lt-.01){S=q._s={cells:[],ch:[],dust:[],hm:{},lt:-1,hit:0};var nx=Math.round(q.w/CW),ny=Math.round(q.h/CH),x0=q.x-q.w/2;S.nx=nx;S.ny=ny;S.x0=x0;
+  var px=bgc.getContext("2d").getImageData(Math.round(x0),GY-ny*CH,nx*CW,ny*CH).data;
+  for(var r=0;r<ny;r++)for(var c=0;c<nx;c++){var o=((ny-1-r)*CH*nx*CW+c*CW+1)*4+nx*CW*4,glass=px[o+2]>px[o]+25&&px[o+2]>140;   /* r counts up from the street; bluish pixels are window glass */
+   S.cells.push({c:c,r:r,on:1,g:glass,t:-1,sh:hsh(i*131+r*17+c)});}}
+ var dt=Math.max(0,Math.min(1/20,tl-S.lt));S.lt=tl;var k=tl-q.t;if(k<0)return S;var G=260,P=q.power||1;
+ function cell(c,r){return (c<0||c>=S.nx||r<0||r>=S.ny)?null:S.cells[r*S.nx+c];}
+ function free(cl,vx,vy,dl){cl.on=0;if(cl.g){for(var s=0;s<3;s++)S.ch.push({x:S.x0+cl.c*CW+s,y:GY-cl.r*CH-1,vx:vx*(1.3+hsh(cl.c+s)*.6),vy:vy*1.2-hsh(cl.r+s)*20,a:0,va:(hsh(s+cl.c)-.5)*20,w:1,h:1,g:1,d:dl||0,rest:0});}
+  else S.ch.push({sx:S.x0+cl.c*CW,sy:GY-(cl.r+1)*CH,x:S.x0+cl.c*CW+CW/2,y:GY-cl.r*CH-CH/2,vx:vx,vy:vy,a:0,va:(cl.sh-.5)*14,w:CW,h:CH,g:0,d:dl||0,rest:0});}
+ if(!S.hit){S.hit=1;var R=10+8*P,hx=q.ix,hy=GY+q.iy;S.cells.forEach(function(cl){var cx=S.x0+cl.c*CW+CW/2,cy=GY-cl.r*CH-CH/2,d=Math.hypot(cx-hx,(cy-hy)*1.2);if(d<R){var f=(1-d/R)*(.6+.6*cl.sh)*P;free(cl,q.dir*(40+90*f)+(cx-hx)*2,-(20+50*f)+(cy-hy)*1.5,0);}});
+  for(var j=0;j<10;j++)S.dust.push({x:hx,y:hy,vx:q.dir*(10+hsh(j)*30)+(hsh(j*3)-.5)*30,vy:-hsh(j*5)*20,r:3+hsh(j*7)*4,t:tl});}
+ /* support: sweep upward; a cell with nothing under it hangs on a supported side neighbour, otherwise it creaks loose after a delay that grows with height */
+ for(var r2=1;r2<S.ny;r2++)for(var c2=0;c2<S.nx;c2++){var cl2=cell(c2,r2);if(!cl2.on||cl2.t>=0)continue;var dn=cell(c2,r2-1);if(dn&&dn.on)continue;
+  var L=cell(c2-1,r2),Rr=cell(c2+1,r2),LL=cell(c2-1,r2-1),RR=cell(c2+1,r2-1);if((L&&L.on&&LL&&LL.on)||(Rr&&Rr.on&&RR&&RR.on))continue;cl2.t=tl+.25+cl2.sh*.35;}
+ S.cells.forEach(function(cl){if(cl.on&&cl.t>=0&&tl>=cl.t)free(cl,(cl.sh-.5)*16+q.dir*6,5,0);});
+ /* rigid chunks */
+ S.ch.forEach(function(p){if(p.rest)return;p.vy+=G*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=p.va*dt;var gx=Math.round(p.x),floor=GY-(S.hm[gx]||0);
+  if(p.y>=floor-p.h/2){p.y=floor-p.h/2;if(Math.abs(p.vy)<25){p.rest=1;p.a=Math.round(p.a/1.571)*1.571;for(var e=-Math.floor(p.w/2);e<=Math.floor(p.w/2);e++)S.hm[gx+e]=Math.min(30,(S.hm[gx+e]||0)+p.h*.55);
+    if(!p.g&&S.dust.length<60&&hsh(gx)>.6)S.dust.push({x:p.x,y:floor,vx:(hsh(gx*3)-.5)*14,vy:-6,r:2+hsh(gx)*2,t:tl});}
+   else{p.vy*=-.25;p.vx*=.6;p.va*=.5;}}});
+ return S;}
+function abSmash(){var tl=T-(window.MT0||0);(window.SMASH||[]).forEach(function(q,i){var S=smashStep(q,i,tl),dk="#4a3a30",CW=4,CH=3,H=S.ny*CH,X0=Math.round(S.x0);
+ if(tl>=q.t){ctx.fillStyle="#211a1d";ctx.fillRect(X0,GY-H,S.nx*CW,H);ctx.fillStyle="#2e2427";ctx.fillRect(X0,GY-H*.45,S.nx*CW,2);ctx.fillStyle="#352a2a";ctx.fillRect(X0+S.nx*CW*.2,GY-10,8,10);ctx.fillRect(X0+S.nx*CW*.6,GY-H*.45-12,3,12);   /* the room behind the wall: floor slab, a cabinet, a pipe */
+  S.cells.forEach(function(cl){if(!cl.on)return;var x=X0+cl.c*CW,y=GY-(cl.r+1)*CH;ctx.drawImage(bgc,x,y,CW,CH,x,y,CW,CH);
+
+  if(cl.t>=0&&tl<cl.t){ctx.fillStyle="rgba(20,12,10,.8)";ctx.fillRect(x+(cl.sh*3|0),y,1,CH);}});   /* creaking: hairline cracks before the cell lets go */
+ }
+ S.ch.forEach(function(p){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);if(p.g){ctx.fillStyle="#d6eef8";ctx.fillRect(-.5,-.5,1,1);}else{ctx.drawImage(bgc,Math.round(p.sx),Math.round(p.sy),p.w,p.h,-p.w/2,-p.h/2,p.w,p.h);if(p.rest){ctx.fillStyle="rgba(40,30,26,.35)";ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);}}ctx.restore();});
+ S.dust.forEach(function(d){var a=tl-d.t;if(a<0||a>3)return;ctx.fillStyle="rgba(165,152,138,"+(.5*(1-a/3)).toFixed(3)+")";ctx.beginPath();ctx.arc(d.x+d.vx*a,d.y+d.vy*a-a*4,d.r*(1+a*1.2),0,6.283);ctx.fill();});});}
+/* ===== the city after the attack: window.RUIN={t,lv} (lv 1 = damaged, 2 = burning). From t the street shows scorched, broken frontages,
+   dark empty windows, fires in some of them and on the roofline, smoke columns leaning with the wind, embers, rubble along the kerb, an orange
+   glow over everything. Deterministic per x, so every shot of the street shows the same wrecked buildings. ===== */
+function ruinOn(){var R=window.RUIN;return R&&!INT[loc]&&T-(window.MT0||0)>=R.t?R:null;}
+function flame(x,y,k,ph){var w=3*k,h=(7+2*Math.sin(ph)+1.5*Math.sin(ph*2.3))*k;ctx.fillStyle="rgba(255,140,40,.18)";ctx.beginPath();ctx.arc(x,y-h*.4,w*3,0,6.283);ctx.fill();   /* glow */
+ [["#d9431c",1],["#ff9a2e",.66],["#ffe27a",.33]].forEach(function(L,j){var ww=w*L[1]*1.2,hh=h*(.5+L[1]*.5),sw=Math.sin(ph*1.7+j)*ww*.5;ctx.fillStyle=L[0];ctx.beginPath();ctx.moveTo(x-ww,y);ctx.quadraticCurveTo(x-ww*.9,y-hh*.55,x+sw,y-hh);ctx.quadraticCurveTo(x+ww*.9,y-hh*.55,x+ww,y);ctx.closePath();ctx.fill();});}   /* layered flame: red rim, orange body, yellow core, swaying tip */
+function abRuinBack(){var R=ruinOn();if(!R)return;var tl=T-(window.MT0||0),i,x;
+ for(i=0;i<9;i++){x=8+i*27+hsh(i*7)*10;var top=30+hsh(i*3)*14;for(var sc=0;sc<5;sc++){ctx.fillStyle="rgba(24,18,18,"+(.12+.05*sc).toFixed(2)+")";ctx.fillRect(Math.round(x-4+sc*2-sc%2),Math.round(top+4-sc*2),2+(sc%2),14+sc*2);}   /* soot streaks up from the windows */
+  ctx.fillStyle="#0d0a0c";for(var w=0;w<3;w++)if(hsh(i*11+w)>.45)ctx.fillRect(Math.round(x-6+w*5),Math.round(top+6+hsh(w+i)*14),3,4);   /* blown-out windows */
+  if(R.lv>1&&hsh(i*13)>.45)flame(x,top+14+hsh(i*9)*8,1,tl*6+i);}   /* fire in a window */
+ if(R.lv>1)for(i=0;i<5;i++){x=20+i*50+hsh(i*17)*20;var base=16+hsh(i*19)*6;for(var s=0;s<12;s++){var u=(tl*.18+s/12+hsh(i+s))%1;ctx.fillStyle="rgba(70,64,68,"+(.42*(1-u)*Math.min(1,u*6)).toFixed(2)+")";ctx.beginPath();ctx.arc(x+u*34+Math.sin(s+tl*.7)*3,base-u*60,3+u*13,0,6.283);ctx.fill();}   /* smoke column above the roofs, leaning with the wind */
+  flame(x,base+4,1.4,tl*5+i*2);}   /* roofline fire under it */
+ for(i=0;i<14;i++){x=hsh(i*23)*SW;ctx.fillStyle=i%3?"#5d5048":"#7a6a5e";ctx.fillRect(Math.round(x),GY-2-(i%2),3+(i%3)*2,2+(i%2));}}   /* rubble at the kerb */
+function abRuinFront(){var R=ruinOn();if(!R||R.lv<2)return;var tl=T-(window.MT0||0);ctx.fillStyle="rgba(255,120,40,.10)";ctx.fillRect(0,0,SW,SH);   /* fire glow */
+ for(var i=0;i<16;i++){var u=(tl*.22+hsh(i*5))%1,x=(hsh(i*11)*SW+u*40+Math.sin(tl*2+i)*4)%SW;ctx.fillStyle="rgba(255,"+(150+((i*37)%80))+",60,"+(.9*(1-u)).toFixed(2)+")";ctx.fillRect(Math.round(x),Math.round(GY-10-u*90),1,1);}}   /* embers rising */
 function overlook(m){var O=window.OVERLOOK,tl=T-(window.MT0||0);if(!O||tl<O.t0||tl>=O.t1)return;var k=(tl-O.t0)/(O.t1-O.t0),c=overlook.c||(overlook.c=document.createElement("canvas"));c.width=240;c.height=135;var g=c.getContext("2d"),i,j;
  var gr=g.createLinearGradient(0,0,0,135);if(O.dawn){gr.addColorStop(0,"#3a4f7a");gr.addColorStop(.55,"#c98a6a");gr.addColorStop(1,"#f0c27a");}else{gr.addColorStop(0,"#0b0d1c");gr.addColorStop(.6,"#3a1c28");gr.addColorStop(1,"#7a3424");}g.fillStyle=gr;g.fillRect(0,0,240,135);
  var rows=[[78,.35,10,26,O.dawn?"#6f6a7e":"#24202e",.0],[98,.6,16,42,O.dawn?"#4f4a5c":"#1a1622",.12],[135,1,22,62,O.dawn?"#2e2a36":"#100d14",.3]];
@@ -1385,7 +1434,7 @@ function overlook(m){var O=window.OVERLOOK,tl=T-(window.MT0||0);if(!O||tl<O.t0||
  g.fillStyle="#08060a";g.fillRect(0,120,240,15);var fam=[[150,7],[158,8],[166,6],[173,8],[181,7],[189,9]];fam.forEach(function(p){g.fillRect(p[0],120-p[1],4,p[1]);g.fillRect(p[0]+.5,120-p[1]-3,3,3);});   /* the family on the near rooftop, looking out */
  var z=1+k*.06;m.save();m.imageSmoothingEnabled=false;m.drawImage(c,(240-240/z)/2,(135-135/z)/2,240/z,135/z,0,0,960,540);m.restore();}
 (function(){var fg=abFgFrame;abFgFrame=function(m,W,H,zz){var L=window.FGLIST;if(L){var keep=window.FGFRAME,A=(window.ARCOFF||0)*1.6;L.forEach(function(F){window.FGFRAME={x:F.x-A,kind:F.kind,par:F.par};fg(m,W,H,zz);});window.FGFRAME=keep;}fg(m,W,H,zz);};   /* several near objects; an arc shot slides them against the sky (opposite way, faster) */
-var b=abBack;abBack=function(){b();abCollapse();abCrash();};var cp=compose;compose=function(dt){cp(dt);overlook(mctx);};})();
+var b=abBack;abBack=function(){b();abRuinBack();abCollapse();abSmash();abCrash();};var fr=abFront;abFront=function(){fr();abRuinFront();};var cp=compose;compose=function(dt){cp(dt);overlook(mctx);};})();
 
 /* ===== One Turn: memory vignette (window.MEMORY=[[t0,t1]]: warm tint + soft cream oval mask), ground props (window.GPROPS=[{k:'coat',x,t}]: Fine's scorched coat dropped, smoking) ===== */
 function abMemory(c){(window.MEMORY||[]).forEach(function(m){if(T<m[0]||T>m[1])return;var a=Math.min(1,(T-m[0])/.35,(m[1]-T)/.35),W=c.canvas.width,H=c.canvas.height;c.save();c.globalAlpha=a;
