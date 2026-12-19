@@ -48,6 +48,8 @@ Voices are synthetic (AI-generated). Music and sound effects are real recordings
 - "Boss Battle Loop #3" by Sirkoto51 (CC BY 4.0) https://freesound.org/people/Sirkoto51/sounds/443128
 - "Viking.wav" by Lost_Dream (CC BY 4.0) https://freesound.org/people/Lost_Dream/sounds/576581
 - "Heartbeats 61.wav" by patobottos (CC0) https://freesound.org/people/patobottos/sounds/369017
+- "Distant siren int Aarhus loop 7 8 12.flac" by TRP (CC0) https://freesound.org/people/TRP/sounds/577773
+- "Servo motor working" by D31V228 (CC0) https://freesound.org/people/D31V228/sounds/723999
 - "Binaural Thunder A - Short.wav" by digifishmusic (CC BY 4.0) https://freesound.org/people/digifishmusic/sounds/34777
 - "Chipping large Ice Block 1.wav" by kev_durr (CC BY 4.0) https://freesound.org/people/kev_durr/sounds/426205
 - "Distant Sad Piano" by PatrickLieberkind (CC BY 4.0) https://freesound.org/people/PatrickLieberkind/sounds/216669

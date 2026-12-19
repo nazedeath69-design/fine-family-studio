@@ -63,6 +63,7 @@ Playwright (Chromium) drives the page with `performance.now`/`requestAnimationFr
 - `references/scene-checklist.md`: silent per-scene check before showing anything.
 - `references/camera-craft.md`: researched camera rules (master shot, headroom, damping, fights) and the framing audit tool. Apply in Phase 2 and verify with tools/camera_audit.js.
 - `references/staging-craft.md`: researched rules for character entrances, exits, spacing, depth rows and scene-change continuity; verify with tools/stage_audit.js.
+- `references/master-fix-blueprint.md`: the director's Master Fix Directory and Facial Expression Mission, item by item (identity lock + audit, NPC muting, impact frames, breach beats, strobe QC, face ceilings, Keeper optics).
 - `references/improvement-log.md`: research cycles done so far and the next ideas; append every cycle (research, apply, test, save).
 - `references/display-quality.md`: exact output sizes for phone, HD and 4K TV, subtitles, safe zones, loudness. Apply to every render.
 - `references/packaging.md`: titles, thumbnails, description, pinned comment after approval.

@@ -1,0 +1,227 @@
+{
+ "ins": {
+  "n": "Inspector Fine",
+  "s": 1.05,
+  "skin": 15845797,
+  "hair": "slick",
+  "hc": 3810838,
+  "eye": 5996454,
+  "brow": 2759956,
+  "lip": 11559002,
+  "outfit": "coat",
+  "shirt": 4870248,
+  "pants": 2238010,
+  "shoe": 1381660,
+  "hat": "bowler",
+  "hatc": 2368047,
+  "x": [
+   "bowtie",
+   "monocle",
+   "collar"
+  ]
+ },
+ "min": {
+  "n": "Mina",
+  "s": 0.94,
+  "skin": 13010498,
+  "hair": "bun",
+  "hc": 7028514,
+  "eye": 3837803,
+  "brow": 7028514,
+  "lip": 14241898,
+  "outfit": "dress",
+  "shirt": 4020876,
+  "pants": 13010498,
+  "shoe": 4171371,
+  "scarf": 4171371,
+  "x": [
+   "glasses",
+   "scarf",
+   "blush"
+  ]
+ },
+ "pip": {
+  "n": "Pip",
+  "s": 0.74,
+  "hs": 1.22,
+  "es": 1.3,
+  "skin": 14724201,
+  "hair": "messy",
+  "hc": 10119738,
+  "eye": 3112920,
+  "brow": 10119738,
+  "lip": 14708858,
+  "outfit": "tee",
+  "shirt": 16765286,
+  "pants": 4020876,
+  "shoe": 8365014,
+  "hat": "beanie",
+  "hatc": 8365014,
+  "cuff": 13624319,
+  "x": [
+   "prop",
+   "freckles",
+   "tooth"
+  ]
+ },
+ "gra": {
+  "n": "Gramps Otto",
+  "s": 0.95,
+  "skin": 15647645,
+  "hair": "short",
+  "hc": 14672618,
+  "eye": 9417433,
+  "brow": 15001584,
+  "lip": 12088170,
+  "outfit": "cardigan",
+  "shirt": 8018490,
+  "pants": 3817298,
+  "shoe": 3817298,
+  "hat": "flatcap",
+  "hatc": 6975364,
+  "x": [
+   "moustache",
+   "cane",
+   "bigbrow",
+   "bignose"
+  ]
+ },
+ "dot": {
+  "n": "Dot",
+  "s": 0.98,
+  "skin": 9263675,
+  "hair": "none",
+  "hc": 1380621,
+  "eye": 14256671,
+  "brow": 1380621,
+  "lip": 8007498,
+  "outfit": "hoodie",
+  "shirt": 8365014,
+  "pants": 2764616,
+  "shoe": 13624319,
+  "x": [
+   "mole",
+   "sharp"
+  ]
+ },
+ "bri": {
+  "n": "Brick",
+  "s": 1.1,
+  "skin": 7293490,
+  "hair": "short",
+  "hc": 1709072,
+  "eye": 10119726,
+  "brow": 1709072,
+  "lip": 9062972,
+  "outfit": "jacket",
+  "shirt": 14711327,
+  "pants": 3817298,
+  "shoe": 11105359,
+  "hat": "hardhat",
+  "hatc": 15245824,
+  "x": [
+   "belt",
+   "stubble",
+   "bigbrow",
+   "stripe"
+  ]
+ },
+ "krl": {
+  "n": "Sovereign Krell",
+  "s": 1.18,
+  "skin": 15258300,
+  "hair": "short",
+  "hc": 10132130,
+  "eye": 4186320,
+  "brow": 9079442,
+  "lip": 10119770,
+  "outfit": "coat",
+  "shirt": 1710626,
+  "pants": 1710626,
+  "shoe": 2760728,
+  "hat": "crownhelm",
+  "hatc": 12093743,
+  "x": [
+   "beard",
+   "sharp",
+   "armor",
+   "gauntlet"
+  ]
+ },
+ "kp1": {
+  "n": "Keeper",
+  "s": 1.15,
+  "skin": 12093743,
+  "hair": "none",
+  "hc": 1381658,
+  "eye": 4186320,
+  "brow": 8018462,
+  "lip": 8018462,
+  "outfit": "suit",
+  "shirt": 10121768,
+  "pants": 1710623,
+  "shoe": 1381658,
+  "hat": "lanternhelm",
+  "hatc": 9071140,
+  "x": [
+   "robot"
+  ]
+ },
+ "kp2": {
+  "n": "Keeper",
+  "s": 1.15,
+  "skin": 12093743,
+  "hair": "none",
+  "hc": 1381658,
+  "eye": 4186320,
+  "brow": 8018462,
+  "lip": 8018462,
+  "outfit": "suit",
+  "shirt": 10121768,
+  "pants": 1710623,
+  "shoe": 1381658,
+  "hat": "lanternhelm",
+  "hatc": 9071140,
+  "x": [
+   "robot"
+  ]
+ },
+ "kp3": {
+  "n": "Keeper",
+  "s": 1.15,
+  "skin": 12093743,
+  "hair": "none",
+  "hc": 1381658,
+  "eye": 4186320,
+  "brow": 8018462,
+  "lip": 8018462,
+  "outfit": "suit",
+  "shirt": 10121768,
+  "pants": 1710623,
+  "shoe": 1381658,
+  "hat": "lanternhelm",
+  "hatc": 9071140,
+  "x": [
+   "robot"
+  ]
+ },
+ "kp4": {
+  "n": "Keeper",
+  "s": 1.15,
+  "skin": 12093743,
+  "hair": "none",
+  "hc": 1381658,
+  "eye": 4186320,
+  "brow": 8018462,
+  "lip": 8018462,
+  "outfit": "suit",
+  "shirt": 10121768,
+  "pants": 1710623,
+  "shoe": 1381658,
+  "hat": "lanternhelm",
+  "hatc": 9071140,
+  "x": [
+   "robot"
+  ]
+ }
+}
