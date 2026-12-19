@@ -246,3 +246,10 @@ From a frame-every-20-seconds audit of the whole episode:
   loudness -15.1 LUFS, LRA 5.7 LU, peak -2.9 dBFS.
 - **Not checked by ear:** the new fight hit sounds land on the frames by design, but I can't hear the result. Please listen to the
   final battle (12:05 to 13:25) and the plaza fight (9:50 to 10:46) with headphones.
+
+## Round 11 (20 Dec, overnight): skid spray, clean plaza duel
+- **Skid spray:** a heavy shove (a hit of power 2 or 3) makes the feet skid, with a spray of water on the wet street (dust when
+  dry). This is secondary action, so you see the weight of the hit in the feet, not just the body.
+- **sc14:** the Keeper that hovered in the duel's tracking shot now walks to the back lane on Fine's side, so the whole plaza
+  fight reads as Fine vs Krell.
+- **Re-rendered** sc07, sc09, sc14, sc17, sc18 (motion checks clean); mix, subtitles and assembly rebuilt (picture = mix, 910.8 s, **15:10.8**); flash safety 0 failing windows (16 flashes); continuity 0 flags over 22 cuts.

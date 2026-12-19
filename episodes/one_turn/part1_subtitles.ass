@@ -85,32 +85,32 @@ Dialogue: 0,0:09:33.57,0:09:37.23,Default,,0,0,0,,{\c&H00FFFF&}Everyone gets to 
 Dialogue: 0,0:09:42.97,0:09:44.75,Default,,0,0,0,,{\c&H00FFFF&}Hold on, Dad. I'm coming.
 Dialogue: 0,0:09:55.57,0:09:59.21,Default,,0,0,0,,{\c&H6E6EFF&}You came alone. You people always do.
 Dialogue: 0,0:10:01.37,0:10:02.00,Default,,0,0,0,,{\c&HFFFFFF&}Then let's finish this.
-Dialogue: 0,0:10:40.93,0:10:42.78,Default,,0,0,0,,{\c&HFFFFFF&}It's over.
-Dialogue: 0,0:10:44.43,0:10:46.40,Default,,0,0,0,,{\c&H6E6EFF&}Look behind you.
-Dialogue: 0,0:10:51.00,0:10:52.98,Default,,0,0,0,,{\c&HFFFFFF&}Pip! No!
-Dialogue: 0,0:11:15.37,0:11:19.89,Default,,0,0,0,,{\c&HFFFFFF&}Pip. Pip. Look at me.
-Dialogue: 0,0:11:20.87,0:11:24.99,Default,,0,0,0,,{\c&H00FFFF&}Sorry. I wanted to help.
-Dialogue: 0,0:11:34.37,0:11:36.72,Default,,0,0,0,,{\c&H6E6EFF&}Midnight, Inspector. You know where.
-Dialogue: 0,0:11:45.77,0:11:50.16,Default,,0,0,0,,{\c&HFFFFFF&}I can't do this alone.
-Dialogue: 0,0:11:51.17,0:11:52.55,Default,,0,0,0,,{\c&HFFFF00&}You never had to.
-Dialogue: 0,0:11:57.47,0:11:58.57,Default,,0,0,0,,{\c&H00FF00&}Then don't.
-Dialogue: 0,0:12:06.97,0:12:11.19,Default,,0,0,0,,{\c&HC8A0FF&}Two seconds. Brick, make him need them.
-Dialogue: 0,0:12:11.47,0:12:12.90,Default,,0,0,0,,{\c&H60B4FF&}Sorry in advance.
-Dialogue: 0,0:12:12.97,0:12:15.36,Default,,0,0,0,,{\c&H6E6EFF&}Keepers. Bring me the watch.
-Dialogue: 0,0:12:16.97,0:12:21.69,Default,,0,0,0,,{\c&H60B4FF&}Sorry! Sorry! ...Not sorry.
-Dialogue: 0,0:12:23.57,0:12:24.64,Default,,0,0,0,,{\c&H00FF00&}Mind the step.
-Dialogue: 0,0:12:54.53,0:12:57.94,Default,,0,0,0,,{\c&HFFFFFF&}One turn is all I need.
-Dialogue: 0,0:12:58.97,0:13:00.57,Default,,0,0,0,,{\i1}{\c&HD0D0D0&}[watch clicks, ticking forward]
-Dialogue: 0,0:13:15.47,0:13:18.54,Default,,0,0,0,,{\c&H00FFFF&}Dad! The white light! He's switching!
-Dialogue: 0,0:13:37.97,0:13:46.03,Default,,0,0,0,,{\c&H6E6EFF&}Thirty days. My world has thirty days.\NI conquered it to keep it alive.
-Dialogue: 0,0:13:46.10,0:13:48.34,Default,,0,0,0,,{\c&H6E6EFF&}It wasn't enough.
-Dialogue: 0,0:13:51.27,0:13:54.17,Default,,0,0,0,,{\c&HFFFFFF&}Then stop fighting us. Let us help.
-Dialogue: 0,0:13:55.17,0:14:00.51,Default,,0,0,0,,{\c&H6E6EFF&}Help? You couldn't even protect one\Nboy without falling into a fountain.
-Dialogue: 0,0:14:01.37,0:14:04.17,Default,,0,0,0,,{\c&H6E6EFF&}This was never about your town, Inspector.
-Dialogue: 0,0:14:08.47,0:14:14.28,Default,,0,0,0,,{\c&HFFFFFF&}Can someone get me down?\NIt's been twelve hours.
-Dialogue: 0,0:14:16.97,0:14:18.01,Default,,0,0,0,,{\c&H60B4FF&}Sorry.
-Dialogue: 0,0:14:21.17,0:14:23.17,Default,,0,0,0,,{\c&H00FFFF&}So... partners?
-Dialogue: 0,0:14:24.47,0:14:26.52,Default,,0,0,0,,{\c&HFFFFFF&}Partners.
-Dialogue: 0,0:14:29.77,0:14:31.37,Default,,0,0,0,,{\i1}{\c&HD0D0D0&}[watch ticks backwards]
-Dialogue: 0,0:14:51.77,0:14:54.59,Default,,0,0,0,,{\c&HC8A0FF&}How many people are in his world?
-Dialogue: 0,0:14:56.27,0:14:59.04,Default,,0,0,0,,{\c&H00FF00&}All of them.
+Dialogue: 0,0:10:41.97,0:10:43.81,Default,,0,0,0,,{\c&HFFFFFF&}It's over.
+Dialogue: 0,0:10:45.47,0:10:47.43,Default,,0,0,0,,{\c&H6E6EFF&}Look behind you.
+Dialogue: 0,0:10:52.03,0:10:54.01,Default,,0,0,0,,{\c&HFFFFFF&}Pip! No!
+Dialogue: 0,0:11:16.40,0:11:20.92,Default,,0,0,0,,{\c&HFFFFFF&}Pip. Pip. Look at me.
+Dialogue: 0,0:11:21.90,0:11:26.03,Default,,0,0,0,,{\c&H00FFFF&}Sorry. I wanted to help.
+Dialogue: 0,0:11:35.40,0:11:37.75,Default,,0,0,0,,{\c&H6E6EFF&}Midnight, Inspector. You know where.
+Dialogue: 0,0:11:46.80,0:11:51.20,Default,,0,0,0,,{\c&HFFFFFF&}I can't do this alone.
+Dialogue: 0,0:11:52.20,0:11:53.58,Default,,0,0,0,,{\c&HFFFF00&}You never had to.
+Dialogue: 0,0:11:58.50,0:11:59.61,Default,,0,0,0,,{\c&H00FF00&}Then don't.
+Dialogue: 0,0:12:08.00,0:12:12.22,Default,,0,0,0,,{\c&HC8A0FF&}Two seconds. Brick, make him need them.
+Dialogue: 0,0:12:12.50,0:12:13.93,Default,,0,0,0,,{\c&H60B4FF&}Sorry in advance.
+Dialogue: 0,0:12:14.00,0:12:16.39,Default,,0,0,0,,{\c&H6E6EFF&}Keepers. Bring me the watch.
+Dialogue: 0,0:12:18.00,0:12:22.72,Default,,0,0,0,,{\c&H60B4FF&}Sorry! Sorry! ...Not sorry.
+Dialogue: 0,0:12:24.60,0:12:25.68,Default,,0,0,0,,{\c&H00FF00&}Mind the step.
+Dialogue: 0,0:12:55.57,0:12:58.97,Default,,0,0,0,,{\c&HFFFFFF&}One turn is all I need.
+Dialogue: 0,0:13:00.00,0:13:01.60,Default,,0,0,0,,{\i1}{\c&HD0D0D0&}[watch clicks, ticking forward]
+Dialogue: 0,0:13:16.50,0:13:19.57,Default,,0,0,0,,{\c&H00FFFF&}Dad! The white light! He's switching!
+Dialogue: 0,0:13:39.00,0:13:47.06,Default,,0,0,0,,{\c&H6E6EFF&}Thirty days. My world has thirty days.\NI conquered it to keep it alive.
+Dialogue: 0,0:13:47.13,0:13:49.38,Default,,0,0,0,,{\c&H6E6EFF&}It wasn't enough.
+Dialogue: 0,0:13:52.30,0:13:55.20,Default,,0,0,0,,{\c&HFFFFFF&}Then stop fighting us. Let us help.
+Dialogue: 0,0:13:56.20,0:14:01.54,Default,,0,0,0,,{\c&H6E6EFF&}Help? You couldn't even protect one\Nboy without falling into a fountain.
+Dialogue: 0,0:14:02.40,0:14:05.20,Default,,0,0,0,,{\c&H6E6EFF&}This was never about your town, Inspector.
+Dialogue: 0,0:14:09.50,0:14:15.31,Default,,0,0,0,,{\c&HFFFFFF&}Can someone get me down?\NIt's been twelve hours.
+Dialogue: 0,0:14:18.00,0:14:19.04,Default,,0,0,0,,{\c&H60B4FF&}Sorry.
+Dialogue: 0,0:14:22.20,0:14:24.21,Default,,0,0,0,,{\c&H00FFFF&}So... partners?
+Dialogue: 0,0:14:25.50,0:14:27.55,Default,,0,0,0,,{\c&HFFFFFF&}Partners.
+Dialogue: 0,0:14:30.80,0:14:32.40,Default,,0,0,0,,{\i1}{\c&HD0D0D0&}[watch ticks backwards]
+Dialogue: 0,0:14:52.80,0:14:55.63,Default,,0,0,0,,{\c&HC8A0FF&}How many people are in his world?
+Dialogue: 0,0:14:57.30,0:15:00.07,Default,,0,0,0,,{\c&H00FF00&}All of them.

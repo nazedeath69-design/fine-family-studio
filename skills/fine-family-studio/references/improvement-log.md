@@ -228,3 +228,16 @@ Power-sound layering reference: `references/power-sound-design.md`.
 - New: Sovereign Krell (SPECS.krl, crown-helm, armour, Dominion Gauntlet), pocket watch (hand, vest chain, 4x insert), gold adaptation ring, adapted hits, Keepers (kp1-4) with lantern beams and scrap, sky crack + light stairs with a stair walk.
 - Fixes found in look tests: gauntlet at the chin read as a pipe (now a forearm bracer); the watch hid under the sleeve (drawn after it); a shimmer layer made the CLICK sound like a record scratch (removed, music drops out under the click); stairs drawn behind the walker made him float (stairs now in front); Keeper punches must not use 'hit' events (the contact solver and camera punch-in assume ins vs vil) - use 'kphit'; a sped-up hum gave true-peak overs.
 - motion_check: 'appear' events exempt pop-in and the first 6 frames of the fade-in.
+
+## Rounds 9-11 (One Turn, 19-20 Dec): key poses, melee spacing, skid spray
+- **Key poses, not more frames:** stay at 30 fps (pixel art reads harder on held poses; 60 fps looks floaty and doubles render
+  cost; never interpolate frames). Engine `kpPass` (page, before `moveP`): every strike with a contact key (hk >= 55) gets an
+  anticipation HOLD halfway from windup to contact (coil held, then a shorter snap) and a weight SETTLE pose after the
+  follow-through. Contact key times are untouched, so `fight_choreo` HK and hit sounds stay on the frame. `window.KEYPOSE=false` turns it off.
+- **Melee spacing:** in an all-at-once battle give each fight its own third of the 240 px street (sc17: Gramps vs Keeper 4 left,
+  Brick vs Keepers 1-3 middle, Fine vs Krell right); bystander Keepers go to the back lane AWAY from the duel, or they cover it in
+  a tracking shot.
+- **Skid spray (fight_cap):** a non-airborne shove of 7 px or more puts two `dustAt` puffs at the feet once (spray when wet).
+- **motion_check `--fight`:** non-lead characters may move 12 px a frame in fight scenes (blocked-hit shoves); render.sh passes
+  `--fight` when the scene has strikes.
+- **Keeper scrap:** 18 parts (flickering lantern head, tumbling limbs, plates, bolts) land, bounce once and rest; sparks, smoke column.
