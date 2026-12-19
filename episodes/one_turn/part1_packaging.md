@@ -45,6 +45,7 @@ Chapters
 Part 2: The Other Sky. [link when published]
 
 Voices are synthetic (AI-generated). Music and sound effects are real recordings under free licences:
+- "Boss Battle Loop #3" by Sirkoto51 (CC BY 4.0) https://freesound.org/people/Sirkoto51/sounds/443128
 - "Binaural Thunder A - Short.wav" by digifishmusic (CC BY 4.0) https://freesound.org/people/digifishmusic/sounds/34777
 - "Chipping large Ice Block 1.wav" by kev_durr (CC BY 4.0) https://freesound.org/people/kev_durr/sounds/426205
 - "Distant Sad Piano" by PatrickLieberkind (CC BY 4.0) https://freesound.org/people/PatrickLieberkind/sounds/216669
