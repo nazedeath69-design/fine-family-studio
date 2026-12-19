@@ -13,7 +13,7 @@ C.mood('bri',24,'embarrassed');C.mood('dot',30,'excited');C.mood('min',41,'angry
 C.mood('ins',57,'angry');C.go('pip',56,246);C.mood('pip',61,'excited');C.mood('pip',62.4,'sad');
 C.mood('gra',63,'sad');C.mood('ins',66,'sad');C.mood('min',66,'sad');
 // camera, from the shot list
-C.shot(0,'wide');C.shot(34,'insert',{who:'dot',ok:1});C.shot(44,'wide');C.shot(60,'push',{who:'gra',z0:1.8,z1:1.95,d:10});
+C.shot(0,'wide');C.shot(34,'two',{a:'dot',b:'bri',z:1.8,ok:1});C.shot(44,'wide');C.shot(60,'push',{who:'gra',z0:1.8,z1:1.95,d:10});
 sc.talk();
-module.exports=L.out(sc,{LOC:'kitchen',HOLDS:[{who:'bri',k:'mug',t0:12},{who:'dot',k:'saltshakers',t0:30}],
+module.exports=L.out(sc,{LOC:'kitchen',HOLDS:[{who:'bri',k:'bowls',t0:12},{who:'dot',k:'saltshakers',t0:30}],
   DAMAGE:[[0,'ins','bandage']],SPECX:{ins:{x:['bbadge']},pip:{hat:'paperhat',hatc:0xe6e1d3,x:['cbadge']}}});

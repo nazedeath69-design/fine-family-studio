@@ -130,3 +130,13 @@ There is no screen shake anywhere, and no added flash or shockwave on ordinary h
 - Credits: every sound the mix uses has a credit line; hit1-4 are CC0.
 
 **Desktop (DESKTOP-5MU4NMR)**: installed Git, Python 3.12, Node.js, FFmpeg and uv. Blender was not installed: the admin prompt was declined, and the Intel HD Graphics 3000 (OpenGL 3.1) can't run current Blender, which needs OpenGL 4.3. So a Blender MCP can't work on that PC.
+
+## Round 5 (audit fixes, snappier hits, camera)
+
+From a frame-every-20-seconds audit of the whole episode:
+- **Town hall (scenes 14-16, 12:29-15:04):** it was smaller than the shop behind it, with the CLOCKS sign and fires poking out above its roof. It's now a proper civic building: walls up to the cornice line, pediment to the frame edge, three rows of windows, 120 px wide.
+- **11:28 (scene 12):** an "insert" shot cut Dot's and Brick's heads off at the top. It's now a two-shot that frames both faces.
+- **Krell's visor scan (4:24, scene 5):** the push-in on Krell left Fine, the one being scanned, out of frame. It's now a two-shot of Krell and Fine.
+- **Freeze frames on hits halved** (they read as lag): light 3→1, medium 5→2, heavy 9→4 frames; block 2→1, clash 4→2, slam 5→2. `lib.js` uses the same table, so contacts still land on their sounds. Scenes 7, 9, 14 and 18 re-rendered.
+- Brick holds a soup bowl instead of a mug for "It's very good soup."
+- Stale notes: the soup pot, smoke, Krell's stair exit and the slow-motion punch were all already in the episode.
