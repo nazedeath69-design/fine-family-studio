@@ -147,3 +147,13 @@ Format: # | character | **[emotion]** | (stage direction) | performed line | len
 80. **GRAMPS** | **[sad]** | (looking at the watch, not the sky) | [sigh] ...All of them. | 3.0s
 
 Total speech: 4.8 min across 80 lines.
+
+## R7: lines that start an action (added after the director's note: "something like that would initiate their actions")
+| line | scene | time (render clock) | who | emotion | text | what it starts |
+|---|---|---|---|---|---|---|
+| 81 | 3 | 1:48.2 | Fine | happy | Come on, partner. We'll be late. | Fine stands and heads out, Pip follows |
+| 82 | 4 | 2:57.3 | Fine | happy | See you after school, partner. | a wave each, Fine and Dot leave for the case |
+| 83 | 9 | 6:55.6 | Krell | cold | You should have stayed down. | the fire cone that opens round two |
+| 84 | 13 | 12:14.0 | Pip | neutral | Hold on, Dad. I'm coming. | Pip goes for the window |
+| 85 | 14 | 12:39.8 | Fine | angry | Then let's finish this. | Fine steps in; Krell answers with lightning |
+| 86 | 17 | 15:12.0 | Krell | cold | Keepers. Bring me the watch. | the Keepers attack the family |

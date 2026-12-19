@@ -7,4 +7,4 @@ C.insert(5,12,{after:-1,s0:20});                             // the watch, no cl
 // camera, from the shot list
 C.shot(0,'floor',{who:'ins'});
 sc.talk();
-module.exports=L.out(sc,{LOC:'street',RUIN:L.ruin(2),DAMAGE:[[0,'ins','scorch']],SPECX:{ins:{x:['bbadge']}}});
+module.exports=L.out(sc,{LOC:'street',STREET:'square',RUIN:L.ruin(2,[[44,-34,22],[38,-76,20],[48,-100,14]]),DAMAGE:[[0,'ins','scorch']],SPECX:{ins:{x:['bbadge']}}});

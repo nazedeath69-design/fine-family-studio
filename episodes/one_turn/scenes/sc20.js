@@ -12,5 +12,5 @@ C.insert(27,35,{after:-1,s0:20});                             // 20.3 the watch:
 // camera, from the shot list
 C.shot(0,'wide');C.shot(15,'two',{a:'ins',b:'pip',z:1.8});C.shot(27,'single',{who:'gra',z:2.4,ok:1});
 sc.talk();
-module.exports=L.out(sc,{LOC:'street',RUIN:L.ruin(1),HOLDS:[{who:'ins',k:'magnifier',t0:18}],DAMAGE:[[0,'ins','bandage'],[0,'pip','sling']],
+module.exports=L.out(sc,{LOC:'street',STREET:'home',RUIN:L.ruin(1),HOLDS:[{who:'ins',k:'magnifier',t0:18}],DAMAGE:[[0,'ins','bandage'],[0,'pip','sling']],
   SPECX:{ins:{x:['bbadge']},pip:{hat:'paperhat',hatc:0xe6e1d3,x:['cbadge']}}});

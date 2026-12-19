@@ -71,7 +71,7 @@ q('5.5', '4:27', 'SFX', X('k_ping.wav'), 'Visor scan locks: ping', 'Act-out: "An
 
 # ---------- Scene 6: the gate (4:34-5:24) ----------
 q('6.1', '4:34', 'AMB', P('crowd_scream'), 'Crowd screaming, running', 'Panic', d=10, g=-12, fo=4)
-q('6.1', '4:34', 'MUS', M('war_braams'), 'Dark war braams over the ruins', 'Invasion: deep and menacing', d=50, g=-12, fi=1, fo=3)
+q('6.1', '4:34', 'MUS', M('war_braams'), 'Dark war braams over the ruins', 'Invasion: deep and menacing', d=50, g=-9, fi=1, fo=3)
 q('6.1', '4:36', 'SFX', P('keeper_march'), 'Keepers\' heavy mechanical march', 'Keepers advancing', d=30, g=-12, loop=1, fo=2)
 q('6.1', '4:40', 'SFX', P('gate_creak'), 'Iron gate strains under Brick', 'Brick holding the gate', g=-8)
 q('6.1', '4:52', 'SFX', P('metal_clang2'), 'Keeper hits the gate bars', 'Brick takes it', g=-6)
@@ -239,7 +239,10 @@ for i, f in enumerate(sorted(glob.glob(os.path.join(os.path.dirname(os.path.absp
     E = json.load(open(f)); sid = os.path.basename(f)[2:-5]; n = 0
     for e in E['log']:
         t = round(E['T0'] + e['t'], 3); k = e['k']; g = e.get('g') or 1
+        if k in ('zap', 'fire', 'ice', 'kbolt', 'kgrav'):   # R7: the power charges before it fires
+            q(sid, round(t - .7, 3), 'SFX', X('pw_hum.wav'), f'{k} charges up', 'Charge before release', d=.75, g=-15, fi=.5, fo=.1)
         if any(abs(t - h) < .12 for h in HAND): continue   # a hand-placed sound already sits on this frame
+        if k == 'whoosh': q(sid, t, 'SFX', X('pw_whoosh.wav'), 'Keeper boot jets fire', 'Take-off', g=-11); n += 1; continue
         rcv = e.get('rcv') or ''
         if k == 'hit':
             s_, gg = HP.get(g, HP[1])[n % 2]; q(sid, t, 'SFX', s_, f'Hit ({e["who"]} on {rcv or "?"}, grade {g})', 'Every blow is heard', g=gg)
@@ -256,10 +259,15 @@ VS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pa
 assert len(STARTS) == len(VS) == 80 and STARTS == sorted(STARTS)
 for t, v in zip(STARTS, VS):
     q(str(v['scene']), t, 'DLG', f"./voice/line_{v['n']:02d}.flac", f"{WHO[v['who']]}: {v['text']}", f"line {v['n']} ({v['emo']})")
+# R7: short lines that start an action (an exit, an attack), only where the action needed a reason
+for sc_, t, n, who, text in [(3, 108.2, 81, 'ins', "Come on, partner. We'll be late."), (4, 177.3, 82, 'ins', 'See you after school, partner.'),
+                             (9, 415.6, 83, 'krl', 'You should have stayed down.'), (13, 734.0, 84, 'pip', "Hold on, Dad. I'm coming."),
+                             (14, 759.8, 85, 'ins', "Then let's finish this."), (17, 912.0, 86, 'krl', 'Keepers. Bring me the watch.')]:
+    q(str(sc_), t, 'DLG', f'./voice/line_{n}.flac', f'{WHO[who]}: {text}', f'line {n} (R7 motivating line)')
 
 # ---------- Round 3 additions: Krell wrecks the street (5.3b), new fight moves (weave, parry, catch, wall smash) ----------
 # Times are the renders' output seconds (scene start + output time of the contact, hit-stops included).
-for i, (t, x) in enumerate([(243.2, 'clockmaker upper floor'), (244.4, 'clockmaker shop window'), (245.8, 'Fine Print upper floor')]):
+for i, (t, x) in enumerate([(243.2, 'post office upper floor'), (244.4, 'post office shop window'), (245.8, 'bank upper floor')]):
     q('5.3', t, 'SFX', P('electric_zap2'), f'Gauntlet bolt into the {x}', 'He shows what "save you" means', g=-8)
     q('5.3', round(t + .12, 2), 'SFX', P('glass_smash2') if i == 1 else P('stone_crumble'), f'The wall breaks: {x}', 'The city broken before the fight', g=-6)
 q('5.3', 246.9, 'SFX', P('electric_zap'), 'Last bolt into the cobbles', 'At their feet', g=-8)
@@ -271,7 +279,7 @@ q('F2', 445.2, 'SFX', X('whoosh.mp3'), 'Krell\'s cross misses: Fine weaves under
 q('F2', 446.4, 'SFX', X('pw_shieldhit.wav'), 'Forearm parry of the haymaker', 'Block', g=-8)
 q('F2', 447.1, 'SFX', X('hit2.wav'), 'Counter punch into the opening', 'Answer', g=-6)
 q('F2', 492.4, 'SFX', X('bodyhit1.mp3'), 'Fine catches Krell\'s cross (grip)', 'Punch catch', g=-10)
-q('F2', 493.3, 'SFX', X('hit4.wav'), 'Haymaker: Krell flies into the clockmaker\'s wall', 'Toss', g=-5)
+q('F2', 493.3, 'SFX', X('hit4.wav'), 'Haymaker: Krell flies into the post office wall', 'Toss', g=-5)
 q('F2', 494.0, 'SFX', X('smash.wav'), 'The shopfront breaks around him', 'Environment destruction', g=-6)
 q('F2', 494.05, 'SFX', P('stone_crumble'), 'Masonry falls on him', 'Weight', g=-8)
 q('F3', 790.9, 'SFX', X('pw_shieldhit.wav'), 'Forearm parry of Krell\'s answer', 'Block', g=-8)
@@ -293,3 +301,21 @@ for c in C:
     if 'HERO' in c.get('desc', ''): c['hero'] = 1   # hero hits may sit 1 dB closer to the voices
 json.dump({'length': 18 * 60 + 23, 'lufs': -13.7, 'bus_ratio': 1.0, 'sfx_cap': -23, 'sfx_duck': -6, 'fights': [[344, 364], [414, 524], [764, 812], [904, 954], [970, 994]], 'dips': [[72, 80, -10], [819.3, 824.2, -9], [1062, 1066, -12]], 'lowpass': [[386, 391.5, 2500]], 'sheet_head': head, 'cues': C}, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'part1_audio_cues.json'), 'w'), indent=0)
 print(len(C), 'cues;', sum(c['layer'] == 'MEME' for c in C), 'meme;', sum(c['layer'] == 'ANIME' for c in C), 'anime')
+
+# ---------- R7 continuous flow: the edit removes dead time (cuts.json from scenes/cutplan.js); the mix and the subtitles run on the cut clock ----------
+CUTS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cuts.json'))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cuts.json')) else []
+def cut(t):  # render clock -> cut clock (a time inside a removed span lands on its start)
+    return round(t - sum(min(max(t - c['t0'], 0), c['t1'] - c['t0']) for c in CUTS), 3)
+def inside(t): return any(c['t0'] < t < c['t1'] for c in CUTS)
+CC, dropped = [], []
+for c in C:
+    if c['layer'] == 'DLG': assert not inside(c['t']), f"line inside a cut: {c['desc']}"
+    if inside(c['t']) and not c.get('d'): dropped.append(c); continue   # a one-shot in removed dead time goes with it
+    n = dict(c); n['t'] = cut(c['t'])
+    if c.get('d'): n['d'] = round(max(.3, cut(c['t'] + c['d']) - cut(c['t'])), 2)
+    CC.append(n)
+cfg = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'part1_audio_cues.json')))
+R = lambda L: [[cut(a), cut(b)] + list(x) for a, b, *x in L]
+cfg.update(cues=CC, length=round(cut(cfg['length']), 2), fights=R(cfg['fights']), dips=R(cfg['dips']), lowpass=R(cfg['lowpass']))
+json.dump(cfg, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'part1_audio_cues_cut.json'), 'w'), indent=0)
+print(f"cut clock: {len(CUTS)} cuts, {sum(c['t1'] - c['t0'] for c in CUTS):.1f} s out, length {cfg['length']} s; dropped one-shots: {[round(d['t'], 2) for d in dropped]}")

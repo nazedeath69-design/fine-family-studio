@@ -11,9 +11,9 @@ C.go('dot',25,140,true);C.mood('dot',25,'excited');C.mood('pip',27,'excited');  
 C.mood('ins',36,'neutral');C.move('ins',38.6,'crouch',.3);  // kneels to Pip's level
 C.mood('ins',42,'happy');C.mood('pip',42,'sad');C.mood('ins',51,'neutral');
 C.prop('schoolsign',40);   // shortcut: the sign is up for the whole scene (props have no show time)C.mood('pip',58,'neutral');
-C.go('ins',60,280);C.go('dot',60.4,295);C.go('pip',63,52);C.mood('pip',64,'sad'); // Pip watches them go
+C.move('ins',58.9,'wave',1);C.move('pip',59.4,'wave',1);C.go('ins',60.2,280);C.go('dot',60.6,295);   // R7: "See you after school, partner." (57.3), a wave each, then offC.go('pip',63,52);C.mood('pip',64,'sad'); // Pip watches them go
 // camera, from the shot list
 C.shot(0,'dolly',{who:'ins',z:1.5});C.shot(25,'wide');C.shot(50,'two',{a:'ins',b:'pip',z:2});C.shot(62,'wide');
 sc.talk();
-module.exports=L.out(sc,{LOC:'street',HOLDS:[{who:'dot',k:'compass',t0:0},{who:'bri',k:'sofa',t0:0,big:1}],
+module.exports=L.out(sc,{LOC:'street',STREET:'school',HOLDS:[{who:'dot',k:'compass',t0:0},{who:'bri',k:'sofa',t0:0,big:1}],
   SPECX:{ins:{x:['bbadge']},pip:{hat:'paperhat',hatc:0xe6e1d3,x:['cbadge']}}});

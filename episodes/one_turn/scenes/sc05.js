@@ -24,5 +24,5 @@ C.scan('vil','ins',70,{dur:3.4});C.mood('vil',73.5,'surprised');C.mood('vil',75,
 // camera, from the shot list
 C.shot(0,'wide');C.shot(45,'low',{who:'vil',z0:2.2,z1:1.4,d:3.5,ok:1});C.shot(48.4,'wide',{ok:1});C.shot(70,'two',{a:'vil',b:'ins',z:1.5});
 sc.talk();
-module.exports=L.out(sc,{LOC:'street',HOLDS:[{who:'min',k:'camera',t0:0},{who:'gua',k:'paper',t0:54}],
+module.exports=L.out(sc,{LOC:'street',STREET:'square',HOLDS:[{who:'min',k:'camera',t0:0},{who:'gua',k:'paper',t0:54}],
   SPECX:{ins:{x:['bbadge']}}});

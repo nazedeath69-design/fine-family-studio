@@ -5,4 +5,4 @@ C.weather(0,{dawn:1});C.pigeons(70,96,180);
 C.hide('ins',0);C.hide('vil',0);
 C.add('cle',-20,1,'happy');C.go('cle',0.5,260);              // a clerk crosses to open the shop
 sc.talk();
-module.exports=L.out(sc,{LOC:'street',TITLE:'That morning.'});
+module.exports=L.out(sc,{LOC:'street',STREET:'home',TITLE:'That morning.'});

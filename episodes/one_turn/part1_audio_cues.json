@@ -534,7 +534,7 @@
 "snd": "music/war_braams.mp3",
 "desc": "Dark war braams over the ruins",
 "why": "Invasion: deep and menacing",
-"g": -12,
+"g": -9,
 "d": 50,
 "fi": 1,
 "fo": 3
@@ -1885,7 +1885,7 @@
 },
 {
 "shot": "07",
-"t": 345.63,
+"t": 345.6,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -1895,12 +1895,24 @@
 },
 {
 "shot": "07",
-"t": 347.3,
+"t": 347.27,
 "layer": "SFX",
 "snd": "sfx/hit2.wav",
 "desc": "Hit (vil on ins, grade 2)",
 "why": "Every blow is heard",
 "g": -14
+},
+{
+"shot": "07",
+"t": 347.5,
+"layer": "SFX",
+"snd": "sfx/pw_hum.wav",
+"desc": "fire charges up",
+"why": "Charge before release",
+"g": -20,
+"d": 0.75,
+"fi": 0.5,
+"fo": 0.1
 },
 {
 "shot": "07",
@@ -1912,8 +1924,53 @@
 "g": -11
 },
 {
+"shot": "07",
+"t": 349.33,
+"layer": "SFX",
+"snd": "sfx/pw_hum.wav",
+"desc": "zap charges up",
+"why": "Charge before release",
+"g": -20,
+"d": 0.75,
+"fi": 0.5,
+"fo": 0.1
+},
+{
+"shot": "07",
+"t": 350.67,
+"layer": "SFX",
+"snd": "sfx/p1/body_fall.mp3",
+"desc": "Body hits the ground",
+"why": "Weight",
+"g": -13
+},
+{
+"shot": "08b",
+"t": 397.3,
+"layer": "SFX",
+"snd": "sfx/pw_hum.wav",
+"desc": "zap charges up",
+"why": "Charge before release",
+"g": -20,
+"d": 0.75,
+"fi": 0.5,
+"fo": 0.1
+},
+{
 "shot": "09",
-"t": 433.42,
+"t": 419.2,
+"layer": "SFX",
+"snd": "sfx/pw_hum.wav",
+"desc": "fire charges up",
+"why": "Charge before release",
+"g": -20,
+"d": 0.75,
+"fi": 0.5,
+"fo": 0.1
+},
+{
+"shot": "09",
+"t": 433.32,
 "layer": "SFX",
 "snd": "sfx/whoosh.mp3",
 "desc": "Swing misses",
@@ -1923,12 +1980,24 @@
 },
 {
 "shot": "09",
-"t": 433.87,
+"t": 433.77,
 "layer": "SFX",
 "snd": "sfx/bodyhit1.mp3",
 "desc": "Hit (ins on vil, grade 2)",
 "why": "Every blow is heard",
 "g": -14
+},
+{
+"shot": "09",
+"t": 436.4,
+"layer": "SFX",
+"snd": "sfx/pw_hum.wav",
+"desc": "ice charges up",
+"why": "Charge before release",
+"g": -20,
+"d": 0.75,
+"fi": 0.5,
+"fo": 0.1
 },
 {
 "shot": "09",
@@ -1970,7 +2039,7 @@
 },
 {
 "shot": "09",
-"t": 455.12,
+"t": 455.02,
 "layer": "SFX",
 "snd": "sfx/whoosh.mp3",
 "desc": "Swing misses",
@@ -1980,7 +2049,7 @@
 },
 {
 "shot": "09",
-"t": 455.97,
+"t": 455.87,
 "layer": "SFX",
 "snd": "sfx/bodyhit1.mp3",
 "desc": "Hit (ins on vil, grade 2)",
@@ -1989,12 +2058,36 @@
 },
 {
 "shot": "09",
-"t": 456.47,
+"t": 456.77,
 "layer": "SFX",
 "snd": "sfx/hit2.wav",
 "desc": "Hit (vil on ins, grade 2)",
 "why": "Every blow is heard",
 "g": -14
+},
+{
+"shot": "09",
+"t": 459.23,
+"layer": "SFX",
+"snd": "sfx/pw_hum.wav",
+"desc": "kbolt charges up",
+"why": "Charge before release",
+"g": -20,
+"d": 0.75,
+"fi": 0.5,
+"fo": 0.1
+},
+{
+"shot": "09",
+"t": 483.3,
+"layer": "SFX",
+"snd": "sfx/pw_hum.wav",
+"desc": "kbolt charges up",
+"why": "Charge before release",
+"g": -20,
+"d": 0.75,
+"fi": 0.5,
+"fo": 0.1
 },
 {
 "shot": "09",
@@ -2035,6 +2128,60 @@
 },
 {
 "shot": "14",
+"t": 751.37,
+"layer": "SFX",
+"snd": "sfx/pw_whoosh.wav",
+"desc": "Keeper boot jets fire",
+"why": "Take-off",
+"g": -16
+},
+{
+"shot": "14",
+"t": 756.5,
+"layer": "SFX",
+"snd": "sfx/p1/body_fall.mp3",
+"desc": "Body hits the ground",
+"why": "Weight",
+"g": -13
+},
+{
+"shot": "14",
+"t": 766.23,
+"layer": "SFX",
+"snd": "sfx/pw_hum.wav",
+"desc": "kbolt charges up",
+"why": "Charge before release",
+"g": -20,
+"d": 0.75,
+"fi": 0.5,
+"fo": 0.1
+},
+{
+"shot": "14",
+"t": 774.4,
+"layer": "SFX",
+"snd": "sfx/pw_hum.wav",
+"desc": "ice charges up",
+"why": "Charge before release",
+"g": -20,
+"d": 0.75,
+"fi": 0.5,
+"fo": 0.1
+},
+{
+"shot": "14",
+"t": 781.4,
+"layer": "SFX",
+"snd": "sfx/pw_hum.wav",
+"desc": "fire charges up",
+"why": "Charge before release",
+"g": -20,
+"d": 0.75,
+"fi": 0.5,
+"fo": 0.1
+},
+{
+"shot": "14",
 "t": 790.87,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
@@ -2045,13 +2192,25 @@
 },
 {
 "shot": "14",
-"t": 793.52,
+"t": 793.69,
 "layer": "SFX",
 "snd": "sfx/whoosh.mp3",
 "desc": "Swing misses",
 "why": "Near miss",
 "g": -21,
 "rate": 1.3
+},
+{
+"shot": "15",
+"t": 820.7,
+"layer": "SFX",
+"snd": "sfx/pw_hum.wav",
+"desc": "kgrav charges up",
+"why": "Charge before release",
+"g": -20,
+"d": 0.75,
+"fi": 0.5,
+"fo": 0.1
 },
 {
 "shot": "17",
@@ -2128,6 +2287,15 @@
 },
 {
 "shot": "17",
+"t": 917.37,
+"layer": "SFX",
+"snd": "sfx/pw_whoosh.wav",
+"desc": "Keeper boot jets fire",
+"why": "Take-off",
+"g": -16
+},
+{
+"shot": "17",
 "t": 917.47,
 "layer": "SFX",
 "snd": "sfx/smash.wav",
@@ -2137,12 +2305,33 @@
 },
 {
 "shot": "17",
+"t": 917.9,
+"layer": "SFX",
+"snd": "sfx/pw_hum.wav",
+"desc": "zap charges up",
+"why": "Charge before release",
+"g": -20,
+"d": 0.75,
+"fi": 0.5,
+"fo": 0.1
+},
+{
+"shot": "17",
 "t": 918.6,
 "layer": "SFX",
-"snd": "sfx/hit1.wav",
+"snd": "sfx/hit2.wav",
 "desc": "Hit (kp3 on bri, grade 1)",
 "why": "Every blow is heard",
 "g": -18
+},
+{
+"shot": "17",
+"t": 920,
+"layer": "SFX",
+"snd": "sfx/p1/body_fall.mp3",
+"desc": "Body hits the ground",
+"why": "Weight",
+"g": -13
 },
 {
 "shot": "17",
@@ -2164,7 +2353,7 @@
 },
 {
 "shot": "17",
-"t": 921.57,
+"t": 921.63,
 "layer": "SFX",
 "snd": "sfx/smash.wav",
 "desc": "Keeper breaks apart",
@@ -2237,7 +2426,7 @@
 },
 {
 "shot": "17",
-"t": 929.63,
+"t": 929.7,
 "layer": "SFX",
 "snd": "sfx/smash.wav",
 "desc": "Keeper breaks apart",
@@ -2965,11 +3154,65 @@
 "g": 0
 },
 {
+"shot": "3",
+"t": 108.2,
+"layer": "DLG",
+"snd": "./voice/line_81.flac",
+"desc": "Fine: Come on, partner. We'll be late.",
+"why": "line 81 (R7 motivating line)",
+"g": 0
+},
+{
+"shot": "4",
+"t": 177.3,
+"layer": "DLG",
+"snd": "./voice/line_82.flac",
+"desc": "Fine: See you after school, partner.",
+"why": "line 82 (R7 motivating line)",
+"g": 0
+},
+{
+"shot": "9",
+"t": 415.6,
+"layer": "DLG",
+"snd": "./voice/line_83.flac",
+"desc": "Krell: You should have stayed down.",
+"why": "line 83 (R7 motivating line)",
+"g": 0
+},
+{
+"shot": "13",
+"t": 734.0,
+"layer": "DLG",
+"snd": "./voice/line_84.flac",
+"desc": "Pip: Hold on, Dad. I'm coming.",
+"why": "line 84 (R7 motivating line)",
+"g": 0
+},
+{
+"shot": "14",
+"t": 759.8,
+"layer": "DLG",
+"snd": "./voice/line_85.flac",
+"desc": "Fine: Then let's finish this.",
+"why": "line 85 (R7 motivating line)",
+"g": 0
+},
+{
+"shot": "17",
+"t": 912.0,
+"layer": "DLG",
+"snd": "./voice/line_86.flac",
+"desc": "Krell: Keepers. Bring me the watch.",
+"why": "line 86 (R7 motivating line)",
+"g": 0
+},
+{
 "shot": "5.3",
 "t": 243.2,
 "layer": "SFX",
 "snd": "sfx/p1/electric_zap2.mp3",
-"desc": "Gauntlet bolt into the clockmaker upper floor",
+"desc": "Gauntlet bolt into the post office upper floor",
 "why": "He shows what \"save you\" means",
 "g": -13
 },
@@ -2978,7 +3221,7 @@
 "t": 243.32,
 "layer": "SFX",
 "snd": "sfx/p1/stone_crumble.mp3",
-"desc": "The wall breaks: clockmaker upper floor",
+"desc": "The wall breaks: post office upper floor",
 "why": "The city broken before the fight",
 "g": -11
 },
@@ -2987,7 +3230,7 @@
 "t": 244.4,
 "layer": "SFX",
 "snd": "sfx/p1/electric_zap2.mp3",
-"desc": "Gauntlet bolt into the clockmaker shop window",
+"desc": "Gauntlet bolt into the post office shop window",
 "why": "He shows what \"save you\" means",
 "g": -13
 },
@@ -2996,7 +3239,7 @@
 "t": 244.52,
 "layer": "SFX",
 "snd": "sfx/p1/glass_smash2.mp3",
-"desc": "The wall breaks: clockmaker shop window",
+"desc": "The wall breaks: post office shop window",
 "why": "The city broken before the fight",
 "g": -11
 },
@@ -3005,7 +3248,7 @@
 "t": 245.8,
 "layer": "SFX",
 "snd": "sfx/p1/electric_zap2.mp3",
-"desc": "Gauntlet bolt into the Fine Print upper floor",
+"desc": "Gauntlet bolt into the bank upper floor",
 "why": "He shows what \"save you\" means",
 "g": -13
 },
@@ -3014,7 +3257,7 @@
 "t": 245.92,
 "layer": "SFX",
 "snd": "sfx/p1/stone_crumble.mp3",
-"desc": "The wall breaks: Fine Print upper floor",
+"desc": "The wall breaks: bank upper floor",
 "why": "The city broken before the fight",
 "g": -11
 },
@@ -3110,7 +3353,7 @@
 "t": 493.3,
 "layer": "SFX",
 "snd": "sfx/hit4.wav",
-"desc": "Haymaker: Krell flies into the clockmaker's wall",
+"desc": "Haymaker: Krell flies into the post office wall",
 "why": "Toss",
 "g": -10
 },

@@ -16,6 +16,6 @@ C.mood('min',50.3,'happy');C.mood('ins',53.4,'neutral');C.mood('gra',56.8,'neutr
 C.mood('gra',63.6,'happy');['min','ins','pip'].forEach(id=>C.mood(id,65.8,'confused'));
 C.mood('min',70,'happy');C.mood('pip',72,'happy');C.mood('ins',74,'neutral');
 // out the door for school: Fine stands, Pip follows
-C.go('ins',80.5,250);C.go('pip',82.2,262);C.mood('pip',81,'excited');
+C.mood('ins',76,'happy');C.go('ins',78,250);C.go('pip',79,262);C.mood('pip',78.4,'excited');   // R7: "Come on, partner. We'll be late." (76.2) starts the exit
 sc.talk();
 module.exports=L.out(sc,{LOC:'kitchen',SPECX:{ins:{x:['bbadge']},pip:{hat:'paperhat',hatc:0xe6e1d3,x:['cbadge']}}});

@@ -10,4 +10,4 @@ C.go('vil',30,134);C.STAIRWALK.push({who:'vil',t0:32,t1:37,x0:134,x1:230});C.hid
 // camera, from the shot list
 C.shot(0,'wide');C.shot(12,'push',{who:'vil',z0:1.6,z1:1.85,d:14});C.shot(26,'two',{a:'ins',b:'vil'});
 sc.talk();
-module.exports=L.out(sc,{LOC:'street',RUIN:L.ruin(2),GSHATTER:{who:'vil',t:-6},DAMAGE:[[0,'ins','dent'],[0,'ins','scorch']],SPECX:{ins:{x:['bbadge']}}});
+module.exports=L.out(sc,{LOC:'street',STREET:'plaza',RUIN:L.ruin(2),GSHATTER:{who:'vil',t:-6},DAMAGE:[[0,'ins','dent'],[0,'ins','scorch']],SPECX:{ins:{x:['bbadge']}}});

@@ -14,6 +14,9 @@ done
 ffmpeg -v error -y -f lavfi -i color=c=0x0b0d14:s=1920x1080:r=30:d=4 -vf "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf:text='Part 2\: The Other Sky':fontcolor=0xe6c06a:fontsize=84:x=(w-tw)/2:y=(h-th)/2" -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p card.mp4
 echo "file 'card.mp4'" >> list.txt
 [ $fail = 0 ] || { echo "GATE FAILED: not assembling"; exit 1; }
-ffmpeg -v error -y -f concat -safe 0 -i list.txt -i "$EP/part1_audio_mix.mp3" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest "$EP/part1_full.mp4"
+# R7 continuous flow: drop the dead time listed in ../cuts.json (scenes/cutplan.js); the mix is already on the cut clock
+SEL=$(python3 -c "import json,os;c=json.load(open('$EP/cuts.json')) if os.path.exists('$EP/cuts.json') else [];print('+'.join(f'between(t,{x[\"t0\"]},{x[\"t1\"]-1/30:.4f})' for x in c) or '0')")
+if [ "$SEL" = "0" ]; then ffmpeg -v error -y -f concat -safe 0 -i list.txt -i "$EP/part1_audio_mix.mp3" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest "$EP/part1_full.mp4"
+else ffmpeg -v error -y -f concat -safe 0 -i list.txt -i "$EP/part1_audio_mix.mp3" -filter_complex "[0:v]select='not($SEL)',setpts=N/30/TB[v]" -map "[v]" -map 1:a -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -shortest "$EP/part1_full.mp4"; fi
 v=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "$EP/part1_full.mp4"); a=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$EP/part1_audio_mix.mp3")
 echo "picture $v s, mix $a s"; awk -v v="$v" -v a="$a" 'BEGIN{d=v-a;if(d<0)d=-d;exit !(d<0.1)}' && echo "assemble: OK" || echo "assemble: LENGTH MISMATCH"

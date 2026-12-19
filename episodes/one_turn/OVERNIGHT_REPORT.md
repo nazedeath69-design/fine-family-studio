@@ -146,3 +146,24 @@ From a frame-every-20-seconds audit of the whole episode:
 - Trim checked real (p_real 0.87, 0 of 13 windows synthetic). Mix: -14.9 LUFS, true peak -2.1 dBFS, LRA 6.2; ruin stretch -14.8 LUFS.
 - Credit added to CREDITS.md and the description. Licence confirmed on freesound.org: CC BY 4.0.
 - Options 1-7 and the original theme script stay in `ruin_music_choices/` for later.
+
+## Round 7 (19 Dec): flow, streets, motivating lines, powers, matter.js
+- **Ruined-city music:** the director's pick, dark war braams (Lost_Dream, freesound 576581, CC BY 4.0), raised from -12 to -9 dB.
+- **Continuous flow:** `scenes/cutplan.js` reads every scene's script (moves, walks, lines, effects) and cuts idle spans over 2 s,
+  keeping 1 s of breath and cutting on a camera change; fight cuts are whole beats of the fight music. 62 cuts, 216 s of waiting removed.
+  `assemble.sh` applies `cuts.json`; the audio cues are remapped to the cut clock (`part1_audio_cues_cut.json`), no line lands in a cut.
+- **Episode length is now 14:47**, just under the studio's 15-20 min target. Options: keep it, or add a scene.
+- **Unique streets:** five street sets (home, school row, bank square, hotel gate, theatre plaza), each with its own shop signs,
+  palettes, upper floors, awnings, window displays and props. Every street scene names its set (`STREET`).
+- **Motivating lines (lines 81-86):** only where an action needed a reason: leaving for school (sc03, sc04), Krell's
+  "You should have stayed down." (sc09), Pip's "Hold on, Dad. I'm coming." (sc13), Fine's "Then let's finish this." (sc14),
+  Krell's "Keepers. Bring me the watch." (sc17).
+- **Powers:** every ranged power charges first (inward sparks, growing core, release ring and ground flash), with a real charge hum
+  0.7 s before; Fine is blasted into the bank (sc07), the wall bursts into rigid brick chunks, and the hole stays in the later
+  scenes; Keepers fly on boot jets (sc14 hover, sc17 take-off and air laser) with a real jet whoosh.
+- **matter.js 0.20** installed (`skills/fine-family-studio/tools/node_modules`, not committed; `npm install` in that folder) and
+  used for the destruction debris; the page falls back to its own integrator if it is missing.
+- References: 80.lv Kamehameha-style VFX and giant-laser case study, realtimevfx pulse cannon breakdown, stylized energy-beam
+  breakdown, befores & afters "The feel of flight", ILM.
+- Checks: 20 scenes re-rendered, no render errors; motion flags are the known 7-9 px steps and the intended dash in sc07.
+  Mix -14.7 LUFS, peak -2.1 dBFS; only the hero gauntlet hit sits near voice level (intended).

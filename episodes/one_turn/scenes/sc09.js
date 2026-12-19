@@ -44,5 +44,5 @@ C.shot(T(26.4),'push',{who:'ins',z0:1.3,z1:1.6,d:4});C.shot(T(30.4),'track',{a:'
 C.shot(T(50.6),'single',{who:'min',ok:1});C.shot(T(56),'wide',{ok:1});C.shot(T(62.6),'hero',{who:'ins',ok:1});C.shot(T(66),'wide',{ok:1});
 C.shot(T(74.4),'track',{a:'ins',b:'vil',ok:1});C.shot(+(fly.tc-.2).toFixed(2),'wide',{ok:1});C.shot(T(86),'two',{a:'ins',b:'vil',ok:1});
 sc.talk();
-module.exports=L.out(sc,{LOC:'street',RUIN:L.ruin(2),GPROPS:[{k:'coat',x:66,t:0.2}],
+module.exports=L.out(sc,{LOC:'street',STREET:'square',RUIN:L.ruin(2,[[44,-34,22],[38,-76,20],[48,-100,14]]),GPROPS:[{k:'coat',x:66,t:0.2}],
   DAMAGE:[[0.2,'ins','outfit:shirt'],[0.2,'ins','shirt:0xd9d4c6']],SPECX:{ins:{x:['bbadge']}}});

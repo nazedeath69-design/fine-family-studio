@@ -17,5 +17,5 @@ C.move('vil',T(37.4),'crouch',.2);C.mood('vil',T(37.4),'sad');C.mood('ins',T(38)
 C.shot(0,'push',{who:'ins',z0:1,z1:1.1,d:13});C.shot(20,'track',{a:'ins',b:'vil',ok:1});C.shot(26,'two',{a:'ins',b:'vil',ok:1});
 C.shot(29.6,'single',{who:'pip',z:2,ok:1});C.shot(31.6,'two',{a:'ins',b:'vil',ok:1});C.shot(+(tc-.6).toFixed(2),'push',{x:170,z0:1.6,z1:2,d:3});C.shot(T(37),'wide',{ok:1});
 sc.talk();
-module.exports=L.out(sc,{LOC:'street',RUIN:L.ruin(2),GSHATTER:{who:'vil',t:tc},DAMAGE:[[0,'ins','dent'],[0,'ins','scorch']],
+module.exports=L.out(sc,{LOC:'street',STREET:'plaza',RUIN:L.ruin(2),GSHATTER:{who:'vil',t:tc},DAMAGE:[[0,'ins','dent'],[0,'ins','scorch']],
   SPECX:{ins:{x:['bbadge']},pip:{hat:'paperhat',hatc:0xe6e1d3,x:['cbadge']}}});

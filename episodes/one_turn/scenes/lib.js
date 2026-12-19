@@ -47,5 +47,5 @@ function out(sc,extra={}){
 const FREEZE={1:0,2:2,3:4},FZ=e=>e[1]==='hit'?FREEZE[e[2]]:e[1]==='block'?1:e[1]==='clash'?2:e[1]==='fall'&&e[5]==='slam'?2:e[1]==='beamclash'?2:0;   // as fight_cap.js
 const lead=(m,spd=1)=>{const c=Choreo({x:{ins:0,vil:50}});return ['laser','blast'].includes(m)?c[m](0,'ins'):c.strike(0,'ins',m,{spd});};   // laser/blast: time to the shot landing   // seconds from a strike's start to its contact
 // the street after Krell's attack in scene 5: the holes he blasted (x, y above the street, radius) and the crater in the cobbles stay in every later scene
-const ruin=(lv=2)=>({t:-10,lv,holes:[[192,-94,13],[175,-42,11],[24,-94,13]],craters:[[96,1]]});
+const ruin=(lv=2,more=[])=>({t:-10,lv,holes:[[192,-94,13],[175,-42,11],[24,-94,13]].concat(more),craters:[[96,1]]});   // more: extra holes for one stretch of town
 module.exports={scene,out,ID,lead,ruin};

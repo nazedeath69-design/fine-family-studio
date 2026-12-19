@@ -13,4 +13,4 @@ C.mood('min',15,'sad');C.mood('ins',17,'neutral');
 // camera, from the shot list
 C.shot(0,'wide');C.shot(15,'single',{who:'min',z:2.4,ok:1});
 sc.talk();
-module.exports=L.out(sc,{LOC:'street',RUIN:L.ruin(2),HOLDS:[{who:'min',k:'camera',t0:0,t1:16}],DAMAGE:[[0,'ins','scorch']],SPECX:{ins:{x:['bbadge']}}});
+module.exports=L.out(sc,{LOC:'street',STREET:'square',RUIN:L.ruin(2,[[44,-34,22],[38,-76,20],[48,-100,14]]),HOLDS:[{who:'min',k:'camera',t0:0,t1:16}],DAMAGE:[[0,'ins','scorch']],SPECX:{ins:{x:['bbadge']}}});

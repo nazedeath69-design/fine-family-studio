@@ -1,6 +1,6 @@
 # Part 1 "One Turn": upload package
 
-Upload file: `part1_full.mp4` (1920x1080, 30 fps, 18:23). Captions: upload `part1_subtitles.srt` as English subtitles. Don't burn them in.
+Upload file: `part1_full.mp4` (1920x1080, 30 fps, 14:47). Captions: upload `part1_subtitles.srt` as English subtitles. Don't burn them in.
 
 ## Title options (pick one)
 1. He Gets One Turn. The Villain Gets Everything Else.
@@ -21,26 +21,26 @@ Inspector Fine has one power: one turn of the watch. Is it enough?
 
 Chapters
 0:00 The last turn
-0:22 That morning
-0:32 Breakfast
-2:00 The walk
-3:14 The sky splits
-4:34 The gate
-5:24 Round one
-6:14 The watch
-6:54 Round two
-8:44 What you love
-9:44 How long
-10:54 Soup and salt shakers
-12:04 The window
-12:29 Fake victory
-13:34 The dark moment
-14:34 Standing with someone
-15:04 The bell
-15:54 One turn
-16:34 Thirty days
-17:14 Partners
-17:49 The other sky
+0:20 That morning
+0:29 Breakfast
+1:39 The walk
+2:37 The sky splits
+3:43 The gate
+4:28 Round one
+5:06 The watch
+5:39 Round two
+7:03 What you love
+7:48 How long
+8:27 Soup and salt shakers
+9:21 The window
+9:37 Fake victory
+10:27 The dark moment
+11:20 Standing with someone
+11:46 The bell
+12:26 One turn
+13:02 Thirty days
+13:42 Partners
+14:13 The other sky
 
 Part 2: The Other Sky. [link when published]
 

@@ -11,4 +11,4 @@ C.guard('ins',16);C.mood('ins',16,'angry');C.mood('vil',16.5,'surprised');C.mood
 // camera, from the shot list
 C.shot(0,'push',{who:'ins',z0:1,z1:1.1,d:13});
 sc.talk();
-module.exports=L.out(sc,{LOC:'street',RUIN:L.ruin(2),DAMAGE:[[0,'ins','dent'],[0,'ins','scorch']],SPECX:{ins:{x:['bbadge']}}});
+module.exports=L.out(sc,{LOC:'street',STREET:'plaza',RUIN:L.ruin(2),DAMAGE:[[0,'ins','dent'],[0,'ins','scorch']],SPECX:{ins:{x:['bbadge']}}});

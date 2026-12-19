@@ -17,5 +17,5 @@ C.mood('ins',55,'angry');C.mood('min',56,'sad');C.go('min',57,70);
 // camera, from the shot list
 C.shot(0,'wide');C.shot(20,'push',{who:'vil',z0:1.6,z1:1.9,d:12});C.shot(34,'wide');
 sc.talk();
-module.exports=L.out(sc,{LOC:'street',RUIN:L.ruin(2),HOLDS:[{who:'may',k:'napkinflag',t0:0}],
+module.exports=L.out(sc,{LOC:'street',STREET:'square',RUIN:L.ruin(2,[[44,-34,22],[38,-76,20],[48,-100,14]]),HOLDS:[{who:'may',k:'napkinflag',t0:0}],
   DAMAGE:[[0,'ins','outfit:shirt'],[0,'ins','shirt:0xd9d4c6']],SPECX:{ins:{x:['bbadge']},pip:{hat:'paperhat',hatc:0xe6e1d3,x:['cbadge']}}});
