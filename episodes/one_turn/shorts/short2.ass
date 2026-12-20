@@ -1,0 +1,31 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Hook,Inter Display,92,&H0060E0FF,&H0,&H00160C09,&H80000000,-1,0,0,0,100,100,0,0,1,7,3,8,60,60,0,1
+Style: Tag,Inter Display,40,&H00E8E8E8,&H0,&H00160C09,&H0,-1,0,0,0,100,100,2,0,1,4,0,8,60,60,0,1
+Style: Cap,Inter Display,62,&H00FFFFFF,&H0,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,8,90,90,0,1
+Style: End,Inter Display,104,&H0060E0FF,&H0,&H00160C09,&H0,-1,0,0,0,100,100,0,0,1,8,3,5,60,60,0,1
+Style: End2,Inter Display,52,&H00FFFFFF,&H0,&H00160C09,&H0,-1,0,0,0,100,100,0,0,1,5,0,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:54.40,Tag,,0,0,0,,{\pos(540,250)}THE FINE FAMILY  ·  PART 2 OF 2
+Dialogue: 0,0:00:00.00,0:00:54.40,Hook,,0,0,0,,{\pos(540,320)}THE VILLAIN FOUND\NHIS WEAKNESS
+Dialogue: 0,0:00:00.63,0:00:07.44,Cap,,0,0,0,,{\pos(540,1270)}Adaptive response. Triggered by injury. You adapt to what wounds you.
+Dialogue: 0,0:00:08.53,0:00:11.41,Cap,,0,0,0,,{\pos(540,1270)}Then I will wound what you love.
+Dialogue: 0,0:00:12.33,0:00:19.62,Cap,,0,0,0,,{\pos(540,1270)}Stop! Stop! The town hall is yours. Just... stop.
+Dialogue: 0,0:00:20.13,0:00:24.30,Cap,,0,0,0,,{\pos(540,1270)}Wise. Bring me the watch by midnight, Inspector.
+Dialogue: 0,0:00:24.37,0:00:28.28,Cap,,0,0,0,,{\pos(540,1270)}Or I take your town one street at a time.
+Dialogue: 0,0:00:28.90,0:00:30.50,Cap,,0,0,0,,{\pos(540,1270)}[tower bell tolls]
+Dialogue: 0,0:00:31.63,0:00:33.48,Cap,,0,0,0,,{\pos(540,1270)}It's over.
+Dialogue: 0,0:00:35.13,0:00:37.10,Cap,,0,0,0,,{\pos(540,1270)}Look behind you.
+Dialogue: 0,0:00:42.10,0:00:44.08,Cap,,0,0,0,,{\pos(540,1270)}Pip! No!
+Dialogue: 0,0:00:47.33,0:00:50.74,Cap,,0,0,0,,{\pos(540,1270)}One turn is all I need.
+Dialogue: 0,0:00:51.77,0:00:53.37,Cap,,0,0,0,,{\pos(540,1270)}[watch clicks, ticking forward]
+Dialogue: 1,0:00:54.40,0:00:57.40,End,,0,0,0,,{\pos(540,800)\fad(150,0)}HOW DOES IT END?
+Dialogue: 1,0:00:54.65,0:00:57.40,End2,,0,0,0,,{\pos(540,930)\fad(200,0)}▶  FULL EPISODE ON THE CHANNEL
