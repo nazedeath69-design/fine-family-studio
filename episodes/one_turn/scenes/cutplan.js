@@ -3,7 +3,7 @@
 // a cut lands on a camera change when one falls inside the span; inside a fight score it removes whole beats so the hits stay on the music.
 const fs=require('fs'),path=require('path');
 const ORDER="01 02 03 04 05 06 07 08a 08m 08b 09 10 11 12 13 14 15 16 17 18 19 20 21".split(' ');
-const MIN=2.0,KEEP=1.0,TAIL=.8,BEAT=60/143.55;
+const MIN=2.0,KEEP=1.0,TAIL=1.0,BEAT=60/143.55;
 const HOLD={'08b':2.2,'11':2.0,'15':2.0,'16':2.2,'19':2.0};   // emotional beats breathe longer
 const SKIP=['21','08m'];                                     // the sky-filling finale and the 5 s memory stay whole
 const FIGHTS=[[344,364],[414,524],[764,812],[904,954],[970,994]];
@@ -32,7 +32,7 @@ for(const n of ORDER){if(SKIP.includes(n))continue;const m=require(path.join(__d
   const A0=m.T0+c0;if(FIGHTS.some(f=>A0>=f[0]&&A0<f[1])){len=Math.floor(len/BEAT)*BEAT;if(len<BEAT)continue;c0=c1-len;}
   cuts.push({sc:n,t0:+(m.T0+c0).toFixed(3),t1:+(m.T0+c1).toFixed(3),before:w});if(V)console.log(`sc${n} ${c0.toFixed(1)}-${c1.toFixed(1)} (-${len.toFixed(1)} s) before ${w}`);}}
 // R15 pause scan: conversation gaps the activity rule keeps (a face change sits in them), closed by hand to about 1.7 s
-for(const [sc,t0,t1,w] of [['12',683.1,686.4,'Brick soup -> Dot'],['19',1018.85,1020.2,'Krell -> Fine'],['20',1049.0,1050.8,'Brick sorry -> Pip']])cuts.push({sc,t0,t1,before:'R15 '+w});
+for(const [sc,t0,t1,w] of [['12',683.1,686.4,'Brick soup -> Dot'],['19',1018.85,1020.2,'Krell -> Fine'],['20',1049.0,1050.8,'Brick sorry -> Pip'],['16',887.2,892.0,'Mina -> Gramps (R16)']])cuts.push({sc,t0,t1,before:'hand cut: '+w});
 cuts.forEach(c=>{c.t0=Math.round(c.t0*30)/30;c.t1=Math.round(c.t1*30)/30;});   // whole frames: the picture drops exactly the frames the audio clock drops
 cuts.sort((a,b)=>a.t0-b.t0);for(let i=cuts.length-1;i>0;i--)if(cuts[i].t0<=cuts[i-1].t1+1e-6){cuts[i-1].t1=Math.max(cuts[i-1].t1,cuts[i].t1);cuts.splice(i,1);}   // overlapping or touching cuts become one
 fs.writeFileSync(path.join(__dirname,'..','cuts.json'),JSON.stringify(cuts,null,0));

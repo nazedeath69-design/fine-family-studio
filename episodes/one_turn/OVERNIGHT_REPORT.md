@@ -324,3 +324,9 @@ Verdicts are in `correction_directory/` (same structure as the review). Clip tim
 - **Checks:** re-rendered sc01, 04, 05, 06, 08m, 10, 11, 12, 13, 14, 16, 17, 21 (motion clean apart from the Gramps trade jitter
   accepted in R13). Assemble OK (picture = mix, 900.4 s, **15:00.4**); 391 sound cues; flash safety 0 failing windows (18 flashes);
   continuity 0 flags over 22 cuts; -15.1 LUFS, LRA 5.7 LU, peak -2.9 dBFS; identity audit 0 issues.
+
+## Round 16: overlapping lines, long gaps, sc21 huddle
+- Overlaps fixed: Gramps→Pip (was -0.49 s) and Brick→Krell (was -0.42 s); Fine's run-on (0.04 s) given air. Every dialogue gap is now ≥0.1 s.
+- Long gaps closed: sc12 Chef→Gramps (Gramps speaks 3.2 s sooner as the Chef leaves), sc16 Mina→Gramps (hand cut 887.2–892.0, gap now ~2.6 s).
+- sc21 huddle respaced (Mina 11, Gramps 39, Fine 67, Pip 94): no more overlapping bodies.
+- QA: assemble OK 900.0 s; strobe 0 failing windows; continuity 0 flags / 22 cuts; -15.1 LUFS, LRA 5.7, peak -2.4; identity audit 0 issues.

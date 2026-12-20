@@ -236,7 +236,7 @@ WHO = dict(ins='Fine', min='Mina', pip='Pip', gra='Gramps', ygr='Young Gramps', 
 STARTS = [8.8, 25.0, 47.4, 50.0, 54.5, 59.15, 61.88, 82.5, 85.6, 89.0, 93.4, 95.8, 133.6, 147.0, 155.8, 158.81, 162.07,
           171.0, 197.0, 203.01, 206.4, 238.5, 251.0, 257.5, 268.0, 277, 286, 295, 327, 332, 334.2, 337.6, 340.2, 366,
           386.8, 400, 465, 544.5, 552.4, 558.3, 566.1, 588, 590, 593.9, 598.4, 602.0, 657, 678.5, 686.5, 695.45, 700.96, 712.28,
-          715.55, 716.27, 717.15, 754, 805.5, 809, 845, 850.5, 864, 880, 885.4, 896.5, 906, 910.5, 916, 922.6, 959,
+          715.55, 716.27, 717.15, 754, 805.5, 809, 845, 850.5, 864, 880, 885.4, 893.6, 906, 910.5, 916, 922.6, 959,
           984.5, 1007, 1020.3, 1024.2, 1030.4, 1037.5, 1046, 1052, 1056.5, 1085, 1089.5]
 # ---------- every fight hit gets a real impact, from the renders' own event lists (scenes/events/scNN.json, written by render.sh) ----------
 import glob
@@ -266,12 +266,12 @@ assert len(STARTS) == len(VS) == 80 and STARTS == sorted(STARTS)
 for t, v in zip(STARTS, VS):
     q(str(v['scene']), t, 'DLG', f"./voice/line_{v['n']:02d}.flac", f"{WHO[v['who']]}: {v['text']}", f"line {v['n']} ({v['emo']})")
 # R7: short lines that start an action (an exit, an attack), only where the action needed a reason
-for sc_, t, n, who, text in [(3, 108.2, 81, 'ins', "Come on, partner. We'll be late."), (4, 177.3, 82, 'ins', 'See you after school, partner.'),
+for sc_, t, n, who, text in [(3, 108.2, 81, 'ins', "Come on, partner. We'll be late."), (4, 177.6, 82, 'ins', 'See you after school, partner.'),
                              (9, 415.6, 83, 'krl', 'You should have stayed down.'), (13, 734.0, 84, 'pip', "Hold on, Dad. I'm coming."),
-                             (14, 759.8, 85, 'ins', "Then let's finish this."), (17, 912.0, 86, 'krl', 'Keepers. Bring me the watch.'), (15, 818.9, 87, 'ins', 'Pip! No!'),
+                             (14, 759.8, 85, 'ins', "Then let's finish this."), (17, 912.8, 86, 'krl', 'Keepers. Bring me the watch.'), (15, 818.9, 87, 'ins', 'Pip! No!'),
                              # R9 story beats (kept from the dead time): the family makes Fine eat; Pip left out
-                             (12, 667.2, 88, 'gra', "You haven't touched your soup, son."), (12, 669.8, 89, 'ins', 'I keep hearing it ticking.'),
-                             (12, 672.7, 90, 'min', 'Then listen to us instead. Eat.'), (13, 724.6, 91, 'pip', 'Everyone gets to help... but me.')]:
+                             (12, 664.0, 88, 'gra', "You haven't touched your soup, son."), (12, 666.6, 89, 'ins', 'I keep hearing it ticking.'),
+                             (12, 669.5, 90, 'min', 'Then listen to us instead. Eat.'), (13, 725.5, 91, 'pip', 'Everyone gets to help... but me.')]:
     q(str(sc_), t, 'DLG', f'./voice/line_{n}.flac', f'{WHO[who]}: {text}', f'line {n} (R7 motivating line)')
 
 # ---------- Round 3 additions: Krell wrecks the street (5.3b), new fight moves (weave, parry, catch, wall smash) ----------

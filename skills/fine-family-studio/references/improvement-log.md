@@ -267,3 +267,7 @@ Power-sound layering reference: `references/power-sound-design.md`.
   broken-roof bite shows the row behind, not the sky. Burning mode (`OVERLOOK` without `calm`): smoke-pall sky over a fire-lit
   horizon, a fire glow behind each row, near rows almost black, a few towers leaning on their corner, tapered flickering flames with
   a glow, darker smoke, embers rising. The calm dawn view (sc21) is unchanged apart from the grounding.
+
+## R16: dialogue overlap scan
+- Scan every DLG cue pair (start + file length) for gaps <0.1 s (overlap) and >3 s (dead air outside fights); move the later line or hand-cut in cutplan.js. Same-speaker run-ons count too.
+- Crowd lineups: keep ≥25 px between character x positions so props/arms don't cross a neighbour.

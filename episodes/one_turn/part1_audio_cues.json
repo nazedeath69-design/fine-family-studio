@@ -3520,7 +3520,7 @@
 },
 {
 "shot": "16",
-"t": 896.5,
+"t": 893.6,
 "layer": "DLG",
 "snd": "./voice/line_64.flac",
 "desc": "Gramps: Then don't.",
@@ -3682,7 +3682,7 @@
 },
 {
 "shot": "4",
-"t": 177.3,
+"t": 177.6,
 "layer": "DLG",
 "snd": "./voice/line_82.flac",
 "desc": "Fine: See you after school, partner.",
@@ -3718,7 +3718,7 @@
 },
 {
 "shot": "17",
-"t": 912.0,
+"t": 912.8,
 "layer": "DLG",
 "snd": "./voice/line_86.flac",
 "desc": "Krell: Keepers. Bring me the watch.",
@@ -3736,7 +3736,7 @@
 },
 {
 "shot": "12",
-"t": 667.2,
+"t": 664.0,
 "layer": "DLG",
 "snd": "./voice/line_88.flac",
 "desc": "Gramps: You haven't touched your soup, son.",
@@ -3745,7 +3745,7 @@
 },
 {
 "shot": "12",
-"t": 669.8,
+"t": 666.6,
 "layer": "DLG",
 "snd": "./voice/line_89.flac",
 "desc": "Fine: I keep hearing it ticking.",
@@ -3754,7 +3754,7 @@
 },
 {
 "shot": "12",
-"t": 672.7,
+"t": 669.5,
 "layer": "DLG",
 "snd": "./voice/line_90.flac",
 "desc": "Mina: Then listen to us instead. Eat.",
@@ -3763,7 +3763,7 @@
 },
 {
 "shot": "13",
-"t": 724.6,
+"t": 725.5,
 "layer": "DLG",
 "snd": "./voice/line_91.flac",
 "desc": "Pip: Everyone gets to help... but me.",

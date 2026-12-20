@@ -51,3 +51,12 @@ Fix: close each gap to about 0.8-1.2 s by moving the next line (and the acting) 
   - sc12 (soup): the family's smiles come right after "very good soup", then a cut (683.1-686.4) brings Dot in.
   - sc19 (Krell -> Fine) and sc20 (Brick "Sorry." -> Pip "partners?"): cuts in the silent hold (`scenes/cutplan.js`, R15 list).
   - Kept: sc06 Brick -> Dot and sc20 Guard -> Brick (action and the trombone fill them); "It's over" -> "Look behind you"; "All of them".
+
+## Round 16: overlaps and the last long gaps
+- **Overlaps fixed:** Gramps "That watch was never meant..." ran 0.49 s into Pip's "Everyone gets to help... but me" (Pip now
+  starts 0.4 s after him); Brick's "Sorry in advance." ran 0.42 s into Krell's "Keepers. Bring me the watch." (Krell now 0.4 s
+  after); Fine's "...Every day." and "See you after school, partner." ran together (0.04 s, now 0.34 s).
+- **Kept on purpose:** the 0.3 s turn-taking in quick exchanges, and the "Can I—" / "No." interruption (0.2 s).
+- **Long gaps:** Gramps starts "You haven't touched your soup" while the Chef is still walking out (sc12, the family's faces follow
+  3.2 s sooner); Mina "You never had to." -> Gramps "Then don't." now holds about 2.6 s instead of 5.2 s (the watch close-up
+  starts sooner, plus a cut in the silent hold). Kept: Dot -> Brick at the gate (the gate fight fills it).

@@ -10,7 +10,7 @@ C.add('che',290,-1,'happy');C.add('pip',290,-1,'neutral',{show:55});
 C.PROPS.push({k:'soupot',x:121,y:3,z:20},{k:'bowls',x:138,y:3,z:20});   // on the table (top ~20 px up)
 C.sit('ins',0,103);C.sit('gra',0,153);
 C.go('che',0.5,186);C.mood('che',3,'happy');C.go('che',9,290);   // brings the soup and goes
-C.mood('gra',13.4,'sad');C.mood('ins',15.9,'sad');C.mood('min',18.9,'happy');C.mood('gra',21,'neutral');   // R9: "You haven't touched your soup, son."
+C.mood('gra',10.2,'sad');C.mood('ins',12.7,'sad');C.mood('min',15.7,'happy');C.mood('gra',17.8,'neutral');   // R16: 3.2 s sooner, Gramps speaks as the Chef leaves   // R9: "You haven't touched your soup, son."
 C.mood('min',27.55,'happy');C.mood('gra',27.65,'happy');C.mood('ins',27.8,'happy');   // R9: the family smiles at Brick's 4th bowl
 C.mood('bri',24,'embarrassed');C.mood('dot',28.3,'excited');C.mood('min',41,'angry');C.mood('dot',46,'excited');
 C.mood('ins',57,'angry');C.go('pip',56,246);C.mood('pip',61,'excited');C.mood('pip',62.4,'sad');
