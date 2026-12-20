@@ -23,9 +23,13 @@ function scene(n,opts){
   const F=t=>C.EV.reduce((a,e)=>a+(e[0]<t?FZ(e):0),0),X=t=>{const w=sc.slow;return w?Math.min(Math.max(t-w[0],0),w[1]-w[0])*(1/w[2]-1):0;},
     outT=t=>t+F(t)/30+X(t),at=o=>{let lo=0,hi=o;for(let i=0;i<50;i++){const m=(lo+hi)/2;if(outT(m)<o)lo=m;else hi=m;}return +lo.toFixed(3);};   // sc.slow=[t0,t1,rate] (slow motion) also counts; bisection: output time only grows
   // mouth shapes from the real voice take (Rhubarb Lip Sync, ../lipsync/line_NN.json: A-H, X); times go through at() like every event
-  const lips=[];const talk=(skip=[])=>{lines.forEach(q=>{if(!q.id||skip.includes(q.who))return;C.EV.push([at(q.t+.08),'talk',1,q.id,0,+Math.max(.3,q.d-.15).toFixed(2)]);
+  C.GEST=[];const lips=[];const talk=(skip=[])=>{lines.forEach(q=>{if(!q.id||skip.includes(q.who))return;C.EV.push([at(q.t+.08),'talk',1,q.id,0,+Math.max(.3,q.d-.15).toFixed(2)]);
     const lp=path.join(EP,'lipsync',path.basename(q.snd).replace(/\.\w+$/,'.json'));
-    if(fs.existsSync(lp))lips.push({who:q.id,cues:JSON.parse(fs.readFileSync(lp)).mouthCues.map(m=>[at(q.t+m.start),m.value]).concat([[at(q.t+q.d),'X']])});
+    if(fs.existsSync(lp)){const mc=JSON.parse(fs.readFileSync(lp)).mouthCues;lips.push({who:q.id,cues:mc.map(m=>[at(q.t+m.start),m.value]).concat([[at(q.t+q.d),'X']])});
+     // R17 talk gestures: on the stressed syllables (longest open-vowel mouth shapes D/C/E), one per ~4 s of speech; the kind follows the words
+     const kind=/\?\s*$/.test(q.text)?'ask':/\b(you|your|look|there|that one|him|her)\b/i.test(q.text)?'point':/!/.test(q.text)?'beat':'open',n=q.d<1.2?0:q.d<4?1:q.d<8?2:3,pk=[];
+     mc.filter(m=>'DCE'.includes(m.value)&&m.start>.3&&m.end<q.d-.3).sort((x,y)=>(y.end-y.start)-(x.end-x.start)).forEach(m=>{if(pk.length<n&&pk.every(p=>Math.abs(p-m.start)>1.5))pk.push(m.start);});
+     pk.forEach((p,i)=>C.GEST.push([at(q.t+p-.25),q.id,i?'open':kind]));}
     else console.error('lipsync: missing',lp);});return lines;};   // call last: after every hit is placed
   // fight on the beat: scene-local output times of the fight score's beats (any MUS cue with a <name>.beats.json next to it)
   const beats=[];JSON.parse(fs.readFileSync(path.join(EP,'part1_audio_cues.json'))).cues.filter(c=>c.layer==='MUS').forEach(c=>{const bf=path.join(TOOLS,'..','assets',c.snd).replace(/\.\w+$/,'.beats.json');if(!fs.existsSync(bf))return;

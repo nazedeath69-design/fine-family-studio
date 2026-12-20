@@ -330,3 +330,10 @@ Verdicts are in `correction_directory/` (same structure as the review). Clip tim
 - Long gaps closed: sc12 Chef→Gramps (Gramps speaks 3.2 s sooner as the Chef leaves), sc16 Mina→Gramps (hand cut 887.2–892.0, gap now ~2.6 s).
 - sc21 huddle respaced (Mina 11, Gramps 39, Fine 67, Pip 94): no more overlapping bodies.
 - QA: assemble OK 900.0 s; strobe 0 failing windows; continuity 0 flags / 22 cuts; -15.1 LUFS, LRA 5.7, peak -2.4; identity audit 0 issues.
+
+## Round 17: five animation upgrades
+1. Listeners turn to whoever is talking (staggered, fighters keep eyes on their opponent).
+2. Talk gestures on the stressed syllables of every line (point / open hand / shrug / fist chop by words and mood; side view so they read).
+3. Knockdown aftermath: settling dust (spray mist in rain); Fine's hat flies off on a knockdown and goes back on as he gets up (sc14, sc15, sc17).
+4. Rain touches people: splashes on crowns and shoulders, brim drips, a wet sheen.
+5. Match cuts on the walk-outs/walk-ins (sc03->04, sc04->05, sc17 in stride); no picture slivers between cuts. Length kept at 15:00 (two R15 hand cuts loosened 0.5 s each).

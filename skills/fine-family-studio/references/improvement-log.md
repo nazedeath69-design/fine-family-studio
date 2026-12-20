@@ -271,3 +271,10 @@ Power-sound layering reference: `references/power-sound-design.md`.
 ## R16: dialogue overlap scan
 - Scan every DLG cue pair (start + file length) for gaps <0.1 s (overlap) and >3 s (dead air outside fights); move the later line or hand-cut in cutplan.js. Same-speaker run-ons count too.
 - Crowd lineups: keep ≥25 px between character x positions so props/arms don't cross a neighbour.
+
+## R17: acting and texture pass (five upgrades)
+- Listeners face the speaker: fight_cap `TALKER(t,e)` - an idle or seated character turns to whoever has a talk event running (within 150 px, held .6 s after the line, each listener 3-8 frames late). A fighter squared up to a visible opponent (<90 px) keeps facing them. 'look' events still win.
+- Talk gestures: lib.js picks the stressed syllables of every line from the Rhubarb cues (longest open-vowel shapes D/C/E, one per ~4 s of speech) and writes `GEST [t,id,kind]`; the kind comes from the words (question = palms-up shrug, you/look/there = point, ! = beat, else open hand). fight_cap `GESTURE` blends the hand in/out over 1.1 s, side view while standing (a forward hand foreshortens to nothing in 3/4), smaller and lower when sad, a fist chop when angry, an open hand instead of a point when a listener stands within 36 px.
+- Knockdown aftermath: every fall gets a settling dust cloud (`SETTLE`, pale mist on wet streets); a soft-hat wearer who gets up in the same scene loses the hat (it tumbles past the head, rocks onto its brim, rim-lit) and it rises back onto the head during the get-up. Body lies ~50 px behind the next row's x after a 'fall'.
+- Rain on people (`abRainTouch`): 2-px splashes off the crown (face centre -17 px) and shoulders (+15 px), a drip from hat brims, a faint crown sheen; skipped under an open umbrella; drawn on the person's own depth-of-field layer (`window._isF`).
+- Match cuts: a walk-out ending a scene is trimmed to .5 s (cutplan `MTAIL`) and the next scene starts its walk-in on frame 0 (sc03->04, sc04->05, sc17 opens in stride). cutplan now slides any cut that would leave a picture sliver under 0.6 s back onto the previous cut.

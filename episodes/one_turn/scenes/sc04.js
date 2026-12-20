@@ -4,8 +4,8 @@ const L=require('./lib.js');
 const sc=L.scene(4,{x:{ins:-20,vil:400}});const C=sc.C;
 C.weather(0,{leaves:1});C.pigeons(200);
 C.add('pip',-40,1,'happy');C.add('bri',290,-1,'neutral');C.add('dot',300,-1,'excited');
-C.go('ins',0.5,96);C.go('pip',0.5,76);                       // Fine and Pip walk in
-C.prop('streetlamp',112);C.go('bri',7,140);C.move('bri',12.9,'hurt',1.2);C.mood('bri',13.2,'embarrassed');   // the sofa clips the lamppost (x 148) on 'Sorry. Sorry.'
+C.go('ins',0,96);C.go('pip',0,76);                           // Fine and Pip walk in (R17 match cut: in stride from frame 0, picking up sc03's exit)
+C.prop('streetlamp',112);C.go('bri',6.5,140);   /* R17: Fine and Pip arrive .5 s sooner */ C.move('bri',12.9,'hurt',1.2);C.mood('bri',13.2,'embarrassed');   // the sofa clips the lamppost (x 148) on 'Sorry. Sorry.'
 C.go('bri',17,-60);C.mood('pip',12.5,'surprised');C.mood('pip',15,'happy');
 C.go('dot',25,140,true);C.mood('dot',25,'excited');C.mood('pip',27,'excited');   // "A case! A real case!"
 C.mood('ins',36,'neutral');C.move('ins',38.6,'crouch',.3);  // kneels to Pip's level

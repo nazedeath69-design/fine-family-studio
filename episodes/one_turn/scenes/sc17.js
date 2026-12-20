@@ -9,7 +9,7 @@ const sc=L.scene(17,{x:{ins:-20,vil:196}});const C=sc.C;
 C.weather(0,{night:1,rain:1,storm:1});C.lamps(72,148,232);
 C.add('min',-40,1,'angry');C.add('dot',-58,1,'angry');C.add('bri',-76,1,'angry');C.add('gra',-94,1,'angry');
 ['kp1','kp2','kp3','kp4'].forEach((k,i)=>C.add(k,[150,184,226,120][i],-1,'angry'));
-C.go('ins',0.3,112);C.go('min',0.5,62);C.go('dot',0.7,48);C.go('bri',0.9,70);C.go('gra',1.1,22);
+C.go('ins',0,112);C.go('min',0.2,62);C.go('dot',0.4,48);C.go('bri',0.6,70);C.go('gra',0.8,22);   // R17: in stride from frame 0
 C.lane('min',0.5,-1,1);C.lane('dot',0.7,-1,1);   // the two non-fighters keep to the back row, out of the melee line
 C.mood('vil',0,'angry');C.cores([[0,0xff5a2a],[37,0xff5a2a]]);
 C.beam('kp1',4.2,6.4,{len:70,sweep:.25});C.beam('kp3',5.6,7.8,{len:70,sweep:.2});   // lantern sweeps while the family walks in
