@@ -14,14 +14,15 @@ C.lane('min',0.5,-1,1);C.lane('dot',0.7,-1,1);   // the two non-fighters keep to
 C.mood('vil',0,'angry');C.cores([[0,0xff5a2a],[37,0xff5a2a]]);
 C.beam('kp1',4.2,6.4,{len:70,sweep:.25});C.beam('kp3',5.6,7.8,{len:70,sweep:.2});   // lantern sweeps while the family walks in
 // ---- 9.0 THE CHARGE: "Keepers. Bring me the watch." (8.0). Every Keeper and Krell run at once; the family runs to meet them ----
-C.go('kp1',9.0,92,true);C.go('kp2',9.2,104,true);C.go('kp4',9.1,42,true);C.go('kp3',9.3,128,true);C.dash('vil',9.4,186);   // R10b: the duel takes the right third, Brick the middle, Gramps the left
+C.go('kp1',9.0,92,true);C.go('kp2',9.2,124,true);C.go('kp4',9.1,42,true);C.go('kp3',9.3,136,true);C.dash('vil',9.4,186);   // R10b: the duel takes the right third, Brick the middle, Gramps the left
 C.go('bri',9.3,74,true);C.go('ins',9.5,162,true);C.mood('ins',9.5,'angry');
 // Brick vs Keepers 1 + 2 (left of centre)
 let t=sc.on(10,'tackle');C.strike(t,'bri','tackle',{to:'kp1',g:3,launch:true});   // shoulder-first into Keeper 1
-t=sc.on(10.85,'punch');C.strike(t,'kp2','punch',{to:'bri',res:'block'});C.mood('bri',t,'angry');   // Keeper 2 swings back, forearms up
-t=sc.on(11.3,'cross',1.2);C.strike(t,'bri','cross',{to:'kp2',g:2,spd:1.2});
-t=sc.on(11.75,'uppercut');C.strike(t,'bri','uppercut',{to:'kp2',g:3,launch:true});   // uppercut lifts it off its feet
-C.scrap('kp1',12.5);C.scrap('kp2',13.1);C.mood('bri',12.6,'excited');
+// R13: Keeper 2 and Brick trade on the beat - its lantern flares point-blank between swings - until the uppercut
+const B=(o,m='punch')=>+(sc.on(o,m)+L.lead(m)).toFixed(3);
+C.trade(B(10.85),[['kp2','punch','block',1,'bri'],['bri','cross','hit',1,'kp2'],['kp2','haymaker','weave',1,'bri'],['bri','elbow','block',1,'kp2'],['kp2','kick','block',1,'bri']]);C.mood('bri',10.7,'angry');
+t=sc.on(13.0,'uppercut');C.strike(t,'bri','uppercut',{to:'kp2',g:3,launch:true});   // uppercut lifts it off its feet
+C.scrap('kp1',12.5);C.scrap('kp2',14.0);C.mood('bri',13.4,'excited');
 // Fine vs Krell, at the same time (centre)
 t=sc.on(10.5,'punch',1.3);C.clash(+(t+L.lead('punch',1.3)).toFixed(3),'punch',1.3);   // fists meet as the lines collide
 t=sc.on(11.5,'haymaker');C.strike(t,'vil','haymaker',{res:'weave'});           // gauntlet swing, Fine bobs under it
@@ -31,14 +32,17 @@ t=sc.on(14.0,'highkick');C.strike(t,'ins','highkick',{g:2});C.mood('vil',14.3,'s
 t=sc.on(15.0,'punch');C.strike(t,'vil','punch',{res:'parry'});
 t=sc.on(15.55,'elbow');C.strike(t,'ins','elbow',{g:2});   // in through the opened guard
 // Keeper 3 strafes from the air; Brick's pipe brings it down
-C.fly('kp3',12.6,'takeoff');C.move('kp3',13.6,'hover');C.go('bri',13.2,96);
-t=sc.on(14.6,'laser');C.laser(t,'kp3',{to:'bri',g:1,air:true});C.fly('kp3',+(t+1.4).toFixed(2),'land');C.mood('bri',14.8,'surprised');
+C.fly('kp3',12.6,'takeoff');C.move('kp3',13.05,'hover');C.go('bri',13.2,96);
+t=sc.on(14.0,'laser');C.laser(t,'kp3',{to:'bri',res:'dodge',air:true});   // R13: first strafe - Brick side-steps it
+t=sc.on(14.75,'laser');C.laser(t,'kp3',{to:'bri',g:1,air:true});C.fly('kp3',+(t+1.2).toFixed(2),'land');C.mood('bri',14.9,'surprised');   // the second one tags him
 C.move('bri',15.3,'crouch',1.4);C.mood('bri',15.6,'angry');   // grabs a length of Keeper pipe off the cobbles
 t=sc.on(16.2,'swing');C.strike(t,'bri','swing',{to:'kp3',g:3,launch:true});C.scrap('kp3',17.1);C.mood('bri',17.3,'happy');
 // Gramps vs Keeper 4 (far left)
 t=sc.on(12.0,'punch');C.strike(t,'kp4','punch',{to:'gra',res:'duck'});   // the Keeper swings over his hat
-t=sc.on(13.0,'swing');C.strike(t,'gra','swing',{to:'kp4',g:2});           // cane across the faceplate
-t=sc.on(16.8,'punch');C.strike(t,'kp4','punch',{to:'gra',res:'block'});
+// R13: Gramps and Keeper 4 trade on the beat: cane, guard, cane - then the Keeper slams the cobbles and Gramps steps off the shockwave
+C.trade(B(13.0,'swing'),[['gra','swing','hit',1,'kp4'],['kp4','punch','block',1,'gra'],['gra','swing','block',1,'kp4'],['kp4','kick','weave',1,'gra'],['gra','swing','hit',2,'kp4']]);
+C.groundPound(sc.on(15.6,'punch'),'kp4',{res:'dodge',to:'gra',g:2});
+t=sc.on(17.4,'punch');C.strike(t,'kp4','punch',{to:'gra',res:'block'});
 t=sc.on(19.2,'sweep');C.strike(t,'gra','sweep',{to:'kp4',g:2,launch:true});   // "Mind the step."
 t=sc.on(20.4,'swing');C.strike(t,'gra','swing',{to:'kp4',g:3});C.scrap('kp4',21.0);C.mood('gra',21.2,'happy');   // the last Keeper comes apart
 // Dot runs the back row to the tower; the bell jams Krell's scan and Fine gets his flurry in

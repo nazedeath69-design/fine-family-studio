@@ -269,3 +269,20 @@ From a frame-every-20-seconds audit of the whole episode:
 - **Checks:** motion checks clean except one "jitter" flag in sc17, which is Krell rocking back and forth inside the trade (checked
   on the frames: it reads as blows landing, not a shake). Assemble OK (picture = mix, 912.5 s, **15:12.5**); flash safety 0 failing windows (16 flashes);
   continuity 0 flags over 22 cuts; -15.1 LUFS, LRA 5.7 LU; 382 sound cues (the new blows get their own hit sounds).
+
+## Round 13 (20 Dec): Keeper fights get trades and powers; awkward-pause scan
+- **Keeper trades (director: "add more powers and trades to the keeper fights too"):** in the final battle's street brawl (about 12:17 to 12:28):
+  - Brick and Keeper 2 swap five blows on the beat (Keeper punch blocked, Brick's cross lands, Keeper haymaker weaved, elbow blocked,
+    kick blocked), then Brick's uppercut launches it.
+  - Gramps and Keeper 4 trade cane against fists (cane lands, punch blocked, cane blocked, kick weaved, cane lands hard).
+- **Keeper powers:** the flying Keeper strafes Brick with two air lasers: he side-steps the first and the second tags him. Keeper 4
+  slams the cobbles with a ground pound and Gramps steps off the shockwave before the fight goes on.
+- **Engine bug fixed on the way:** the contact solver measured every blow against Fine, whoever was actually hit. Brick's, Gramps' and
+  the Keepers' blows were up to 127 px off and got dragged up to 40 px to compensate (that made Keeper 2 jump 17 px in one frame).
+  It now measures against the real receiver: every blow in the brawl lands within about 3 px. Only sc17 uses these fights.
+- **Awkward-pause scan:** installed the herk-edit-kit (nateherkai/herk-edit-kit) and ran its `cut-silences` tool in plan-only mode
+  on a transcript built from our own voice files (no ElevenLabs). Results are in `PAUSE_SCAN.md`: 7 voice hitches inside lines and
+  about 8 long conversation gaps worth tightening. Nothing was cut yet; that is the next round once approved.
+- **Checks:** sc17 motion check: the Keeper 2 jump is gone. One "jitter" flag remains on Gramps inside his trade, during the
+  cut to Brick's uppercut close-up (checked on the frames: it is the cane swing and block rocking). Assemble OK (picture = mix,
+  912.5 s, **15:12.5**); 391 sound cues; flash safety 0 failing windows (17 flashes); -15.1 LUFS, LRA 5.7 LU; identity audit 0 issues.

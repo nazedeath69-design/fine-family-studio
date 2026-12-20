@@ -247,3 +247,6 @@ Power-sound layering reference: `references/power-sound-design.md`.
   `sc.on` output times, convert with `O=x=>x+sc.F(x)/30` so beat-snapped moves do not land on top of raw-timed casts.
 - **Ranged res 'dodge' / 'flip':** any ranged power (laser, blast, ground pound, telekinesis) can be side-stepped or backflipped;
   `groundPound` takes `res`.
+- **R13 trade with any pair:** a trade row takes a 5th field, the receiver: `[attacker,move,res,g,to]`, so Keepers, Brick and
+  Gramps can trade too (`other()` only pairs ins/vil). `groundPound(t,a,{res,to,g,reach})` aims the shockwave at any receiver
+  within `reach` px. Air lasers with `res:'dodge'` give a two-shot strafe: the first is side-stepped, the second tags.

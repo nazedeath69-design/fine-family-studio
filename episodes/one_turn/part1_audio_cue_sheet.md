@@ -295,27 +295,38 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 17 | 12:18.1 | one-shot | SFX | Fists meet (`clash1.mp3`) | -12 dB | Clash |
 | 17 | 12:18.6 | one-shot | SFX | Blocked (`hit1.wav`) | -19 dB | Guard takes it |
 | 17 | 12:18.9 | one-shot | SFX | Swing misses (`whoosh.mp3`) | -21 dB | Near miss |
-| 17 | 12:19.0 | one-shot | SFX | Hit (bri on kp2, grade 2) (`hit2.wav`) | -14 dB | Every blow is heard |
-| 17 | 12:19.0 | one-shot | SFX | Brass rings under the blow (`metal_clang.mp3`) | -18 dB | Keepers are metal |
-| 17 | 12:19.4 | one-shot | SFX | Hit (bri on kp2, grade 3) (`bodyhit2.mp3`) | -11 dB | Every blow is heard |
-| 17 | 12:19.4 | one-shot | SFX | Brass rings under the blow (`metal_clang2.mp3`) | -15 dB | Keepers are metal |
+| 17 | 12:19.1 | one-shot | SFX | Hit (bri on kp2, grade 1) (`hit1.wav`) | -18 dB | Every blow is heard |
+| 17 | 12:19.1 | one-shot | SFX | Brass rings under the blow (`metal_clang.mp3`) | -22 dB | Keepers are metal |
+| 17 | 12:19.4 | one-shot | SFX | Swing misses (`whoosh.mp3`) | -21 dB | Near miss |
 | 17 | 12:19.7 | one-shot | DLG | Brick: Sorry! Sorry! ...Not sorry. (`line_67.flac`) | +0 dB | line 67 (shout) |
 | 17 | 12:19.7 | one-shot | SFX | Swing misses (`whoosh.mp3`) | -21 dB | Near miss |
 | 17 | 12:19.8 | one-shot | SFX | Blocked (`hit1.wav`) | -19 dB | Guard takes it |
-| 17 | 12:20.5 | one-shot | SFX | Blocked (`hit1.wav`) | -19 dB | Guard takes it |
-| 17 | 12:20.6 | one-shot | SFX | Hit (gra on kp4, grade 2) (`bodyhit1.mp3`) | -14 dB | Every blow is heard |
-| 17 | 12:20.6 | one-shot | SFX | Brass rings under the blow (`metal_clang2.mp3`) | -18 dB | Keepers are metal |
-| 17 | 12:20.7 | one-shot | SFX | Keeper breaks apart (`smash.wav`) | -12 dB | Scrap |
+| 17 | 12:19.9 | one-shot | SFX | Blocked (`hit1.wav`) | -19 dB | Guard takes it |
+| 17 | 12:20.3 | one-shot | SFX | Blocked (`hit1.wav`) | -19 dB | Guard takes it |
+| 17 | 12:20.5 | one-shot | SFX | Keeper breaks apart (`smash.wav`) | -12 dB | Scrap |
+| 17 | 12:20.6 | one-shot | SFX | Blocked (`hit1.wav`) | -19 dB | Guard takes it |
+| 17 | 12:20.6 | one-shot | SFX | Hit (gra on kp4, grade 1) (`hit1.wav`) | -18 dB | Every blow is heard |
+| 17 | 12:20.6 | one-shot | SFX | Brass rings under the blow (`metal_clang.mp3`) | -22 dB | Keepers are metal |
+| 17 | 12:20.7 | one-shot | SFX | Hit (bri on kp2, grade 3) (`bodyhit2.mp3`) | -11 dB | Every blow is heard |
+| 17 | 12:20.7 | one-shot | SFX | Brass rings under the blow (`metal_clang2.mp3`) | -15 dB | Keepers are metal |
 | 17 | 12:21.2 | one-shot | SFX | Keeper boot jets fire (`pw_whoosh.wav`) | -16 dB | Take-off |
-| 17 | 12:21.3 | one-shot | SFX | Keeper breaks apart (`smash.wav`) | -12 dB | Scrap |
+| 17 | 12:21.2 | one-shot | SFX | Blocked (`hit1.wav`) | -19 dB | Guard takes it |
+| 17 | 12:21.6 | one-shot | SFX | Blocked (`hit1.wav`) | -19 dB | Guard takes it |
 | 17 | 12:21.9 | one-shot | SFX | Hit (ins on vil, grade 2) (`bodyhit1.mp3`) | -14 dB | Every blow is heard |
-| 17 | 12:22.3 | one-shot | SFX | Hit (kp3 on bri, grade 1) (`hit1.wav`) | -18 dB | Every blow is heard |
+| 17 | 12:21.9 | one-shot | SFX | Swing misses (`whoosh.mp3`) | -21 dB | Near miss |
+| 17 | 12:22.1 | one-shot | SFX | Swing misses (`whoosh.mp3`) | -21 dB | Near miss |
+| 17 | 12:22.3 | one-shot | SFX | Keeper breaks apart (`smash.wav`) | -12 dB | Scrap |
+| 17 | 12:22.3 | one-shot | SFX | Hit (kp3 on bri, grade 1) (`hit2.wav`) | -18 dB | Every blow is heard |
+| 17 | 12:22.6 | one-shot | SFX | Hit (gra on kp4, grade 2) (`hit2.wav`) | -14 dB | Every blow is heard |
+| 17 | 12:22.6 | one-shot | SFX | Brass rings under the blow (`metal_clang.mp3`) | -18 dB | Keepers are metal |
 | 17 | 12:22.8 | one-shot | SFX | Blocked (`hit1.wav`) | -19 dB | Guard takes it |
-| 17 | 12:23.1 | one-shot | SFX | Hit (ins on vil, grade 2) (`hit2.wav`) | -14 dB | Every blow is heard |
+| 17 | 12:23.2 | one-shot | SFX | Hit (ins on vil, grade 2) (`hit2.wav`) | -14 dB | Every blow is heard |
+| 17 | 12:23.7 | one-shot | SFX | Body hits the ground (`body_fall.mp3`) | -13 dB | Weight |
 | 17 | 12:23.8 | one-shot | SFX | Body hits the ground (`body_fall.mp3`) | -13 dB | Weight |
-| 17 | 12:24.0 | one-shot | SFX | Hit (bri on kp3, grade 3) (`hit3.wav`) | -11 dB | Every blow is heard |
-| 17 | 12:24.0 | one-shot | SFX | Brass rings under the blow (`metal_clang.mp3`) | -15 dB | Keepers are metal |
-| 17 | 12:24.4 | one-shot | SFX | Blocked (`hit1.wav`) | -19 dB | Guard takes it |
+| 17 | 12:23.8 | one-shot | SFX | Swing misses (`whoosh.mp3`) | -21 dB | Near miss |
+| 17 | 12:24.3 | one-shot | SFX | Hit (bri on kp3, grade 3) (`hit3.wav`) | -11 dB | Every blow is heard |
+| 17 | 12:24.3 | one-shot | SFX | Brass rings under the blow (`metal_clang.mp3`) | -15 dB | Keepers are metal |
+| 17 | 12:25.2 | one-shot | SFX | Blocked (`hit1.wav`) | -19 dB | Guard takes it |
 | F4 | 12:25.7 | one-shot | SFX | Dot hauls the bell: BONG (`tower_bell.mp3`) | -5 dB | The plan works |
 | F4 | 12:25.8 | 2.0 s | SFX | Krell's HUD fills with static (`scifi_scan.mp3`) | -17 dB | His sight is jammed |
 | 17 | 12:26.3 | one-shot | DLG | Gramps: Mind the step. (`line_68.flac`) | +0 dB | line 68 (amused) |
@@ -327,7 +338,7 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 17 | 12:28.0 | one-shot | SFX | Body hits the ground (`body_fall.mp3`) | -13 dB | Weight |
 | 17 | 12:28.4 | one-shot | SFX | Hit (gra on kp4, grade 3) (`bodyhit2.mp3`) | -11 dB | Every blow is heard |
 | 17 | 12:28.4 | one-shot | SFX | Brass rings under the blow (`metal_clang2.mp3`) | -15 dB | Keepers are metal |
-| 17 | 12:30.1 | one-shot | SFX | Keeper breaks apart (`smash.wav`) | -12 dB | Scrap |
+| 17 | 12:30.2 | one-shot | SFX | Keeper breaks apart (`smash.wav`) | -12 dB | Scrap |
 | 17 | 12:30.5 | one-shot | SFX | Blocked (`hit1.wav`) | -19 dB | Guard takes it |
 | 17 | 12:32.9 | one-shot | SFX | Blocked (`hit1.wav`) | -19 dB | Guard takes it |
 | 17 | 12:34.6 | one-shot | SFX | Hit (vil on ins, grade 3) (`bodyhit2.mp3`) | -11 dB | Every blow is heard |
@@ -335,16 +346,14 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | F4 | 12:36.7 | one-shot | SFX | Mina's FLASH hits the visor (`camera_flash.mp3`) | -8 dB | Mina's beat |
 | 17 | 12:37.9 | one-shot | SFX | Hit (ins on vil, grade 3) (`bodyhit2.mp3`) | -11 dB | Every blow is heard |
 | 17 | 12:38.7 | one-shot | SFX | Body hits the ground (`body_fall.mp3`) | -13 dB | Weight |
-| 17 | 12:44.7 | one-shot | SFX | Fists meet (`clash1.mp3`) | -12 dB | Clash |
-| 17 | 12:45.2 | one-shot | SFX | Blocked (`hit1.wav`) | -19 dB | Guard takes it |
+| 17 | 12:45.2 | one-shot | SFX | Fists meet (`clash1.mp3`) | -12 dB | Clash |
 | 17 | 12:45.6 | one-shot | SFX | Blocked (`hit1.wav`) | -19 dB | Guard takes it |
-| 17 | 12:46.1 | one-shot | SFX | Hit (ins on vil, grade 1) (`hit1.wav`) | -18 dB | Every blow is heard |
-| 17 | 12:46.4 | one-shot | SFX | Swing misses (`whoosh.mp3`) | -21 dB | Near miss |
-| 17 | 12:47.0 | one-shot | SFX | Blocked (`hit1.wav`) | -19 dB | Guard takes it |
-| 17 | 12:47.3 | one-shot | SFX | Blocked (`hit1.wav`) | -19 dB | Guard takes it |
+| 17 | 12:46.1 | one-shot | SFX | Blocked (`hit1.wav`) | -19 dB | Guard takes it |
+| 17 | 12:46.5 | one-shot | SFX | Hit (ins on vil, grade 1) (`hit1.wav`) | -18 dB | Every blow is heard |
+| 17 | 12:46.9 | one-shot | SFX | Swing misses (`whoosh.mp3`) | -21 dB | Near miss |
+| 17 | 12:47.4 | one-shot | SFX | Blocked (`hit1.wav`) | -19 dB | Guard takes it |
 | F4 | 12:47.7 | one-shot | SFX | Fused fire+gravity blast (`pw_blast.wav`) | -8 dB | Krell cornered |
-| 17 | 12:47.8 | one-shot | SFX | Hit (ins on vil, grade 1) (`hit1.wav`) | -18 dB | Every blow is heard |
-| 17 | 12:48.2 | one-shot | SFX | Hit (vil on ins, grade 2) (`bodyhit1.mp3`) | -14 dB | Every blow is heard |
+| 17 | 12:48.3 | one-shot | SFX | Hit (ins on vil, grade 1) (`hit2.wav`) | -18 dB | Every blow is heard |
 | F4 | 12:48.7 | one-shot | SFX | Fine drops into the puddle (`fountain_splash.mp3`) | -11 dB | Into 18.1 |
 | 18.1 | 12:51.6 | 36.53 s | AMB | Storm (same as the cold open) (`amb_storm.mp3`) | -17 dB, fade in 0.9 s, fade out 3 s, loop | The promise paid off: it rhymes |
 | 18.1 | 12:52.2 | 9.43 s | MUS | Threat drone (as in 1.1) (`threat_drone.mp3`) | -16 dB, fade out 2 s | Rhyme with the opening |
