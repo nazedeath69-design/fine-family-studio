@@ -337,3 +337,8 @@ Verdicts are in `correction_directory/` (same structure as the review). Clip tim
 3. Knockdown aftermath: settling dust (spray mist in rain); Fine's hat flies off on a knockdown and goes back on as he gets up (sc14, sc15, sc17).
 4. Rain touches people: splashes on crowns and shoulders, brim drips, a wet sheen.
 5. Match cuts on the walk-outs/walk-ins (sc03->04, sc04->05, sc17 in stride); no picture slivers between cuts. Length kept at 15:00 (two R15 hand cuts loosened 0.5 s each).
+
+## Round 18: listeners nod, the hat reads
+- Listeners nod along when the speaker gestures (two of three, staggered).
+- Fine's knocked-off hat lands with a splash and a lit brim, so it reads on the dark rainy street.
+- Kept the R17 side-view gesture turn (a 3/4-view version was tested and read worse).

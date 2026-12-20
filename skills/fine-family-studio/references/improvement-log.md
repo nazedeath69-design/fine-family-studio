@@ -278,3 +278,9 @@ Power-sound layering reference: `references/power-sound-design.md`.
 - Knockdown aftermath: every fall gets a settling dust cloud (`SETTLE`, pale mist on wet streets); a soft-hat wearer who gets up in the same scene loses the hat (it tumbles past the head, rocks onto its brim, rim-lit) and it rises back onto the head during the get-up. Body lies ~50 px behind the next row's x after a 'fall'.
 - Rain on people (`abRainTouch`): 2-px splashes off the crown (face centre -17 px) and shoulders (+15 px), a drip from hat brims, a faint crown sheen; skipped under an open umbrella; drawn on the person's own depth-of-field layer (`window._isF`).
 - Match cuts: a walk-out ending a scene is trimmed to .5 s (cutplan `MTAIL`) and the next scene starts its walk-in on frame 0 (sc03->04, sc04->05, sc17 opens in stride). cutplan now slides any cut that would leave a picture sliver under 0.6 s back onto the previous cut.
+
+## R18: listener nods, readable knocked hat
+- `NODALONG`: a listener (standing or seated) nods twice, small, .3 s after the speaker's gesture starts; one listener in three stays still so the group never moves as one.
+- Knocked-off hat: brighter rim (.8) and a splash/dust puff where it lands, so the eye finds it on a dark wet street.
+- Tried and dropped: gestures in 3/4 view with a lifted hand (reads as scratching the neck); the side-view turn from R17 stays.
+- Skill search "manage all models": nothing worth installing (router skills <200 installs; azure-aigateway is Azure-only). The installed omni-models / cli-models / omni-combos-routing skills cover model catalog, aliases and routing.
