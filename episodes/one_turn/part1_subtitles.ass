@@ -25,90 +25,90 @@ Dialogue: 0,0:01:15.80,0:01:18.76,Default,,0,0,0,,{\c&H00FF00&}Watches do that. 
 Dialogue: 0,0:01:20.20,0:01:21.74,Default,,0,0,0,,{\c&HFFFF00&}It's sunny, Otto.
 Dialogue: 0,0:01:22.60,0:01:24.22,Default,,0,0,0,,{\c&H00FF00&}Before weather.
 Dialogue: 0,0:01:32.60,0:01:34.48,Default,,0,0,0,,{\c&HFFFFFF&}Come on, partner. We'll be late.
-Dialogue: 0,0:01:50.67,0:01:53.41,Default,,0,0,0,,{\c&H60B4FF&}Sorry. Sorry.
-Dialogue: 0,0:02:02.37,0:02:07.00,Default,,0,0,0,,{\c&HC8A0FF&}Power cut on Bell Street at 6:04.\NBakery ovens died. And this.
-Dialogue: 0,0:02:07.07,0:02:11.10,Default,,0,0,0,,{\c&HC8A0FF&}It's pointing at the clock tower.\NAll of them are.
-Dialogue: 0,0:02:11.17,0:02:13.89,Default,,0,0,0,,{\c&H00FFFF&}A case! A real case!
-Dialogue: 0,0:02:14.18,0:02:17.37,Default,,0,0,0,,{\c&HFFFFFF&}A school day. A real school day.
-Dialogue: 0,0:02:17.44,0:02:21.48,Default,,0,0,0,,{\c&H00FFFF&}You always say the job is to help people.
-Dialogue: 0,0:02:22.53,0:02:29.07,Default,,0,0,0,,{\c&HFFFFFF&}The job is to come home.\NEvery day. That's the whole job.
-Dialogue: 0,0:02:29.13,0:02:31.07,Default,,0,0,0,,{\c&HFFFFFF&}See you after school, partner.
-Dialogue: 0,0:02:33.53,0:02:35.13,Default,,0,0,0,,{\i1}{\c&HD0D0D0&}[school bell rings]
-Dialogue: 0,0:02:40.63,0:02:46.33,Default,,0,0,0,,{\c&HFFFFFF&}The clock stopped at twelve.\NThen the pigeons flew. Backwards.
-Dialogue: 0,0:02:46.64,0:02:49.97,Default,,0,0,0,,{\c&HFFFF00&}Backwards how?
-Dialogue: 0,0:02:50.03,0:02:53.23,Default,,0,0,0,,{\c&HFFFFFF&}...Wrong.
-Dialogue: 0,0:03:07.87,0:03:12.54,Default,,0,0,0,,{\c&H6E6EFF&}Citizens. Do not be afraid.\NI have come to save you.
-Dialogue: 0,0:03:20.37,0:03:24.60,Default,,0,0,0,,{\c&HFFFFFF&}Sir, any gathering over\Ntwelve people needs a perm—
-Dialogue: 0,0:03:26.87,0:03:29.92,Default,,0,0,0,,{\c&HFFFFFF&}...I'll come back to that.
-Dialogue: 0,0:03:37.37,0:03:40.15,Default,,0,0,0,,{\c&H6E6EFF&}Interesting. An anomaly.
-Dialogue: 0,0:03:46.37,0:03:52.72,Default,,0,0,0,,{\c&H60B4FF&}Everybody out! Out!\NSorry! Sorry! ...Not sorry.
-Dialogue: 0,0:03:55.37,0:03:59.53,Default,,0,0,0,,{\c&HC8A0FF&}Forty-one, forty-two. Brick, eight more!
-Dialogue: 0,0:04:04.37,0:04:08.84,Default,,0,0,0,,{\c&H60B4FF&}I can do... eight more...
-Dialogue: 0,0:04:30.87,0:04:35.68,Default,,0,0,0,,{\c&HFFFFFF&}Sovereign, whoever-you-are.\NYou're under arrest.
-Dialogue: 0,0:04:35.87,0:04:37.24,Default,,0,0,0,,{\c&H6E6EFF&}On what charge?
-Dialogue: 0,0:04:38.07,0:04:40.85,Default,,0,0,0,,{\c&HFFFFFF&}Unlicensed... universe entry.
-Dialogue: 0,0:04:41.47,0:04:43.36,Default,,0,0,0,,{\c&H6E6EFF&}You have a law for that?
-Dialogue: 0,0:04:44.07,0:04:45.46,Default,,0,0,0,,{\c&HFFFFFF&}I'm writing it now.
-Dialogue: 0,0:05:02.77,0:05:06.56,Default,,0,0,0,,{\c&H6E6EFF&}Rest, Inspector.\NI'll fix your world for you.
-Dialogue: 0,0:05:16.27,0:05:18.41,Default,,0,0,0,,{\c&H00FF00&}Only when there's no other way.
-Dialogue: 0,0:05:20.47,0:05:22.07,Default,,0,0,0,,{\i1}{\c&HD0D0D0&}[watch clicks]
-Dialogue: 0,0:05:29.47,0:05:33.56,Default,,0,0,0,,{\c&H60B4FF&}...Since when can he do that?
-Dialogue: 0,0:05:41.87,0:05:43.70,Default,,0,0,0,,{\c&H6E6EFF&}You should have stayed down.
-Dialogue: 0,0:06:27.50,0:06:34.41,Default,,0,0,0,,{\c&HFFFF00&}He has to get hit first.\NEvery time. He has to get hurt first.
-Dialogue: 0,0:07:11.43,0:07:18.24,Default,,0,0,0,,{\c&H6E6EFF&}Adaptive response. Triggered by injury.\NYou adapt to what wounds you.
-Dialogue: 0,0:07:19.33,0:07:22.21,Default,,0,0,0,,{\c&H6E6EFF&}Then I will wound what you love.
-Dialogue: 0,0:07:23.13,0:07:30.42,Default,,0,0,0,,{\c&HFFFFFF&}Stop! Stop!\NThe town hall is yours. Just... stop.
-Dialogue: 0,0:07:30.93,0:07:35.10,Default,,0,0,0,,{\c&H6E6EFF&}Wise. Bring me the watch\Nby midnight, Inspector.
-Dialogue: 0,0:07:35.17,0:07:39.08,Default,,0,0,0,,{\c&H6E6EFF&}Or I take your town one street at a time.
-Dialogue: 0,0:07:39.70,0:07:41.30,Default,,0,0,0,,{\i1}{\c&HD0D0D0&}[tower bell tolls]
-Dialogue: 0,0:07:49.80,0:07:50.85,Default,,0,0,0,,{\c&HFFFF00&}How long?
-Dialogue: 0,0:07:51.80,0:07:54.83,Default,,0,0,0,,{\c&HFFFFFF&}Since I was Pip's age.
-Dialogue: 0,0:07:55.70,0:07:59.57,Default,,0,0,0,,{\c&HFFFF00&}Twenty-five years. Our whole marriage.
-Dialogue: 0,0:08:00.20,0:08:03.10,Default,,0,0,0,,{\c&HFFFFFF&}Telling you made you a target.
-Dialogue: 0,0:08:03.80,0:08:08.29,Default,,0,0,0,,{\c&HFFFF00&}We were already a target. We're\Nyour family. That's what a target is.
-Dialogue: 0,0:08:26.13,0:08:28.93,Default,,0,0,0,,{\c&HFFFFFF&}Nobody plans on an empty stomach.
-Dialogue: 0,0:08:30.57,0:08:32.78,Default,,0,0,0,,{\c&H00FF00&}You haven't touched your soup, son.
-Dialogue: 0,0:08:33.17,0:08:35.62,Default,,0,0,0,,{\c&HFFFFFF&}I keep hearing it ticking.
-Dialogue: 0,0:08:36.07,0:08:38.75,Default,,0,0,0,,{\c&HFFFF00&}Then listen to us instead. Eat.
-Dialogue: 0,0:08:40.67,0:08:43.91,Default,,0,0,0,,{\c&H60B4FF&}Sorry. It's very good soup.
-Dialogue: 0,0:08:45.37,0:08:51.04,Default,,0,0,0,,{\c&HC8A0FF&}Mina's photo. Every core swap\Ntakes two seconds. White light.
-Dialogue: 0,0:08:51.10,0:08:54.25,Default,,0,0,0,,{\c&HC8A0FF&}For two seconds he has nothing.
-Dialogue: 0,0:08:54.32,0:08:59.46,Default,,0,0,0,,{\c&HFFFF00&}And every attack he's never\Nused is one you have to bleed for.
-Dialogue: 0,0:08:59.83,0:09:04.91,Default,,0,0,0,,{\c&HC8A0FF&}So we don't let him choose. Brick keeps\Nthe Keepers busy. I ring the tower bell:
-Dialogue: 0,0:09:04.98,0:09:08.91,Default,,0,0,0,,{\c&HC8A0FF&}the sound wave should scramble\Nhis visor so he can't scan you.
-Dialogue: 0,0:09:08.98,0:09:11.08,Default,,0,0,0,,{\c&HC8A0FF&}Mina blinds him on my signal.
-Dialogue: 0,0:09:11.15,0:09:14.35,Default,,0,0,0,,{\c&HFFFFFF&}No. I go alone.
-Dialogue: 0,0:09:14.42,0:09:15.95,Default,,0,0,0,,{\c&H00FFFF&}- Can I—\N{\c&HFFFFFF&}- No.
-Dialogue: 0,0:09:16.02,0:09:19.70,Default,,0,0,0,,{\c&H00FF00&}That watch was never meant\Nto make you strong, son.
-Dialogue: 0,0:09:19.77,0:09:24.26,Default,,0,0,0,,{\c&H00FF00&}It was meant to keep you standing.\NStanding with someone.
-Dialogue: 0,0:09:24.37,0:09:28.03,Default,,0,0,0,,{\c&H00FFFF&}Everyone gets to help... but me.
-Dialogue: 0,0:09:32.87,0:09:34.65,Default,,0,0,0,,{\c&H00FFFF&}Hold on, Dad. I'm coming.
-Dialogue: 0,0:09:45.67,0:09:49.31,Default,,0,0,0,,{\c&H6E6EFF&}You came alone. You people always do.
-Dialogue: 0,0:09:51.47,0:09:53.10,Default,,0,0,0,,{\c&HFFFFFF&}Then let's finish this.
-Dialogue: 0,0:10:33.73,0:10:35.58,Default,,0,0,0,,{\c&HFFFFFF&}It's over.
-Dialogue: 0,0:10:37.23,0:10:39.20,Default,,0,0,0,,{\c&H6E6EFF&}Look behind you.
-Dialogue: 0,0:10:44.20,0:10:46.18,Default,,0,0,0,,{\c&HFFFFFF&}Pip! No!
-Dialogue: 0,0:11:08.57,0:11:13.09,Default,,0,0,0,,{\c&HFFFFFF&}Pip. Pip. Look at me.
-Dialogue: 0,0:11:14.07,0:11:18.19,Default,,0,0,0,,{\c&H00FFFF&}Sorry. I wanted to help.
-Dialogue: 0,0:11:27.57,0:11:29.92,Default,,0,0,0,,{\c&H6E6EFF&}Midnight, Inspector. You know where.
-Dialogue: 0,0:11:39.17,0:11:43.13,Default,,0,0,0,,{\c&HFFFFFF&}I can't do this alone.
-Dialogue: 0,0:11:44.57,0:11:45.95,Default,,0,0,0,,{\c&HFFFF00&}You never had to.
-Dialogue: 0,0:11:47.97,0:11:49.07,Default,,0,0,0,,{\c&H00FF00&}Then don't.
-Dialogue: 0,0:12:00.37,0:12:04.59,Default,,0,0,0,,{\c&HC8A0FF&}Two seconds. Brick, make him need them.
-Dialogue: 0,0:12:04.87,0:12:07.09,Default,,0,0,0,,{\c&H60B4FF&}Sorry in advance.
-Dialogue: 0,0:12:07.17,0:12:09.56,Default,,0,0,0,,{\c&H6E6EFF&}Keepers. Bring me the watch.
-Dialogue: 0,0:12:10.37,0:12:15.09,Default,,0,0,0,,{\c&H60B4FF&}Sorry! Sorry! ...Not sorry.
-Dialogue: 0,0:12:16.97,0:12:18.04,Default,,0,0,0,,{\c&H00FF00&}Mind the step.
-Dialogue: 0,0:12:47.93,0:12:51.34,Default,,0,0,0,,{\c&HFFFFFF&}One turn is all I need.
-Dialogue: 0,0:12:52.37,0:12:53.97,Default,,0,0,0,,{\i1}{\c&HD0D0D0&}[watch clicks, ticking forward]
-Dialogue: 0,0:13:08.87,0:13:11.94,Default,,0,0,0,,{\c&H00FFFF&}Dad! The white light! He's switching!
-Dialogue: 0,0:13:31.37,0:13:39.43,Default,,0,0,0,,{\c&H6E6EFF&}Thirty days. My world has thirty days.\NI conquered it to keep it alive.
-Dialogue: 0,0:13:39.50,0:13:41.74,Default,,0,0,0,,{\c&H6E6EFF&}It wasn't enough.
-Dialogue: 0,0:13:43.33,0:13:46.24,Default,,0,0,0,,{\c&HFFFFFF&}Then stop fighting us. Let us help.
-Dialogue: 0,0:13:47.23,0:13:52.57,Default,,0,0,0,,{\c&H6E6EFF&}Help? You couldn't even protect one\Nboy without falling into a fountain.
-Dialogue: 0,0:13:53.43,0:13:56.23,Default,,0,0,0,,{\c&H6E6EFF&}This was never about your town, Inspector.
-Dialogue: 0,0:14:00.53,0:14:06.35,Default,,0,0,0,,{\c&HFFFFFF&}Can someone get me down?\NIt's been twelve hours.
-Dialogue: 0,0:14:09.03,0:14:10.07,Default,,0,0,0,,{\c&H60B4FF&}Sorry.
+Dialogue: 0,0:01:50.17,0:01:52.91,Default,,0,0,0,,{\c&H60B4FF&}Sorry. Sorry.
+Dialogue: 0,0:02:01.87,0:02:06.50,Default,,0,0,0,,{\c&HC8A0FF&}Power cut on Bell Street at 6:04.\NBakery ovens died. And this.
+Dialogue: 0,0:02:06.57,0:02:10.60,Default,,0,0,0,,{\c&HC8A0FF&}It's pointing at the clock tower.\NAll of them are.
+Dialogue: 0,0:02:10.67,0:02:13.39,Default,,0,0,0,,{\c&H00FFFF&}A case! A real case!
+Dialogue: 0,0:02:13.68,0:02:16.87,Default,,0,0,0,,{\c&HFFFFFF&}A school day. A real school day.
+Dialogue: 0,0:02:16.94,0:02:20.98,Default,,0,0,0,,{\c&H00FFFF&}You always say the job is to help people.
+Dialogue: 0,0:02:22.03,0:02:28.57,Default,,0,0,0,,{\c&HFFFFFF&}The job is to come home.\NEvery day. That's the whole job.
+Dialogue: 0,0:02:28.63,0:02:30.57,Default,,0,0,0,,{\c&HFFFFFF&}See you after school, partner.
+Dialogue: 0,0:02:33.03,0:02:34.63,Default,,0,0,0,,{\i1}{\c&HD0D0D0&}[school bell rings]
+Dialogue: 0,0:02:39.63,0:02:45.33,Default,,0,0,0,,{\c&HFFFFFF&}The clock stopped at twelve.\NThen the pigeons flew. Backwards.
+Dialogue: 0,0:02:45.64,0:02:48.97,Default,,0,0,0,,{\c&HFFFF00&}Backwards how?
+Dialogue: 0,0:02:49.03,0:02:52.23,Default,,0,0,0,,{\c&HFFFFFF&}...Wrong.
+Dialogue: 0,0:03:06.87,0:03:11.54,Default,,0,0,0,,{\c&H6E6EFF&}Citizens. Do not be afraid.\NI have come to save you.
+Dialogue: 0,0:03:19.37,0:03:23.60,Default,,0,0,0,,{\c&HFFFFFF&}Sir, any gathering over\Ntwelve people needs a perm—
+Dialogue: 0,0:03:25.87,0:03:28.92,Default,,0,0,0,,{\c&HFFFFFF&}...I'll come back to that.
+Dialogue: 0,0:03:36.37,0:03:39.15,Default,,0,0,0,,{\c&H6E6EFF&}Interesting. An anomaly.
+Dialogue: 0,0:03:45.37,0:03:51.72,Default,,0,0,0,,{\c&H60B4FF&}Everybody out! Out!\NSorry! Sorry! ...Not sorry.
+Dialogue: 0,0:03:54.37,0:03:58.53,Default,,0,0,0,,{\c&HC8A0FF&}Forty-one, forty-two. Brick, eight more!
+Dialogue: 0,0:04:03.37,0:04:07.84,Default,,0,0,0,,{\c&H60B4FF&}I can do... eight more...
+Dialogue: 0,0:04:29.87,0:04:34.68,Default,,0,0,0,,{\c&HFFFFFF&}Sovereign, whoever-you-are.\NYou're under arrest.
+Dialogue: 0,0:04:34.87,0:04:36.24,Default,,0,0,0,,{\c&H6E6EFF&}On what charge?
+Dialogue: 0,0:04:37.07,0:04:39.85,Default,,0,0,0,,{\c&HFFFFFF&}Unlicensed... universe entry.
+Dialogue: 0,0:04:40.47,0:04:42.36,Default,,0,0,0,,{\c&H6E6EFF&}You have a law for that?
+Dialogue: 0,0:04:43.07,0:04:44.46,Default,,0,0,0,,{\c&HFFFFFF&}I'm writing it now.
+Dialogue: 0,0:05:01.77,0:05:05.56,Default,,0,0,0,,{\c&H6E6EFF&}Rest, Inspector.\NI'll fix your world for you.
+Dialogue: 0,0:05:15.27,0:05:17.41,Default,,0,0,0,,{\c&H00FF00&}Only when there's no other way.
+Dialogue: 0,0:05:19.47,0:05:21.07,Default,,0,0,0,,{\i1}{\c&HD0D0D0&}[watch clicks]
+Dialogue: 0,0:05:28.47,0:05:32.56,Default,,0,0,0,,{\c&H60B4FF&}...Since when can he do that?
+Dialogue: 0,0:05:40.87,0:05:42.70,Default,,0,0,0,,{\c&H6E6EFF&}You should have stayed down.
+Dialogue: 0,0:06:26.50,0:06:33.41,Default,,0,0,0,,{\c&HFFFF00&}He has to get hit first.\NEvery time. He has to get hurt first.
+Dialogue: 0,0:07:10.43,0:07:17.24,Default,,0,0,0,,{\c&H6E6EFF&}Adaptive response. Triggered by injury.\NYou adapt to what wounds you.
+Dialogue: 0,0:07:18.33,0:07:21.21,Default,,0,0,0,,{\c&H6E6EFF&}Then I will wound what you love.
+Dialogue: 0,0:07:22.13,0:07:29.42,Default,,0,0,0,,{\c&HFFFFFF&}Stop! Stop!\NThe town hall is yours. Just... stop.
+Dialogue: 0,0:07:29.93,0:07:34.10,Default,,0,0,0,,{\c&H6E6EFF&}Wise. Bring me the watch\Nby midnight, Inspector.
+Dialogue: 0,0:07:34.17,0:07:38.08,Default,,0,0,0,,{\c&H6E6EFF&}Or I take your town one street at a time.
+Dialogue: 0,0:07:38.70,0:07:40.30,Default,,0,0,0,,{\i1}{\c&HD0D0D0&}[tower bell tolls]
+Dialogue: 0,0:07:48.80,0:07:49.85,Default,,0,0,0,,{\c&HFFFF00&}How long?
+Dialogue: 0,0:07:50.80,0:07:53.83,Default,,0,0,0,,{\c&HFFFFFF&}Since I was Pip's age.
+Dialogue: 0,0:07:54.70,0:07:58.57,Default,,0,0,0,,{\c&HFFFF00&}Twenty-five years. Our whole marriage.
+Dialogue: 0,0:07:59.20,0:08:02.10,Default,,0,0,0,,{\c&HFFFFFF&}Telling you made you a target.
+Dialogue: 0,0:08:02.80,0:08:07.29,Default,,0,0,0,,{\c&HFFFF00&}We were already a target. We're\Nyour family. That's what a target is.
+Dialogue: 0,0:08:25.13,0:08:27.93,Default,,0,0,0,,{\c&HFFFFFF&}Nobody plans on an empty stomach.
+Dialogue: 0,0:08:29.57,0:08:31.79,Default,,0,0,0,,{\c&H00FF00&}You haven't touched your soup, son.
+Dialogue: 0,0:08:32.17,0:08:34.62,Default,,0,0,0,,{\c&HFFFFFF&}I keep hearing it ticking.
+Dialogue: 0,0:08:35.07,0:08:37.75,Default,,0,0,0,,{\c&HFFFF00&}Then listen to us instead. Eat.
+Dialogue: 0,0:08:39.67,0:08:42.91,Default,,0,0,0,,{\c&H60B4FF&}Sorry. It's very good soup.
+Dialogue: 0,0:08:44.87,0:08:50.54,Default,,0,0,0,,{\c&HC8A0FF&}Mina's photo. Every core swap\Ntakes two seconds. White light.
+Dialogue: 0,0:08:50.60,0:08:53.75,Default,,0,0,0,,{\c&HC8A0FF&}For two seconds he has nothing.
+Dialogue: 0,0:08:53.82,0:08:58.96,Default,,0,0,0,,{\c&HFFFF00&}And every attack he's never\Nused is one you have to bleed for.
+Dialogue: 0,0:08:59.33,0:09:04.41,Default,,0,0,0,,{\c&HC8A0FF&}So we don't let him choose. Brick keeps\Nthe Keepers busy. I ring the tower bell:
+Dialogue: 0,0:09:04.48,0:09:08.41,Default,,0,0,0,,{\c&HC8A0FF&}the sound wave should scramble\Nhis visor so he can't scan you.
+Dialogue: 0,0:09:08.48,0:09:10.58,Default,,0,0,0,,{\c&HC8A0FF&}Mina blinds him on my signal.
+Dialogue: 0,0:09:10.65,0:09:13.85,Default,,0,0,0,,{\c&HFFFFFF&}No. I go alone.
+Dialogue: 0,0:09:13.92,0:09:15.45,Default,,0,0,0,,{\c&H00FFFF&}- Can I—\N{\c&HFFFFFF&}- No.
+Dialogue: 0,0:09:15.52,0:09:19.20,Default,,0,0,0,,{\c&H00FF00&}That watch was never meant\Nto make you strong, son.
+Dialogue: 0,0:09:19.27,0:09:23.76,Default,,0,0,0,,{\c&H00FF00&}It was meant to keep you standing.\NStanding with someone.
+Dialogue: 0,0:09:23.87,0:09:27.53,Default,,0,0,0,,{\c&H00FFFF&}Everyone gets to help... but me.
+Dialogue: 0,0:09:32.37,0:09:34.15,Default,,0,0,0,,{\c&H00FFFF&}Hold on, Dad. I'm coming.
+Dialogue: 0,0:09:45.17,0:09:48.81,Default,,0,0,0,,{\c&H6E6EFF&}You came alone. You people always do.
+Dialogue: 0,0:09:50.97,0:09:52.60,Default,,0,0,0,,{\c&HFFFFFF&}Then let's finish this.
+Dialogue: 0,0:10:33.23,0:10:35.08,Default,,0,0,0,,{\c&HFFFFFF&}It's over.
+Dialogue: 0,0:10:36.73,0:10:38.70,Default,,0,0,0,,{\c&H6E6EFF&}Look behind you.
+Dialogue: 0,0:10:43.70,0:10:45.68,Default,,0,0,0,,{\c&HFFFFFF&}Pip! No!
+Dialogue: 0,0:11:08.07,0:11:12.59,Default,,0,0,0,,{\c&HFFFFFF&}Pip. Pip. Look at me.
+Dialogue: 0,0:11:13.57,0:11:17.69,Default,,0,0,0,,{\c&H00FFFF&}Sorry. I wanted to help.
+Dialogue: 0,0:11:27.07,0:11:29.42,Default,,0,0,0,,{\c&H6E6EFF&}Midnight, Inspector. You know where.
+Dialogue: 0,0:11:38.67,0:11:42.63,Default,,0,0,0,,{\c&HFFFFFF&}I can't do this alone.
+Dialogue: 0,0:11:44.07,0:11:45.45,Default,,0,0,0,,{\c&HFFFF00&}You never had to.
+Dialogue: 0,0:11:47.47,0:11:48.57,Default,,0,0,0,,{\c&H00FF00&}Then don't.
+Dialogue: 0,0:11:59.87,0:12:04.09,Default,,0,0,0,,{\c&HC8A0FF&}Two seconds. Brick, make him need them.
+Dialogue: 0,0:12:04.37,0:12:06.59,Default,,0,0,0,,{\c&H60B4FF&}Sorry in advance.
+Dialogue: 0,0:12:06.67,0:12:09.06,Default,,0,0,0,,{\c&H6E6EFF&}Keepers. Bring me the watch.
+Dialogue: 0,0:12:09.87,0:12:14.59,Default,,0,0,0,,{\c&H60B4FF&}Sorry! Sorry! ...Not sorry.
+Dialogue: 0,0:12:16.47,0:12:17.54,Default,,0,0,0,,{\c&H00FF00&}Mind the step.
+Dialogue: 0,0:12:47.43,0:12:50.84,Default,,0,0,0,,{\c&HFFFFFF&}One turn is all I need.
+Dialogue: 0,0:12:51.87,0:12:53.47,Default,,0,0,0,,{\i1}{\c&HD0D0D0&}[watch clicks, ticking forward]
+Dialogue: 0,0:13:08.37,0:13:11.44,Default,,0,0,0,,{\c&H00FFFF&}Dad! The white light! He's switching!
+Dialogue: 0,0:13:30.87,0:13:38.93,Default,,0,0,0,,{\c&H6E6EFF&}Thirty days. My world has thirty days.\NI conquered it to keep it alive.
+Dialogue: 0,0:13:38.00,0:13:41.24,Default,,0,0,0,,{\c&H6E6EFF&}It wasn't enough.
+Dialogue: 0,0:13:42.83,0:13:45.74,Default,,0,0,0,,{\c&HFFFFFF&}Then stop fighting us. Let us help.
+Dialogue: 0,0:13:46.73,0:13:52.07,Default,,0,0,0,,{\c&H6E6EFF&}Help? You couldn't even protect one\Nboy without falling into a fountain.
+Dialogue: 0,0:13:52.93,0:13:55.73,Default,,0,0,0,,{\c&H6E6EFF&}This was never about your town, Inspector.
+Dialogue: 0,0:14:00.03,0:14:05.85,Default,,0,0,0,,{\c&HFFFFFF&}Can someone get me down?\NIt's been twelve hours.
+Dialogue: 0,0:14:08.53,0:14:09.57,Default,,0,0,0,,{\c&H60B4FF&}Sorry.
 Dialogue: 0,0:14:11.43,0:14:13.44,Default,,0,0,0,,{\c&H00FFFF&}So... partners?
 Dialogue: 0,0:14:14.73,0:14:16.78,Default,,0,0,0,,{\c&HFFFFFF&}Partners.
 Dialogue: 0,0:14:20.03,0:14:21.63,Default,,0,0,0,,{\i1}{\c&HD0D0D0&}[watch ticks backwards]
