@@ -7,15 +7,13 @@
 `profile_picture_800.png` (800 x 800 PNG). Inspector Fine from the show's own pixel engine, framed by the gold watch dial.
 Re-render with `node skills/fine-family-studio/tools/channel_avatar.js smug out.png 2.0`.
 
-## Description (YouTube limit: 1000 characters)
-Welcome to The Fine Family: a pixel-animated series about one ordinary family in a quiet clock-tower town, and the extraordinary trouble that finds them.
+## Description (general, for every series; YouTube limit: 1000 characters)
+Welcome to The Fine Family: animated stories about one ordinary family who keep ending up in the middle of something extraordinary.
 
-Inspector Fine has hidden one secret all his life: a brass pocket watch. One turn, and he adapts to any attack, but only after that attack has hurt him first. He carries it alone, to keep his family safe.
+Meet Inspector Fine, his son Pip, Mina and Gramps Otto, and their best friends Dot, who always has a plan, and big-hearted Brick, who apologizes to everything he breaks. Their quiet little town never stays quiet for long.
 
-Then Sovereign Krell arrives: a brass-armored king from a dying world, with an army of walking machines and a gauntlet of fire, frost, gravity and lightning. He says he has come to save the town. By ruling it.
+On this channel you'll find long-form episodes and multi-part series, hand-built in 16-bit pixel art. Every series is a new story: a new mystery, a new villain, a new adventure. Expect action, laughs, a few tears, and the small family moments in between.
 
-Fine can't win this alone. His son Pip wants to be his partner. Mina wants the truth. Gramps Otto knows more about the watch than he says. And their friends Dot, who always has a plan, and big-hearted Brick, who apologizes to everything he breaks, won't stand aside.
+Whatever comes, the Fines face it together.
 
-Long-form episodes in 16-bit pixel art: real fights, real stakes, and a family that stands together. Start with "One Turn".
-
-Subscribe and join the family.
+New Fine Family stories are on the way. Subscribe and join the family.
