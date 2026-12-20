@@ -1,4 +1,6 @@
-# Part 1 YouTube upload (as drafted in vidIQ)
+# Part 1 YouTube upload
+
+Uploaded 2026-12-20 as **Unlisted**: https://www.youtube.com/watch?v=JwJgJ2JVVDM (synthetic-content label: no).
 
 **Title:** He Gets One Turn. The Villain Gets Everything Else. | One Turn, Part 1
 
