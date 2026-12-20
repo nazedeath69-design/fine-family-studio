@@ -18,6 +18,8 @@ Current: `part1_thumbnail.jpg` (1280x720): Fine and Krell face off over a gold-a
 3. Split frame: the family breakfast (warm) and the burning city (red). Text: **BEFORE / AFTER**.
 
 ## Description
+Superseded: the final upload text (chapters on the 15:00 cut, verified credits) is in `part1_youtube_upload.md`.
+
 A visitor from another sky lands on Bell Street, and the town has until midnight.
 Inspector Fine has one power: one turn of the watch. Is it enough?
 
