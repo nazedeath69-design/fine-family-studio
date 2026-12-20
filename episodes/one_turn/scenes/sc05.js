@@ -18,11 +18,11 @@ C.turn('vil',48.7);C.wreck('vil',49.2,{x:192,y:-94,power:.8});C.wreck('vil',50.4
 C.turn('vil',51.3);C.wreck('vil',51.8,{x:24,y:-94,power:.8,dir:-1});['ins','min','dot'].forEach(id=>C.mood(id,52,'scared'));
 C.move('vil',52.6,'gcast',1);C.KBLAST.push({who:'vil',t0:52.9,t1:53.3,x:96,y:4});C.CRASH.push({t:53.02,x:96,y:4,big:1,ground:1});   // the last bolt craters the cobbles at their feet
 C.go('gua',54,148);C.mood('gua',56,'angry');                 // 5.4: the Guard with the clipboard
-C.lift('gua',[[61,0],[63,-44],[80,-44]],{by:'vil'});   // floats up onto the lamppost (x 148)
+C.lift('gua',[[61,0],[63,-52],[80,-52]],{by:'vil'});   // floats up onto the lamppost (x 147, 52 px; R14: a real post under his feet)
 C.mood('gua',61.5,'scared');C.mood('gua',64,'embarrassed');
 C.scan('vil','ins',70,{dur:3.4});C.mood('vil',73.5,'surprised');C.mood('vil',75,'neutral');   // 5.5: ping
 // camera, from the shot list
 C.shot(0,'wide');C.shot(45,'low',{who:'vil',z0:2.2,z1:1.4,d:3.5,ok:1});C.shot(48.4,'wide',{ok:1});C.shot(70,'two',{a:'vil',b:'ins',z:1.5});
 sc.talk();
-module.exports=L.out(sc,{LOC:'street',STREET:'square',HOLDS:[{who:'min',k:'camera',t0:0},{who:'gua',k:'paper',t0:54}],
+module.exports=L.out(sc,{LOC:'street',STREET:'square',LAMPS:[[147,52]],HOLDS:[{who:'min',k:'camera',t0:0},{who:'gua',k:'paper',t0:54}],
   SPECX:{ins:{x:['bbadge']}}});

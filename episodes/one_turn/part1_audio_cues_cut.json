@@ -3220,7 +3220,7 @@
 "t": 270.233,
 "layer": "DLG",
 "snd": "./voice/line_29.flac",
-"desc": "Fine: Sovereign whoever-you-are. You're under arrest.",
+"desc": "Fine: Sovereign, whoever-you-are. You're under arrest.",
 "why": "line 29 (determined)",
 "g": 0
 },

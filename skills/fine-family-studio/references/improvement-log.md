@@ -250,3 +250,8 @@ Power-sound layering reference: `references/power-sound-design.md`.
 - **R13 trade with any pair:** a trade row takes a 5th field, the receiver: `[attacker,move,res,g,to]`, so Keepers, Brick and
   Gramps can trade too (`other()` only pairs ins/vil). `groundPound(t,a,{res,to,g,reach})` aims the shockwave at any receiver
   within `reach` px. Air lasers with `res:'dodge'` give a two-shot strafe: the first is side-stepped, the second tags.
+- **R14 review fixes:** `stairWalk()` puts the sky stairs in front only during a STAIRWALK (fight_cap exposes `window.STAIRWALK`);
+  VPROJ projects above head height (GY-106); the KFUSED beam is a braid (two strands round a white core, glow, travelling pulse);
+  SMASH breaches use a per-cell break radius `R*(.72+.5*cl.sh)` plus a soot falloff; `LAMPS` entries can be `[x,h]` for a shorter post.
+  Check a reviewer's claims on the real frames first: map clip time to film time from the quoted lines (several of the "ASR errors"
+  were the reviewer's own speech recognition).

@@ -131,7 +131,7 @@ Mina photographs Krell. Through her lens, his visor flickers white for a second 
 
 Fine walks out alone to face Krell. He holds up his badge.
 
-**FINE:** Sovereign whoever-you-are. You're under arrest.
+**FINE:** Sovereign, whoever-you-are. You're under arrest.
 **KRELL:** On what charge?
 **FINE:** (beat) Unlicensed... universe entry.
 **KRELL:** (almost amused) You have a law for that?

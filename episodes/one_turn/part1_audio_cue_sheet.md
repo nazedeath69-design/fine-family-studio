@@ -107,7 +107,7 @@ Built with `python3 part1_audio_cues.py && python3 ../../skills/fine-family-stud
 | 6.2 | 4:19.6 | 2.0 s | SFX | Gauntlet swap whine (2 s white tell) (`pw_charge.wav`) | -17 dB, fade out 0.3 s | The tell must be audible too |
 | 7.1 | 4:27.6 | 38.8 s | AMB | Wind in the square (`amb_wind.mp3`) | -26 dB, fade in 0.9 s, fade out 2 s | Continuity |
 | 7.1 | 4:29.2 | one-shot | SFX | Badge flips up (brass glint) (`coin_flip.mp3`) | -21 dB | Human comedy: "Unlicensed universe entry" |
-| 7 | 4:30.2 | one-shot | DLG | Fine: Sovereign whoever-you-are. You're under arrest. (`line_29.flac`) | +0 dB | line 29 (determined) |
+| 7 | 4:30.2 | one-shot | DLG | Fine: Sovereign, whoever-you-are. You're under arrest. (`line_29.flac`) | +0 dB | line 29 (determined) |
 | 7 | 4:35.2 | one-shot | DLG | Krell: On what charge? (`line_30.flac`) | +0 dB | line 30 (cold) |
 | 7 | 4:37.4 | one-shot | DLG | Fine: Unlicensed... universe entry. (`line_31.flac`) | +0 dB | line 31 (neutral) |
 | 7 | 4:40.8 | one-shot | DLG | Krell: You have a law for that? (`line_32.flac`) | +0 dB | line 32 (amused) |

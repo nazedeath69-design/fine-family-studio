@@ -1318,10 +1318,11 @@ function abSkyCrack(){var q=window.SKYCRACK,p=skyP();if(!q||p<=0)return;var G=sk
  for(var i=0;i<G.M.length-1;i++){var u=Math.abs(i/(G.M.length-1)*2-1);if(u>p)continue;var a=G.M[i],b=G.M[i+1],th=Math.max(1,9*p*(1-u*u));
   for(var t=0;t<=1;t+=.1){var x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t;abPx(Math.round(x),Math.round(y-th/2),1,Math.round(th),"#3fe0d0");abPx(Math.round(x),Math.round(y-th/2)-1,1,1,"#ffffff");abPx(Math.round(x),Math.round(y+th/2),1,1,"#ffffff");}}
  G.B.forEach(function(br){if(br.u>p*1.05)return;var f=Math.min(1,(p-br.u*.7)/.3);for(var s2=0;s2<br.p.length-1;s2++){if(s2/(br.p.length-1)>f)break;var a=br.p[s2],b=br.p[s2+1];for(var t=0;t<=1;t+=.15)abPx(Math.round(a[0]+(b[0]-a[0])*t),Math.round(a[1]+(b[1]-a[1])*t),1,1,s2?"#bff6ef":"#ffffff");}});}
+function stairWalk(){return (window.STAIRWALK||[]).some(function(w){return T>=w.t0-.4&&T<=w.t1+.4;});}   /* R14: steps sit in front only while someone walks them; otherwise behind the cast, so they never cut across faces */
 function abSkyStairs(){var q=window.SKYCRACK;if(!q||q.steps===0)return;var G=skyGeo(),ta=q.t0+1.2;G.st.forEach(function(s3,k){var on=T>=ta+k*.08&&(q.t1==null||T<q.t1+(9-k)*.08);if(!on)return;var f=Math.min(1,(T-ta-k*.08)/.08);
   ctx.fillStyle="rgba(63,224,208,"+(.22*f).toFixed(2)+")";ctx.fillRect(s3[0]-1,s3[1]-1,16,6);abPx(s3[0],s3[1],14,3,"rgba(63,224,208,"+(.6*f).toFixed(2)+")");abPx(s3[0],s3[1],14,1,"rgba(255,255,255,"+(.9*f).toFixed(2)+")");});}
 window.STAIRY=function(x){var G=skyGeo(),best=null;G.st.forEach(function(s3){if(x>=s3[0]-2&&x<=s3[0]+15)best=best==null?s3[1]:Math.min(best,s3[1]);});return best;};
-(function(){var r=abRainbow;abRainbow=function(){r();if(loc!=="street")abSkyCrack();};var bk=abBack;abBack=function(){if(loc==="street"){abSkyCrack();abSkyScar();}bk();};   /* street: the 1.5-storey fronts fill the sky band, so the crack and scar hang in front of the rooftops */var f=abFront;abFront=function(){f();abSkyStairs();abKBeam();abScrap();};   /* light steps in front: the walker's shoes sit into the step */})();
+(function(){var r=abRainbow;abRainbow=function(){r();if(loc!=="street")abSkyCrack();};var bk=abBack;abBack=function(){if(loc==="street"){abSkyCrack();abSkyScar();if(!stairWalk())abSkyStairs();}bk();};   /* street: the 1.5-storey fronts fill the sky band, so the crack and scar hang in front of the rooftops */var f=abFront;abFront=function(){f();if(stairWalk())abSkyStairs();abKBeam();abScrap();};   /* light steps in front: the walker's shoes sit into the step */})();
 /* ===== One Turn: visor scan + HUD (window.VSCAN=[{who,tgt,t,dur,jam:[t0,t1]}]), visor projection (window.VPROJ=[{who,t0,t1}]), bell sound ring (window.BELLRING=[{x,y,t}]), camera flash (window.FLASHES=[t]) ===== */
 var TEAL="63,224,208";
 function abBox(e){var h=abHead(e),w=11*e.S.s;return {x0:e.x-w,x1:e.x+w,top:h[1]-14*e.S.s,bot:GY+e.y};}   /* body box from the head anchor (the sprite canvas has padding) */
@@ -1340,7 +1341,7 @@ function pxBeam(xa,xb,y,th,col,A){var x0=Math.round(Math.min(xa,xb)),L=Math.roun
   abPx(x0+c,y-w-1,2,w*2+3,col(.35*A));abPx(x0+c,y-w,2,w*2+1,col(.9*A));abPx(x0+c,y-cw,2,cw*2+1,"rgba(255,255,255,"+A.toFixed(2)+")");}
  for(var s=0;s<8;s++){var p=(T*3+s*.137)%1;abPx(Math.round(xa+(xb-xa)*p),Math.round(y+(abHash(s*5.3+Math.floor(T*12))-.5)*(th*2+8)),1,1,col(A*(1-p*.5)));}}
 function abVProj(){(window.VPROJ||[]).forEach(function(q){if(T<q.t0||T>q.t1)return;var K=ents.find(function(z){return z.id===q.who;});if(!K||K.hidden)return;var al=Math.min(1,(T-q.t0)/.5,(q.t1-T)/.5),fl=.75+.25*abHash(Math.floor(T*12)),A=al*fl,
- x0=Math.round(K.x+K.dir*14+(K.dir<0?-70:0)),y0=Math.round(GY+K.y-72),c=function(a){return "rgba("+TEAL+","+(a*A).toFixed(2)+")";};
+ x0=Math.round(K.x+K.dir*14+(K.dir<0?-70:0)),y0=Math.max(2,Math.round(GY+K.y-106)),c=function(a){return "rgba("+TEAL+","+(a*A).toFixed(2)+")";};
  ctx.fillStyle=c(.12);ctx.fillRect(x0,y0,70,40);
  var h=abHead(K);ctx.fillStyle=c(.07);ctx.beginPath();ctx.moveTo(h[0]+K.dir*5,h[1]-4);ctx.lineTo(x0+(K.dir>0?0:70),y0);ctx.lineTo(x0+(K.dir>0?0:70),y0+40);ctx.closePath();ctx.fill();   /* light from the cracked visor */
  var px=null;for(var i=0;i<14;i++){var xx=x0+5*i,yy=y0+8+Math.round((abHash(i*2.7)-.5)*8);if(px)for(var t=0;t<=1;t+=.2)abPx(Math.round(px[0]+(xx-px[0])*t),Math.round(px[1]+(yy-px[1])*t),1,1,"rgba(235,255,252,"+(.85*A).toFixed(2)+")");px=[xx,yy];}   /* the crack across their sky */
@@ -1427,10 +1428,12 @@ function abKGrav(){(window.KGRAV||[]).forEach(function(q){if(T<q.t0||T>q.t1)retu
 function abKFused(){(window.KFUSED||[]).forEach(function(q,qi){if(T<q.t0||T>q.t1)return;var e=entById(q.who),E=entById(q.tgt);if(!e||!E||e.hidden||!e.img||!E.img)return;
  var g=gauntPos(e),S2=sides(e,E),k=T-q.t0,d=e.x<E.x?1:-1,ramp=Math.min(1,k/.15,(q.t1-T)/.15),hw=Math.max(1,Math.round(3.5*ramp)),end=q.adapt?S2.f-d*2:(S2.B.x0+S2.B.x1)/2,y0=g[1],y1=S2.cy;
  var x0=Math.round(g[0]),x1=Math.round(end),n=Math.abs(x1-x0);
- for(var i=0;i<=n;i++){var x=x0+d*i,y=Math.round(y0+(y1-y0)*i/Math.max(1,n)+Math.sin(i*.5-T*30)*.6*ramp),band=Math.floor((i-T*140*d*d+1000)/4)%2,c=band?"#ff5a2a":"#9a5cff";
-  abPx(x,y-hw-1,1,2*hw+3,"rgba("+(band?"255,90,42":"154,92,255")+",.25)");abPx(x,y-hw,1,2*hw+1,c);abPx(x,y,1,1,"#ffffff");if(hw>2)abPx(x,y-1,1,1,"#ffe0f0");}
+ for(var i=0;i<=n;i++){var x=x0+d*i,y=Math.round(y0+(y1-y0)*i/Math.max(1,n)+Math.sin(i*.5-T*30)*.6*ramp),ph=i*.42-T*26*d,sa=Math.sin(ph),ca=Math.cos(ph),r=Math.max(1,hw-1);   /* R14: fire and gravity strands braid round a white-hot core (no hard stripe blocks) */
+  abPx(x,y-hw-2,1,2*hw+5,"rgba(200,120,255,.14)");abPx(x,y-hw-1,1,2*hw+3,"rgba(255,140,90,.18)");
+  var oy=Math.round(y+sa*r),vy=Math.round(y-sa*r),back=ca>0;if(back)abPx(x,vy-1,1,2,"#9a5cff");else abPx(x,oy-1,1,2,"#ff5a2a");
+  abPx(x,y-Math.floor(hw/3),1,Math.max(1,2*Math.floor(hw/3)+1),"#ffffff");if(back)abPx(x,oy-1,1,2,"#ff5a2a");else abPx(x,vy-1,1,2,"#9a5cff");}
  var fx=x1,fy=Math.round(y1),fr=Math.round(4+Math.sin(T*40)*1.5)*ramp;ctx.fillStyle="rgba(255,255,255,.85)";ctx.beginPath();ctx.arc(fx,fy,fr,0,7);ctx.fill();
- if(q.adapt)[-1,1].forEach(function(s){var L=Math.round(S2.B.x1-S2.B.x0+10);for(var i=0;i<L;i++){var x=fx+d*i,y=Math.round(fy+s*(Math.min(i,6)*1.6+Math.sin(i*.6-T*28)*.5)),band=Math.floor((i+T*140+1000)/3)%2;abPx(x,y-1,1,2,band?"#ff5a2a":"#9a5cff");}});   /* the beam bends around him in two streams */
+ if(q.adapt)[-1,1].forEach(function(s){var L=Math.round(S2.B.x1-S2.B.x0+10);for(var i=0;i<L;i++){var x=fx+d*i,y=Math.round(fy+s*(Math.min(i,6)*1.6+Math.sin(i*.6-T*28)*.5)),pu=(Math.sin(i*.5-T*30)+1)/2;abPx(x,y-1,1,3,s<0?"rgba(255,90,42,.3)":"rgba(154,92,255,.3)");abPx(x,y,1,1,pu>.8?"#ffffff":(s<0?"#ff5a2a":"#9a5cff"));}});   /* the beam bends around him in two streams */
  else for(var j=0;j<5;j++){var a=abHash(j+Math.floor(T*20))*6.28;abPx(Math.round(fx+Math.cos(a)*6),Math.round(fy+Math.sin(a)*6),1,1,j%2?"#ff5a2a":"#9a5cff");}});}
 function abKFloat(){(window.KFLOAT||[]).forEach(function(q){if(T<q.t0||T>q.t1)return;var e=entById(q.who);if(!e||e.hidden||!e.img)return;var B=abBox(e),al=Math.min(1,(T-q.t0)/.4,(q.t1-T)/.4),cx=(B.x0+B.x1)/2;
  for(var r=0;r<2;r++){ctx.strokeStyle="rgba(154,92,255,"+(.55*al).toFixed(2)+")";ctx.beginPath();ctx.ellipse(cx,B.bot+2+r*2,7+r*3+Math.sin(T*6+r)*1,1.5+r,0,0,7);ctx.stroke();}
@@ -1485,7 +1488,7 @@ function smashStep(q,i,tl){var S=q._s,CW=4,CH=3;
   else{var pc={sx:S.x0+cl.c*CW,sy:GY-(cl.r+1)*CH,x:S.x0+cl.c*CW+CW/2,y:GY-cl.r*CH-CH/2,vx:vx,vy:vy,a:0,va:(cl.sh-.5)*14,w:CW,h:CH,g:0,d:dl||0,rest:0};
    if(S.eng){var bd=Matter.Bodies.rectangle(pc.x,pc.y,CW,CH,{restitution:.18,friction:.85,frictionStatic:1,frictionAir:.012,density:.002,slop:.02});Matter.Body.setVelocity(bd,{x:vx/60,y:vy/60});Matter.Body.setAngularVelocity(bd,pc.va/60);Matter.Composite.add(S.eng.world,bd);pc.m=bd;}
    S.ch.push(pc);}}
- if(!S.hit){S.hit=1;var R=10+8*P,hx=q.ix,hy=GY+q.iy;S.cells.forEach(function(cl){var cx=S.x0+cl.c*CW+CW/2,cy=GY-cl.r*CH-CH/2,d=Math.hypot(cx-hx,(cy-hy)*1.2);if(d<R){var f=(1-d/R)*(.6+.6*cl.sh)*P;free(cl,q.dir*(40+90*f)+(cx-hx)*2,-(20+50*f)+(cy-hy)*1.5,0);}});
+ if(!S.hit){S.hit=1;var R=10+8*P,hx=q.ix,hy=GY+q.iy;S.cells.forEach(function(cl){var cx=S.x0+cl.c*CW+CW/2,cy=GY-cl.r*CH-CH/2,d=Math.hypot(cx-hx,(cy-hy)*1.2);if(d<R*(.72+.5*cl.sh)){   /* R14: ragged breach, not a clean octagon */var f=(1-d/R)*(.6+.6*cl.sh)*P;free(cl,q.dir*(40+90*f)+(cx-hx)*2,-(20+50*f)+(cy-hy)*1.5,0);}});
   for(var j=0;j<10;j++)S.dust.push({x:hx,y:hy,vx:q.dir*(10+hsh(j)*30)+(hsh(j*3)-.5)*30,vy:-hsh(j*5)*20,r:3+hsh(j*7)*4,t:tl});}
  /* support: sweep upward; a cell with nothing under it hangs on a supported side neighbour, otherwise it creaks loose after a delay that grows with height */
  for(var r2=1;r2<S.ny;r2++)for(var c2=0;c2<S.nx;c2++){var cl2=cell(c2,r2);if(!cl2.on||cl2.t>=0)continue;var dn=cell(c2,r2-1);if(dn&&dn.on)continue;
@@ -1503,7 +1506,7 @@ function abSmash(){var tl=T-(window.MT0||0);(window.SMASH||[]).forEach(function(
  var hx=Math.round(q.ix),hy=Math.round(GY+q.iy),RR=10+8*(q.power||1);
  if(tl>=q.t-.12&&tl<q.t+.04)for(var j=0;j<9;j++){var an=j/9*6.283+hsh(i*5+j)*.5,L=RR*(.6+.5*hsh(j*7+i)),mx=hx+Math.cos(an)*L*.5+(hsh(j)-.5)*3,my=hy+Math.sin(an)*L*.5;pxLine(hx,hy,mx,my,"rgba(20,12,10,.9)",1);pxLine(mx,my,hx+Math.cos(an)*L,hy+Math.sin(an)*L,"rgba(20,12,10,.75)",1);}   /* blueprint 5-beat breach: the facade cracks a few frames BEFORE it shatters */
  if(tl>=q.t){var ig=ctx.createLinearGradient(0,GY-H,0,GY);ig.addColorStop(0,"#1a1416");ig.addColorStop(1,"#3a2a26");ctx.fillStyle=ig;ctx.fillRect(X0,GY-H,S.nx*CW,H);var fk=Math.min(1,(tl-q.t)/1.5)*(.1+.06*Math.sin(tl*11+i)+.04*Math.sin(tl*23));ctx.fillStyle="rgba(255,120,40,"+fk.toFixed(3)+")";ctx.fillRect(X0,GY-H,S.nx*CW,H);   /* the room behind: dark, lit by the fire inside */ctx.fillStyle="#2e2427";ctx.fillRect(X0,GY-H*.45,S.nx*CW,2);ctx.fillStyle="#352a2a";ctx.fillRect(X0+S.nx*CW*.2,GY-10,8,10);ctx.fillRect(X0+S.nx*CW*.6,GY-H*.45-12,3,12);   /* the room behind the wall: floor slab, a cabinet, a pipe */
-  S.cells.forEach(function(cl){if(!cl.on)return;var x=X0+cl.c*CW,y=GY-(cl.r+1)*CH;ctx.drawImage(bgc,x,y,CW,CH,x,y,CW,CH);
+  S.cells.forEach(function(cl){if(!cl.on)return;var x=X0+cl.c*CW,y=GY-(cl.r+1)*CH;ctx.drawImage(bgc,x,y,CW,CH,x,y,CW,CH);if(tl>=q.t){var sd=Math.hypot(x+2-hx,(y+1.5-hy)*1.2)/RR;if(sd<1.6){ctx.fillStyle="rgba(24,14,10,"+(.6*(1.6-sd)/1.6*Math.min(1,(tl-q.t)/.3)).toFixed(3)+")";ctx.fillRect(x,y,CW,CH);}}   /* R14: soot around the breach */
 
   if(cl.t>=0&&tl<cl.t){ctx.fillStyle="rgba(20,12,10,.8)";ctx.fillRect(x+(cl.sh*3|0),y,1,CH);}});
   S.cells.forEach(function(cl){if(cl.on)return;var x=X0+cl.c*CW,y=GY-(cl.r+1)*CH,u=S.cells[(cl.r+1)*S.nx+cl.c],l=cl.c>0&&S.cells[cl.r*S.nx+cl.c-1],rr=cl.c<S.nx-1&&S.cells[cl.r*S.nx+cl.c+1];
@@ -2131,10 +2134,10 @@ function abAllVehLights(){if(window.TRUCK)abVehLights(Math.round(abTruckX(TRUCK)
 /* street lamps: window.LAMPS=[x,...] - green cast-iron posts; at night (or in storm/fog) they flicker on and pour a cone of
    warm light onto the pavement, lighting anyone under them */
 function abLampOn(i){if(!(night||FXS.storm||FXS.fog||FXS.dusk))return 0;if(window.__lampOn==null)window.__lampOn=T;var k=T-window.__lampOn-i*.35;if(k<0)return 0;if(k<.6)return (Math.floor(k*20)%3?1:0)*.7;return 1;}
-function abLampPosts(){var L=window.LAMPS;if(!L)return;if(!(night||FXS.storm||FXS.fog||FXS.dusk))window.__lampOn=null;L.forEach(function(x,i){var top=GY-72,on=abLampOn(i);
- abPx(x-1,top,3,72,"#2f4a3a");abPx(x-2,GY-6,5,6,"#253b2e");abPx(x-3,GY-2,7,2,"#1d2e24");abPx(x,top,8,2,"#2f4a3a");abPx(x+7,top+1,2,3,"#2f4a3a");
+function abLampPosts(){var L=window.LAMPS;if(!L)return;if(!(night||FXS.storm||FXS.fog||FXS.dusk))window.__lampOn=null;L.forEach(function(x,i){var lh=72;if(x&&x.length){lh=x[1];x=x[0];}var top=GY-lh,on=abLampOn(i);   /* R14: [x,h] = a shorter post (default 72 px) */
+ abPx(x-1,top,3,lh,"#2f4a3a");abPx(x-2,GY-6,5,6,"#253b2e");abPx(x-3,GY-2,7,2,"#1d2e24");abPx(x,top,8,2,"#2f4a3a");abPx(x+7,top+1,2,3,"#2f4a3a");
  abPx(x+5,top+4,7,3,"#22362a");abPx(x+6,top+7,5,2,on?"#fff3c0":"#c9c3a0");});}
-function abLampLight(){var L=window.LAMPS;if(!L)return;ctx.save();ctx.globalCompositeOperation="lighter";L.forEach(function(x,i){var on=abLampOn(i);if(!on)return;var lx=x+8,ly=GY-63,a=(night?1:.55)*on;
+function abLampLight(){var L=window.LAMPS;if(!L)return;ctx.save();ctx.globalCompositeOperation="lighter";L.forEach(function(x,i){var lh=72;if(x&&x.length){lh=x[1];x=x[0];}var on=abLampOn(i);if(!on)return;var lx=x+8,ly=GY-lh+9,a=(night?1:.55)*on;
  var g=ctx.createLinearGradient(0,ly,0,GY+4);g.addColorStop(0,"rgba(255,220,140,"+(.30*a).toFixed(3)+")");g.addColorStop(1,"rgba(255,210,130,"+(.06*a).toFixed(3)+")");ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(lx-3,ly);ctx.lineTo(lx+3,ly);ctx.lineTo(lx+24,GY+4);ctx.lineTo(lx-24,GY+4);ctx.closePath();ctx.fill();
  ctx.fillStyle="rgba(255,225,150,"+(.22*a).toFixed(3)+")";ctx.beginPath();ctx.ellipse(lx,GY+3,26,4,0,0,6.283);ctx.fill();var h=ctx.createRadialGradient(lx,ly,1,lx,ly,9);h.addColorStop(0,"rgba(255,245,200,"+(.8*a).toFixed(2)+")");h.addColorStop(1,"rgba(255,230,160,0)");ctx.fillStyle=h;ctx.fillRect(lx-9,ly-9,18,18);});ctx.restore();}
 /* ---- skid marks: emergency vehicles brake hard in the last third of their arrival; each wheel lays a dark rubber streak (fades over ~15 s) and a short screech plays ---- */
@@ -2243,7 +2246,7 @@ function abSnowGround(){var dt=Math.max(0,Math.min(.1,T-(window.__snLast||T)));w
  for(var x=0;x<SW;x+=2){var hb=abHash(x*.37)*2;abPx(x,GY-1-Math.round(hb*acc),2,Math.round(3+hb*acc),"rgba(244,247,255,"+(.88*acc).toFixed(2)+")");}
  abPx(0,GY+3,SW,4,"rgba(235,240,252,"+(.5*acc).toFixed(2)+")");
  P.forEach(function(p){var f=Math.max(0,1-(T-p.t)/30)*acc;abPx(Math.round(p.x)-1,Math.round(p.y)-1,3,1,"rgba(150,165,190,"+(.8*f).toFixed(2)+")");});
- (window.LAMPS||[]).forEach(function(x){abPx(x+4,GY-73,10,2,"rgba(245,248,255,"+(.9*acc).toFixed(2)+")");});}
+ (window.LAMPS||[]).forEach(function(x){var lh=72;if(x&&x.length){lh=x[1];x=x[0];}abPx(x+4,GY-lh-1,10,2,"rgba(245,248,255,"+(.9*acc).toFixed(2)+")");});}
 /* ---- wet ground: rain soaks the pavement over ~4 s (darker, glossy) and it dries ~25 s after the rain stops; while wet the street mirrors
    buildings, lamps and vehicles (compressed, rippling reflection under the ground line) ---- */
 function abWetGround(){var lt=window.__wetT,dt=lt==null?0:Math.max(0,Math.min(.2,T-lt));window.__wetT=T;var w=window.WET||0;

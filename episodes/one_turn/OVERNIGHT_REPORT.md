@@ -286,3 +286,24 @@ From a frame-every-20-seconds audit of the whole episode:
 - **Checks:** sc17 motion check: the Keeper 2 jump is gone. One "jitter" flag remains on Gramps inside his trade, during the
   cut to Brick's uppercut close-up (checked on the frames: it is the cane swing and block rocking). Assemble OK (picture = mix,
   912.5 s, **15:12.5**); 391 sound cues; flash safety 0 failing windows (17 flashes); -15.1 LUFS, LRA 5.7 LU; identity audit 0 issues; continuity 0 flags over 22 cuts.
+
+## Round 14 (20 Dec): the four-clip review, checked claim by claim
+Every point in the review of clips 1000083812-15 was checked against the scene code, the subtitles, the script and the real frames.
+Verdicts are in `correction_directory/` (same structure as the review). Clip times map to the film as +0:00, +4:55, +9:53 and +13:40.
+- **Fixed:**
+  - Krell's light stairs no longer cut across faces: in front only while someone walks them, behind the cast otherwise (sc05, sc19).
+  - Krell's visor projection of his dying world now hangs in the rain above head height, not across Fine's face (sc19).
+  - The fused fire + gravity beam is a braided strand round a white-hot core instead of striped blocks (sc17, sc18).
+  - The brick breaches are ragged and soot-scorched instead of flat brown octagons (sc05, sc07, sc09, sc17).
+  - The Guard "stuck on the lamppost" finally has a lamppost under him (sc05, sc20).
+  - Caption: "Sovereign, whoever-you-are."
+- **Already correct:** caption style (one style, one colour per speaker) and safe margins; "core swap", "Keepers",
+  "Midnight, Inspector.", "Mind the step.", "Thirty days", "Inspector" (the review's speech recognition misheard these);
+  contact shadows; 180-degree axis (0 flags); no camera shake; flash safety.
+- **By design:** "perm—" is cut off on purpose; signs differ because each location has its own street (R7); the corner brackets are
+  Mina's camera viewfinder; "Part 2: The Other Sky" is the planned cliffhanger.
+- **Proposals, not done yet:** 2-4 px separation in huddles, Pip breathing on long idles, a softer surprise face for Mina, Keeper idle
+  stagger, curb-level knockdown framing and inserts, 3 density waves for the sky of lights.
+- **Checks:** re-rendered sc05, sc07, sc09, sc17, sc18, sc19, sc20 (motion clean apart from the Gramps trade jitter accepted in R13).
+  Assemble OK (picture = mix, 912.5 s, **15:12.5**); flash safety 0 failing windows (17 flashes); continuity 0 flags over 22 cuts;
+  -15.1 LUFS, LRA 5.7 LU, peak -2.9 dBFS; identity audit 0 issues.
