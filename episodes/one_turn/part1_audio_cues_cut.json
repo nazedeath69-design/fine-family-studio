@@ -1,29 +1,29 @@
 {
-"length": 912.47,
+"length": 900.43,
 "lufs": -13.7,
 "bus_ratio": 1.0,
 "sfx_cap": -23,
 "sfx_duck": -6,
 "fights": [
 [
-287.233,
-300.133
+286.867,
+299.767
 ],
 [
-339.233,
-422.9
+338.867,
+422.533
 ],
 [
-605.067,
-648.8
+596.167,
+639.9
 ],
 [
-727.667,
-772.233
+718.767,
+763.333
 ],
 [
-783.667,
-807.667
+774.767,
+798.767
 ]
 ],
 "dips": [
@@ -33,25 +33,25 @@
 -10
 ],
 [
-654.0,
-659.2,
+645.1,
+650.3,
 -26
 ],
 [
-654.1,
-659.0,
+645.2,
+650.1,
 -9
 ],
 [
-871.467,
-875.467,
+859.433,
+863.433,
 -12
 ]
 ],
 "lowpass": [
 [
-314.633,
-320.133,
+314.267,
+319.767,
 2500
 ]
 ],
@@ -278,7 +278,7 @@
 "desc": "Morning street",
 "why": "New location",
 "g": -16,
-"d": 54.73,
+"d": 54.37,
 "loop": 1,
 "fi": 0.9,
 "fo": 2
@@ -291,7 +291,7 @@
 "desc": "Light street groove",
 "why": "The walk; momentum",
 "g": -14,
-"d": 42.53,
+"d": 42.17,
 "fi": 2,
 "fo": 4
 },
@@ -347,7 +347,7 @@
 },
 {
 "shot": "4.3",
-"t": 141.3,
+"t": 140.933,
 "layer": "MUS",
 "snd": "music/family_theme.mp3",
 "desc": "Family theme, soft, solo",
@@ -360,7 +360,7 @@
 },
 {
 "shot": "4.4",
-"t": 153.3,
+"t": 152.933,
 "layer": "SFX",
 "snd": "sfx/p1/school_bell.mp3",
 "desc": "School bell",
@@ -370,7 +370,7 @@
 },
 {
 "shot": "4.4",
-"t": 153.3,
+"t": 152.933,
 "layer": "AMB",
 "snd": "music/amb_playground.mp3",
 "desc": "Children in the schoolyard",
@@ -382,7 +382,7 @@
 },
 {
 "shot": "5.1",
-"t": 156.6,
+"t": 156.233,
 "layer": "AMB",
 "snd": "music/amb_street.mp3",
 "desc": "Noon square, pigeons",
@@ -396,7 +396,7 @@
 },
 {
 "shot": "5.1",
-"t": 157.2,
+"t": 156.833,
 "layer": "MUS",
 "snd": "music/pip_cute.mp3",
 "desc": "Light comic motif for the Clerk",
@@ -409,7 +409,7 @@
 },
 {
 "shot": "5.1",
-"t": 167.2,
+"t": 166.833,
 "layer": "SFX",
 "snd": "sfx/p1/pigeons.mp3",
 "desc": "The Clerk's backwards-pigeon flap",
@@ -418,7 +418,7 @@
 },
 {
 "shot": "5.2",
-"t": 177.033,
+"t": 176.667,
 "layer": "SFX",
 "snd": "sfx/p1/clock_tick.mp3",
 "desc": "Tower clock ticks to 12:00... and no chime",
@@ -430,7 +430,7 @@
 },
 {
 "shot": "5.2",
-"t": 179.733,
+"t": 179.367,
 "layer": "ANIME",
 "snd": "sfx/p1/anime_menace.mp3",
 "desc": "\"Menacing\" rumble sting as the sky splits",
@@ -443,7 +443,7 @@
 },
 {
 "shot": "5.2",
-"t": 179.733,
+"t": 179.367,
 "layer": "SFX",
 "snd": "sfx/p1/ice_crack.mp3",
 "desc": "The sky cracks like glass",
@@ -452,7 +452,7 @@
 },
 {
 "shot": "5.2",
-"t": 180.933,
+"t": 180.567,
 "layer": "SFX",
 "snd": "sfx/k_bell.wav",
 "desc": "Light stairs fold down, step tones",
@@ -462,7 +462,7 @@
 },
 {
 "shot": "5.2",
-"t": 179.733,
+"t": 179.367,
 "layer": "AMB",
 "snd": "music/amb_wind.mp3",
 "desc": "Wind rises over the square",
@@ -474,7 +474,7 @@
 },
 {
 "shot": "5.3",
-"t": 182.933,
+"t": 182.567,
 "layer": "MUS",
 "snd": "music/krell_theme.mp3",
 "desc": "Krell's theme (dark, tense)",
@@ -486,7 +486,7 @@
 },
 {
 "shot": "5.3",
-"t": 182.933,
+"t": 182.567,
 "layer": "SFX",
 "snd": "sfx/p1/krell_hum.mp3",
 "desc": "Gauntlet and visor hum as he descends",
@@ -498,7 +498,7 @@
 },
 {
 "shot": "5.4",
-"t": 200.933,
+"t": 200.567,
 "layer": "SFX",
 "snd": "sfx/pw_hum.wav",
 "desc": "Gravity core: the Guard floats up",
@@ -509,7 +509,7 @@
 },
 {
 "shot": "5.4",
-"t": 204.933,
+"t": 204.567,
 "layer": "SFX",
 "snd": "sfx/p1/metal_clang.mp3",
 "desc": "Guard settles on the lamppost (soft)",
@@ -518,7 +518,7 @@
 },
 {
 "shot": "5.5",
-"t": 215.933,
+"t": 215.567,
 "layer": "SFX",
 "snd": "sfx/k_ping.wav",
 "desc": "Visor scan locks: ping",
@@ -527,7 +527,7 @@
 },
 {
 "shot": "6.1",
-"t": 222.333,
+"t": 221.967,
 "layer": "AMB",
 "snd": "sfx/p1/crowd_scream.mp3",
 "desc": "Crowd screaming, running",
@@ -539,7 +539,7 @@
 },
 {
 "shot": "6.1",
-"t": 222.933,
+"t": 222.567,
 "layer": "MUS",
 "snd": "music/war_braams.mp3",
 "desc": "Dark war braams over the ruins",
@@ -551,7 +551,7 @@
 },
 {
 "shot": "6.1",
-"t": 224.933,
+"t": 224.567,
 "layer": "SFX",
 "snd": "sfx/p1/keeper_march.mp3",
 "desc": "Keepers' heavy mechanical march",
@@ -563,7 +563,7 @@
 },
 {
 "shot": "6.1",
-"t": 228.933,
+"t": 228.567,
 "layer": "SFX",
 "snd": "sfx/p1/gate_creak.mp3",
 "desc": "Iron gate strains under Brick",
@@ -572,7 +572,7 @@
 },
 {
 "shot": "6.1",
-"t": 240.933,
+"t": 240.567,
 "layer": "SFX",
 "snd": "sfx/p1/metal_clang2.mp3",
 "desc": "Keeper hits the gate bars",
@@ -581,7 +581,7 @@
 },
 {
 "shot": "6.1",
-"t": 242.333,
+"t": 241.967,
 "layer": "SFX",
 "snd": "sfx/p1/metal_clang.mp3",
 "desc": "Second blow on the gate",
@@ -590,7 +590,7 @@
 },
 {
 "shot": "6.1",
-"t": 243.533,
+"t": 243.167,
 "layer": "SFX",
 "snd": "sfx/hit2.wav",
 "desc": "Brick punches back through the bars",
@@ -599,7 +599,7 @@
 },
 {
 "shot": "6.1",
-"t": 243.543,
+"t": 243.177,
 "layer": "SFX",
 "snd": "sfx/p1/metal_clang.mp3",
 "desc": "Brass rings under the blow",
@@ -608,7 +608,7 @@
 },
 {
 "shot": "6.2",
-"t": 257.633,
+"t": 257.267,
 "layer": "SFX",
 "snd": "sfx/k_shutter.wav",
 "desc": "Mina's camera shutter",
@@ -617,7 +617,7 @@
 },
 {
 "shot": "6.2",
-"t": 259.633,
+"t": 259.267,
 "layer": "SFX",
 "snd": "sfx/pw_charge.wav",
 "desc": "Gauntlet swap whine (2 s white tell)",
@@ -628,7 +628,7 @@
 },
 {
 "shot": "7.1",
-"t": 267.633,
+"t": 267.267,
 "layer": "AMB",
 "snd": "music/amb_wind.mp3",
 "desc": "Wind in the square",
@@ -641,7 +641,7 @@
 },
 {
 "shot": "7.1",
-"t": 269.233,
+"t": 268.867,
 "layer": "SFX",
 "snd": "sfx/p1/coin_flip.mp3",
 "desc": "Badge flips up (brass glint)",
@@ -650,7 +650,7 @@
 },
 {
 "shot": "F1",
-"t": 287.233,
+"t": 286.867,
 "layer": "MUS",
 "snd": "music/boss_battle.mp3",
 "desc": "Boss battle loop",
@@ -663,7 +663,7 @@
 },
 {
 "shot": "F1",
-"t": 287.833,
+"t": 287.467,
 "layer": "SFX",
 "snd": "sfx/whoosh.mp3",
 "desc": "Fine's dash",
@@ -672,7 +672,7 @@
 },
 {
 "shot": "F1",
-"t": 293.233,
+"t": 292.867,
 "layer": "SFX",
 "snd": "sfx/p1/fire_whoosh.mp3",
 "desc": "Fire cone roars",
@@ -683,7 +683,7 @@
 },
 {
 "shot": "F1",
-"t": 293.633,
+"t": 293.267,
 "layer": "SFX",
 "snd": "sfx/hit4.wav",
 "desc": "Heavy hit (hit-stop + bass on resume)",
@@ -692,7 +692,7 @@
 },
 {
 "shot": "F1",
-"t": 295.233,
+"t": 294.867,
 "layer": "SFX",
 "snd": "sfx/bodyfall.mp3",
 "desc": "Fine rolls across the cobbles",
@@ -701,7 +701,7 @@
 },
 {
 "shot": "7.3",
-"t": 300.133,
+"t": 299.767,
 "layer": "SFX",
 "snd": "sfx/p1/sizzle.mp3",
 "desc": "Smoke off the coat",
@@ -712,7 +712,7 @@
 },
 {
 "shot": "8.1",
-"t": 305.333,
+"t": 304.967,
 "layer": "AMB",
 "snd": "music/amb_wind.mp3",
 "desc": "Smoke and low wind over the cobbles",
@@ -725,7 +725,7 @@
 },
 {
 "shot": "8.1",
-"t": 305.933,
+"t": 305.567,
 "layer": "MUS",
 "snd": "music/sad_piano.mp3",
 "desc": "Sad piano, distant",
@@ -737,7 +737,7 @@
 },
 {
 "shot": "8.2",
-"t": 314.633,
+"t": 314.267,
 "layer": "MUS",
 "snd": "music/family_theme.mp3",
 "desc": "Family theme, warm, filtered (memory)",
@@ -751,7 +751,7 @@
 },
 {
 "shot": "8.2",
-"t": 314.633,
+"t": 314.267,
 "layer": "SFX",
 "snd": "sfx/p1/clock_tick.mp3",
 "desc": "A slower, older tick under the memory",
@@ -762,7 +762,7 @@
 },
 {
 "shot": "8.3",
-"t": 319.633,
+"t": 319.267,
 "layer": "SFX",
 "snd": "sfx/w_click.wav",
 "desc": "CLICK",
@@ -772,7 +772,7 @@
 },
 {
 "shot": "8.3",
-"t": 319.833,
+"t": 319.467,
 "layer": "ANIME",
 "snd": "sfx/p1/anime_riser.mp3",
 "desc": "Power-up rising whoosh into the gold ring",
@@ -785,7 +785,7 @@
 },
 {
 "shot": "8.3",
-"t": 321.633,
+"t": 321.267,
 "layer": "SFX",
 "snd": "sfx/p1/fire_whoosh.mp3",
 "desc": "Fire parts around him (he walks through)",
@@ -797,7 +797,7 @@
 },
 {
 "shot": "8.4",
-"t": 334.633,
+"t": 334.267,
 "layer": "MUS",
 "snd": "music/sad_piano.mp3",
 "desc": "(near-silence under Mina's MCU)",
@@ -810,7 +810,7 @@
 },
 {
 "shot": "F2",
-"t": 339.233,
+"t": 338.867,
 "layer": "SFX",
 "snd": "sfx/p1/cloth.mp3",
 "desc": "The scorched coat thumps down",
@@ -819,7 +819,7 @@
 },
 {
 "shot": "F2",
-"t": 341.233,
+"t": 340.867,
 "layer": "MUS",
 "snd": "music/boss_battle.mp3",
 "desc": "Heroic battle score",
@@ -832,7 +832,7 @@
 },
 {
 "shot": "F2",
-"t": 341.233,
+"t": 340.867,
 "layer": "AMB",
 "snd": "music/amb_wind.mp3",
 "desc": "Smoke and wind",
@@ -845,7 +845,7 @@
 },
 {
 "shot": "F2",
-"t": 345.233,
+"t": 344.867,
 "layer": "SFX",
 "snd": "sfx/p1/fire_whoosh.mp3",
 "desc": "Fire passes around him",
@@ -856,7 +856,7 @@
 },
 {
 "shot": "F2",
-"t": 348.733,
+"t": 348.367,
 "layer": "SFX",
 "snd": "sfx/pw_shieldhit.wav",
 "desc": "Block spark",
@@ -865,7 +865,7 @@
 },
 {
 "shot": "F2",
-"t": 349.133,
+"t": 348.767,
 "layer": "SFX",
 "snd": "sfx/pw_shieldhit.wav",
 "desc": "Block spark",
@@ -874,7 +874,7 @@
 },
 {
 "shot": "F2",
-"t": 349.733,
+"t": 349.367,
 "layer": "SFX",
 "snd": "sfx/hit2.wav",
 "desc": "Body blow",
@@ -883,7 +883,7 @@
 },
 {
 "shot": "F2",
-"t": 350.333,
+"t": 349.967,
 "layer": "SFX",
 "snd": "sfx/hit4.wav",
 "desc": "HERO HIT: the hook turns Krell's helm",
@@ -893,7 +893,7 @@
 },
 {
 "shot": "F2",
-"t": 356.733,
+"t": 356.367,
 "layer": "SFX",
 "snd": "sfx/pw_charge.wav",
 "desc": "Swap tell (white, 2 s) to frost",
@@ -903,7 +903,7 @@
 },
 {
 "shot": "F2",
-"t": 359.733,
+"t": 359.367,
 "layer": "SFX",
 "snd": "sfx/p1/ice_crack.mp3",
 "desc": "Frost locks his legs",
@@ -912,7 +912,7 @@
 },
 {
 "shot": "F2",
-"t": 363.467,
+"t": 363.1,
 "layer": "SFX",
 "snd": "sfx/w_click.wav",
 "desc": "CLICK, then the ice shatters off",
@@ -921,7 +921,7 @@
 },
 {
 "shot": "F2",
-"t": 363.767,
+"t": 363.4,
 "layer": "SFX",
 "snd": "sfx/p1/ice_crack.mp3",
 "desc": "Ice shatter",
@@ -930,7 +930,7 @@
 },
 {
 "shot": "F2",
-"t": 373.467,
+"t": 373.1,
 "layer": "SFX",
 "snd": "sfx/clash1.mp3",
 "desc": "Fist vs gauntlet clash",
@@ -939,7 +939,7 @@
 },
 {
 "shot": "F2",
-"t": 381.467,
+"t": 381.1,
 "layer": "SFX",
 "snd": "sfx/p1/electric_zap.mp3",
 "desc": "Lightning drops him to one knee",
@@ -948,7 +948,7 @@
 },
 {
 "shot": "F2",
-"t": 381.667,
+"t": 381.3,
 "layer": "SFX",
 "snd": "sfx/p1/thunder_roll.mp3",
 "desc": "Thunder tail",
@@ -957,7 +957,7 @@
 },
 {
 "shot": "F2",
-"t": 397.367,
+"t": 397.0,
 "layer": "SFX",
 "snd": "sfx/w_click.wav",
 "desc": "CLICK; he stands",
@@ -966,7 +966,7 @@
 },
 {
 "shot": "F2",
-"t": 414.767,
+"t": 414.4,
 "layer": "SFX",
 "snd": "sfx/p1/krell_hum.mp3",
 "desc": "Visor begins to glow",
@@ -978,13 +978,13 @@
 },
 {
 "shot": "10.1",
-"t": 422.9,
+"t": 422.533,
 "layer": "AMB",
 "snd": "music/amb_street.mp3",
 "desc": "The wind drops; distant city",
 "why": "Late afternoon, uneasy calm",
 "g": -20,
-"d": 45.1,
+"d": 42.87,
 "loop": 1,
 "off": 45,
 "fi": 2,
@@ -992,7 +992,7 @@
 },
 {
 "shot": "10.1",
-"t": 426.9,
+"t": 426.533,
 "layer": "SFX",
 "snd": "sfx/p1/scifi_scan.mp3",
 "desc": "HUD scan over Fine",
@@ -1001,32 +1001,32 @@
 },
 {
 "shot": "10.2",
-"t": 429.5,
+"t": 429.133,
 "layer": "MUS",
 "snd": "music/threat_drone.mp3",
 "desc": "Threat drone swells",
 "why": "\"Then I will wound what you love.\"",
 "g": -8,
-"d": 12.5,
+"d": 11.9,
 "fi": 3,
 "fo": 2
 },
 {
 "shot": "10.3",
-"t": 442.0,
+"t": 441.033,
 "layer": "MUS",
 "snd": "music/krell_theme.mp3",
 "desc": "Krell's theme (second statement)",
 "why": "Deadline set",
 "g": -12,
-"d": 26.0,
+"d": 24.37,
 "fi": 1,
 "fo": 3,
 "off": 42
 },
 {
 "shot": "10.3",
-"t": 460.5,
+"t": 457.9,
 "layer": "SFX",
 "snd": "sfx/p1/tower_bell.mp3",
 "desc": "The tower clock restarts: one bell",
@@ -1036,7 +1036,7 @@
 },
 {
 "shot": "10.3",
-"t": 461.5,
+"t": 458.9,
 "layer": "SFX",
 "snd": "sfx/p1/clock_tick.mp3",
 "desc": "Clock ticking again",
@@ -1047,7 +1047,7 @@
 },
 {
 "shot": "10.3",
-"t": 464.0,
+"t": 461.4,
 "layer": "SFX",
 "snd": "sfx/p1/keeper_march.mp3",
 "desc": "Keepers march into the hall",
@@ -1059,46 +1059,46 @@
 },
 {
 "shot": "11.1",
-"t": 467.0,
+"t": 464.4,
 "layer": "AMB",
 "snd": "music/amb_living.mp3",
 "desc": "Evening living room",
 "why": "New location: home, but tense",
 "g": -20,
-"d": 40.23,
+"d": 37.23,
 "loop": 1,
 "fi": 0.9,
 "fo": 2
 },
 {
 "shot": "11.1",
-"t": 468.0,
+"t": 465.4,
 "layer": "AMB",
 "snd": "music/amb_rain.mp3",
 "desc": "First rain on the windows (faint)",
 "why": "Weather turning",
 "g": -31,
-"d": 39.23,
+"d": 36.23,
 "fi": 10,
 "fo": 2,
 "off": 30
 },
 {
 "shot": "11.1",
-"t": 482.6,
+"t": 480.0,
 "layer": "MUS",
 "snd": "music/sad_piano_long.mp3",
 "desc": "Sad piano (enters only when Mina breaks)",
 "why": "The relationship conflict",
 "g": -16,
-"d": 24.13,
+"d": 21.13,
 "fi": 6,
 "fo": 4,
 "mix": "silent under the first half of the argument"
 },
 {
 "shot": "11.2",
-"t": 504.133,
+"t": 498.533,
 "layer": "SFX",
 "snd": "sfx/p1/cloth.mp3",
 "desc": "Pip takes off the paper hat (paper rustle)",
@@ -1108,13 +1108,13 @@
 },
 {
 "shot": "12.1",
-"t": 506.133,
+"t": 500.533,
 "layer": "AMB",
 "snd": "music/amb_kitchen.mp3",
 "desc": "Kitchen at night",
 "why": "The quiet scene",
 "g": -18,
-"d": 66.93,
+"d": 63.63,
 "loop": 1,
 "off": 10,
 "fi": 0.9,
@@ -1122,33 +1122,33 @@
 },
 {
 "shot": "12.1",
-"t": 506.733,
+"t": 501.133,
 "layer": "AMB",
 "snd": "music/amb_rain.mp3",
 "desc": "Rain on the kitchen window",
 "why": "Storm coming",
 "g": -27,
-"d": 66.23,
+"d": 62.93,
 "off": 60,
 "fi": 2,
 "fo": 2
 },
 {
 "shot": "12.1",
-"t": 508.733,
+"t": 503.133,
 "layer": "MUS",
 "snd": "music/family_theme.mp3",
 "desc": "Family theme, warm",
 "why": "Relief",
 "g": -16,
-"d": 40.23,
+"d": 36.93,
 "fi": 3,
 "fo": 3,
 "off": 20
 },
 {
 "shot": "12.1",
-"t": 512.667,
+"t": 507.067,
 "layer": "SFX",
 "snd": "sfx/p1/spoon_bowl.mp3",
 "desc": "Soup ladled, spoons in bowls",
@@ -1159,7 +1159,7 @@
 },
 {
 "shot": "12.1",
-"t": 526.967,
+"t": 521.367,
 "layer": "SFX",
 "snd": "sfx/p1/spoon_bowl.mp3",
 "desc": "Brick's 4th bowl",
@@ -1170,7 +1170,7 @@
 },
 {
 "shot": "12.2",
-"t": 538.967,
+"t": 530.067,
 "layer": "SFX",
 "snd": "sfx/p1/salt_clink.mp3",
 "desc": "Salt shakers moved as the plan",
@@ -1179,7 +1179,7 @@
 },
 {
 "shot": "12.4",
-"t": 562.967,
+"t": 554.067,
 "layer": "MUS",
 "snd": "music/sad_piano.mp3",
 "desc": "Piano under Gramps",
@@ -1192,7 +1192,7 @@
 },
 {
 "shot": "13.1",
-"t": 571.967,
+"t": 563.067,
 "layer": "AMB",
 "snd": "music/amb_rain.mp3",
 "desc": "Rain on the bedroom window",
@@ -1205,7 +1205,7 @@
 },
 {
 "shot": "13.1",
-"t": 574.967,
+"t": 566.067,
 "layer": "SFX",
 "snd": "sfx/p1/cloth.mp3",
 "desc": "Hat on, slingshot into a pocket",
@@ -1215,7 +1215,7 @@
 },
 {
 "shot": "13.1",
-"t": 588.967,
+"t": 580.067,
 "layer": "SFX",
 "snd": "sfx/p1/window_open.mp3",
 "desc": "Window slides open; rain gets louder",
@@ -1224,7 +1224,7 @@
 },
 {
 "shot": "14.1",
-"t": 589.967,
+"t": 581.067,
 "layer": "AMB",
 "snd": "music/amb_rain.mp3",
 "desc": "Steady rain on the plaza",
@@ -1238,7 +1238,7 @@
 },
 {
 "shot": "14.1",
-"t": 590.567,
+"t": 581.667,
 "layer": "MUS",
 "snd": "music/krell_theme.mp3",
 "desc": "Krell's theme (third statement)",
@@ -1251,7 +1251,7 @@
 },
 {
 "shot": "F3",
-"t": 605.067,
+"t": 596.167,
 "layer": "MUS",
 "snd": "music/boss_battle.mp3",
 "desc": "Battle score, faster section",
@@ -1265,7 +1265,7 @@
 },
 {
 "shot": "F3",
-"t": 608.067,
+"t": 599.167,
 "layer": "SFX",
 "snd": "sfx/p1/electric_zap2.mp3",
 "desc": "Lightning passes around him",
@@ -1274,7 +1274,7 @@
 },
 {
 "shot": "F3",
-"t": 616.067,
+"t": 607.167,
 "layer": "SFX",
 "snd": "sfx/p1/ice_chip.mp3",
 "desc": "Frost: adapted",
@@ -1283,7 +1283,7 @@
 },
 {
 "shot": "F3",
-"t": 623.067,
+"t": 614.167,
 "layer": "SFX",
 "snd": "sfx/p1/sizzle.mp3",
 "desc": "Fire hisses off the puddles",
@@ -1294,7 +1294,7 @@
 },
 {
 "shot": "F3",
-"t": 629.067,
+"t": 620.167,
 "layer": "SFX",
 "snd": "sfx/pw_shieldhit.wav",
 "desc": "Flurry up the steps",
@@ -1303,7 +1303,7 @@
 },
 {
 "shot": "F3",
-"t": 629.567,
+"t": 620.667,
 "layer": "SFX",
 "snd": "sfx/pw_shieldhit.wav",
 "desc": "Flurry up the steps",
@@ -1312,7 +1312,7 @@
 },
 {
 "shot": "F3",
-"t": 630.067,
+"t": 621.167,
 "layer": "SFX",
 "snd": "sfx/hit2.wav",
 "desc": "Flurry up the steps",
@@ -1321,7 +1321,7 @@
 },
 {
 "shot": "F3",
-"t": 630.667,
+"t": 621.767,
 "layer": "SFX",
 "snd": "sfx/hit3.wav",
 "desc": "Flurry up the steps",
@@ -1330,7 +1330,7 @@
 },
 {
 "shot": "F3",
-"t": 631.367,
+"t": 622.467,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Flurry up the steps",
@@ -1339,7 +1339,7 @@
 },
 {
 "shot": "F3",
-"t": 639.4,
+"t": 630.5,
 "layer": "SFX",
 "snd": "sfx/hit4.wav",
 "desc": "HERO HIT: pinned to the pillar",
@@ -1349,7 +1349,7 @@
 },
 {
 "shot": "F3",
-"t": 639.5,
+"t": 630.6,
 "layer": "SFX",
 "snd": "sfx/p1/stone_crumble.mp3",
 "desc": "Stone dust from the pillar",
@@ -1358,7 +1358,7 @@
 },
 {
 "shot": "15.1",
-"t": 648.2,
+"t": 639.3,
 "layer": "AMB",
 "snd": "music/amb_rain.mp3",
 "desc": "Rain",
@@ -1372,7 +1372,7 @@
 },
 {
 "shot": "15.1",
-"t": 650.8,
+"t": 641.9,
 "layer": "SFX",
 "snd": "sfx/p1/krell_hum.mp3",
 "desc": "Keeper lantern beam hum",
@@ -1382,7 +1382,7 @@
 },
 {
 "shot": "15.1",
-"t": 652.8,
+"t": 643.9,
 "layer": "SFX",
 "snd": "sfx/p1/steps_stone.mp3",
 "desc": "Pip slips on the wet roof",
@@ -1392,7 +1392,7 @@
 },
 {
 "shot": "15.1",
-"t": 651.2,
+"t": 642.3,
 "layer": "SFX",
 "snd": "sfx/p1/heartbeat.mp3",
 "desc": "Heartbeat as Krell turns on Pip",
@@ -1404,7 +1404,7 @@
 },
 {
 "shot": "6.1",
-"t": 228.933,
+"t": 228.567,
 "layer": "AMB",
 "snd": "sfx/p1/siren_distant.mp3",
 "desc": "Distant sirens across the ruined city",
@@ -1416,7 +1416,7 @@
 },
 {
 "shot": "14.1",
-"t": 594.567,
+"t": 585.667,
 "layer": "AMB",
 "snd": "sfx/p1/siren_distant.mp3",
 "desc": "Sirens far off under the rain",
@@ -1428,7 +1428,7 @@
 },
 {
 "shot": "6.1",
-"t": 230.733,
+"t": 230.367,
 "layer": "SFX",
 "snd": "sfx/p1/servo.mp3",
 "desc": "Keeper lantern head swings round",
@@ -1437,7 +1437,7 @@
 },
 {
 "shot": "6.1",
-"t": 231.733,
+"t": 231.367,
 "layer": "SFX",
 "snd": "sfx/p1/servo.mp3",
 "desc": "Second Keeper turns its lantern",
@@ -1447,7 +1447,7 @@
 },
 {
 "shot": "10.1",
-"t": 454.0,
+"t": 453.033,
 "layer": "SFX",
 "snd": "sfx/p1/servo.mp3",
 "desc": "Keepers step in, servos whir",
@@ -1456,7 +1456,7 @@
 },
 {
 "shot": "15.1",
-"t": 649.8,
+"t": 640.9,
 "layer": "SFX",
 "snd": "sfx/p1/servo.mp3",
 "desc": "The Keeper's lantern swings to Pip",
@@ -1465,7 +1465,7 @@
 },
 {
 "shot": "15.1",
-"t": 655.0,
+"t": 646.1,
 "layer": "SFX",
 "snd": "sfx/pw_hum.wav",
 "desc": "Gravity blast at Pip (slowed: slow motion)",
@@ -1476,7 +1476,7 @@
 },
 {
 "shot": "15.1",
-"t": 655.1,
+"t": 646.2,
 "layer": "SFX",
 "snd": "sfx/pw_whoosh.wav",
 "desc": "Fine dives in, slowed",
@@ -1486,7 +1486,7 @@
 },
 {
 "shot": "15.1",
-"t": 659.0,
+"t": 650.1,
 "layer": "SFX",
 "snd": "sfx/p1/fountain_splash.mp3",
 "desc": "Fine smashed into the fountain",
@@ -1496,7 +1496,7 @@
 },
 {
 "shot": "15.1",
-"t": 659.1,
+"t": 650.2,
 "layer": "SFX",
 "snd": "sfx/p1/stone_crumble.mp3",
 "desc": "Fountain cracks",
@@ -1505,7 +1505,7 @@
 },
 {
 "shot": "15.1",
-"t": 660.05,
+"t": 651.15,
 "layer": "SFX",
 "snd": "sfx/p1/body_fall.mp3",
 "desc": "Pip falls off the roof",
@@ -1514,7 +1514,7 @@
 },
 {
 "shot": "15.2",
-"t": 678.067,
+"t": 669.167,
 "layer": "MUS",
 "snd": "music/sad_piano.mp3",
 "desc": "Sad piano enters late, very soft",
@@ -1527,7 +1527,7 @@
 },
 {
 "shot": "15.3",
-"t": 695.067,
+"t": 686.167,
 "layer": "MUS",
 "snd": "music/krell_theme.mp3",
 "desc": "Krell's theme, low, as he leaves",
@@ -1540,7 +1540,7 @@
 },
 {
 "shot": "15.3",
-"t": 695.067,
+"t": 686.167,
 "layer": "SFX",
 "snd": "sfx/p1/keeper_march.mp3",
 "desc": "Krell walks away (heavy, slow)",
@@ -1552,7 +1552,7 @@
 },
 {
 "shot": "16.1",
-"t": 701.867,
+"t": 692.967,
 "layer": "AMB",
 "snd": "music/amb_rain.mp3",
 "desc": "Rain",
@@ -1565,7 +1565,7 @@
 },
 {
 "shot": "16.1",
-"t": 702.467,
+"t": 693.567,
 "layer": "SFX",
 "snd": "sfx/p1/steps_stone.mp3",
 "desc": "The family running in",
@@ -1575,7 +1575,7 @@
 },
 {
 "shot": "16.1",
-"t": 708.467,
+"t": 699.567,
 "layer": "MUS",
 "snd": "music/family_theme.mp3",
 "desc": "Family theme returns",
@@ -1588,7 +1588,7 @@
 },
 {
 "shot": "16.2",
-"t": 719.667,
+"t": 710.767,
 "layer": "SFX",
 "snd": "sfx/w_tick.wav",
 "desc": "Watch ticks under both their hands",
@@ -1597,7 +1597,7 @@
 },
 {
 "shot": "F4",
-"t": 727.067,
+"t": 718.167,
 "layer": "AMB",
 "snd": "music/amb_storm.mp3",
 "desc": "Storm at midnight",
@@ -1610,7 +1610,7 @@
 },
 {
 "shot": "F4",
-"t": 727.667,
+"t": 718.767,
 "layer": "MUS",
 "snd": "music/boss_battle.mp3",
 "desc": "Battle score, full",
@@ -1623,7 +1623,7 @@
 },
 {
 "shot": "F4",
-"t": 729.667,
+"t": 720.767,
 "layer": "SFX",
 "snd": "sfx/p1/thunder_roll.mp3",
 "desc": "Thunder (not under the line)",
@@ -1632,7 +1632,7 @@
 },
 {
 "shot": "F4",
-"t": 745.667,
+"t": 736.767,
 "layer": "SFX",
 "snd": "sfx/p1/tower_bell.mp3",
 "desc": "Dot hauls the bell: BONG",
@@ -1642,7 +1642,7 @@
 },
 {
 "shot": "F4",
-"t": 745.767,
+"t": 736.867,
 "layer": "SFX",
 "snd": "sfx/p1/scifi_scan.mp3",
 "desc": "Krell's HUD fills with static",
@@ -1652,7 +1652,7 @@
 },
 {
 "shot": "F4",
-"t": 756.667,
+"t": 747.767,
 "layer": "SFX",
 "snd": "sfx/p1/camera_flash.mp3",
 "desc": "Mina's FLASH hits the visor",
@@ -1661,7 +1661,7 @@
 },
 {
 "shot": "F4",
-"t": 767.667,
+"t": 758.767,
 "layer": "SFX",
 "snd": "sfx/pw_blast.wav",
 "desc": "Fused fire+gravity blast",
@@ -1670,7 +1670,7 @@
 },
 {
 "shot": "F4",
-"t": 768.667,
+"t": 759.767,
 "layer": "SFX",
 "snd": "sfx/p1/fountain_splash.mp3",
 "desc": "Fine drops into the puddle",
@@ -1680,7 +1680,7 @@
 },
 {
 "shot": "18.1",
-"t": 771.633,
+"t": 762.733,
 "layer": "AMB",
 "snd": "music/amb_storm.mp3",
 "desc": "Storm (same as the cold open)",
@@ -1693,7 +1693,7 @@
 },
 {
 "shot": "18.1",
-"t": 772.233,
+"t": 763.333,
 "layer": "MUS",
 "snd": "music/threat_drone.mp3",
 "desc": "Threat drone (as in 1.1)",
@@ -1704,7 +1704,7 @@
 },
 {
 "shot": "18.2",
-"t": 781.667,
+"t": 772.767,
 "layer": "SFX",
 "snd": "sfx/w_click.wav",
 "desc": "CLICK (now ticking forward)",
@@ -1714,7 +1714,7 @@
 },
 {
 "shot": "18.2",
-"t": 781.867,
+"t": 772.967,
 "layer": "SFX",
 "snd": "sfx/p1/clock_tick.mp3",
 "desc": "Forward tick",
@@ -1725,7 +1725,7 @@
 },
 {
 "shot": "F5",
-"t": 783.667,
+"t": 774.767,
 "layer": "MUS",
 "snd": "music/climax_anthem.mp3",
 "desc": "Climax anthem",
@@ -1738,7 +1738,7 @@
 },
 {
 "shot": "F5",
-"t": 787.667,
+"t": 778.767,
 "layer": "SFX",
 "snd": "sfx/pw_laser.wav",
 "desc": "Fused beam roars and bends around him",
@@ -1749,7 +1749,7 @@
 },
 {
 "shot": "F5",
-"t": 797.667,
+"t": 788.767,
 "layer": "SFX",
 "snd": "sfx/pw_charge.wav",
 "desc": "White tell: he's switching",
@@ -1759,7 +1759,7 @@
 },
 {
 "shot": "F5",
-"t": 803.727,
+"t": 794.827,
 "layer": "SFX",
 "snd": "sfx/p1/glass_smash.mp3",
 "desc": "HERO HIT: the gauntlet shatters",
@@ -1769,7 +1769,7 @@
 },
 {
 "shot": "F5",
-"t": 803.767,
+"t": 794.867,
 "layer": "SFX",
 "snd": "sfx/boom.mp3",
 "desc": "Shockwave sub boom, delayed tail",
@@ -1778,7 +1778,7 @@
 },
 {
 "shot": "F5",
-"t": 804.167,
+"t": 795.267,
 "layer": "SFX",
 "snd": "sfx/p1/glass_tinkle.mp3",
 "desc": "Gems and shards tinkle on the cobbles",
@@ -1787,20 +1787,20 @@
 },
 {
 "shot": "19.1",
-"t": 807.067,
+"t": 798.167,
 "layer": "AMB",
 "snd": "music/amb_rain.mp3",
 "desc": "Rain easing",
 "why": "Rain easing",
 "g": -19,
-"d": 41.1,
+"d": 39.77,
 "off": 150,
 "fo": 10,
 "fi": 0.9
 },
 {
 "shot": "19.1",
-"t": 809.667,
+"t": 800.767,
 "layer": "SFX",
 "snd": "sfx/p1/krell_hum.mp3",
 "desc": "Cracked visor projection flickers",
@@ -1813,20 +1813,20 @@
 },
 {
 "shot": "19.2",
-"t": 819.667,
+"t": 810.767,
 "layer": "MUS",
 "snd": "music/sad_piano_long.mp3",
 "desc": "Sad piano for Krell",
 "why": "\"Thirty days...\"",
 "g": -16,
-"d": 28.0,
+"d": 26.67,
 "fi": 2,
 "fo": 3,
 "off": 50
 },
 {
 "shot": "19.3",
-"t": 839.667,
+"t": 829.433,
 "layer": "SFX",
 "snd": "sfx/k_bell.wav",
 "desc": "Light stairs, step tones as he climbs",
@@ -1836,20 +1836,20 @@
 },
 {
 "shot": "20.1",
-"t": 847.067,
+"t": 836.833,
 "layer": "AMB",
 "snd": "music/amb_birds_after_rain.mp3",
 "desc": "Birds after rain, drying puddles",
 "why": "Relief",
 "g": -16,
-"d": 31.9,
+"d": 30.1,
 "loop": 1,
 "fo": 2,
 "fi": 0.9
 },
 {
 "shot": "20.1",
-"t": 847.667,
+"t": 837.433,
 "layer": "SFX",
 "snd": "sfx/p1/broom_sweep.mp3",
 "desc": "Townsfolk sweeping",
@@ -1861,19 +1861,19 @@
 },
 {
 "shot": "20.1",
-"t": 850.667,
+"t": 840.433,
 "layer": "MUS",
 "snd": "music/family_theme.mp3",
 "desc": "Family theme, full",
 "why": "Relief, home",
 "g": -14,
-"d": 25.8,
+"d": 24.0,
 "fi": 2,
 "fo": 4
 },
 {
 "shot": "20.1",
-"t": 856.667,
+"t": 846.433,
 "layer": "MEME",
 "snd": "sfx/p1/meme_trombone.mp3",
 "desc": "Sad trombone on \"It's been twelve hours.\"",
@@ -1883,7 +1883,7 @@
 },
 {
 "shot": "20.2",
-"t": 864.867,
+"t": 852.833,
 "layer": "SFX",
 "snd": "sfx/k_bell.wav",
 "desc": "Magnifying glass catches the light",
@@ -1893,7 +1893,7 @@
 },
 {
 "shot": "20.3",
-"t": 872.467,
+"t": 860.433,
 "layer": "SFX",
 "snd": "sfx/w_tick.wav",
 "desc": "The second hand ticks backwards once",
@@ -1904,7 +1904,7 @@
 },
 {
 "shot": "21.1",
-"t": 877.867,
+"t": 865.833,
 "layer": "AMB",
 "snd": "music/amb_birds_after_rain.mp3",
 "desc": "Birds thin out as the hum grows",
@@ -1917,7 +1917,7 @@
 },
 {
 "shot": "21.1",
-"t": 878.467,
+"t": 866.433,
 "layer": "SFX",
 "snd": "sfx/p1/krell_hum.mp3",
 "desc": "The scar hums",
@@ -1929,7 +1929,7 @@
 },
 {
 "shot": "21.1",
-"t": 881.467,
+"t": 869.433,
 "layer": "SFX",
 "snd": "sfx/p1/ice_crack.mp3",
 "desc": "The scar splits into two lights",
@@ -1939,7 +1939,7 @@
 },
 {
 "shot": "21.2",
-"t": 884.467,
+"t": 872.433,
 "layer": "MUS",
 "snd": "music/sky_choir.mp3",
 "desc": "Airy choir as the sky fills with lights",
@@ -1952,7 +1952,7 @@
 },
 {
 "shot": "21.2",
-"t": 887.467,
+"t": 875.433,
 "layer": "MUS",
 "snd": "music/threat_drone.mp3",
 "desc": "Threat drone rising under the choir",
@@ -1964,7 +1964,7 @@
 },
 {
 "shot": "title",
-"t": 908.467,
+"t": 896.433,
 "layer": "SFX",
 "snd": "sfx/p1/tower_bell.mp3",
 "desc": "One bell on the title card",
@@ -1973,7 +1973,7 @@
 },
 {
 "shot": "07",
-"t": 288.423,
+"t": 288.057,
 "layer": "SFX",
 "snd": "sfx/whoosh.mp3",
 "desc": "Swing misses",
@@ -1983,7 +1983,7 @@
 },
 {
 "shot": "07",
-"t": 288.833,
+"t": 288.467,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -1993,7 +1993,7 @@
 },
 {
 "shot": "07",
-"t": 290.503,
+"t": 290.137,
 "layer": "SFX",
 "snd": "sfx/hit2.wav",
 "desc": "Hit (vil on ins, grade 2)",
@@ -2002,7 +2002,7 @@
 },
 {
 "shot": "07",
-"t": 291.463,
+"t": 291.097,
 "layer": "SFX",
 "snd": "sfx/bodyhit2.mp3",
 "desc": "Hit (vil on ins, grade 3)",
@@ -2011,7 +2011,7 @@
 },
 {
 "shot": "07",
-"t": 293.903,
+"t": 293.537,
 "layer": "SFX",
 "snd": "sfx/p1/body_fall.mp3",
 "desc": "Body hits the ground",
@@ -2020,7 +2020,7 @@
 },
 {
 "shot": "09",
-"t": 356.053,
+"t": 355.687,
 "layer": "SFX",
 "snd": "sfx/whoosh.mp3",
 "desc": "Swing misses",
@@ -2030,7 +2030,7 @@
 },
 {
 "shot": "09",
-"t": 356.503,
+"t": 356.137,
 "layer": "SFX",
 "snd": "sfx/bodyhit1.mp3",
 "desc": "Hit (ins on vil, grade 2)",
@@ -2039,7 +2039,7 @@
 },
 {
 "shot": "09",
-"t": 359.863,
+"t": 359.497,
 "layer": "SFX",
 "snd": "sfx/hit2.wav",
 "desc": "Hit (vil on ins, grade 2)",
@@ -2048,7 +2048,7 @@
 },
 {
 "shot": "09",
-"t": 366.557,
+"t": 366.19,
 "layer": "SFX",
 "snd": "sfx/whoosh.mp3",
 "desc": "Swing misses",
@@ -2058,7 +2058,7 @@
 },
 {
 "shot": "09",
-"t": 367.837,
+"t": 367.47,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2068,7 +2068,7 @@
 },
 {
 "shot": "09",
-"t": 368.567,
+"t": 368.2,
 "layer": "SFX",
 "snd": "sfx/hit2.wav",
 "desc": "Hit (ins on vil, grade 1)",
@@ -2077,7 +2077,7 @@
 },
 {
 "shot": "09",
-"t": 376.487,
+"t": 376.12,
 "layer": "SFX",
 "snd": "sfx/whoosh.mp3",
 "desc": "Swing misses",
@@ -2087,7 +2087,7 @@
 },
 {
 "shot": "09",
-"t": 377.367,
+"t": 377.0,
 "layer": "SFX",
 "snd": "sfx/bodyhit1.mp3",
 "desc": "Hit (ins on vil, grade 2)",
@@ -2096,7 +2096,7 @@
 },
 {
 "shot": "09",
-"t": 378.167,
+"t": 377.8,
 "layer": "SFX",
 "snd": "sfx/hit2.wav",
 "desc": "Hit (vil on ins, grade 2)",
@@ -2105,7 +2105,7 @@
 },
 {
 "shot": "09",
-"t": 378.637,
+"t": 378.27,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2115,7 +2115,7 @@
 },
 {
 "shot": "09",
-"t": 378.987,
+"t": 378.62,
 "layer": "SFX",
 "snd": "sfx/whoosh.mp3",
 "desc": "Swing misses",
@@ -2125,7 +2125,7 @@
 },
 {
 "shot": "09",
-"t": 379.467,
+"t": 379.1,
 "layer": "SFX",
 "snd": "sfx/hit2.wav",
 "desc": "Hit (ins on vil, grade 1)",
@@ -2134,7 +2134,7 @@
 },
 {
 "shot": "09",
-"t": 379.937,
+"t": 379.57,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2144,7 +2144,7 @@
 },
 {
 "shot": "09",
-"t": 403.767,
+"t": 403.4,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2154,7 +2154,7 @@
 },
 {
 "shot": "09",
-"t": 404.767,
+"t": 404.4,
 "layer": "SFX",
 "snd": "sfx/hit2.wav",
 "desc": "Hit (ins on vil, grade 2)",
@@ -2163,7 +2163,7 @@
 },
 {
 "shot": "09",
-"t": 408.037,
+"t": 407.67,
 "layer": "SFX",
 "snd": "sfx/bodyhit2.mp3",
 "desc": "Hit (ins on vil, grade 3)",
@@ -2172,7 +2172,7 @@
 },
 {
 "shot": "09",
-"t": 408.637,
+"t": 408.27,
 "layer": "SFX",
 "snd": "sfx/p1/body_fall.mp3",
 "desc": "Body hits the ground",
@@ -2181,7 +2181,7 @@
 },
 {
 "shot": "14",
-"t": 592.937,
+"t": 584.037,
 "layer": "SFX",
 "snd": "sfx/pw_whoosh.wav",
 "desc": "Keeper boot jets fire",
@@ -2190,7 +2190,7 @@
 },
 {
 "shot": "14",
-"t": 598.067,
+"t": 589.167,
 "layer": "SFX",
 "snd": "sfx/p1/body_fall.mp3",
 "desc": "Body hits the ground",
@@ -2199,7 +2199,7 @@
 },
 {
 "shot": "14",
-"t": 610.367,
+"t": 601.467,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2209,7 +2209,7 @@
 },
 {
 "shot": "14",
-"t": 610.857,
+"t": 601.957,
 "layer": "SFX",
 "snd": "sfx/whoosh.mp3",
 "desc": "Swing misses",
@@ -2219,7 +2219,7 @@
 },
 {
 "shot": "14",
-"t": 611.737,
+"t": 602.837,
 "layer": "SFX",
 "snd": "sfx/hit3.wav",
 "desc": "Hit (vil on ins, grade 3)",
@@ -2228,7 +2228,7 @@
 },
 {
 "shot": "14",
-"t": 612.567,
+"t": 603.667,
 "layer": "SFX",
 "snd": "sfx/p1/body_fall.mp3",
 "desc": "Body hits the ground",
@@ -2237,7 +2237,7 @@
 },
 {
 "shot": "14",
-"t": 618.167,
+"t": 609.267,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2247,7 +2247,7 @@
 },
 {
 "shot": "14",
-"t": 618.517,
+"t": 609.617,
 "layer": "SFX",
 "snd": "sfx/whoosh.mp3",
 "desc": "Swing misses",
@@ -2257,7 +2257,7 @@
 },
 {
 "shot": "14",
-"t": 618.997,
+"t": 610.097,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2267,7 +2267,7 @@
 },
 {
 "shot": "14",
-"t": 619.467,
+"t": 610.567,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2277,7 +2277,7 @@
 },
 {
 "shot": "14",
-"t": 619.867,
+"t": 610.967,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Hit (ins on vil, grade 1)",
@@ -2286,7 +2286,7 @@
 },
 {
 "shot": "14",
-"t": 620.257,
+"t": 611.357,
 "layer": "SFX",
 "snd": "sfx/whoosh.mp3",
 "desc": "Swing misses",
@@ -2296,7 +2296,7 @@
 },
 {
 "shot": "14",
-"t": 620.737,
+"t": 611.837,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2306,7 +2306,7 @@
 },
 {
 "shot": "14",
-"t": 621.137,
+"t": 612.237,
 "layer": "SFX",
 "snd": "sfx/bodyhit1.mp3",
 "desc": "Hit (vil on ins, grade 2)",
@@ -2315,7 +2315,7 @@
 },
 {
 "shot": "14",
-"t": 626.737,
+"t": 617.837,
 "layer": "SFX",
 "snd": "sfx/p1/body_fall.mp3",
 "desc": "Body hits the ground",
@@ -2324,7 +2324,7 @@
 },
 {
 "shot": "14",
-"t": 626.887,
+"t": 617.987,
 "layer": "SFX",
 "snd": "sfx/whoosh.mp3",
 "desc": "Swing misses",
@@ -2334,7 +2334,7 @@
 },
 {
 "shot": "14",
-"t": 631.937,
+"t": 623.037,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2344,7 +2344,7 @@
 },
 {
 "shot": "14",
-"t": 634.757,
+"t": 625.857,
 "layer": "SFX",
 "snd": "sfx/whoosh.mp3",
 "desc": "Swing misses",
@@ -2354,7 +2354,7 @@
 },
 {
 "shot": "17",
-"t": 737.697,
+"t": 728.797,
 "layer": "SFX",
 "snd": "sfx/hit3.wav",
 "desc": "Hit (bri on kp1, grade 3)",
@@ -2363,7 +2363,7 @@
 },
 {
 "shot": "17",
-"t": 737.707,
+"t": 728.807,
 "layer": "SFX",
 "snd": "sfx/p1/metal_clang.mp3",
 "desc": "Brass rings under the blow",
@@ -2372,7 +2372,7 @@
 },
 {
 "shot": "17",
-"t": 738.137,
+"t": 729.237,
 "layer": "SFX",
 "snd": "sfx/clash1.mp3",
 "desc": "Fists meet",
@@ -2381,7 +2381,7 @@
 },
 {
 "shot": "17",
-"t": 738.597,
+"t": 729.697,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2391,7 +2391,7 @@
 },
 {
 "shot": "17",
-"t": 738.887,
+"t": 729.987,
 "layer": "SFX",
 "snd": "sfx/whoosh.mp3",
 "desc": "Swing misses",
@@ -2401,7 +2401,7 @@
 },
 {
 "shot": "17",
-"t": 739.067,
+"t": 730.167,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Hit (bri on kp2, grade 1)",
@@ -2410,7 +2410,7 @@
 },
 {
 "shot": "17",
-"t": 739.077,
+"t": 730.177,
 "layer": "SFX",
 "snd": "sfx/p1/metal_clang.mp3",
 "desc": "Brass rings under the blow",
@@ -2419,7 +2419,7 @@
 },
 {
 "shot": "17",
-"t": 739.387,
+"t": 730.487,
 "layer": "SFX",
 "snd": "sfx/whoosh.mp3",
 "desc": "Swing misses",
@@ -2429,7 +2429,7 @@
 },
 {
 "shot": "17",
-"t": 739.797,
+"t": 730.897,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2439,7 +2439,7 @@
 },
 {
 "shot": "17",
-"t": 739.717,
+"t": 730.817,
 "layer": "SFX",
 "snd": "sfx/whoosh.mp3",
 "desc": "Swing misses",
@@ -2449,7 +2449,7 @@
 },
 {
 "shot": "17",
-"t": 739.937,
+"t": 731.037,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2459,7 +2459,7 @@
 },
 {
 "shot": "17",
-"t": 740.337,
+"t": 731.437,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2469,7 +2469,7 @@
 },
 {
 "shot": "17",
-"t": 740.497,
+"t": 731.597,
 "layer": "SFX",
 "snd": "sfx/smash.wav",
 "desc": "Keeper breaks apart",
@@ -2478,7 +2478,7 @@
 },
 {
 "shot": "17",
-"t": 740.567,
+"t": 731.667,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2488,7 +2488,7 @@
 },
 {
 "shot": "17",
-"t": 740.637,
+"t": 731.737,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Hit (gra on kp4, grade 1)",
@@ -2497,7 +2497,7 @@
 },
 {
 "shot": "17",
-"t": 740.647,
+"t": 731.747,
 "layer": "SFX",
 "snd": "sfx/p1/metal_clang.mp3",
 "desc": "Brass rings under the blow",
@@ -2506,7 +2506,7 @@
 },
 {
 "shot": "17",
-"t": 740.697,
+"t": 731.797,
 "layer": "SFX",
 "snd": "sfx/bodyhit2.mp3",
 "desc": "Hit (bri on kp2, grade 3)",
@@ -2515,7 +2515,7 @@
 },
 {
 "shot": "17",
-"t": 740.707,
+"t": 731.807,
 "layer": "SFX",
 "snd": "sfx/p1/metal_clang2.mp3",
 "desc": "Brass rings under the blow",
@@ -2524,7 +2524,7 @@
 },
 {
 "shot": "17",
-"t": 741.167,
+"t": 732.267,
 "layer": "SFX",
 "snd": "sfx/pw_whoosh.wav",
 "desc": "Keeper boot jets fire",
@@ -2533,7 +2533,7 @@
 },
 {
 "shot": "17",
-"t": 741.197,
+"t": 732.297,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2543,7 +2543,7 @@
 },
 {
 "shot": "17",
-"t": 741.637,
+"t": 732.737,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2553,7 +2553,7 @@
 },
 {
 "shot": "17",
-"t": 741.867,
+"t": 732.967,
 "layer": "SFX",
 "snd": "sfx/bodyhit1.mp3",
 "desc": "Hit (ins on vil, grade 2)",
@@ -2562,7 +2562,7 @@
 },
 {
 "shot": "17",
-"t": 741.917,
+"t": 733.017,
 "layer": "SFX",
 "snd": "sfx/whoosh.mp3",
 "desc": "Swing misses",
@@ -2572,7 +2572,7 @@
 },
 {
 "shot": "17",
-"t": 742.087,
+"t": 733.187,
 "layer": "SFX",
 "snd": "sfx/whoosh.mp3",
 "desc": "Swing misses",
@@ -2582,7 +2582,7 @@
 },
 {
 "shot": "17",
-"t": 742.297,
+"t": 733.397,
 "layer": "SFX",
 "snd": "sfx/smash.wav",
 "desc": "Keeper breaks apart",
@@ -2591,7 +2591,7 @@
 },
 {
 "shot": "17",
-"t": 742.337,
+"t": 733.437,
 "layer": "SFX",
 "snd": "sfx/hit2.wav",
 "desc": "Hit (kp3 on bri, grade 1)",
@@ -2600,7 +2600,7 @@
 },
 {
 "shot": "17",
-"t": 742.567,
+"t": 733.667,
 "layer": "SFX",
 "snd": "sfx/hit2.wav",
 "desc": "Hit (gra on kp4, grade 2)",
@@ -2609,7 +2609,7 @@
 },
 {
 "shot": "17",
-"t": 742.577,
+"t": 733.677,
 "layer": "SFX",
 "snd": "sfx/p1/metal_clang.mp3",
 "desc": "Brass rings under the blow",
@@ -2618,7 +2618,7 @@
 },
 {
 "shot": "17",
-"t": 742.837,
+"t": 733.937,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2628,7 +2628,7 @@
 },
 {
 "shot": "17",
-"t": 743.197,
+"t": 734.297,
 "layer": "SFX",
 "snd": "sfx/hit2.wav",
 "desc": "Hit (ins on vil, grade 2)",
@@ -2637,7 +2637,7 @@
 },
 {
 "shot": "17",
-"t": 743.667,
+"t": 734.767,
 "layer": "SFX",
 "snd": "sfx/p1/body_fall.mp3",
 "desc": "Body hits the ground",
@@ -2646,7 +2646,7 @@
 },
 {
 "shot": "17",
-"t": 743.767,
+"t": 734.867,
 "layer": "SFX",
 "snd": "sfx/p1/body_fall.mp3",
 "desc": "Body hits the ground",
@@ -2655,7 +2655,7 @@
 },
 {
 "shot": "17",
-"t": 743.787,
+"t": 734.887,
 "layer": "SFX",
 "snd": "sfx/whoosh.mp3",
 "desc": "Swing misses",
@@ -2665,7 +2665,7 @@
 },
 {
 "shot": "17",
-"t": 744.267,
+"t": 735.367,
 "layer": "SFX",
 "snd": "sfx/hit3.wav",
 "desc": "Hit (bri on kp3, grade 3)",
@@ -2674,7 +2674,7 @@
 },
 {
 "shot": "17",
-"t": 744.277,
+"t": 735.377,
 "layer": "SFX",
 "snd": "sfx/p1/metal_clang.mp3",
 "desc": "Brass rings under the blow",
@@ -2683,7 +2683,7 @@
 },
 {
 "shot": "17",
-"t": 745.197,
+"t": 736.297,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2693,7 +2693,7 @@
 },
 {
 "shot": "17",
-"t": 746.467,
+"t": 737.567,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Hit (ins on vil, grade 1)",
@@ -2702,7 +2702,7 @@
 },
 {
 "shot": "17",
-"t": 746.697,
+"t": 737.797,
 "layer": "SFX",
 "snd": "sfx/bodyhit1.mp3",
 "desc": "Hit (gra on kp4, grade 2)",
@@ -2711,7 +2711,7 @@
 },
 {
 "shot": "17",
-"t": 746.707,
+"t": 737.807,
 "layer": "SFX",
 "snd": "sfx/p1/metal_clang2.mp3",
 "desc": "Brass rings under the blow",
@@ -2720,7 +2720,7 @@
 },
 {
 "shot": "17",
-"t": 746.937,
+"t": 738.037,
 "layer": "SFX",
 "snd": "sfx/hit2.wav",
 "desc": "Hit (ins on vil, grade 2)",
@@ -2729,7 +2729,7 @@
 },
 {
 "shot": "17",
-"t": 747.267,
+"t": 738.367,
 "layer": "SFX",
 "snd": "sfx/bodyhit2.mp3",
 "desc": "Hit (ins on vil, grade 3)",
@@ -2738,7 +2738,7 @@
 },
 {
 "shot": "17",
-"t": 748.037,
+"t": 739.137,
 "layer": "SFX",
 "snd": "sfx/p1/body_fall.mp3",
 "desc": "Body hits the ground",
@@ -2747,7 +2747,7 @@
 },
 {
 "shot": "17",
-"t": 748.397,
+"t": 739.497,
 "layer": "SFX",
 "snd": "sfx/bodyhit2.mp3",
 "desc": "Hit (gra on kp4, grade 3)",
@@ -2756,7 +2756,7 @@
 },
 {
 "shot": "17",
-"t": 748.407,
+"t": 739.507,
 "layer": "SFX",
 "snd": "sfx/p1/metal_clang2.mp3",
 "desc": "Brass rings under the blow",
@@ -2765,7 +2765,7 @@
 },
 {
 "shot": "17",
-"t": 750.197,
+"t": 741.297,
 "layer": "SFX",
 "snd": "sfx/smash.wav",
 "desc": "Keeper breaks apart",
@@ -2774,7 +2774,7 @@
 },
 {
 "shot": "17",
-"t": 750.497,
+"t": 741.597,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2784,7 +2784,7 @@
 },
 {
 "shot": "17",
-"t": 752.867,
+"t": 743.967,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2794,7 +2794,7 @@
 },
 {
 "shot": "17",
-"t": 754.567,
+"t": 745.667,
 "layer": "SFX",
 "snd": "sfx/bodyhit2.mp3",
 "desc": "Hit (vil on ins, grade 3)",
@@ -2803,7 +2803,7 @@
 },
 {
 "shot": "17",
-"t": 755.297,
+"t": 746.397,
 "layer": "SFX",
 "snd": "sfx/p1/body_fall.mp3",
 "desc": "Body hits the ground",
@@ -2812,7 +2812,7 @@
 },
 {
 "shot": "17",
-"t": 757.867,
+"t": 748.967,
 "layer": "SFX",
 "snd": "sfx/bodyhit2.mp3",
 "desc": "Hit (ins on vil, grade 3)",
@@ -2821,7 +2821,7 @@
 },
 {
 "shot": "17",
-"t": 758.667,
+"t": 749.767,
 "layer": "SFX",
 "snd": "sfx/p1/body_fall.mp3",
 "desc": "Body hits the ground",
@@ -2830,7 +2830,7 @@
 },
 {
 "shot": "17",
-"t": 765.197,
+"t": 756.297,
 "layer": "SFX",
 "snd": "sfx/clash1.mp3",
 "desc": "Fists meet",
@@ -2839,7 +2839,7 @@
 },
 {
 "shot": "17",
-"t": 765.597,
+"t": 756.697,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2849,7 +2849,7 @@
 },
 {
 "shot": "17",
-"t": 766.067,
+"t": 757.167,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2859,7 +2859,7 @@
 },
 {
 "shot": "17",
-"t": 766.497,
+"t": 757.597,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Hit (ins on vil, grade 1)",
@@ -2868,7 +2868,7 @@
 },
 {
 "shot": "17",
-"t": 766.857,
+"t": 757.957,
 "layer": "SFX",
 "snd": "sfx/whoosh.mp3",
 "desc": "Swing misses",
@@ -2878,7 +2878,7 @@
 },
 {
 "shot": "17",
-"t": 767.397,
+"t": 758.497,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2888,7 +2888,7 @@
 },
 {
 "shot": "17",
-"t": 768.267,
+"t": 759.367,
 "layer": "SFX",
 "snd": "sfx/hit2.wav",
 "desc": "Hit (ins on vil, grade 1)",
@@ -2897,7 +2897,7 @@
 },
 {
 "shot": "18",
-"t": 799.157,
+"t": 790.257,
 "layer": "SFX",
 "snd": "sfx/whoosh.mp3",
 "desc": "Swing misses",
@@ -2907,7 +2907,7 @@
 },
 {
 "shot": "18",
-"t": 799.667,
+"t": 790.767,
 "layer": "SFX",
 "snd": "sfx/hit2.wav",
 "desc": "Hit (ins on vil, grade 1)",
@@ -2916,7 +2916,7 @@
 },
 {
 "shot": "18",
-"t": 800.097,
+"t": 791.197,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2926,7 +2926,7 @@
 },
 {
 "shot": "18",
-"t": 800.567,
+"t": 791.667,
 "layer": "SFX",
 "snd": "sfx/bodyhit1.mp3",
 "desc": "Hit (ins on vil, grade 2)",
@@ -2935,7 +2935,7 @@
 },
 {
 "shot": "18",
-"t": 800.967,
+"t": 792.067,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2945,7 +2945,7 @@
 },
 {
 "shot": "18",
-"t": 801.467,
+"t": 792.567,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -2955,7 +2955,7 @@
 },
 {
 "shot": "18",
-"t": 803.337,
+"t": 794.437,
 "layer": "SFX",
 "snd": "sfx/hit1.wav",
 "desc": "Blocked",
@@ -3118,7 +3118,7 @@
 },
 {
 "shot": "4",
-"t": 142.3,
+"t": 141.933,
 "layer": "DLG",
 "snd": "./voice/line_18.flac",
 "desc": "Fine: The job is to come home. Every day. That's the whole job.",
@@ -3127,7 +3127,7 @@
 },
 {
 "shot": "5",
-"t": 160.2,
+"t": 159.833,
 "layer": "DLG",
 "snd": "./voice/line_19.flac",
 "desc": "Clerk: The clock stopped at twelve. Then the pigeons flew. Backwards.",
@@ -3136,7 +3136,7 @@
 },
 {
 "shot": "5",
-"t": 166.21,
+"t": 165.843,
 "layer": "DLG",
 "snd": "./voice/line_20.flac",
 "desc": "Mina: Backwards how?",
@@ -3145,7 +3145,7 @@
 },
 {
 "shot": "5",
-"t": 169.6,
+"t": 169.233,
 "layer": "DLG",
 "snd": "./voice/line_21.flac",
 "desc": "Clerk: ...Wrong.",
@@ -3154,7 +3154,7 @@
 },
 {
 "shot": "5",
-"t": 187.433,
+"t": 187.067,
 "layer": "DLG",
 "snd": "./voice/line_22.flac",
 "desc": "Krell: Citizens. Do not be afraid. I have come to save you.",
@@ -3163,7 +3163,7 @@
 },
 {
 "shot": "5",
-"t": 199.933,
+"t": 199.567,
 "layer": "DLG",
 "snd": "./voice/line_23.flac",
 "desc": "Guard: Sir, any gathering over twelve people needs a perm\u2014",
@@ -3172,7 +3172,7 @@
 },
 {
 "shot": "5",
-"t": 206.433,
+"t": 206.067,
 "layer": "DLG",
 "snd": "./voice/line_24.flac",
 "desc": "Guard: ...I'll come back to that.",
@@ -3181,7 +3181,7 @@
 },
 {
 "shot": "5",
-"t": 216.933,
+"t": 216.567,
 "layer": "DLG",
 "snd": "./voice/line_25.flac",
 "desc": "Krell: Interesting. An anomaly.",
@@ -3190,7 +3190,7 @@
 },
 {
 "shot": "6",
-"t": 225.933,
+"t": 225.567,
 "layer": "DLG",
 "snd": "./voice/line_26.flac",
 "desc": "Brick: Everybody out! Out! Sorry! Sorry! ...Not sorry.",
@@ -3199,7 +3199,7 @@
 },
 {
 "shot": "6",
-"t": 234.933,
+"t": 234.567,
 "layer": "DLG",
 "snd": "./voice/line_27.flac",
 "desc": "Dot: Forty-one, forty-two. Brick, eight more!",
@@ -3208,7 +3208,7 @@
 },
 {
 "shot": "6",
-"t": 243.933,
+"t": 243.567,
 "layer": "DLG",
 "snd": "./voice/line_28.flac",
 "desc": "Brick: I can do... eight more...",
@@ -3217,7 +3217,7 @@
 },
 {
 "shot": "7",
-"t": 270.233,
+"t": 269.867,
 "layer": "DLG",
 "snd": "./voice/line_29.flac",
 "desc": "Fine: Sovereign, whoever-you-are. You're under arrest.",
@@ -3226,7 +3226,7 @@
 },
 {
 "shot": "7",
-"t": 275.233,
+"t": 274.867,
 "layer": "DLG",
 "snd": "./voice/line_30.flac",
 "desc": "Krell: On what charge?",
@@ -3235,7 +3235,7 @@
 },
 {
 "shot": "7",
-"t": 277.433,
+"t": 277.067,
 "layer": "DLG",
 "snd": "./voice/line_31.flac",
 "desc": "Fine: Unlicensed... universe entry.",
@@ -3244,7 +3244,7 @@
 },
 {
 "shot": "7",
-"t": 280.833,
+"t": 280.467,
 "layer": "DLG",
 "snd": "./voice/line_32.flac",
 "desc": "Krell: You have a law for that?",
@@ -3253,7 +3253,7 @@
 },
 {
 "shot": "7",
-"t": 283.433,
+"t": 283.067,
 "layer": "DLG",
 "snd": "./voice/line_33.flac",
 "desc": "Fine: I'm writing it now.",
@@ -3262,7 +3262,7 @@
 },
 {
 "shot": "7",
-"t": 302.133,
+"t": 301.767,
 "layer": "DLG",
 "snd": "./voice/line_34.flac",
 "desc": "Krell: Rest, Inspector. I'll fix your world for you.",
@@ -3271,7 +3271,7 @@
 },
 {
 "shot": "8",
-"t": 315.433,
+"t": 315.067,
 "layer": "DLG",
 "snd": "./voice/line_35.flac",
 "desc": "Young Gramps: Only when there's no other way.",
@@ -3280,7 +3280,7 @@
 },
 {
 "shot": "8",
-"t": 328.633,
+"t": 328.267,
 "layer": "DLG",
 "snd": "./voice/line_36.flac",
 "desc": "Brick: ...Since when can he do that?",
@@ -3289,7 +3289,7 @@
 },
 {
 "shot": "9",
-"t": 386.467,
+"t": 386.1,
 "layer": "DLG",
 "snd": "./voice/line_37.flac",
 "desc": "Mina: He has to get hit first. Every time. He has to get hurt first.",
@@ -3298,7 +3298,7 @@
 },
 {
 "shot": "10",
-"t": 430.0,
+"t": 429.633,
 "layer": "DLG",
 "snd": "./voice/line_38.flac",
 "desc": "Krell: Adaptive response. Triggered by injury. You adapt to what wounds you.",
@@ -3307,7 +3307,7 @@
 },
 {
 "shot": "10",
-"t": 438.5,
+"t": 437.533,
 "layer": "DLG",
 "snd": "./voice/line_39.flac",
 "desc": "Krell: Then I will wound what you love.",
@@ -3316,7 +3316,7 @@
 },
 {
 "shot": "10",
-"t": 444.0,
+"t": 441.333,
 "layer": "DLG",
 "snd": "./voice/line_40.flac",
 "desc": "Mayor: Stop! Stop! The town hall is yours. Just... stop.",
@@ -3325,7 +3325,7 @@
 },
 {
 "shot": "10",
-"t": 451.5,
+"t": 449.133,
 "layer": "DLG",
 "snd": "./voice/line_41.flac",
 "desc": "Krell: Wise. Bring me the watch by midnight, Inspector. Or I take your town one street at a time.",
@@ -3334,7 +3334,7 @@
 },
 {
 "shot": "11",
-"t": 470.6,
+"t": 468.0,
 "layer": "DLG",
 "snd": "./voice/line_42.flac",
 "desc": "Mina: How long?",
@@ -3343,7 +3343,7 @@
 },
 {
 "shot": "11",
-"t": 472.6,
+"t": 470.0,
 "layer": "DLG",
 "snd": "./voice/line_43.flac",
 "desc": "Fine: Since I was Pip's age.",
@@ -3352,7 +3352,7 @@
 },
 {
 "shot": "11",
-"t": 477.6,
+"t": 473.9,
 "layer": "DLG",
 "snd": "./voice/line_44.flac",
 "desc": "Mina: Twenty-five years. Our whole marriage.",
@@ -3361,7 +3361,7 @@
 },
 {
 "shot": "11",
-"t": 482.1,
+"t": 478.4,
 "layer": "DLG",
 "snd": "./voice/line_45.flac",
 "desc": "Fine: Telling you made you a target.",
@@ -3370,7 +3370,7 @@
 },
 {
 "shot": "11",
-"t": 487.6,
+"t": 482.0,
 "layer": "DLG",
 "snd": "./voice/line_46.flac",
 "desc": "Mina: We were already a target. We're your family. That's what a target is.",
@@ -3379,7 +3379,7 @@
 },
 {
 "shot": "12",
-"t": 509.733,
+"t": 504.133,
 "layer": "DLG",
 "snd": "./voice/line_47.flac",
 "desc": "Chef: Nobody plans on an empty stomach.",
@@ -3388,7 +3388,7 @@
 },
 {
 "shot": "12",
-"t": 527.467,
+"t": 521.867,
 "layer": "DLG",
 "snd": "./voice/line_48.flac",
 "desc": "Brick: Sorry. It's very good soup.",
@@ -3397,7 +3397,7 @@
 },
 {
 "shot": "12",
-"t": 535.467,
+"t": 526.567,
 "layer": "DLG",
 "snd": "./voice/line_49.flac",
 "desc": "Dot: Mina's photo. Every core swap takes two seconds. White light. For two seconds he has nothing.",
@@ -3406,7 +3406,7 @@
 },
 {
 "shot": "12",
-"t": 544.417,
+"t": 535.517,
 "layer": "DLG",
 "snd": "./voice/line_50.flac",
 "desc": "Mina: And every attack he's never used is one you have to bleed for.",
@@ -3415,7 +3415,7 @@
 },
 {
 "shot": "12",
-"t": 549.927,
+"t": 541.027,
 "layer": "DLG",
 "snd": "./voice/line_51.flac",
 "desc": "Dot: So we don't let him choose. Brick keeps the Keepers busy. I ring the tower bell: the sound wave should scramble his visor so he can't scan you. Mina blinds him on my signal.",
@@ -3424,7 +3424,7 @@
 },
 {
 "shot": "12",
-"t": 561.247,
+"t": 552.347,
 "layer": "DLG",
 "snd": "./voice/line_52.flac",
 "desc": "Fine: No. I go alone.",
@@ -3433,7 +3433,7 @@
 },
 {
 "shot": "12",
-"t": 564.517,
+"t": 555.617,
 "layer": "DLG",
 "snd": "./voice/line_53.flac",
 "desc": "Pip: Can I\u2014",
@@ -3442,7 +3442,7 @@
 },
 {
 "shot": "12",
-"t": 565.237,
+"t": 556.337,
 "layer": "DLG",
 "snd": "./voice/line_54.flac",
 "desc": "Fine: No.",
@@ -3451,7 +3451,7 @@
 },
 {
 "shot": "12",
-"t": 566.117,
+"t": 557.217,
 "layer": "DLG",
 "snd": "./voice/line_55.flac",
 "desc": "Gramps: That watch was never meant to make you strong, son. It was meant to keep you standing. Standing with someone.",
@@ -3460,7 +3460,7 @@
 },
 {
 "shot": "14",
-"t": 595.567,
+"t": 586.667,
 "layer": "DLG",
 "snd": "./voice/line_56.flac",
 "desc": "Krell: You came alone. You people always do.",
@@ -3469,7 +3469,7 @@
 },
 {
 "shot": "14",
-"t": 643.633,
+"t": 634.733,
 "layer": "DLG",
 "snd": "./voice/line_57.flac",
 "desc": "Fine: It's over.",
@@ -3478,7 +3478,7 @@
 },
 {
 "shot": "14",
-"t": 647.133,
+"t": 638.233,
 "layer": "DLG",
 "snd": "./voice/line_58.flac",
 "desc": "Krell: Look behind you.",
@@ -3487,7 +3487,7 @@
 },
 {
 "shot": "15",
-"t": 678.067,
+"t": 669.167,
 "layer": "DLG",
 "snd": "./voice/line_59.flac",
 "desc": "Fine: Pip. Pip. Look at me.",
@@ -3496,7 +3496,7 @@
 },
 {
 "shot": "15",
-"t": 683.567,
+"t": 674.667,
 "layer": "DLG",
 "snd": "./voice/line_60.flac",
 "desc": "Pip: Sorry. I wanted to help.",
@@ -3505,7 +3505,7 @@
 },
 {
 "shot": "15",
-"t": 697.067,
+"t": 688.167,
 "layer": "DLG",
 "snd": "./voice/line_61.flac",
 "desc": "Krell: Midnight, Inspector. You know where.",
@@ -3514,7 +3514,7 @@
 },
 {
 "shot": "16",
-"t": 708.467,
+"t": 699.567,
 "layer": "DLG",
 "snd": "./voice/line_62.flac",
 "desc": "Fine: I can't do this alone.",
@@ -3523,7 +3523,7 @@
 },
 {
 "shot": "16",
-"t": 713.867,
+"t": 704.967,
 "layer": "DLG",
 "snd": "./voice/line_63.flac",
 "desc": "Mina: You never had to.",
@@ -3532,7 +3532,7 @@
 },
 {
 "shot": "16",
-"t": 720.167,
+"t": 711.267,
 "layer": "DLG",
 "snd": "./voice/line_64.flac",
 "desc": "Gramps: Then don't.",
@@ -3541,7 +3541,7 @@
 },
 {
 "shot": "16",
-"t": 729.667,
+"t": 720.767,
 "layer": "DLG",
 "snd": "./voice/line_65.flac",
 "desc": "Dot: Two seconds. Brick, make him need them.",
@@ -3550,7 +3550,7 @@
 },
 {
 "shot": "16",
-"t": 734.167,
+"t": 725.267,
 "layer": "DLG",
 "snd": "./voice/line_66.flac",
 "desc": "Brick: Sorry in advance.",
@@ -3559,7 +3559,7 @@
 },
 {
 "shot": "17",
-"t": 739.667,
+"t": 730.767,
 "layer": "DLG",
 "snd": "./voice/line_67.flac",
 "desc": "Brick: Sorry! Sorry! ...Not sorry.",
@@ -3568,7 +3568,7 @@
 },
 {
 "shot": "17",
-"t": 746.267,
+"t": 737.367,
 "layer": "DLG",
 "snd": "./voice/line_68.flac",
 "desc": "Gramps: Mind the step.",
@@ -3577,7 +3577,7 @@
 },
 {
 "shot": "18",
-"t": 777.233,
+"t": 768.333,
 "layer": "DLG",
 "snd": "./voice/line_69.flac",
 "desc": "Fine: One turn is all I need.",
@@ -3586,7 +3586,7 @@
 },
 {
 "shot": "18",
-"t": 798.167,
+"t": 789.267,
 "layer": "DLG",
 "snd": "./voice/line_70.flac",
 "desc": "Pip: Dad! The white light! He's switching!",
@@ -3595,7 +3595,7 @@
 },
 {
 "shot": "19",
-"t": 820.667,
+"t": 811.767,
 "layer": "DLG",
 "snd": "./voice/line_71.flac",
 "desc": "Krell: Thirty days. My world has thirty days. I conquered it to keep it alive. It wasn't enough.",
@@ -3604,7 +3604,7 @@
 },
 {
 "shot": "19",
-"t": 833.967,
+"t": 823.733,
 "layer": "DLG",
 "snd": "./voice/line_72.flac",
 "desc": "Fine: Then stop fighting us. Let us help.",
@@ -3613,7 +3613,7 @@
 },
 {
 "shot": "19",
-"t": 837.867,
+"t": 827.633,
 "layer": "DLG",
 "snd": "./voice/line_73.flac",
 "desc": "Krell: Help? You couldn't even protect one boy without falling into a fountain.",
@@ -3622,7 +3622,7 @@
 },
 {
 "shot": "19",
-"t": 844.067,
+"t": 833.833,
 "layer": "DLG",
 "snd": "./voice/line_74.flac",
 "desc": "Krell: This was never about your town, Inspector.",
@@ -3631,7 +3631,7 @@
 },
 {
 "shot": "20",
-"t": 851.167,
+"t": 840.933,
 "layer": "DLG",
 "snd": "./voice/line_75.flac",
 "desc": "Guard: Can someone get me down? It's been twelve hours.",
@@ -3640,7 +3640,7 @@
 },
 {
 "shot": "20",
-"t": 859.667,
+"t": 849.433,
 "layer": "DLG",
 "snd": "./voice/line_76.flac",
 "desc": "Brick: Sorry.",
@@ -3649,7 +3649,7 @@
 },
 {
 "shot": "20",
-"t": 863.867,
+"t": 851.833,
 "layer": "DLG",
 "snd": "./voice/line_77.flac",
 "desc": "Pip: So... partners?",
@@ -3658,7 +3658,7 @@
 },
 {
 "shot": "20",
-"t": 867.167,
+"t": 855.133,
 "layer": "DLG",
 "snd": "./voice/line_78.flac",
 "desc": "Fine: Partners.",
@@ -3667,7 +3667,7 @@
 },
 {
 "shot": "21",
-"t": 894.467,
+"t": 882.433,
 "layer": "DLG",
 "snd": "./voice/line_79.flac",
 "desc": "Dot: How many people are in his world?",
@@ -3676,7 +3676,7 @@
 },
 {
 "shot": "21",
-"t": 898.967,
+"t": 886.933,
 "layer": "DLG",
 "snd": "./voice/line_80.flac",
 "desc": "Gramps: All of them.",
@@ -3694,7 +3694,7 @@
 },
 {
 "shot": "4",
-"t": 148.6,
+"t": 148.233,
 "layer": "DLG",
 "snd": "./voice/line_82.flac",
 "desc": "Fine: See you after school, partner.",
@@ -3703,7 +3703,7 @@
 },
 {
 "shot": "9",
-"t": 340.833,
+"t": 340.467,
 "layer": "DLG",
 "snd": "./voice/line_83.flac",
 "desc": "Krell: You should have stayed down.",
@@ -3712,7 +3712,7 @@
 },
 {
 "shot": "13",
-"t": 582.967,
+"t": 574.067,
 "layer": "DLG",
 "snd": "./voice/line_84.flac",
 "desc": "Pip: Hold on, Dad. I'm coming.",
@@ -3721,7 +3721,7 @@
 },
 {
 "shot": "14",
-"t": 601.367,
+"t": 592.467,
 "layer": "DLG",
 "snd": "./voice/line_85.flac",
 "desc": "Fine: Then let's finish this.",
@@ -3730,7 +3730,7 @@
 },
 {
 "shot": "17",
-"t": 735.667,
+"t": 726.767,
 "layer": "DLG",
 "snd": "./voice/line_86.flac",
 "desc": "Krell: Keepers. Bring me the watch.",
@@ -3739,7 +3739,7 @@
 },
 {
 "shot": "15",
-"t": 653.7,
+"t": 644.8,
 "layer": "DLG",
 "snd": "./voice/line_87.flac",
 "desc": "Fine: Pip! No!",
@@ -3748,7 +3748,7 @@
 },
 {
 "shot": "12",
-"t": 517.367,
+"t": 511.767,
 "layer": "DLG",
 "snd": "./voice/line_88.flac",
 "desc": "Gramps: You haven't touched your soup, son.",
@@ -3757,7 +3757,7 @@
 },
 {
 "shot": "12",
-"t": 519.967,
+"t": 514.367,
 "layer": "DLG",
 "snd": "./voice/line_89.flac",
 "desc": "Fine: I keep hearing it ticking.",
@@ -3766,7 +3766,7 @@
 },
 {
 "shot": "12",
-"t": 522.867,
+"t": 517.267,
 "layer": "DLG",
 "snd": "./voice/line_90.flac",
 "desc": "Mina: Then listen to us instead. Eat.",
@@ -3775,7 +3775,7 @@
 },
 {
 "shot": "13",
-"t": 573.567,
+"t": 564.667,
 "layer": "DLG",
 "snd": "./voice/line_91.flac",
 "desc": "Pip: Everyone gets to help... but me.",
@@ -3784,7 +3784,7 @@
 },
 {
 "shot": "5.3",
-"t": 192.133,
+"t": 191.767,
 "layer": "SFX",
 "snd": "sfx/p1/electric_zap2.mp3",
 "desc": "Gauntlet bolt into the post office upper floor",
@@ -3793,7 +3793,7 @@
 },
 {
 "shot": "5.3",
-"t": 192.253,
+"t": 191.887,
 "layer": "SFX",
 "snd": "sfx/p1/stone_crumble.mp3",
 "desc": "The wall breaks: post office upper floor",
@@ -3802,7 +3802,7 @@
 },
 {
 "shot": "5.3",
-"t": 193.333,
+"t": 192.967,
 "layer": "SFX",
 "snd": "sfx/p1/electric_zap2.mp3",
 "desc": "Gauntlet bolt into the post office shop window",
@@ -3811,7 +3811,7 @@
 },
 {
 "shot": "5.3",
-"t": 193.453,
+"t": 193.087,
 "layer": "SFX",
 "snd": "sfx/p1/glass_smash2.mp3",
 "desc": "The wall breaks: post office shop window",
@@ -3820,7 +3820,7 @@
 },
 {
 "shot": "5.3",
-"t": 194.733,
+"t": 194.367,
 "layer": "SFX",
 "snd": "sfx/p1/electric_zap2.mp3",
 "desc": "Gauntlet bolt into the bank upper floor",
@@ -3829,7 +3829,7 @@
 },
 {
 "shot": "5.3",
-"t": 194.853,
+"t": 194.487,
 "layer": "SFX",
 "snd": "sfx/p1/stone_crumble.mp3",
 "desc": "The wall breaks: bank upper floor",
@@ -3838,7 +3838,7 @@
 },
 {
 "shot": "5.3",
-"t": 195.833,
+"t": 195.467,
 "layer": "SFX",
 "snd": "sfx/p1/electric_zap.mp3",
 "desc": "Last bolt into the cobbles",
@@ -3847,7 +3847,7 @@
 },
 {
 "shot": "5.3",
-"t": 195.953,
+"t": 195.587,
 "layer": "SFX",
 "snd": "sfx/boom.mp3",
 "desc": "Crater in the cobbles",
@@ -3856,7 +3856,7 @@
 },
 {
 "shot": "5.3",
-"t": 193.533,
+"t": 193.167,
 "layer": "SFX",
 "snd": "sfx/fire.wav",
 "desc": "Fires take hold in the broken shops",
@@ -3868,7 +3868,7 @@
 },
 {
 "shot": "5.3",
-"t": 193.933,
+"t": 193.567,
 "layer": "AMB",
 "snd": "sfx/p1/crowd_scream.mp3",
 "desc": "Screams across the square",
@@ -3880,7 +3880,7 @@
 },
 {
 "shot": "F1",
-"t": 290.053,
+"t": 289.687,
 "layer": "SFX",
 "snd": "sfx/bodyhit1.mp3",
 "desc": "Krell catches the fist (grip)",
@@ -3889,7 +3889,7 @@
 },
 {
 "shot": "F2",
-"t": 366.667,
+"t": 366.3,
 "layer": "SFX",
 "snd": "sfx/whoosh.mp3",
 "desc": "Krell's cross misses: Fine weaves under it",
@@ -3898,7 +3898,7 @@
 },
 {
 "shot": "F2",
-"t": 367.867,
+"t": 367.5,
 "layer": "SFX",
 "snd": "sfx/pw_shieldhit.wav",
 "desc": "Forearm parry of the haymaker",
@@ -3907,7 +3907,7 @@
 },
 {
 "shot": "F2",
-"t": 368.567,
+"t": 368.2,
 "layer": "SFX",
 "snd": "sfx/hit2.wav",
 "desc": "Counter punch into the opening",
@@ -3916,7 +3916,7 @@
 },
 {
 "shot": "F2",
-"t": 407.167,
+"t": 406.8,
 "layer": "SFX",
 "snd": "sfx/bodyhit1.mp3",
 "desc": "Fine catches Krell's cross (grip)",
@@ -3925,7 +3925,7 @@
 },
 {
 "shot": "F2",
-"t": 408.067,
+"t": 407.7,
 "layer": "SFX",
 "snd": "sfx/hit4.wav",
 "desc": "Haymaker: Krell flies into the post office wall",
@@ -3934,7 +3934,7 @@
 },
 {
 "shot": "F2",
-"t": 408.767,
+"t": 408.4,
 "layer": "SFX",
 "snd": "sfx/smash.wav",
 "desc": "The shopfront breaks around him",
@@ -3943,7 +3943,7 @@
 },
 {
 "shot": "F2",
-"t": 408.817,
+"t": 408.45,
 "layer": "SFX",
 "snd": "sfx/p1/stone_crumble.mp3",
 "desc": "Masonry falls on him",
@@ -3952,7 +3952,7 @@
 },
 {
 "shot": "F3",
-"t": 631.967,
+"t": 623.067,
 "layer": "SFX",
 "snd": "sfx/pw_shieldhit.wav",
 "desc": "Forearm parry of Krell's answer",

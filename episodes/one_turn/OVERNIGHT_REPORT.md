@@ -307,3 +307,20 @@ Verdicts are in `correction_directory/` (same structure as the review). Clip tim
 - **Checks:** re-rendered sc05, sc07, sc09, sc17, sc18, sc19, sc20 (motion clean apart from the Gramps trade jitter accepted in R13).
   Assemble OK (picture = mix, 912.5 s, **15:12.5**); flash safety 0 failing windows (17 flashes); continuity 0 flags over 22 cuts;
   -15.1 LUFS, LRA 5.7 LU, peak -2.9 dBFS; identity audit 0 issues.
+
+## Round 15 (20 Dec): pauses tightened, the review proposals done, the city polished
+- **Voice hitches:** the 7 lines with a pause in the middle (Fine x3, Pip, Young Gramps, Mina, Krell) are trimmed in the voice file
+  itself (each pause now 0.2 s, Krell's sentence breaks 0.3 s) and their lip sync redone with Rhubarb.
+- **Conversation gaps:** closed to about 1.2-1.9 s. The Mayor now shouts "Stop! Stop!" as he runs in; the sofa talk in sc11 moves
+  about 1 s faster; the soup beat, Krell -> Fine and "Sorry." -> "So... partners?" lose their dead air. The two dramatic beats
+  ("It's over" -> "Look behind you", "All of them") are kept. Details in `PAUSE_SCAN.md`.
+- **Review proposals (now FIXED in `correction_directory/`):** a clear gap in the sc05 family huddle and between Dot and Brick in
+  the kitchen; Pip breathes in his long bedroom hold; Mina's shock is a short gasp, then a small "o"; Keepers no longer idle in step;
+  a curb-level shot on Fine's knockdown (sc17) and a tight insert on Krell's gauntlet at each core swap (sc14); the sky of lights
+  arrives in 3 waves with slight parallax (sc21).
+- **City view (director's notes):** the far buildings no longer float: every skyline row stands on the ground. The ruined city
+  (sc06) is dramatic now: smoke pall over a fire-lit horizon, glow behind each row, leaning half-fallen towers, real flame shapes,
+  darker smoke, embers rising.
+- **Checks:** re-rendered sc01, 04, 05, 06, 08m, 10, 11, 12, 13, 14, 16, 17, 21 (motion clean apart from the Gramps trade jitter
+  accepted in R13). Assemble OK (picture = mix, 900.4 s, **15:00.4**); 391 sound cues; flash safety 0 failing windows (18 flashes);
+  continuity 0 flags over 22 cuts; -15.1 LUFS, LRA 5.7 LU, peak -2.9 dBFS; identity audit 0 issues.

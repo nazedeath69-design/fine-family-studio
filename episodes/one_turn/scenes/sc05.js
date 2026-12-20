@@ -3,8 +3,9 @@
 const L=require('./lib.js');
 const sc=L.scene(5,{x:{ins:-20,vil:400}});const C=sc.C;
 C.weather(0,{});C.pigeons(186,204);
-C.add('min',62,1,'neutral');C.add('cle',150,-1,'confused');C.add('dot',-36,1,'happy');C.add('gua',290,-1,'neutral');
-C.go('ins',1,40);C.go('dot',1.3,22);C.mood('ins',3,'neutral');C.mood('dot',8,'confused');
+C.add('min',68,1,'neutral');C.add('cle',150,-1,'confused');C.add('dot',-36,1,'happy');C.add('gua',290,-1,'neutral');
+C.go('ins',1,42);C.go('dot',1.3,14);   // R15: a 2-4 px gap between the three (they overlapped)
+C.mood('ins',3,'neutral');C.mood('dot',8,'confused');
 C.mood('min',9,'confused');C.mood('cle',12.4,'embarrassed');
 C.go('cle',18,262);C.lane('cle',18,-1,.8);   // R9: steps to the back lane as he leaves                                          // he hurries off before the noon bell
 C.weather(26,{leaves:1});                                    // 5.2: the wind rises

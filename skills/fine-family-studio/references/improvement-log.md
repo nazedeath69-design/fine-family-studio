@@ -255,3 +255,15 @@ Power-sound layering reference: `references/power-sound-design.md`.
   SMASH breaches use a per-cell break radius `R*(.72+.5*cl.sh)` plus a soot falloff; `LAMPS` entries can be `[x,h]` for a shorter post.
   Check a reviewer's claims on the real frames first: map clip time to film time from the quoted lines (several of the "ASR errors"
   were the reviewer's own speech recognition).
+- **R15 pauses + review proposals:** voice hitches are trimmed in the voice file itself (`silencedetect -38 dB, d .35`, keep 0.2 s,
+  10 ms crossfade), then Rhubarb is re-run for that line. Conversation gaps close by moving the next line in `STARTS` when the
+  scene has room, or with a hand cut listed in `cutplan.js` (R15 list; touching cuts merge) when acting fills the rest of the scene.
+  Run `part1_audio_cues.py` before AND after `cutplan.js`: the cut plan reads the talk spans from the cue file.
+  Engine: `BREATHE:[ids]` gives a slower, deeper idle breath; Mina's held surprise is a small "o" after a 0.45 s gasp
+  (her `wide` cap 0.25 s); Keeper idle routines are 2.6 s apart per unit with their own servo tick rate; `STARS.waves:n` brings the
+  sky of lights in n density waves with slight parallax. Huddles: keep 2-4 px between silhouettes (about 26 px between centres
+  for adults, more next to Brick).
+- **R15 overlook (ruined city):** every skyline row stands on a solid mass down to the ground (no sky under far buildings), and a
+  broken-roof bite shows the row behind, not the sky. Burning mode (`OVERLOOK` without `calm`): smoke-pall sky over a fire-lit
+  horizon, a fire glow behind each row, near rows almost black, a few towers leaning on their corner, tapered flickering flames with
+  a glow, darker smoke, embers rising. The calm dawn view (sc21) is unchanged apart from the grounding.

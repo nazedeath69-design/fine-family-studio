@@ -26,6 +26,7 @@ C.mood('ins',T(56),'neutral');C.mood('vil',T(59.6),'happy');
 // camera (14.1, F3): plaza master, two at the stare-down, track through the adapting and up the steps, face on Fine for the pin, two held
 C.shot(0,'wide');C.shot(T(15),'two',{a:'ins',b:'vil'});C.shot(T(17.4),'track',{a:'ins',b:'vil',ok:1});C.shot(T(50.0),'face',{who:'ins',ok:1});   // R8 strobe QC: the dark face insert starts 1 s before the hit, so dark->bright and the impact frame do not stack into 4 flashes in 1 s
 C.shot(T(51.05),'two',{a:'ins',b:'vil',z:1.6,ok:1});
+[22.5,29.5].forEach(t=>{C.shot(t-.05,'face',{who:'vil',ok:1});C.shot(t+.9,'track',{a:'ins',b:'vil',ok:1});});   // R15: tight insert on each core swap (the tell Dot called), then back to the track
 sc.talk();
 module.exports=L.out(sc,{LOC:'street',STREET:'plaza',RUIN:L.ruin(2),HALL:{x:172,w:120,dust:[[T(51.1),0]]},STAND:[{who:'vil',t0:0},{who:'ins',t0:T(37)}],
   SPECX:{ins:{x:['bbadge']}}});

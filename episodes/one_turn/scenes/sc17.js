@@ -72,6 +72,6 @@ C.mood('ins',38.6,'sad');C.mood('ins',39.3,'angry');
 C.fused('vil','ins',39.9,1.6);C.move('ins',41,'fall',1);C.mood('ins',41,'sad');['min','pip','gra','dot','bri'].forEach(id=>C.S[id]&&C.mood(id,41.5,'scared'));
 C.go('vil',43,196);   // back toward the steps (where 18 opens on him)
 // camera: wide for the all-at-once melee, the two-shot for the 1v1, wide for the big throws and the wreck
-C.shot(0,'wide');C.shot(21.6,'two',{a:'ins',b:'vil',z:1.45,ok:1});C.shot(26.8,'wide',{ok:1});C.shot(34.85,'two',{a:'ins',b:'vil',z:1.45,ok:1});C.shot(39.4,'wide',{ok:1});
+C.shot(0,'wide');C.shot(21.6,'two',{a:'ins',b:'vil',z:1.45,ok:1});C.shot(26.8,'wide',{ok:1});C.shot(34.85,'two',{a:'ins',b:'vil',z:1.45,ok:1});C.shot(39.4,'wide',{ok:1});C.shot(41.35,'floor',{who:'ins',ok:1});C.shot(44.6,'wide',{ok:1});   // R15: curb-level on the knockdown, then wide again so Krell's walk to the steps stays in frame
 sc.talk();
 module.exports=L.out(sc,{LOC:'street',STREET:'plaza',RUIN:L.ruin(2),HOLDS:[{who:'min',k:'camera',t0:0},{who:'bri',k:'pipe',t0:15.6,t1:17.6}],DAMAGE:[[0,'ins','dent'],[0,'ins','scorch']],SPECX:{ins:{x:['bbadge']}}});

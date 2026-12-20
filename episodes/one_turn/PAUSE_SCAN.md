@@ -40,3 +40,14 @@ Fix: shorten each gap to about 0.2 s in the voice file, then redo that scene's l
 Gaps of 1.2-2 s (normal conversation rhythm, probably keep): 0:42.5, 1:13.6, 1:17.9, 1:20.9, 2:20.8, 4:36.2, 7:17.0, 7:51.1,
 11:22.1, 11:52.4, 13:56.3, 14:02.8, 14:25.4.
 Fix: close each gap to about 0.8-1.2 s by moving the next line (and the acting) earlier in the scene file, then re-render that scene.
+
+## Round 15: done
+- **A (hitches):** the 7 lines in table A were trimmed in their voice files: each pause inside the line is now 0.2 s
+  (0.3 s between Krell's three sentences), with a 10 ms crossfade. Lip sync redone with Rhubarb for each of them.
+  Lines 01, 17, 35, 38, 45, 50, 62 are 0.4-0.7 s shorter.
+- **B (gaps):** closed to about 1.2-1.9 s, the dramatic beats kept:
+  - sc10: Krell's "wound what you love" a little earlier; the Mayor shouts "Stop! Stop!" while he runs in (558.3); Krell's "Wise." follows at once.
+  - sc11: Mina's "Twenty-five years", Fine's "target" and Mina's answer each come about 1 s sooner.
+  - sc12 (soup): the family's smiles come right after "very good soup", then a cut (683.1-686.4) brings Dot in.
+  - sc19 (Krell -> Fine) and sc20 (Brick "Sorry." -> Pip "partners?"): cuts in the silent hold (`scenes/cutplan.js`, R15 list).
+  - Kept: sc06 Brick -> Dot and sc20 Guard -> Brick (action and the trombone fill them); "It's over" -> "Look behind you"; "All of them".

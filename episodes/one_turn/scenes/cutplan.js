@@ -31,6 +31,9 @@ for(const n of ORDER){if(SKIP.includes(n))continue;const m=require(path.join(__d
   let c1=tail?b:b-kp/2,c0=c1-len;const cam=cams.find(c=>c>a+.4&&c<b-.2);if(cam!=null&&!tail){c1=cam;c0=Math.max(a+.4,c1-len);len=c1-c0;}
   const A0=m.T0+c0;if(FIGHTS.some(f=>A0>=f[0]&&A0<f[1])){len=Math.floor(len/BEAT)*BEAT;if(len<BEAT)continue;c0=c1-len;}
   cuts.push({sc:n,t0:+(m.T0+c0).toFixed(3),t1:+(m.T0+c1).toFixed(3),before:w});if(V)console.log(`sc${n} ${c0.toFixed(1)}-${c1.toFixed(1)} (-${len.toFixed(1)} s) before ${w}`);}}
+// R15 pause scan: conversation gaps the activity rule keeps (a face change sits in them), closed by hand to about 1.7 s
+for(const [sc,t0,t1,w] of [['12',683.1,686.4,'Brick soup -> Dot'],['19',1018.85,1020.2,'Krell -> Fine'],['20',1049.0,1050.8,'Brick sorry -> Pip']])cuts.push({sc,t0,t1,before:'R15 '+w});
 cuts.forEach(c=>{c.t0=Math.round(c.t0*30)/30;c.t1=Math.round(c.t1*30)/30;});   // whole frames: the picture drops exactly the frames the audio clock drops
-cuts.sort((a,b)=>a.t0-b.t0);fs.writeFileSync(path.join(__dirname,'..','cuts.json'),JSON.stringify(cuts,null,0));
+cuts.sort((a,b)=>a.t0-b.t0);for(let i=cuts.length-1;i>0;i--)if(cuts[i].t0<=cuts[i-1].t1+1e-6){cuts[i-1].t1=Math.max(cuts[i-1].t1,cuts[i].t1);cuts.splice(i,1);}   // overlapping or touching cuts become one
+fs.writeFileSync(path.join(__dirname,'..','cuts.json'),JSON.stringify(cuts,null,0));
 console.log(cuts.length,'cuts,',cuts.reduce((s,c)=>s+c.t1-c.t0,0).toFixed(1),'s removed');

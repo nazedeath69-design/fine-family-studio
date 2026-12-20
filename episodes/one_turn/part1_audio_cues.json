@@ -3295,7 +3295,7 @@
 },
 {
 "shot": "10",
-"t": 553,
+"t": 552.4,
 "layer": "DLG",
 "snd": "./voice/line_39.flac",
 "desc": "Krell: Then I will wound what you love.",
@@ -3304,7 +3304,7 @@
 },
 {
 "shot": "10",
-"t": 560,
+"t": 558.3,
 "layer": "DLG",
 "snd": "./voice/line_40.flac",
 "desc": "Mayor: Stop! Stop! The town hall is yours. Just... stop.",
@@ -3313,7 +3313,7 @@
 },
 {
 "shot": "10",
-"t": 567.5,
+"t": 566.1,
 "layer": "DLG",
 "snd": "./voice/line_41.flac",
 "desc": "Krell: Wise. Bring me the watch by midnight, Inspector. Or I take your town one street at a time.",
@@ -3340,7 +3340,7 @@
 },
 {
 "shot": "11",
-"t": 595,
+"t": 593.9,
 "layer": "DLG",
 "snd": "./voice/line_44.flac",
 "desc": "Mina: Twenty-five years. Our whole marriage.",
@@ -3349,7 +3349,7 @@
 },
 {
 "shot": "11",
-"t": 599.5,
+"t": 598.4,
 "layer": "DLG",
 "snd": "./voice/line_45.flac",
 "desc": "Fine: Telling you made you a target.",
@@ -3358,7 +3358,7 @@
 },
 {
 "shot": "11",
-"t": 605,
+"t": 602.0,
 "layer": "DLG",
 "snd": "./voice/line_46.flac",
 "desc": "Mina: We were already a target. We're your family. That's what a target is.",

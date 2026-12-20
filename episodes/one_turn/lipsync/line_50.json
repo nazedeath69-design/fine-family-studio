@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "soundFile": "/tmp/claude-0/s/087405508710/scratchpad/lp.wav",
-    "duration": 5.20
+    "soundFile": "/tmp/claude-0/s/087405508710/scratchpad/r15/lp.wav",
+    "duration": 4.83
   },
   "mouthCues": [
     { "start": 0.00, "end": 0.03, "value": "X" },
@@ -18,20 +18,20 @@
     { "start": 2.27, "end": 2.34, "value": "E" },
     { "start": 2.34, "end": 2.69, "value": "F" },
     { "start": 2.69, "end": 2.83, "value": "B" },
-    { "start": 2.83, "end": 3.37, "value": "X" },
-    { "start": 3.37, "end": 3.54, "value": "B" },
-    { "start": 3.54, "end": 3.61, "value": "F" },
-    { "start": 3.61, "end": 3.80, "value": "C" },
-    { "start": 3.80, "end": 3.85, "value": "E" },
-    { "start": 3.85, "end": 4.01, "value": "F" },
-    { "start": 4.01, "end": 4.06, "value": "E" },
-    { "start": 4.06, "end": 4.24, "value": "C" },
-    { "start": 4.24, "end": 4.31, "value": "G" },
-    { "start": 4.31, "end": 4.38, "value": "F" },
-    { "start": 4.38, "end": 4.46, "value": "A" },
-    { "start": 4.46, "end": 4.77, "value": "B" },
-    { "start": 4.77, "end": 4.84, "value": "G" },
-    { "start": 4.84, "end": 5.05, "value": "E" },
-    { "start": 5.05, "end": 5.20, "value": "X" }
+    { "start": 2.83, "end": 3.00, "value": "X" },
+    { "start": 3.00, "end": 3.17, "value": "B" },
+    { "start": 3.17, "end": 3.24, "value": "F" },
+    { "start": 3.24, "end": 3.43, "value": "C" },
+    { "start": 3.43, "end": 3.48, "value": "E" },
+    { "start": 3.48, "end": 3.64, "value": "F" },
+    { "start": 3.64, "end": 3.69, "value": "E" },
+    { "start": 3.69, "end": 3.87, "value": "C" },
+    { "start": 3.87, "end": 3.94, "value": "G" },
+    { "start": 3.94, "end": 4.01, "value": "F" },
+    { "start": 4.01, "end": 4.09, "value": "A" },
+    { "start": 4.09, "end": 4.40, "value": "B" },
+    { "start": 4.40, "end": 4.47, "value": "G" },
+    { "start": 4.47, "end": 4.68, "value": "E" },
+    { "start": 4.68, "end": 4.83, "value": "X" }
   ]
 }
