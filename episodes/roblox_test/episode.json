@@ -1,0 +1,639 @@
+{
+  "slug": "the_last_jump",
+  "titleZh": "最后一跳",
+  "titleEn": "The Last Jump",
+  "tone": "comedy",
+  "quality": "draft",
+  "fps": 24,
+  "style": "clear",
+  "platform": "youtube",
+  "captions": "zh+en",
+  "hookText": {
+    "zh": "One jump left. Can he make it?",
+    "en": ""
+  },
+  "logline": {
+    "zh": "An obby runner faces the final gap",
+    "en": ""
+  },
+  "publish": {
+    "hashtags": [
+      "roblox",
+      "obby",
+      "shorts"
+    ]
+  },
+  "look": {
+    "grade": "pop",
+    "vignette": 0.16
+  },
+  "audio": {
+    "mood": "upbeat"
+  },
+  "durationSeconds": 20.22,
+  "rig": "r6",
+  "backdrop": "obby_sky",
+  "cast": [
+    {
+      "id": "rex",
+      "theme3d": "obby",
+      "name": "Rex",
+      "face": "determined"
+    }
+  ],
+  "stageTargets": [],
+  "shots": [
+    {
+      "id": "shot_01",
+      "scene": 1,
+      "beat": "gag",
+      "role": "Cold open teaser / 冷开场预告",
+      "backdrop": "obby_sky",
+      "grade": "pop",
+      "durationSec": 1.47,
+      "camera": {
+        "size": "fs",
+        "subject": "rex",
+        "move": "static",
+        "lens": 28,
+        "shake": 0.55,
+        "shakeAt": 0.55,
+        "side": "right",
+        "angle": "high"
+      },
+      "actors": [
+        {
+          "castId": "rex",
+          "pos": [
+            0,
+            0,
+            0.1
+          ],
+          "yaw": -0.15,
+          "pose": "one_leg_freeze",
+          "expression": "dizzy"
+        }
+      ],
+      "actionEn": "Flash-forward teaser: Rex performs one_leg_freeze",
+      "actionZh": "冷开场预告：Rex做出one_leg_freeze",
+      "sfx": [
+        {
+          "cue": "slip",
+          "at": 0.05
+        }
+      ],
+      "music": {
+        "energy": 0.9,
+        "cue": "hit"
+      },
+      "cameraEn": "full shot, high angle, 28mm lens, locked-off static camera, impact camera shake",
+      "cameraZh": "全身景，高角度俯拍，28mm，固定机位，冲击震屏",
+      "beatIntent": "Promise the payoff: Rex performs one_leg_freeze",
+      "beatIntentZh": "Rex做出one_leg_freeze",
+      "audienceRead": "Rex fails, hard",
+      "audienceReadZh": "Rex出糗了",
+      "performance": {
+        "gazeTarget": "camera",
+        "reactionCause": "Rex performs run toward center",
+        "reactionCauseZh": "Rex做出run（对center）"
+      }
+    },
+    {
+      "id": "shot_02",
+      "scene": 1,
+      "beat": "establish",
+      "role": "Establish / 建立镜头",
+      "backdrop": "obby_sky",
+      "grade": "pop",
+      "durationSec": 2.39,
+      "camera": {
+        "size": "ws",
+        "move": "crane_down",
+        "lens": 24,
+        "intensity": 0.8
+      },
+      "actors": [
+        {
+          "castId": "rex",
+          "pos": [
+            -0.62,
+            0,
+            0.08
+          ],
+          "yaw": 0.15,
+          "pose": "idle",
+          "expression": "determined"
+        }
+      ],
+      "actionEn": "obby sky is introduced with Rex in place",
+      "actionZh": "交代「Stage 49」与Rex的站位",
+      "music": {
+        "energy": 0.55
+      },
+      "titleCard": {
+        "zh": "Stage 49",
+        "en": ""
+      },
+      "cameraEn": "wide shot, eye-level, 24mm lens, crane down into the scene",
+      "cameraZh": "远景/全景，平视，24mm，升降机下降入场",
+      "beatIntent": "obby sky is introduced with Rex in place",
+      "beatIntentZh": "交代「Stage 49」与Rex的站位",
+      "audienceRead": "Where we are and who is here",
+      "audienceReadZh": "交代地点与在场人物",
+      "performance": {
+        "gazeTarget": "camera",
+        "reactionCause": "the scene opens",
+        "reactionCauseZh": "场景开场"
+      },
+      "transitionIn": "dip_white"
+    },
+    {
+      "id": "shot_03",
+      "scene": 1,
+      "beat": "line",
+      "role": "Dialogue / 台词",
+      "backdrop": "obby_sky",
+      "grade": "pop",
+      "durationSec": 2.04,
+      "camera": {
+        "size": "mcu",
+        "subject": "rex",
+        "side": "right",
+        "move": "static",
+        "intensity": 0.5,
+        "handheld": 0.12
+      },
+      "actors": [
+        {
+          "castId": "rex",
+          "pos": [
+            -0.62,
+            0,
+            0.08
+          ],
+          "yaw": 0.15,
+          "pose": "idle",
+          "expression": "determined"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "rex",
+          "zh": "Last stage. Easy.",
+          "en": "Last stage. Easy.",
+          "emotion": "determined"
+        }
+      ],
+      "actionEn": "Rex faces the camera (determined), delivering \"Last stage. Easy.\"",
+      "actionZh": "Rex面向镜头，说出「Last stage. Eas…」",
+      "beatIntent": "Rex says \"Last stage. Easy.\" (determined)",
+      "audienceRead": "Rex is determined",
+      "cameraEn": "medium close-up, eye-level, 45mm lens, locked-off static camera, subtle handheld drift",
+      "cameraZh": "中近景，平视，45mm，固定机位，轻微手持晃动",
+      "beatIntentZh": "Rex说「Last stage. Easy.」",
+      "audienceReadZh": "Rex（determined）在说话",
+      "performance": {
+        "gazeTarget": "camera",
+        "reactionCause": "obby sky is introduced with Rex in place",
+        "reactionCauseZh": "交代「Stage 49」与Rex的站位"
+      },
+      "music": {
+        "energy": 0.45
+      }
+    },
+    {
+      "id": "shot_04",
+      "scene": 1,
+      "beat": "action",
+      "role": "Action / 动作",
+      "backdrop": "obby_sky",
+      "grade": "pop",
+      "durationSec": 1.87,
+      "camera": {
+        "size": "fs",
+        "subject": "rex",
+        "move": "follow",
+        "lens": 28,
+        "handheld": 0.35
+      },
+      "actors": [
+        {
+          "castId": "rex",
+          "yaw": 0.15,
+          "pose": "run",
+          "expression": "determined",
+          "fromPos": [
+            -0.62,
+            0,
+            0.08
+          ],
+          "toPos": [
+            0,
+            0,
+            0.1
+          ]
+        }
+      ],
+      "actionEn": "Rex performs run toward center",
+      "actionZh": "Rex做出run（对center）",
+      "music": {
+        "energy": 0.45
+      },
+      "cameraEn": "full shot, eye-level, 28mm lens, tracking follow shot, subtle handheld drift",
+      "cameraZh": "全身景，平视，28mm，跟拍，轻微手持晃动",
+      "beatIntent": "Rex performs run toward center",
+      "beatIntentZh": "Rex做出run（对center）",
+      "audienceRead": "Rex makes a move",
+      "audienceReadZh": "Rex采取行动",
+      "performance": {
+        "gazeTarget": "camera",
+        "reactionCause": "Rex says \"Last stage. Easy.\" (determined)",
+        "reactionCauseZh": "Rex说「Last stage. Easy.」"
+      }
+    },
+    {
+      "id": "shot_05",
+      "scene": 1,
+      "beat": "gag",
+      "role": "Gag / 笑点",
+      "backdrop": "obby_sky",
+      "grade": "pop",
+      "durationSec": 1.55,
+      "camera": {
+        "size": "fs",
+        "subject": "rex",
+        "move": "static",
+        "lens": 28,
+        "shake": 0.55,
+        "shakeAt": 0.55,
+        "side": "right",
+        "angle": "high"
+      },
+      "actors": [
+        {
+          "castId": "rex",
+          "pos": [
+            0,
+            0,
+            0.1
+          ],
+          "yaw": -0.15,
+          "pose": "one_leg_freeze",
+          "expression": "dizzy"
+        }
+      ],
+      "actionEn": "Rex performs one_leg_freeze",
+      "actionZh": "Rex做出one_leg_freeze",
+      "sfx": [
+        {
+          "cue": "slip",
+          "at": 0.05
+        }
+      ],
+      "music": {
+        "cue": "hit",
+        "energy": 0.57
+      },
+      "cameraEn": "full shot, high angle, 28mm lens, locked-off static camera, impact camera shake",
+      "cameraZh": "全身景，高角度俯拍，28mm，固定机位，冲击震屏",
+      "beatIntent": "Rex performs one_leg_freeze",
+      "beatIntentZh": "Rex做出one_leg_freeze",
+      "audienceRead": "Rex fails, hard",
+      "audienceReadZh": "Rex出糗了",
+      "performance": {
+        "gazeTarget": "camera",
+        "reactionCause": "Rex performs run toward center",
+        "reactionCauseZh": "Rex做出run（对center）"
+      }
+    },
+    {
+      "id": "shot_06",
+      "scene": 1,
+      "beat": "line",
+      "role": "Dialogue / 台词",
+      "backdrop": "obby_sky",
+      "grade": "pop",
+      "durationSec": 1.96,
+      "camera": {
+        "size": "cu",
+        "subject": "rex",
+        "side": "right",
+        "move": "zoom_punch",
+        "intensity": 0.7,
+        "handheld": 0.12
+      },
+      "actors": [
+        {
+          "castId": "rex",
+          "pos": [
+            0,
+            0,
+            0.1
+          ],
+          "yaw": -0.15,
+          "pose": "one_leg_freeze",
+          "expression": "scared",
+          "brows": "worried"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "rex",
+          "zh": "Whoa whoa whoa!",
+          "en": "Whoa whoa whoa!",
+          "emotion": "scared"
+        }
+      ],
+      "actionEn": "Rex faces the camera (scared), delivering \"Whoa whoa whoa!\"",
+      "actionZh": "Rex面向镜头，说出「Whoa whoa whoa!」",
+      "beatIntent": "Rex says \"Whoa whoa whoa!\" (scared)",
+      "audienceRead": "Rex is scared",
+      "cameraEn": "close-up, eye-level, 60mm lens, snap zoom punch-in, subtle handheld drift",
+      "cameraZh": "近景特写，平视，60mm，急推变焦（喜剧冲击），轻微手持晃动",
+      "beatIntentZh": "Rex说「Whoa whoa whoa!」",
+      "audienceReadZh": "Rex（scared）在说话",
+      "performance": {
+        "gazeTarget": "camera",
+        "reactionCause": "Rex performs one_leg_freeze",
+        "reactionCauseZh": "Rex做出one_leg_freeze"
+      },
+      "music": {
+        "energy": 0.63
+      }
+    },
+    {
+      "id": "shot_07",
+      "scene": 1,
+      "beat": "realize",
+      "role": "Realization / 意识到",
+      "backdrop": "obby_sky",
+      "grade": "pop",
+      "durationSec": 1.9,
+      "camera": {
+        "size": "ms",
+        "subject": "rex",
+        "move": "push_in",
+        "intensity": 0.7,
+        "side": "left"
+      },
+      "actors": [
+        {
+          "castId": "rex",
+          "pos": [
+            0,
+            0,
+            0.1
+          ],
+          "yaw": -0.15,
+          "pose": "one_leg_freeze",
+          "expression": "scared",
+          "expressionTo": "shocked",
+          "expressionAt": 0.45,
+          "brows": "raised"
+        }
+      ],
+      "actionEn": "Rex freezes, realizing what Rex says \"Whoa whoa whoa!\" (scared) means",
+      "actionZh": "Rex愣住，意识到「Rex说「Whoa whoa wh…」意味着什么",
+      "music": {
+        "cue": "stop",
+        "energy": 0.71
+      },
+      "cameraEn": "medium shot, eye-level, 35mm lens, slow dolly push-in",
+      "cameraZh": "中景，平视，35mm，缓慢推近",
+      "beatIntent": "Rex freezes, realizing what Rex says \"Whoa whoa whoa!\" (scared) means",
+      "beatIntentZh": "Rex愣住，意识到「Rex说「Whoa whoa wh…」意味着什么",
+      "audienceRead": "Rex just figured it out",
+      "audienceReadZh": "Rex突然明白了",
+      "performance": {
+        "gazeTarget": "camera",
+        "reactionCause": "Rex says \"Whoa whoa whoa!\" (scared)",
+        "reactionCauseZh": "Rex说「Whoa whoa whoa!」"
+      }
+    },
+    {
+      "id": "shot_08",
+      "scene": 1,
+      "beat": "action",
+      "role": "Action / 动作",
+      "backdrop": "obby_sky",
+      "grade": "pop",
+      "durationSec": 1.21,
+      "camera": {
+        "size": "mws",
+        "subject": [
+          "rex",
+          "right"
+        ],
+        "move": "static",
+        "intensity": 0.5,
+        "shake": 0,
+        "shakeAt": 0.6,
+        "handheld": 0.12
+      },
+      "actors": [
+        {
+          "castId": "rex",
+          "pos": [
+            0,
+            0,
+            0.1
+          ],
+          "yaw": -0.15,
+          "pose": "jump",
+          "expression": "shocked",
+          "brows": "worried"
+        }
+      ],
+      "interaction": {
+        "actorId": "rex",
+        "hand": "right",
+        "propId": "right",
+        "intent": "point",
+        "contact": "flush-flat",
+        "visibility": "camera-facing"
+      },
+      "actionEn": "Rex performs jump toward right",
+      "actionZh": "Rex做出jump（对right）",
+      "sfx": [
+        {
+          "cue": "boing",
+          "at": 0.05
+        }
+      ],
+      "music": {
+        "energy": 0.78
+      },
+      "cameraEn": "medium wide (cowboy) shot, eye-level, 32mm lens, locked-off static camera, subtle handheld drift",
+      "cameraZh": "中远景，平视，32mm，固定机位，轻微手持晃动",
+      "beatIntent": "Rex performs jump toward right",
+      "beatIntentZh": "Rex做出jump（对right）",
+      "audienceRead": "Rex makes a move",
+      "audienceReadZh": "Rex采取行动",
+      "performance": {
+        "gazeTarget": "camera",
+        "reactionCause": "Rex freezes, realizing what Rex says \"Whoa whoa whoa!\" (scared) means",
+        "reactionCauseZh": "Rex愣住，意识到「Rex说「Whoa whoa wh…」意味着什么"
+      }
+    },
+    {
+      "id": "shot_09",
+      "scene": 1,
+      "beat": "celebrate",
+      "role": "Celebrate / 庆祝",
+      "backdrop": "obby_sky",
+      "grade": "pop",
+      "durationSec": 1.67,
+      "camera": {
+        "size": "mws",
+        "subject": "rex",
+        "angle": "low",
+        "move": "orbit_right",
+        "intensity": 0.8,
+        "lens": 28
+      },
+      "actors": [
+        {
+          "castId": "rex",
+          "pos": [
+            0,
+            0,
+            0.1
+          ],
+          "yaw": -0.15,
+          "pose": "cheer",
+          "expression": "grin",
+          "brows": "worried"
+        }
+      ],
+      "actionEn": "Rex celebrates",
+      "actionZh": "Rex欢呼庆祝",
+      "sfx": [
+        {
+          "cue": "win",
+          "at": 0.1
+        }
+      ],
+      "music": {
+        "energy": 1
+      },
+      "cameraEn": "medium wide (cowboy) shot, low angle, 28mm lens, arc orbit right around the subject",
+      "cameraZh": "中远景，低角度仰拍，28mm，向右环绕主体",
+      "beatIntent": "Rex celebrates",
+      "beatIntentZh": "Rex欢呼庆祝",
+      "audienceRead": "Rex won",
+      "audienceReadZh": "Rex赢了",
+      "performance": {
+        "gazeTarget": "camera",
+        "reactionCause": "Rex performs jump toward right",
+        "reactionCauseZh": "Rex做出jump（对right）"
+      }
+    },
+    {
+      "id": "shot_10",
+      "scene": 1,
+      "beat": "line",
+      "role": "Dialogue / 台词",
+      "backdrop": "obby_sky",
+      "grade": "pop",
+      "durationSec": 1.96,
+      "camera": {
+        "size": "cu",
+        "subject": "rex",
+        "side": "right",
+        "move": "zoom_punch",
+        "intensity": 0.7,
+        "handheld": 0.12
+      },
+      "actors": [
+        {
+          "castId": "rex",
+          "pos": [
+            0,
+            0,
+            0.1
+          ],
+          "yaw": -0.15,
+          "pose": "idle",
+          "expression": "grin",
+          "brows": "worried"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "rex",
+          "zh": "I did it!",
+          "en": "I did it!",
+          "emotion": "excited"
+        }
+      ],
+      "actionEn": "Rex faces the camera (excited), delivering \"I did it!\"",
+      "actionZh": "Rex面向镜头，说出「I did it!」",
+      "beatIntent": "Rex says \"I did it!\" (excited)",
+      "audienceRead": "Rex is excited",
+      "cameraEn": "close-up, eye-level, 60mm lens, snap zoom punch-in, subtle handheld drift",
+      "cameraZh": "近景特写，平视，60mm，急推变焦（喜剧冲击），轻微手持晃动",
+      "beatIntentZh": "Rex说「I did it!」",
+      "audienceReadZh": "Rex（excited）在说话",
+      "performance": {
+        "gazeTarget": "camera",
+        "reactionCause": "Rex celebrates",
+        "reactionCauseZh": "Rex欢呼庆祝"
+      },
+      "music": {
+        "energy": 0.95
+      }
+    },
+    {
+      "id": "shot_11",
+      "scene": 1,
+      "beat": "button",
+      "role": "Button / 收尾梗",
+      "backdrop": "obby_sky",
+      "grade": "pop",
+      "durationSec": 2.2,
+      "camera": {
+        "size": "ms",
+        "subject": "rex",
+        "move": "static",
+        "handheld": 0.05
+      },
+      "actors": [
+        {
+          "castId": "rex",
+          "pos": [
+            0,
+            0,
+            0.1
+          ],
+          "yaw": -0.15,
+          "pose": "idle",
+          "expression": "cool",
+          "brows": "worried"
+        }
+      ],
+      "actionEn": "Rex lands the final beat",
+      "actionZh": "Rex抛出最后的梗",
+      "music": {
+        "energy": 0.3,
+        "cue": "stop"
+      },
+      "sfx": [
+        {
+          "cue": "pop",
+          "at": 0.15
+        }
+      ],
+      "cameraEn": "medium shot, eye-level, 35mm lens, locked-off static camera, subtle handheld drift",
+      "cameraZh": "中景，平视，35mm，固定机位，轻微手持晃动",
+      "beatIntent": "Rex lands the final beat",
+      "beatIntentZh": "Rex抛出最后的梗",
+      "audienceRead": "The final punchline lands",
+      "audienceReadZh": "最后的笑点落地",
+      "performance": {
+        "gazeTarget": "camera",
+        "reactionCause": "Rex says \"I did it!\" (excited)",
+        "reactionCauseZh": "Rex说「I did it!」"
+      }
+    }
+  ]
+}

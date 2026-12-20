@@ -1,0 +1,20 @@
+TITLE: 最后一跳 / The Last Jump
+TONE: comedy  TARGET: 20  HOOK: cold_open  QUALITY: draft
+HOOKTEXT: One jump left. Can he make it?
+MUSIC: upbeat
+STYLE: clear  PLATFORM: youtube
+LOGLINE: An obby runner faces the final gap
+HASHTAGS: roblox, obby, shorts
+CAST: rex=obby:Rex:determined
+
+## SCENE obby_sky | Stage 49 | rex:left
+[establish]
+rex: Last stage. Easy. / Last stage. Easy. (determined)
+[action rex run -> center]
+[gag rex one_leg_freeze sfx=slip]
+rex: Whoa whoa whoa! / Whoa whoa whoa! (scared)
+[realize rex shocked]
+[action rex jump -> right sfx=boing]
+[celebrate rex sfx=levelup]
+rex: I did it! / I did it! (excited)
+[button rex cool]
