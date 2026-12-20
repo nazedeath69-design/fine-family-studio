@@ -340,7 +340,7 @@ Verdicts are in `correction_directory/` (same structure as the review). Clip tim
 
 ## Round 18: listeners nod, the hat reads
 - Listeners nod along when the speaker gestures (two of three, staggered).
-- Fine's knocked-off hat lands with a splash and a lit brim, so it reads on the dark rainy street.
+- Fine's knocked-off hat lands with a splash and a lit brim (seen in a wide test render). In sc14's real camera it lands off the left edge and the Krell face insert covers the ground, so it barely shows: next-round fix.
 - Kept the R17 side-view gesture turn (a 3/4-view version was tested and read worse).
 - Final build: all 23 scenes re-rendered (only the two known motion flags: sc15 Fine's dash, sc17 melee flash). 56 cuts, length 15:00.0.
 - QA: assemble OK (picture 900.000 s, mix 900.072 s), strobe 0 failing windows, continuity 0 flags over 22 cuts, -15.1 LUFS / LRA 5.7 / peak -2.9 dBFS, identity audit 0 issues.
