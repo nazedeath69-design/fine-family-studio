@@ -8,8 +8,14 @@
 Re-render with `node skills/fine-family-studio/tools/channel_avatar.js smug out.png 2.0`.
 
 ## Description
-Pixel-animated adventures of the Fine family.
+Welcome to The Fine Family: a pixel-animated series about one ordinary family in a quiet clock-tower town, and the extraordinary trouble that finds them.
 
-Inspector Fine has one strange power: one turn of his pocket watch, enough to undo a single second. With Mina, Pip, Gramps Otto and their friends Dot and Brick, he faces Krell, a visitor from another sky who wants their town.
+Inspector Fine has hidden one secret all his life: a brass pocket watch. One turn, and he adapts to any attack, but only after that attack has hurt him first. He carries that secret alone, to keep his family safe.
 
-Long-form animated episodes, hand-built in 16-bit pixel art. Start with "One Turn, Part 1", and subscribe so you don't miss Part 2.
+Then Sovereign Krell arrives: a brass-armored king from a dying world, with an army of walking machines and a gauntlet of fire, frost, gravity and lightning. He says he has come to save the town. By ruling it.
+
+Fine can't win this alone. His son Pip wants to be his partner. Mina wants the truth. Gramps Otto knows more about the watch than he will say. And their friends Dot, who always has a plan, and big-hearted Brick, who apologizes to everything he breaks, won't stand aside.
+
+Long-form episodes in 16-bit pixel art: real fights, real stakes, and a family that learns to stand together. Start with "One Turn".
+
+Subscribe and join the family.
