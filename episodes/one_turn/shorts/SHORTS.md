@@ -9,7 +9,7 @@ Made with `../make_shorts.py` from `part1_full.mp4`. Each one is 1080×1920 at 3
 
 Full episode: https://www.youtube.com/watch?v=JwJgJ2JVVDM. It is **unlisted** right now, so viewers who visit the channel from a Short will not find it until it is switched to Public.
 
-In Studio, after upload: set each Short's **Related video** to the full episode, and choose the made-for-kids setting.
+In Studio, after upload: set each Short's **Related video** to the full episode, and choose the made-for-kids setting. Links in a Shorts description cannot be clicked, so the Related video is the only clickable link to the episode (YouTube Help: [Add a related video to your Shorts](https://support.google.com/youtube/answer/14075157), [Sharing links](https://support.google.com/youtube/answer/13748639)).
 
 ## Short 1
 
