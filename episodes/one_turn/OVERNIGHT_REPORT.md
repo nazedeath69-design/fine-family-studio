@@ -285,4 +285,4 @@ From a frame-every-20-seconds audit of the whole episode:
   about 8 long conversation gaps worth tightening. Nothing was cut yet; that is the next round once approved.
 - **Checks:** sc17 motion check: the Keeper 2 jump is gone. One "jitter" flag remains on Gramps inside his trade, during the
   cut to Brick's uppercut close-up (checked on the frames: it is the cane swing and block rocking). Assemble OK (picture = mix,
-  912.5 s, **15:12.5**); 391 sound cues; flash safety 0 failing windows (17 flashes); -15.1 LUFS, LRA 5.7 LU; identity audit 0 issues.
+  912.5 s, **15:12.5**); 391 sound cues; flash safety 0 failing windows (17 flashes); -15.1 LUFS, LRA 5.7 LU; identity audit 0 issues; continuity 0 flags over 22 cuts.
