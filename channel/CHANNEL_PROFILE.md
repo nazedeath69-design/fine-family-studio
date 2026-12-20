@@ -1,7 +1,7 @@
 # Channel profile (YouTube Studio > Customization > Profile)
 
 ## Name
-**The Fine Family** (alternative: **Fine Print**)
+**The Fine Family** (chosen by the director)
 
 ## Profile picture
 `profile_picture_800.png` (800 x 800 PNG). Inspector Fine from the show's own pixel engine, framed by the gold watch dial.
