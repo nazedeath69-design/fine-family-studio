@@ -1,0 +1,42 @@
+[
+ {
+  "who": "milo",
+  "emo": "determined",
+  "text": "Okay. Nobody touches the last slice."
+ },
+ {
+  "who": "zoe",
+  "emo": "cold",
+  "text": "Obviously."
+ },
+ {
+  "who": "rob",
+  "emo": "quiet",
+  "text": "... Nope."
+ },
+ {
+  "who": "zoe",
+  "emo": "scared",
+  "text": "Whoa!"
+ },
+ {
+  "who": "milo",
+  "emo": "scared",
+  "text": "Zoe?!"
+ },
+ {
+  "who": "zoe",
+  "emo": "angry",
+  "text": "What are you doing here?!"
+ },
+ {
+  "who": "milo",
+  "emo": "quiet",
+  "text": "... Getting water."
+ },
+ {
+  "who": "dana",
+  "emo": "cold",
+  "text": "... Was that a rule?"
+ }
+]

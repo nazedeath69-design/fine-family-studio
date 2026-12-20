@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Muddles bean engine</title>
+<style>
+@font-face{font-family:Luckiest;src:url(fonts/luckiest.woff2)}
+@font-face{font-family:Baloo;font-weight:800;src:url(fonts/baloo800.woff2)}
+html,body{margin:0;background:#222}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// The Muddles: bold bean characters, flat bright colours, thick outlines. 1080x1920 (9:16).
+// window.TL = timeline (see channel2/README.md); render(t) draws one frame deterministically.
+const C = document.getElementById('c'), X = C.getContext('2d');
+const INK = '#1d1626', LW = 12, FLOOR = 1400;
+const CH = {
+  dana: {col:'#ff7b5c', W:300, H:450, hair:'bun',  hairCol:'#5a2e1b'},
+  rob:  {col:'#4f8dff', W:350, H:540, hair:'bald', hairCol:'#3b2a20', stache:1, glasses:1},
+  zoe:  {col:'#a66cff', W:270, H:420, hair:'pony', hairCol:'#2b1d3a'},
+  milo: {col:'#3fcf6e', W:240, H:340, hair:'tuft', hairCol:'#7a4a22', freckles:1},
+};
+const lerp = (a, b, k) => a + (b - a) * k, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+function shade(hex, f) {   // f<0 darker, f>0 lighter
+  const n = parseInt(hex.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255]
+    .map(v => Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f));
+  return `rgb(${c})`;
+}
+function path(f) { X.beginPath(); f(); }
+function fillStroke(fill, lw = LW) { if (fill) { X.fillStyle = fill; X.fill(); } X.lineWidth = lw; X.strokeStyle = INK; X.lineJoin = X.lineCap = 'round'; X.stroke(); }
+function rrect(x, y, w, h, r) { X.roundRect(x, y, w, h, r); }
+function oval(x, y, rx, ry, rot = 0) { X.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot, 0, Math.PI * 2); }
+
+// ---------- set ----------
+function kitchen(S) {
+  X.fillStyle = '#ffe7a3'; X.fillRect(-600, -200, 2400, FLOOR + 200);                 // wall
+  X.fillStyle = '#ffd97a'; for (let x = -600; x < 1800; x += 120) X.fillRect(x, -200, 60, FLOOR + 200); // stripes
+  X.fillStyle = '#f3b26b'; X.fillRect(-600, FLOOR, 2400, 900);                          // floor
+  X.fillStyle = '#e59d55'; for (let x = -600; x < 1800; x += 160) X.fillRect(x, FLOOR, 8, 900);
+  path(() => { X.moveTo(-600, FLOOR); X.lineTo(1800, FLOOR); }); fillStroke(null);
+  // window with sky
+  path(() => rrect(-40, 330, 300, 330, 26)); fillStroke(S.night ? '#1b2350' : '#8fd3ff');
+  if (S.night) { path(() => oval(170, 420, 38, 38)); fillStroke('#fff6c8', 8); }
+  else { path(() => { oval(60, 560, 60, 28); oval(120, 545, 55, 32); }); X.fillStyle = '#fff'; X.fill(); }
+  path(() => { X.moveTo(110, 330); X.lineTo(110, 660); X.moveTo(-40, 495); X.lineTo(260, 495); }); fillStroke(null, 10);
+  // upper cabinets
+  for (const cx of [330, 520, 710]) { path(() => rrect(cx, 250, 170, 230, 18)); fillStroke('#ff9fb1'); path(() => oval(cx + 140, 420, 9, 9)); fillStroke(INK, 4); }
+  // clock
+  path(() => oval(985, 360, 66, 66)); fillStroke('#fff');
+  const [hh, mm] = S.clock || [10, 10];
+  for (const [a, l] of [[(hh % 12 + mm / 60) / 12, 34], [mm / 60, 52]])
+    { path(() => { X.moveTo(985, 360); X.lineTo(985 + Math.sin(a * 6.283) * l, 360 - Math.cos(a * 6.283) * l); }); fillStroke(null, 8); }
+  // fridge (right of window, behind the action)
+  path(() => rrect(-330, 640, 280, 760, 30)); fillStroke('#bff0e0');
+  path(() => { X.moveTo(-330, 900); X.lineTo(-50, 900); }); fillStroke(null, 10);
+  path(() => rrect(-95, 700, 18, 140, 9)); fillStroke('#fff', 6); path(() => rrect(-95, 960, 18, 200, 9)); fillStroke('#fff', 6);
+  // stool (right)
+  path(() => { X.moveTo(950, FLOOR); X.lineTo(970, 1140); X.moveTo(1070, FLOOR); X.lineTo(1050, 1140); }); fillStroke(null, 16);
+  path(() => rrect(925, 1110, 170, 44, 18)); fillStroke('#c46a3a');
+}
+function island() {   // kitchen island in front of the wall, box sits on top (top = 1110)
+  path(() => rrect(370, 1110, 340, 290, 22)); fillStroke('#7fb7ff');
+  path(() => rrect(350, 1085, 380, 50, 20)); fillStroke('#fffdf5');
+  path(() => rrect(420, 1180, 240, 150, 14)); fillStroke(shade('#7fb7ff', -.12), 8);
+}
+function pizzaBox(state) {   // open box on the island; state: full | empty
+  const bx = 455, by = 1050;
+  path(() => { X.moveTo(bx, by + 40); X.lineTo(bx + 10, by - 110); X.lineTo(bx + 160, by - 110); X.lineTo(bx + 170, by + 40); X.closePath(); }); fillStroke('#e8c48a', 9); // lid
+  path(() => oval(bx + 85, by - 40, 34, 22)); fillStroke('#ff5a4f', 6);
+  path(() => rrect(bx - 10, by + 20, 190, 34, 8)); fillStroke('#f1d29c', 9);   // base
+  if (state === 'full') {   // one slice: a wedge pointing left
+    path(() => { X.moveTo(bx + 30, by + 28); X.lineTo(bx + 150, by + 6); X.quadraticCurveTo(bx + 162, by + 28, bx + 150, by + 50); X.closePath(); }); fillStroke('#ffcf3f', 8);
+    for (const [px, py] of [[bx + 105, by + 24], [bx + 130, by + 36], [bx + 82, by + 33]]) { path(() => oval(px, py, 8, 7)); fillStroke('#e8453c', 4); }
+  } else { X.fillStyle = 'rgba(180,120,60,.55)'; for (const [px, py] of [[bx + 60, by + 34], [bx + 120, by + 30]]) { path(() => oval(px, py, 12, 5)); X.fill(); } }
+}
+function crust(x, y) { path(() => { X.moveTo(x - 30, y + 8); X.quadraticCurveTo(x, y - 14, x + 30, y + 8); X.quadraticCurveTo(x, y + 2, x - 30, y + 8); }); fillStroke('#e2a85a', 7); }
+
+// ---------- bean character ----------
+// p: {x, y, dir, act, emo, look:[lx,ly], arms, sit, t, phase, mouth, chew, eyesOnly}
+function bean(id, p) {
+  const c = CH[id], W = c.W, H = c.H, t = p.t, d = p.dir || 1;
+  let bob = 0, sx = 1, sy = 1 + Math.sin(t * 2.4 + c.W) * .012, lean = 0, liftL = 0, liftR = 0;
+  if (p.act === 'walk' || p.act === 'back') { const ph = p.phase * 2 * Math.PI; bob = Math.abs(Math.sin(ph)) * 16; liftL = Math.max(0, Math.sin(ph)) * 18; liftR = Math.max(0, -Math.sin(ph)) * 18; lean = .04 * d * (p.act === 'back' ? -1 : 1); }
+  if (p.act === 'tiptoe') { const ph = p.phase * 2 * Math.PI; bob = 22 + Math.abs(Math.sin(ph)) * 26; liftL = Math.max(0, Math.sin(ph)) * 30; liftR = Math.max(0, -Math.sin(ph)) * 30; lean = .08 * d; }
+  if (p.jump) { const k = Math.sin(clamp(p.jump, 0, 1) * Math.PI); bob += k * 90; sy += k * .12; sx -= k * .08; }
+  if (p.emo === 'shock' && !p.jump) { sy += .04; sx -= .03; }
+  const footY = (p.y || FLOOR) - (p.sit ? 0 : 0), baseY = footY - bob - 22;
+  X.save(); X.translate(p.x, 0);
+  if (!p.eyesOnly) {
+    X.fillStyle = 'rgba(40,20,30,.18)'; path(() => oval(0, footY + 4, W * .42 * (1 - bob / 300), 16)); X.fill();   // shadow
+    for (const [fx, lift] of [[-W * .2, liftL], [W * .2, liftR]]) { path(() => oval(fx + d * 10, footY - 12 - lift - (p.sit ? -10 : 0), W * .15, 20)); fillStroke(shade(c.col, -.35), 9); }
+  }
+  X.translate(0, baseY); X.rotate(lean); X.scale(sx, sy);
+  const top = -H, eyeY = top + H * .3, fx = d * W * .07;   // face shifts toward the facing side
+  if (!p.eyesOnly) {
+    if (c.hair === 'pony') { path(() => { X.moveTo(-d * W * .38, top + H * .12); X.quadraticCurveTo(-d * W * .85, top + H * .25, -d * W * .62, top + H * .55); X.quadraticCurveTo(-d * W * .5, top + H * .3, -d * W * .3, top + H * .2); }); fillStroke(c.hairCol, 10); }
+    arms(c, p, top, H, W, d, 'back');
+    path(() => { X.moveTo(-W / 2, -H * .25); X.bezierCurveTo(-W / 2, top - H * .02, W / 2, top - H * .02, W / 2, -H * .25); X.bezierCurveTo(W / 2 + 6, -H * .02, W * .36, 0, 0, 0); X.bezierCurveTo(-W * .36, 0, -W / 2 - 6, -H * .02, -W / 2, -H * .25); X.closePath(); });
+    X.fillStyle = c.col; X.fill();
+    X.save(); X.clip(); X.fillStyle = shade(c.col, -.13); path(() => oval(W * .28, -H * .15, W * .45, H * .45)); X.fill();
+    X.fillStyle = shade(c.col, .22); path(() => oval(-W * .22, top + H * .16, W * .1, H * .05, -.5)); X.fill(); X.restore();
+    path(() => { X.moveTo(-W / 2, -H * .25); X.bezierCurveTo(-W / 2, top - H * .02, W / 2, top - H * .02, W / 2, -H * .25); X.bezierCurveTo(W / 2 + 6, -H * .02, W * .36, 0, 0, 0); X.bezierCurveTo(-W * .36, 0, -W / 2 - 6, -H * .02, -W / 2, -H * .25); X.closePath(); });
+    fillStroke(null);
+    hair(c, top, H, W, d);
+    if (c.freckles) for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { X.fillStyle = shade(c.col, -.4); path(() => oval(fx + s * W * .24 + i * 9 - 9, eyeY + H * .13 + (i % 2) * 7, 3.5, 3.5)); X.fill(); }
+    if (id !== 'rob') { X.fillStyle = 'rgba(255,110,140,.45)'; for (const s of [-1, 1]) { path(() => oval(fx + s * W * .3, eyeY + H * .16, W * .07, H * .025)); X.fill(); } }
+  }
+  eyes(c, p, eyeY, W, H, fx);
+  if (!p.eyesOnly) {
+    brows(c, p, eyeY, W, H, fx);
+    if (c.glasses) for (const s of [-1, 1]) { path(() => oval(fx + s * W * .17, eyeY, W * .15, W * .15)); fillStroke(null, 8); }
+    if (c.glasses) { path(() => { X.moveTo(fx - W * .03, eyeY - 4); X.lineTo(fx + W * .03, eyeY - 4); }); fillStroke(null, 7); }
+    mouth(c, p, eyeY + H * .2, W, fx);
+    if (c.stache) { path(() => { X.moveTo(fx - W * .17, eyeY + H * .17); X.quadraticCurveTo(fx, eyeY + H * .08, fx + W * .17, eyeY + H * .17); X.quadraticCurveTo(fx, eyeY + H * .13, fx - W * .17, eyeY + H * .17); }); fillStroke(c.hairCol, 7); }
+    arms(c, p, top, H, W, d, 'front');
+  }
+  X.restore();
+}
+function hair(c, top, H, W, d) {
+  if (c.hair === 'bun') { path(() => oval(0, top - 10, W * .17, W * .15)); fillStroke(c.hairCol); path(() => rrect(-W * .13, top + 2, W * .26, 16, 8)); fillStroke('#ffcf3f', 7); }
+  if (c.hair === 'bald') for (const k of [-1, 0, 1]) { path(() => { X.moveTo(k * 16, top + 6); X.quadraticCurveTo(k * 16 + 18, top - 40, k * 16 + 34, top - 22); }); fillStroke(null, 7); }
+  if (c.hair === 'tuft') { path(() => { X.moveTo(-26, top + 10); X.quadraticCurveTo(-10, top - 60, 10, top - 50); X.quadraticCurveTo(4, top - 20, 30, top - 44); X.quadraticCurveTo(30, top - 6, 22, top + 10); }); fillStroke(c.hairCol, 9); }
+  if (c.hair === 'pony') { path(() => { X.moveTo(-W * .4, top + H * .2); X.bezierCurveTo(-W * .45, top - H * .06, W * .45, top - H * .06, W * .4, top + H * .2); X.quadraticCurveTo(d * W * .1, top + H * .08, -W * .4, top + H * .2); }); fillStroke(c.hairCol, 10); }
+}
+function eyes(c, p, y, W, H, fx) {
+  const e = p.emo, rx = W * .12, ry = W * (e === 'shock' ? .18 : .15), [lx, ly] = p.look || [0, 0];
+  const blink = p.blink || e === 'happy';
+  for (const s of [-1, 1]) {
+    const ex = fx + s * W * .17;
+    if (blink) { path(() => { X.moveTo(ex - rx, y + 4); X.quadraticCurveTo(ex, y - (e === 'happy' ? 24 : 0), ex + rx, y + 4); }); fillStroke(null, 9); continue; }
+    path(() => oval(ex, y, rx, ry)); fillStroke(p.eyesOnly ? '#fffbe0' : '#fff', p.eyesOnly ? 0.01 : 8);
+    const pr = e === 'shock' ? W * .035 : W * .055;
+    path(() => oval(ex + lx * rx * .5, y + ly * ry * .5, pr, pr)); X.fillStyle = INK; X.fill();
+    if (!p.eyesOnly) { X.fillStyle = '#fff'; path(() => oval(ex + lx * rx * .5 - pr * .35, y + ly * ry * .5 - pr * .35, pr * .3, pr * .3)); X.fill(); }
+    if ((e === 'sly' || e === 'deadpan' || e === 'chew') && !p.eyesOnly) {   // heavy lid
+      X.save(); path(() => oval(ex, y, rx, ry)); X.clip(); X.fillStyle = c.col; X.fillRect(ex - rx - 2, y - ry - 2, rx * 2 + 4, ry * (e === 'sly' ? .95 : 1.1)); X.restore();
+      path(() => { X.moveTo(ex - rx, y - ry * (e === 'sly' ? .05 : -.1)); X.lineTo(ex + rx, y - ry * (e === 'sly' ? .05 : -.1)); }); fillStroke(null, 8);
+    }
+  }
+}
+function brows(c, p, y, W, H, fx) {
+  const e = p.emo, by = y - W * .22 - (e === 'shock' ? 22 : 0);
+  const tilt = {angry: .35, sly: -.18, scared: -.3, sad: -.3, smug: .15}[e] || 0;
+  for (const s of [-1, 1]) {   // tilt>0: inner ends down (angry), tilt<0: inner ends up (worried)
+    const bx = fx + s * W * .17, inner = bx - s * W * .09, outer = bx + s * W * .09;
+    path(() => { X.moveTo(outer, by - tilt * 20); X.lineTo(inner, by + tilt * 20); }); fillStroke(null, 11);
+  }
+}
+function mouth(c, p, y, W, fx) {
+  const e = p.emo; let o = p.mouth || 0;
+  if (e === 'chew') o = .25 + .25 * Math.sin(p.t * 16);
+  if (o > .08) {   // open, driven by the voice
+    const w = W * (.12 + o * .08), h = 8 + o * 42;
+    path(() => oval(fx, y + h * .3, w, h)); fillStroke('#5b1f2f', 8);
+    X.save(); path(() => oval(fx, y + h * .3, w, h)); X.clip(); X.fillStyle = '#ff6f8e'; path(() => oval(fx, y + h * 1.05, w * .8, h * .55)); X.fill(); X.restore();
+    return;
+  }
+  if (e === 'shock' || e === 'scared') { path(() => oval(fx, y + 6, W * .06, W * .08)); fillStroke('#5b1f2f', 8); return; }
+  const curve = {happy: 30, smug: 16, sly: 10, sad: -18, scared: -10, deadpan: 0, chew: 0, neutral: 8, angry: -12}[e] ?? 8;
+  const ox = e === 'smug' || e === 'sly' ? W * .05 : 0;
+  path(() => { X.moveTo(fx - W * .1 + ox, y); X.quadraticCurveTo(fx + ox, y + curve, fx + W * .1 + ox, y - (e === 'smug' || e === 'sly' ? 8 : 0)); }); fillStroke(null, 9);
+}
+function arms(c, p, top, H, W, d, layer) {
+  const pose = p.arms || 'down', sy = -H * .4, t = p.t;
+  const sway = (p.act === 'walk' || p.act === 'back') ? Math.sin(p.phase * 2 * Math.PI) * .5 : Math.sin(t * 2) * .05;
+  const ang = { down: [.25 + sway, .25 - sway], up: [2.5, 2.5], sneak: [1.7, 1.2], shrug: [1.3, 1.3], hold: [.25, 1.25], point: [.2, 1.6], fists: [.6, .6] }[pose];
+  for (const s of [-1, 1]) {
+    const front = (s === d) ? layer === 'front' : layer === 'back';
+    if (!front) continue;
+    const a = ang[s === d ? 1 : 0], L = W * .42;
+    const sx = s * W * .46, ex = sx + s * Math.sin(a) * L, ey = sy + Math.cos(a) * L;
+    path(() => { X.moveTo(sx, sy); X.lineTo(ex, ey); }); X.lineWidth = 38; X.strokeStyle = INK; X.lineCap = 'round'; X.stroke();
+    path(() => { X.moveTo(sx, sy); X.lineTo(ex, ey); }); X.lineWidth = 38 - 2 * 10; X.strokeStyle = shade(c.col, -.08); X.stroke();
+    if (pose === 'hold' && s === d) crust(ex + s * 10, ey - 6);
+  }
+}
+
+// ---------- captions ----------
+function caption(text, hot, k) {   // pop-in, white with black outline, highlighted words yellow
+  const words = text.split(' '); X.save(); X.textAlign = 'left'; X.textBaseline = 'middle';
+  const sz = 86, s = 1 + .18 * Math.max(0, 1 - k * 6); X.font = `${sz}px Luckiest`;
+  const lines = [[]]; let wsum = 0;
+  for (const w of words) { const ww = X.measureText(w + ' ').width; if (wsum + ww > 900 && lines.at(-1).length) { lines.push([]); wsum = 0; } lines.at(-1).push(w); wsum += ww; }
+  X.translate(540, 560); X.scale(s, s);
+  lines.forEach((ln, i) => {
+    const str = ln.join(' '), y = (i - (lines.length - 1) / 2) * sz * 1.08; let x = -X.measureText(str).width / 2;
+    for (const w of ln) {
+      const isHot = hot.includes(w.replace(/[^\w']/g, '').toLowerCase());
+      X.lineWidth = 18; X.strokeStyle = INK; X.lineJoin = 'round'; X.strokeText(w, x, y);
+      X.fillStyle = isHot ? '#ffd23f' : '#fff'; X.fillText(w, x, y); x += X.measureText(w + ' ').width;
+    }
+  });
+  X.restore();
+}
+
+// ---------- timeline ----------
+function stateAt(keys, t) {   // keys sorted by t; position eased between keys, other fields held from the last key
+  let i = 0; while (i < keys.length - 1 && keys[i + 1].t <= t) i++;
+  const a = keys[i], b = keys[i + 1], s = Object.assign({}, a);
+  if (b && b.x !== undefined && a.x !== b.x && t >= a.t) { const k = clamp((t - a.t) / (b.t - a.t), 0, 1); s.x = lerp(a.x, b.x, a.lin ? k : ease(k)); s.moving = k < 1; }
+  return s;
+}
+function render(t) {
+  const TL = window.TL, sh = TL.shots.find(s => t >= s.t0 && t < s.t1) || TL.shots.at(-1);
+  const k = clamp((t - sh.t0) / (sh.t1 - sh.t0), 0, 1), cam = sh.cam;
+  const z = lerp(cam[2], (cam[5] ?? cam[2]), ease(k)), cx = lerp(cam[0], cam[3] ?? cam[0], ease(k)), cy = lerp(cam[1], cam[4] ?? cam[1], ease(k));
+  const dark = sh.night && !(sh.lightOn !== undefined && t >= sh.lightOn);
+  X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#000'; X.fillRect(0, 0, 1080, 1920);
+  X.setTransform(z, 0, 0, z, 540 - cx * z, 960 - cy * z);
+  kitchen({night: sh.night, clock: sh.clock});
+  const acts = [];
+  for (const [id, A] of Object.entries(TL.actors)) {
+    const s = stateAt(A.keys, t); if (s.hide || t < A.keys[0].t) continue;
+    const ln = TL.lines.find(l => l.who === id && t >= l.t0 && t < l.t1);
+    const mouthO = ln ? (ln.env[Math.floor((t - ln.t0) * TL.fps)] || 0) : 0;
+    const blink = ((t + A.keys[0].x * .01) % 3.7) < .12;
+    const step = s.moving ? (s.act === 'tiptoe' ? 1.4 : 2.2) : 0;
+    const jump = s.jumpAt !== undefined ? (t - s.jumpAt) / .45 : undefined;
+    acts.push([s.z || 0, id, {x: s.x, y: s.y, dir: s.dir, act: s.moving ? (s.act || 'walk') : (s.act === 'tiptoe' ? 'tiptoe' : 'idle'), phase: t * step, emo: s.emo || 'neutral', look: s.look, arms: s.arms, sit: s.sit, t, mouth: mouthO, blink, jump: jump >= 0 && jump <= 1 ? jump : undefined}]);
+  }
+  acts.sort((a, b) => a[0] - b[0]);
+  const hid = id => dark && TL.actors[id].glow;   // hidden in the dark: only the eyes show
+  for (const [, id, p] of acts) if (p.sit && !hid(id)) bean(id, p);
+  island(); pizzaBox(stateAt(TL.props.slice, t).state);
+  for (const [, id, p] of acts) if (!p.sit && !hid(id)) bean(id, p);
+  if (dark) {   // night: a deep blue wash with a moonlight pool from the window; eyes still glow
+    X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = 'rgba(12,16,48,.6)'; X.fillRect(0, 0, 1080, 1920);
+    X.setTransform(z, 0, 0, z, 540 - cx * z, 960 - cy * z);
+    const g = X.createRadialGradient(470, 1180, 40, 470, 1180, 520); g.addColorStop(0, 'rgba(150,170,255,.45)'); g.addColorStop(1, 'rgba(150,170,255,0)');
+    X.fillStyle = g; X.fillRect(-400, 400, 1800, 1400);
+    for (const [, id, p] of acts) if (!p.blink) bean(id, Object.assign({}, p, {eyesOnly: 1}));   // everyone's eyes glow in the dark
+  }
+  if (sh.flash !== undefined && t >= sh.flash && t < sh.flash + .12) { X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = 'rgba(255,255,240,.5)'; X.fillRect(0, 0, 1080, 1920); }
+  X.setTransform(1, 0, 0, 1, 0, 0);
+  for (const c of TL.captions) if (t >= c.t0 && t < c.t1) caption(c.text, c.hot || [], t - c.t0);
+  if (sh.card && t - sh.t0 < 1.4) { X.save(); X.font = '120px Luckiest'; X.textAlign = 'center'; X.lineWidth = 22; X.strokeStyle = INK; X.lineJoin = 'round'; const s2 = 1 + .2 * Math.max(0, 1 - (t - sh.t0) * 5); X.translate(540, 360); X.scale(s2, s2); X.strokeText(sh.card, 0, 0); X.fillStyle = '#9fd0ff'; X.fillText(sh.card, 0, 0); X.restore(); }
+}
+window.render = render;
+</script></body></html>

@@ -1,0 +1,208 @@
+{
+ "length": 28.111,
+ "lufs": -14,
+ "cues": [
+  {
+   "t": 0,
+   "layer": "AMB",
+   "snd": "music/amb_kitchen.mp3",
+   "g": -24,
+   "desc": "amb_kitchen.mp3",
+   "d": 9.434000000000001,
+   "fo": 0.3
+  },
+  {
+   "t": 0,
+   "layer": "MUS",
+   "snd": "/home/user/fine-family-studio/channel2/the_last_slice/music/day_theme.wav",
+   "g": -19,
+   "desc": "day_theme.wav",
+   "d": 6.239000000000001,
+   "fo": 0.05
+  },
+  {
+   "t": 0.15,
+   "layer": "DLG",
+   "snd": "/tmp/claude-0/s/391580751063/scratchpad/vo_cache/milo_a6952ae606c7f6ba.wav",
+   "desc": "milo: Okay. Nobody touches the last slice."
+  },
+  {
+   "t": 3.779,
+   "layer": "DLG",
+   "snd": "/tmp/claude-0/s/391580751063/scratchpad/vo_cache/zoe_4e2904bae3b1ad1d.wav",
+   "desc": "zoe: Obviously."
+  },
+  {
+   "t": 4.989,
+   "layer": "SFX",
+   "snd": "sfx/p1/steps_stone.mp3",
+   "g": -26,
+   "desc": "Dad walks in",
+   "d": 1.2,
+   "fo": 0.2
+  },
+  {
+   "t": 6.189,
+   "layer": "SFX",
+   "snd": "sfx/p1/meme_scratch.mp3",
+   "g": -12,
+   "desc": "record scratch: Dad sees the standoff"
+  },
+  {
+   "t": 7.089,
+   "layer": "DLG",
+   "snd": "/tmp/claude-0/s/391580751063/scratchpad/vo_cache/rob_0feecb6dd36a9e18.wav",
+   "desc": "rob: ... Nope."
+  },
+  {
+   "t": 8.084,
+   "layer": "SFX",
+   "snd": "sfx/p1/steps_stone.mp3",
+   "g": -27,
+   "desc": "Dad backs out",
+   "d": 1.3,
+   "fo": 0.3,
+   "rate": 0.9
+  },
+  {
+   "t": 9.434,
+   "layer": "AMB",
+   "snd": "sfx/p1/clock_tick.mp3",
+   "g": -21,
+   "desc": "clock_tick.mp3",
+   "d": 18.377000000000002,
+   "loop": 1
+  },
+  {
+   "t": 9.434,
+   "layer": "MUS",
+   "snd": "/home/user/fine-family-studio/channel2/the_last_slice/music/sneak_theme.wav",
+   "g": -17,
+   "desc": "sneak_theme.wav",
+   "d": 4.15,
+   "fo": 0.05
+  },
+  {
+   "t": 9.634,
+   "layer": "SFX",
+   "snd": "sfx/p1/cloth.mp3",
+   "g": -27,
+   "desc": "tiptoe rustle",
+   "d": 3.2,
+   "fo": 0.4
+  },
+  {
+   "t": 13.584,
+   "layer": "DLG",
+   "snd": "/tmp/claude-0/s/391580751063/scratchpad/vo_cache/zoe_9bac3184ebbc7edc.wav",
+   "desc": "zoe: Whoa!"
+  },
+  {
+   "t": 14.569,
+   "layer": "DLG",
+   "snd": "/home/user/fine-family-studio/channel2/the_last_slice/voice/milo_zoe.wav",
+   "desc": "milo: Zoe?!"
+  },
+  {
+   "t": 15.591,
+   "layer": "DLG",
+   "snd": "/tmp/claude-0/s/391580751063/scratchpad/vo_cache/zoe_69631ed63445535e.wav",
+   "desc": "zoe: What are you doing here?!"
+  },
+  {
+   "t": 17.635,
+   "layer": "DLG",
+   "snd": "/tmp/claude-0/s/391580751063/scratchpad/vo_cache/milo_120c1e36580be5de.wav",
+   "desc": "milo: ... Getting water."
+  },
+  {
+   "t": 19.929,
+   "layer": "SFX",
+   "snd": "sfx/vo_gasp.wav",
+   "g": -10,
+   "desc": "vo_gasp.wav"
+  },
+  {
+   "t": 19.989,
+   "layer": "SFX",
+   "snd": "sfx/vo_gasp.wav",
+   "g": -11,
+   "desc": "vo_gasp.wav",
+   "rate": 1.15
+  },
+  {
+   "t": 20.379,
+   "layer": "SFX",
+   "snd": "sfx/p1/meme_trombone.mp3",
+   "g": -13,
+   "desc": "sad trombone: the box is empty"
+  },
+  {
+   "t": 21.629,
+   "layer": "SFX",
+   "snd": "sfx/p1/bread_break.mp3",
+   "g": -11,
+   "desc": "crunch in the dark",
+   "d": 0.35,
+   "fo": 0.08
+  },
+  {
+   "t": 22.049,
+   "layer": "SFX",
+   "snd": "sfx/p1/bread_break.mp3",
+   "g": -11,
+   "desc": "crunch in the dark",
+   "d": 0.35,
+   "fo": 0.08
+  },
+  {
+   "t": 22.469,
+   "layer": "SFX",
+   "snd": "sfx/p1/bread_break.mp3",
+   "g": -11,
+   "desc": "crunch in the dark",
+   "d": 0.35,
+   "fo": 0.08
+  },
+  {
+   "t": 22.889,
+   "layer": "SFX",
+   "snd": "sfx/p1/bread_break.mp3",
+   "g": -11,
+   "desc": "crunch in the dark",
+   "d": 0.35,
+   "fo": 0.08
+  },
+  {
+   "t": 23.609,
+   "layer": "SFX",
+   "snd": "sfx/w_click.wav",
+   "g": -8,
+   "desc": "light switch"
+  },
+  {
+   "t": 24.679,
+   "layer": "DLG",
+   "snd": "/tmp/claude-0/s/391580751063/scratchpad/vo_cache/dana_8a1087b8920275a6.wav",
+   "desc": "dana: ... Was that a rule?"
+  },
+  {
+   "t": 26.611,
+   "layer": "SFX",
+   "snd": "sfx/p1/bread_break.mp3",
+   "g": -11,
+   "desc": "one more bite",
+   "d": 0.35,
+   "fo": 0.08
+  },
+  {
+   "t": 27.061,
+   "layer": "SFX",
+   "snd": "sfx/p1/bread_break.mp3",
+   "g": -11,
+   "desc": "one more bite",
+   "d": 0.35,
+   "fo": 0.08
+  }
+ ]
+}
