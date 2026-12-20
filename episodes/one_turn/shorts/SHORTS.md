@@ -13,6 +13,8 @@ In Studio, after upload: set each Short's **Related video** to the full episode,
 
 ## Short 1
 
+**Uploaded 2026-12-20, Unlisted:** https://www.youtube.com/shorts/QEUZcDAtYVA (category Film & Animation, AI label off, 12 tags: the fine family, one turn, pixel art animation, pixel art, animation, animated series, shorts, superhero animation, inspector fine, 16-bit, villain, family animation). The uploaded description says "Part 2 is coming soon. The full episode is on The Fine Family channel:" in place of the "Part 2 is on the channel" line below. Part 2 is held back for later.
+
 **Title:** He Hid This Power for 25 Years (Part 1/2) #shorts
 
 **Description:**
