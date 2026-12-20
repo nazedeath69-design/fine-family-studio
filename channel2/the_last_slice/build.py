@@ -45,10 +45,10 @@ key('rob', e3 + 1.45, x=1380, dir=-1, emo='scared', look=[-.8, 0], act='back', l
 key('rob', e3 + 1.5, x=1380, dir=-1, hide=True)
 for k in A['rob']: k['z'] = -1   # Dad stands in the doorway behind Milo
 S1 = e3 + 1.5
-sfx(0, 'music/amb_kitchen.mp3', -24, layer='AMB', d=S1, fo=.3)
-sfx(0, os.path.join(HERE, 'music', 'day_theme.wav'), -19, layer='MUS', d=w1 + .05, fo=.05)
+sfx(0, 'music/amb_kitchen.mp3', -30, layer='AMB', d=S1, fo=.3)
+sfx(0, os.path.join(HERE, 'music', 'day_theme.wav'), -23, layer='MUS', d=w1 + .05, fi=.6, fo=.15)
 sfx(w0, SFX + 'steps_stone.mp3', -26, d=1.2, fo=.2, desc='Dad walks in')
-sfx(w1, SFX + 'meme_scratch.mp3', -12, desc='record scratch: Dad sees the standoff')
+sfx(w1, SFX + 'meme_scratch.mp3', -17, desc='record scratch: Dad sees the standoff')
 sfx(e3 + .15, SFX + 'steps_stone.mp3', -27, d=1.3, fo=.3, rate=.9, desc='Dad backs out')
 
 # ---- shot 2: 3 AM ----
@@ -83,18 +83,18 @@ cu = lo + .5
 key('dana', cu + .3, x=1010, y=1140, dir=-1, sit=1, emo='deadpan', look=[-1, 0], arms='hold')
 e8 = say(7, cu + .55, '...Was that a RULE?', ('rule',))
 key('dana', e8 + .1, x=1010, y=1140, dir=-1, sit=1, emo='chew', look=[-1, 0], arms='hold')
-END = e8 + 1.4
-sfx(S1, SFX + 'clock_tick.mp3', -21, layer='AMB', d=END - S1, loop=1)
-sfx(S1, os.path.join(HERE, 'music', 'sneak_theme.wav'), -17, layer='MUS', d=sc - S1, fo=.05)
+END = e8 + 2.2
+sfx(e8 + .25, os.path.join(HERE, 'music', 'day_theme.wav'), -25, layer='MUS', d=END - e8 - .25, fi=.8, fo=.6, desc='warm theme returns softly')
+sfx(S1, os.path.join(HERE, 'music', 'sneak_theme.wav'), -22, layer='MUS', d=sc - S1 + .1, fi=.8, fo=.25)
 sfx(S1 + .2, SFX + 'cloth.mp3', -27, d=3.2, fo=.4, desc='tiptoe rustle')
 sfx(g0, 'sfx/vo_gasp.wav', -10); sfx(g0 + .06, 'sfx/vo_gasp.wav', -11, rate=1.15)
-sfx(g0 + .45, SFX + 'meme_trombone.mp3', -13, desc='sad trombone: the box is empty')
+sfx(g0 + .45, SFX + 'meme_trombone.mp3', -17, desc='sad trombone: the box is empty')
 for k in range(4): sfx(ch + k * .42, SFX + 'bread_break.mp3', -11, d=.35, fo=.08, desc='crunch in the dark')
 sfx(lo - .02, 'sfx/w_click.wav', -8, desc='light switch')
 for k in range(2): sfx(e8 + .2 + k * .45, SFX + 'bread_break.mp3', -11, d=.35, fo=.08, desc='one more bite')
 
-shots = [dict(t0=0, t1=round(S1, 3), cam=[560, 1030, 1.0, 570, 1040, 1.06], clock=[6, 40]),
-         dict(t0=round(S1, 3), t1=round(cu, 3), cam=[560, 1130, .92, 560, 1140, .97], night=1, lightOn=round(lo, 3), clock=[3, 0], card='3:00 AM'),
+shots = [dict(t0=0, t1=round(S1, 3), cam=[560, 1030, 1.0, 570, 1040, 1.06], clock=[6, 40], punch=[round(w1, 3)]),
+         dict(t0=round(S1, 3), t1=round(cu, 3), cam=[560, 1130, .92, 560, 1140, .97], night=1, lightOn=round(lo, 3), clock=[3, 0], card='3:00 AM', punch=[round(sc, 3), round(g0, 3), round(lo, 3)]),
          dict(t0=round(cu, 3), t1=round(END, 3), cam=[860, 1010, 1.4], night=1, lightOn=0, clock=[3, 0])]
 for a in A.values(): a.sort(key=lambda k: k['t'])
 tl = dict(fps=FPS, dur=round(END, 3), shots=shots, lines=lines, captions=caps,

@@ -1,12 +1,12 @@
 {
- "length": 28.111,
+ "length": 28.911,
  "lufs": -14,
  "cues": [
   {
    "t": 0,
    "layer": "AMB",
    "snd": "music/amb_kitchen.mp3",
-   "g": -24,
+   "g": -30,
    "desc": "amb_kitchen.mp3",
    "d": 9.434000000000001,
    "fo": 0.3
@@ -15,10 +15,11 @@
    "t": 0,
    "layer": "MUS",
    "snd": "/home/user/fine-family-studio/channel2/the_last_slice/music/day_theme.wav",
-   "g": -19,
+   "g": -23,
    "desc": "day_theme.wav",
    "d": 6.239000000000001,
-   "fo": 0.05
+   "fi": 0.6,
+   "fo": 0.15
   },
   {
    "t": 0.15,
@@ -45,7 +46,7 @@
    "t": 6.189,
    "layer": "SFX",
    "snd": "sfx/p1/meme_scratch.mp3",
-   "g": -12,
+   "g": -17,
    "desc": "record scratch: Dad sees the standoff"
   },
   {
@@ -66,21 +67,13 @@
   },
   {
    "t": 9.434,
-   "layer": "AMB",
-   "snd": "sfx/p1/clock_tick.mp3",
-   "g": -21,
-   "desc": "clock_tick.mp3",
-   "d": 18.377000000000002,
-   "loop": 1
-  },
-  {
-   "t": 9.434,
    "layer": "MUS",
    "snd": "/home/user/fine-family-studio/channel2/the_last_slice/music/sneak_theme.wav",
-   "g": -17,
+   "g": -22,
    "desc": "sneak_theme.wav",
-   "d": 4.15,
-   "fo": 0.05
+   "d": 4.25,
+   "fi": 0.8,
+   "fo": 0.25
   },
   {
    "t": 9.634,
@@ -134,7 +127,7 @@
    "t": 20.379,
    "layer": "SFX",
    "snd": "sfx/p1/meme_trombone.mp3",
-   "g": -13,
+   "g": -17,
    "desc": "sad trombone: the box is empty"
   },
   {
@@ -194,6 +187,16 @@
    "desc": "one more bite",
    "d": 0.35,
    "fo": 0.08
+  },
+  {
+   "t": 26.661,
+   "layer": "MUS",
+   "snd": "/home/user/fine-family-studio/channel2/the_last_slice/music/day_theme.wav",
+   "g": -25,
+   "desc": "warm theme returns softly",
+   "d": 1.9499999999999993,
+   "fi": 0.8,
+   "fo": 0.6
   },
   {
    "t": 27.061,

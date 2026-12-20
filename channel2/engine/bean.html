@@ -17,6 +17,7 @@ const CH = {
   milo: {col:'#3fcf6e', W:240, H:340, hair:'tuft', hairCol:'#7a4a22', freckles:1},
 };
 const lerp = (a, b, k) => a + (b - a) * k, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const backOut = k => 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2);   // ease out with a small overshoot
 const ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
 function shade(hex, f) {   // f<0 darker, f>0 lighter
   const n = parseInt(hex.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255]
@@ -75,12 +76,25 @@ function crust(x, y) { path(() => { X.moveTo(x - 30, y + 8); X.quadraticCurveTo(
 // ---------- bean character ----------
 // p: {x, y, dir, act, emo, look:[lx,ly], arms, sit, t, phase, mouth, chew, eyesOnly}
 function bean(id, p) {
-  const c = CH[id], W = c.W, H = c.H, t = p.t, d = p.dir || 1;
-  let bob = 0, sx = 1, sy = 1 + Math.sin(t * 2.4 + c.W) * .012, lean = 0, liftL = 0, liftR = 0;
-  if (p.act === 'walk' || p.act === 'back') { const ph = p.phase * 2 * Math.PI; bob = Math.abs(Math.sin(ph)) * 16; liftL = Math.max(0, Math.sin(ph)) * 18; liftR = Math.max(0, -Math.sin(ph)) * 18; lean = .04 * d * (p.act === 'back' ? -1 : 1); }
-  if (p.act === 'tiptoe') { const ph = p.phase * 2 * Math.PI; bob = 22 + Math.abs(Math.sin(ph)) * 26; liftL = Math.max(0, Math.sin(ph)) * 30; liftR = Math.max(0, -Math.sin(ph)) * 30; lean = .08 * d; }
-  if (p.jump) { const k = Math.sin(clamp(p.jump, 0, 1) * Math.PI); bob += k * 90; sy += k * .12; sx -= k * .08; }
-  if (p.emo === 'shock' && !p.jump) { sy += .04; sx -= .03; }
+  const c = CH[id], W = c.W, H = c.H, t = p.t, d = p.dir ?? 1, ds = d >= 0 ? 1 : -1, vx = p.vx || 0, m = p.mouth || 0;
+  // idle: breathing (stretch up as the body narrows, so volume stays), a slow sway
+  let bob = 0, sy = 1 + Math.sin(t * 2.4 + W) * .018, sx = 2 - sy, lean = Math.sin(t * 1.1 + W) * .012, liftL = 0, liftR = 0;
+  if (p.act === 'walk' || p.act === 'back' || p.act === 'tiptoe') {
+    const ph = p.phase * 2 * Math.PI, up = Math.abs(Math.sin(ph)), tip = p.act === 'tiptoe';
+    bob = (tip ? 22 : 0) + up * (tip ? 26 : 18);
+    sy += (up - .5) * .07; sx -= (up - .5) * .05;                  // stretch on the up-step, squash on each contact
+    liftL = Math.max(0, Math.sin(ph)) * (tip ? 30 : 20); liftR = Math.max(0, -Math.sin(ph)) * (tip ? 30 : 20);
+  }
+  lean += clamp(vx / 2600, -.1, .1) + (p.act === 'tiptoe' ? .07 * ds : 0);
+  if (p.jump !== undefined) {   // 0..1 over 0.6 s: anticipation crouch, stretched rise and fall, landing squash
+    const u = p.jump;
+    if (u < .15) { const k = Math.sin(u / .15 * Math.PI / 2); sy -= .14 * k; sx += .1 * k; }
+    else if (u < .75) { const k = (u - .15) / .6; bob += Math.sin(k * Math.PI) * 110; const st = Math.abs(Math.cos(k * Math.PI)); sy += .13 * st; sx -= .09 * st; }
+    else { const k = Math.sin((u - .75) / .25 * Math.PI); sy -= .12 * k; sx += .09 * k; }
+  }
+  if (p.pop !== undefined && p.pop < .6) { const sp = Math.exp(-p.pop * 8) * Math.cos(p.pop * 26); sy += .07 * sp; sx -= .05 * sp; }   // face change: springy pop
+  if (p.emo === 'shock' && p.jump === undefined) { sy += .04; sx -= .03; }
+  sy += m * .035; sx -= m * .02; lean += Math.sin(t * 7) * .015 * m;   // talking: the whole bean bounces on the words
   const footY = (p.y || FLOOR) - (p.sit ? 0 : 0), baseY = footY - bob - 22;
   X.save(); X.translate(p.x, 0);
   if (!p.eyesOnly) {
@@ -90,15 +104,20 @@ function bean(id, p) {
   X.translate(0, baseY); X.rotate(lean); X.scale(sx, sy);
   const top = -H, eyeY = top + H * .3, fx = d * W * .07;   // face shifts toward the facing side
   if (!p.eyesOnly) {
-    if (c.hair === 'pony') { path(() => { X.moveTo(-d * W * .38, top + H * .12); X.quadraticCurveTo(-d * W * .85, top + H * .25, -d * W * .62, top + H * .55); X.quadraticCurveTo(-d * W * .5, top + H * .3, -d * W * .3, top + H * .2); }); fillStroke(c.hairCol, 10); }
-    arms(c, p, top, H, W, d, 'back');
+    if (c.hair === 'pony') {   // trails the body: lifts with speed and hops, swings a little at rest
+      const rx = -d * W * .34, ry = top + H * .16, sw = ds * (clamp(Math.abs(vx) / 900, 0, .45) + bob * .002) + Math.sin(t * 2.2 + 1) * .05;
+      X.save(); X.translate(rx, ry); X.rotate(sw); X.translate(-rx, -ry);
+      path(() => { X.moveTo(-d * W * .38, top + H * .12); X.quadraticCurveTo(-d * W * .85, top + H * .25, -d * W * .62, top + H * .55); X.quadraticCurveTo(-d * W * .5, top + H * .3, -d * W * .3, top + H * .2); }); fillStroke(c.hairCol, 10);
+      X.restore();
+    }
+    arms(c, p, top, H, W, ds, 'back');
     path(() => { X.moveTo(-W / 2, -H * .25); X.bezierCurveTo(-W / 2, top - H * .02, W / 2, top - H * .02, W / 2, -H * .25); X.bezierCurveTo(W / 2 + 6, -H * .02, W * .36, 0, 0, 0); X.bezierCurveTo(-W * .36, 0, -W / 2 - 6, -H * .02, -W / 2, -H * .25); X.closePath(); });
     X.fillStyle = c.col; X.fill();
     X.save(); X.clip(); X.fillStyle = shade(c.col, -.13); path(() => oval(W * .28, -H * .15, W * .45, H * .45)); X.fill();
     X.fillStyle = shade(c.col, .22); path(() => oval(-W * .22, top + H * .16, W * .1, H * .05, -.5)); X.fill(); X.restore();
     path(() => { X.moveTo(-W / 2, -H * .25); X.bezierCurveTo(-W / 2, top - H * .02, W / 2, top - H * .02, W / 2, -H * .25); X.bezierCurveTo(W / 2 + 6, -H * .02, W * .36, 0, 0, 0); X.bezierCurveTo(-W * .36, 0, -W / 2 - 6, -H * .02, -W / 2, -H * .25); X.closePath(); });
     fillStroke(null);
-    hair(c, top, H, W, d);
+    hair(c, top, H, W, d, t, vx, bob);
     if (c.freckles) for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { X.fillStyle = shade(c.col, -.4); path(() => oval(fx + s * W * .24 + i * 9 - 9, eyeY + H * .13 + (i % 2) * 7, 3.5, 3.5)); X.fill(); }
     if (id !== 'rob') { X.fillStyle = 'rgba(255,110,140,.45)'; for (const s of [-1, 1]) { path(() => oval(fx + s * W * .3, eyeY + H * .16, W * .07, H * .025)); X.fill(); } }
   }
@@ -109,14 +128,14 @@ function bean(id, p) {
     if (c.glasses) { path(() => { X.moveTo(fx - W * .03, eyeY - 4); X.lineTo(fx + W * .03, eyeY - 4); }); fillStroke(null, 7); }
     mouth(c, p, eyeY + H * .2, W, fx);
     if (c.stache) { path(() => { X.moveTo(fx - W * .17, eyeY + H * .17); X.quadraticCurveTo(fx, eyeY + H * .08, fx + W * .17, eyeY + H * .17); X.quadraticCurveTo(fx, eyeY + H * .13, fx - W * .17, eyeY + H * .17); }); fillStroke(c.hairCol, 7); }
-    arms(c, p, top, H, W, d, 'front');
+    arms(c, p, top, H, W, ds, 'front');
   }
   X.restore();
 }
-function hair(c, top, H, W, d) {
-  if (c.hair === 'bun') { path(() => oval(0, top - 10, W * .17, W * .15)); fillStroke(c.hairCol); path(() => rrect(-W * .13, top + 2, W * .26, 16, 8)); fillStroke('#ffcf3f', 7); }
+function hair(c, top, H, W, d, t, vx, bob) {
+  if (c.hair === 'bun') { path(() => oval(0, top - 10 + bob * .12, W * .17, W * .15)); fillStroke(c.hairCol); path(() => rrect(-W * .13, top + 2, W * .26, 16, 8)); fillStroke('#ffcf3f', 7); }
   if (c.hair === 'bald') for (const k of [-1, 0, 1]) { path(() => { X.moveTo(k * 16, top + 6); X.quadraticCurveTo(k * 16 + 18, top - 40, k * 16 + 34, top - 22); }); fillStroke(null, 7); }
-  if (c.hair === 'tuft') { path(() => { X.moveTo(-26, top + 10); X.quadraticCurveTo(-10, top - 60, 10, top - 50); X.quadraticCurveTo(4, top - 20, 30, top - 44); X.quadraticCurveTo(30, top - 6, 22, top + 10); }); fillStroke(c.hairCol, 9); }
+  if (c.hair === 'tuft') { X.save(); X.translate(0, top + 10); X.rotate(Math.sin(t * 8) * .05 - clamp(vx / 1500, -.3, .3) + bob * .003); X.translate(0, -top - 10); path(() => { X.moveTo(-26, top + 10); X.quadraticCurveTo(-10, top - 60, 10, top - 50); X.quadraticCurveTo(4, top - 20, 30, top - 44); X.quadraticCurveTo(30, top - 6, 22, top + 10); }); fillStroke(c.hairCol, 9); X.restore(); }
   if (c.hair === 'pony') { path(() => { X.moveTo(-W * .4, top + H * .2); X.bezierCurveTo(-W * .45, top - H * .06, W * .45, top - H * .06, W * .4, top + H * .2); X.quadraticCurveTo(d * W * .1, top + H * .08, -W * .4, top + H * .2); }); fillStroke(c.hairCol, 10); }
 }
 function eyes(c, p, y, W, H, fx) {
@@ -160,7 +179,8 @@ function mouth(c, p, y, W, fx) {
 function arms(c, p, top, H, W, d, layer) {
   const pose = p.arms || 'down', sy = -H * .4, t = p.t;
   const sway = (p.act === 'walk' || p.act === 'back') ? Math.sin(p.phase * 2 * Math.PI) * .5 : Math.sin(t * 2) * .05;
-  const ang = { down: [.25 + sway, .25 - sway], up: [2.5, 2.5], sneak: [1.7, 1.2], shrug: [1.3, 1.3], hold: [.25, 1.25], point: [.2, 1.6], fists: [.6, .6] }[pose];
+  const TB = { down: [.25 + sway, .25 - sway], up: [2.5, 2.5], sneak: [1.7, 1.2], shrug: [1.3, 1.3], hold: [.25, 1.25], point: [.2, 1.6], fists: [.6, .6] };
+  const A0 = TB[p.armsPrev || pose], A1 = TB[pose], k = p.armK ?? 1, ang = [lerp(A0[0], A1[0], k), lerp(A0[1], A1[1], k)];
   for (const s of [-1, 1]) {
     const front = (s === d) ? layer === 'front' : layer === 'back';
     if (!front) continue;
@@ -193,14 +213,15 @@ function caption(text, hot, k) {   // pop-in, white with black outline, highligh
 // ---------- timeline ----------
 function stateAt(keys, t) {   // keys sorted by t; position eased between keys, other fields held from the last key
   let i = 0; while (i < keys.length - 1 && keys[i + 1].t <= t) i++;
-  const a = keys[i], b = keys[i + 1], s = Object.assign({}, a);
+  const a = keys[i], b = keys[i + 1], s = Object.assign({}, a); s.prev = keys[i - 1] || a; s.since = t - a.t;
   if (b && b.x !== undefined && a.x !== b.x && t >= a.t) { const k = clamp((t - a.t) / (b.t - a.t), 0, 1); s.x = lerp(a.x, b.x, a.lin ? k : ease(k)); s.moving = k < 1; }
   return s;
 }
 function render(t) {
   const TL = window.TL, sh = TL.shots.find(s => t >= s.t0 && t < s.t1) || TL.shots.at(-1);
   const k = clamp((t - sh.t0) / (sh.t1 - sh.t0), 0, 1), cam = sh.cam;
-  const z = lerp(cam[2], (cam[5] ?? cam[2]), ease(k)), cx = lerp(cam[0], cam[3] ?? cam[0], ease(k)), cy = lerp(cam[1], cam[4] ?? cam[1], ease(k));
+  const punch = (sh.punch || []).reduce((a, p) => a + (t >= p ? .05 * Math.exp(-(t - p) * 5) : 0), 0);   // a quick push-in on a big beat
+  const z = lerp(cam[2], (cam[5] ?? cam[2]), ease(k)) * (1 + punch), cx = lerp(cam[0], cam[3] ?? cam[0], ease(k)), cy = lerp(cam[1], cam[4] ?? cam[1], ease(k));
   const dark = sh.night && !(sh.lightOn !== undefined && t >= sh.lightOn);
   X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#000'; X.fillRect(0, 0, 1080, 1920);
   X.setTransform(z, 0, 0, z, 540 - cx * z, 960 - cy * z);
@@ -210,10 +231,14 @@ function render(t) {
     const s = stateAt(A.keys, t); if (s.hide || t < A.keys[0].t) continue;
     const ln = TL.lines.find(l => l.who === id && t >= l.t0 && t < l.t1);
     const mouthO = ln ? (ln.env[Math.floor((t - ln.t0) * TL.fps)] || 0) : 0;
-    const blink = ((t + A.keys[0].x * .01) % 3.7) < .12;
+    const bp = (t + id.length * 1.3) % 4.1, blink = bp < .1 || (id.length % 2 === 0 && bp > .25 && bp < .33);
     const step = s.moving ? (s.act === 'tiptoe' ? 1.4 : 2.2) : 0;
-    const jump = s.jumpAt !== undefined ? (t - s.jumpAt) / .45 : undefined;
-    acts.push([s.z || 0, id, {x: s.x, y: s.y, dir: s.dir, act: s.moving ? (s.act || 'walk') : (s.act === 'tiptoe' ? 'tiptoe' : 'idle'), phase: t * step, emo: s.emo || 'neutral', look: s.look, arms: s.arms, sit: s.sit, t, mouth: mouthO, blink, jump: jump >= 0 && jump <= 1 ? jump : undefined}]);
+    const jump = s.jumpAt !== undefined ? (t - s.jumpAt) / .6 : undefined, pv = s.prev, g = q => ease(clamp(s.since / q, 0, 1));
+    const look = s.look && pv.look ? [lerp(pv.look[0], s.look[0], g(.18)), lerp(pv.look[1], s.look[1], g(.18))] : s.look;   // eyes glide, never snap
+    const dir = lerp(pv.dir ?? s.dir, s.dir, g(.16));                                                                  // turning: the face slides round
+    const vx = (s.x - stateAt(A.keys, Math.max(0, t - .06)).x) / .06;
+    acts.push([s.z || 0, id, {x: s.x, y: s.y, dir, act: s.moving ? (s.act || 'walk') : (s.act === 'tiptoe' ? 'tiptoe' : 'idle'), phase: t * step, emo: s.emo || 'neutral', look, arms: s.arms,
+      armsPrev: pv.arms, armK: backOut(clamp(s.since / .22, 0, 1)), pop: pv.emo !== s.emo ? s.since : undefined, vx, sit: s.sit, t, mouth: mouthO, blink, jump: jump >= 0 && jump <= 1 ? jump : undefined}]);
   }
   acts.sort((a, b) => a[0] - b[0]);
   const hid = id => dark && TL.actors[id].glow;   // hidden in the dark: only the eyes show
