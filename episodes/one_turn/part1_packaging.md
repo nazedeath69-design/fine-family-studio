@@ -11,6 +11,8 @@ Upload file: `part1_full.mp4` (1920x1080, 30 fps, 14:47). Captions: upload `part
 6. One Turn, Part 1: The Sovereign Arrives (the script's own title)
 
 ## Thumbnail concepts
+Current: `part1_thumbnail.jpg` (1280x720): Fine and Krell face off over a gold-and-purple clash, text **ONE TURN**. Re-render: blur a film frame (778.0 s), then `node skills/fine-family-studio/tools/thumbnail_one_turn.js bg.png out.png`.
+
 1. Inspector Fine, close up, monocle glowing, Krell's cracked visor reflected in it. Text: **ONE TURN**.
 2. The ruined street on fire, Krell floating above it, Pip small in the foreground looking up. Text: **WHO SAVES US?**
 3. Split frame: the family breakfast (warm) and the burning city (red). Text: **BEFORE / AFTER**.
