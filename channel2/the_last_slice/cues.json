@@ -1,5 +1,5 @@
 {
- "length": 30.711,
+ "length": 35.411,
  "lufs": -14,
  "cues": [
   {
@@ -44,7 +44,7 @@
    "snd": "music/amb_kitchen.mp3",
    "g": -30,
    "desc": "amb_kitchen.mp3",
-   "d": 9.434000000000001,
+   "d": 10.034,
    "fo": 0.3
   },
   {
@@ -53,7 +53,7 @@
    "snd": "/home/user/fine-family-studio/channel2/the_last_slice/music/day_theme.wav",
    "g": -23,
    "desc": "day_theme.wav",
-   "d": 6.239000000000001,
+   "d": 6.839,
    "fi": 0.6,
    "fo": 0.15
   },
@@ -72,102 +72,152 @@
   {
    "t": 6.789,
    "layer": "SFX",
-   "snd": "sfx/p1/steps_stone.mp3",
-   "g": -26,
-   "desc": "Dad walks in",
-   "d": 1.2,
-   "fo": 0.2
+   "snd": "/home/user/fine-family-studio/channel2/the_last_slice/../assets/sfx/steps_wood.wav",
+   "g": -27,
+   "desc": "Dad walks in on the wooden floor",
+   "d": 1.3,
+   "fo": 0.1
   },
   {
-   "t": 7.989,
+   "t": 8.589,
    "layer": "SFX",
    "snd": "sfx/p1/meme_scratch.mp3",
    "g": -17,
-   "desc": "record scratch: Dad sees the standoff"
+   "desc": "record scratch: the double take"
   },
   {
-   "t": 8.889,
+   "t": 8.589,
+   "layer": "SFX",
+   "snd": "/home/user/fine-family-studio/channel2/the_last_slice/../assets/sfx/pop.wav",
+   "g": -21,
+   "desc": "pop: Dad's \"!\""
+  },
+  {
+   "t": 9.489,
    "layer": "DLG",
    "snd": "/tmp/claude-0/s/391580751063/scratchpad/vo_cache/rob_0feecb6dd36a9e18.wav",
    "desc": "rob: ... Nope."
   },
   {
-   "t": 9.884,
+   "t": 10.484,
    "layer": "SFX",
-   "snd": "sfx/p1/steps_stone.mp3",
-   "g": -27,
+   "snd": "/home/user/fine-family-studio/channel2/the_last_slice/../assets/sfx/steps_wood.wav",
+   "g": -28,
    "desc": "Dad backs out",
-   "d": 1.3,
-   "fo": 0.3,
+   "d": 1.4,
+   "fo": 0.2,
    "rate": 0.9
   },
   {
-   "t": 11.234,
+   "t": 11.834,
    "layer": "MUS",
    "snd": "/home/user/fine-family-studio/channel2/the_last_slice/music/sneak_theme.wav",
    "g": -22,
    "desc": "sneak_theme.wav",
-   "d": 4.25,
+   "d": 8.350000000000001,
    "fi": 0.8,
    "fo": 0.25
   },
   {
-   "t": 11.434,
+   "t": 11.884,
    "layer": "SFX",
-   "snd": "sfx/p1/cloth.mp3",
+   "snd": "/home/user/fine-family-studio/channel2/the_last_slice/../assets/sfx/door_creak.wav",
+   "g": -21,
+   "desc": "Zoe's door creaks open"
+  },
+  {
+   "t": 12.434,
+   "layer": "SFX",
+   "snd": "/home/user/fine-family-studio/channel2/the_last_slice/../assets/sfx/floor_creak.wav",
    "g": -27,
-   "desc": "tiptoe rustle",
-   "d": 3.2,
+   "desc": "floorboard creaks as she passes Milo's door",
+   "d": 2.1,
+   "fi": 0.3,
    "fo": 0.4
   },
   {
-   "t": 15.384,
+   "t": 13.084,
+   "layer": "SFX",
+   "snd": "/home/user/fine-family-studio/channel2/the_last_slice/../assets/sfx/tiptoe_wood.wav",
+   "g": -25,
+   "desc": "Zoe tiptoes",
+   "d": 1.5,
+   "fo": 0.2
+  },
+  {
+   "t": 13.934,
+   "layer": "SFX",
+   "snd": "/home/user/fine-family-studio/channel2/the_last_slice/../assets/sfx/door_creak.wav",
+   "g": -22,
+   "desc": "Milo's door creaks open",
+   "rate": 1.06
+  },
+  {
+   "t": 15.134,
+   "layer": "SFX",
+   "snd": "/home/user/fine-family-studio/channel2/the_last_slice/../assets/sfx/tiptoe_wood.wav",
+   "g": -25,
+   "desc": "Milo tiptoes",
+   "d": 1.3,
+   "fo": 0.2,
+   "rate": 1.1
+  },
+  {
+   "t": 16.634,
+   "layer": "SFX",
+   "snd": "/home/user/fine-family-studio/channel2/the_last_slice/../assets/sfx/tiptoe_wood.wav",
+   "g": -26,
+   "desc": "both tiptoe in",
+   "d": 2.7,
+   "fo": 0.3
+  },
+  {
+   "t": 20.084,
    "layer": "DLG",
    "snd": "/tmp/claude-0/s/391580751063/scratchpad/vo_cache/zoe_9bac3184ebbc7edc.wav",
    "desc": "zoe: Whoa!"
   },
   {
-   "t": 16.369,
+   "t": 20.084,
+   "layer": "SFX",
+   "snd": "/home/user/fine-family-studio/channel2/the_last_slice/../assets/sfx/pop.wav",
+   "g": -21,
+   "desc": "pop: \"!\""
+  },
+  {
+   "t": 21.069,
    "layer": "DLG",
    "snd": "/home/user/fine-family-studio/channel2/the_last_slice/voice/milo_zoe.wav",
    "desc": "milo: Zoe?!"
   },
   {
-   "t": 17.391,
+   "t": 22.091,
    "layer": "DLG",
    "snd": "/tmp/claude-0/s/391580751063/scratchpad/vo_cache/zoe_69631ed63445535e.wav",
    "desc": "zoe: What are you doing here?!"
   },
   {
-   "t": 19.435,
+   "t": 24.135,
    "layer": "DLG",
    "snd": "/tmp/claude-0/s/391580751063/scratchpad/vo_cache/milo_120c1e36580be5de.wav",
    "desc": "milo: ... Getting water."
   },
   {
-   "t": 21.729,
+   "t": 26.429,
    "layer": "SFX",
-   "snd": "sfx/vo_gasp.wav",
-   "g": -10,
-   "desc": "vo_gasp.wav"
+   "snd": "/home/user/fine-family-studio/channel2/the_last_slice/../assets/sfx/pop.wav",
+   "g": -21,
+   "desc": "pop: \"!\""
   },
   {
-   "t": 21.789,
-   "layer": "SFX",
-   "snd": "sfx/vo_gasp.wav",
-   "g": -11,
-   "desc": "vo_gasp.wav",
-   "rate": 1.15
-  },
-  {
-   "t": 22.179,
+   "t": 26.879,
    "layer": "SFX",
    "snd": "sfx/p1/meme_trombone.mp3",
    "g": -17,
    "desc": "sad trombone: the box is empty"
   },
   {
-   "t": 23.429,
+   "t": 28.129,
    "layer": "SFX",
    "snd": "sfx/p1/bread_break.mp3",
    "g": -11,
@@ -176,7 +226,7 @@
    "fo": 0.08
   },
   {
-   "t": 23.849,
+   "t": 28.549,
    "layer": "SFX",
    "snd": "sfx/p1/bread_break.mp3",
    "g": -11,
@@ -185,7 +235,7 @@
    "fo": 0.08
   },
   {
-   "t": 24.269,
+   "t": 28.969,
    "layer": "SFX",
    "snd": "sfx/p1/bread_break.mp3",
    "g": -11,
@@ -194,7 +244,7 @@
    "fo": 0.08
   },
   {
-   "t": 24.689,
+   "t": 29.389,
    "layer": "SFX",
    "snd": "sfx/p1/bread_break.mp3",
    "g": -11,
@@ -203,20 +253,27 @@
    "fo": 0.08
   },
   {
-   "t": 25.409,
+   "t": 29.919,
    "layer": "SFX",
-   "snd": "sfx/w_click.wav",
-   "g": -8,
+   "snd": "/home/user/fine-family-studio/channel2/the_last_slice/../assets/sfx/light_switch.wav",
+   "g": -14,
    "desc": "light switch"
   },
   {
-   "t": 26.479,
+   "t": 30.129,
+   "layer": "SFX",
+   "snd": "/home/user/fine-family-studio/channel2/the_last_slice/../assets/sfx/pop.wav",
+   "g": -21,
+   "desc": "pop: \"!\""
+  },
+  {
+   "t": 31.179,
    "layer": "DLG",
    "snd": "/tmp/claude-0/s/391580751063/scratchpad/vo_cache/dana_8a1087b8920275a6.wav",
    "desc": "dana: ... Was that a rule?"
   },
   {
-   "t": 28.411,
+   "t": 33.111,
    "layer": "SFX",
    "snd": "sfx/p1/bread_break.mp3",
    "g": -11,
@@ -225,17 +282,17 @@
    "fo": 0.08
   },
   {
-   "t": 28.461,
+   "t": 33.161,
    "layer": "MUS",
    "snd": "/home/user/fine-family-studio/channel2/the_last_slice/music/day_theme.wav",
    "g": -25,
    "desc": "warm theme returns softly",
-   "d": 1.9499999999999993,
+   "d": 1.9500000000000028,
    "fi": 0.8,
    "fo": 0.6
   },
   {
-   "t": 28.861,
+   "t": 33.561,
    "layer": "SFX",
    "snd": "sfx/p1/bread_break.mp3",
    "g": -11,

@@ -56,6 +56,27 @@ function kitchen(S) {
   path(() => { X.moveTo(950, FLOOR); X.lineTo(970, 1140); X.moveTo(1070, FLOOR); X.lineTo(1050, 1140); }); fillStroke(null, 16);
   path(() => rrect(925, 1110, 170, 44, 18)); fillStroke('#c46a3a');
 }
+function hallway(S, t) {   // upstairs hall at night: Zoe's door (left), Milo's door (right), a night light between
+  X.fillStyle = '#c9b8ff'; X.fillRect(-600, -200, 2400, FLOOR + 200);                  // wall
+  X.fillStyle = '#b6a2f5'; X.fillRect(-600, 1180, 2400, FLOOR - 1180);                  // wainscot
+  path(() => { X.moveTo(-600, 1180); X.lineTo(1800, 1180); }); fillStroke(null, 9);
+  X.fillStyle = '#b97a4a'; X.fillRect(-600, FLOOR, 2400, 900);                          // wood floor
+  X.fillStyle = '#a8693c'; for (let x = -600; x < 1800; x += 140) X.fillRect(x, FLOOR, 7, 900);
+  path(() => rrect(-200, FLOOR + 60, 1480, 150, 30)); fillStroke('#e8566b', 9);           // runner rug
+  path(() => { X.moveTo(-600, FLOOR); X.lineTo(1800, FLOOR); }); fillStroke(null);
+  path(() => rrect(445, 640, 190, 150, 14)); fillStroke('#ffe7a3', 10);                  // family photo: four little beans
+  for (const [bx, col] of [[480, '#ff7b5c'], [520, '#4f8dff'], [565, '#a66cff'], [600, '#3fcf6e']]) { path(() => oval(bx, 750, 17, 28)); fillStroke(col, 5); }
+  for (const [x0, col, name, open] of [[90, '#a66cff', 'ZOE', S.doorL], [710, '#3fcf6e', 'KEEP OUT', S.doorR]]) {
+    const w = 280, h = 560, y0 = FLOOR - h, k = open ? ease(clamp((t - open) / .5, 0, 1)) : 0;
+    path(() => rrect(x0 - 18, y0 - 18, w + 36, h + 18, 10)); fillStroke('#f7f0ff', 10);  // frame
+    path(() => X.rect(x0, y0, w, h)); fillStroke('#241a3d', 8);                           // dark room behind
+    const lw = w * (1 - .78 * k), hx = x0 + w;                                            // swings in on its right hinge
+    path(() => { X.moveTo(hx, y0); X.lineTo(hx - lw, y0 + 14 * k); X.lineTo(hx - lw, FLOOR - 14 * k); X.lineTo(hx, FLOOR); X.closePath(); }); fillStroke(shade(col, .35), 9);
+    if (k < .5) { path(() => oval(hx - lw + 40, y0 + h * .55, 14, 14)); fillStroke('#ffcf3f', 6);
+      X.save(); X.font = (name.length > 4 ? 44 : 64) + 'px Luckiest'; X.textAlign = 'center'; X.fillStyle = INK; X.globalAlpha = 1 - k * 2; X.fillText(name, hx - lw / 2, y0 + 150); X.restore(); }
+  }
+  path(() => rrect(520, 1240, 50, 60, 12)); fillStroke('#fff'); path(() => oval(545, 1262, 16, 16)); fillStroke('#ffd86b', 6);   // night light
+}
 function island() {   // kitchen island in front of the wall, box sits on top (top = 1110)
   path(() => rrect(370, 1110, 340, 290, 22)); fillStroke('#7fb7ff');
   path(() => rrect(350, 1085, 380, 50, 20)); fillStroke('#fffdf5');
@@ -94,6 +115,8 @@ function bean(id, p) {
   }
   if (p.pop !== undefined && p.pop < .6) { const sp = Math.exp(-p.pop * 8) * Math.cos(p.pop * 26); sy += .07 * sp; sx -= .05 * sp; }   // face change: springy pop
   if (p.emo === 'shock' && p.jump === undefined) { sy += .04; sx -= .03; }
+  if (p.emo === 'chew') { const ch = Math.sin(t * 16); sy += .02 * ch; sx -= .012 * ch; }   // chewing works the whole bean
+  if (p.arms === 'shrug') { const k = p.armK ?? 1; sy += .035 * k; sx -= .02 * k; }
   sy += m * .035; sx -= m * .02; lean += Math.sin(t * 7) * .015 * m;   // talking: the whole bean bounces on the words
   const footY = (p.y || FLOOR) - (p.sit ? 0 : 0), baseY = footY - bob - 22;
   X.save(); X.translate(p.x, 0);
@@ -147,6 +170,7 @@ function marks(p, top, H, W, ds) {   // cartoon reaction marks: "!" pops over a 
   }
 }
 function hair(c, top, H, W, d, t, vx, bob) {
+  top += H * .17;   // the bean's curve peaks ~.17H below `top`: sit hair on the actual crown
   if (c.hair === 'bun') { path(() => oval(0, top - 10 + bob * .12, W * .17, W * .15)); fillStroke(c.hairCol); path(() => rrect(-W * .13, top + 2, W * .26, 16, 8)); fillStroke('#ffcf3f', 7); }
   if (c.hair === 'bald') for (const k of [-1, 0, 1]) { path(() => { X.moveTo(k * 16, top + 6); X.quadraticCurveTo(k * 16 + 18, top - 40, k * 16 + 34, top - 22); }); fillStroke(null, 7); }
   if (c.hair === 'tuft') { X.save(); X.translate(0, top + 10); X.rotate(Math.sin(t * 8) * .05 - clamp(vx / 1500, -.3, .3) + bob * .003); X.translate(0, -top - 10); path(() => { X.moveTo(-26, top + 10); X.quadraticCurveTo(-10, top - 60, 10, top - 50); X.quadraticCurveTo(4, top - 20, 30, top - 44); X.quadraticCurveTo(30, top - 6, 22, top + 10); }); fillStroke(c.hairCol, 9); X.restore(); }
@@ -191,7 +215,7 @@ function mouth(c, p, y, W, fx) {
   path(() => { X.moveTo(fx - W * .1 + ox, y); X.quadraticCurveTo(fx + ox, y + curve, fx + W * .1 + ox, y - (e === 'smug' || e === 'sly' ? 8 : 0)); }); fillStroke(null, 9);
 }
 function arms(c, p, top, H, W, d, layer) {
-  const pose = p.arms || 'down', sy = -H * .4, t = p.t;
+  const pose = p.arms || 'down', sy = -H * .4 - (pose === 'shrug' ? H * .06 * (p.armK ?? 1) : 0), t = p.t;
   const sway = (p.act === 'walk' || p.act === 'back') ? Math.sin(p.phase * 2 * Math.PI) * .5 : Math.sin(t * 2) * .05;
   const TB = { down: [.25 + sway, .25 - sway], up: [2.5, 2.5], sneak: [1.7, 1.2], shrug: [1.3, 1.3], hold: [.25, 1.25], point: [.2, 1.6], fists: [.6, .6] };
   const A0 = TB[p.armsPrev || pose], A1 = TB[pose], k = p.armK ?? 1, ang = [lerp(A0[0], A1[0], k), lerp(A0[1], A1[1], k)];
@@ -202,18 +226,18 @@ function arms(c, p, top, H, W, d, layer) {
     const sx = s * W * .46, ex = sx + s * Math.sin(a) * L, ey = sy + Math.cos(a) * L;
     path(() => { X.moveTo(sx, sy); X.lineTo(ex, ey); }); X.lineWidth = 38; X.strokeStyle = INK; X.lineCap = 'round'; X.stroke();
     path(() => { X.moveTo(sx, sy); X.lineTo(ex, ey); }); X.lineWidth = 38 - 2 * 10; X.strokeStyle = shade(c.col, -.08); X.stroke();
-    if (pose === 'hold' && s === d) crust(ex + s * 10, ey - 6);
+    if ((pose === 'hold' || p.crust) && s === d) crust(ex + s * 10, ey - 6);
   }
 }
 
 // ---------- captions ----------
-function caption(c, t) {   // white with black outline, highlighted words yellow; with c.ws each word pops in as it is said
+function caption(c, t, cy = 560) {   // white with black outline, highlighted words yellow; with c.ws each word pops in as it is said
   const text = c.text, hot = c.hot || [], k = t - c.t0;
   const words = text.split(' '); X.save(); X.textAlign = 'left'; X.textBaseline = 'middle';
   const sz = 86, s = c.ws ? 1 : 1 + .18 * Math.max(0, 1 - k * 6); X.font = `${sz}px Luckiest`; let wi = 0;
   const lines = [[]]; let wsum = 0;
   for (const w of words) { const ww = X.measureText(w + ' ').width; if (wsum + ww > 900 && lines.at(-1).length) { lines.push([]); wsum = 0; } lines.at(-1).push(w); wsum += ww; }
-  X.translate(540, 560); X.scale(s, s);
+  X.translate(540, cy); X.scale(s, s);
   lines.forEach((ln, i) => {
     const str = ln.join(' '), y = (i - (lines.length - 1) / 2) * sz * 1.08; let x = -X.measureText(str).width / 2;
     for (const w of ln) {
@@ -245,7 +269,8 @@ function render(t) {
   const dark = sh.night && !(sh.lightOn !== undefined && t >= sh.lightOn);
   X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#000'; X.fillRect(0, 0, 1080, 1920);
   X.setTransform(z, 0, 0, z, 540 - cx * z, 960 - cy * z);
-  kitchen({night: sh.night, clock: sh.clock});
+  const hall = sh.set === 'hall';
+  if (hall) hallway(sh, t); else kitchen({night: sh.night, clock: sh.clock});
   const acts = [];
   for (const [id, A] of Object.entries(TL.actors)) {
     const s = stateAt(A.keys, t); if (s.hide || t < A.keys[0].t) continue;
@@ -258,23 +283,24 @@ function render(t) {
     const dir = lerp(pv.dir ?? s.dir, s.dir, g(.16));                                                                  // turning: the face slides round
     const vx = (s.x - stateAt(A.keys, Math.max(0, t - .06)).x) / .06;
     acts.push([s.z || 0, id, {x: s.x, y: s.y, dir, act: s.moving ? (s.act || 'walk') : (s.act === 'tiptoe' ? 'tiptoe' : 'idle'), phase: t * step, emo: s.emo || 'neutral', look, arms: s.arms,
-      armsPrev: pv.arms, armK: backOut(clamp(s.since / .22, 0, 1)), pop: pv.emo !== s.emo ? s.since : undefined, vx, sit: s.sit, t, mouth: mouthO, blink, jump: jump >= 0 && jump <= 1 ? jump : undefined}]);
+      armsPrev: pv.arms, armK: backOut(clamp(s.since / .22, 0, 1)), pop: pv.emo !== s.emo ? s.since : undefined, vx, sit: s.sit, crust: s.crust, t, mouth: mouthO, blink, jump: jump >= 0 && jump <= 1 ? jump : undefined}]);
   }
   acts.sort((a, b) => a[0] - b[0]);
   const hid = id => dark && TL.actors[id].glow;   // hidden in the dark: only the eyes show
   for (const [, id, p] of acts) if (p.sit && !hid(id)) bean(id, p);
-  island(); pizzaBox(stateAt(TL.props.slice, t).state);
+  if (!hall) { island(); pizzaBox(stateAt(TL.props.slice, t).state); }
   for (const [, id, p] of acts) if (!p.sit && !hid(id)) bean(id, p);
   if (dark) {   // night: a deep blue wash with a moonlight pool from the window; eyes still glow
     X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = 'rgba(12,16,48,.6)'; X.fillRect(0, 0, 1080, 1920);
     X.setTransform(z, 0, 0, z, 540 - cx * z, 960 - cy * z);
-    const g = X.createRadialGradient(470, 1180, 40, 470, 1180, 520); g.addColorStop(0, 'rgba(150,170,255,.45)'); g.addColorStop(1, 'rgba(150,170,255,0)');
+    const [gx, gy, gc] = hall ? [545, 1270, '255,215,130'] : [470, 1180, '150,170,255'];   // night light (warm) or moonlight (cool)
+    const g = X.createRadialGradient(gx, gy, 40, gx, gy, 520); g.addColorStop(0, `rgba(${gc},.45)`); g.addColorStop(1, `rgba(${gc},0)`);
     X.fillStyle = g; X.fillRect(-400, 400, 1800, 1400);
     for (const [, id, p] of acts) if (!p.blink) bean(id, Object.assign({}, p, {eyesOnly: 1}));   // everyone's eyes glow in the dark
   }
   if (sh.flash !== undefined && t >= sh.flash && t < sh.flash + .12) { X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = 'rgba(255,255,240,.5)'; X.fillRect(0, 0, 1080, 1920); }
   X.setTransform(1, 0, 0, 1, 0, 0);
-  for (const c of TL.captions) if (t >= c.t0 && t < c.t1) caption(c, t);
+  for (const c of TL.captions) if (t >= c.t0 && t < c.t1) caption(c, t, sh.capY);
   if (sh.card && t - sh.t0 < 1.4) { X.save(); X.font = '120px Luckiest'; X.textAlign = 'center'; X.lineWidth = 22; X.strokeStyle = INK; X.lineJoin = 'round'; const s2 = 1 + .2 * Math.max(0, 1 - (t - sh.t0) * 5); X.translate(540, 360); X.scale(s2, s2); X.strokeText(sh.card, 0, 0); X.fillStyle = '#9fd0ff'; X.fillText(sh.card, 0, 0); X.restore(); }
 }
 window.render = render;
