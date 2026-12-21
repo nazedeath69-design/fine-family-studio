@@ -5,6 +5,7 @@ import json, os, subprocess
 import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); FPS = 30
 LINES = json.load(open(os.path.join(HERE, 'lines.json'))); VO = json.load(open(os.path.join(HERE, 'voice.json')))
+WORDS = json.load(open(os.path.join(HERE, 'words.json')))   # ../tools/words.py: Whisper word timings per line
 SFX = 'sfx/p1/'
 
 def env(path):   # mouth openness per frame from the take's loudness
@@ -17,7 +18,9 @@ lines, cues, caps = [], [], []
 def say(i, t0, text=None, hot=()):   # place line i at t0; returns its end time
     d = VO[i]['dur']; lines.append(dict(who=LINES[i]['who'], t0=round(t0, 3), t1=round(t0 + d, 3), env=env(VO[i]['file'])))
     cues.append(dict(t=round(t0, 3), layer='DLG', snd=VO[i]['file'], desc=f"{LINES[i]['who']}: {LINES[i]['text']}"))
-    caps.append(dict(t0=round(t0, 3), t1=round(t0 + max(d, .9) + .25, 3), text=text or LINES[i]['text'].replace('... ', ''), hot=list(hot)))
+    text = text or LINES[i]['text'].replace('... ', '')
+    ws = [round(t0 + w[1], 3) for w in WORDS[i]] if len(WORDS[i]) == len(text.split()) else None   # word-by-word reveal
+    caps.append(dict(t0=round(t0, 3), t1=round(t0 + max(d, .9) + .25, 3), text=text, hot=list(hot), ws=ws))
     return t0 + d
 def sfx(t, snd, g, **k): cues.append(dict(t=round(t, 3), layer=k.pop('layer', 'SFX'), snd=snd, g=g, desc=k.pop('desc', os.path.basename(snd)), **k))
 
@@ -96,6 +99,24 @@ for k in range(2): sfx(e8 + .2 + k * .45, SFX + 'bread_break.mp3', -11, d=.35, f
 shots = [dict(t0=0, t1=round(S1, 3), cam=[560, 1030, 1.0, 570, 1040, 1.06], clock=[6, 40], punch=[round(w1, 3)]),
          dict(t0=round(S1, 3), t1=round(cu, 3), cam=[560, 1130, .92, 560, 1140, .97], night=1, lightOn=round(lo, 3), clock=[3, 0], card='3:00 AM', punch=[round(sc, 3), round(g0, 3), round(lo, 3)]),
          dict(t0=round(cu, 3), t1=round(END, 3), cam=[860, 1010, 1.4], night=1, lightOn=0, clock=[3, 0])]
+# ---- cold open: the ending's glowing eyes and crunching come first, so second one asks the question (and the end loops to it)
+OPEN = 1.8
+def mv(x): return round(x + OPEN, 3)
+for l in lines: l['t0'], l['t1'] = mv(l['t0']), mv(l['t1'])
+for c in caps: c['t0'], c['t1'] = mv(c['t0']), mv(c['t1']); c['ws'] = c['ws'] and [mv(w) for w in c['ws']]
+for c in cues: c['t'] = mv(c['t'])
+for a in A.values():
+    for k in a:
+        k['t'] = mv(k['t'])
+        if 'jumpAt' in k: k['jumpAt'] = mv(k['jumpAt'])
+for sh in shots:
+    sh['t0'], sh['t1'] = mv(sh['t0']), mv(sh['t1']); sh['punch'] = [mv(x) for x in sh.get('punch', [])]
+    if sh.get('lightOn'): sh['lightOn'] = mv(sh['lightOn'])
+shots.insert(0, dict(t0=0, t1=OPEN, cam=[1010, 880, 1.9], night=1, clock=[3, 0]))
+A['dana'].insert(0, dict(t=0, x=1010, y=1140, dir=-1, sit=1, emo='chew', look=[0, 0], arms='hold'))   # eyes only, looking at us
+caps.insert(0, dict(t0=.12, t1=OPEN, text='WHO ATE THE LAST SLICE?', hot=['last', 'slice'], ws=None))
+for k in range(4): sfx(.2 + k * .4, SFX + 'bread_break.mp3', -13, d=.35, fo=.08, desc='cold open: crunch in the dark')
+S1 += OPEN; END += OPEN
 for a in A.values(): a.sort(key=lambda k: k['t'])
 tl = dict(fps=FPS, dur=round(END, 3), shots=shots, lines=lines, captions=caps,
           actors={k: dict(keys=v, glow=1 if k == 'dana' else 0) for k, v in A.items()},

@@ -129,8 +129,22 @@ function bean(id, p) {
     mouth(c, p, eyeY + H * .2, W, fx);
     if (c.stache) { path(() => { X.moveTo(fx - W * .17, eyeY + H * .17); X.quadraticCurveTo(fx, eyeY + H * .08, fx + W * .17, eyeY + H * .17); X.quadraticCurveTo(fx, eyeY + H * .13, fx - W * .17, eyeY + H * .17); }); fillStroke(c.hairCol, 7); }
     arms(c, p, top, H, W, ds, 'front');
+    marks(p, top, H, W, ds);
   }
   X.restore();
+}
+function marks(p, top, H, W, ds) {   // cartoon reaction marks: "!" pops over a shock, a sweat drop slides on nerves
+  if (p.emo === 'shock' && p.pop !== undefined && p.pop < .9) {
+    const k = Math.min(1, p.pop * 6), sc = k * (1 + .35 * Math.exp(-p.pop * 7) * Math.cos(p.pop * 22)), x = ds * W * .38, y = top - 70;
+    X.save(); X.translate(x, y); X.rotate(ds * .18); X.scale(sc, sc);
+    path(() => { X.moveTo(0, -60); X.lineTo(0, 0); }); X.lineWidth = 38; X.strokeStyle = INK; X.lineCap = 'round'; X.stroke(); X.lineWidth = 20; X.strokeStyle = '#ffd23f'; X.stroke();
+    path(() => oval(0, 34, 15, 15)); fillStroke('#ffd23f', 9); X.restore();
+  }
+  if (p.emo === 'scared' || (p.emo === 'sly' && p.mouth > 0)) {   // nervous: a drop slides down the side of the head
+    const u = (p.t * .8) % 1, x = -ds * W * .4, y = top + H * .12 + u * 50;
+    X.save(); X.globalAlpha = Math.min(1, (1 - u) * 3);
+    path(() => { X.moveTo(x, y - 26); X.quadraticCurveTo(x + 16, y, x, y + 12); X.quadraticCurveTo(x - 16, y, x, y - 26); }); fillStroke('#8fd3ff', 6); X.restore();
+  }
 }
 function hair(c, top, H, W, d, t, vx, bob) {
   if (c.hair === 'bun') { path(() => oval(0, top - 10 + bob * .12, W * .17, W * .15)); fillStroke(c.hairCol); path(() => rrect(-W * .13, top + 2, W * .26, 16, 8)); fillStroke('#ffcf3f', 7); }
@@ -193,18 +207,24 @@ function arms(c, p, top, H, W, d, layer) {
 }
 
 // ---------- captions ----------
-function caption(text, hot, k) {   // pop-in, white with black outline, highlighted words yellow
+function caption(c, t) {   // white with black outline, highlighted words yellow; with c.ws each word pops in as it is said
+  const text = c.text, hot = c.hot || [], k = t - c.t0;
   const words = text.split(' '); X.save(); X.textAlign = 'left'; X.textBaseline = 'middle';
-  const sz = 86, s = 1 + .18 * Math.max(0, 1 - k * 6); X.font = `${sz}px Luckiest`;
+  const sz = 86, s = c.ws ? 1 : 1 + .18 * Math.max(0, 1 - k * 6); X.font = `${sz}px Luckiest`; let wi = 0;
   const lines = [[]]; let wsum = 0;
   for (const w of words) { const ww = X.measureText(w + ' ').width; if (wsum + ww > 900 && lines.at(-1).length) { lines.push([]); wsum = 0; } lines.at(-1).push(w); wsum += ww; }
   X.translate(540, 560); X.scale(s, s);
   lines.forEach((ln, i) => {
     const str = ln.join(' '), y = (i - (lines.length - 1) / 2) * sz * 1.08; let x = -X.measureText(str).width / 2;
     for (const w of ln) {
-      const isHot = hot.includes(w.replace(/[^\w']/g, '').toLowerCase());
-      X.lineWidth = 18; X.strokeStyle = INK; X.lineJoin = 'round'; X.strokeText(w, x, y);
-      X.fillStyle = isHot ? '#ffd23f' : '#fff'; X.fillText(w, x, y); x += X.measureText(w + ' ').width;
+      const ww = X.measureText(w).width, w0 = c.ws ? c.ws[wi] : c.t0; wi++;
+      if (t >= w0 - .04) {   // layout is fixed for the whole line, so revealed words never shift
+        const isHot = hot.includes(w.replace(/[^\w']/g, '').toLowerCase()), ps = 1 + .28 * Math.max(0, 1 - (t - w0) * 7);
+        X.save(); X.translate(x + ww / 2, y); X.scale(ps, ps);
+        X.lineWidth = 18; X.strokeStyle = INK; X.lineJoin = 'round'; X.strokeText(w, -ww / 2, 0);
+        X.fillStyle = isHot ? '#ffd23f' : '#fff'; X.fillText(w, -ww / 2, 0); X.restore();
+      }
+      x += X.measureText(w + ' ').width;
     }
   });
   X.restore();
@@ -254,7 +274,7 @@ function render(t) {
   }
   if (sh.flash !== undefined && t >= sh.flash && t < sh.flash + .12) { X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = 'rgba(255,255,240,.5)'; X.fillRect(0, 0, 1080, 1920); }
   X.setTransform(1, 0, 0, 1, 0, 0);
-  for (const c of TL.captions) if (t >= c.t0 && t < c.t1) caption(c.text, c.hot || [], t - c.t0);
+  for (const c of TL.captions) if (t >= c.t0 && t < c.t1) caption(c, t);
   if (sh.card && t - sh.t0 < 1.4) { X.save(); X.font = '120px Luckiest'; X.textAlign = 'center'; X.lineWidth = 22; X.strokeStyle = INK; X.lineJoin = 'round'; const s2 = 1 + .2 * Math.max(0, 1 - (t - sh.t0) * 5); X.translate(540, 360); X.scale(s2, s2); X.strokeText(sh.card, 0, 0); X.fillStyle = '#9fd0ff'; X.fillText(sh.card, 0, 0); X.restore(); }
 }
 window.render = render;

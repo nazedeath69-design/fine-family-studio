@@ -2,6 +2,7 @@
 # Render "The Last Slice": picture (bean engine) + sound (studio mixer) -> the_last_slice.mp4 (1080x1920, 30 fps)
 set -e; cd "$(dirname "$0")"; OUT=${OUT:-out}; mkdir -p $OUT
 [ -f music/day_theme.wav ] || python3 ../tools/music.py music   # music is rebuilt, not stored
+[ -f words.json ] || /opt/cbx/bin/python ../tools/words.py voice.json words.json   # caption word timings
 python3 build.py
 python3 ../../skills/fine-family-studio/tools/episode_mix.py cues.json $OUT/mix.wav --sheet $OUT/audio_sheet.md
 # measured gain to -14 LUFS (single-pass loudnorm misses on a clip this short)

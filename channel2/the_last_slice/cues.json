@@ -1,9 +1,45 @@
 {
- "length": 28.911,
+ "length": 30.711,
  "lufs": -14,
  "cues": [
   {
-   "t": 0,
+   "t": 0.2,
+   "layer": "SFX",
+   "snd": "sfx/p1/bread_break.mp3",
+   "g": -13,
+   "desc": "cold open: crunch in the dark",
+   "d": 0.35,
+   "fo": 0.08
+  },
+  {
+   "t": 0.6,
+   "layer": "SFX",
+   "snd": "sfx/p1/bread_break.mp3",
+   "g": -13,
+   "desc": "cold open: crunch in the dark",
+   "d": 0.35,
+   "fo": 0.08
+  },
+  {
+   "t": 1.0,
+   "layer": "SFX",
+   "snd": "sfx/p1/bread_break.mp3",
+   "g": -13,
+   "desc": "cold open: crunch in the dark",
+   "d": 0.35,
+   "fo": 0.08
+  },
+  {
+   "t": 1.4,
+   "layer": "SFX",
+   "snd": "sfx/p1/bread_break.mp3",
+   "g": -13,
+   "desc": "cold open: crunch in the dark",
+   "d": 0.35,
+   "fo": 0.08
+  },
+  {
+   "t": 1.8,
    "layer": "AMB",
    "snd": "music/amb_kitchen.mp3",
    "g": -30,
@@ -12,7 +48,7 @@
    "fo": 0.3
   },
   {
-   "t": 0,
+   "t": 1.8,
    "layer": "MUS",
    "snd": "/home/user/fine-family-studio/channel2/the_last_slice/music/day_theme.wav",
    "g": -23,
@@ -22,19 +58,19 @@
    "fo": 0.15
   },
   {
-   "t": 0.15,
+   "t": 1.95,
    "layer": "DLG",
    "snd": "/tmp/claude-0/s/391580751063/scratchpad/vo_cache/milo_a6952ae606c7f6ba.wav",
    "desc": "milo: Okay. Nobody touches the last slice."
   },
   {
-   "t": 3.779,
+   "t": 5.579,
    "layer": "DLG",
    "snd": "/tmp/claude-0/s/391580751063/scratchpad/vo_cache/zoe_4e2904bae3b1ad1d.wav",
    "desc": "zoe: Obviously."
   },
   {
-   "t": 4.989,
+   "t": 6.789,
    "layer": "SFX",
    "snd": "sfx/p1/steps_stone.mp3",
    "g": -26,
@@ -43,20 +79,20 @@
    "fo": 0.2
   },
   {
-   "t": 6.189,
+   "t": 7.989,
    "layer": "SFX",
    "snd": "sfx/p1/meme_scratch.mp3",
    "g": -17,
    "desc": "record scratch: Dad sees the standoff"
   },
   {
-   "t": 7.089,
+   "t": 8.889,
    "layer": "DLG",
    "snd": "/tmp/claude-0/s/391580751063/scratchpad/vo_cache/rob_0feecb6dd36a9e18.wav",
    "desc": "rob: ... Nope."
   },
   {
-   "t": 8.084,
+   "t": 9.884,
    "layer": "SFX",
    "snd": "sfx/p1/steps_stone.mp3",
    "g": -27,
@@ -66,7 +102,7 @@
    "rate": 0.9
   },
   {
-   "t": 9.434,
+   "t": 11.234,
    "layer": "MUS",
    "snd": "/home/user/fine-family-studio/channel2/the_last_slice/music/sneak_theme.wav",
    "g": -22,
@@ -76,7 +112,7 @@
    "fo": 0.25
   },
   {
-   "t": 9.634,
+   "t": 11.434,
    "layer": "SFX",
    "snd": "sfx/p1/cloth.mp3",
    "g": -27,
@@ -85,38 +121,38 @@
    "fo": 0.4
   },
   {
-   "t": 13.584,
+   "t": 15.384,
    "layer": "DLG",
    "snd": "/tmp/claude-0/s/391580751063/scratchpad/vo_cache/zoe_9bac3184ebbc7edc.wav",
    "desc": "zoe: Whoa!"
   },
   {
-   "t": 14.569,
+   "t": 16.369,
    "layer": "DLG",
    "snd": "/home/user/fine-family-studio/channel2/the_last_slice/voice/milo_zoe.wav",
    "desc": "milo: Zoe?!"
   },
   {
-   "t": 15.591,
+   "t": 17.391,
    "layer": "DLG",
    "snd": "/tmp/claude-0/s/391580751063/scratchpad/vo_cache/zoe_69631ed63445535e.wav",
    "desc": "zoe: What are you doing here?!"
   },
   {
-   "t": 17.635,
+   "t": 19.435,
    "layer": "DLG",
    "snd": "/tmp/claude-0/s/391580751063/scratchpad/vo_cache/milo_120c1e36580be5de.wav",
    "desc": "milo: ... Getting water."
   },
   {
-   "t": 19.929,
+   "t": 21.729,
    "layer": "SFX",
    "snd": "sfx/vo_gasp.wav",
    "g": -10,
    "desc": "vo_gasp.wav"
   },
   {
-   "t": 19.989,
+   "t": 21.789,
    "layer": "SFX",
    "snd": "sfx/vo_gasp.wav",
    "g": -11,
@@ -124,14 +160,14 @@
    "rate": 1.15
   },
   {
-   "t": 20.379,
+   "t": 22.179,
    "layer": "SFX",
    "snd": "sfx/p1/meme_trombone.mp3",
    "g": -17,
    "desc": "sad trombone: the box is empty"
   },
   {
-   "t": 21.629,
+   "t": 23.429,
    "layer": "SFX",
    "snd": "sfx/p1/bread_break.mp3",
    "g": -11,
@@ -140,7 +176,7 @@
    "fo": 0.08
   },
   {
-   "t": 22.049,
+   "t": 23.849,
    "layer": "SFX",
    "snd": "sfx/p1/bread_break.mp3",
    "g": -11,
@@ -149,7 +185,7 @@
    "fo": 0.08
   },
   {
-   "t": 22.469,
+   "t": 24.269,
    "layer": "SFX",
    "snd": "sfx/p1/bread_break.mp3",
    "g": -11,
@@ -158,7 +194,7 @@
    "fo": 0.08
   },
   {
-   "t": 22.889,
+   "t": 24.689,
    "layer": "SFX",
    "snd": "sfx/p1/bread_break.mp3",
    "g": -11,
@@ -167,20 +203,20 @@
    "fo": 0.08
   },
   {
-   "t": 23.609,
+   "t": 25.409,
    "layer": "SFX",
    "snd": "sfx/w_click.wav",
    "g": -8,
    "desc": "light switch"
   },
   {
-   "t": 24.679,
+   "t": 26.479,
    "layer": "DLG",
    "snd": "/tmp/claude-0/s/391580751063/scratchpad/vo_cache/dana_8a1087b8920275a6.wav",
    "desc": "dana: ... Was that a rule?"
   },
   {
-   "t": 26.611,
+   "t": 28.411,
    "layer": "SFX",
    "snd": "sfx/p1/bread_break.mp3",
    "g": -11,
@@ -189,7 +225,7 @@
    "fo": 0.08
   },
   {
-   "t": 26.661,
+   "t": 28.461,
    "layer": "MUS",
    "snd": "/home/user/fine-family-studio/channel2/the_last_slice/music/day_theme.wav",
    "g": -25,
@@ -199,7 +235,7 @@
    "fo": 0.6
   },
   {
-   "t": 27.061,
+   "t": 28.861,
    "layer": "SFX",
    "snd": "sfx/p1/bread_break.mp3",
    "g": -11,
