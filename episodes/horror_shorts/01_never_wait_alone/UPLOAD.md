@@ -9,7 +9,7 @@ At 3 AM, I was the only one there. Then the lamp went out.
 Would you have got on the bus? Tell me in the comments.
 Part 2 is coming. Subscribe so you don't miss what happens after "One."
 
-An original pixel horror story from The Fine Family.
+An original pixel horror story by LifeOfTravelerOG.
 
 Sounds: real recordings from Freesound (CC0), with thanks to gladkiy, lauramellis, kyles, howebzar, RaspberryTickle, unfa, Infinita08, waveplaySFX, Kinoton, Sheyvan, seth-m, G.Lamont, patobottos and 13FPanska_Sychra_Petr.
 

@@ -8,7 +8,7 @@ Now something in the trees is counting me, and every time the lamp goes out, it 
 
 GET ON or STAY? The most popular answer in the comments decides what happens in Part 3.
 
-An original pixel horror story from The Fine Family.
+An original pixel horror story by LifeOfTravelerOG.
 
 Sounds: real recordings from Freesound.
 "fizz.wav" by Sparrer (https://freesound.org/s/50043) and "Creaking Chair straining under stress long slow stress strain door opening.wav" by MattRuthSound (https://freesound.org/s/528987), both CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), trimmed.

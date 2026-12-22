@@ -2,7 +2,8 @@
 import sys, os, json, subprocess, shutil; D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [D, os.path.join(D, '..'), os.path.join(D, '../cast')]
 import numpy as np
 from engine.px import *
-A = os.path.join(D, '../../../skills/fine-family-studio/assets/sfx/p1'); SR = 48000; TMP = os.environ.get('HS_TMP', '/tmp/hs01'); OUT = os.path.join(D, 'never_wait_alone.mp4')
+from engine.short import mark
+A = os.path.join(D, '../../../skills/fine-family-studio/assets/sfx/p1'); SR = 48000; TMP = os.environ.get('HS_TMP', '/tmp/hs01'); OUT = os.path.join(D, 'never_wait_alone_watermark.mp4')   # never_wait_alone.mp4 is the first version, without it
 LINES = json.load(open(f'{D}/lines.json')); VO = json.load(open(f'{D}/voice/words.json'))   # per line: file, dur, words [[word,start,end]]
 GAP = [.12, .22, .35, .40, 1.05, .40, .30, .45, .35, 1.75, 1.05, 1.75, .95]
 T0 = []; t = 0
@@ -75,9 +76,9 @@ def hud(img, name, t, now):
 def frame(i):
     name, a, b = next(c for c in cut if c[1] <= i < c[2]); t = (i - a) / FPS; now = i / FPS
     if name == 'end':
-        img = np.zeros((H, W, 3), np.uint8); img[:] = (4, 6, 10)
+        img = np.zeros((H, W, 3), np.uint8); img[:] = (4, 6, 10); img = mark(img, 322, .8)
         return label(label(img, 78, 214, 'PART 2', (240, 90, 50), 24, True, n=99), 91, 246, 'NEVER WAIT ALONE', (150, 160, 160), 8) if t > .12 else img
-    return caption(hud(shot(name, t, (b - a) / FPS, now).copy(), name, t, now), now, 368 if name in ('alone', 'dark', 'arrive', 'leave') else 282 if name == 'counting' else 300)   # wide shots: on the kerb, clear of hands and faces
+    y = 368 if name in ('alone', 'dark', 'arrive', 'leave') else 282 if name == 'counting' else 300; return caption(mark(hud(shot(name, t, (b - a) / FPS, now).copy(), name, t, now), y + 22), now, y)   # wide shots: on the kerb, clear of hands and faces
 def frames(k, n):   # worker k of n writes its share as a lossless chunk
     s, e = NF * k // n, NF * (k + 1) // n; os.makedirs(TMP, exist_ok=True)
     p = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', 'pipe:0', '-c:v', 'libx264rgb', '-qp', '0', '-preset', 'veryfast', f'{TMP}/c{k}.mkv'], stdin=subprocess.PIPE)

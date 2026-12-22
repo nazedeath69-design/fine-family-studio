@@ -38,9 +38,9 @@ def caption(img, now, CAP, y=300):
                 d.text((x, y), w, fill=col, font=f, stroke_width=2, stroke_fill=(5, 8, 14)); x += round(n) + sp
             return np.array(im)
     return img
-MARK = '@THEFINEFAMILYREAL'   # the channel's handle
-def mark(img, y, a=.62):   # watermark: see-through with a dark edge, centred just under the captions, so cropping it out also cuts the captions
-    im = Image.fromarray(img); d = ImageDraw.Draw(im); d.fontmode = '1'; d.text((round((W - d.textlength(MARK, fnt(8))) / 2), y), MARK, fill=(250, 246, 232), font=fnt(8), stroke_width=1, stroke_fill=(5, 8, 14)); return (img * (1 - a) + np.array(im) * a).astype(np.uint8)
+MARK = 'LifeOfTravelerOG'   # chosen by the director
+def mark(img, y, a=.55):   # watermark: see-through with a dark edge, centred just under the captions, so cropping it out also cuts the captions. This font keeps the small letters
+    im = Image.fromarray(img); d = ImageDraw.Draw(im); d.fontmode = '1'; f = fnt(8, font='PressStart2P-Regular.ttf'); d.text((round((W - d.textlength(MARK, f)) / 2), y), MARK, fill=(250, 246, 232), font=f, stroke_width=1, stroke_fill=(5, 8, 14)); return (img * (1 - a) + np.array(im) * a).astype(np.uint8)
 def arrow(img, x, y, c=(92, 214, 200)):
     for i in range(4): img[y + i:y + 7 - i, x + i] = c
     return img

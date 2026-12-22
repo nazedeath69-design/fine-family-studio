@@ -5,6 +5,6 @@ One insane rule per Short, a hook in frame 1, a cliffhanger at the end. Vertical
 - `brand/`: `pfp.png`, `banner.png` (2560x1440, text inside the phone-safe middle), made by `brand.py`.
 - `01_never_wait_alone/`: `wide.py` (bus stop), `passenger.py`, `bus.py`, `counter.py` (shots), `CONTRACT.md` (cast, rules, shot list), `cast_sheet.py`, `UPLOAD.md` (title and description; the director uploads by hand).
 - `02_now_there_are_two/`: Part 2 (`make.py` timeline and mix, `counter_close.py`, `counter_wide.py`, `marks.py`, `newcomer.py`, `seat.py`, `CONTRACT.md`, `UPLOAD.md`). Part 3 follows the most popular comment, GET ON or STAY.
-- `engine/short.py`: the shared builder (cuts, captions, HUD, watermark `MARK`, mix, render) for Part 2 onwards. The director wants the watermark on the videos.
+- `engine/short.py`: the shared builder (cuts, captions, HUD, watermark `MARK`, mix, render) for Part 2 onwards. The director wants `LifeOfTravelerOG` on every video.
 - Voices: `skills/fine-family-studio/tools/vo.py prep lines.json voice/prep.json` (characters `hor`, `str`; local Chatterbox), then `/opt/cbx/bin/python align.py` for word times.
-- Build: `python3 make.py all` (about 2 min), `make.py plan` = timeline, `make.py still 12.5 out.png` = one frame. Check: `/opt/cbx/bin/python check_mix.py never_wait_alone.mp4`.
+- Build: `python3 make.py all` (about 2 min), `make.py plan` = timeline, `make.py still 12.5 out.png` = one frame. Check: `/opt/cbx/bin/python check_mix.py never_wait_alone_watermark.mp4`.
