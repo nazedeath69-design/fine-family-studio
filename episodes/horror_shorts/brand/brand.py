@@ -6,11 +6,11 @@ from bus import stamp
 
 def pfp():   # his face under the lamp, eyes sliding to what is behind him; made to read inside a circle at 48 px
     G = 14; fl = 1.; pool = lamp(262, 80, 330, 1.1)
-    img = compose([(wren.bg_woods(11), 0, 0, .55 + pool * .45), (wren.f_back(), 0, G, fl), (wren.f_head(), 0, G, fl), (wren.f_eyes('wide', 7, 0, .86), 0, G, fl), (wren.f_brows('uneasy'), 0, G, fl), (wren.f_mouth('uneasy'), 0, G, fl), (wren.f_hat(), 0, G, fl), (wren.f_body(), 0, G, fl)])
+    img = compose([(wren.bg_woods(11), 0, 0, .55 + pool * .45), (wren.f_back(), 0, G, fl), (wren.f_head(), 0, G, fl), (wren.f_eyes('wide', 5, 0, .86), 0, G, fl), (wren.f_brows('uneasy'), 0, G, fl), (wren.f_mouth('uneasy'), 0, G, fl), (wren.f_hat(), 0, G, fl), (wren.f_body(), 0, G, fl)])
     for ex in (229, 241): k = np.hypot((XX - ex) / 3.2, (YY - 158) / 4.6) < 1; free = wren.skin_at(wren.merge(wren.f_back(), wren.f_head(), wren.f_hat(), wren.f_body()), 0, G); img[k & ~free] = RAMP[MATS['eye'], 5]; img[(np.hypot(XX - ex, YY - 158) < 1.6) & ~free] = RAMP[MATS['eye'], 7]
     return img[44:314]
 
-BW, BH, DX, DY = 640, 360, 62, -126   # the bus stop of the first Short moved so that Wren fills the strip every device shows (rows 127..233)
+BW, BH, DX, DY = 640, 360, 62, -122   # the bus stop of the first Short moved so that Wren fills the strip every device shows (rows 127..233)
 GY = wide.GY + DY
 @cached
 def b_sky():
@@ -33,9 +33,9 @@ def b_woods(i):
 def b_ground():
     L = Layer(BW, BH); g = streaks(L.m.shape, 50, 4, 16); st = blobs(L.m.shape, 51, 20, 3); r = np.random.default_rng(8); L.put(L.yy >= GY - 3, 'grass', np.clip(.36 + .06 * g + .08 * st, 0, 1)); x = 80
     while x < 314: w = int(r.integers(15, 27)); q = L.rect(x, GY - 3, w - 1, 11); L.put(q, 'road', np.clip(.70 + .05 * g + r.normal(0, .03), 0, 1)); L.rim(q, 0, -1, .1, -.22); x += w
-    q = L.rect(-PAD, GY + 8, BW + 2 * PAD, 7); L.put(q, 'road', np.clip(.60 + .06 * g, 0, 1)); L.rim(q, 0, -1, .2, -.35); L.put(L.yy >= GY + 15, 'road', np.clip(.40 + .07 * g + .09 * st - .0006 * (L.yy - GY), 0, 1))
+    L.put(L.rect(x - 1, GY - 3, 2, 11), 'road', .08); q = L.rect(-PAD, GY + 8, BW + 2 * PAD, 7); L.put(q, 'road', np.clip(.60 + .06 * g, 0, 1)); L.rim(q, 0, -1, .2, -.35); L.put(L.yy >= GY + 15, 'road', np.clip(.40 + .07 * g + .09 * st - .0006 * (L.yy - GY), 0, 1))
     for x0 in range(-30, BW, 92): L.put(L.poly([(x0, 306), (x0 + 50, 306), (x0 + 46, 312), (x0 - 7, 312)]), 'white', np.clip(.46 + .1 * g, 0, 1))
-    tufts(L, -PAD, 84, GY, 'grass', 2, 5, 14, .4); tufts(L, 312, BW + PAD, GY, 'grass', 3, 5, 15, .4); tufts(L, 80, 314, GY - 2, 'grass', 4, 2, 6, .42, 5); return L
+    tufts(L, -PAD, 84, GY, 'grass', 2, 5, 14, .4); tufts(L, 312, BW + PAD, GY, 'grass', 3, 5, 15, .4); tufts(L, 80, 314, GY - 2, 'grass', 4, 2, 6, .42, 5); tufts(L, x - 3, x + 14, GY + 8, 'grass', 6, 5, 12, .38, 1); return L
 @cached
 def b_front():
     L = Layer(BW, BH); trunk(L, 2, -PAD, BH + PAD, 34, 'near', 71, .42, 1, 4); branch(L, 636, 30, 200, 80, 6, 'near', 15, .4, 4); branch(L, 10, 60, 30, 70, 6, 'near', 12, .4, 4); r = np.random.default_rng(3)
