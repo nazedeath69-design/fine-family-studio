@@ -3,14 +3,14 @@
 const S = { rewind: 1.5, d1: 2.4, d3: 6, d5: 9, d10: 12.5, d20: 16.5, d30: 20.5, d45: 24.5, d60: 28 };
 const DAYS = [[0, 60], [1.5, 60], [2.4, 1], [6, 1.6], [6.6, 3], [9, 3.7], [9.6, 5], [12.5, 6], [13.2, 10], [16.5, 12], [17.2, 20], [20.5, 22], [21.2, 30], [24.5, 33], [25.2, 45], [27.4, 48], [28, 60], [30, 60]];
 function dayAt(t) { let i = 0; while (i < DAYS.length - 2 && DAYS[i + 1][0] <= t) i++; const a = DAYS[i], b = DAYS[i + 1]; return lerp(a[1], b[1], clamp((t - a[0]) / (b[0] - a[0]))); }
-const SCAM = [[0, 135, 215, 1.2], [1.5, 135, 205, 1.35], [2.4, 135, 262, 1], [3.6, 135, 262, 1], [4.6, 118, 190, 1.7], [6, 118, 195, 1.75], [6.9, 125, 235, 1.6], [9, 125, 230, 1.7], [9.8, 135, 190, 1.45], [12.5, 135, 180, 1.55], [13.4, 135, 165, 1.3], [16.5, 135, 160, 1.2], [17.4, 135, 285, 1.6], [20.5, 135, 290, 1.7], [21.3, 135, 165, 1.35], [24.5, 135, 155, 1.25], [25.3, 135, 250, 1], [27.6, 135, 250, 1], [28.6, 135, 215, 1.18], [30, 135, 215, 1.2]];
+const SCAM = [[0, 135, 215, 1.2], [1.5, 135, 205, 1.35], [2.4, 135, 262, 1], [3.6, 135, 262, 1], [4.6, 118, 190, 1.7], [6, 118, 195, 1.75], [6.9, 125, 235, 1.6], [9, 125, 230, 1.7], [9.8, 135, 190, 1.45], [12.5, 135, 180, 1.55], [13.4, 135, 165, 1.3], [16.5, 135, 160, 1.2], [17.4, 135, 285, 1.6], [20.5, 135, 290, 1.7], [21.2, 135, 165, 1.35], [22.9, 135, 180, 2], [23.08, 135, 198, 1.12], [24.5, 135, 198, 1.12], [25.3, 135, 250, 1], [27.6, 135, 250, 1], [28.6, 135, 215, 1.18], [30, 135, 215, 1.2]];
 function scamAt(t) { let i = 0; while (i < SCAM.length - 2 && SCAM[i + 1][0] <= t) i++; const a = SCAM[i], b = SCAM[i + 1], k = smooth((t - a[0]) / (b[0] - a[0])); return { x: lerp(a[1], b[1], k), y: lerp(a[2], b[2], k), z: lerp(a[3], b[3], k) }; }
 
 // ---- beat grid: 128 BPM, 16 bars = 30 s, drop at 2.4 s. warp() turns real time into story time so every day jump lands on a beat ----
 const BEAT = 60 / 128, DROP = 2.4, MARKS = [[0, 0], [2.4, 2.4], ...[[6, 8], [9, 14], [12.5, 22], [16.5, 30], [20.5, 39], [24.5, 47], [28, 55]].map(([s, b]) => [s, DROP + b * BEAT]), [30, 30]];
 function warp(t) { let i = 0; while (i < MARKS.length - 2 && MARKS[i + 1][1] <= t) i++; const a = MARKS[i], b = MARKS[i + 1]; return lerp(a[0], b[0], (t - a[1]) / (b[1] - a[1])); }
 const KICKS = [0, .75, 2.5];   // beats in a bar, same as the drums in sound.py
-function thump(t) { const all = ((t - DROP) / BEAT + 64) % 64, bar = Math.floor(all / 4), b = all % 4; if (bar === 7 || bar === 15) return 0; return Math.max(...KICKS.map(k => b >= k ? Math.exp(-(b - k) * 5) : 0)); }
+function thump(t) { const all = ((t - DROP) / BEAT + 64) % 64, bar = Math.floor(all / 4), b = all % 4; if (bar === 7 || bar === 10 || bar === 15) return 0; return Math.max(...KICKS.map(k => b >= k ? Math.exp(-(b - k) * 5) : 0)); }
 const rgb = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
 const R = o => o.split(' ').map(rgb);
 const PAL = {   // dark -> light ramps
@@ -78,7 +78,7 @@ function ball(g, x, y, r, ramp, seed, spk = 1) {   // shaded, speckled spore hea
   for (let j = -Rr - 1; j <= Rr + 1; j++) for (let i = -Rr - 1; i <= Rr + 1; i++) { const q = Math.hypot(i, j) / r; if (q > 1.16) continue;
     const c = q > .98 ? ramp[0] : tone(ramp, .62 - (i * .32 + j * .5) / r - q * q * .22 + (spk ? (hash(i + seed * 7, j) - .5) * .34 : 0), x + i, y + j); g.fillStyle = css(c); g.fillRect(x + i, y + j, 1, 1); }
 }
-const towerK = (w, d) => clamp((d - w.born) / 5);
+const towerK = (w, d) => clamp((d - w.born) / 5) * (1 - .93 * burnt(w.x, NOW));
 function stalk(g, t, w, base, d) {
   const k = towerK(w, d); if (k <= 0) return; const h = w.h * smooth(k), sway = Math.sin(t * TAU / 5 + w.x) * 1.5 * k, ramp = PAL[w.kind], st = w.kind === 'black' ? PAL.white : PAL.green;
   const pt = u => [w.x + w.lean * u * u * k + sway * u, base - h * u];
@@ -89,10 +89,34 @@ function stalk(g, t, w, base, d) {
   } else ball(g, hx, hy - rr, rr, ripe > .3 ? ramp : PAL.white, w.x);
 }
 
+// ---- the power-up (story time): charge for one bar, blast right, then left; the mould grows back by day 45 ----
+const PW0 = 21, BR = 23, BL = 23.75, BE = 24.45;
+const powerAt = t => t < 1.5 || t >= 28 ? .45 : t < 2.2 ? .45 * (1 - ramp(t, 1.5, 2.1)) : t < BR ? ramp(t, PW0, 22.8) * .9 : t < 24.9 ? 1 - ramp(t, 24.45, 24.9) : 0;
+const beamDir = t => t >= BR && t < BL - .04 ? 1 : t >= BL && t < BE ? -1 : 0;
+const hitTime = x => (x > 135 ? BR : BL) + .03 + Math.abs(x - 135) / 900;   // when the beam front reaches x
+const burnt = (x, t) => t < BR || t > 27 ? 0 : ramp(t, hitTime(x), hitTime(x) + .12) * (1 - ramp(t, 24.7, 25.9));
+let NOW = 0;
+function aura(g, x, y, t, k) {   // jagged flame tongues, floating crumbs, glowing cracks in the crust
+  if (k <= .02) return; const f = Math.floor(t * 20) % 600;
+  for (let i = -30; i <= 30; i++) { const edge = 1 - (i / 31) ** 2, h = k * edge * (44 + 16 * Math.sin(i * .9 + f * 1.7) + 26 * hash(Math.floor((i + 40) / 3), f)); if (h < 2) continue;
+    for (let j = 0; j < h; j++) { const u = j / h; if (u > .55 && (x + i + j + f & 1)) continue; px(g, x + i, y - j, 1, 1, u + Math.abs(i) / 60 < .42 ? '#fff0a8' : u + Math.abs(i) / 90 < .75 ? '#ffb02e' : '#f0561d'); } }
+  for (let i = 0; i < 14 * k; i++) { const u = (t * (1 + (i % 2)) + hash(i, 5)) % 1, X0 = x + (hash(i, 6) - .5) * 100; px(g, X0, y - u * 62, 3, 3, '#3e1d10'); px(g, X0, y - u * 62, 2, 2, '#e8bf80'); }
+  for (let i = 0; i < 5; i++) { let cx = x + (i - 2) * 7, cy = y; for (let s = 0; s < 26 * k; s++) { cx += (i - 2) * .35 + (hash(i * 40 + s, 9) - .5) * 2.4; cy += .75; px(g, cx - 1, cy, 3, 1, '#3e1d10'); px(g, cx, cy, 1, 1, s < 16 ? '#ffd45a' : '#f0561d'); } }
+  if (f % 4 < 2) for (const s of [-1, 1]) { let bx = x + s * 17, by = y - 6; for (let i = 0; i < 9 * k; i++) { const nx = bx + (hash(f, i + s * 20) - .4) * 7 * s, ny = by - 5; line(g, bx, by, nx, ny, '#c9fff0', 1); bx = nx; by = ny; } }   // crackle
+}
+function beam(g, x, y, t) {   // headlamp beam: hard pixel bands, a bright muzzle, chunks of blown-up mould
+  const s = beamDir(t); if (!s) return; const t0 = s > 0 ? BR : BL, len = Math.min(190, (t - t0) * 1400 + 20), f = Math.floor(t * 30), wob = Math.sin(f * 2.1) * 2, end = (s > 0 ? BL : BE) - t, sq = clamp(end / .12);
+  for (let i = 0; i < len; i++) { const w = (9 + Math.min(12, i * .16) + wob + Math.sin(i * .35 - f * 2) * 1.6) * sq, X0 = x + s * i; for (const [q, c] of [[1.35, '#f0561d'], [1.1, '#ffb02e'], [.8, '#fff0a8'], [.45, '#ffffff']]) px(g, X0, y - w * q, 1, w * q * 2, c); }
+  disc(g, x, y, (12 + wob) * sq, '#ffb02e'); disc(g, x, y, (8 + wob) * sq, '#ffffff');
+}
+function debris(g, t) { if (t < BR || t > 25) return;
+  for (const [n, w] of TOWER.entries()) { const u = t - hitTime(w.x); if (u < 0 || u > .9) continue; const s = w.x > 135 ? 1 : -1, r = PAL[w.kind];
+    for (let i = 0; i < 9; i++) { const X0 = w.x + s * u * (30 + hash(n, i) * 120), Y0 = 190 - hash(n, i + 20) * w.h - u * (90 + hash(n, i + 40) * 90) + u * u * 260, z = Math.ceil((1 - u) * (2 + hash(n, i + 60) * 4)); if (Y0 > 205) continue; px(g, X0 - 1, Y0 - 1, z + 2, z + 2, css(r[0])); px(g, X0, Y0, z, z, css(r[2 + i % 3])); } } }
+
 // ---- Nib: a toasted crumb with a hard hat and headlamp. (x, y) = ground point ----
 const heat = (c, k, j) => { k *= clamp((8 - j) / 14); return [c[0], lerp(c[1], 58, k), lerp(c[2], 40, k)]; };   // anger flushes him red from the top
 function nib(g, x, y, t, o = {}) {
-  const { dir = 1, walk = 0, look = [0, 0], mood = 'ok', wave = 0, fuzz = 0, tilt = 0, lamp = 1 } = o; x = Math.round(x);   // he is always angry: 'ok' grumpy, 'yuck' gritted teeth, 'wow' full rage
+  const { dir = 1, walk = 0, look = [0, 0], mood = 'ok', wave = 0, fuzz = 0, tilt = 0, lamp = 1, power = 0 } = o; x = Math.round(x);   // he is always angry: 'ok' grumpy, 'yuck' gritted teeth, 'wow' full rage
   const rage = mood === 'wow', ph = t * 13, bob = walk ? Math.round(Math.abs(Math.sin(ph)) * 3) : rage ? Math.floor(t * 30) & 1 : Math.round((Math.sin(t * TAU / 2.5 + .4) + 1) * .5), by = Math.round(y) - 14 - bob, c = PAL.bread, ink = '#2a130c';
   if (lamp) for (let i = 12; i < 74; i += 1) for (let j = -i * .3; j <= i * .3; j++) if (((x + i * dir) + Math.round(by + j) * 2 & 3) === 0) { g.fillStyle = `rgba(255,236,150,${(.55 * (1 - i / 74)).toFixed(2)})`; g.fillRect(x + dir * i, Math.round(by - 10 + j + i * .12), 1, 1); }   // dithered headlamp beam
   for (const s of [-1, 1]) { const st = walk ? Math.round(Math.sin(ph) * 3 * s) : 0, up = walk ? Math.max(0, Math.round(Math.cos(ph) * 2 * s)) : 0; px(g, x + s * 5 - 1 + st * .5, by + 8, 3, 6 + bob - up, ink); px(g, x + s * 5 - 2 + st + (dir > 0 ? 0 : -1), by + 12 + bob - up, 6, 3, '#7a2f22'); px(g, x + s * 5 - 2 + st + (dir > 0 ? 0 : -1), by + 14 + bob - up, 6, 1, ink); }
@@ -114,7 +138,9 @@ function nib(g, x, y, t, o = {}) {
   else { px(g, x - 3 + dir, by + 5, 7, 1, ink); px(g, x - 4 + dir, by + 6, 2, 2, ink); px(g, x + 3 + dir, by + 6, 2, 2, ink); }   // scowl
   for (let j = 0; j < 8; j++) { const w = [5, 8, 10, 11, 12, 12, 12, 14][j]; px(g, x - w - 1, by - 15 + j, w * 2 + 3, 1, ink); px(g, x - w, by - 15 + j, w * 2 + 1, 1, j === 7 ? '#c8551a' : j < 2 ? '#ffc94d' : '#f58a26'); if (j > 0 && j < 7) px(g, x - w + 1, by - 15 + j, 4, 1, '#ffd98a'); }   // hard hat
   px(g, x - 1, by - 16, 3, 7, '#c8551a'); px(g, x + dir * 6 - 3, by - 14, 7, 7, ink); px(g, x + dir * 6 - 2, by - 13, 5, 5, lamp ? '#fff7c0' : '#8a8f94'); px(g, x + dir * 6 - 1, by - 12, 2, 2, '#fff');
-  for (let i = 0; i < fuzz * 26; i++) { const a = -Math.PI * hash(i, 77), hx = x + Math.cos(a) * 13, hy = by - 9 + Math.sin(a) * 7; line(g, hx, hy, hx + Math.cos(a) * 3, hy - 3 - hash(i, 3) * 3, i % 3 ? css(PAL.white[3]) : css(PAL.green[3])); }   // he goes mouldy too
+  if (power > .05) for (const [a, l] of [[-1.25, 15], [-.85, 21], [-.45, 26], [0, 31], [.4, 25], [.8, 22], [1.2, 14]]) {   // the mould on his hat flares into tall spikes
+    const L2 = l * power * (.92 + .08 * Math.sin(t * TAU * 4 + a * 5)), bx = x + a * 9, y0 = by - 11 + Math.abs(a) * 3; for (const [e, c] of [[2, ink], [1, css(PAL.green[3])], [0, '#e6fff0']]) for (let j = -e; j < L2 + e; j++) { const w = (1 - j / (L2 + e)) * 4.2 * (e === 0 ? .4 : 1) + (e === 2 ? 1 : 0); px(g, bx + Math.sin(a) * j - w, y0 - Math.cos(a) * j, Math.max(1, w * 2), 1, c); } }
+  for (let i = 0; i < fuzz * 26 * (power > .05 ? 0 : 1); i++) { const a = -Math.PI * hash(i, 77), hx = x + Math.cos(a) * 13, hy = by - 9 + Math.sin(a) * 7; line(g, hx, hy, hx + Math.cos(a) * 3, hy - 3 - hash(i, 3) * 3, i % 3 ? css(PAL.white[3]) : css(PAL.green[3])); }   // he goes mouldy too
 }
 
 // ---- the set, painted per pixel ----
@@ -155,14 +181,14 @@ function drawSet(g, t, d) {
 function groundAt(x, d) { return Math.round(layers(x, d)[0]); }
 const HSH = Array.from({ length: 1024 }, (_, i) => css(PAL.white[[0, 1, 2, 2, 3, 4][Math.floor(hash(i, 88) * 6)]]));
 function drawWorld(g, t) {   // g: 310x520 context, world origin at (20,20)
-  const d = dayAt(t); g.setTransform(1, 0, 0, 1, 0, 0); drawSet(g, t, d); g.setTransform(1, 0, 0, 1, OX, OY);
+  const d = dayAt(t); NOW = t; g.setTransform(1, 0, 0, 1, 0, 0); drawSet(g, t, d); g.setTransform(1, 0, 0, 1, OX, OY);
   for (const [x, y, day, len] of HYPH) if (d > day) { const fresh = d - day < .35, Y = groundAt(x, d) + y; px(g, x, Y, 1, 1, fresh ? '#fff' : HSH[(len * 7 + Math.round(x) * 3 & 1023)]); if (len < 14) px(g, x + 1, Y, 1, 1, css(PAL.white[1])); }
   const back = TOWER.filter(w => w.z < .55), front = TOWER.filter(w => w.z >= .55);
   for (const w of back) stalk(g, t, w, groundAt(w.x, d), d);
   fuzz(g, t, d, 0);
   scene(g, t, d);
   for (const w of front) stalk(g, t, w, groundAt(w.x, d) + 3, d);
-  fuzz(g, t, d, 1); slime(g, t, d); spores(g, t, d);
+  fuzz(g, t, d, 1); debris(g, t); beam(g, 135 + beamDir(t) * 7, groundAt(135, d) - 26, t); slime(g, t, d); spores(g, t, d);
 }
 function fuzz(g, t, d, front) {   // soft white lawn along the crust
   for (let i = 0; i < 520; i++) { const x = -18 + (i * .588) + hash(i, front + 11) * 2, c = COL.find(c => Math.abs(c[0] - x) < colonyR(c, d) * 1.02); if (!c) continue;
@@ -183,14 +209,14 @@ const HERO = t => { const k = clamp((t - 3.1) / 1.6); return [96 + Math.sin(k * 
 function scene(g, t, d) {   // what Nib does
   const gy = x => groundAt(x, d) + 1;
   if (t >= 3.1 && t < 7.2) { const [x, y] = HERO(t); ball(g, x, y, 3.2 + ramp(t, 5.4, 6.6) * 1.6, PAL.green, 3); }
-  if (t < S.rewind || t >= S.d60) { nibHome(g, t, d, gy); nib(g, 135, gy(135), t, { wave: 1, fuzz: 1, look: [0, 0] }); }
-  else if (t < S.d1) { nib(g, 135, gy(135), t, { mood: 'wow', fuzz: 1 - ramp(t, 1.5, 2.2), lamp: 0 }); }
+  if (t < S.rewind || t >= S.d60) { nibHome(g, t, d, gy); aura(g, 135, gy(135), t, powerAt(t)); nib(g, 135, gy(135), t, { wave: 1, fuzz: 1, power: powerAt(t) * 1.4, look: [0, 0] }); }
+  else if (t < S.d1) { aura(g, 135, gy(135), t, powerAt(t)); nib(g, 135, gy(135), t, { mood: 'wow', fuzz: 1 - ramp(t, 1.5, 2.2), power: powerAt(t) * 1.4, lamp: 0 }); }
   else if (t < S.d3) { const x = lerp(230, 135, ramp(t, 2.4, 4.2)); nib(g, x, gy(x), t, { dir: -1, walk: t < 4.2, look: [-1, t < 4.6 ? -.6 : .6], mood: t > 4.7 ? 'wow' : 'ok' }); }
   else if (t < S.d5) nib(g, 135 + ramp(t, 6.2, 6.8) * 14, gy(140) - Math.round(Math.abs(Math.sin(clamp((t - 6.2) / .6) * Math.PI)) * 12), t, { dir: -1, look: [-1, 1], mood: 'wow' });
   else if (t < S.d10) { const x = 149 - ramp(t, 9.2, 11.6) * 14; nib(g, x, gy(x) + 2, t, { dir: -1, walk: t > 9.2 && t < 11.6, look: [-1, 0], mood: t > 11.4 ? 'wow' : 'yuck' }); }
   else if (t < S.d20) nib(g, 135, gy(135), t, { dir: t < 14.6 ? -1 : 1, look: [t < 14.6 ? -1 : 1, -1], mood: 'wow' });
   else if (t < S.d30) { const x = 205 - (t - S.d20) * 26, L = layers(x, d), y = L[3] - 4 + Math.round(Math.sin(t * 2.6) * 2); for (let i = -20; i <= 20; i++) { const q = Math.round(i * i / 90 + Math.sin(i * .9)); px(g, x + i, y - q, 1, 5, css(PAL.lettuce[0])); px(g, x + i, y - q, 1, 3, css(PAL.lettuce[i % 5 ? 3 : 4])); } nib(g, x, y, t, { dir: -1, look: [-1, 0], mood: 'yuck', fuzz: .15 }); }   // surfing the juice on a lettuce scrap
-  else if (t < S.d45) nib(g, 135, gy(135), t, { dir: 1, look: [t % 2 < 1 ? 1 : -1, -1], mood: 'wow', fuzz: ramp(t, 21, 24) * .7 });
+  else if (t < S.d45) { const k = powerAt(t), r = t >= BL - .04 ? -1 : 1, lift = Math.round(ramp(t, 21.4, 22.8) * 7 * k); aura(g, 135, gy(135), t, k); nib(g, 135 - beamDir(t) * 2 + (t > 22.2 && t < BE ? (Math.floor(t * 30) & 1) : 0), gy(135) - lift, t, { dir: r, look: [r, t < PW0 ? -1 : 0], mood: 'wow', fuzz: ramp(t, 20.6, 21) * .5, power: k }); }
   else { nibHome(g, t, d, gy, ramp(t, 25.4, 27)); nib(g, 135, gy(135), t, { dir: 1, look: [1, 0], mood: 'yuck', fuzz: .7 + ramp(t, 25, 28) * .3 }); }
 }
 function nibHome(g, t, d, gy, k = 1) {   // toothpick flag and a string of glowing spore lanterns

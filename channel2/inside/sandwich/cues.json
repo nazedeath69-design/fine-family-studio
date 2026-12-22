@@ -206,12 +206,26 @@
    "desc": "days fly by"
   },
   {
+   "t": 21.103,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -20,
+   "desc": "label pop"
+  },
+  {
    "t": 21.15,
    "layer": "SFX",
    "snd": "./sfx/sprout.wav",
    "g": -20,
    "desc": "a spore tower shoots up",
    "rate": 0.7
+  },
+  {
+   "t": 21.15,
+   "layer": "SFX",
+   "snd": "./sfx/charge.wav",
+   "g": -15,
+   "desc": "Nib powers up"
   },
   {
    "t": 21.15,
@@ -229,11 +243,19 @@
    "rate": 0.8
   },
   {
-   "t": 21.712,
+   "t": 23.025,
    "layer": "SFX",
-   "snd": "./../sfx/label_pop.wav",
-   "g": -20,
-   "desc": "label pop"
+   "snd": "./sfx/blast.wav",
+   "g": -9,
+   "desc": "beam right"
+  },
+  {
+   "t": 23.728,
+   "layer": "SFX",
+   "snd": "./sfx/blast.wav",
+   "g": -10,
+   "desc": "beam left",
+   "rate": 0.92
   },
   {
    "t": 24.197,
