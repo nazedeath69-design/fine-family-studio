@@ -21,3 +21,5 @@ CC0, with thanks to danthaiwang, 16HPanskaZavadovsky_Igor, SoundCollectah, nyoz,
 **Tags:** pixel horror, horror shorts, scary story, one rule horror, bus stop horror, pixel art animation, creepy story, part 2
 
 **Part 3 (director's decision, 22 Dec 2026):** follow the most popular choice in the comments, GET ON or STAY. Count them before writing it.
+
+**Thumbnail:** `thumb.png` (made by `brand/thumbs.py`). YouTube Studio on a computer: Content > Shorts > open the Short > Upload file.

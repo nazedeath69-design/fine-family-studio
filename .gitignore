@@ -27,4 +27,5 @@ __pycache__/
 
 # unreleased Short: the repo is public, so the video goes up on YouTube first (rebuild: make.py all)
 episodes/horror_shorts/02_now_there_are_two/now_there_are_two.mp4
+episodes/horror_shorts/02_now_there_are_two/thumb.png
 episodes/horror_shorts/01_never_wait_alone/never_wait_alone_watermark.mp4
