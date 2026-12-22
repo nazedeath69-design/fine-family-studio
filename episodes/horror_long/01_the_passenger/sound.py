@@ -96,7 +96,7 @@ def cues(film, bed, fx, mu):
     # ---- 8 the boy with the guitar: warm rain
     halt = w(56, 6); door = S['c8_bus'] + max(.6, w(56, 18) - S['c8_bus'] - .35); quiet = w(59, 7); B(hut, S['c8_boy'] - 1.5, quiet, -38, 3, 5); F(X('cloth', 1.6, 1.2, lp(4000)), S['c8_boy'] + .3 * LEN['c8_boy'], -37, .1, .4)
     g = X('guitar', .05, 53, 'asetrate=44100*0.8,aresample=48000,' + lp(5000)); a = e(55, .3); put(mu, g[:round((halt + .1 - a) * SR)], a, -27, .02, .12); F(X('bulb', 0, .25, lp(6000)), halt - .02, -33, .001, .15)   # slow notes, broken off when the lamp goes
-    B(idle, S['c8_bus'] - .3, quiet, -37, 3, 5); F(X('bus_open'), door - .3, -31, .02, .2); F(step(1), S['c8_step'] + .9, -33, .004, .1)
+    B(idle, S['c8_bus'] - .3, quiet, -37, 3, 5); F(X('bus_open'), door - .3, -31, .02, .2); F(step(1), S['c8_step'] + 1.1, -33, .004, .1)
     a = min(1.6, (s(60) - S['c8_off']) * .55); o = S['c8_off']; go = max(a + 1.8, s(60) - o + .5) + o; F(step(2), o + a, -31, .004, .1); F(X('bus_door'), o + a - .2, -32, .02, .2); B(hut, o - .5, S['c8_dawn'], -39, 1.5, 5); B(idle, o - .5, go + 1.5, -38, 1.5, 1.5); F(X('bus_away', 15.5, 8, lp(2000)), go - .2, -34, 1, 4, -.4)
     B(X('blackbirds', 0, 97, 'highpass=f=300,' + lp(5500)), S['c8_dawn'] - 3, w(62, 13), -41, 4, 6); B(trees, S['c8_dawn'] - 1.5, w(62, 13), -45, 3, 5); F(X('bus_away', 17, 7, lp(1200)), S['c8_dawn'] + .3, -38, 1, 4); a = S['c8_dawn'] + .5; put(mu, g[round(16.2 * SR):round((16.2 + max(4, e(61) - a)) * SR)], a, -34, .3, 3)
     # ---- 9 the frozen pages: deeper snow, softer wind

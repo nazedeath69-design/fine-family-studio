@@ -273,7 +273,7 @@ def _snowcap(pose, n, seed):   # a thin line on every twig, a soft mound on the 
 def bodycap(body, n): return once(_bodycap, body, n)
 def _bodycap(body, n): return _cap(trunkish(*body), 2, body[1] + 22, 300, 8, .80)
 def c9_snow(t, T, c):
-    z = c.on(63) - .7; return c9_brush(t, z) if t < z else dissolve(c9_brush(t, z), c9_know(t, T, c), (t - z) / .5) if t < z + .5 else c9_know(t, T, c)
+    z = c.on(63) - .7; return c9_brush(t, z) if t < z else c9_know(t, T, c)   # a clean cut: dissolved, his face showed through the plate
 def c9_brush(t, z):   # his hand, three careful strokes; the thing does not move at all
     u = t / z; K = ((0, -70, 150), (.13, -30, 60), (.20, -34, 8), (.28, -30, 6), (.40, 22, -10), (.47, 0, 10), (.52, -14, 16), (.64, 20, 14), (.71, 8, 24), (.75, 2, 30), (.86, 24, 34), (1., -40, 150)); tt = [k[0] for k in K]; j = max(0, min(len(K) - 2, int(np.searchsorted(tt, u, 'right')) - 1)); f = float(ease((u - tt[j]) / (tt[j + 1] - tt[j]))); hx, hy = (K[j][n] + (K[j + 1][n] - K[j][n]) * f for n in (1, 2)); hx -= 24
     cap = snowcap(BR, 13, 5).copy(); X, Y = cap.xx, cap.yy; gone = np.zeros(cap.m.shape, bool)

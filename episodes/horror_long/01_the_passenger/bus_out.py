@@ -309,7 +309,7 @@ def c11_bus(t, T, c):   # lights up the road, then rust red and cream, and the n
     cone = np.clip(1 - np.abs(YY - hy + d * .12) / (22 + d * .5), 0, 1) ** .8 * np.clip(1 - d / 520, 0, 1) * (XX < hx + 2); ex = (.55 * a * cone + .42 * np.clip((XX - nx - g - 2) / 16, 0, 1)).astype(np.float32)      # and light on the bus itself, so that red and cream can be seen
     body = counter_w.seated(-round(5 * ease((t - .8) / 1.4) * (1 - ease((t - op - .3) / .9))) / 6, 2, 0, True); door = int(t >= op)      # it looks at the bus; the door gives a hand's breadth, and it looks away again
     b = [(bus.side('dead', nx, 286, door, dip=dip), 0, 0)] if nx < W + 20 else []
-    img = stop.scene(t, parts=[(body[0], 8, 0), (body[1], 8, round(.5 + .5 * np.sin(t * 1.6))), (stop.tall_art('standing_wide', 'alone'), 7, 0, .86), (stop.once(stop.newcomer_stand), 72, 0)], before=b, weather='snow', snow=True, push=p, cam=30, extra=ex)
+    img = stop.scene(t, parts=[(body[0], 8, 0), (body[1], 8, round(.5 + .5 * np.sin(t * 1.6))), (stop.tall_art('standing_wide', 'alone'), 7, 0, .86), (stop.once(stop.newcomer_stand), 72, 0, 1.4)], before=b, weather='snow', snow=True, push=p, cam=30, extra=ex)
     img = tint(img, .55 * a * cone, (58, 46, 24), 8)
     if warm: img = tint(img, warm * .6 * np.maximum(np.clip(1 - np.hypot((XX - nx - 61 - g) / 62, (YY - 238) / 16), 0, 1), .5 * np.clip(1 - np.hypot((XX - nx - 61 - g) / 44, (YY - 150) / 100), 0, 1)), (96, 60, 14), 7)
     if hx < W + 40: img = bloom(img, hx, hy, 40, (255, 228, 156), .75 * a, 6)

@@ -279,9 +279,20 @@ def _b_mouth(age, kind, o):
     if age == 'long': pass
     return L
 @cached
+def seam_x(y): return np.interp(y, [200, 236, 262, 300], [53, 48, 51, 55])   # 'long': how far from the middle the sleeve is sewn to the coat
+def _coat_body(left, right):   # 'long' without the hanging sleeve on the sides where the arm is lifted (arm_to draws that one)
+    L = _mem(_body_up, 'long').copy(); x = L.xx - CX
+    for sd, up in ((-1, left), (1, right)):
+        if up: k = (sd * x > seam_x(L.yy)) & (L.yy > 208 + .55 * np.maximum(0, sd * x - 53)); L.m[k] = 0; e = k & sh(L.m > 0, sd, 0); L.put(e, 'void', S(2))
+    return L
 def _b_body(age):
     L = Layer(); c = CX
-    if age == 'long': pg.bust(L, c, 134, .82); return L
+    if age == 'long':   # and where the sleeves hang: the seam from the shoulder down along the chest, with the cloth pulled into it
+        pg.bust(L, c, 134, .82); k = L.m == MATS['coat']
+        for sd in (-1, 1):
+            z = [(c + sd * float(seam_x(y)), y) for y in range(207, 296, 8)]; a = strand(L, z) & k; step(L, a | sh(a, -sd, 0) & k & (L.yy > 226), -1.6); step(L, sh(a, sd, 0) & k, .9)
+            for p, w in (([(56, 214), (66, 226), (74, 246)], 5), ([(55, 246), (66, 258), (80, 262)], 6), ([(58, 280), (68, 272), (82, 268)], 5)): f = lock(L, [(c + sd * x, y) for x, y in p], w, 0, .3) & k; step(L, f, -1); step(L, sh(f, 1, -2) & ~f & k, .8)
+        return L
     k = part(L, P_(L, [(-21, 148), (21, 148), (25, 206), (-25, 206)]), 'skin', 4); tone(L, k & (L.xx > c + 3), 3); tone(L, k & P_(L, [(-24, 150), (0, 172), (24, 150), (26, 172), (0, 182), (-26, 168)]), 2); step(L, k & strand(L, [(c - 13, 176), (c - 7, 194)]), -1); step(L, k & P_(L, [(-3, 184), (3, 184), (2, 192), (-3, 192)]), 1)
     dr = age == 'driver'; mat, n = ('jean', 3) if dr else ('coat', 4); w = 1. if dr else .93; Q = lambda pts: P_(L, [(a * w, b) for a, b in pts]); x = L.xx - c
     k = part(L, L.poly([(c - 26, 184), (c, 196), (c + 26, 184), (c + 30, 330), (c - 30, 330)]), 'white', 5); tone(L, k & (x > 4), 4); tone(L, k & (L.yy < 200), 3)   # shirt
@@ -350,24 +361,28 @@ _c = {}
 def keep(k, fn, *a, **kw):   # built once, then kept
     if k not in _c: _c[k] = fn(*a, **kw)
     return _c[k]
-SHOULDER = dict(driver=(82, 214), coat=(82, 214), long=(68, 212)); BONE = 94.
+SHOULDER = dict(driver=(82, 214), coat=(82, 214), long=(60, 230)); BONE = 98.
 def shoulder(age, side, dx=0): x, y = SHOULDER[age]; return CX + dx + side * x, y
-def hang(age, side, dx=0): x, y = shoulder(age, side, dx); return x - side * 4, y + 182   # wrist of an arm that hangs down; a shot that lifts an arm draws it hanging from its first frame, so nothing pops
+def hang(age, side, dx=0): x, y = shoulder(age, side, dx); return x - side * 4, y + 182   # wrist of an arm that hangs down; there the sleeve lies exactly on the one of the coat, so _coat_body and arm_to can change places unseen
 def elbow(age, wx, wy, side=1, dx=0):   # where the elbow goes when both bones keep their length: outward and down
     s_, w_ = np.array(shoulder(age, side, dx), float), np.array((wx, wy), float); d = w_ - s_; ln = max(1., np.hypot(*d)); p = np.array((-d[1], d[0])) / ln; p = p if side * p[0] + p[1] > 0 else -p
     return tuple(s_ + d / ln * min(ln / 2, BONE) + p * np.sqrt(max(0, BONE ** 2 - ln ** 2 / 4)))
 def swing(age, wx, wy, k, side, dx=0):   # elbow on the way from hanging down (k 0) to its place when the wrist has arrived at (wx, wy) (k 1)
     a, b = shoulder(age, side, dx), elbow(age, wx, wy, side, dx); return round(a[0] + side * 4 + (b[0] - a[0] - side * 4) * k), round(a[1] + 92 + (b[1] - a[1] - 92) * k)
-def rest(age, side, dx=0): return arm_to(age, *hang(age, side, dx), side, *swing(age, *hang(age, side, dx), 0, side, dx), dx)   # the other arm, hanging
 def arm_to(age, wx, wy, side=1, ex=None, ey=None, dx=0):   # a coat sleeve from his shoulder (side 1 = screen right) to a wrist; both bones keep their length, so the elbow finds its own place, or give it
     def go():
         L = Layer(); m, n = CLOTH[age]; n += side < 0 and age != 'long'; V = lambda x, y: np.array((x, y), float); s_, w_ = V(*shoulder(age, side, dx)), V(wx, wy); e = V(*(elbow(age, wx, wy, side, dx) if ex is None else (ex, ey)))
         u = (e - s_) / (np.hypot(*(e - s_)) + 1e-6); v = (w_ - e) / (np.hypot(*(w_ - e)) + 1e-6); o = u - v; q = np.hypot(*o); o = o / q if q > .2 else V(side, 0); bend = min(1, q); nu, nv = V(-u[1], u[0]), V(-v[1], v[0]); P = lambda *a: L.poly([tuple(a_) for a_ in a]); wob = keep('wob', lambda: blobs(Layer().m.shape, 21, 15, 2))
+        tw = keep('tw', lambda: .09 * streaks(L.m.shape, 51, 2, 8, keep=.5) + .10 * blobs(L.m.shape, 52, 10, 3)); sx = side * (L.xx - CX - dx); sewn = sx > seam_x(L.yy) if age == 'long' else ~L.ell(*s_, 33, 31)
         def limb(k, a, nn, ra, rb, b):   # long planes of light and shadow along the limb, not round like a pipe
             f = np.clip(((L.xx - a[0]) * (b - a)[0] + (L.yy - a[1]) * (b - a)[1]) / max(1, np.sum((b - a) ** 2)), 0, 1); c_ = ((L.xx - a[0]) * nn[0] + (L.yy - a[1]) * nn[1]) / (ra + (rb - ra) * f); c_ = (c_ if nn @ V(-.8, -.6) < 0 else -c_) + .16 * wob
+            if age == 'long': L.put(k, m, pg.q(.58 - .06 * (side > 0) + .5 * tw + .10 * (c_ < -.55) - .08 * (c_ > .25) - .10 * (c_ > .72))); return   # the same worn cloth as his coat
             L.put(k, m, S(n)); tone(L, k & (c_ < -.50), n + 1); tone(L, k & (c_ > .30), n - 1); tone(L, k & (c_ > .74), n - 2)
         c = w_ - v * 13; part(L, P(c - nv * 11, c + nv * 11, w_ - v * 5 + nv * 10, w_ - v * 5 - nv * 10), 'white', 5)   # shirt cuff
-        a1 = P(s_ + nu * 26, s_ - nu * 26, e - nu * 21, e + nu * 21) | L.ell(*s_, 26, 24); limb(a1, s_, nu, 26, 21, e); L.put(grow(a1) & ~a1 & ~L.ell(*s_, 33, 31), 'void', S(2))
+        a1 = P(s_ + nu * 26, s_ - nu * 26, e - nu * 21, e + nu * 21) | L.ell(*s_, 26, 24)
+        if age == 'long': a1 &= sewn & ((sx > 90) | (L.yy > np.interp(sx, [53, 72, 81, 90], [202, 214, 232, 255]) - 300 * (1 - u[1])))   # no round cap: cut where it is sewn to the coat, and hanging down it slopes like the coat's own shoulder
+        limb(a1, s_, nu, 26, 21, e); L.put(grow(a1) & ~a1 & sewn, 'void', S(2))
+        if age == 'long': z = a1 & ~sh(a1, side, 0) & (sx < seam_x(L.yy) + 2); step(L, z, -1.6); step(L, sh(z, side, 0) & a1, .9)
         for f, w in ((.30, 6), (.56, 7), (.78, 6)): z = s_ + (e - s_) * f; k = lock(L, [tuple(z - o * 21), tuple(z - o * 6 + u * 5), tuple(z + o * 9 + u * 15)], w, 0, .5) & a1; step(L, k, -1); step(L, sh(k, 1, -2) & ~k & a1, 1)
         h = w_ - v * 12; a2 = P(e + nv * 23, e - nv * 23, e + (h - e) * .5 - nv * 20.5, h - nv * 15.5, h + nv * 15.5, e + (h - e) * .5 + nv * 20.5) | L.ell(*e, 22, 22) | P(e + u * 4 + nu * 21, e + o * (22 + 9 * bend), e - v * 4 + nv * 21, e - o * 8, e - v * 4 - nv * 21, e + u * 4 - nu * 21)
         limb(a2, e, nv, 23, 15.5, h); L.put(grow(a2) & ~a2 & ~(L.ell(*(e + o * 10 - u * 14), 21, 21) & a1), 'void', S(2))
@@ -412,8 +427,8 @@ def look(t, keys):   # keys [(second, dx, dy)]: the eyes jump and rest
     for a, x, y in keys:
         if t >= a: d = (x, y)
     return d
-def him(t, mood, age, mouth=0, eyes=(0, 0), lid=None, dx=0, dy=0, nod=0, turn=0, li=1., spark=1., wear=None):   # parts of the portrait; wear = other clothes than the head's age
-    b = _mem(_body_up, wear or age); _, h = bust_parts(mood, age, mouth, eyes, lid, spark); return [(b, dx, dy + breath(t), li), (h, dx + turn, dy + nod, li)]
+def him(t, mood, age, mouth=0, eyes=(0, 0), lid=None, dx=0, dy=0, nod=0, turn=0, li=1., spark=1., wear=None, lifted=(False, False)):   # parts of the portrait; wear = other clothes than the head's age; lifted = which arms of 'long' the shot draws itself
+    b = _mem(_coat_body, *lifted) if any(lifted) else _mem(_body_up, wear or age); _, h = bust_parts(mood, age, mouth, eyes, lid, spark); return [(b, dx, dy + breath(t), li), (h, dx + turn, dy + nod, li)]
 def mix(t, a, b, d=.5): return float(ease((t - a) / d)) * (1 - float(ease((t - b) / d)))
 def puff(img, x, y, age, a=.5): return wr_mist(img, x, y, age, a) if 0 <= age < 1.6 else img
 def wr_mist(img, x, y, age, a):   # one breath, drifting left and up
@@ -696,8 +711,8 @@ def _night(img): return grade(img, (.88, .94, 1.04), (0, 0, 2))
 def c10_watch(t, T, c):   # it sits there alone and counts; his hand goes to his mouth
     look_, knew, cnt = c.word(70, 6), c.word(70, 17), c.word(70, 26); up = ease((t - cnt + .1) / 1.3); img = trees(t, 'counter', T); li = _tree_light(t); lean = round(5 * ease((t - knew) / 2.)); cl = t > cnt
     e = look(t, [(-9, 3, 2), (look_ - .3, -5, 1)]); lids = ((look_ - .32, look_ - .2, 'half'), (cnt + 1.7, cnt + 2.1, 'shut'))
-    img = over(img, him(t, 'sad' if t > look_ else 'tired', 'long', int(knew < t < cnt + .9 and t > knew + .6), e, lid_at(t, None if t > look_ else 'low', 3.4, .2, lids), 92 - lean, 0, round(up), li=li))
-    tr = int(np.sin(t * 13) > .72 and up >= 1); D = 92 - lean; (sx, sy), (hx, hy) = shoulder('long', 1, D), hang('long', 1, D); z = lambda a, b: round(a + (b - a) * up); wx, wy = z(hx, 366 - lean), z(hy, 176); img = over(img, [(rest('long', -1, D), 0, 0, li), (arm_to('long', wx, wy, 1, z(sx, 438), z(sy + 92, 268), D), 0, 0, li), (H_(372, 176, -148, 'flat', 1, mat='pale'), wx - 372, wy - 176 + tr, np.minimum(1, li * 1.12))])
+    tr = int(np.sin(t * 13) > .72 and up >= 1); D = 92 - lean; (sx, sy), (hx, hy) = shoulder('long', 1, D), hang('long', 1, D); z = lambda a, b: round(a + (b - a) * up); wx, wy = z(hx, 366 - lean), z(hy, 176); arm = [(arm_to('long', wx, wy, 1, z(sx + 4, 438), z(sy + 92, 272), D), 0, breath(t), li), (H_(372, 176, -148, 'flat', 1, mat='pale'), wx - 372, wy - 176 + tr, np.minimum(1, li * 1.12))] if up > 0 else []
+    img = over(img, him(t, 'sad' if t > look_ else 'tired', 'long', int(knew < t < cnt + .9 and t > knew + .6), e, lid_at(t, None if t > look_ else 'low', 3.4, .2, lids), 92 - lean, 0, round(up), li=li, lifted=(False, up > 0)) + arm)
     for a in (1.0, 4.2, 7.4): img = puff(img, 312, 146, t - a, .4)
     return _night(img)
 def c11_tired(t, T, c):   # his eyes close, all by themselves
@@ -716,8 +731,8 @@ def c2_memory(t, T, c):   # a memory, cold: he tips his hat, the light of a bus 
     said, bus, me = c.word(10, 6), c.word(10, 10), c.word(10, 14); tip = mix(t, said - 1.1, bus - .2, 1.3); sweep = np.clip((t - bus + .2) / 2.4, 0, 1); go = ease((t - me) / 1.6)
     img = keep('membg', lambda: grade(stop_close(0., on=.5), (.55, .66, .86))).copy(); lightx = 80 + 420 * sweep; beam = np.clip(1 - np.abs(XX - lightx - .3 * (YY - 135)) / 70, 0, 1) * np.sin(np.pi * sweep)
     li = np.where(XX < 250 + .16 * (YY - 110), .92, .34) * (1 - .62 * go) + .45 * beam; hat_dy = round(6 * tip); m = 1 if said < t < bus - .5 and int(t * 5) % 3 == 0 else 0; e = look(t, [(-9, 0, 0), (bus - .1, 4, 0), (me - .2, 0, 1)])
-    b = _mem(_body_up, 'long'); h = bare('calm', m, e, lid_at(t, 'low', 4.4, 2.2), spark=1. if go < .5 else .5); up = float(ease(tip * 1.25)); (hx, hy) = hang('long', -1); wx, wy = round(114 + (hx - 114) * (1 - up)), round(116 + hat_dy + (hy - 116) * (1 - up)); dx = round(3 * (t / T - .5))
-    img = over(img, [(b, dx, breath(t, 1.2), li), (h, dx, round(2 * tip), li), (_mem(_b_top, 'long'), dx, hat_dy, li)] + ([(rest('long', 1), dx, 0, li), (arm_to('long', wx, wy, -1, *swing('long', 114, 122, up, -1)), dx, 0, li), (H_(114, 128, -52, 'pinch', 1, mat='pale'), dx + wx - 114, wy - 128, li)]))
+    h = bare('calm', m, e, lid_at(t, 'low', 4.4, 2.2), spark=1. if go < .5 else .5); up = float(ease(tip * 1.25)); b = _mem(_coat_body, up > 0, False); (hx, hy) = hang('long', -1); wx, wy = round(114 + (hx - 114) * (1 - up)), round(116 + hat_dy + (hy - 116) * (1 - up)); dx = round(3 * (t / T - .5))
+    img = over(img, [(b, dx, breath(t, 1.2), li), (h, dx, round(2 * tip), li), (_mem(_b_top, 'long'), dx, hat_dy, li)] + ([(arm_to('long', wx, wy, -1, *swing('long', 114, 122, up, -1)), dx, breath(t, 1.2), li), (H_(114, 128, -52, 'pinch', 1, mat='pale'), dx + wx - 114, wy - 128, li)] if up > 0 else []))
     img = glowing(img, beam * .8, (255, 220, 160), .4); g = img.astype(np.float32); lum = (g @ np.array((.3, .59, .11), np.float32))[..., None]; g = g * .52 + lum * np.array((.40, .48, .58)) ; img = np.clip(g * 1.04 + (1, 4, 9), 0, 255).astype(np.uint8); return puff(puff(img, 226, 148, t - said - .3, .5), 226, 148, t - bus - 1.2, .5)
 
 
@@ -748,8 +763,8 @@ def c11_hide(t, T, c):   # closes the notebook, wraps it, carries it over, pushe
     ea, eb = elbow('long', lx, ly, -1, dx), elbow('long', rx, ry, 1, dx); hold = 1 - float(ease((p - .42) / .09)); sa, sb = shoulder('long', -1, dx), shoulder('long', 1, dx); ea = (R_(ea[0], sa[0] - 20, hold), R_(ea[1], 296, hold)); eb = (R_(sb[0] + 4, sb[0] + 20, hold), R_(sb[1] + 92, 296, hold)) if up <= 0 else swing('long', 440, 115, up, 1, dx)
     if back > 0: ea = swing('long', 122, 109, 1 - back, -1, dx)
     grip = [H1('behind'), bun, H1('thumb')] if back <= 0 else [H1('flat')]; far_ = slid > 0 and ly < 165
-    img = over(img, (grip if far_ else []) + [board_, (_mem(_body_up, 'long'), dx, breath(t), li), (bare(m, 0, e, lid_at(t, None if dn else 'low', 4.3, 1.1)), dx - lean, 2 * dn, li), (_mem(_b_top, 'long'), dx - lean, 2 * dn + hat, li)])
-    arms = [(arm_to('long', lx, ly, -1, round(ea[0]), round(ea[1]), dx), 0, 0, li)] + [(arm_to('long', rx, ry, 1, round(eb[0]), round(eb[1]), dx), 0, 0, li)]
+    img = over(img, (grip if far_ else []) + [board_, (_mem(_coat_body, back < 1, k < 1 or up > 0), dx, breath(t), li), (bare(m, 0, e, lid_at(t, None if dn else 'low', 4.3, 1.1)), dx - lean, 2 * dn, li), (_mem(_b_top, 'long'), dx - lean, 2 * dn + hat, li)])
+    arms = [(arm_to('long', lx, ly, -1, round(ea[0]), round(ea[1]), dx), 0, breath(t), li)] * (back < 1) + [(arm_to('long', rx, ry, 1, round(eb[0]), round(eb[1]), dx), 0, breath(t), li)] * (k < 1 or up > 0)
     if k < 1: arms += [(H_(352, 262, -140, 'behind', -1, mat='pale'), rx - 352, ry - 262, li)]
     img = over(img, arms + ([] if far_ or back >= 1 else grip) + ([(H_(352, 262, -140, 'thumb', -1, mat='pale'), rx - 352, ry - 262, li)] if k < 1 else [(H_(438, 118, -132, 'pinch', -1, mat='pale'), rx - 438, ry - 118, li)] if up > 0 else []))
     for q in (.2, .44, .70, .95): img = puff(img, 300, 146, t - q * T, .45)
