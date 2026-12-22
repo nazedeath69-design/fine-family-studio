@@ -1,0 +1,15 @@
+# Sounds (all CC0, Freesound via Openverse; no credit required)
+- `bus_arrive.mp3`: "a bus stop in Almaty city - bus arrive & depart" by gladkiy, https://freesound.org/s/331520/
+- `bus_away.mp3`: "Bus Pulls Away" by lauramellis, https://freesound.org/s/263111/
+- `bus_door.mp3`: "bus_door_closing.wav" by 13FPanska_Sychra_Petr, https://freesound.org/s/379374/
+- `bulb.mp3`: "light bulb buzz close +nice start, stop various1.flac" by kyles, https://freesound.org/s/454065/
+- `crickets.mp3`: "crickets night urban park or residential backyard suburbs" by kyles, https://freesound.org/s/451946/
+- `owl.mp3`: "Owl Hooting.mp3" by howebzar, https://freesound.org/s/415153/
+- `whisper.mp3`: "Creepy Whispering" by RaspberryTickle, https://freesound.org/s/234044/
+- `whispers.mp3`: "Deafening Whispers" by unfa, https://freesound.org/s/185059/
+- `hit.mp3`: "Horror Hit 3" by Infinita08, https://freesound.org/s/571652/
+- `boom.mp3`: "[Ambient Hits] Atmospheric boom" by waveplaySFX, https://freesound.org/s/329593/
+- `drone.mp3`: "Dark Horror Drone" by Kinoton, https://freesound.org/s/351417/
+- `wind.mp3`: "Ambience: Quiet Windy Forest" by Sheyvan, https://freesound.org/s/479430/
+- `creak.mp3`: "wood creaks" by seth-m, https://freesound.org/s/269722/
+- `bush.mp3`: "Bushes Rustling.WAV" by G.Lamont, https://freesound.org/s/117884/

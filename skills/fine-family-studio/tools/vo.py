@@ -39,6 +39,8 @@ BIBLE = {
  'cle': dict(name='Clerk',          voice='am_echo',                  sp=1.04, st=1,  fx=''),   # NPC: rattled
  'gua': dict(name='Guard',          voice='am_eric',                  sp=1.00, st=-1, fx=''),   # NPC: by-the-book
  'che': dict(name='Chef',           voice='am_adam',                  sp=0.96, st=0,  fx=''),   # NPC: easy, warm
+ 'hor': dict(name='Horror teller',  voice='am_michael:70,am_liam:30',  sp=0.95, st=-.5, fx=''),  # horror Shorts: young man, tired, close to the mic
+ 'str': dict(name='The stranger',   voice='bm_george:60,am_onyx:40',  sp=0.86, st=-3, fx='lowpass=f=5200,aecho=0.8:0.4:40:0.12'),  # horror Shorts: too calm
  'ygr': dict(name='Young Gramps',   voice='bm_lewis:50,bm_fable:50',  sp=0.92, st=0,  fx='lowpass=f=5000,aecho=0.8:0.6:60:0.15'),  # memory-soft
 }
 BIBLE['krl'] = BIBLE['vil']
