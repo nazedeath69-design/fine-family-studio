@@ -1,0 +1,247 @@
+{
+ "length": 30.05,
+ "lufs": -14,
+ "bus_ratio": 1.5,
+ "cues": [
+  {
+   "t": 0,
+   "layer": "MUS",
+   "snd": "./music/theme.wav",
+   "g": -14,
+   "d": 30.05,
+   "desc": "phonk loop"
+  },
+  {
+   "t": 0.0,
+   "layer": "SFX",
+   "snd": "./../washer/sfx/flop.wav",
+   "g": -7,
+   "desc": "lands in the crumbs"
+  },
+  {
+   "t": 0.05,
+   "layer": "SFX",
+   "snd": "./../sfx/crumble.wav",
+   "g": -18,
+   "desc": "crumbs settle"
+  },
+  {
+   "t": 1.8,
+   "layer": "SFX",
+   "snd": "./../washer/sfx/flop.wav",
+   "g": -14,
+   "desc": "bread lands on the lifter",
+   "rate": 1.3
+  },
+  {
+   "t": 2.4,
+   "layer": "SFX",
+   "snd": "./sfx/clack.wav",
+   "g": -7,
+   "desc": "lever slams down"
+  },
+  {
+   "t": 2.45,
+   "layer": "SFX",
+   "snd": "./sfx/spring.wav",
+   "g": -17,
+   "desc": "spring"
+  },
+  {
+   "t": 2.55,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 4.575,
+   "layer": "SFX",
+   "snd": "./../sfx/sparkle.wav",
+   "g": -19,
+   "desc": "mom?"
+  },
+  {
+   "t": 4.575,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 7.088,
+   "layer": "SFX",
+   "snd": "./sfx/crackle.wav",
+   "g": -21,
+   "desc": "crackling heat"
+  },
+  {
+   "t": 7.588,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 8.025,
+   "layer": "SFX",
+   "snd": "./../sandwich/sfx/steam.wav",
+   "g": -18,
+   "desc": "hot feet"
+  },
+  {
+   "t": 10.838,
+   "layer": "SFX",
+   "snd": "./../sandwich/sfx/steam.wav",
+   "g": -18,
+   "desc": "hot feet"
+  },
+  {
+   "t": 11.0,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 11.025,
+   "layer": "SFX",
+   "snd": "./sfx/crackle.wav",
+   "g": -18,
+   "desc": "crackling heat"
+  },
+  {
+   "t": 13.65,
+   "layer": "SFX",
+   "snd": "./../sandwich/sfx/steam.wav",
+   "g": -18,
+   "desc": "hot feet"
+  },
+  {
+   "t": 14.775,
+   "layer": "SFX",
+   "snd": "./sfx/crackle.wav",
+   "g": -16,
+   "desc": "crackling heat"
+  },
+  {
+   "t": 15.994,
+   "layer": "SFX",
+   "snd": "./../sandwich/sfx/steam.wav",
+   "g": -18,
+   "desc": "hot feet"
+  },
+  {
+   "t": 17.775,
+   "layer": "SFX",
+   "snd": "./sfx/crackle.wav",
+   "g": -16,
+   "desc": "crackling heat"
+  },
+  {
+   "t": 17.869,
+   "layer": "SFX",
+   "snd": "./sfx/strain.wav",
+   "g": -14,
+   "desc": "jammed lever",
+   "rate": 0.975
+  },
+  {
+   "t": 17.9,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 18.806,
+   "layer": "SFX",
+   "snd": "./sfx/strain.wav",
+   "g": -14,
+   "desc": "jammed lever",
+   "rate": 1.125
+  },
+  {
+   "t": 19.744,
+   "layer": "SFX",
+   "snd": "./sfx/strain.wav",
+   "g": -14,
+   "desc": "jammed lever",
+   "rate": 0.975
+  },
+  {
+   "t": 20.4,
+   "layer": "SFX",
+   "snd": "./sfx/strain.wav",
+   "g": -14,
+   "desc": "jammed lever",
+   "rate": 1.0799999999999998
+  },
+  {
+   "t": 21.17,
+   "layer": "SFX",
+   "snd": "./../sandwich/sfx/charge.wav",
+   "g": -10,
+   "desc": "Nib powers up"
+  },
+  {
+   "t": 23.025,
+   "layer": "SFX",
+   "snd": "./../washer/sfx/burst.wav",
+   "g": -4,
+   "desc": "launch"
+  },
+  {
+   "t": 23.025,
+   "layer": "SFX",
+   "snd": "./sfx/clack.wav",
+   "g": -8,
+   "desc": "lever flies up",
+   "rate": 1.2
+  },
+  {
+   "t": 23.085,
+   "layer": "SFX",
+   "snd": "./sfx/ding.wav",
+   "g": -13,
+   "desc": "ding"
+  },
+  {
+   "t": 26.306,
+   "layer": "SFX",
+   "snd": "./../sfx/zoom_whoosh.wav",
+   "g": -15,
+   "desc": "hand reaches in"
+  },
+  {
+   "t": 27.244,
+   "layer": "SFX",
+   "snd": "./../washer/sfx/flop.wav",
+   "g": -10,
+   "desc": "grab",
+   "rate": 1.5
+  },
+  {
+   "t": 27.394,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 27.431,
+   "layer": "SFX",
+   "snd": "./../sfx/zoom_whoosh.wav",
+   "g": -16,
+   "desc": "mom is gone",
+   "rate": 1.2
+  },
+  {
+   "t": 29.119,
+   "layer": "SFX",
+   "snd": "./sfx/fall.wav",
+   "g": -16,
+   "desc": "he drops"
+  }
+ ]
+}

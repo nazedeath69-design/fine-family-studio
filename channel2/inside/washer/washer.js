@@ -4,8 +4,6 @@ const W = { fill: bar(0), wash: bar(2), tissue: bar(4), drain: bar(7), rinse: ba
 const CX = 156, CY = 226, RD = 118, RT = 131;                            // drum centre, drum and tub radius
 Object.assign(PAL, { steel: R('#141a22 #2b3540 #52606e #8796a3 #bccad3 #f0f7fa'), cab: R('#8b95a3 #aeb8c4 #cfd7df #e9eef2 #ffffff'), dark: R('#07090f #0e121b #171d2a #232c3d'), denim: R('#101b3d #1b2f63 #2c4b8f #4670b8 #78a0da #b4d0f2'),
   sock: R('#5c0f24 #99203a #dc3f52 #ff7f7c #ffc0b0'), tile: R('#12333a #1b4b52 #2a6a6e #3f8d8c'), lining: R('#5b5348 #8d8371 #c0b69e #e6ddc6'), copper: R('#4a1f10 #8e4a20 #d18a3c #ffcf7a') });
-const sprite = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d')); return c; };
-function spin(g, s, x, y, a, ox = s.width / 2, oy = s.height / 2) { g.save(); g.imageSmoothingEnabled = false; g.translate(Math.round(x), Math.round(y)); g.rotate(a); g.drawImage(s, -ox, -oy); g.restore(); }   // turned with hard pixels
 
 // ---- motion ----
 const swingK = t => ramp(t, W.fill + 1, W.wash) * (1 - ramp(t, W.spin - .5, W.spin));
@@ -53,8 +51,6 @@ function buildArt() {
   A.coin = sprite(20, 20, g => { disc(g, 10, 10, 9, css(PAL.copper[0])); disc(g, 10, 10, 8, css(PAL.copper[2])); disc(g, 10, 10, 5, css(PAL.copper[1])); disc(g, 9, 9, 4, css(PAL.copper[2])); px(g, 5, 5, 4, 2, css(PAL.copper[3])); });
   ART = A;
 }
-const nibC = sprite(120, 90, () => { });
-function nibTurned(g, x, y, a, t, o) { const n = nibC.getContext('2d'); n.clearRect(0, 0, 120, 90); nib(n, 60, 70, t, { lamp: 0, ...o }); spin(g, nibC, x, y, a, 60, 56); }   // turns around his middle
 
 // ---- the drum, painted per pixel each frame ----
 const DW = RD * 2 + 1; let DIMG;

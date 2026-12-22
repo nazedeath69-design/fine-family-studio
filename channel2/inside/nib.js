@@ -55,3 +55,8 @@ function nib(g, x, y, t, o = {}) {
   for (let i = 0; i < fuzz * 26 * (power > .05 ? 0 : 1); i++) { const a = -Math.PI * hash(i, 77), hx = x + Math.cos(a) * 13, hy = by - 9 + Math.sin(a) * 7; line(g, hx, hy, hx + Math.cos(a) * 3, hy - 3 - hash(i, 3) * 3, i % 3 ? css(PAL.white[3]) : css(PAL.green[3])); }   // he goes mouldy too
 }
 
+// ---- painted-once sprites, turned with hard pixels ----
+const sprite = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d')); return c; };
+function spin(g, s, x, y, a, ox = s.width / 2, oy = s.height / 2) { g.save(); g.imageSmoothingEnabled = false; g.translate(Math.round(x), Math.round(y)); g.rotate(a); g.drawImage(s, -ox, -oy); g.restore(); }   // turned with hard pixels
+const nibC = sprite(120, 90, () => { });
+function nibTurned(g, x, y, a, t, o) { const n = nibC.getContext('2d'); n.clearRect(0, 0, 120, 90); nib(n, 60, 70, t, { lamp: 0, ...o }); spin(g, nibC, x, y, a, 60, 56); }   // turns around his middle

@@ -17,5 +17,6 @@ licensed set (`skills/fine-family-studio/assets/sfx/CREDITS.md`, `assets/music/C
 - **The Forgotten Sandwich**: `inside/sandwich/render.sh`, first episode with **Nib**, the angry toast crumb in a hard hat. `sound.py` writes the phonk loop; `warp()` puts every day jump on a beat.
 - **Inside the Keyboard**: `inside/keyboard/render.sh`. Nib lives under the H key; every kick drum in `beats.js` slams a key.
 - **Inside the Washing Machine**: `inside/washer/render.sh`. Nib in a jeans pocket; the drum swings on the beat, the spin cycle is the drop.
+- **Inside the Toaster**: `inside/toaster/render.sh`. The bread in the slot is Nib's mom; the pop is the drop, a hand takes her for breakfast.
 - `nib.js` is Nib (one design for all episodes), `tools/phonk.py` the shared phonk kit. Output is 2160x3840. `node inside/thumbs.js outdir` makes the thumbnails.
 - Font: Silkscreen (OFL, licence in `inside/fonts/`). All art, music and effects are our own.

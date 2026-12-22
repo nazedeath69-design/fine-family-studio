@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Inside the toaster</title>
+<style>@font-face{font-family:Silk;src:url(../fonts/silkscreen.woff2)}html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="2160" height="3840"></canvas><script src="../core.js"></script><script src="beats.js"></script><script src="../nib.js"></script><script src="toaster.js"></script>
+<script>
+const C = document.getElementById('c'), X = C.getContext('2d'), wc = document.createElement('canvas'); wc.width = 312; wc.height = 560; const WORLD = wc.getContext('2d');
+const MODES = [[0, 'OFF', 0], [O.down, 'WARM', 1], [O.hot, 'HOT', 2], [O.brown, 'GOLDEN', 3], [O.brown + 1.9, 'DARK', 4], [O.smoke, 'TOO DARK', 5], [O.stuck, 'JAMMED', 6], [O.pop, 'POP!', 6], [O.hand, 'BREAKFAST', 3], [O.fall, 'OFF', 0]];
+const LABELS = [[O.down + .15, O.mom - .1, 'BREAD', () => [CX + 44, 250], 640], [O.mom + .3, O.hot - .1, 'MOM?', () => [CX + 26, 266], 660], [O.hot + .5, O.brown - .3, 'HEATING COIL', () => [70, 236], 110], [O.brown + 1.1, O.smoke - .5, 'OLD CRUMBS', () => [214, 366], 560], [O.stuck + .5, O.charge - .2, 'STUCK LEVER', () => [262, 330], 420], [O.grab + .15, O.fall - .1, 'MOM NO', () => null, 380]];
+const box = (c, x, y, w, h) => { X.fillStyle = c; X.fillRect(x + 4, y, w - 8, h); X.fillRect(x, y + 4, w, h - 8); };
+function render(t) {
+  X.setTransform(2, 0, 0, 2, 0, 0); X.imageSmoothingEnabled = false; const hit = thump(t), cam = tcamAt(t), s = 4 * cam.z * (1 + .03 * hit), f = Math.floor(t * 30) % 900, q = t >= O.pop && t < O.hand ? 1 - ramp(t, O.pop, O.hand) * .6 : t > O.charge && t < O.pop ? .6 * ramp(t, O.charge, O.pop) : 0;
+  let x = cam.x + (hash(f, 11) - .5) * 6 * q, y = cam.y + hit * 2 + (hash(f, 12) - .5) * 6 * q; const hw = 540 / s, hh = 960 / s; x = clamp(x, hw, 312 - hw); y = clamp(y, TOP + hh, 520 - hh); const y0 = Math.round(clamp(y - 280, TOP, 520 - 560));
+  drawToaster(WORLD, t, y0); X.drawImage(wc, 540 - x * s, 960 - (y - y0) * s, 312 * s, 560 * s); vignette(X);
+  if (t >= O.pop && t < O.pop + .1) { X.fillStyle = `rgba(255,248,214,${(.7 * (1 - (t - O.pop) / .1)).toFixed(2)})`; X.fillRect(0, 0, 1080, 1920); }
+  X.font = '64px Silk'; X.textBaseline = 'top';
+  for (const [a, b, l, tgt, lx] of LABELS) if (t >= a && t < b) {
+    const k = clamp((t - a) / .18), w = X.measureText(l).width, x1 = Math.min(lx, 996 - w), ly = 380, p = tgt(t);
+    if (p) { const tx = (540 + (p[0] - x) * s) / 4, ty = (960 + (p[1] - y) * s) / 4, sx = (x1 + w / 2) / 4, sy = (ly + 70) / 4, ex = lerp(sx, tx, k), ey = lerp(sy, ty, k); X.save(); X.scale(4, 4); line(X, sx - 1, sy, ex - 1, ey, '#0c0918', 4); line(X, sx, sy + 1, ex, ey + 1, '#fff', 2); if (k === 1) { disc(X, ex, ey, 6, '#0c0918'); disc(X, ex, ey, 5, '#fff'); disc(X, ex, ey, 2 + .5 * Math.sin((t - a) * 9), '#e4483c'); } X.restore(); }
+    box('#0c0918', x1 - 24, ly - 10, w + 48, 84); box('#ffd98a', x1 - 20, ly - 6, w + 40, 76); box('#2a1a2e', x1 - 16, ly - 2, w + 32, 68); X.fillStyle = '#fff'; X.fillText(l.slice(0, Math.ceil(k * l.length)), x1, ly); }
+  const [, m, lvl] = MODES.findLast(m => t >= m[0]), jx = q > .3 ? Math.round((hash(f, 5) - .5) * 14) : 0;   // browning dial
+  box('#0c0918', 92 + jx, 204, 896, 116); box('#ff9a3d', 98 + jx, 210, 884, 104); box('#1b1530', 104 + jx, 216, 872, 92); X.fillStyle = lvl > 4 ? (f % 8 < 5 ? '#ff6a4a' : '#ffd98a') : '#ffe9c0'; X.fillText(m, 132 + jx, 226);
+  for (let i = 0; i < 6; i++) { box('#0c0918', 668 + i * 48 + jx, 234, 40, 56); box(i < lvl ? ['#ffe14d', '#ffc13d', '#ff9a3d', '#ff6a2e', '#f0402a', '#c4201a'][i] : '#3b2d5e', 672 + i * 48 + jx, 238, 32, 48); }
+}
+window.render = render;
+</script></body></html>
