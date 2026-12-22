@@ -1,7 +1,8 @@
 # The Counter (the thing in the trees) and its four shots: hook, trees, counting, one.
-import sys, os; _d = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [_d, os.path.join(_d, '..')]
+import sys, os; _d = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [_d, os.path.join(_d, '..'), os.path.join(_d, '../cast')]
 import numpy as np
 from engine.px import *
+from wren import back as wren_back
 
 # ---- helpers
 def ease(x, a=0., b=1.): x = np.clip((x - a) / (b - a), 0, 1); return float(x * x * (3 - 2 * x))
@@ -212,32 +213,6 @@ def count_layer(i):
     if i == 4:
         foliage(L, [(6, -4, 48, 28), (52, -14, 40, 18), (262, -6, 46, 30), (214, -16, 40, 16), (276, 36, 20, 26), (-6, 40, 18, 24)], 'leaf', 21, base=.26, amp=.3); return L
     return L
-@cached
-def wren_back():   # Wren on their feet, back to us, arms stiff at the sides (they got up for the bus)
-    L = Layer(); x = 50; g = streaks(L.m.shape, 3, 4, 12, 0)
-    for d in (-1, 1): k = L.poly([(x + d, 400), (x + d * 17, 400), (x + d * 15, 500), (x + d * 3, 500)]); L.put(k, 'jean', .5); L.rim(k, 1, -1, .16, -.2)
-    k = L.poly([(x - 12, 351), (x + 12, 351), (x + 21, 357), (x + 22, 374), (x + 20, 390), (x + 23, 412), (x - 23, 412), (x - 20, 390), (x - 22, 374), (x - 21, 357)]); L.put(k, 'red', np.clip(.56 + .008 * (L.xx - x) + .05 * g, 0, 1)); L.rim(k, 1, -1, .2, -.22)
-    for a in ([(x, 378), (x + 1, 412)], [(x - 13, 372), (x - 11, 385)], [(x + 12, 370), (x + 10, 384)], [(x - 9, 393), (x - 12, 408)], [(x + 8, 394), (x + 12, 406)]): L.add(L.line(a, 1), -.18)
-    k = L.rect(x - 20, 388, 41, 3); L.add(k, -.16); L.add(L.rect(x - 20, 391, 41, 1), .14)                       # waist cord
-    for d in (-1, 1):
-        k = L.poly([(x + d * 17, 354), (x + d * 25, 359), (x + d * 29, 376), (x + d * 29, 393), (x + d * 20, 393), (x + d * 20, 376)]); L.put(k, 'red', np.clip((.62 if d > 0 else .46) + .05 * g, 0, 1)); L.rim(k, 1, -1, .2, -.28)
-        for y in (371, 380): L.add(L.line([(x + d * 21, y), (x + d * 27, y + 3)], 1), -.16)
-        k = L.rect(x + d * 25 - 5, 390, 10, 4); L.put(k, 'red', .36 if d < 0 else .48); k = L.ell(x + d * 24, 398, 4, 5); L.put(k, 'skin', .56 + .06 * d); L.rim(k, 1, -1, .14, -.24)
-        for q in (-1, 1): L.add(L.rect(x + d * 24 + q, 399, 1, 4), -.16)                                           # fists
-    k = L.poly([(x - 17, 355), (x + 17, 355), (x + 13, 370), (x + 4, 378), (x - 4, 378), (x - 13, 370)]); L.put(k, 'red', np.clip(.60 + .008 * (L.xx - x), 0, 1)); L.rim(k, 1, 1, .12, -.24); L.add(L.line([(x, 362), (x, 377)], 1), -.16)   # hood hanging down
-    for i in range(-19, 20):                                                                                        # its fur edge, seen from outside: a thin rim
-        y = round(356 - 5 * (i / 19) ** 2); L.put(L.rect(x + i, y, 1, 3 + (i // 2) % 2), 'white', float(np.clip(.66 + .008 * i, 0, 1)))
-    for i in range(-13, 14): L.put(L.rect(x + i, 343 + (i * i) // 70, 1, 12), 'white' if (i + 16) // 5 % 2 else 'jean', .66 + .01 * i)   # striped scarf
-    L.add(L.rect(x - 14, 344, 29, 4), -.2); k = L.poly([(x + 3, 352), (x + 11, 352), (x + 12, 381), (x + 4, 381)]); L.put(k, 'white', .68); L.put(k & (((L.yy - 352) // 5) % 2 == 1), 'jean', .66); L.rim(k, 1, 0, .14, -.2)   # its end hangs down the back
-    for i in range(4, 12, 2): L.put(L.rect(x + i, 382, 1, 3), 'white', .6)
-    for d in (-1, 1): k = L.ell(x + d * 17, 348, 4, 6); L.put(k, 'metal', .60 + .08 * d); L.rim(k, 1, -1, .24, -.25)   # headphones round the neck
-    k = L.poly([(x - 14, 322), (x + 14, 322), (x + 16, 332), (x + 14, 341), (x + 9, 345), (x + 1, 347), (x - 8, 345), (x - 14, 341), (x - 16, 332)]) | L.line([(x + 14, 338), (x + 17, 343)], 1) | L.line([(x - 14, 338), (x - 17, 342)], 1)
-    L.put(k, 'coat', np.clip(.56 + .014 * (L.xx - x) + .14 * g, 0, 1)); L.rim(k, 1, 0, .24, -.2)
-    for a in ([(x - 7, 328), (x - 9, 341)], [(x, 328), (x - 1, 344)], [(x + 6, 328), (x + 8, 342)]): L.add(L.line(a, 1), .2)   # hair down to the nape
-    k = L.ell(x, 323, 15, 17) & (L.yy <= 324); L.put(k, 'jean', np.clip(.60 + .013 * (L.xx - x) + .04 * g, 0, 1)); L.rim(k, 1, -1, .2, -.2); L.add(L.line([(x - 6, 309), (x - 9, 318)], 1) | L.line([(x + 4, 308), (x + 6, 318)], 1), -.12)
-    k = L.rect(x - 16, 319, 33, 8); L.put(k, 'jean', np.clip(.68 + .01 * (L.xx - x), 0, 1)); L.rim(k, 1, -1, .14, -.2)
-    for i in range(-14, 16, 3): L.add(L.rect(x + i, 320, 1, 6), -.16)
-    return outline(L)
 @cached
 def count_bench():   # the lamp-lit backrest in front of us
     L = Layer()

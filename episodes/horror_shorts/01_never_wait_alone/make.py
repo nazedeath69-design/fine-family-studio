@@ -1,5 +1,5 @@
 # Never Wait Alone: timeline -> frames -> captions/HUD -> sound -> MP4.   python3 make.py [frames|mix|all] | still <seconds> out.png
-import sys, os, json, subprocess, shutil; D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [D, os.path.join(D, '..')]
+import sys, os, json, subprocess, shutil; D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [D, os.path.join(D, '..'), os.path.join(D, '../cast')]
 import numpy as np
 from engine.px import *
 A = os.path.join(D, '../../../skills/fine-family-studio/assets/sfx/p1'); SR = 48000; TMP = os.environ.get('HS_TMP', '/tmp/hs01'); OUT = os.path.join(D, 'never_wait_alone.mp4')

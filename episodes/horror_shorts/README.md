@@ -1,6 +1,8 @@
 # Pixel horror Shorts
 One insane rule per Short, a hook in frame 1, a cliffhanger at the end. Vertical 1080x1920, 30 fps, 270x480 art pixels shown x4.
 - `engine/px.py`: the pixel engine (materials with 8-step colour ramps, texture clusters, lamps, wet-road mirror, text).
-- `01_never_wait_alone/`: `wide.py` (bus stop), `wren.py`, `passenger.py`, `bus.py`, `counter.py` (shots), `CONTRACT.md` (cast, rules, shot list), `cast_sheet.py`, `UPLOAD.md` (title and description; the director uploads by hand).
+- `cast/`: Wren, the main character of every Short (`WREN.md`, `wren_sheet.png`). `python3 cast/lock.py <episode>` fails if he drifted or is missing.
+- `brand/`: `pfp.png`, `banner.png` (2560x1440, text inside the phone-safe middle), made by `brand.py`.
+- `01_never_wait_alone/`: `wide.py` (bus stop), `passenger.py`, `bus.py`, `counter.py` (shots), `CONTRACT.md` (cast, rules, shot list), `cast_sheet.py`, `UPLOAD.md` (title and description; the director uploads by hand).
 - Voices: `skills/fine-family-studio/tools/vo.py prep lines.json voice/prep.json` (characters `hor`, `str`; local Chatterbox), then `/opt/cbx/bin/python align.py` for word times.
 - Build: `python3 make.py all` (about 2 min), `make.py plan` = timeline, `make.py still 12.5 out.png` = one frame. Check: `/opt/cbx/bin/python check_mix.py never_wait_alone.mp4`.

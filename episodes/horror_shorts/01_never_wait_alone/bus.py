@@ -1,6 +1,6 @@
 # Bus 13: the country bus in the wide shot (arrive, leave) and the close-up of its folding doors.
 # The bus is painted once in its own coordinates (x 0 = nose, it drives to the LEFT), stamped at a whole-pixel x, then lit with px.compose.
-import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); sys.path.insert(1, os.path.dirname(os.path.abspath(__file__)))
+import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); sys.path[1:1] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), '../cast')]
 import numpy as np
 from engine.px import *
 import wide

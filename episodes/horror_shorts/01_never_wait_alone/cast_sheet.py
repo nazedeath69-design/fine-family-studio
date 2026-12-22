@@ -1,5 +1,6 @@
 # Character sheet of the three originals, in the manner of the director's references.   python3 cast_sheet.py -> cast_sheet.png
 import sys, os; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')]
+sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../cast'))
 import numpy as np, wren, passenger, counter
 from engine.px import *
 SW, SH = 720, 900; yy, xx = np.mgrid[0:SH, 0:SW]; g = np.clip(1.1 - np.hypot((xx - 360) / 480, (yy - 420) / 480), 0, 1); g = np.floor(g * 7 + np.tile(BAYER[:4, :4], (SH // 4, SW // 4)) * .9) / 7
