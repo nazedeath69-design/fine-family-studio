@@ -6,7 +6,7 @@ const EPS = {   // page, time, what to draw, camera [x, y, zoom], words (yellow 
   sandwich: { page: 'sandwich/sandwich.html', size: [310, 520, 20, 20], follow: 'const c = scamAt(warp(22.8)); return [c.x, c.y - 26, 1.75]', words: ['DAY 32', 'OF MOLD'], draw: g => drawWorld(g, warp(22.8)) },
   keyboard: { page: 'keyboard/keyboard.html', size: [312, 560, -324, 40], cam: [480, 208, 1.9], words: ['HE LIVES', 'UNDER H'], draw: g => drawKeyboard(g, 0, 324) },
   toaster: { page: 'toaster/toaster.html', size: [312, 560, 0, 600], cam: [156, -366, 1.32], words: ['THEY TOASTED', 'HIS MOM'], draw: g => drawToaster(g, 25.8, -600) },
-  engine: { page: 'engine/engine.html', size: [312, 560, 0, 40], cam: [156, 158, 1.95], words: ['200 BANGS', 'A SECOND'], draw: g => drawOne(g, 8.5) },
+  engine: { page: 'engine/engine.html', size: [312, 560, 0, 40], cam: [156, 158, 1.95], words: ['200 BANGS', 'A SECOND'], draw: g => drawOne(g, E.power + .475) },
 };
 (async () => {
   const [out, ...names] = process.argv.slice(2), b = await chromium.launch(); fs.mkdirSync(out, { recursive: true });

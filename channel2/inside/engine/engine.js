@@ -1,13 +1,13 @@
 // "How a Car Engine Works": Nib rides the piston through the four strokes. phase(t) counts strokes: 0-1 intake, 1-2 compression, 2-3 power, 3-4 exhaust.
-const BT = 60 / 128, DROP = 2.4, bar = n => DROP + n * 4 * BT;           // 16 bars = 30 s, bar 0 at 2.4 s
-const E = { start: .9, intake: bar(0), comp: bar(1.5), power: bar(3), exh: bar(4.5), fast: bar(6), faster: bar(8), rev: bar(10), four: bar(11), out: bar(13), car: bar(13.4), back: bar(14.45), land: 29.95 };
+const BT = 60 / 160, DROP = 2.2, bar = n => DROP + n * 4 * BT;           // 160 BPM: 20 bars = 30 s, bar 0 at 2.2 s
+const E = { start: .9, intake: bar(0), comp: bar(2), power: bar(4), exh: bar(6), fast: bar(8), faster: bar(10), rev: bar(12), four: bar(13), out: bar(16), car: bar(16.5), back: bar(18.2), land: bar(18.5) };
 const CX = 156, B = 58, DECK = 150, R0 = 52, ROD = 150, CY = 382, PIN = 26, PEAK = 24;   // bore half width, top of the block, crank radius, rod length, crank centre, pin below crown, roof height
 Object.assign(PAL, { block: R('#0f1626 #1c2840 #2f4060 #4b6186 #7389ad #a9bcd6'), head: R('#1a1420 #33283c #54465c #7d6c80 #a897a6 #d5c8cf'), steel: R('#141a22 #2b3540 #52606e #8796a3 #bccad3 #f0f7fa'), brass: R('#3a1d0c #6e3b14 #a9661e #dd9a36 #ffcf6e #fff0b8'),
   fire: R('#5a1210 #a32316 #e4481c #ff8a2e #ffc94d #fff3b0 #ffffff'), cold: R('#0c2036 #123250 #1a4a70 #27688f'), smoke: R('#14121a #26222e #3d3846 #5a5464'), oil: R('#2a1406 #5a2f0a #96560f #cf8a1e #f4c04e'), car: R('#4a0c18 #8c1626 #cf2a34 #f25a4c #ff9d80'), sky: R('#2b1b4d #5a2a63 #a83f66 #ec6b57 #ffab5e #ffe08a') });
-const KEYS = [[0, 1], [E.start, 1], [E.start + .55, 2], [E.start + .8, 3], [E.intake, 4], [E.comp, 5], [E.power, 6], [E.exh, 7], [E.fast, 8], [E.faster, 12], [E.rev, 20], [E.out, 44]];   // real time -> strokes
+const KEYS = [[0, 1], [E.start, 1], [E.start + .55, 2], [E.start + .8, 3], [E.intake, 4], [E.comp, 5], [E.power, 6], [E.exh, 7], [E.fast, 8], [E.faster, 12], [E.rev, 20], [E.out, 52]];   // real time -> strokes
 function phase(t) {
   if (t >= E.land) return 1;   // exactly where the film starts
-  if (t >= E.back) return 44 + smooth((t - E.back) / (E.land - E.back)); if (t >= E.out) return 43 + Math.min(1, (t - E.out) / (E.car - E.out));
+  if (t >= E.back) return 52 + smooth((t - E.back) / (E.land - E.back)); if (t >= E.out) return 51 + Math.min(1, (t - E.out) / (E.car - E.out));
   let i = 0; while (i < KEYS.length - 2 && KEYS[i + 1][0] <= t) i++; const [a, p] = KEYS[i], [b, q] = KEYS[i + 1]; let k = clamp((t - a) / (b - a)); if (a === E.power) k = k ** .62; else if (t < E.fast && t > E.intake) k = lerp(k, smooth(k), .5); return lerp(p, q, k); }
 const mod4 = p => ((p % 4) + 4) % 4, crownAt = (p, r = R0, l = ROD, cy = CY) => { const a = p * Math.PI; return cy - r * Math.cos(a) - Math.sqrt(l * l - (r * Math.sin(a)) ** 2) - (l === ROD ? PIN : 0); };
 const TDC = crownAt(0), lift = (p, a) => { const u = mod4(p) - a; return u > 0 && u < 1 ? Math.sin(u * Math.PI) ** .7 : 0; };   // valve opening 0..1: a = 0 intake, 3 exhaust
