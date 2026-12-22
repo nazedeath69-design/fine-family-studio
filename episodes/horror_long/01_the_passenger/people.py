@@ -451,9 +451,6 @@ def onto(img, parts, light=None):   # figures in front of a finished picture
     for L, dx, dy, li in parts: k |= sh(L.m, int(dx), int(dy))[PAD:PAD + H, PAD:PAD + W] > 0
     return np.where(k[..., None], a, img)
 def grade(img, mul, add=(0, 0, 0)): return np.clip(img * np.array(mul, np.float32) + np.array(add, np.float32), 0, 255).astype(np.uint8)
-def hop(t, t0, h, d=.75):   # one big step up for short legs: she gathers herself, goes up, settles
-    p = (t - t0) / d
-    return 0 if p < 0 else round(3 * np.sin(np.pi * p / .3)) if p < .3 else round(-h * ease((p - .3) / .5) - 3 * np.sin(np.pi * np.clip((p - .55) / .45, 0, 1))) if p < 1 else -h
 def blink(t, every=3.7, off=0.): q = (t + off) % every; return 'shut' if q < .1 else 'half' if q < .17 else None
 def stamp(o, L, x, y=0):   # paste a small layer: its own (0, 0) lands on (x, y); clipped at the edges
     x, y = int(x), int(y); h, w = L.m.shape; H2, W2 = o.m.shape; ys = np.s_[max(0, y):min(H2, y + h)]; xs = np.s_[max(0, x):min(W2, x + w)]; q = np.s_[ys.start - y:ys.stop - y, xs.start - x:xs.stop - x]
@@ -479,51 +476,50 @@ def evening(i):   # warm world outside the bus, repeats every 600 px: 0 sky, 1 f
     L.put(L.yy >= 212, 'leaf', np.clip(.56 + .1 * streaks(L.m.shape, 9, 3, 12), 0, 1)); tufts(L, -PAD, 624, 214, 'leaf', 77, 4, 12, .6); L.put(L.yy >= 232, 'road', np.clip(.5 + .06 * streaks(L.m.shape, 10, 8, 30), 0, 1)); return looped(L)
 def raised(i, up): L = lay(evening, i).copy(); L.m, L.s, L.e = (sh(q, 0, -up) for q in (L.m, L.s, L.e)); return L
 def world(x, up=0): return [(lay(raised, 0, up // 2) if up else lay(evening, 0), -(x // 40), 0, 1), (lay(raised, 1, up) if up else lay(evening, 1), -(x // 6 % 600), 0, 1), (lay(raised, 2, up) if up else lay(evening, 2), -(x % 600), 0, 1)]
-@cached
-def doorway():   # from inside: the open folding door of the clean bus. Opening x 104-376, floor edge y 233
-    L = Layer(); st = blobs(L.m.shape, 31, 40, 3); out = (L.xx >= 104) & (L.xx < 376); far = np.maximum(0, np.abs(L.xx - 240) - 136) / 104; g = streaks(L.m.shape, 32, 10, 40, axis=0, keep=.7); L.put(~out, 'paper', np.clip(.72 - .20 * far + .02 * g, 0, 1)); L.put(~out & (L.yy > 128), 'red', np.clip(.64 - .22 * far + .02 * g, 0, 1))
-    for x in (16, 64, 416, 464): L.add(~out & (L.xx == x), -.16); L.add(~out & (L.xx == x + 1), .08)
-    for y in (134, 226): L.put(~out & (L.yy == y), 'red', S(3)); [L.put(L.ell(x, y - (y > 200) * 6 + 5, 1.5, 1.5), 'metal', S(6)) for x in (8, 26, 54, 74, 406, 426, 454, 474)]; L.put(~out & (np.abs(L.yy - 126) < 3), 'metal', S(6)); L.put(~out & (L.yy == 124), 'metal', S(7))
-    L.put(out & (L.yy < 14), 'red', S(4)); L.put(out & (L.yy >= 11) & (L.yy < 14), 'metal', S(6))
-    for sd in (-1, 1):   # the leaves, folded aside: two narrow glazed panels each
-        for j in (0, 1):
-            x = 240 + sd * (124 - 16 * j) - (15 if sd > 0 else 0); k = part(L, L.rect(x, 14, 15, 222), 'red', 5 - j); L.rim(k, sd * -1, -1, .12, -.14); q = part(L, L.rect(x + 3, 26, 9, 96), 'sky', 6 - j); L.put(q & ((L.xx * 2 + L.yy).astype(int) % 60 < 12), 'sky', S(7)); step(L, k & L.rect(x + 3, 138, 9, 80) & ~L.rect(x + 4, 139, 7, 78), -2)
-        x = 240 + sd * 148; k = part(L, L.rect(x - 2, 40, 5, 190), 'metal', 6); tone(L, k & (L.xx == x), 7); tone(L, k & (L.xx > x + 1), 4)
-        for y in (52, 214): part(L, L.rect(x - 4, y, 9, 4), 'metal', 5)
-    k = part(L, L.rect(24, 34, 34, 50), 'wood', 4); L.rim(k, 1, -1, .14, -.14); part(L, L.rect(28, 38, 26, 42), 'paper', 6); L.text(31, 38, '13', 'red', S(4), 16); [L.put(L.rect(31, y, w, 1), 'wood', S(3)) for y, w in ((60, 20), (64, 16), (68, 19), (72, 12), (76, 17))]   # the timetable
-    k = part(L, L.poly([(424, 100), (456, 100), (454, 120), (426, 120)]), 'metal', 4); tone(L, k & (L.yy < 103), 6); part(L, L.rect(430, 92, 20, 8), 'metal', 5); L.put(L.rect(434, 95, 12, 2), 'paper', S(6)); q = part(L, L.ell(459, 108, 3, 5), 'metal', 6)   # ticket machine
-    k = part(L, shape(L, [(420, 40), (440, 36), (462, 40), (466, 78), (440, 82), (416, 78)]), 'metal', 5); L.put(shape(L, [(424, 44), (440, 41), (458, 44), (461, 74), (440, 78), (421, 74)]), 'sky', S(5)); L.put(L.poly([(430, 74), (446, 42), (452, 43), (436, 77)]), 'sky', S(7))   # round-cornered mirror
-    k = (L.yy >= 233); L.put(k, 'wood2', S(3)); step(L, k & (L.xx.astype(int) % 7 < 2) & (L.yy > 240), -1); L.put(k & (L.yy < 239), 'glow', S(3)); L.put(k & (L.yy == 233), 'glow', S(6)); L.put(k & (L.yy == 238), 'void', S(2)); L.put(k & (L.yy < 238) & (L.yy > 234) & (L.xx.astype(int) % 12 < 2), 'glow', S(1)); return L
-@lru_cache(None)
-def m_grip():   # her fingers over the top edge of the suitcase she is pushing up
-    L = Layer()
-    for sd in (-1, 1):
-        for j in range(4): q = part(L, L.rect(240 + sd * 24 - 7 + 4 * j, 209, 3, 7), 'skin', 6); tone(L, q & (L.yy > 213), 5)
-    return L
 def swing_(t, t0, a=3.4): d = t - t0; return 0 if d < 0 else a * np.exp(-d * .9) * np.cos(d * 6.5)
-def c3_elsie(t, T, c):   # she pushes the suitcase up first, then takes the steps one at a time; near enough to be greeted, she beams
-    w = [c.word(13, n) for n in range(31)]; case = w[8] - .1; s = [w[14] - .2, w[19] - .2, w[24] - .2]; near = w[27] - .35
-    d = 78 + sum(hop(t, a, 27) for a in s); up = t >= s[2] + .35; x = int(6 * t / T)
-    img = compose(world(70 + x)); img = bloom(img, 328, 118, 70, (255, 214, 130), .5)
-    look = (1, -2) if t < case else (3, 2) if t < case + 1.4 else (0, -2) if t % 5 < 3.4 else (-3, -1); lid = 'happy' if s[2] + .8 < t < s[2] + 1.6 else blink(t, 3.3, 1.); d += br(t) * (d % 27 == 0)
-    a = ease((t - case) / .8); b = ease((t - case - .8) / .35); cy = round(60 - 92 * a + 20 * b); over_ = b > 0; cx = round(74 + 4 * b)
-    tilt_ = sum(swing_(t, q) for q in (case + .85, s[1] + .4, s[2] + .5)); cs = (lay(_mc, int(np.clip(round(tilt_), -3, 3)), cx), 0, cy, 1)
-    her = [(m_figure('stand'), 0, d, 1), (m_top(0, look, lid, 'smile'), 0, d, 1)] if d <= 24 else [(lay(_mdown, d // 9, look, lid), 0, d - 9 * (d // 9), 1)]
-    door = (lay(doorway), 0, 0, 1); grip = [(lay(_mg, cx), 0, cy, 1)] if a > 0 and t < case + 1.5 else []
-    img = onto(img, (([door] + her) if up else her + ([cs] + grip if not over_ and a > 0 else []) + [door]) + ([cs] + grip if over_ else []))
-    if t > near:
-        n = t - near; B = compose(world(82 + x)); B = bloom(B, 328, 118, 90, (255, 214, 130), .55); lid = 'happy' if 1.5 < n < 2.3 else blink(n, 2.6, .9)
-        B = onto(B, [(lay(doorway), 0, 0, 1), (_bust('smile', 2 if 1.5 < n < 2.3 else 0, (0, -1) if n < 1.2 else (2, 0), lid, 0, round(1.4 * np.sin(np.pi * np.clip((n - .5) / .5, 0, 1)))), 0, 2 + br(t), 1), (lay(_hug), 0, 4 + br(t), 1)]); img = dissolve(img, B, ease(n / .8))
-    return grade(img, (1.06, 1., .93), (3, 1, 0))
+@lru_cache(None)
+def m_hold(sd):   # one of her hands closed round something: the fist of the standing figure with its fingers on our side
+    L = Layer(); x = 240 + sd * 29; k = part(L, shape(L, [(x - 6, 203), (x + 6, 203), (x + 6, 214), (x + 3, 218), (x - 4, 218), (x - 7, 213)]), 'skin', 6 if sd > 0 else 5); tone(L, k & (L.yy > 214), 4); [step(L, k & L.rect(x - 5, y, 10, 1), -1) for y in (207, 211, 215)]; return L
+@lru_cache(None)
+def m_lead(up):   # her left leg lifted to the step, up = 0..4 quarters: goes behind the coat
+    L = Layer(); u = up / 4; kx, y = 249 + 37 * u, 262 - 28 * u - 5 * np.sin(np.pi * u); part(L, L.line([(249, 214), (kx, y - 40 + 4 * u), (kx, y - 24)], 11), 'skin', 4); k = part(L, L.rect(kx - 6, y - 33, 13, 9), 'white', 5); tone(L, k & (L.xx > kx), 6); m_welly(L, round(kx), round(y), 26, 1); return L
+def _mstep(up):   # the standing figure with that leg on the step
+    L = m_figure('stand').copy(); k = (L.xx > 239) & (L.yy >= 228); L.m[k] = 0; k = (L.xx > 239) & (L.yy >= 222) & ((L.m == MATS['skin']) | (L.m == MATS['white'])) & (L.xx < 260); L.m[k] = 0; return merge(m_lead(up), L)
+@cached
+def bus_flank():   # the Friday bus from the roadside, close: nose at x 118, folding door x 262-404 with the steps inside, next window at the right. Skirt y 238
+    L = Layer(); g, st = streaks(L.m.shape, 141, 5, 40), blobs(L.m.shape, 142, 40, 3); X, Y = L.xx, L.yy; nose = 118 + 26 * np.clip((60 - Y) / 90, 0, 1) ** 1.5 + 12 * np.clip((Y - 214) / 24, 0, 1) ** 2; b = (X > nose) & (Y < 238); far = np.clip((X - nose) / 60, 0, 1)
+    L.put((X > 134) & (Y >= 236) & (Y < 247), 'void', S(2)); L.put(b, 'paper', np.clip(.62 + .16 * far + .02 * g, 0, 1)); L.put(b & (Y > 104), 'red', np.clip(.44 + .16 * far + .03 * g + .03 * st - .0010 * (Y - 104), 0, 1)); L.put(b & (np.abs(Y - 104) < 4), 'metal', S(5)); L.put(b & (Y == 101), 'metal', S(7)); L.put(b & (Y == 108), 'red', S(2)); L.put(b & (Y > 224), 'red', S(2)); L.put(b & (np.abs(Y - 223) < 2), 'metal', S(5)); L.put(b & (Y == 222), 'metal', S(7)); L.put(grow(b) & ~b & (Y < 238), 'void', S(2)); L.put(b & ~sh(b, 2, 0) & (Y > 108), 'red', S(6)); L.put(b & ~sh(b, 2, 0) & (Y < 100), 'paper', S(7))
+    R = lambda x0, y0, x1, y1, r, a=0: np.hypot(np.maximum(0, np.abs(X - (x0 + x1) / 2) - (x1 - x0) / 2 + r), np.maximum(0, np.abs(Y - (y0 + y1) / 2) - (y1 - y0) / 2 + r)) <= r + a
+    for x0, x1 in ((156, 236), (426, 560)):   # cab window; first passenger window, both full of evening sky
+        L.put(R(x0, -60, x1, 86, 10, 5), 'metal', S(5)); L.put(R(x0, -60, x1, 86, 10, 5) & ~sh(R(x0, -60, x1, 86, 10, 5), 0, -1), 'metal', S(7)); L.put(R(x0, -60, x1, 86, 10, 2), 'void', S(2)); w = R(x0, -60, x1, 86, 10); L.put(w, 'glow', np.clip(.44 + .0022 * Y, 0, 1)); L.put(w & (Y > 66 + 7 * blobs(L.m.shape, 143, 9, 2)), 'plum', S(3)); L.put(w & ((X * 2 + Y).astype(int) % 74 < 14), 'glow', S(6))
+    k = b & R(134, 150, 162, 178, 14); part(L, k, 'metal', 6); q = R(138, 154, 158, 174, 10); part(L, q, 'glow', 5); L.put(q & (X + Y < 308), 'glow', S(7)); L.put(q & (np.abs(X - 148) < .6), 'glow', S(4)); k = part(L, R(136, 188, 158, 196, 3), 'eye', 5); L.put(k & (Y < 190), 'eye', S(7))   # headlamp, indicator
+    for x in (196, 244, 420): L.put(b & (X == x) & (Y > 108) & (Y < 222), 'red', S(2)); L.put(b & (X == x + 1) & (Y > 108) & (Y < 222), 'red', S(6))
+    # the door: warm inside, three steps up to the gangway
+    L.put(R(258, -60, 408, 300, 8) & (Y < 236), 'metal', S(4)); L.put(R(259, -60, 407, 300, 8) & ~R(261, -60, 408, 300, 8) & (Y < 236), 'metal', S(7)); d = (X >= 263) & (X < 403) & (Y < 236); L.put(d, 'paper', np.clip(.70 - .0018 * np.abs(X - 334) + .02 * g, 0, 1)); L.put(d & (Y > 92), 'red', np.clip(.50 + .03 * g, 0, 1)); L.put(d & (np.abs(Y - 92) < 2), 'metal', S(6))
+    w = R(292, -50, 376, 60, 8) & d; L.put(R(292, -50, 376, 60, 8, 3) & d, 'metal', S(5)); L.put(w, 'glow', S(4)); L.put(w & (Y > 38 + 6 * blobs(L.m.shape, 144, 8, 2)), 'plum', S(4)); q = part(L, shape(L, [(304, 172), (304, 96), (312, 84), (352, 84), (360, 96), (360, 172)]), 'plum', 5); tone(L, q & (X > 350), 6); step(L, q & (X.astype(int) % 14 == 4), -1)   # far window, the seat behind the driver
+    for i, (x0, x1, y) in enumerate(((272, 394, 172), (268, 398, 200), (258, 408, 228))):   # treads: worn wood with a metal edge
+        q = L.rect(x0, y - 9, x1 - x0, 9); part(L, q, 'wood2', 4 + (i > 0)); step(L, q & (X.astype(int) % 6 < 2), -1); q = L.rect(x0, y, x1 - x0, 4); part(L, q, 'metal', 6); L.put(L.rect(x0, y, x1 - x0, 1), 'metal', S(7)); L.put(L.rect(x0, y + 4, x1 - x0, 16 if i < 2 else 10) & (Y < 240), 'red', np.clip(.30 + .03 * g, 0, 1))
+    k = part(L, L.rect(382, -PAD, 5, 196), 'metal', 6); tone(L, k & (X == 383), 7); tone(L, k & (X > 385), 4)
+    for sd in (-1, 1):   # leaves folded against both sides
+        for j in (0, 1): x = (263 + 11 * j) if sd < 0 else (392 - 11 * j); k = part(L, L.rect(x, -PAD, 11, 246), 'red', 5 - j); q = part(L, L.rect(x + 3, -PAD, 5, 156), 'glow', 4 - j); L.put(q & ((X * 2 + Y).astype(int) % 70 < 12), 'glow', S(6))
+    L.text(428, 130, '13', 'glow', S(5), 32); return L
+def leaf_fall(img, t):   # a few yellow leaves sail past the bus
+    img = img.copy()
+    for i in range(7): q = (t * (13 + 2 * (i % 3)) + 53 * i) % 300 - 20; x = int((71 * i + 18 * np.sin(q * .05 + i) + 9 * t) % 520) - 20; y = int(q); w = 2 + (int(t * 5 + i) % 3 > 0); img[max(0, y):max(0, y + 2), max(0, x):max(0, x + w)] = ((236, 158, 52), (206, 104, 44), (250, 200, 84))[i % 3]
+    return img
+def c3_elsie(t, T, c):   # outside, evening: she waits at the open door with the big suitcase, lifts it with both arms, and at the end one boot goes on the first step
+    case, big, name = c.word(13, 18) - .2, c.word(13, 21) - .15, c.word(13, 27); go = min(max(name + .9, T - 1.7), T - 1.15); f = t / T; dr = round(8 * (f - .5)); wind = 1.5 * np.sin(t * 2.1) + .8 * np.sin(t * 3.7 + 1)
+    up = float(ease((t - big) / .75)); dip = round(4 * np.sin(np.pi * np.clip((t - big + .25) / .7, 0, 1))); leg = round(4 * float(ease((t - go) / .5))); lean = round(9 * float(ease((t - go) / .6))); b = br(t, 1.6)
+    look = (3, -2) if t < c.word(13, 8) or c.word(13, 11) < t < c.word(13, 13) else (0, 0) if t < c.word(13, 11) else (-3, 0) if t < case else (-2, 3) if t < big + .3 else (0, 0) if t < name + .5 else (3, -1); lid = 'happy' if name + .15 < t < name + .85 else blink(t, 3.3, 1.); tg = int(np.clip(round(wind + swing_(t, big + .3, 3) + swing_(t, go + .3, 2)), -3, 3))
+    img = compose([(lay(evening, 0), -262 + dr // 3, 0, 1), (lay(evening, 1), -300 + dr // 2, 0, 1), (lay(evening, 2), -190 + dr, 0, 1)]); img = bloom(img, 68 + dr // 3, 118, 80, (255, 214, 130), .5)
+    fl = 1 + .02 * np.sin(t * 5); li = (.90 + .16 * np.clip(1 - np.hypot(XX - 334, YY - 90) / 150, 0, 1) * fl).astype(np.float32); img = onto(img, [(lay(bus_flank), dr, 0, li)]); img = bloom(img, 334 + dr, 60, 90, (255, 206, 120), .22 * fl)
+    img[250:262, 170 + dr:262 + dr] = (img[250:262, 170 + dr:262 + dr] * (1 - .45 * np.clip(1 - np.hypot((XX - 212 - dr) / 44, (YY - 257) / 6), 0, 1)[250:262, 170 + dr:262 + dr, None])).astype(np.uint8)
+    dx = dr - 24 + lean; cx = dr - 58 + round(34 * up) + round(lean * up); cy = -5 - round(23 * up); X = lambda L, x, y: (L, x, y, 1)
+    img = onto(img, [X(lay(_far, 'fig', leg, dx), 0, -5 + dip), X(lay(_far, 'head', look, lid, dx), 0, -5 + dip + b + (up > .5))] + ([X(lay(_far, 'case', tg, cy, cx), 0, 0)]) + [X(lay(_far, 'hand', sd, dx), 0, -5 + dip) for sd in ((-1, 1) if up > .35 else (-1,))])
+    return grade(leaf_fall(img, t), (1.05, 1., .94), (2, 1, 0))
 def _mc(sw, cx): return merge((m_case(sw), cx, 0))
-def _mg(cx): return merge((m_grip(), cx, 0))
-def _mdown(n, look, lid): return merge((m_figure('stand'), 0, 9 * n), (m_top(0, look, lid, 'smile'), 0, 9 * n))
-def _hug():   # the top of the suitcase in her arms
-    L = merge((lay(_case_big, True), 0, 134))
-    for sd in (-1, 1):
-        k = part(L, shape(L, [(C + sd * 112, 214), (C + sd * 96, 222), (C + sd * 70, 234), (C + sd * 64, 246), (C + sd * 82, 252), (C + sd * 110, 250), (C + sd * 124, 280), (C + sd * 132, 250)]), 'glow', 4 if sd > 0 else 2); tone(L, k & ~sh(k, 0, 2), 5 if sd > 0 else 3); step(L, k & lock(L, [(C + sd * 104, 226), (C + sd * 96, 238), (C + sd * 98, 250)], 5, 0), -1)
-        for j in range(4): q = part(L, lock(L, [(C + sd * 74, 230 + 5 * j), (C + sd * 60, 230 + 6 * j), (C + sd * (52 + (j == 3) * 3), 233 + 6 * j)], 7, .8, .95), 'skin', 6 if sd > 0 else 5); tone(L, q & ~sh(q, 0, -2), 4)
-    return L
+def _far(k, *a):   # sprites moved by any distance (compose() alone slides 24 px)
+    *q, dx = a; return merge((dict(fig=lambda n: _mstep(n) if n else m_figure('stand'), head=lambda l, d: m_top(0, l, d or 'calm', 'smile'), case=lambda s, y: merge((m_case(s), 0, y)), hand=m_hold)[k](*q), dx, 0))
 
 @cached
 def seatside():   # the first seat, from the side of the aisle: big window (x 96-384, y 16-104), purple bench, partition of the driver's cab on the right. The glass is open: the world shows through
@@ -549,8 +545,6 @@ def c3_count(t, T, c):   # she tells him her mother's rule; a finger goes up at 
     glow_ = .92 + .06 * np.sin(t * 1.3) + .10 * np.clip(np.cos((XX + x * 4) / 95), 0, 1)
     img = onto(img, [(lay(seatside), 0, bump - 6, glow_), (lay(driver_shoulder), 0, bump * 2, .9), (lay(_mc, round(1.5 * np.sin(t * 2.2)), -88), 0, bump + 1, 1), (m_figure('seated', n, sw), 0, bump - 6, 1), (m_top(m, look, blink(t, 3.1, 2.), 'smile' if t > done else 'calm'), 0, bump + hy + br(t) - 7, 1)]); return grade(img, (1.05, 1., .94), (2, 1, 0))
 
-def night_wood(t, d=0):   # dark, wet trees behind people who stand in a doorway at night
-    return paint([(lay(St.sky, 'cloud'), d // 4, 0, .8), (lay(St.woods, 0), d // 3, 0, .8), (lay(St.woods, 1), d // 2, 0, .8), (lay(St.woods, 2), d, 0, .8)])
 def drip(img, pts, t, col=(190, 212, 220)):   # drops that gather at a point, let go and fall: (x, y, period, offset, length of the fall)
     img = img.copy()
     for x, y, p, o, ln in pts:
@@ -560,10 +554,10 @@ def drip(img, pts, t, col=(190, 212, 220)):   # drops that gather at a point, le
 def c4_nod(t, T, c):   # the empty seat; him; and then she nods, because she has been told to be polite
     a, b = c.word(27, 9) + .1, c.off(27) - .5; a = min(max(a, .9), b - 1); n0 = b + .30 * (T - b); q = t - n0; d = round(8 * t / T)
     nod = round(np.interp(q, [0, .35, .8, 1.1, 1.45, 1.9], [0, 5, 0, 0, 3, 0])); look = (5, -1) if t < a else (0, -3) if t < a + .5 else (-3, -2); mood = 'calm' if q > 1.7 else 'quiet'   # the small polite smile comes last, for his sake
-    lid = 'half' if .12 < q < .55 else blink(t, 2.9, .4); img = night_wood(t, d - 4); fl = 1 + .02 * np.sin(t * 8)
-    img = bloom(img, 152 + d, 52, 100, (255, 196, 104), .42 * fl); img = bloom(img, 152 + d, 52, 12, (255, 236, 180), .7 * fl, 3); img = rain(img, t, False)
-    img = onto(img, [(lay(doorway), 0, 0, .50 + .05 * fl), (_bust(mood, 0, look, lid, 0, nod), 0, 4 + br(t, 2.), 1)])
-    img = drip(img, [(196, 78 + nod, 2.3, 0, 150), (292, 98 + nod, 3.1, 1.2, 130), (174, 116 + nod, 2.7, 2., 110)], t); return grade(img, (.90, .90, .97))
+    import bus_in as bi   # here, not above: bus_in imports this file
+    lid = 'half' if .12 < q < .55 else blink(t, 2.9, .4); fl = bi.flick(t); img = rain(bi.night_stop(t), t + 7, False, .8)
+    img = onto(img, [(bi.got(('lf', .16), bi.leaves, .16), 0, 0, .90 * fl), (bi.got('nod_fr', bi.doorway, 'then'), 0, 0, ((.55 + lamp(240, 20, 330, .36)) * fl).astype(np.float32)), (_bust(mood, 0, look, lid, 0, nod), 0, 6 + br(t, 2.), 1)])
+    return drip(img, [(196, 80 + nod, 2.3, 0, 150), (292, 100 + nod, 3.1, 1.2, 130), (174, 118 + nod, 2.7, 2., 110)], t)
 def c5_case(t, T, c):   # under the bench, first light: neat, dry on top, wet at the corners; one new tag
     d = round(8 * (t / T - .5)); sw = 2.2 * np.sin(t * .9) * (1 - .4 * t / T)
     img = paint([(lay(under), d, 0, .95), (lay(_dewcase), round(d * 1.4), 0, .98), (lay(_newtag, round(sw)), round(d * 1.4), 0, 1), (lay(bench_edge), round(d * 1.8), 0, .95)], 'grey')
@@ -671,7 +665,9 @@ def c7_people(t, T, c):   # three nights out of ten thousand: somebody waits, he
     a, b = c.word(48, 10) - .4, c.off(48) - 3.1; a, b = np.clip(a, T * .28, T * .42), np.clip(b, T * .60, T * .74); him = (To.seated('still', 'long'), 0, 0); pu = lambda u: -.3 + .6 * u
     def one(j):
         t0, t1 = ((0, a), (a, b), (b, T))[j]; u = t - t0; L_ = t1 - t0; go = ease((u - L_ + 1.5) / 1.2) * (j < 2); ex = (.34 * go * np.clip((330 - XX) / 330, 0, 1) * (YY > 96)).astype(np.float32); p = pu(t / T)
-        if j == 0: return scene(t, parts=[him, (soldier(1 if 1.2 < u < 2.4 else 0), 0, 0)], weather='snow', snow=True, push=p, extra=ex)
+        if j == 0:   # first the empty place, then he is there
+            A = lambda *who: scene(t, parts=[him, *who], weather='snow', snow=True, push=p, extra=ex); k = ease((t - .5) / .8); q = (soldier(1 if 1.7 < u < 2.7 else 0), 0, 0)
+            return A() if k <= 0 else A(q) if k >= 1 else dissolve(A(), A(q), k)
         if j == 1: s = 1 if .9 < u % 3.4 < 1.8 else 0; im = scene(t, parts=[him, (nurse(s), 0, 0)], weather='fog', push=p, extra=ex); return im if s else steam(im, t, 205 + St.shift(p), 190)
         return scene(t, parts=[him, (guitar_case(), 0, 0)], light='summer', push=p)
     for j, k in ((0, a), (1, b)):
@@ -761,7 +757,7 @@ def swayed(s, lo=196):   # the Counter at the tree line leans by s pixels at the
     L = Cw.standing(1).copy(); o = Layer()
     for n in 'mse':
         a, b = getattr(L, n), getattr(o, n)
-        for y in range(a.shape[0]): v = (242 - (y - PAD)) / 122; b[y] = sh(a[y:y + 1], 116 + round(s * max(0, v) ** 1.5), 0)[0]
+        for y in range(a.shape[0]): v = (242 - (y - PAD)) / 122; b[y] = sh(a[y:y + 1], 8 + round(s * max(0, v) ** 1.5), 0)[0]
     o.m[o.yy >= lo] = 0; return o
 def notes(img, t, x, y):   # moths drawn by the music? no: a few sparks of rain on the strings
     img = img.copy()
@@ -771,11 +767,14 @@ def c8_play(t, T, c):   # eyes shut, slow notes. At the edge of the trees somebo
     dark = ease((t - c.word(56, 6) + .1) / .35); on = 1 - dark; beat = 1.25; ph = 2 * np.pi * t / beat / 2; st = round(5 * np.sin(2 * np.pi * t / beat)); sway = round(4 * np.sin(ph)); hx, hy = round(2 * np.sin(ph - .4)), round(1 + np.cos(2 * ph)); come = ease((t - T * .10) / (T * .22))
     img = CLOSE(t, max(.02, on), 'rain', -.3 + .6 * t / T, 'summer'); L = swayed(sway if come >= 1 else 0); d = round(12 * (-.3 + .6 * t / T)); img = onto(img, [(L, round(24 * (1 - come)) + d // 2, 0, float(.25 + .62 * come) * (1 - .3 * dark))]) if come > .05 else img
     li = float(1 - .52 * dark); lid = 'shut' if t < c.word(56, 6) + .5 else 'wide'; X = lambda f, *a: (lay(_left, f, *a), 0, br(t), li)
-    img = onto(img, [X('boy', 'smile' if lid == 'shut' else 'calm', 0, (0, 0) if lid == 'shut' else (3, -2), lid, hx, hy), X('g'), X('l', int(t / beat / 2) % 2), X('r', st)]); img = notes(img, t, 190, 232) if dark < .5 else img; return face_drops(img, t, 140, 90)
-def _left(f, *a): return merge((dict(boy=boy_bust, g=lambda: lay(g_guitar), l=g_left, r=g_right)[f](*a), -52, 6))
+    look = (-4, 0) if t % 5.2 < 3.6 or dark > 0 else (-2, 2); img = onto(img, [(lay(_edge, look, 'low' if dark == 0 and not blink(t, 4.7, 2.2) else blink(t, 4.7, 2.2), round(1.2 * np.sin(ph - .9))), 0, br(t, 1.1), .96 * li)])   # the other one, listening
+    img = onto(img, [X('boy', 'smile' if lid == 'shut' else 'calm', 0, (0, 0) if lid == 'shut' else (3, -2), lid, hx, hy), X('g'), X('l', int(t / beat / 2) % 2), X('r', st)]); img = notes(img, t, 164, 232) if dark < .5 else img; return face_drops(img, t, 114, 90)
+def _edge(eyes, lid, hy): b, h = To.bust_parts('calm', 'long', 0, eyes, lid); return merge((b, 196, 0), (h, 196, hy))
+def _left(f, *a): return merge((dict(boy=boy_bust, g=lambda: lay(g_guitar), l=g_left, r=g_right)[f](*a), -78, 6))
+def _still(): return merge((lay(g_guitar), 0, 14), (g_left(0), 0, 14), (g_right(0), 0, 14))   # the guitar at rest in his arms
 def c8_ask(t, T, c):   # he has stopped playing; he looks past us, at the trees
     a, b = c.word(58, 3) - .1, c.off(58); m = c.mouth(58, t) if t > a else 0; seen = t > .7; look = (3, 0) if not seen else (round(np.interp(t, [.7, 1.1, b, b + .5], [3, -2, -2, -2])), -1); lid = 'half' if .55 < t < .7 else blink(t, 4.3, 3.1); hy = round(-2 * ease((t - .7) / .5)); gold = .10 + .03 * np.sin(t * 1.3)
-    img = CLOSE(t, .55, 'rain', .3 - .6 * t / T, 'summer'); img = onto(img, [(boy_bust('ask' if seen else 'calm', m, look, lid, round(-1 * ease((t - .7) / .5)), hy), 0, 10 + br(t, 3.), 1)])
+    img = CLOSE(t, .55, 'rain', .3 - .6 * t / T, 'summer'); img = onto(img, [(boy_bust('ask' if seen else 'calm', m, look, lid, round(-1 * ease((t - .7) / .5)), hy), 0, 10 + br(t, 3.), 1), (lay(_still), 0, 10 + br(t, 3.), 1)])
     g = np.clip(1 - np.hypot(XX + 40, YY - 190) / 330, 0, 1); g = np.floor(g * 6 + BAYER * .9) / 6 * gold * 2.4; img = np.clip(img + np.array((255, 176, 78)) * g[..., None] * .55, 0, 255).astype(np.uint8); return face_drops(img, t, 196, 90)   # the open bus beside them, waiting
 NB = 56
 def dawn_at(j): z = .955 ** j; return z, 246 + 54 * z, 128 + 134 * z   # size, middle, tyres on the road for step j: always on its own lane

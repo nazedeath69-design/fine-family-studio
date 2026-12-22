@@ -443,17 +443,15 @@ def dust(img, t, n, x0, y0, x1, y1, col=(255, 214, 140), seed=3, a=.6):
 
 # ================================================================== inside the bus, at the wheel (we look back at him from the windscreen)
 def _hx(s): return np.array([[int(c[i:i + 2], 16) for i in (0, 2, 4)] for c in s.split()], np.float32)
-def _evening():   # sky and two rows of trees that slide past the windows
-    sky = _hx('3d3a5e 5a4169 82496a ae5a62 d2745a eb9a5c f8c077 fde0a0'); v = np.clip((YY - 6) / 150, 0, 1) * 7; k = np.clip(np.floor(v + BAYER * .95), 0, 7).astype(int); img = sky[k]; r = np.random.default_rng(4)
-    for y, x, w, h in ((38, 40, 70, 4), (46, 380, 90, 5), (60, 90, 50, 3), (58, 330, 60, 3), (30, 420, 50, 3)): img[((XX - x) / w) ** 2 + ((YY - y) / h) ** 2 < 1] = sky[min(7, y // 14 + 2)]
-    far, near = np.zeros((2, H, 2 * W), bool); yy, xx = np.mgrid[0:H, 0:2 * W]
-    for i in range(60): x, h, w = r.integers(0, 2 * W), r.integers(30, 58), r.integers(7, 13); d = np.minimum(np.abs(xx - x), 2 * W - np.abs(xx - x)); far |= (d < w * np.clip((yy - 120 + h) / h, 0, 1) * (.72 + .28 * ((yy % 7) / 6))) & (yy > 120 - h)
-    far |= yy > 112
-    for i in range(9): x, w = i * 107 + r.integers(-24, 24), r.integers(8, 17); d = np.minimum(np.abs(xx - x), 2 * W - np.abs(xx - x)); near |= d < w / 2 + (yy > 130) * (yy - 130) * .1
-    return img, far, near
-def outside(t, v=26.):   # what the windows show; v = speed of the near trees in px per second
-    s, far, near = keep('evening', _evening); img = s.copy(); a = lambda m, k: np.roll(m, -int(round(t * v * k)), 1)[:, :W]
-    k = a(far, .22); img[k] = (92, 58, 88); k2 = k & ~sh(k, 0, 1); img[k2] = (190, 100, 92); k = a(near, 1.); img[k] = (44, 30, 56); img[k & ~sh(k, 1, 0)] = (214, 122, 80); return img
+def outside(t, go=True):   # what the windows show: the golden evening of bus_in. go False: the bus stands, only a bird and a few leaves move
+    import bus_in; img = bus_in.paint([(L, -(int(t * v) % 480 if go else o), -16, 1.) for L, v, o in zip(keep('evening', lambda: [bus_in._trees(i) for i in range(3)]), (3, 26, 92), (0, 40, 262))])
+    if go: return img
+    x, y, f = 436 - int(62 * t), 62 - round(5 * np.sin(t * 1.3) + 3 * t), int(t * 7) % 3
+    for a, b in (((-4, -2), (-3, -1), (-2, 0), (2, 0), (3, -1), (4, -2)), ((-4, 0), (-3, 0), (-2, 0), (2, 0), (3, 0), (4, 0)), ((-3, 2), (-3, 1), (-2, 0), (2, 0), (3, 1), (3, 2)))[f] + ((-1, 0), (0, 0), (1, 0), (0, 1)):
+        if 0 <= x + a < W: img[y + b, x + a] = (74, 40, 62)
+    for a, b, v in ((116, .1, .23), (228, .7, .19), (352, .45, .21), (462, .9, .25)):
+        u = (b + v * t) % 1; X, Y = int(a - 22 * u + 7 * np.sin(u * 14 + a)), int(30 + 112 * u); w = 1 + (int(t * 5 + a) % 2); img[Y:Y + 3 - w, X:min(W, X + w + 1)] = (176, 74, 42)
+    return img
 def _wall():   # cream window frames with rounded corners, a rail, dark red panels below; the windows stay empty
     L = Layer(); g = streaks(L.m.shape, 8, 8, 30, 1, .6); f = L.yy > -99; win = np.zeros(L.m.shape, bool)
     for x0, x1 in ((-60, 62), (78, 176), (192, 290), (306, 404), (420, 540)):
@@ -473,11 +471,11 @@ def _wheel():   # top of the big steering wheel, near us
     L = Layer(); e = lambda d: ((L.xx - 240) / (150 + d)) ** 2 + ((L.yy - 330) / (92 + d)) ** 2 <= 1; k = e(0) & ~e(-13); L.put(grow(k), 'void', S(2)); L.put(k, 'coat', S(4)); tone(L, k & ~e(-3), 6); tone(L, k & e(-9), 2); tone(L, k & ~e(-1.5) & (L.xx < 240), 7)
     for a in range(-140, 141, 14): q = k & (np.abs((L.xx - 240) * .96 - a) < 1); step(L, q, -2)
     return L
-def cab(t, v=26.):   # finished background
-    img = outside(t, v); b = int(round(.5 + .5 * np.sin(t * 5.3) * (np.sin(t * .9) > .2))); li = .78 + .3 * lamp(120, -20, 420)
+def cab(t, go=True):   # finished background
+    img = outside(t, go); b = int(round(.5 + .5 * np.sin(t * 5.3) * (np.sin(t * .9) > .2))) * go; li = .78 + .3 * lamp(120, -20, 420)
     return over(img, [(keep('wall', _wall), 0, -b, li), (keep('pole', _pole), 0, 0, li * 1.1)])
-def warm_edge(img, t, a=.26):   # the low sun comes and goes between the trees
-    k = .6 + .4 * np.sin(t * 1.7) * np.sin(t * .63); return glowing(img, np.clip(1 - np.hypot(XX - 20, (YY - 70) * .8) / 330, 0, 1) * k, (255, 190, 110), a)
+def warm_edge(img, t, a=.26, go=True):   # the low sun comes and goes between the trees
+    k = .6 + .4 * np.sin(t * 1.7) * np.sin(t * .63) * go; return glowing(img, np.clip(1 - np.hypot(XX - 20, (YY - 70) * .8) / 330, 0, 1) * k, (255, 190, 110), a)
 
 def _watch(o):   # pocket watch in his palm; o 0 shut .. 3 open
     L = Layer(); x, y = 172, 214
@@ -489,11 +487,11 @@ def _watch(o):   # pocket watch in his palm; o 0 shut .. 3 open
     for i in range(12): a = i * np.pi / 6; L.put(L.rect(round(x + 11 * np.sin(a)), round(y - 11 * np.cos(a)), 1 + (i % 3 == 0), 1 + (i % 3 == 0)), 'void', S(2))
     L.put(L.line([(x, y), (x + 4, y - 5)], 2) | L.line([(x, y), (x - 6, y - 5)], 1), 'void', S(2)); L.put(L.rect(x - 1, y - 1, 2, 2), 'red', S(5)); return L
 def c3_watch(t, T, c):   # the lid springs open; on time to the second; he likes that
-    p = t / T; o = int(np.clip((p - .12) / .10 * 3 + 1, 0, 3)); up = p > .60; img = cab(t); rise = round(26 * (1 - ease(p / .16)))
+    p = t / T; o = int(np.clip((p - .12) / .10 * 3 + 1, 0, 3)); up = p > .60; img = cab(t, False); rise = round(26 * (1 - ease(p / .16)))
     e = (-4, 3) if not up else (0, 0); img = over(img, him(t, 'smile' if p > .36 else 'calm', 'driver', 0, e, lid_at(t, 'low' if up else 'low', hold=((.54 * T, .54 * T + .12, 'shut'),)), 24, 0, 1 if not up else 0)
         + [(H_(168, 262, -96, 'flat', 1, sleeve='driver'), 0, rise + 12, .95), (keep(('watch', o), _watch, o), 0, rise + 2, 1.)])
     if o == 3 and p < .5: img = bloom(img, 163, 200 + rise, 10, (255, 250, 210), .7 * mix(t, .24 * T, .36 * T, .1), 3)
-    return warm_edge(img, t)
+    return warm_edge(img, t, go=False)
 def c3_buttons(t, T, c):   # looks down at the brass buttons, counts them with a finger, laughs, looks over to her seat
     b, w = c.word(15, 4), c.word(15, 9); down = b - .3 < t < w - .2; laugh = w - .3 <= t; k = 0 if t < w - .9 else 1
     e = look(t, [(-9, 4, 1), (b - .3, -2, 3), (w - .9, 2, 3), (w - .2, 0, 0), (w + .7, 4, 1)]); m = 'laugh' if w - .1 < t < w + 1.3 else 'smile'; nod = (2 if down else 0) + (round(1.2 * abs(np.sin((t - w) * 9))) if w < t < w + .9 else 0)
@@ -512,8 +510,8 @@ def c3_ticket(t, T, c):   # great ceremony: the stamp goes up, waits, comes down
     p = t / T; hit = .36; up = ease((p - .04) / .16) * (1 - ease((p - .32) / (hit - .32)) if p < hit else 0); after = ease((p - .46) / .16); sy = -round(46 * up) + round(96 * after); sx = round(34 * up) + round(46 * after); st = p >= hit
     give = ease((p - .60) / .22); tx, ty = -round(96 * give), round(12 * np.sin(np.pi * give) * -1 + 6 * give); jolt = 1 if 0 <= p - hit < .03 else 0
     m = 'stern' if p < hit + .05 else 'smile'; e = look(p, [(-1, 1, 3), (.10, 2, -1), (.30, 1, 3), (.50, 1, 2), (.62, -4, 3)]); nod = 2 * (hit <= p < hit + .06) + (p > .6)
-    img = cab(t); hand_ = [(H_(204, 296, -58, 'pinch', 1, sleeve='driver'), tx + 6, round(60 * (1 - ease((p - .48) / .12))) + ty - 6, 1.)]
-    img = over(img, him(t, m, 'driver', 0, e, lid_at(t, 'low' if m == 'smile' else None, off=2.6), 0, 0, nod) + [(keep('ledge', _ledge), 0, 0, .9), (keep(('tick', st), _ticket, st), tx + 2 * jolt, ty + jolt, 1.)] + (hand_ if p > .48 else []) + [(keep('stamp', _stamp), sx, sy, 1.), (arm_to('driver', 298 + sx, 206 + sy, 1, 356, 268), 0, 0, 1.), (H_(298, 206, -156, 'fist', 1), sx, sy, 1.)]); return warm_edge(img, t)
+    img = cab(t, False); hand_ = [(H_(204, 296, -58, 'pinch', 1, sleeve='driver'), tx + 6, round(60 * (1 - ease((p - .48) / .12))) + ty - 6, 1.)]
+    img = over(img, him(t, m, 'driver', 0, e, lid_at(t, 'low' if m == 'smile' else None, off=2.6), 0, 0, nod) + [(keep('ledge', _ledge), 0, 0, .9), (keep(('tick', st), _ticket, st), tx + 2 * jolt, ty + jolt, 1.)] + (hand_ if p > .48 else []) + [(keep('stamp', _stamp), sx, sy, 1.), (arm_to('driver', 298 + sx, 206 + sy, 1, 356, 268), 0, 0, 1.), (H_(298, 206, -156, 'fist', 1), sx, sy, 1.)]); return warm_edge(img, t, go=False)
 
 def _drops():   # rain on the glass: (x, y, speed, length)
     return np.random.default_rng(12).random((70, 4))
@@ -545,13 +543,14 @@ def _kitchen():
 def _hands_clock(i): L = Layer(); a = i * np.pi / 30; L.put(L.line([(66, 96), (66 + 7, 96 + 3)], 2) | L.line([(66, 96), (66 - 9, 96 - 6)], 1), 'void', S(2)); L.put(L.line([(66, 96), (66 + 12 * np.sin(a), 96 - 12 * np.cos(a))], 1), 'red', S(5)); return L
 def _klamp():
     L = Layer(); x = 140; L.put(L.rect(x, -PAD, 1, PAD + 14), 'void', S(5)); k = part(L, L.poly([(x - 5, 12), (x + 6, 12), (x + 30, 34), (x + 32, 39), (x - 31, 39), (x - 29, 34)]), 'leaf', 3); tone(L, k & (L.xx < x - 8), 4); tone(L, k & (L.yy > 36), 6); L.put(L.ell(x, 40, 7, 5) & (L.yy >= 39), 'glow', S(7), .95); return L
-def _table():
+def _table(o=0):   # o = lid of the tin box: 0 open .. 3 shut
     L = Layer(); k = L.yy > 206; g = streaks(L.m.shape, 32, 10, 40, 1, .5); L.put(k, 'wood', S(4)); step(L, k & (g > .4), 1); step(L, k & (g < -.4), -1); L.put(L.rect(-PAD, 204, 600, 2), 'void', S(2)); L.put(L.rect(-PAD, 206, 600, 2), 'wood', S(6))
     for y in (222, 246): L.put(L.rect(-PAD, y, 600, 1), 'void', S(3)); L.put(L.rect(-PAD, y + 1, 600, 1), 'wood', S(5))
     step(L, sh(k, 0, 0) & L.poly([(326, 236), (452, 236), (470, 244), (330, 246)]), -2)   # tin box of letters, open
-    k = part(L, L.poly([(336, 164), (438, 164), (444, 192), (332, 192)]), 'metal', 3); tone(L, k & (L.yy < 168), 5); tone(L, L.poly([(342, 169), (433, 169), (437, 188), (338, 188)]), 2)
-    for i, (x, h, n) in enumerate(((342, 16, 5), (352, 21, 6), (364, 17, 5), (374, 23, 7), (388, 18, 5), (400, 21, 6), (414, 16, 5))): q = part(L, L.poly([(x, 200), (x + 1, 200 - h), (x + 16, 198 - h), (x + 17, 200)]), 'paper', n); L.put(L.line([(x + 2, 201 - h), (x + 8, 205 - h), (x + 15, 199 - h)], 1), 'paper', S(n - 2))
+    if o == 0: k = part(L, L.poly([(336, 164), (438, 164), (444, 192), (332, 192)]), 'metal', 3); tone(L, k & (L.yy < 168), 5); tone(L, L.poly([(342, 169), (433, 169), (437, 188), (338, 188)]), 2)
+    for i, (x, h, n) in enumerate(((342, 16, 5), (352, 21, 6), (364, 17, 5), (374, 23, 7), (388, 18, 5), (400, 21, 6), (414, 16, 5)) if o < 2 else ()): q = part(L, L.poly([(x, 200), (x + 1, 200 - h), (x + 16, 198 - h), (x + 17, 200)]), 'paper', n); L.put(L.line([(x + 2, 201 - h), (x + 8, 205 - h), (x + 15, 199 - h)], 1), 'paper', S(n - 2))
     k = part(L, L.poly([(330, 194), (446, 194), (444, 240), (332, 240)]), 'metal', 4); step(L, k & (g > .5), 1); tone(L, k & (L.yy < 197), 6); tone(L, k & (L.xx > 420), 3); q = L.poly([(350, 204), (426, 204), (426, 230), (350, 230)]); L.put(q & ~sh(sh(q, 1, 1), -2, -2) | (q & ~sh(q, 1, 1)), 'metal', S(6)); L.put(L.ell(388, 217, 12, 9), 'red', S(3)); L.put(L.ell(386, 215, 7, 5), 'red', S(4)); part(L, L.rect(382, 192, 12, 8), 'glow', 3)
+    if o: y0, y1 = ((172, 190), (180, 195), (187, 198))[o - 1]; k = part(L, L.poly([(331, y0), (445, y0), (447, y1), (329, y1)]), 'metal', 5); step(L, k & (g > .5), 1); tone(L, k & (L.yy < y0 + 2), 7); tone(L, k & (L.yy > y1 - 2), 3)
     k = part(L, L.poly([(262, 238), (314, 232), (322, 254), (268, 262)]), 'paper', 6); tone(L, k & ~sh(k, 0, 1), 7)   # one letter on the table, a child's hand
     for i in range(4): q = strand(L, [(272 + i, 243 + i * 4), (284, 241 + i * 4), (296, 241 + i * 4), (308 - 4 * (i == 3) * 3, 238 + i * 4)]) & k; L.put(q & ((L.xx.astype(int) + i) % 7 > 1), 'sky', S(3))
     k = part(L, L.poly([(58, 192), (88, 192), (86, 226), (60, 226)]), 'white', 5); tone(L, k & (L.xx > 78), 3); tone(L, k & (L.xx < 64), 6); e = part(L, L.ell(73, 192, 15, 4), 'white', 6); L.put(L.ell(73, 193, 12, 2.6), 'wood', S(1)); part(L, L.ell(92, 207, 7, 9) & ~L.ell(92, 207, 4, 6) & (L.xx > 87), 'white', 4); return L   # cold tea
@@ -561,10 +560,12 @@ def c5_table(t, T, c):   # his cap goes round in his hands; the letters; the que
     for x, y, v, l in r[:40]:   # rain on the kitchen window
         X = int(301 + x * 72); Y = int(24 + 90 * ((t * (.10 + .4 * v) + y) % 1.1)); 
         if Y < 112 and not (335 <= X <= 339 or 65 <= Y <= 69): img[Y:Y + 2, X] = (72, 104, 130)
-    li = (.50 + .62 * lamp(140, 90, 300, 1, 1, .9)); e = look(t, [(-9, 0, 3), (a - .3, 0, 0), (a + 1.1, 0, 3), (q - .2, 5, 2), (c.off(33) + .9, 0, 3), (no - 1.3, 0, 0), (no + .9, 0, 3)]); dn = e[1] > 2
+    li = (.50 + .62 * lamp(140, 90, 300, 1, 1, .9)); e = look(t, [(-9, 0, 3), (a - .3, 0, 0), (a + 1.1, 0, 3), (q - .2, 5, 2), (c.off(33) + 2., 0, 3), (no - 1.3, 0, 0), (no + .9, 0, 3)]); dn = e[1] > 2
     turn_ = round(4 * np.sin(t * .55)) if t < no - 1.2 else round(4 * np.sin((no - 1.2) * .55)); sw = mix(t, c.off(33) + 1.4, c.off(33) + 1.8, .25); m = 'guilt' if no - 1.3 < t < end + .3 else 'sad'
+    A = c.off(33); go = float(ease((t - A - .25) / .45)) * (1 - float(ease((t - A - 2.45) / .45))); tin = float(ease((t - A - .7) / .5)) * (1 - float(ease((t - A - 2.) / .45))); o = int(np.clip((t - A - 1.25) / .16 + 1, 0, 3))   # in the long silence he lets go of the cap and shuts the letters in
+    rub = float(ease((t - .5) / .8)) * (1 - float(ease((t - A + .3) / .5))); hx = {-1: turn_, 1: turn_ + round(-36 * rub + 4 * rub * np.sin(t * 2.6))}; hy = {-1: round(-turn_ * .4), 1: round(turn_ * .4 + 70 * go)}; G = lambda pose, **k: [(H_(226 + sd * 82, 264, -90 - sd * 34, pose, -sd, **k), hx[sd], hy[sd], li * 1.12) for sd in (-1, 1)]   # his thumb strokes the badge
     img = over(img, him(t, 'down' if t > end + .3 else m, 'coat', 0, e, lid_at(t, 'down' if dn and e[0] == 0 else 'low', 4.3, .5, ((end + .5, 1e9, 'shut'),)), -14, 6, round(2 * dn + 3 * ease((t - end - .2) / .9) - 2 * sw), li=li, wear='driver')
-        + [(keep('table', _table), 0, 0, .40 + .66 * lamp(150, 200, 330, 1, 1.2, .8)), *[(H_(226 + sd * 82, 264, -90 - sd * 34, 'behind', -sd, sleeve='driver', ln=50), turn_, round(sd * turn_ * .4), li * 1.12) for sd in (-1, 1)], (keep('cap', cap_big), -14 + turn_, 180, li * 1.08), *[(H_(226 + sd * 82, 264, -90 - sd * 34, 'thumb', -sd), turn_, round(sd * turn_ * .4), li * 1.12) for sd in (-1, 1)], (keep('klamp', _klamp), round(1.2 * np.sin(t * .8)), 0, .9)])
+        + [(keep(('table', o), _table, o), 0, 0, .40 + .66 * lamp(150, 200, 330, 1, 1.2, .8))] + ([(H_(392, 214, -84, 'flat', 1, sleeve='driver', ln=110), 0, round(110 * (1 - tin)) + (0, 8, 15, 21)[o], li * 1.12)] if tin > 0 else []) + G('behind', sleeve='driver', ln=50) + [(keep('cap', cap_big), -14 + turn_, 180, li * 1.08), *G('thumb'), (keep('klamp', _klamp), round(1.2 * np.sin(t * .8)), 0, .9)])
     img = bloom(img, 140 + round(1.2 * np.sin(t * .8)), 40, 70, (255, 214, 140), .34, 5); return dust(img, t, 12, 90, 50, 230, 190, a=.35)
 
 # ================================================================== the bench, the board
@@ -588,9 +589,8 @@ def c6_sit(t, T, c):   # he lets himself down on the bench, her suitcase on his 
     img = over(img, him(t, 'down' if d else 'sad', 'coat', 0, e, lid_at(t, None, 3.3, .2, ((.40 * T, .40 * T + .12, 'half'), (.85 * T, .85 * T + .12, 'half'))), 50, dn, 2 * (p > .84), li=li) + _case_on_knees(t, 50, dn, li, False))
     return puff(puff(img, 270, 142 + dn, t - .36 * T), 270, 142, t - .8 * T)
 def c6_near(t, T, c):   # "Good. Now there are two of us." He does not look up; behind him the pale plate comes nearer, in steps, whenever the lamp dips
-    import stop; g = c.word(42, 17); q = t / T; at = [g * .30, g * .58, g - .75]; on = 1 - sum(.45 * mix(t, a - .2, a + .3, .2) for a in at); img = stop.CLOSE(t, on=on, push=(q - .5) * .4); i = sum(t > a for a in at); li = .40 * (.7 + .3 * on); gl = .60 + .12 * np.sin(t * 1.9)
-    bg = img; img = _behind(bg, i, t, li, gl)
-    if i < 3 and t > at[i] - .35: img = dissolve(img, _behind(bg, i + 1, t, li, gl), float(ease((t - at[i] + .35) / .35)))
+    import stop; g = c.word(42, 17); q = t / T; at = [g * .30, g * .58, g - .75]; on = 1 - sum(.45 * mix(t, a - .2, a + .3, .2) for a in at); img = stop.CLOSE(t, on=on, push=(q - .5) * .4); i = sum(t > a for a in at); li = .40 * (.7 + .3 * on) * (1 - 1.6 * (1 - on)); gl = (.60 + .12 * np.sin(t * 1.9)) * (1 - 2 * (1 - on))   # it sinks into the dark with the lamp, and there, in one frame, it is nearer
+    img = _behind(img, i, t, li, gl)
     li = _bench_light(on) * .96; tr = (np.sin(t * 21) > .3) * (np.sin(t * 2.3) > .45) * (t < g)   # his hands shake until he speaks
     said = c.off(42); lids = ((g - .5, g - .36, 'shut'), (said + .15, said + 1.1, 'shut')); m = c.mouth(42, t) if t >= g - .05 else 0
     img = over(img, him(t, 'down' if t < g - .2 else 'sad', 'coat', m, (0, 3) if t < said + 1.1 else (4, 2), lid_at(t, 'half' if g - .2 <= t else None, 3.9, .3, lids), 0, 0, 3 if t < g - .3 else 2, li=li) + [(l, x + int(tr), y, a) for l, x, y, a in _case_on_knees(t, 0, 0, li, True)])
@@ -688,25 +688,28 @@ def c8_step(t, T, c):   # one foot on the step; then the warmth on his face
     return low() if k <= 0 else face() if k >= 1 else dissolve(low(), face(), k)
 def stop_close(t, **k): import stop; return stop.CLOSE(t, **k)
 def c8_fade(t, T, c):   # the light goes out of his face, one shade at a time
-    ws = [c.word(62, n) for n in (4, 7, 10, 12, 13, 14)]; f = sum(float(ease((t - w) / .7)) for w in ws) / 6; img = blend(keep('fadeA', lambda: stop_close(0., light='dawn')), keep('fadeB', lambda: grade(stop_close(0., on=.35), (.70, .76, .88))), np.clip(f * 1.15, 0, 1))
+    z = c.off(62); ws = [c.word(62, n) for n in (4, 7, 10, 12, 13, 14)]; f = sum(float(ease((t - w) / .7)) for w in ws) / 6; img = blend(keep('fadeA', lambda: stop_close(0., light='dawn')), keep('fadeB', lambda: grade(stop_close(0., on=.35), (.70, .76, .88))), np.clip(f * 1.15, 0, 1))
     li = (1.12 - .52 * f) * np.where(XX < 250, 1, 1 - .12 * f); m = 'smile' if f < .16 else 'calm' if f < .5 else 'gone'; b = look(f, [(-1, 2, 0), (.2, 0, 0), (.6, 0, 1)])
-    img = over(img, him(t, m, 'long', 0, b, lid_at(t, 'open' if f < .3 else 'low' if f < .7 else 'half', 3.6 + 2 * f, .6), 0, 0, round(2 * f), li=li, spark=round((1 - .85 * f) * 4) / 4)); img = _golden(img, t, 90, 60, 340, .34 * (1 - f)); return grade(img, tuple(1 - f * (1 - v) for v in (.80, .88, .98)))
+    img = over(img, him(t, m, 'long', 0, b, lid_at(t, 'open' if f < .3 else 'low' if f < .7 else 'half', 3.6 + 2 * f, .6, ((z + .95, z + 1.15, 'down'), (z + 1.15, z + 1.6, 'shut'), (z + 1.6, z + 1.8, 'down'))), 0, 0, round(2 * f), li=li, spark=round((1 - .85 * f) * 4) / 4)); img = _golden(img, t, 90, 60, 340, .34 * (1 - f)); img = puff(puff(img, 224, 148, t - z - .1, .55), 224, 148, t - z - 1.75, .55); return grade(img, tuple(1 - f * (1 - v) for v in (.80, .88, .98)))
 
 # ---- in the trees, looking back at the stop
 def _dark():   # near trunks left and right, ferns below; the clearing in between stays open
     L = Layer(); r = np.random.default_rng(3)
     for x, w, m, v in ((438, 54, 'near', .62), (-14, 26, 'near', .55)): trunk(L, x, -PAD, H + PAD, w, m, 40 + x, v, -1, 5, False)
     branch(L, 420, 60, 150, 90, 7, 'near', 8, .5, 4); branch(L, 8, 40, 30, 70, 6, 'near', 9, .45, 4); foliage(L, [(x, 272 - r.integers(0, 14), r.integers(20, 32), r.integers(12, 20)) for x in range(-20, 500, 20)], 'near', 11, base=.42, amp=.36, dens=.5); return L
+def _moontree(): L = Layer(); trunk(L, 380, -PAD, GY + 2, 28, 'fog3', 77, .34, -1, 0); return L   # stands in front of the moon: the woods are mirrored at the right, and there must not be two
 def _boy(u):   # the Shorts' sprite; u = 1: laughing, everything above the lap one pixel up, the feet stay
     L = lift(wr.seated('calm')); k = PAD + 212
     if u: L.m[:k - 1], L.s[:k - 1], L.e[:k - 1] = L.m[1:k].copy(), L.s[1:k].copy(), L.e[1:k].copy()
     return L
 def trees(t, who, T, laugh=None):   # finished picture: he stands in the dark and looks back at the lit stop. who = '' / 'wren' / 'counter', both only as their own modules draw them
     import stop; p = []; X = 112
+    if not who:   # only the woods around him, the stop is out of the picture
+        u = t / T - .5; return over(stop.paint([(stop.once(stop.sky, 'cloud'), 0, 0, .55)] + [(stop.once(stop.woods, i), round((2, 4, 7)[i] * u), 0, (.62, .58, .54)[i]) for i in range(3)]), [(keep('dark', _dark), -round(3 * u), 0, .8)])
     if who == 'wren': u = int(laugh is not None and laugh < t < laugh + 1.5 and int((t - laugh) * 6) % 2); p = [(keep(('boy', u), _boy, u), 0, 0)]
     if who == 'counter': import counter_w; p = [(q, 0, 0) for q in counter_w.seated()]
-    img = stop.scene(t, parts=p, push=t / T - .5, dim=.9); img = np.hstack([img[:, X:], img[:, :-X - 1:-1]]); return over(grade(img, (.80, .86, .96)), [(keep('dark', _dark), -round(3 * (t / T - .5)), 0, .8)])
-def _tree_light(t, k=1.): return np.clip(.84 - (XX - 270) / 330, .46, .86) * k * (1 + .02 * np.sin(t * 9)) + .24 * np.clip(1 - np.abs(XX - 296 - .2 * (YY - 104)) / 40, 0, 1) * k
+    img = stop.scene(t, parts=p, push=t / T - .5, dim=.9, trees=[(keep('moontree', _moontree), 0, 0)]); img = np.hstack([img[:, X:], img[:, :-X - 1:-1]]); return over(grade(img, (.80, .86, .96)), [(keep('dark', _dark), -round(3 * (t / T - .5)), 0, .8)])
+def _tree_light(t, k=1., dx=88): x = XX + 88 - dx; return np.clip(.84 - (x - 270) / 330, .46, .86) * k * (1 + .02 * np.sin(t * 9)) + .24 * np.clip(1 - np.abs(x - 296 - .2 * (YY - 104)) / 40, 0, 1) * k
 def _night(img): return grade(img, (.88, .94, 1.04), (0, 0, 2))
 def c10_watch(t, T, c):   # it sits there alone and counts; his hand goes to his mouth
     look_, knew, cnt = c.word(70, 6), c.word(70, 17), c.word(70, 26); up = ease((t - cnt + .1) / 1.3); img = trees(t, 'counter', T); li = _tree_light(t); lean = round(5 * ease((t - knew) / 2.)); cl = t > cnt
@@ -716,8 +719,8 @@ def c10_watch(t, T, c):   # it sits there alone and counts; his hand goes to his
     for a in (1.0, 4.2, 7.4): img = puff(img, 312, 146, t - a, .4)
     return _night(img)
 def c11_tired(t, T, c):   # his eyes close, all by themselves
-    s = c.word(78, 2); img = trees(t, '', T); li = _tree_light(t); n = float(ease((t - s) / 1.4)); back = ease((t - T + .7) / .5)
-    lids = ((s + .1, s + .7, 'low'), (s + .7, s + 1.2, 'half'), (s + 1.2, T - .55, 'shut'), (T - .55, 1e9, 'half')); img = over(img, him(t, 'tired' if t < s else 'sad', 'long', 0, (-4, 2), lid_at(t, 'low', 9, 5, lids), 84, 0, round(4 * n - 2 * back), round(2 * n), li=li)); return _night(puff(img, 300, 148, t - s - .5, .5))
+    s = c.word(78, 2); img = trees(t, '', T); D = -34; li = _tree_light(t, dx=D); n = float(ease((t - s) / 1.4)); back = ease((t - T + .7) / .5)
+    lids = ((s + .1, s + .7, 'low'), (s + .7, s + 1.2, 'half'), (s + 1.2, T - .55, 'shut'), (T - .55, 1e9, 'half')); img = over(img, him(t, 'tired' if t < s else 'sad', 'long', 0, (-4, 2), lid_at(t, 'low', 9, 5, lids), D, 0, round(4 * n - 2 * back), round(2 * n), li=li)); return _night(puff(img, 216 + D, 148, t - s - .5, .5))
 def c11_boy(t, T, c):   # the small red coat in the light; he would like to be glad about it
     a, laugh, off, kind, she = c.on(79), c.word(79, 12), c.off(79), c.on(80), c.word(80, 3); img = trees(t, 'wren', T, laugh); li = _tree_light(t, 1.04); end = c.off(80)
     m = 'tired' if t < a - .4 else 'sad' if t < laugh + .5 else 'smile' if t < she + 1.3 else 'guilt'; e = look(t, [(-9, 0, 3), (a - .5, -5, 1), (end - .1, 0, 3)]); lids = ((a - .5, a - .4, 'half'), (end - .2, end, 'half'), (end, 1e9, 'down'))
@@ -762,11 +765,13 @@ def c11_hide(t, T, c):   # closes the notebook, wraps it, carries it over, pushe
     hx, hy = hang('long', 1, dx); k = float(ease((p - .42) / .07)); up = float(ease(fix * 1.25)); rx, ry = (round(R_(bx + w + 18, hx, k)), round(R_(by + 40 - j, hy, k))) if up <= 0 else (round(R_(hx, 440, up)), round(R_(hy, 118 + hat, up)))
     ea, eb = elbow('long', lx, ly, -1, dx), elbow('long', rx, ry, 1, dx); hold = 1 - float(ease((p - .42) / .09)); sa, sb = shoulder('long', -1, dx), shoulder('long', 1, dx); ea = (R_(ea[0], sa[0] - 20, hold), R_(ea[1], 296, hold)); eb = (R_(sb[0] + 4, sb[0] + 20, hold), R_(sb[1] + 92, 296, hold)) if up <= 0 else swing('long', 440, 115, up, 1, dx)
     if back > 0: ea = swing('long', 122, 109, 1 - back, -1, dx)
+    lift_ = float(ease((p - .885) / .10)); q = round(56 * (1 - lift_)); case_ = []   # at last he takes her suitcase: handle and lid come up into his hand
+    if lift_ > 0: hx, hy = hang('long', -1, dx); lx, ly = round(R_(hx, CX + dx - 46, lift_)), round(R_(hy, 246, lift_)); ea = R_(sa[0] - 4, CX + dx - 108, lift_), R_(sa[1] + 92, 290, lift_); case_ = [(keep('case', _case), dx - 6, 144 + q, li), (H_(188, 238, 14, 'fist', -1, n=6, mat='pale'), CX + dx - 46 - 188, 8 + q, li)]
     grip = [H1('behind'), bun, H1('thumb')] if back <= 0 else [H1('flat')]; far_ = slid > 0 and ly < 165
-    img = over(img, (grip if far_ else []) + [board_, (_mem(_coat_body, back < 1, k < 1 or up > 0), dx, breath(t), li), (bare(m, 0, e, lid_at(t, None if dn else 'low', 4.3, 1.1)), dx - lean, 2 * dn, li), (_mem(_b_top, 'long'), dx - lean, 2 * dn + hat, li)])
-    arms = [(arm_to('long', lx, ly, -1, round(ea[0]), round(ea[1]), dx), 0, breath(t), li)] * (back < 1) + [(arm_to('long', rx, ry, 1, round(eb[0]), round(eb[1]), dx), 0, breath(t), li)] * (k < 1 or up > 0)
+    img = over(img, (grip if far_ else []) + [board_, (_mem(_coat_body, back < 1 or lift_ > 0, k < 1 or up > 0), dx, breath(t), li), (bare(m, 0, e, lid_at(t, None if dn else 'low', 4.3, 1.1)), dx - lean, 2 * dn, li), (_mem(_b_top, 'long'), dx - lean, 2 * dn + hat, li)])
+    arms = [(arm_to('long', lx, ly, -1, round(ea[0]), round(ea[1]), dx), 0, breath(t), li)] * (back < 1 or lift_ > 0) + [(arm_to('long', rx, ry, 1, round(eb[0]), round(eb[1]), dx), 0, breath(t), li)] * (k < 1 or up > 0)
     if k < 1: arms += [(H_(352, 262, -140, 'behind', -1, mat='pale'), rx - 352, ry - 262, li)]
-    img = over(img, arms + ([] if far_ or back >= 1 else grip) + ([(H_(352, 262, -140, 'thumb', -1, mat='pale'), rx - 352, ry - 262, li)] if k < 1 else [(H_(438, 118, -132, 'pinch', -1, mat='pale'), rx - 438, ry - 118, li)] if up > 0 else []))
+    img = over(img, arms + ([] if far_ or back >= 1 else grip) + ([(H_(352, 262, -140, 'thumb', -1, mat='pale'), rx - 352, ry - 262, li)] if k < 1 else [(H_(438, 118, -132, 'pinch', -1, mat='pale'), rx - 438, ry - 118, li)] if up > 0 else []) + case_)
     for q in (.2, .44, .70, .95): img = puff(img, 300, 146, t - q * T, .45)
     return img
 if __name__ == '__main__':   # self-check: sizes, exports, planted feet

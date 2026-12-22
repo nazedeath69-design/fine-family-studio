@@ -57,10 +57,10 @@ def cues(film, bed, fx, mu):
     reach = w(8, 5) - .7; F(X('cloth', 1.6, 1.1, lp(4000)), reach + .3, -36, .2, .4); q = E('c2_hole') - reach; F(X('newspaper', 0, 1.5, lp(4000)), reach + .62 * q, -35, .1, .4); F(X('pages_flip', .3, 2.2, lp(5000)), S['c2_ticket'] + .4, -34, .05, .5)
     F(X('bus_away', 16, 5, lp(900)), w(10, 10) - .4, -37, 1.2, 2.5)
     # ---- 3 the driver: a warm evening long ago
-    stop_, away = S['c3_elsie'], S['c3_buttons']; B(X('meadow', 0, 74, 'highpass=f=150,' + lp(6500)), S['c3_road'] - .8, S['c3_read'] + .8, -42, 2.5, 2); B(engine, S['c3_road'] - .5, stop_ + .4, -38, 2, 1.2); B(idle, stop_ - .4, away + .5, -40, 1, 1); B(engine, away, S['c3_read'] + .5, -39, 1.2, 1.5)
+    stop_, away = S['c3_elsie'], S['c3_buttons']; B(X('meadow', 0, 74, 'highpass=f=150,' + lp(6500)), S['c3_road'] - .8, S['c3_read'] + .8, -42, 2.5, 2); halt = S['c3_watch']; B(engine, S['c3_road'] - .5, halt + .3, -38, 2, 1.); B(idle, halt - .3, away + .5, -40, .8, 1); B(engine, away, S['c3_ticket'] + .3, -39, 1.2, 1.); B(idle, S['c3_ticket'] - .3, S['c3_read'] + .5, -40, .8, 1.5)
     F(X('bus_open'), stop_ - .1, -31, .02, .2)
     c = S['c3_watch'] + .12 * LEN['c3_watch']; F(load(f'{P1}../w_click.wav', af=lp(6000)), c, -28, .001, .1); [F(X('clock_tick', 1., .2, 'highpass=f=1200,' + lp(4500)), c + .5 + .4 * i, -39, .002, .05) for i in range(int((LEN['c3_watch'] * .85 - .5) / .4))]
-    F(X('bench', 0, .8, lp(2500)), w(13, 8), -36, .05, .3); [F(step(k), w(13, n) - .05, -32, .004, .08) for k, n in enumerate((14, 19, 24))]; [F(step(k), w(14, k) - .08, -34, .004, .08) for k in range(3)]
+    F(X('bench', 0, .8, lp(2500)), w(13, 21) - .15, -38, .05, .3); F(step(0), E('c3_elsie') - 1.3, -32, .004, .08); [F(step(k), w(14, k) - .08, -34, .004, .08) for k in range(3)]
     F(X('stamp', .42, .8, lp(2500)), S['c3_ticket'] + .36 * LEN['c3_ticket'], -26, .003, .4)
     stopped = w(18, 5); night(S['c3_read'] - .6, S['c4_rain'] + .8, -41, 2.5, 2)
     x = X('scratch', 3.4, 11.4, lp(2500)); a = S['c3_read'] + 1.; loop(fx, x, a, stopped, -38, 1.5, .012, .5); F(X('creak', 1., .4, lp(1800)), s(18, -.9), -40, .1, .15, .4)   # its small sounds stop dead on the word; the snow goes on
@@ -79,8 +79,9 @@ def cues(film, bed, fx, mu):
     lamp = w(38, 7); back = lamp + max(3., .42 * (s(39) - lamp)); near, said = S['c6_near'], w(42, 17); wind6 = lambda a, b, db, fi, fo: B(trees, a, b, db, fi, fo)
     wind6(S['c6_walk'] - .6, lamp + .05, -40, 2, .06); F(X('walk', 0, LEN['c6_walk'], lp(2800)), S['c6_walk'], -35, .6, .8); F(X('bench', 0, 1.8, lp(2500)), S['c6_sit'] + .2 * LEN['c6_sit'], -34, .1, .5); out(lamp)
     wind6(back, said - .5, -40, 4, 3); F(X('boom', .5, 5, lp(220)), back + 1.4, -35, 1.2, 3); F(X('bones', .3, 1.6, lp(2500)), back + 1.7, -41, .3, .6, .6); F(X('sizzle', .02, 1., lp(3000)), s(40, -.35), -41, .1, .5)
-    F(X('run', 1.5, LEN['c6_run'] - .7, lp(2800)), S['c6_run'], -33, .4, .25); d = said - .4 - near
-    for i in range(4): F(X('bones', .35 + .5 * i, .55, lp(2200)), near + (.18 + .22 * i) * d, -42 + 2 * i, .08, .25, .5 - .12 * i)
+    F(X('run', 1.5, LEN['c6_run'] - .7, lp(2800)), S['c6_run'], -33, .4, .25); 
+    g = said - near
+    for i, q in enumerate((.3 * g, .58 * g, g - .75)): F(X('bones', .35 + .5 * i, .55, lp(2200)), near + q, -42 + 2 * i, .08, .25, .5 - .12 * i)   # each time the lamp dips it stands closer
     F(X('stroke', 2.95, .85), s(43, -.95), -34, .02, .15); lift = w(44, 3); F(X('bulb', 0, .25, lp(6000)), lift, -35, .001, .15); wind6(lift + .5, S['c6_wren'] + .6, -41, 2.5, 1.2)
     night(S['c6_wren'] - .4, S['c6_paint'] + .6, -42, 1.2, 1.2); B(rain, S['c6_paint'] - .4, S['c7_seasons'] + .8, -38, 1.2, 1.5); F(X('creak', 1., .5, lp(1800)), S['c6_paint'] + .4, -36, .08, .2)
     p = X('paint', 1.3, 2.5, lp(4500)); t = S['c6_paint'] + .7
@@ -108,10 +109,11 @@ def cues(film, bed, fx, mu):
     B(trees, S['c10_page'] + .5, s(71, -.6), -42, 4, 4)                      # the wind dies before she counts: nothing at all until Tobias has said it
     put(mu, X('sad_piano', 1.8, 9), e(73, .5), -32, .02, 3.5); put(mu, X('sad_piano', 11., 9.7), S['c10_glow'] + .25 * LEN['c10_glow'], -30, .02, 4); night(S['c10_it'] + .5, S['c11_tired'] + 1, -44, 4, 2.5)
     # ---- 11 the last page
+    F(load(f'{P1}../w_click.wav', af=lp(3000)), e(33, 1.6), -36, .002, .1)   # chapter 5: he closes the tin of letters
     F(X('pages_flip', .3, 2.2, lp(4500)), S['c11_page'] + .3, -35, .05, .5); a, b = S['c11_tired'], E('c11_hide'); h, T = S['c11_hide'], LEN['c11_hide']; B(X('crickets', 5, 75, 'highpass=f=300,' + lp(4300)), a - .8, b + .3, -46, 3, 3); B(trees, a - .8, w(82, 13), -43, 3, 5)
     a = e(77, .3); put(mu, X('sad_piano', 20.9, min(46, s(81, 1.) - a)), a, -33, .02, 5)
     F(X('pages_flip', .8, 1.5, lp(3000)), h + .11 * T, -36, .05, .5); F(X('cloth', 1.6, min(4.5, .2 * T), lp(4000)), h + .24 * T, -38, .3, .6); F(X('creak', 2.2, .5, lp(2000)), h + .6 * T, -36, .08, .2); F(X('newspaper', 0, 1.4, lp(3000)), h + .63 * T, -37, .1, .4); F(X('cloth', 3.7, .9, lp(3000)), h + .83 * T, -39, .2, .4)
-    lh = S['c11_laugh']; a = lh + max(.5, min(LEN['c11_laugh'] * .2, s(84) - lh - 1.9)); ha = lambda q: X('laugh', .12, None, f'{lp(q)},aecho=0.85:0.5:41|67:0.12|0.07,apad=pad_dur=0.2'); night(lh - 1.5, S['c11_end'] + 2, -42, 2, 3)
+    F(X('creak', 1., .4, lp(2000)), h + .93 * T, -38, .05, .15); lh = S['c11_laugh']; a = lh + max(.5, min(LEN['c11_laugh'] * .2, s(84) - lh - 1.9)); ha = lambda q: X('laugh', .12, None, f'{lp(q)},aecho=0.85:0.5:41|67:0.12|0.07,apad=pad_dur=0.2'); night(lh - 1.5, S['c11_end'] + 2, -42, 2, 3)
     F(ha(1800), lh - .85, -37, .02, .2, .4); F(ha(3800), a, -28, .02, .2, .15); F(ha(3000), a + 1.15, -32, .02, .2, .15)
     halt = w(86, 4); F(X('bus_arrive', max(0, 4.4 - (halt - S['c11_bus'])), 7.5, lp(1500)), max(S['c11_bus'], halt - 4.4), -32, 1.5, 3); hush = s(90, -1.7); B(idle, halt - 2, S['c11_three'] + .5, -37, 2.5, 2); B(idle, S['c11_three'] - .5, hush, -40, 1.5, 5); F(X('bus_away', 13.1, .8, lp(3500)), halt + .1, -34, .02, .4)
     F(X('bus_open'), S['c11_seat'] + .4, -32, .02, .2); F(X('bus_away', 13.1, .8, lp(3500)), S['c11_seat'] + .5, -37, .02, .4); out(e(90, .25), -33)   # then black, and only her voice

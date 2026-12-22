@@ -48,7 +48,7 @@ def sky(kind='moon'):   # moon, stars (clear frost), cloud (rain, grey)
         b = np.clip(1 - np.abs(L.yy - 60 + .34 * (L.xx - 240)) / 46, 0, 1); L.add(L.m == MATS['sky'], .13 * b * (1 + blobs(L.m.shape, 17, 22, 3)))
         for x, y in ((58, 22), (404, 30), (446, 74), (96, 70), (28, 96), (372, 12)): L.put(L.rect(x - 1, y, 3, 1) | L.rect(x, y - 1, 1, 3), 'white', .6); L.put(L.rect(x, y, 1, 1), 'white', .97)
     if kind == 'moon':
-        k = L.ell(66, 44, 14, 14); L.put(k, 'white', np.clip(.86 - .02 * (L.xx - 60) + .10 * blobs(L.m.shape, 8, 7, 2), .55, .99)); L.rim(k, -1, -1, .06, -.12)
+        k = L.ell(380, 88, 11, 11); L.put(k, 'white', np.clip(.86 - .02 * (L.xx - 376) + .10 * blobs(L.m.shape, 8, 7, 2), .55, .99)); L.rim(k, -1, -1, .06, -.12)
     return L
 T1 = (-14, 8, 47, 86, 104, 236, 262, 291, 322, 366, 391, 437, 468, 494); T2 = ((26, 17), (100, 13), (258, 13), (346, 18), (402, 15), (474, 20))
 @cached
@@ -356,11 +356,13 @@ DROP = .55   # seconds after line 7 ends: the nail lets go
 REST = 63    # degrees at which the board hangs still
 def hang(t):   # angle of the board, t seconds after the nail lets go: falls, swings past, settles
     return 0 if t <= 0 else REST * (1 - np.cos(4.6 * t) * np.exp(-1.15 * t))
+def gust(t, c):   # the wind of c2_wind and c2_hole: one clock, so the cut between them does not jump
+    a, t0 = c.word(7, 5), c.off(7) + DROP; return .15 + .85 * float(ease((t - a + 1) / 1.6)) * (1 - .55 * float(ease((t - t0 - .4) / 1.3)))
 def c2_wind(t, T, c):
-    t0 = c.off(7) + DROP; a = c.word(7, 5); g = float(ease((t - a + 1) / 1.6)) * (1 - .55 * float(ease((t - t0 - .4) / 2))); ang = hang(t - t0); p = drift(t, T, .3, -.2)
-    if t < t0 and g > .5: ang = (0, 1, 2, 1)[int(t * 7) % 4] if int(t * 1.3) % 2 else 0   # it lifts and claps against the wall
+    t0 = c.off(7) + DROP; a = c.word(7, 5); g = gust(t, c); ang = hang(t - t0); p = drift(t, T, .3, -.2)
+    if t < t0 and g > .57: ang = (0, 1, 2, 1)[int(t * 7) % 4] if int(t * 1.3) % 2 else 0   # it lifts and claps against the wall
     w = 'calm' if t < a + .3 else 'up' if t < t0 + .25 else 'scared' if t < t0 + 1.2 else 'up'
-    img = scene(t, 1, me(w) + thing(float(ease((t - t0 - .3) / .5)) * .67), snow=True, weather='snow', push=p, wind=.15 + .85 * g, rule=round(ang / 2) * 2 if ang > 3 else ang, hole='full' if t > t0 else False); return puff(img, t, 209 + shift(p), 166)
+    img = scene(t, 1, me(w) + thing(float(ease((t - t0 - .3) / .5)) * .67), snow=True, weather='snow', push=p, wind=g, rule=round(ang / 2) * 2 if ang > 3 else ang, hole='full' if t > t0 else False); return puff(img, t, 209 + shift(p), 166)
 
 # ---- the hole behind the board
 @cached
@@ -392,21 +394,33 @@ def board_near():   # the edge of the hanging board at the left, close
     e = k & ~sh(k, -9, 0); L.put(e & (blobs(L.m.shape, 19, 12, 2) > .25), 'wood', .34); L.add(k & (streaks(L.m.shape, 20, 6, 26) > .6), -.08)
     for a in ([(-20, 30), (30, 60), (-10, 92), (44, 116)], [(-20, 168), (52, 150), (30, 214)], [(-10, 250), (46, 240)]): q = L.line(a, 13) & k; L.put(q, 'red', np.clip(.52 + .14 * st, 0, 1)); L.rim(q, 1, -1, .14, -.18)
     return L
-def hand_in(p): return once(_hand_in, p)
-def _hand_in(p):   # Wren's hand from Part 1's bus door, its sleeve painted on to the edge of the picture
-    B = shorts('bus'); L = B.Layer(520, 330); B.limb(L, [(-60, 196, 29), (38, 178, 25), (108, 165, 22), (144, 154, 18)], 'red', .50, (.8, -.6), .22)
-    for a in ([(16, 164), (26, 182), (20, 204)], [(52, 158), (58, 178), (54, 196)]): L.add(L.line(a, 2), -.13); L.add(sh(L.line(a, 1), 2, 0), .09)
-    return merge(lift(L, 0, 0), lift(B.hand(p), 98, -126, B.hand(p).m * 0 + (np.arange(-PAD, 270 + PAD) >= 2) > 0))
+def grab(k): return once(_grab, round(k * 8))
+def _grab(n):   # his left hand from the right, close: (fingers, which go behind the bundle; thumb, palm and sleeve in front of it). n 0 open .. 8 closed round the edge
+    B = shorts('bus'); lt = (.3, -.9); q = n / 8; F, T_ = B.Layer(620, 330), B.Layer(620, 330); m = lambda a, b: a + (b - a) * q; limb = lambda L, P, mat, v, amp=.18: B.limb(L, P, mat, v, lt, amp)
+    for y0, y1, x1, r in ((166, 178, 284, 5), (157, 166, 272, 5.8), (147, 153, 266, 6.2), (137, 139, 270, 6)): limb(F, [(334, y0, r + 1.2), (m(306, 304), m(y1 - 4, y0 + 1), r + .4), (m(x1, x1 + 8), m(y1, y0 + 3), r - 1)], 'skin', .54); F.put(F.ell(m(x1, x1 + 8), m(y1, y0 + 3) - 2, 3, 2), 'skin', .82)
+    limb(T_, [(430, 172, 25), (500, 186, 29), (660, 222, 36)], 'red', .52, .22)
+    for a in ([(440, 152), (450, 172), (444, 192)], [(478, 158), (486, 180), (482, 206)], [(524, 168), (532, 192)]): T_.add(T_.line(a, 2), -.13); T_.add(sh(T_.line(a, 1), 2, 0), .09)
+    limb(T_, [(400, 165, 20), (420, 169, 23)], 'paper', .60, .24); T_.add(T_.m == MATS['paper'], .09 * streaks(T_.m.shape, 8, 2, 5, axis=0, keep=.3))
+    limb(T_, [(386, 161, 13), (362, 155, 16), (342, 151, 17)], 'skin', .56); tx, ty = m(300, 281), m(112, 146); mx, my = m(318, 306), m(120, 131)
+    limb(T_, [(352, 140, 10), (332, m(129, 133), 8.4), (mx, my, 7.2), (tx, ty, 5.6)], 'skin', .60); T_.put(T_.ell(tx + 1, ty - 1.5, 3.6, 2.6), 'skin', .88); T_.add(T_.line([(mx + 2, my - 4), (mx + 1, my + 2)], 1), -.14); T_.add(T_.line([(340, 160), (352, 166), (366, 166)], 1), -.12)
+    return lift(F, 0, 0), lift(T_, 0, 0)
+def raised(n): return once(_raised, n)
+def _raised(n):   # Wren on his feet, his arm on the left of the picture going up to the hole; n 0 .. 5. Made of the locked figure and its own tools
+    L = wren.standing_wide('reach'); k = (L.xx < 102) & (L.yy > 268) & (L.yy < 298); L.m[k] = 0; q = n / 5; S = wren.S; x = 118; wx, wy = x - 27 + 1 * q, 296 - 46 * q; k = wren.part(L, L.poly([(x - 7, 281), (x - 13, 279), (wx - 4, wy - 1), (wx + 3, wy + 5), (x - 13, 294), (x - 8, 296)]), 'red', 4)
+    wren.tone(L, k & ~sh(k, 2, 1), 5); wren.tone(L, k & ~sh(k, -2, -1), 3)
+    for f in (.35, .6, .82): a, b = x - 11 + (wx - x + 11) * f, 286 + (wy - 286) * f; wren.step(L, k & L.line([(a - 2, b - 2), (a + 2, b + 2)], 1), -2)
+    hx, hy = wx - 3, wy - 6; h = wren.part(L, L.ell(hx, hy, 4, 4.6) | L.poly([(hx - 4, hy - 1), (hx - 5, hy - 8), (hx + 1, hy - 9), (hx + 3, hy - 2)]) | L.line([(hx + 3, hy), (hx + 5, hy - 4)], 2), 'skin', 6); wren.tone(L, h & (L.xx < hx - 2), 5); wren.tone(L, h & ((L.xx == round(hx - 2)) | (L.xx == round(hx))) & (L.yy < hy - 3), 4); wren.cuff(L, wx, wy, 5, 4, 5)
+    return lift(wren.ink(L))
 def c2_hole(t, T, c):
-    a = c.word(8, 5) - .7; k = float(ease((t - a) / .5)); img = None   # wide: he gets up and reaches; then the hole itself
+    a = c.word(8, 5) - .7; k = float(ease((t - a) / .5)); img = None   # wide: he gets up and reaches for the gap; then the gap itself
     if k < 1:
-        up = t > min(1., a * .35); w = [(tall_art('bag'), 0, 0), (tall_art('standing_wide', 'reach' if t > min(1.9, a * .7) else 'alone'), 0, 0)] if up else me('up')
-        img = scene(t, 1, w + thing(.67), snow=True, weather='snow', push=.2, rule=REST + 2 * np.sin(t * 2.4) * np.exp(-t * .5) // 1, hole='full')
+        s0 = min(.9, a * .3); s1 = min(1.5, a * .5); up = t > s0; w = [(tall_art('bag'), 0, 0), (raised(min(5, int((t - s1) * 11))) if t > s1 else tall_art('standing_wide', 'alone'), -6, 0)] if up else me('up'); ang = hang(t - c.off(7) - DROP)
+        img = scene(t, 1, w + thing(.67), snow=True, weather='snow', push=-.2, wind=gust(t, c), rule=round(ang / 2) * 2, hole='full')
     if k > 0:
-        u = t - a; q = np.clip(u / max(.1, T - a), 0, 1); r = float(ease((q - .16) / .30)); out = float(ease((q - .62) / .38)); bx, by = round(-46 * out), round(10 * out); hx = round(-190 * (1 - r) - 46 * out); hy = round(14 * (1 - r) + 10 * out + (np.sin(t * 5) > .75) * (r > .1) * (out < .05)); d = round(6 * q)
-        fl = flame(t); li = .30 + lamp(330 + 5 * swing(t), 20, 400, 1.15 * fl, 1.2, 1.); near = place(hand_in(int(r > .97 and out == 0)), hx, hy)
-        b = place(once(bundle), bx, by); shut = once(_mouth); b2 = b.copy(); b2.m[~shut] = 0 if out < .25 else b2.m[~shut]
-        z = compose([(once(hole_wall), -d, 0, li), (b2, -d, 0, .24 + .72 * li), (once(board_near), -2 * d, 0, .1 + .9 * li), (near, 0, 0, .14 + .86 * li)]); z = flakes(z, t, False) if False else dustfall(z, t, 262)
+        u = t - a; q = np.clip(u / max(.1, T - a), 0, 1); r = float(ease((q - .10) / .34)); shut = float(ease((q - .36) / .18)); out = float(ease((q - .62) / .38)); bx, by = round(44 * out), round(8 * out); d = round(6 * q)
+        hx, hy = round(170 * (1 - r)) + bx, round(26 * (1 - r)) + by; fl = flame(t); li = .30 + lamp(330 + 5 * swing(t), 20, 400, 1.15 * fl, 1.2, 1.); fin, thumb = grab(shut)
+        b = place(once(bundle), bx, by); b2 = b.copy(); b2.m[~once(_mouth)] = 0 if out < .1 else b2.m[~once(_mouth)]
+        z = compose([(once(hole_wall), -d, 0, li), (once(board_near), -2 * d, 0, .1 + .9 * li), (place(fin, hx, hy), -d, 0, .10 + .8 * li), (b2, -d, 0, .24 + .72 * li), (place(thumb, hx, hy), -d, 0, .14 + .86 * li)]); z = dustfall(z, t, 262)
         img = z if img is None else dissolve(img, z, k)
     return img
 def _mouth(): L = once(hole_wall); return L.poly([(174, 60), (348, 58), (352, 190), (176, 200)])
@@ -456,9 +470,9 @@ def girl(L, X_, Y_, z, arm=0):   # the yellow raincoat at any size; arm = which 
     for k, m, v in S_: L.put(k, m, v); u > .3 and L.rim(k, 1, -1, .10, -.16)
     k = L.ell(x + (17 + 8 * arm) * u, y - 78 * u, max(.8, 3 * u), max(.8, 3.4 * u)); L.put(k, 'skin', .72)
     k = L.ell(x + u, y - 52 * u, max(1.1, 7 * u), max(1.1, 7.6 * u)); L.put(k, 'skin', .66)
-    if u > .3: L.put(k & (L.yy < y - 55 * u), 'coat', .5); [L.put(L.rect(round(x + a * u), round(y - 52 * u), 1, 2 if u > .5 else 1), 'void', .3) for a in (-3, 5)]; L.put(L.rect(X_(244), Y_(230), round(24 * u) * -1 + 1 or 1, 1), 'wood', .3)
-    k = Q([(-40, -22), (-15, -22), (-15, 0), (-40, 0)]); L.put(grow(k) & ~k, 'void', .3); L.put(k, 'wood', .60); L.rim(k, 1, -1, .14, -.2)   # her suitcase
-    if u > .3: L.put(L.rect(round(x - 34 * u), round(y - 22 * u), 1, round(22 * u)) | L.rect(round(x - 21 * u), round(y - 22 * u), 1, round(22 * u)), 'wood', .28); L.put(L.rect(round(x - 30 * u), round(y - 15 * u), 2, 2), 'paper', .8)
+    if u > .3: L.put(k & (L.yy < y - 55 * u), 'coat', .5); [L.put(L.rect(round(x + a * u), round(y - 52 * u), 1, 2 if u > .5 else 1), 'void', .3) for a in (-3, 5)]
+    k = Q([(19, -22), (44, -22), (44, 0), (19, 0)]); L.put(grow(k) & ~k, 'void', .3); L.put(k, 'wood', .60); L.rim(k, 1, -1, .14, -.2)   # her suitcase
+    if u > .3: L.put(L.rect(round(x + 25 * u), round(y - 22 * u), 1, round(22 * u)) | L.rect(round(x + 38 * u), round(y - 22 * u), 1, round(22 * u)), 'wood', .28); L.put(L.rect(round(x + 30 * u), round(y - 15 * u), 2, 2), 'paper', .8)
 def girl0(*a): girl(*a, 0)
 def girl1(*a): girl(*a, 1)
 @cached
@@ -494,7 +508,7 @@ def c4_away(t, T, c):   # five sizes, each its own drawing; she waves in every o
     img = one(i)
     if f > 0: img = dissolve(img, one(i + 1), f)
     img = rain(img, t * .9, False, .7); d = np.floor(np.clip((YY - 176) / 120, 0, 1) * np.clip(1 - np.abs(XX - 240) / 190, 0, 1) * 5 + BAYER * .9) / 5 * .34 * flame(t); img = np.clip(img + np.array((190, 34, 24)) * d[..., None] * .8, 0, 255).astype(np.uint8)   # tail lights on the wet road
-    img = drops(img, t); return over(img, [(once(rear), 0, round(.6 * np.sin(t * 2.1) + .4 * np.sin(t * 5.3)), .92 + .08 * np.sin(t * 1.4))])
+    img = drops(img, t); return over(img, [(once(rear), 0, round(.6 * np.sin(t * 2.1) + .4 * np.sin(t * 5.3)), .95)])
 def drops(img, t):   # rain on the glass: beads that sit, a few that run
     img = img.copy(); r = np.random.default_rng(77)
     for i in range(110):
@@ -537,11 +551,14 @@ def c6_dark(t, T, c):
     if tr: img = bloom(img, 439 + sway + round(6 * p), 126, 13, (240, 100, 36), .34 * (.8 + .2 * np.sin(t * 1.7)), 4)
     return puff(img, t, 217 + shift(p), 166, 2.4 if t < see else 1.7)
 def c6_gone(t, T, c):   # so close that its hand lies on the post; the lamp dips; only the post is there
-    a = c.word(44, 3); b = a + .5; on = 0. if a <= t < b else .5 if a - .12 < t < b + .12 else 1.; p = drift(t, T, -.2, .2); g = shift(p); see = b + 1.1
-    th = [(once(post), 0, 0)] if t < (a + b) / 2 and on else []; img = scene(t, on, [(art('tobias', 'seated', 'grip' if t < see else 'right', 'coat'), -70, 0)] + ([] if t < see else [(art('people', 'suitcase'), 14, 0)]) + th, era='then', push=p, dim=1 if on else .6)
+    a = c.word(44, 3); b = a + .5; on = 0. if a <= t < b else .5 if a - .12 < t < b + .12 else 1.; p = drift(t, T, -.2, .2); g = shift(p); see = b + min(1.1, .3 * (T - b)); lap = t < (a + b) / 2   # he puts the case down while it is dark
+    th = [(once(post), 0, 0)] if t < (a + b) / 2 and on else []; img = scene(t, on, [(art('tobias', 'seated', 'grip' if lap else 'down' if t < see else 'right', 'coat'), -70, 0)] + ([] if lap else [(art('people', 'suitcase'), 14, 0)]) + th, era='then', push=p, dim=1 if on else .6)
     if th: img = bloom(img, 330 + g, 118, 13, (240, 100, 36), .34, 4)
     return puff(img, t, 217 + g, 166, 2.2)
-def post(): return lift(untangle(tall('counter_wide'))._post())
+def post():   # Part 2's Counter at the post, as it was 68 years ago: nothing scratched into its plate yet but the two marks of this night
+    CW = untangle(tall('counter_wide')); C = tall('counter'); old, pose = C.OLD, CW._pose
+    try: C.OLD = []; CW._pose = lambda J, **k: pose(J, **{**k, 'marks': 2}); return lift(CW._post())
+    finally: C.OLD, CW._pose = old, pose
 
 # ---- the road that only goes here
 PER = 672   # the same stop every PER pixels
@@ -625,7 +642,7 @@ def flowers():   # spring in the grass
         if 122 < x < 358 and r.random() < .8: continue
         y = int(r.integers(240, 257)); m, v = [('white', .85), ('glow', .55), ('plum', .85)][r.integers(3)]; L.put(L.rect(x, y, 2, 1) | L.rect(x, y - 1, 1, 1), m, v)
     return L
-YEARS = [dict(age='coat', wear=0, weather='', leaves=1), dict(age='coat', wear=0, weather='snow', snow=True, car=0), dict(age='coat', wear=.2, light='spring', weather='', bloom_=1), dict(age='mid', wear=.35, light='summer', weather='', car=1), dict(age='long', wear=.55, weather='rain', leaves=1), dict(age='long', wear=.75, weather='snow', snow=True, car=2)]
+YEARS = [dict(age='coat', wear=0, weather='', leaves=1), dict(age='coat', wear=0, weather='snow', snow=True, car=0), dict(age='coat', wear=.08, light='spring', weather='', bloom_=1), dict(age='mid', wear=.13, light='summer', weather='', car=1), dict(age='long', wear=.18, weather='rain', leaves=1), dict(age='long', wear=.22, weather='snow', snow=True, car=2)]
 def new_board(wear): return once(board, 0, wear)
 def year(n, t, u, L_):   # n-th season, u = seconds since it began, L_ = its length
     Y = YEARS[n]; k = {a: Y[a] for a in ('weather', 'light', 'snow') if a in Y}; sit = lambda a: (art('tobias', 'seated', 'still' if a == 'long' else 'down' if n == 1 else 'still', a), 0, 0); f = u / L_; bef, ex = [], None
@@ -699,7 +716,7 @@ def doorframe():   # we look out of the open bus: folded door leaves at both sid
 def c11_three(t, T, c):
     f = float(ease(t / (.28 * T))); p = drift(t, T, -.25, .25); g = shift(p); warm = f * (.26 * np.clip((YY - 60) / 190, 0, 1) * np.clip(1.25 - np.abs(XX - 285) / 190, 0, 1) * (1 + .03 * np.sin(t * 7)))
     tl = float(ease((t - .25 * T) / .9)); look = 'alone'; br = round(.5 + .5 * np.sin(t * 1.6)); b, h = art('counter_w', 'seated', round(tl * 5) / 6, 2, round(-7 * tl), True)
-    img = scene(t, 1, [(b, 8, 0), (h, 8, br), (tall_art('standing_wide', look), 7, 0, .86), (once(newcomer_stand), 72, 0)], snow=True, weather='snow', push=p, extra=warm); w = np.floor(np.clip((YY - 150) / 120, 0, 1) * np.clip(1.2 - np.abs(XX - 240) / 200, 0, 1) * f * 5 + BAYER * .9) / 5 * .13
+    img = scene(t, 1, [(b, 8, 0), (h, 8, br), (tall_art('standing_wide', look), 7, 0, .86), (once(newcomer_stand), 72, 0, 1.45)], snow=True, weather='snow', push=p, extra=warm); w = np.floor(np.clip((YY - 150) / 120, 0, 1) * np.clip(1.2 - np.abs(XX - 240) / 200, 0, 1) * f * 5 + BAYER * .9) / 5 * .13
     img = np.clip(img + np.array((255, 190, 96)) * w[..., None], 0, 255).astype(np.uint8); img = puff(img, t, 242 + g, 146, 2.9); return over(img, [(once(doorframe), 0, 0, .55 + .3 * f)])
 
 if __name__ == '__main__':
