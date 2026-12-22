@@ -11,6 +11,7 @@ def poses():
     o |= {f'standing_wide {p}': wren.standing_wide(p) for p in ('alone', 'reach')}
     o['head turned'] = wren.merge(wren.q_back(), wren.q_head(), wren.q_eyes(), wren.q_brows(), wren.q_mouth(), wren.q_hat(), wren.q_body())
     for l, m in zip(wren.LID, ('shut', 'press', 'small', 'mid', 'round')): o |= {f'ask {l}': wren.merge(wren.q_eyes(l), wren.q_mouth(m)), f'glance {l}': wren.merge(wren.f_eyes(l), wren.f_mouth('press'))}
+    o |= {'looking up': wren.merge(wren.q_back(), *[wren.up_q(f) for f in (wren.q_head, wren.q_eyes, wren.q_brows, wren.q_hat)], wren.q_body())} | {f'smile {n}': wren.q_smile(n) for n in (1, 2, 3)} | {'hand on bench': wren.hand_bench()}
     return o | {'standing': wren.standing(), 'back': wren.back(), 'bag': wren.bag()}
 def print_of(L): return hashlib.sha1(look(L).tobytes()).hexdigest()
 def drift(want, P): return [n for n in want if n not in P or print_of(P[n]) != want[n]]

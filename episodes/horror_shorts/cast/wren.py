@@ -524,6 +524,98 @@ def back():   # from behind, on his feet, arms stiff at his sides: x 50, waist-h
     for i in range(-14, 16, 3): L.add(L.rect(x + i, 320, 1, 6), -.16)
     return outline(L)
 
+# ------------------------------------------------------------------ Part 2: "Now there are two"
+def tilt(L, deg, px, py):   # lean a painted layer back round (px, py): three whole-pixel shears, so every pixel stays the pixel that was painted
+    a = np.radians(deg); o = L.copy()
+    def go(f, ax):   # move each row (ax 1) or column (ax 0) by a whole number of pixels
+        for n in 'mse':
+            g = getattr(o, n); r = np.zeros_like(g)
+            for i in range(g.shape[1 - ax]):
+                d = int(round(f(i - PAD)))
+                if ax: r[i] = sh(g[i:i + 1], d, 0)[0]
+                else: r[:, i] = sh(g[:, i:i + 1], 0, d)[:, 0]
+            setattr(o, n, r)
+    go(lambda y: np.tan(a / 2) * (y - py), 1); go(lambda x: -np.sin(a) * (x - px), 0); go(lambda y: np.tan(a / 2) * (y - py), 1); return o
+UP = (8, 108, 252)   # his head leans back this far, round the top of the neck, when he looks up at something tall
+@lru_cache(None)
+def up_q(fn, *a): return tilt(fn(*a), *UP)
+@lru_cache(None)
+def q_smile(n=1):   # the terrible polite smile: closed lips, only the corners climb (n pixels), the cheeks bunch
+    L = Layer(); x, y = 157, 229; L.put(strand(L, [(x - 13, y + 1 - n), (x - 9, y + 1), (x - 3, y + 2), (x + 3, y + 2), (x + 8, y + 1), (x + 11, y - n)]), 'skin', S(2))
+    L.put(L.rect(x - 15, y - n, 2, 2) | L.rect(x + 11, y - 1 - n, 2, 2), 'skin', S(2)); L.put(L.rect(x - 4, y + 4, 9, 2), 'skin', S(7)); L.put(strand(L, [(x - 6, y + 8), (x, y + 9), (x + 6, y + 8)]), 'skin', S(4))
+    if n > 1: L.put(strand(L, [(x - 17, y - 8), (x - 19, y - 3), (x - 18, y + 2)]) | strand(L, [(x + 14, y - 7), (x + 16, y - 3)]), 'skin', S(4))
+    return L
+@lru_cache(None)
+def ember_edge(w, *fns):   # the red light of the thing on every edge that faces it (screen right), w pixels deep: same shades, other ramp, so stitches and fur stay
+    s = merge(*[lay(f) if f is q_body else up_q(f) for f in fns]); L = Layer(); M = s.m > 0; ok = M & (s.m != MATS['void']) & (L.xx > (190 if q_body in fns else 112)); n = (w + 2.6 * blobs(L.m.shape, 12, 13, 1)).round()
+    deep = lambda q: np.select([n >= i for i in range(w + 3, 0, -1)], [~sh(M, -i, i // 3) for i in range(w + 3, 0, -1)], False)
+    k = ok & deep(0); f = ok & ~k & sh(k, -3, 1) & ((L.xx + L.yy).astype(int) % 2 == 0); j = ok & ~sh(M, -3, 1) & (s.s > .3)
+    L.put(k | f, 'red', np.clip(s.s, S(3), S(7))); L.put(j, 'eye', S(4)); return L
+def ember_hat():   # the part of that light which falls on the hat and the fringe
+    e = ember_edge(6, q_head, q_hat).copy(); e.m[(up_q(q_hat).m == 0)] = 0; return e
+# word times from 02_now_there_are_two/voice/words.json, line07 (+ .22 s, where the voice starts): Good .22-.48, now .84-.92, there .92-1.12, are 1.12-1.24, two 1.24-1.42, of 1.42-1.62, us 1.62-1.84; the sound of "now" already opens at .72
+SAY = ((.25, 'small'), (.32, 'round'), (.44, 'small'), (.50, 'shut'), (.72, 'mid'), (.84, 'round'), (.92, 'small'), (1.10, 'mid'), (1.20, 'small'), (1.27, 'round'), (1.42, 'small'), (1.54, 'press'), (1.62, 'mid'), (1.74, 'small'), (1.84, 'shut'))
+def shot_say(t, T):   # "Good. Now there are two of us.", said up to something far taller than him, then a smile nobody means
+    fl = 1 + .02 * np.sin(t * 9) + .012 * np.sin(t * 23); em = .92 + .08 * np.sin(t * 3.3); m = ([k for a, k in SAY if a <= t] or ['shut'])[-1]; end = t - SAY[-1][0]
+    n = int(np.clip(1 + (end - .06) // .09, 1, 3)); mouth = (q_smile, n) if end > .06 else (q_mouth, m)
+    lid = 'shut' if .60 < t < .67 else 'half' if .55 < t < .72 else 'wide'; br = round(.5 + .5 * np.sin(t * 2.8)); nod = round(2.4 * np.sin(np.pi * np.clip((end - .10) / .30, 0, 1)))   # a small polite nod; G + nod must stay within PAD
+    G = 22; d = 6 * (t / T - .5); li = fl; g = G + nod; face = lambda f, *a: (up_q(f, *a), 0, g, li)
+    img = compose([(lay(bg_woods, 23, .02), -d, 0, .66), (lay(q_back), 0, G - 10 + br, li), face(q_head), (lay(ember_edge, 10, q_head, q_hat), 0, g, 1), face(q_eyes, lid, 5, -4, .8), face(q_brows, 2 + (end < 0) * (t > .74), 9), face(*mouth), face(q_hat),
+                   (lay(ember_hat), 0, g, 1), (lay(q_body), 0, G - 10 + br, li * FALL), (lay(ember_edge, 7, q_body), 0, G - 10 + br, li * FALL)])
+    img = bloom(img, 290, 120, 120, (255, 104, 36), .5 * em, 5)
+    for b0 in (.30, 1.0, 1.9): img = mist(img, 150, 224 + G, t - b0, 1.2, a=.6, skip=skin_at(up_q(q_head), 0, g))
+    for i in range(7):   # sparks drifting off the thing
+        a = (t * .35 + i * .37) % 1; x, y = int(262 - 46 * a - 9 * (i % 3) + 4 * np.sin(5 * a + i)), int(210 - 40 * i % 170 - 30 * a); img[y, x:x + 1 + (i % 2)] = RAMP[MATS['eye'], 5 - int(a * 4)]
+    return motes(img, t, seed=8)
+def shot_know(t, T):   # the newcomer, then down, then us: he has understood what he is
+    p = t / T; fl = 1 + .02 * np.sin(t * 9); a, b = ease((p - .20) / .10), ease((p - .46) / .10); dx, dy = round(9 * (1 - a)), round(6 * a * (1 - b))
+    lid = 'shut' if .445 < p < .48 else 'half' if .23 < p < .52 else 'low' if p >= .52 else 'calm'; dim = 1 - .4 * ease((p - .45) / .45); sink = round(4 * ease((p - .30) / .40)); br = round(.5 + .5 * np.sin(t * 2.6)) if p < .5 else 0
+    pool = lamp(262, 70, 330, 1.05 * fl); li = .50 + pool * .75; d = 4 * (p - .5); G = 19; hy = round(2 * a - b)
+    img = compose([(lay(bg_woods, 11), d * .4, 0, .75 * dim), (lay(bg_boards), d, 0, li * dim), (lay(f_back), 0, G + br, fl), (lay(f_head), 0, G + hy, fl), (f_eyes(lid, dx, dy, .95), 0, G + hy, fl), (f_brows('uneasy'), 0, G + hy + sink, fl), (f_mouth('press' if p > .56 else 'uneasy'), 0, G + hy, fl),
+                   (lay(f_hat), 0, G + hy, fl), (lay(f_body), 0, G + br, fl * FALL)])
+    img = mist(img, CX + 48, 226 + G, t + .5, 1.4, a=.75, skip=skin_at(lay(f_head), 0, G + hy)); return motes(img, t)
+def tube(L, pts, mat, n, amp=1.5, light=(.62, -.78), ink=True):   # smooth round limb through [(x, y, r)], shaded in clean ramp steps, with a dark contour. -> its mask
+    c = np.array(crv(pts, False, 24)); best = np.full(L.m.shape, 9., np.float32); v = np.zeros(L.m.shape, np.float32)
+    for x, y, r in c:
+        ox, oy = (L.xx - x) / r, (L.yy - y) / r; q = np.hypot(ox, oy); k = q < best; best[k] = q[k]; v[k] = (ox * light[0] + oy * light[1])[k]
+    k = best <= 1
+    if ink: L.put(grow(k) & ~k, 'void', S(2))
+    L.put(k, mat, S(np.clip(np.round(n + amp * v), 1, 7))); return k
+@cached
+def hand_bench():   # his right hand from above on the wood: first two fingers reach forward (fingertips near 157,205 and 156,220), the others curl, the thumb rests beside
+    L = Layer(); a = np.radians(33); c, z = np.cos(a), np.sin(a); P = lambda u, v, *r: (60 + u * c - v * z, 262 - u * z - v * c, *r)   # u along the hand, v towards the thumb
+    T = lambda *q: [P(*p) for p in q]; ln = lambda k, *q: k & strand(L, T(*q))
+    k = tube(L, [(-60, 352, 34), (-14, 316, 30), (24, 286, 25)], 'red', 4, 1.3)   # sleeve
+    coat_detail(L, k, [([(-14, 292), (-4, 312), (-6, 338)], 8), ([(6, 276), (16, 292), (12, 312)], 7), ([(-24, 312), (-14, 326), (-18, 350)], 8)], [[(-60, 336), (-14, 304), (22, 276)]], 77)
+    # fingers from the far side to the near one, then the back of the hand over their roots
+    f = {}
+    f['thumb'] = tube(L, T((2, 12, 12), (20, 27, 11), (37, 36, 8.5), (52, 37, 7.6), (66, 33, 5.6)), 'skin', 5, 2.1)
+    f['pinky'] = tube(L, T((40, -21, 8), (56, -26, 7), (66, -26, 6.6), (69, -24, 5.6)), 'skin', 5, 2.1)
+    f['ring'] = tube(L, T((46, -8, 8.4), (68, -13, 7.6), (81, -13, 7.2), (86, -11, 6)), 'skin', 5, 2.1)
+    f['mid'] = tube(L, T((50, 6, 8.6), (74, 3, 7.5), (84, 3, 7.7), (98, 4, 6.6), (113, 6, 5.4)), 'skin', 5, 2.1)
+    f['idx'] = tube(L, T((46, 20, 8.6), (68, 22, 7.4), (78, 22, 7.6), (92, 21, 6.4), (106, 19, 5.2)), 'skin', 5, 2.1)
+    b = shape(L, T((-16, 15), (0, 17), (18, 24), (36, 28), (52, 28), (60, 20), (62, 8), (58, -6), (52, -20), (42, -29), (24, -27), (6, -19), (-16, -15)))
+    w = shape(L, T((-16, 15), (0, 17), (18, 24), (36, 28), (44, 26), (44, -27), (24, -27), (6, -19), (-16, -15))); L.put(grow(w) & ~w & ~f['thumb'] & ~f['idx'] & ~f['pinky'], 'void', S(2))
+    L.put(b, 'skin', S(5)); u, v = (L.xx - 60) * c - (L.yy - 262) * z, -(L.xx - 60) * z - (L.yy - 262) * c
+    tone(L, b & (v + .25 * (u - 30) > 14), 6); tone(L, b & (v < -14 + .1 * u), 4); tone(L, b & (v < -21 + .02 * u), 3); tone(L, b & (u < 2 + .2 * v), 4)
+    for (ku, kv), n in zip(((55, 20), (58, 6), (53, -8), (44, -20)), (7, 6, 6, 5)):   # knuckles: a lit bump, a crease behind, the tendon that runs to the wrist
+        q = lock(L, T((ku - 6, kv * .92), (ku - 22, kv * .72), (ku - 38, kv * .5)), 4, 0, .4) & b; step(L, sh(q, -1, 2) & b, -1); step(L, q, 1)
+        e = L.ell(*P(ku, kv), 6, 5) & b; tone(L, e & ~L.ell(*P(ku + 1.5, kv + 2), 6.5, 5.5), n - 2); tone(L, e & L.ell(*P(ku + 2, kv + 2.5), 3.6, 2.6), n)
+        ln_ = strand(L, T((ku - 5, kv - 4), (ku - 7, kv), (ku - 5, kv + 4))) & b; step(L, ln_, -1)
+    for p, q in (((61, 13), (54, 13)), ((61, -1), (53, 0)), ((54, -14), (46, -13))): tone(L, lock(L, T(p, q), 4, 0, 1), 2)   # webs between the fingers
+    for n, u0, v0, r in (('mid', 82, 3, 7), ('idx', 76, 22, 7), ('ring', 76, -13, 6), ('pinky', 62, -26, 5)):   # skin folds over the middle joint
+        for d in (-3, 0, 3): step(L, ln(f[n], (u0 + d, v0 - r * .7), (u0 + d + (d or 1) * .5, v0), (u0 + d, v0 + r * .7)), -1)
+        tone(L, f[n] & L.ell(*P(u0 + 5, v0 + 2), 2.6, 2), 6)
+    for n, u0, v0, r in (('mid', 97, 4, 5), ('idx', 91, 21, 5), ('thumb', 50, 37, 6)): step(L, ln(f[n], (u0, v0 - r * .7), (u0 + 1, v0), (u0, v0 + r * .7)), -1)
+    for n, u0, v0, s, t in (('mid', 107, 5.5, 4.6, 3.4), ('idx', 100.5, 20, 4.4, 3.3), ('thumb', 60, 35.5, 4.8, 3.6)):   # nails
+        q = shape(L, T((u0 - s, v0 - t * .7), (u0 - s - .8, v0), (u0 - s, v0 + t * .7), (u0 + s * .5, v0 + t), (u0 + s, v0), (u0 + s * .5, v0 - t))) & f[n]
+        step(L, grow(q) & f[n] & ~q, -1); L.put(q, 'skin', S(6)); L.put(q & sh(q, -1, 1), 'plum', S(7)); L.put(q & sh(q, 1, -1) & sh(q, -1, 1), 'skin', S(6)); L.put(q & ~sh(q, -2, 1), 'skin', S(7)); L.put(q & ~sh(q, -1, 0) & ~sh(q, 0, 1), 'white', S(7))
+    for p in ((20, 8), (30, -6), (12, -4)): step(L, L.rect(*[round(i) for i in P(*p)], 2, 1), -1)
+    # cream cuff over the wrist
+    o = Layer(); fur(o, T((-21, 25), (-17, 12), (-16, 0), (-18, -12), (-23, -24)), 27, 14, lambda x, y: 4.9 + .055 * (x - 48) - .035 * (y - 272), 7, 2.2); ink(o); o.m[o.m == MATS['white']] = MATS['paper']
+    k = sh(o.m > 0, 2, 2) & (L.m == MATS['skin']) & (u > -12); step(L, k, -2); k = o.m > 0; L.m[k] = o.m[k]; L.s[k] = o.s[k]
+    return L
+
 if __name__ == '__main__':
     import time
     O = '/tmp/claude-0/s/087405508710/scratchpad/wren/'; os.makedirs(O, exist_ok=True)
