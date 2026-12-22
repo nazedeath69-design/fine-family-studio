@@ -24,3 +24,6 @@ channel2/inside/speaker/out/
 channel2/inside/speaker/music/
 channel2/tools/__pycache__/
 __pycache__/
+
+# unreleased Short: the repo is public, so the video goes up on YouTube first (rebuild: make.py all)
+episodes/horror_shorts/02_now_there_are_two/now_there_are_two.mp4

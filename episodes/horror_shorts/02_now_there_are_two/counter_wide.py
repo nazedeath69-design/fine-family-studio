@@ -2,7 +2,7 @@
 import sys, os; _d = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [_d] + [os.path.join(_d, p) for p in ('..', '../cast', '../01_never_wait_alone')]
 import numpy as np
 from engine.px import *
-import wide, wren
+import wide, wren, newcomer
 from wide import GY, LAMP
 from counter import ease, mix, limbs, plate, tf, grain, FACE, CROWN
 from wren import grow
@@ -85,7 +85,7 @@ def scene(t, wren_, on=1., push=.5, tree=(), behind=(), seat=(), over=(), bench_
     P = wide.parts(); fl = on * (1 + .03 * np.sin(t * 9) + .02 * np.sin(t * 23)); sway = np.sin(t * 1.1) * 2 * (on > 0); d = lambda k: (push - .5) * k; g = d(20)
     pool = lamp(LAMP[0] + sway, LAMP[1] + 40, 165, 1.0 * fl, 1, 1.05); cone = lamp(LAMP[0] + sway * 3, GY + 10, 130, .62 * fl, 1.25, .5); li = .36 + pool * 1.25 + cone * 1.2; near = .36 + pool * .8 + cone * 1.7
     pr = [(sky or P['sky'], d(2), 0, 1), (P['w0'], d(5), 0, 1), (P['w1'], d(9), 0, 1), *[(L, d(9), 0, 1) for L in tree], (P['w2'], d(14), 0, .92 + pool * .35), (P['ground'], g, 0, near), (P['shelter'], g, 0, li), *[(L, g, dy, li) for L, dy in behind], (P['bench'], g, bench_dy, li),
-          (once('bag', wren.bag), g, 0, li), (once('w', getattr(wren, wren_[0]), wren_[1]), g, hop, li), *[(L, g, dy, li) for L, dy in seat], (once('shade', _shade), g, 0, li), (P['on' if on > .3 else 'off'], g + sway * .5, 0, 1 if on > .3 else .4), (P['pole'], g, 0, .5 + pool * .7), *[(L, g, dy, li) for L, dy in over], (P['front'], d(36), 0, .9 + pool * .3)]
+          *([(once('bag', wren.bag), g, 0, li), (once('w', getattr(wren, wren_[0]), wren_[1]), g, hop, li)] if wren_ else []), *[(L, g, dy, li) for L, dy in seat], (once('shade', _shade), g, 0, li), (P['on' if on > .3 else 'off'], g + sway * .5, 0, 1 if on > .3 else .4), (P['pole'], g, 0, .5 + pool * .7), *[(L, g, dy, li) for L, dy in over], (P['front'], d(36), 0, .9 + pool * .3)]
     img = compose(pr, mirror=(GY + 15, H, P['wet'], .62))
     if on > .3: img = bloom(img, LAMP[0] + g + sway * .5, 206, 46, a=.34 * fl); img = bloom(img, LAMP[0] + g + sway * .5, 205, 12, (255, 240, 190), .6 * fl, 3)
     if dim < 1: img = (img * dim).astype(np.uint8)
@@ -143,9 +143,9 @@ def _snow():   # the roof, the eaves and the ground
         if n > 2: L.put(L.rect(x, 172, 1, n) | L.rect(x - 1, 172, 2, n // 2), 'white', .62)
     k = (L.xx > 49) & (L.xx < 115) & (L.yy > 203 + lump * .3) & (L.yy < 207); L.put(k, 'white', .62)
     k = (L.yy > 360 + lump * .35) & (L.yy < 373 + lump * .3); L.put(k, 'white', np.clip(.40 + .05 * blobs(L.m.shape, 5, 22, 2), 0, 1)); L.put(k & ~sh(k, 0, 1), 'white', .50); L.put(k & ~sh(k, 0, -1), 'white', .26); return L
-def _mounds():   # and a small hat of snow each
+def _mounds(P=((100, 252, 10, 5), (178, 216, 11, 5), (150, 274, 7, 4), (208, 274, 7, 4), (88, 286, 5, 3), (112, 286, 5, 3))):   # and a small hat of snow each
     L = Layer()
-    for x, y, a, b in ((100, 252, 10, 5), (178, 216, 11, 5), (150, 274, 7, 4), (208, 274, 7, 4), (88, 286, 5, 3), (112, 286, 5, 3)): k = L.ell(x, y, a, b) & (L.yy <= y - b * .2 + np.abs(L.xx - x) * .25); L.put(k, 'white', .66); L.put(k & ~sh(k, 0, -1) | k & ~sh(k, 1, 0), 'white', .46)
+    for x, y, a, b in P: k = L.ell(x, y, a, b) & (L.yy <= y - b * .2 + np.abs(L.xx - x) * .25); L.put(k, 'white', .66); L.put(k & ~sh(k, 0, -1) | k & ~sh(k, 1, 0), 'white', .46)
     return L
 def _litter(where):   # fallen leaves: one kind on the roof and ground, one on the two who do not move
     L = Layer(); r = np.random.default_rng(41); P = []
@@ -186,8 +186,9 @@ def _night(n, t):
     img = scene(t, ('seated', N['w']), N.get('on', 1.), .5, behind=behind, seat=seat, over=over, bench_dy=1, sky=once('sky', _sky, n))
     if n == 1: _rain(img, t)
     if n == 2: _fall(img, t, 26, 5, 26, 9, [(185, 113, 58), (162, 75, 80), (133, 74, 48), (185, 173, 80)], [LEAF[0] + [(1, 2), (2, 2)], LEAF[3] + [(1, 2), (0, 2)], LEAF[2] + [(1, 2)]])
-    if n == 3: _fall(img, t, 90, 6, 22, 4, [(207, 214, 214), (156, 172, 182), (113, 135, 150)], [[(0, 0)]]); _fall(img, t, 22, 8, 30, 6, [(226, 230, 226)], [[(0, 0), (1, 0), (0, 1), (1, 1)]])
+    if n == 3: _flakes(img, t)
     return img
+def _flakes(img, t): _fall(img, t, 90, 6, 22, 4, [(207, 214, 214), (156, 172, 182), (113, 135, 150)], [[(0, 0)]]); _fall(img, t, 22, 8, 30, 6, [(226, 230, 226)], [[(0, 0), (1, 0), (0, 1), (1, 1)]])
 FADE = .30   # seconds of one dissolve
 def wide_nights(t, T):
     q = T / 4; n = min(3, int(t / q)); a = _night(n, t); f = (t - (n + 1) * q + FADE) / FADE
@@ -195,12 +196,15 @@ def wide_nights(t, T):
     return np.where((BAYER < ease(f) * 1.01)[..., None], _night(n + 1, t), a)
 
 # ---- shot: she has no idea
-def wide_three(t, T):
-    try: import newcomer; her = once('her', newcomer.seated)
-    except (ImportError, AttributeError): import passenger; her = once('her0', passenger.seated, 'still')
-    return breath(scene(t, ('seated', 'scared'), 1., .5, behind=[(once('beh', _behind, O3, 0, 10, 2), 0)], seat=[(once('grip', _grip, O3), 0), (her, 0)], embers=[(155, 235, 13)]), t)
+def _pole(): return _cap('pole', 3, 0, 60, 180, 206)
+def wide_three(t, T):   # night 41: the snow lies; the thing stands behind her
+    her = once('her', newcomer.seated); img = scene(t, ('seated', 'scared'), 1., .5, behind=[(once('beh', _behind, O3, 0, 10, 2), 0), (once('snow', _snow), 0)], seat=[(once('grip', _grip, O3), 0), (her, 0)],
+        over=[(once('hat', _mounds, ((100, 252, 10, 5), (88, 286, 5, 3))), 0), (once('cap', _pole), 0)], embers=[(155, 235, 13)]); _flakes(img, t); return breath(img, t)
+def wide_alone(t, T):   # "she waits with it": what he sees if he gets on. No Wren, no backpack: she sits in his place and it has sat down beside her
+    b, h = counter_seated(ease(t / T / .7)); her = once('her2', lambda: wren.merge((newcomer.seated(), 100 - 178, 0))); img = scene(t, None, 1 - .18 * (np.sin(t * 21) > .93), .5, behind=[(once('snow', _snow), 0)],
+        seat=[(b, 0), (h, 0), (her, 0)], over=[(once('capb', _cap, 'body', 4, 130, 225, 240, 300), 0), (once('cap', _pole), 0)], bench_dy=1); _flakes(img, t); return img
 
-SHOTS = dict(wide_closer=3.6, wide_sit=4.4, wide_nights=2.9, wide_three=2.0)
+SHOTS = dict(wide_closer=3.6, wide_sit=4.4, wide_nights=2.9, wide_three=2.0, wide_alone=1.8)
 if __name__ == '__main__':
     import time; out = '/tmp/claude-0/s/087405508710/scratchpad/p2/counter_wide'; os.makedirs(out, exist_ok=True)
     state = {k: id(v) for k, v in wide.parts().items()}

@@ -37,7 +37,7 @@
  {
   "who": "str",
   "emo": "quiet",
-  "text": "Two.",
+  "text": "One. Two.",
   "fx": "counter"
  },
  {

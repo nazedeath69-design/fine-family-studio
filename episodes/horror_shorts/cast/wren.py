@@ -554,7 +554,7 @@ def ember_edge(w, *fns):   # the red light of the thing on every edge that faces
 def ember_hat():   # the part of that light which falls on the hat and the fringe
     e = ember_edge(6, q_head, q_hat).copy(); e.m[(up_q(q_hat).m == 0)] = 0; return e
 # word times from 02_now_there_are_two/voice/words.json, line07 (+ .22 s, where the voice starts): Good .22-.48, now .84-.92, there .92-1.12, are 1.12-1.24, two 1.24-1.42, of 1.42-1.62, us 1.62-1.84; the sound of "now" already opens at .72
-SAY = ((.25, 'small'), (.32, 'round'), (.44, 'small'), (.50, 'shut'), (.72, 'mid'), (.84, 'round'), (.92, 'small'), (1.10, 'mid'), (1.20, 'small'), (1.27, 'round'), (1.42, 'small'), (1.54, 'press'), (1.62, 'mid'), (1.74, 'small'), (1.84, 'shut'))
+SAY = ((.25, 'small'), (.32, 'round'), (.44, 'small'), (.50, 'shut'), (.72, 'mid'), (.84, 'round'), (.92, 'small'), (1.10, 'mid'), (1.20, 'small'), (1.27, 'round'), (1.42, 'small'), (1.54, 'press'), (1.62, 'mid'), (1.74, 'small'), (1.94, 'shut'))
 def shot_say(t, T):   # "Good. Now there are two of us.", said up to something far taller than him, then a smile nobody means
     fl = 1 + .02 * np.sin(t * 9) + .012 * np.sin(t * 23); em = .92 + .08 * np.sin(t * 3.3); m = ([k for a, k in SAY if a <= t] or ['shut'])[-1]; end = t - SAY[-1][0]
     n = int(np.clip(1 + (end - .06) // .09, 1, 3)); mouth = (q_smile, n) if end > .06 else (q_mouth, m)

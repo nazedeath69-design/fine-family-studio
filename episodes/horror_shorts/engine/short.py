@@ -7,6 +7,8 @@ SR = 48000
 
 def timeline(D, GAP):   # -> lines, voice files with word times, start and end of every line
     L = json.load(open(f'{D}/lines.json')); VO = json.load(open(f'{D}/voice/words.json')); assert len(L) == len(VO) == len(GAP), (len(L), len(VO), len(GAP)); T0 = []; t = 0
+    for l, v in zip(L, VO):   # voices() plays the Counter slower and deeper
+        if l.get('fx') == 'counter': v['dur'] /= .84; v['words'] = [[w, x / .84, y / .84] for w, x, y in v['words']]
     for g, v in zip(GAP, VO): t += g; T0.append(t); t += v['dur']
     return L, VO, T0, [a + v['dur'] for a, v in zip(T0, VO)]
 def cuts(cut, end):   # [(name, start second)] -> [(name, first frame, end frame)]
@@ -21,6 +23,8 @@ def captions(L, VO, T0, T1):   # (start, end, line, [(word, start)]) in chunks o
             if c and (len(c) == 3 or len(' '.join(x[0] for x in c)) + len(w[0]) > 14 or c[-1][0][-1] in '.,?'): out.append(c); c = []
             c.append(w)
         out.append(c)
+        for p, q in zip(out, out[1:]):
+            if len(q) == 1 and len(p) == 3 and p[-1][0][-1] not in '.,?': q.insert(0, p.pop())   # no word left alone
         for a, b in zip(out, out[1:] + [None]): CAP.append((a[0][1] - .03, b[0][1] - .03 if b else T1[i] + .15, l, a))
     return CAP
 def caption(img, now, CAP, y=300):
@@ -34,11 +38,15 @@ def caption(img, now, CAP, y=300):
                 d.text((x, y), w, fill=col, font=f, stroke_width=2, stroke_fill=(5, 8, 14)); x += round(n) + sp
             return np.array(im)
     return img
+MARK = '@THEFINEFAMILYREAL'   # the channel's handle
+def mark(img, y, a=.62):   # watermark: see-through with a dark edge, centred just under the captions, so cropping it out also cuts the captions
+    im = Image.fromarray(img); d = ImageDraw.Draw(im); d.fontmode = '1'; d.text((round((W - d.textlength(MARK, fnt(8))) / 2), y), MARK, fill=(250, 246, 232), font=fnt(8), stroke_width=1, stroke_fill=(5, 8, 14)); return (img * (1 - a) + np.array(im) * a).astype(np.uint8)
 def arrow(img, x, y, c=(92, 214, 200)):
     for i in range(4): img[y + i:y + 7 - i, x + i] = c
     return img
-def hud(img, top, line, t, hot=False):   # clock and counter, typed on; hot = the counter just changed
-    img = label(arrow(img, 14, 17), 21, 14, top, n=t * 14); return label(img, 14, 25, line, (255, 168, 84) if hot else (150, 176, 180), n=(t - .3) * 16)
+def hud(img, top, line, t, hot=False):   # clock and counter, typed on, on a darker patch; hot = the counter just changed
+    img = img.copy(); img[12:36, 10:78] = (img[12:36, 10:78] * .45).astype(np.uint8)
+    img = label(arrow(img, 14, 17), 21, 14, top, n=t * 14); return label(img, 14, 25, line, (255, 168, 84) if hot else (206, 222, 220), n=(t - .3) * 16)
 def tag(img, x, y, tx, ty, text, t):   # typed label with a thin leader line to a ringed dot
     if t < 0: return img
     c = (222, 236, 234); p = min(1, t / .25); im = Image.fromarray(img); d = ImageDraw.Draw(im); q = (tx + (x - tx) * p, ty + (y - ty) * p)
