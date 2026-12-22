@@ -1,0 +1,343 @@
+{
+ "length": 30.05,
+ "lufs": -14,
+ "bus_ratio": 1.5,
+ "cues": [
+  {
+   "t": 0,
+   "layer": "MUS",
+   "snd": "./music/inside_theme_mix.wav",
+   "g": -22,
+   "d": 30.05,
+   "desc": "theme"
+  },
+  {
+   "t": 0.05,
+   "layer": "SFX",
+   "snd": "./sfx/candy_hit.wav",
+   "g": -2,
+   "desc": "candy whoosh and crunch"
+  },
+  {
+   "t": 1.4,
+   "layer": "SFX",
+   "snd": "./sfx/zoom_whoosh.wav",
+   "g": -16,
+   "desc": "zoom into the tooth"
+  },
+  {
+   "t": 2.4,
+   "layer": "SFX",
+   "snd": "./sfx/thump_zap.wav",
+   "g": -7,
+   "desc": "teaser thump and small zap"
+  },
+  {
+   "t": 3.85,
+   "layer": "SFX",
+   "snd": "./sfx/sugar_tinkle.wav",
+   "g": -17,
+   "desc": "sugar crystals land",
+   "rate": 1
+  },
+  {
+   "t": 3.9,
+   "layer": "SFX",
+   "snd": "./sfx/label_pop.wav",
+   "g": -20,
+   "desc": "label pop"
+  },
+  {
+   "t": 4.4,
+   "layer": "SFX",
+   "snd": "./sfx/sugar_tinkle.wav",
+   "g": -17,
+   "desc": "sugar crystals land",
+   "rate": 0.92
+  },
+  {
+   "t": 5.05,
+   "layer": "SFX",
+   "snd": "./sfx/sugar_tinkle.wav",
+   "g": -17,
+   "desc": "sugar crystals land",
+   "rate": 1.06
+  },
+  {
+   "t": 6.5,
+   "layer": "SFX",
+   "snd": "./sfx/bubbling.wav",
+   "g": -17,
+   "desc": "bacteria bubbling",
+   "fi": 0.2,
+   "fo": 0.5
+  },
+  {
+   "t": 7.0,
+   "layer": "SFX",
+   "snd": "./sfx/label_pop.wav",
+   "g": -20,
+   "desc": "label pop"
+  },
+  {
+   "t": 7.48,
+   "layer": "SFX",
+   "snd": "./sfx/acid_fizz.wav",
+   "g": -15,
+   "desc": "acid drip and fizz",
+   "rate": 1
+  },
+  {
+   "t": 8.27,
+   "layer": "SFX",
+   "snd": "./sfx/acid_fizz.wav",
+   "g": -15,
+   "desc": "acid drip and fizz",
+   "rate": 0.92
+  },
+  {
+   "t": 8.3,
+   "layer": "SFX",
+   "snd": "./sfx/label_pop.wav",
+   "g": -20,
+   "desc": "label pop"
+  },
+  {
+   "t": 9.09,
+   "layer": "SFX",
+   "snd": "./sfx/acid_fizz.wav",
+   "g": -15,
+   "desc": "acid drip and fizz",
+   "rate": 1.04
+  },
+  {
+   "t": 9.88,
+   "layer": "SFX",
+   "snd": "./sfx/acid_fizz.wav",
+   "g": -15,
+   "desc": "acid drip and fizz",
+   "rate": 0.88
+  },
+  {
+   "t": 10.2,
+   "layer": "SFX",
+   "snd": "./sfx/crumble.wav",
+   "g": -15,
+   "desc": "soft crumble",
+   "rate": 1
+  },
+  {
+   "t": 10.2,
+   "layer": "SFX",
+   "snd": "./sfx/label_pop.wav",
+   "g": -20,
+   "desc": "label pop"
+  },
+  {
+   "t": 11.42,
+   "layer": "SFX",
+   "snd": "./sfx/acid_fizz.wav",
+   "g": -15,
+   "desc": "acid drip and fizz",
+   "rate": 1
+  },
+  {
+   "t": 11.7,
+   "layer": "SFX",
+   "snd": "./sfx/crumble.wav",
+   "g": -15,
+   "desc": "soft crumble",
+   "rate": 0.9
+  },
+  {
+   "t": 12.73,
+   "layer": "SFX",
+   "snd": "./sfx/acid_fizz.wav",
+   "g": -15,
+   "desc": "acid drip and fizz",
+   "rate": 0.92
+  },
+  {
+   "t": 13.2,
+   "layer": "SFX",
+   "snd": "./sfx/label_pop.wav",
+   "g": -20,
+   "desc": "label pop"
+  },
+  {
+   "t": 13.4,
+   "layer": "SFX",
+   "snd": "./sfx/crumble.wav",
+   "g": -15,
+   "desc": "soft crumble",
+   "rate": 0.95
+  },
+  {
+   "t": 14.7,
+   "layer": "SFX",
+   "snd": "./sfx/crumble.wav",
+   "g": -15,
+   "desc": "soft crumble",
+   "rate": 0.85
+  },
+  {
+   "t": 15.6,
+   "layer": "SFX",
+   "snd": "./sfx/nerve_pulse.wav",
+   "g": -14.0,
+   "desc": "nerve pulse"
+  },
+  {
+   "t": 16.15,
+   "layer": "SFX",
+   "snd": "./sfx/nerve_pulse.wav",
+   "g": -13.7,
+   "desc": "nerve pulse"
+  },
+  {
+   "t": 16.2,
+   "layer": "SFX",
+   "snd": "./sfx/label_pop.wav",
+   "g": -20,
+   "desc": "label pop"
+  },
+  {
+   "t": 16.6,
+   "layer": "SFX",
+   "snd": "./sfx/nerve_pulse.wav",
+   "g": -13.4,
+   "desc": "nerve pulse"
+  },
+  {
+   "t": 16.97,
+   "layer": "SFX",
+   "snd": "./sfx/nerve_pulse.wav",
+   "g": -13.1,
+   "desc": "nerve pulse"
+  },
+  {
+   "t": 17.27,
+   "layer": "SFX",
+   "snd": "./sfx/nerve_pulse.wav",
+   "g": -12.8,
+   "desc": "nerve pulse"
+  },
+  {
+   "t": 17.52,
+   "layer": "SFX",
+   "snd": "./sfx/nerve_pulse.wav",
+   "g": -12.5,
+   "desc": "nerve pulse"
+  },
+  {
+   "t": 17.73,
+   "layer": "SFX",
+   "snd": "./sfx/nerve_pulse.wav",
+   "g": -12.2,
+   "desc": "nerve pulse"
+  },
+  {
+   "t": 18.5,
+   "layer": "SFX",
+   "snd": "./sfx/drill_soft.wav",
+   "g": -25,
+   "desc": "muffled drill with water"
+  },
+  {
+   "t": 18.8,
+   "layer": "SFX",
+   "snd": "./sfx/label_pop.wav",
+   "g": -20,
+   "desc": "label pop"
+  },
+  {
+   "t": 21.3,
+   "layer": "SFX",
+   "snd": "./sfx/fill_squish.wav",
+   "g": -13,
+   "desc": "filling layer 1"
+  },
+  {
+   "t": 21.4,
+   "layer": "SFX",
+   "snd": "./sfx/label_pop.wav",
+   "g": -20,
+   "desc": "label pop"
+  },
+  {
+   "t": 22.0,
+   "layer": "SFX",
+   "snd": "./sfx/cure_beep.wav",
+   "g": -19,
+   "desc": "curing light",
+   "rate": 1
+  },
+  {
+   "t": 22.4,
+   "layer": "SFX",
+   "snd": "./sfx/fill_squish.wav",
+   "g": -13,
+   "desc": "filling layer 2"
+  },
+  {
+   "t": 22.6,
+   "layer": "SFX",
+   "snd": "./sfx/label_pop.wav",
+   "g": -20,
+   "desc": "label pop"
+  },
+  {
+   "t": 22.8,
+   "layer": "SFX",
+   "snd": "./sfx/cure_beep.wav",
+   "g": -19,
+   "desc": "curing light",
+   "rate": 1.122
+  },
+  {
+   "t": 23.2,
+   "layer": "SFX",
+   "snd": "./sfx/fill_squish.wav",
+   "g": -13,
+   "desc": "filling layer 3"
+  },
+  {
+   "t": 23.6,
+   "layer": "SFX",
+   "snd": "./sfx/cure_beep.wav",
+   "g": -19,
+   "desc": "curing light",
+   "rate": 1.26
+  },
+  {
+   "t": 24.62,
+   "layer": "SFX",
+   "snd": "./sfx/polish.wav",
+   "g": -18,
+   "desc": "polishing brush"
+  },
+  {
+   "t": 25.4,
+   "layer": "SFX",
+   "snd": "./sfx/sparkle.wav",
+   "g": -14,
+   "desc": "sparkle chime"
+  },
+  {
+   "t": 25.8,
+   "layer": "SFX",
+   "snd": "./sfx/boing.wav",
+   "g": -11,
+   "desc": "little bump"
+  },
+  {
+   "t": 29.0,
+   "layer": "SFX",
+   "snd": "./sfx/candy_return.wav",
+   "g": -17,
+   "desc": "candy comes back",
+   "d": 1.0,
+   "fo": 0.12
+  }
+ ]
+}

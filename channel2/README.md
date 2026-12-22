@@ -10,3 +10,9 @@ big captions. Built on the same studio tools behind the scenes, with its own cas
 
 Credits: fonts Luckiest Guy and Baloo 2 (SIL Open Font License 1.1, via Fontsource). Sound effects are the studio's
 licensed set (`skills/fine-family-studio/assets/sfx/CREDITS.md`, `assets/music/CREDITS.md` for amb_kitchen). Music is original.
+
+## Inside (pixel-art cutaway loops, `inside/`)
+30 s, no narration: time stamps, pointer labels, seamless loop. `core.js` holds the clock and pixel helpers, `cap.js` captures frames (`PAGE=` picks the page).
+- **Inside a cavity**: `inside/render.sh` (`outside.js` face shots, `tooth.js` cross-section, `actors.js` bacteria and tools, `music.py`, `cues.py`).
+- **The Forgotten Sandwich**: `inside/sandwich/render.sh`, first episode with **Nib**, the angry toast crumb in a hard hat. `sound.py` writes the phonk loop; `warp()` puts every day jump on a beat.
+- Font: Silkscreen (OFL, licence in `inside/fonts/`). All art, music and effects are our own.

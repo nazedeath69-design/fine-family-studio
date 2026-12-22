@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Inside: the forgotten sandwich</title>
+<style>@font-face{font-family:Silk;src:url(../fonts/silkscreen.woff2)}html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="../core.js"></script><script src="sandwich.js"></script>
+<script>
+const C = document.getElementById('c'), X = C.getContext('2d'), wc = document.createElement('canvas'); wc.width = W; wc.height = H; const WORLD = wc.getContext('2d', { willReadFrequently: true });
+const LABELS = [   // [from, to, text, world target, text x, text y]
+  [.25, 1.4, 'NIB', () => [140, 176], 720, 330], [3.5, 5.8, 'MOLD SPORE', t => HERO(t), 110, 330], [7, 8.8, 'HYPHAE', () => [93, 210], 640, 330], [10, 12.2, 'MYCELIUM', () => [92, 189], 640, 330],
+  [13.6, 16.2, 'SPORE HEADS', t => { const w = BIG('green'); return head(w, t); }, 110, 330], [17.6, 20.1, 'BACTERIA', t => [92, layers(92, dayAt(t))[3] + 8], 640, 330], [21.6, 24.1, 'BLACK MOLD', t => head(BIG('black'), t), 110, 330], [25.6, 27.4, 'DRIED OUT', () => [206, 250], 620, 330]];
+const BIG = k => TOWER.filter(w => w.kind === k && w.x > 55 && w.x < 215).sort((a, b) => b.r - a.r)[0], head = (w, t) => { const k = smooth(towerK(w, dayAt(t))); return [w.x + w.lean * k, groundAt(w.x, dayAt(t)) - w.h * k - w.r * .6]; };
+function txt(s, x, y, size) { X.font = `${size}px Silk`; X.textBaseline = 'top'; X.fillStyle = '#04100f'; for (const [a, b] of [[-6, 0], [6, 0], [0, -6], [0, 6], [6, 6], [-6, -6], [6, -6], [-6, 6]]) X.fillText(s, x + a, y + b); X.fillStyle = '#fff'; X.fillText(s, x, y); }
+function render(real) {
+  const t = warp(real), hit = thump(real); X.setTransform(1, 0, 0, 1, 0, 0); X.imageSmoothingEnabled = false; const cam = scamAt(t), s = 4 * cam.z * (1 + .035 * hit); cam.y += hit * 1.5;   /* the picture punches on every kick */ drawWorld(WORLD, t);
+  X.fillStyle = '#04100f'; X.fillRect(0, 0, 1080, 1920); X.drawImage(wc, 540 - (cam.x + OX) * s, 960 - (cam.y + OY) * s, W * s, H * s);
+  const rw = t >= S.rewind && t < S.d1; if (rw) for (let i = 0; i < 9; i++) { const y = Math.floor(hash(i, Math.floor(t * 30)) * 1800), h = 24 + hash(i, 3) * 60; X.drawImage(C, 0, y, 1080, h, (hash(i, Math.floor(t * 30) + 7) - .5) * 160, y, 1080, h); }   // tape-rewind tearing
+  for (const [a, b, l, tgt, x, y] of LABELS) if (t >= a && t < b) {
+    const k = clamp((t - a) / .18), [wx, wy] = tgt(t), tx = 540 + (wx - cam.x) * s, ty = 960 + (wy - cam.y) * s; X.font = '60px Silk'; const w = X.measureText(l).width, x0 = Math.min(x, 1010 - w), sx = x0 + w / 2, sy = y + 78;
+    for (const [c, lw] of [['#04100f', 14], ['#fff', 5]]) { X.strokeStyle = c; X.lineWidth = lw; X.beginPath(); X.moveTo(sx, sy); X.lineTo(lerp(sx, tx, k), lerp(sy, ty, k)); X.stroke(); }
+    if (k === 1) { X.lineWidth = 6; X.strokeStyle = '#fff'; X.fillStyle = '#04100f'; X.beginPath(); X.arc(tx, ty, 13, 0, TAU); X.fill(); X.stroke(); } txt(l.slice(0, Math.ceil(k * l.length)), x0, y, 60); }
+  X.fillStyle = '#7ff0d8'; for (let n = 0; n < 2; n++) for (let i = 0; i < 5; i++) X.fillRect(64 + n * 26 + (rw ? 4 - i : i) * 5, 208 + i * 6, 5, 60 - i * 12);
+  txt('DAY ' + Math.round(dayAt(t)), 132, 196, 72);
+}
+window.render = render;
+</script></body></html>

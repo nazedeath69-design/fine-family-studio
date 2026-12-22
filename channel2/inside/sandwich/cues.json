@@ -1,0 +1,282 @@
+{
+ "length": 30.05,
+ "lufs": -14,
+ "bus_ratio": 1.5,
+ "cues": [
+  {
+   "t": 0,
+   "layer": "MUS",
+   "snd": "./music/theme.wav",
+   "g": -14,
+   "d": 30.05,
+   "desc": "phonk loop"
+  },
+  {
+   "t": 0.25,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -20,
+   "desc": "label pop"
+  },
+  {
+   "t": 1.5,
+   "layer": "SFX",
+   "snd": "./sfx/rewind.wav",
+   "g": -17,
+   "desc": "days rewind"
+  },
+  {
+   "t": 2.452,
+   "layer": "SFX",
+   "snd": "./sfx/nib_steps.wav",
+   "g": -22,
+   "desc": "Nib strolls in",
+   "d": 1.75,
+   "fo": 0.2
+  },
+  {
+   "t": 3.546,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -20,
+   "desc": "label pop"
+  },
+  {
+   "t": 4.796,
+   "layer": "SFX",
+   "snd": "./../sfx/boing.wav",
+   "g": -14,
+   "desc": "the spore touches down"
+  },
+  {
+   "t": 4.848,
+   "layer": "SFX",
+   "snd": "./sfx/steam.wav",
+   "g": -17,
+   "desc": "Nib blows his top"
+  },
+  {
+   "t": 5.89,
+   "layer": "SFX",
+   "snd": "./sfx/day_whoosh.wav",
+   "g": -21,
+   "desc": "days fly by"
+  },
+  {
+   "t": 6.338,
+   "layer": "SFX",
+   "snd": "./sfx/sprout.wav",
+   "g": -20,
+   "desc": "Nib hops as threads sprout"
+  },
+  {
+   "t": 7.088,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -20,
+   "desc": "label pop"
+  },
+  {
+   "t": 7.65,
+   "layer": "SFX",
+   "snd": "./sfx/sprout.wav",
+   "g": -24,
+   "desc": "threads spread",
+   "rate": 0.85
+  },
+  {
+   "t": 8.728,
+   "layer": "SFX",
+   "snd": "./sfx/day_whoosh.wav",
+   "g": -21,
+   "desc": "days fly by"
+  },
+  {
+   "t": 9.23,
+   "layer": "SFX",
+   "snd": "./sfx/nib_steps.wav",
+   "g": -23,
+   "desc": "Nib wades through fuzz",
+   "d": 2.3,
+   "fo": 0.2
+  },
+  {
+   "t": 10.034,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -20,
+   "desc": "label pop"
+  },
+  {
+   "t": 11.534,
+   "layer": "SFX",
+   "snd": "./sfx/steam.wav",
+   "g": -17,
+   "desc": "Nib blows his top"
+  },
+  {
+   "t": 12.445,
+   "layer": "SFX",
+   "snd": "./sfx/day_whoosh.wav",
+   "g": -21,
+   "desc": "days fly by"
+  },
+  {
+   "t": 12.9,
+   "layer": "SFX",
+   "snd": "./sfx/sprout.wav",
+   "g": -20,
+   "desc": "a spore tower shoots up",
+   "rate": 1.2
+  },
+  {
+   "t": 13.181,
+   "layer": "SFX",
+   "snd": "./sfx/sprout.wav",
+   "g": -21,
+   "desc": "a spore tower shoots up",
+   "rate": 1
+  },
+  {
+   "t": 13.181,
+   "layer": "SFX",
+   "snd": "./sfx/steam.wav",
+   "g": -17,
+   "desc": "Nib blows his top"
+  },
+  {
+   "t": 13.509,
+   "layer": "SFX",
+   "snd": "./sfx/sprout.wav",
+   "g": -22,
+   "desc": "a spore tower shoots up",
+   "rate": 1.35
+  },
+  {
+   "t": 13.744,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -20,
+   "desc": "label pop"
+  },
+  {
+   "t": 16.228,
+   "layer": "SFX",
+   "snd": "./sfx/day_whoosh.wav",
+   "g": -21,
+   "desc": "days fly by"
+  },
+  {
+   "t": 16.779,
+   "layer": "SFX",
+   "snd": "./../sfx/bubbling.wav",
+   "g": -18,
+   "desc": "rotten juice bubbles",
+   "d": 2.9,
+   "fi": 0.2,
+   "fo": 0.5
+  },
+  {
+   "t": 17.201,
+   "layer": "SFX",
+   "snd": "./../sfx/fill_squish.wav",
+   "g": -16,
+   "desc": "squelch"
+  },
+  {
+   "t": 17.623,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -20,
+   "desc": "label pop"
+  },
+  {
+   "t": 19.31,
+   "layer": "SFX",
+   "snd": "./../sfx/fill_squish.wav",
+   "g": -18,
+   "desc": "squelch",
+   "rate": 0.9
+  },
+  {
+   "t": 20.418,
+   "layer": "SFX",
+   "snd": "./sfx/day_whoosh.wav",
+   "g": -21,
+   "desc": "days fly by"
+  },
+  {
+   "t": 21.15,
+   "layer": "SFX",
+   "snd": "./sfx/sprout.wav",
+   "g": -20,
+   "desc": "a spore tower shoots up",
+   "rate": 0.7
+  },
+  {
+   "t": 21.15,
+   "layer": "SFX",
+   "snd": "./sfx/steam.wav",
+   "g": -17,
+   "desc": "Nib blows his top"
+  },
+  {
+   "t": 21.525,
+   "layer": "SFX",
+   "snd": "./sfx/sprout.wav",
+   "g": -21,
+   "desc": "a spore tower shoots up",
+   "rate": 0.8
+  },
+  {
+   "t": 21.712,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -20,
+   "desc": "label pop"
+  },
+  {
+   "t": 24.197,
+   "layer": "SFX",
+   "snd": "./sfx/day_whoosh.wav",
+   "g": -21,
+   "desc": "days fly by"
+  },
+  {
+   "t": 25.181,
+   "layer": "SFX",
+   "snd": "./../sfx/crumble.wav",
+   "g": -17,
+   "desc": "bread dries out"
+  },
+  {
+   "t": 25.61,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -20,
+   "desc": "label pop"
+  },
+  {
+   "t": 26.681,
+   "layer": "SFX",
+   "snd": "./sfx/sprout.wav",
+   "g": -21,
+   "desc": "flag goes up",
+   "rate": 1.5
+  },
+  {
+   "t": 27.431,
+   "layer": "SFX",
+   "snd": "./sfx/day_whoosh.wav",
+   "g": -21,
+   "desc": "days fly by"
+  },
+  {
+   "t": 28.181,
+   "layer": "SFX",
+   "snd": "./../sfx/sparkle.wav",
+   "g": -17,
+   "desc": "home, sweet home"
+  }
+ ]
+}
