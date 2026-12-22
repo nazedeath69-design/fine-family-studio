@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Inside the washing machine</title>
+<style>@font-face{font-family:Silk;src:url(../fonts/silkscreen.woff2)}html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="2160" height="3840"></canvas><script src="../core.js"></script><script src="beats.js"></script><script src="../nib.js"></script><script src="washer.js"></script>
+<script>
+const C = document.getElementById('c'), X = C.getContext('2d'), wc = document.createElement('canvas'); wc.width = 312; wc.height = 560; const WORLD = wc.getContext('2d');
+const MODES = [[0, 'LOADED'], [W.fill, 'FILLING'], [W.wash, 'WASH'], [W.drain, 'DRAIN'], [W.rinse, 'RINSE'], [W.spin, 'SPIN'], [W.boom, 'ERROR'], [W.win + .2, 'DONE'], [W.land, 'LOADED']];
+const inJeans = (dx, dy) => t => { const J = jeansAt(t); return [J.x + dx, J.y + dy]; };
+const LABELS = [[.35, 2.1, 'JEANS POCKET', inJeans(-28, -8), 110], [W.fill + .5, W.fill + 1.9, 'WATER', () => [CX + 46, 180], 640], [W.wash + .7, W.wash + 2.3, 'LOST SOCK', t => drift(t, 0, 78), 110], [W.tissue + .4, W.tissue + 2.2, 'FORGOTTEN TISSUE', t => drift(t, 1, 84), 250], [W.tissue + 2.8, W.tissue + 4.6, 'NOW IT\'S EVERYWHERE', inJeans(50, -34), 130], [W.rinse + .6, W.rinse + 2.2, 'YOUR COIN', t => drift(t, 2, 92), 110]];
+function txt(s, x, y, size, col = '#fff') { X.font = `${size}px Silk`; X.textBaseline = 'top'; X.fillStyle = '#04100f'; for (const [a, b] of [[-6, 0], [6, 0], [0, -6], [0, 6], [6, 6], [-6, -6], [6, -6], [-6, 6]]) X.fillText(s, x + a, y + b); X.fillStyle = col; X.fillText(s, x, y); }
+function render(t) {
+  X.setTransform(2, 0, 0, 2, 0, 0); X.imageSmoothingEnabled = false; const hit = thump(t), cam = wcamAt(t), s = 4 * cam.z * (1 + .03 * hit), f = Math.floor(t * 30), q = speed(t) + (t >= W.boom && t < W.win ? .6 : 0); cam.x += (hash(f, 11) - .5) * 5 * q; cam.y += hit * 3 + (hash(f, 12) - .5) * 5 * q;
+  drawWasher(WORLD, t); X.fillStyle = '#04070f'; X.fillRect(0, 0, 1080, 1920); const hw = 540 / s, hh = 960 / s, cx = clamp(cam.x, hw, 312 - hw), cy = clamp(cam.y, hh - 40, 520 - hh); X.drawImage(wc, 540 - cx * s, 960 - (cy + 40) * s, 312 * s, 560 * s); vignette(X);
+  if (t >= W.boom && t < W.boom + .12) { X.fillStyle = `rgba(255,248,214,${(.85 * (1 - (t - W.boom) / .12)).toFixed(2)})`; X.fillRect(0, 0, 1080, 1920); }
+  for (const [a, b, l, tgt, x] of LABELS) if (t >= a && t < b) {
+    const y = 400, k = clamp((t - a) / .18), [wx, wy] = tgt(t), tx = 540 + (wx - cx) * s, ty = 960 + (wy - cy) * s; X.font = '60px Silk'; const w = X.measureText(l).width, xx = Math.min(x, 1010 - w), sx = xx + w / 2, sy = y + 78;
+    for (const [c, lw] of [['#04100f', 14], ['#fff', 5]]) { X.strokeStyle = c; X.lineWidth = lw; X.beginPath(); X.moveTo(sx, sy); X.lineTo(lerp(sx, tx, k), lerp(sy, ty, k)); X.stroke(); }
+    if (k === 1) { X.lineWidth = 6; X.strokeStyle = '#fff'; X.fillStyle = '#04100f'; X.beginPath(); X.arc(tx, ty, 13, 0, TAU); X.fill(); X.stroke(); } txt(l.slice(0, Math.ceil(k * l.length)), xx, y, 60); }
+  const m = MODES.findLast(m => t >= m[0])[1], left = Math.max(0, Math.ceil(W.win - t)), jx = q > .3 ? Math.round((hash(f, 5) - .5) * 14) : 0;   // the machine's own display
+  X.fillStyle = '#04100f'; X.fillRect(182 + jx, 206, 716, 128); X.fillStyle = '#2b3540'; X.fillRect(190 + jx, 214, 700, 112); X.fillStyle = m === 'ERROR' ? '#3a0a0c' : '#07180f'; X.fillRect(198 + jx, 222, 684, 96); X.font = '64px Silk'; X.textBaseline = 'top'; X.fillStyle = m === 'ERROR' ? (f % 6 < 3 ? '#ff5a4a' : '#8e1f1a') : '#7dffb0'; X.fillText(m, 226 + jx, 232);
+  const r = m === 'SPIN' ? String(Math.round(speed(t) * 14) * 100) : m === 'DONE' || m === 'ERROR' ? '0:00' : m === 'LOADED' ? '0:27' : '0:' + String(left).padStart(2, '0'); X.fillText(r, 854 + jx - X.measureText(r).width, 232);
+}
+window.render = render;
+</script></body></html>

@@ -1,0 +1,1078 @@
+{
+ "length": 32.05,
+ "lufs": -14,
+ "bus_ratio": 1.5,
+ "cues": [
+  {
+   "t": 0,
+   "layer": "MUS",
+   "snd": "./music/theme.wav",
+   "g": -14,
+   "d": 32.05,
+   "desc": "phonk loop"
+  },
+  {
+   "t": 0.555,
+   "layer": "SFX",
+   "snd": "./sfx/clack_1.wav",
+   "g": -18.5,
+   "desc": "key slams"
+  },
+  {
+   "t": 1.258,
+   "layer": "SFX",
+   "snd": "./sfx/clack_4.wav",
+   "g": -17,
+   "desc": "key slams"
+  },
+  {
+   "t": 1.727,
+   "layer": "SFX",
+   "snd": "./sfx/clack_2.wav",
+   "g": -18,
+   "desc": "key slams"
+  },
+  {
+   "t": 2.43,
+   "layer": "SFX",
+   "snd": "./sfx/clack_5.wav",
+   "g": -16.5,
+   "desc": "key slams"
+  },
+  {
+   "t": 2.899,
+   "layer": "SFX",
+   "snd": "./sfx/clack_3.wav",
+   "g": -15,
+   "desc": "key slams"
+  },
+  {
+   "t": 2.9,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -20,
+   "desc": "label pop"
+  },
+  {
+   "t": 3.133,
+   "layer": "SFX",
+   "snd": "./sfx/clack_1.wav",
+   "g": -16,
+   "desc": "key slams"
+  },
+  {
+   "t": 3.602,
+   "layer": "SFX",
+   "snd": "./sfx/clack_4.wav",
+   "g": -16.5,
+   "desc": "key slams"
+  },
+  {
+   "t": 3.836,
+   "layer": "SFX",
+   "snd": "./sfx/clack_2.wav",
+   "g": -15,
+   "desc": "key slams"
+  },
+  {
+   "t": 4.305,
+   "layer": "SFX",
+   "snd": "./sfx/clack_5.wav",
+   "g": -16,
+   "desc": "key slams"
+  },
+  {
+   "t": 4.5,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -20,
+   "desc": "label pop"
+  },
+  {
+   "t": 4.657,
+   "layer": "SFX",
+   "snd": "./sfx/clack_3.wav",
+   "g": -16.5,
+   "desc": "key slams"
+  },
+  {
+   "t": 5.125,
+   "layer": "SFX",
+   "snd": "./sfx/clack_1.wav",
+   "g": -15,
+   "desc": "key slams"
+  },
+  {
+   "t": 5.477,
+   "layer": "SFX",
+   "snd": "./sfx/clack_4.wav",
+   "g": -16,
+   "desc": "key slams"
+  },
+  {
+   "t": 5.711,
+   "layer": "SFX",
+   "snd": "./sfx/clack_2.wav",
+   "g": -16.5,
+   "desc": "key slams"
+  },
+  {
+   "t": 6.18,
+   "layer": "SFX",
+   "snd": "./sfx/clack_5.wav",
+   "g": -15,
+   "desc": "key slams"
+  },
+  {
+   "t": 6.2,
+   "layer": "SFX",
+   "snd": "./sfx/step_1.wav",
+   "g": -16.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.45
+  },
+  {
+   "t": 6.317,
+   "layer": "SFX",
+   "snd": "./sfx/step_2.wav",
+   "g": -18.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.55
+  },
+  {
+   "t": 6.414,
+   "layer": "SFX",
+   "snd": "./sfx/clack_3.wav",
+   "g": -16,
+   "desc": "key slams"
+  },
+  {
+   "t": 6.434,
+   "layer": "SFX",
+   "snd": "./sfx/step_3.wav",
+   "g": -16.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.65
+  },
+  {
+   "t": 6.55,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -20,
+   "desc": "label pop"
+  },
+  {
+   "t": 6.552,
+   "layer": "SFX",
+   "snd": "./sfx/step_4.wav",
+   "g": -18.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.45
+  },
+  {
+   "t": 6.649,
+   "layer": "SFX",
+   "snd": "./sfx/clack_1.wav",
+   "g": -16.5,
+   "desc": "key slams"
+  },
+  {
+   "t": 6.669,
+   "layer": "SFX",
+   "snd": "./sfx/step_1.wav",
+   "g": -16.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.55
+  },
+  {
+   "t": 6.786,
+   "layer": "SFX",
+   "snd": "./sfx/step_2.wav",
+   "g": -18.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.65
+  },
+  {
+   "t": 6.903,
+   "layer": "SFX",
+   "snd": "./sfx/step_3.wav",
+   "g": -16.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.45
+  },
+  {
+   "t": 7.02,
+   "layer": "SFX",
+   "snd": "./sfx/step_4.wav",
+   "g": -18.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.55
+  },
+  {
+   "t": 7.118,
+   "layer": "SFX",
+   "snd": "./sfx/clack_4.wav",
+   "g": -15,
+   "desc": "key slams"
+  },
+  {
+   "t": 7.138,
+   "layer": "SFX",
+   "snd": "./sfx/step_1.wav",
+   "g": -16.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.65
+  },
+  {
+   "t": 7.255,
+   "layer": "SFX",
+   "snd": "./sfx/step_2.wav",
+   "g": -18.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.45
+  },
+  {
+   "t": 7.352,
+   "layer": "SFX",
+   "snd": "./sfx/clack_2.wav",
+   "g": -16,
+   "desc": "key slams"
+  },
+  {
+   "t": 7.372,
+   "layer": "SFX",
+   "snd": "./sfx/step_3.wav",
+   "g": -16.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.55
+  },
+  {
+   "t": 7.489,
+   "layer": "SFX",
+   "snd": "./sfx/step_4.wav",
+   "g": -18.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.65
+  },
+  {
+   "t": 7.586,
+   "layer": "SFX",
+   "snd": "./sfx/clack_5.wav",
+   "g": -16.5,
+   "desc": "key slams"
+  },
+  {
+   "t": 7.606,
+   "layer": "SFX",
+   "snd": "./sfx/step_1.wav",
+   "g": -16.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.45
+  },
+  {
+   "t": 7.723,
+   "layer": "SFX",
+   "snd": "./sfx/step_2.wav",
+   "g": -18.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.55
+  },
+  {
+   "t": 7.841,
+   "layer": "SFX",
+   "snd": "./sfx/step_3.wav",
+   "g": -16.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.65
+  },
+  {
+   "t": 7.958,
+   "layer": "SFX",
+   "snd": "./sfx/step_4.wav",
+   "g": -18.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.45
+  },
+  {
+   "t": 8.055,
+   "layer": "SFX",
+   "snd": "./sfx/clack_3.wav",
+   "g": -15,
+   "desc": "key slams"
+  },
+  {
+   "t": 8.075,
+   "layer": "SFX",
+   "snd": "./sfx/step_1.wav",
+   "g": -16.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.55
+  },
+  {
+   "t": 8.192,
+   "layer": "SFX",
+   "snd": "./sfx/step_2.wav",
+   "g": -18.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.65
+  },
+  {
+   "t": 8.289,
+   "layer": "SFX",
+   "snd": "./sfx/clack_1.wav",
+   "g": -16,
+   "desc": "key slams"
+  },
+  {
+   "t": 8.309,
+   "layer": "SFX",
+   "snd": "./sfx/step_3.wav",
+   "g": -16.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.45
+  },
+  {
+   "t": 8.427,
+   "layer": "SFX",
+   "snd": "./sfx/step_4.wav",
+   "g": -18.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.55
+  },
+  {
+   "t": 8.524,
+   "layer": "SFX",
+   "snd": "./sfx/clack_4.wav",
+   "g": -16.5,
+   "desc": "key slams"
+  },
+  {
+   "t": 8.544,
+   "layer": "SFX",
+   "snd": "./sfx/step_1.wav",
+   "g": -16.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.65
+  },
+  {
+   "t": 8.661,
+   "layer": "SFX",
+   "snd": "./sfx/step_2.wav",
+   "g": -18.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.45
+  },
+  {
+   "t": 8.778,
+   "layer": "SFX",
+   "snd": "./sfx/step_3.wav",
+   "g": -16.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.55
+  },
+  {
+   "t": 8.895,
+   "layer": "SFX",
+   "snd": "./sfx/step_4.wav",
+   "g": -18.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.65
+  },
+  {
+   "t": 8.992,
+   "layer": "SFX",
+   "snd": "./sfx/clack_2.wav",
+   "g": -15,
+   "desc": "key slams"
+  },
+  {
+   "t": 9.012,
+   "layer": "SFX",
+   "snd": "./sfx/step_1.wav",
+   "g": -16.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.45
+  },
+  {
+   "t": 9.13,
+   "layer": "SFX",
+   "snd": "./sfx/step_2.wav",
+   "g": -18.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.55
+  },
+  {
+   "t": 9.227,
+   "layer": "SFX",
+   "snd": "./sfx/clack_5.wav",
+   "g": -16,
+   "desc": "key slams"
+  },
+  {
+   "t": 9.247,
+   "layer": "SFX",
+   "snd": "./sfx/step_3.wav",
+   "g": -16.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.65
+  },
+  {
+   "t": 9.364,
+   "layer": "SFX",
+   "snd": "./sfx/step_4.wav",
+   "g": -18.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.45
+  },
+  {
+   "t": 9.481,
+   "layer": "SFX",
+   "snd": "./sfx/step_1.wav",
+   "g": -16.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.55
+  },
+  {
+   "t": 9.598,
+   "layer": "SFX",
+   "snd": "./sfx/step_2.wav",
+   "g": -18.5,
+   "desc": "tiny feet on the steel plate",
+   "d": 0.12,
+   "fo": 0.05,
+   "rate": 1.65
+  },
+  {
+   "t": 9.696,
+   "layer": "SFX",
+   "snd": "./sfx/clack_3.wav",
+   "g": -16.5,
+   "desc": "key slams"
+  },
+  {
+   "t": 9.93,
+   "layer": "SFX",
+   "snd": "./sfx/clack_1.wav",
+   "g": -17,
+   "desc": "key slams"
+  },
+  {
+   "t": 10.017,
+   "layer": "SFX",
+   "snd": "./sfx/crunch_1.wav",
+   "g": -13.0,
+   "desc": "old crumbs crunch",
+   "rate": 0.8
+  },
+  {
+   "t": 10.252,
+   "layer": "SFX",
+   "snd": "./sfx/crunch_2.wav",
+   "g": -14.5,
+   "desc": "old crumbs crunch",
+   "rate": 0.95
+  },
+  {
+   "t": 10.4,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -20,
+   "desc": "label pop"
+  },
+  {
+   "t": 10.486,
+   "layer": "SFX",
+   "snd": "./sfx/crunch_3.wav",
+   "g": -13.0,
+   "desc": "old crumbs crunch",
+   "rate": 0.7
+  },
+  {
+   "t": 10.633,
+   "layer": "SFX",
+   "snd": "./sfx/clack_4.wav",
+   "g": -18,
+   "desc": "key slams"
+  },
+  {
+   "t": 10.867,
+   "layer": "SFX",
+   "snd": "./sfx/clack_2.wav",
+   "g": -18.5,
+   "desc": "key slams"
+  },
+  {
+   "t": 11.072,
+   "layer": "SFX",
+   "snd": "./sfx/crunch_1.wav",
+   "g": -14.5,
+   "desc": "old crumbs crunch",
+   "rate": 0.8
+  },
+  {
+   "t": 11.306,
+   "layer": "SFX",
+   "snd": "./sfx/crunch_2.wav",
+   "g": -13.0,
+   "desc": "old crumbs crunch",
+   "rate": 0.95
+  },
+  {
+   "t": 11.453,
+   "layer": "SFX",
+   "snd": "./sfx/clack_5.wav",
+   "g": -17,
+   "desc": "key slams"
+  },
+  {
+   "t": 11.658,
+   "layer": "SFX",
+   "snd": "./sfx/crunch_3.wav",
+   "g": -14.5,
+   "desc": "old crumbs crunch",
+   "rate": 0.7
+  },
+  {
+   "t": 11.805,
+   "layer": "SFX",
+   "snd": "./sfx/clack_3.wav",
+   "g": -18,
+   "desc": "key slams"
+  },
+  {
+   "t": 12.009,
+   "layer": "SFX",
+   "snd": "./sfx/crunch_1.wav",
+   "g": -13.0,
+   "desc": "old crumbs crunch",
+   "rate": 0.8
+  },
+  {
+   "t": 12.157,
+   "layer": "SFX",
+   "snd": "./sfx/clack_1.wav",
+   "g": -18.5,
+   "desc": "key slams"
+  },
+  {
+   "t": 12.361,
+   "layer": "SFX",
+   "snd": "./sfx/crunch_2.wav",
+   "g": -14.5,
+   "desc": "old crumbs crunch",
+   "rate": 0.95
+  },
+  {
+   "t": 12.595,
+   "layer": "SFX",
+   "snd": "./sfx/crunch_3.wav",
+   "g": -13.0,
+   "desc": "old crumbs crunch",
+   "rate": 0.7
+  },
+  {
+   "t": 12.742,
+   "layer": "SFX",
+   "snd": "./sfx/clack_4.wav",
+   "g": -17,
+   "desc": "key slams"
+  },
+  {
+   "t": 12.947,
+   "layer": "SFX",
+   "snd": "./sfx/crunch_1.wav",
+   "g": -14.5,
+   "desc": "old crumbs crunch",
+   "rate": 0.8
+  },
+  {
+   "t": 13.211,
+   "layer": "SFX",
+   "snd": "./sfx/clack_2.wav",
+   "g": -18,
+   "desc": "key slams"
+  },
+  {
+   "t": 13.298,
+   "layer": "SFX",
+   "snd": "./sfx/crunch_2.wav",
+   "g": -13.0,
+   "desc": "old crumbs crunch",
+   "rate": 0.95
+  },
+  {
+   "t": 13.65,
+   "layer": "SFX",
+   "snd": "./sfx/splash.wav",
+   "g": -6,
+   "desc": "coffee crashes in"
+  },
+  {
+   "t": 13.68,
+   "layer": "SFX",
+   "snd": "./sfx/clack_5.wav",
+   "g": -16.5,
+   "desc": "key slams"
+  },
+  {
+   "t": 14.0,
+   "layer": "SFX",
+   "snd": "./sfx/gurgle.wav",
+   "g": -9,
+   "desc": "coffee fills the case",
+   "rate": 0.8,
+   "d": 3.2,
+   "fi": 0.15,
+   "fo": 0.4
+  },
+  {
+   "t": 14.149,
+   "layer": "SFX",
+   "snd": "./sfx/clack_3.wav",
+   "g": -15,
+   "desc": "key slams"
+  },
+  {
+   "t": 14.15,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -20,
+   "desc": "label pop"
+  },
+  {
+   "t": 14.617,
+   "layer": "SFX",
+   "snd": "./sfx/clack_1.wav",
+   "g": -16,
+   "desc": "key slams"
+  },
+  {
+   "t": 14.969,
+   "layer": "SFX",
+   "snd": "./sfx/clack_4.wav",
+   "g": -16.5,
+   "desc": "key slams"
+  },
+  {
+   "t": 15.525,
+   "layer": "SFX",
+   "snd": "./../sfx/bubbling.wav",
+   "g": -16,
+   "desc": "bubbles",
+   "d": 1.8,
+   "fi": 0.1,
+   "fo": 0.3
+  },
+  {
+   "t": 15.555,
+   "layer": "SFX",
+   "snd": "./sfx/clack_2.wav",
+   "g": -15,
+   "desc": "key slams"
+  },
+  {
+   "t": 16.024,
+   "layer": "SFX",
+   "snd": "./sfx/clack_5.wav",
+   "g": -16,
+   "desc": "key slams"
+  },
+  {
+   "t": 16.61,
+   "layer": "SFX",
+   "snd": "./sfx/clack_3.wav",
+   "g": -16.5,
+   "desc": "key slams"
+  },
+  {
+   "t": 16.961,
+   "layer": "SFX",
+   "snd": "./sfx/clack_1.wav",
+   "g": -15,
+   "desc": "key slams"
+  },
+  {
+   "t": 17.4,
+   "layer": "SFX",
+   "snd": "./sfx/zap_1.wav",
+   "g": -7.5,
+   "desc": "short circuit",
+   "rate": 1
+  },
+  {
+   "t": 17.43,
+   "layer": "SFX",
+   "snd": "./sfx/clack_4.wav",
+   "g": -16,
+   "desc": "key slams"
+  },
+  {
+   "t": 17.664,
+   "layer": "SFX",
+   "snd": "./sfx/clack_2.wav",
+   "g": -16.5,
+   "desc": "key slams"
+  },
+  {
+   "t": 17.7,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -20,
+   "desc": "label pop"
+  },
+  {
+   "t": 17.899,
+   "layer": "SFX",
+   "snd": "./sfx/clack_5.wav",
+   "g": -15,
+   "desc": "key slams"
+  },
+  {
+   "t": 18.103,
+   "layer": "SFX",
+   "snd": "./sfx/zap_2.wav",
+   "g": -9.0,
+   "desc": "short circuit",
+   "rate": 1.1
+  },
+  {
+   "t": 18.337,
+   "layer": "SFX",
+   "snd": "./sfx/zap_3.wav",
+   "g": -7.5,
+   "desc": "short circuit",
+   "rate": 0.9
+  },
+  {
+   "t": 18.485,
+   "layer": "SFX",
+   "snd": "./sfx/clack_3.wav",
+   "g": -16,
+   "desc": "key slams"
+  },
+  {
+   "t": 18.719,
+   "layer": "SFX",
+   "snd": "./sfx/clack_1.wav",
+   "g": -16.5,
+   "desc": "key slams"
+  },
+  {
+   "t": 18.953,
+   "layer": "SFX",
+   "snd": "./sfx/clack_4.wav",
+   "g": -15,
+   "desc": "key slams"
+  },
+  {
+   "t": 19.041,
+   "layer": "SFX",
+   "snd": "./sfx/zap_1.wav",
+   "g": -7.5,
+   "desc": "short circuit",
+   "rate": 1.2
+  },
+  {
+   "t": 19.305,
+   "layer": "SFX",
+   "snd": "./sfx/clack_2.wav",
+   "g": -16,
+   "desc": "key slams"
+  },
+  {
+   "t": 19.509,
+   "layer": "SFX",
+   "snd": "./sfx/zap_2.wav",
+   "g": -9.0,
+   "desc": "short circuit",
+   "rate": 1
+  },
+  {
+   "t": 19.774,
+   "layer": "SFX",
+   "snd": "./sfx/clack_5.wav",
+   "g": -16.5,
+   "desc": "key slams"
+  },
+  {
+   "t": 19.861,
+   "layer": "SFX",
+   "snd": "./sfx/zap_3.wav",
+   "g": -7.5,
+   "desc": "short circuit",
+   "rate": 1.1
+  },
+  {
+   "t": 20.008,
+   "layer": "SFX",
+   "snd": "./sfx/clack_3.wav",
+   "g": -15,
+   "desc": "key slams"
+  },
+  {
+   "t": 20.242,
+   "layer": "SFX",
+   "snd": "./sfx/clack_1.wav",
+   "g": -16,
+   "desc": "key slams"
+  },
+  {
+   "t": 20.33,
+   "layer": "SFX",
+   "snd": "./sfx/zap_1.wav",
+   "g": -7.5,
+   "desc": "short circuit",
+   "rate": 0.9
+  },
+  {
+   "t": 20.594,
+   "layer": "SFX",
+   "snd": "./sfx/clack_4.wav",
+   "g": -16.5,
+   "desc": "key slams"
+  },
+  {
+   "t": 20.828,
+   "layer": "SFX",
+   "snd": "./sfx/clack_2.wav",
+   "g": -15,
+   "desc": "key slams"
+  },
+  {
+   "t": 20.916,
+   "layer": "SFX",
+   "snd": "./sfx/zap_2.wav",
+   "g": -9.0,
+   "desc": "short circuit",
+   "rate": 1.2
+  },
+  {
+   "t": 21.15,
+   "layer": "SFX",
+   "snd": "./../sandwich/sfx/charge.wav",
+   "g": -8,
+   "desc": "Nib powers up"
+  },
+  {
+   "t": 21.384,
+   "layer": "SFX",
+   "snd": "./sfx/zap_1.wav",
+   "g": -13,
+   "desc": "arcs run into Nib",
+   "rate": 1.0
+  },
+  {
+   "t": 21.853,
+   "layer": "SFX",
+   "snd": "./sfx/zap_2.wav",
+   "g": -13,
+   "desc": "arcs run into Nib",
+   "rate": 1.1
+  },
+  {
+   "t": 22.322,
+   "layer": "SFX",
+   "snd": "./sfx/zap_3.wav",
+   "g": -13,
+   "desc": "arcs run into Nib",
+   "rate": 1.2
+  },
+  {
+   "t": 22.556,
+   "layer": "SFX",
+   "snd": "./sfx/zap_1.wav",
+   "g": -13,
+   "desc": "arcs run into Nib",
+   "rate": 1.3
+  },
+  {
+   "t": 23.025,
+   "layer": "SFX",
+   "snd": "./../sandwich/sfx/blast.wav",
+   "g": -3,
+   "desc": "blast: the H key goes",
+   "rate": 0.88
+  },
+  {
+   "t": 23.125,
+   "layer": "SFX",
+   "snd": "./sfx/splash.wav",
+   "g": -9,
+   "desc": "coffee blown out",
+   "rate": 1.15
+  },
+  {
+   "t": 23.379,
+   "layer": "SFX",
+   "snd": "./sfx/clack_2.wav",
+   "g": -9,
+   "desc": "a key pops off",
+   "rate": 1.3800000000000001
+  },
+  {
+   "t": 23.497,
+   "layer": "SFX",
+   "snd": "./sfx/clack_1.wav",
+   "g": -9,
+   "desc": "a key pops off",
+   "rate": 1.3
+  },
+  {
+   "t": 23.614,
+   "layer": "SFX",
+   "snd": "./sfx/clack_4.wav",
+   "g": -9,
+   "desc": "a key pops off",
+   "rate": 1.54
+  },
+  {
+   "t": 23.731,
+   "layer": "SFX",
+   "snd": "./sfx/clack_3.wav",
+   "g": -9,
+   "desc": "a key pops off",
+   "rate": 1.46
+  },
+  {
+   "t": 23.965,
+   "layer": "SFX",
+   "snd": "./sfx/clack_5.wav",
+   "g": -9,
+   "desc": "a key pops off",
+   "rate": 1.62
+  },
+  {
+   "t": 24.9,
+   "layer": "SFX",
+   "snd": "./../sandwich/sfx/blast.wav",
+   "g": -7,
+   "desc": "second push",
+   "rate": 1.05
+  },
+  {
+   "t": 26.775,
+   "layer": "SFX",
+   "snd": "./../sfx/boing.wav",
+   "g": -11,
+   "desc": "Nib lands, pleased"
+  },
+  {
+   "t": 28.781,
+   "layer": "SFX",
+   "snd": "./sfx/capdrop.wav",
+   "g": -13,
+   "desc": "new keycaps clatter in",
+   "rate": 0.92
+  },
+  {
+   "t": 29.081,
+   "layer": "SFX",
+   "snd": "./sfx/capdrop.wav",
+   "g": -14,
+   "desc": "new keycaps clatter in",
+   "rate": 1
+  },
+  {
+   "t": 29.381,
+   "layer": "SFX",
+   "snd": "./sfx/capdrop.wav",
+   "g": -15,
+   "desc": "new keycaps clatter in",
+   "rate": 1.07
+  },
+  {
+   "t": 29.681,
+   "layer": "SFX",
+   "snd": "./sfx/capdrop.wav",
+   "g": -16,
+   "desc": "new keycaps clatter in",
+   "rate": 1.15
+  },
+  {
+   "t": 29.95,
+   "layer": "SFX",
+   "snd": "./sfx/slam.wav",
+   "g": -4,
+   "desc": "the new H slams down"
+  },
+  {
+   "t": 30.555,
+   "layer": "SFX",
+   "snd": "./sfx/clack_1.wav",
+   "g": -18.5,
+   "desc": "key slams (second time round)"
+  },
+  {
+   "t": 31.258,
+   "layer": "SFX",
+   "snd": "./sfx/clack_4.wav",
+   "g": -17,
+   "desc": "key slams (second time round)"
+  },
+  {
+   "t": 31.727,
+   "layer": "SFX",
+   "snd": "./sfx/clack_2.wav",
+   "g": -18,
+   "desc": "key slams (second time round)"
+  }
+ ]
+}

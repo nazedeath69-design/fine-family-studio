@@ -14,7 +14,6 @@ const ACTORS_RED = ['#5a0a1c', '#a3152f', '#d92c45', '#f25a68', '#ff9a9a', '#ffe
 const ACTORS_BROWN = ['#1f0e06', '#4a2410', '#74401c', '#9c6230', '#c48a4c', '#e6bb80'], ACTORS_ACID = ['#2f520a', '#6fa512', '#b4e01e', '#e2fa4a', '#fbffb4', '#ffffff'];
 const ACTORS_STEEL = ['#0e1820', '#2a3b49', '#516879', '#8299a8', '#b9cbd4', '#eaf4f6', '#ffffff'], ACTORS_DARK = ['#07090d', '#141a22', '#232d38', '#37444f', '#52626d', '#7d8f98', '#b4c4ca'];
 const ACTORS_BLUE = ['#071a3c', '#0c3576', '#155cb4', '#2b8ae0', '#62bbf8', '#b4e6ff', '#ffffff'], ACTORS_RUBBER = ['#082a30', '#0e4c52', '#17767a', '#2aa39c', '#5fd0bf', '#aef2e0', '#ffffff'];
-const ACTORS_GRIT = ['#2a2620', '#5c5344', '#8d8068', '#bfae88', '#e9dcb4', '#fffbe6', '#ffffff'];
 
 function actors_spr(key, w, h, f) {   // cached sprite from a per-pixel colour function; origin = its centre
   let c = ACTORS_CACHE.get(key); if (c) return c;
@@ -23,7 +22,7 @@ function actors_spr(key, w, h, f) {   // cached sprite from a per-pixel colour f
   ACTORS_CACHE.set(key, c); return c;
 }
 const actors_put = (g, s, x, y) => g.drawImage(s, Math.round(x - s.width / 2), Math.round(y - s.height / 2));
-const actors_tone = (pal, k, x, y) => { const n = pal.length - 1, v = 1 + clamp(k, 0, .999) * (n - 1), i = Math.floor(v); return pal[Math.min(n, i + (actors_dith(x, y, v - i) ? 1 : 0))]; };
+const actors_tone = (pal, k, x, y) => { const n = pal.length - 1, v = 1 + clamp(k, 0, .999) * (n - 1), i = Math.floor(v); return pal[Math.min(n, i + (actors_dith(x, y, (v - i - .5) * 5 + .5) ? 1 : 0))]; };   // hard steps with a hairline of dither
 
 // ---- sprites ----
 function actors_coccus(g, x, y, w, h, p) {   // w, h = full size in px
@@ -67,8 +66,8 @@ function actors_chunk(g, x, y, s, ang, pal, id) {   // broken angular crumb
   }), x, y);
 }
 function actors_bubble(g, x, y, r, c = '#d8f58a', hi = '#ffffff') {
-  if (r < 1) return px(g, x, y, 1, 1, c);
-  r = Math.round(r); actors_put(g, actors_spr('b' + r + c, r * 2 + 1, r * 2 + 1, (dx, dy) => { const d = Math.hypot(dx, dy); return d > r + .4 || d < r - .6 ? (dx === -1 && dy === -1 && r > 2 ? hi : null) : dx + dy < 0 ? hi : c; }), x, y);
+  r = Math.round(r); if (r < 1) return px(g, x, y, 1, 1, c); if (r < 2) { px(g, x - 1, y - 1, 2, 2, c); return px(g, x - 1, y - 1, 1, 1, hi); }
+  actors_put(g, actors_spr('b' + r + c, r * 2 + 3, r * 2 + 3, (dx, dy) => { const d = Math.hypot(dx, dy); return d > r + 1.3 ? null : d > r + .4 ? '#0c1a10' : dx + dy < -r * .6 && d > r - .9 ? hi : c; }), x, y);   // solid bead, dark outline
 }
 function actors_star(g, x, y, r, c = '#fff', c2 = '#8fe9ff') {   // four-point pixel sparkle
   r = Math.round(r); if (r < 0) return; x = Math.round(x); y = Math.round(y);
@@ -108,15 +107,16 @@ function actors_drawSugar(g, t) {
 }
 
 // ---- plaque film ----
+const ACTORS_FILM = [['#d8fff0', '#8fd0bd', '#4c8f86'], ['#fff6c4', '#d9c679', '#8c7838']];
 function actors_film(g, t) {
   if (t >= 19.4 || t < T.teaser) return;
   const h = hole(t), open = t < T.sugar || t > T.enamel ? holeHalf(G.enamel + 1, h) + 1 : 0, age = t < T.sugar ? 1 : ramp(t, 4.5, 11), wash = t > 18.4 ? (t - 18.4) * 160 : 0;
   for (let x = 0; x < PW; x++) {
     const d = Math.abs(x - G.cx); if (d < open || d < wash) continue;
     const n = Math.sin(x * .13 + t * .5) + Math.sin(x * .31 - t * .35) * .6 + Math.sin(x * .047 + 2), H = Math.round(4 + age * 2 + n * (.9 + age * .5)); if (H < 1) continue;
-    px(g, x, G.enamel - H, 1, H, age > .5 ? 'rgba(228,218,150,.62)' : 'rgba(178,236,220,.42)');
-    px(g, x, G.enamel - H, 1, 1, (x + Math.floor(n * 2)) % 7 < 4 ? 'rgba(255,255,226,.85)' : 'rgba(214,240,196,.55)');
-    if (hash(x, 31) < .08 && H > 3) px(g, x, G.enamel - 2, 1, 1, 'rgba(255,255,255,.75)');
+    const [hi, mid, lo] = ACTORS_FILM[age > .3 + .4 * hash(x >> 3, 31) ? 1 : 0], y = G.enamel - H, foot = tooth_top(x);   // it yellows patch by patch
+    px(g, x, y, 1, foot - y, mid); px(g, x, y, 1, 1, hi); px(g, x, foot - 1, 1, 1, lo);
+    if (x % 23 < 4 && H > 4) px(g, x, y + 2, 1, 1, hi);
   }
 }
 
@@ -309,11 +309,11 @@ function actors_tool(key, H, parts) {   // parts: [v0, v1, centre0, centre1, hal
   return actors_spr(key, 64, H, (dx, dy, ix, iy) => {
     const v = H - 1 - iy; let col = null;
     for (const [a, b, c0, c1, h0, h1, pal, pat] of parts) {
-      if (v < a || v >= b) continue; const k = (v - a) / Math.max(1, b - a - 1), c = lerp(c0, c1, k), hw = Array.isArray(pal) && pat === 'ball' ? Math.sqrt(Math.max(0, h0 * h0 - Math.pow(v - (a + b - 1) / 2, 2))) : lerp(h0, h1, k), x = ix - 32 - c; if (Math.abs(x) > hw + .3) continue;
+      if (v < a || v >= b) continue; const k = (v - a) / Math.max(1, b - a - 1), c = lerp(c0, c1, k), hw = lerp(h0, h1, k), x = ix - 32 - c; if (Math.abs(x) > hw + .3) continue;
       if (Math.abs(x) > hw - .7 && hw > 1.6) { col = pal[0]; continue; }
       const u = x / Math.max(1, hw); let i = 1; while (i < ACTORS_LUM.length - 1 && ACTORS_LUM[i][0] < u) i++; const A = ACTORS_LUM[i - 1], B = ACTORS_LUM[i]; let l = lerp(A[1], B[1], (u - A[0]) / (B[0] - A[0]));
-      if ((v === a || v === b - 1) && b - a > 3 && pat !== 'ball') l *= .35;
-      if (pat === 'knurl') l *= ((ix + v) % 4 < 2) === ((ix - v + 400) % 4 < 2) ? 1.15 : .45; if (pat === 'rib') l *= v % 4 < 2 ? 1 : .4; if (pat === 'ball') l = .75 - u * .35 + (v - (a + b) / 2) * .05 + (hash(ix, v) - .5) * .7;
+      if ((v === a || v === b - 1) && b - a > 3) l *= .35;
+      if (pat === 'knurl') l *= ((ix + v) % 4 < 2) === ((ix - v + 400) % 4 < 2) ? 1.15 : .45; if (pat === 'rib') l *= v % 4 < 2 ? 1 : .4;
       col = actors_tone(pal, l, ix, iy);
     }
     return col;
@@ -324,7 +324,7 @@ function actors_lean(g, s, x, y, lean, top = -ACTORS_OY) {   // tip of the sprit
   for (let v = 0; v < H; v += 1) { if (y - v < top) break; g.drawImage(s, 0, H - 1 - v, 64, 1, x - 32 + Math.round(lean * v), y - v, 64, 1); }
 }
 const actors_drillTex = () => actors_tool('drill', 380, [[10, 30, 0, 0, 1.6, 1.6, ACTORS_STEEL], [24, 30, 0, 0, 3, 3, ACTORS_STEEL], [30, 33, 0, 0, 7, 8.5, ACTORS_DARK], [44, 74, 6, 15, 6.5, 6.5, ACTORS_STEEL], [33, 58, 0, 0, 10, 10, ACTORS_STEEL], [37, 39, 0, 0, 10, 10, ACTORS_DARK], [52, 54, 0, 0, 10, 10, ACTORS_BLUE], [58, 62, 0, 0, 9, 6.5, ACTORS_STEEL],
-  [74, 90, 15, 16, 6.5, 9, ACTORS_STEEL], [90, 94, 16, 16, 9.5, 9.5, ACTORS_BLUE], [94, 150, 16, 16, 10, 11, ACTORS_STEEL, 'knurl'], [150, 154, 16, 16, 11.5, 11.5, ACTORS_DARK], [154, 215, 16, 16, 11, 11, ACTORS_STEEL], [178, 181, 16, 16, 11, 11, ACTORS_BLUE], [215, 232, 16, 16, 12, 12, ACTORS_DARK, 'rib'], [232, 380, 16, 16, 7, 7, ACTORS_DARK, 'rib'], [0, 13, 0, 0, 6.5, 6.5, ACTORS_GRIT, 'ball']]);
+  [74, 90, 15, 16, 6.5, 9, ACTORS_STEEL], [90, 94, 16, 16, 9.5, 9.5, ACTORS_BLUE], [94, 150, 16, 16, 10, 11, ACTORS_STEEL, 'knurl'], [150, 154, 16, 16, 11.5, 11.5, ACTORS_DARK], [154, 215, 16, 16, 11, 11, ACTORS_STEEL], [178, 181, 16, 16, 11, 11, ACTORS_BLUE], [215, 232, 16, 16, 12, 12, ACTORS_DARK, 'rib'], [232, 380, 16, 16, 7, 7, ACTORS_DARK, 'rib']]);
 const actors_suckTex = () => actors_tool('suck', 260, [[0, 5, 0, 0, 7, 7, ACTORS_BLUE], [5, 60, 0, 0, 6, 6, ACTORS_STEEL], [60, 66, 0, 0, 8, 8, ACTORS_DARK], [66, 130, 0, 0, 8, 8.5, ACTORS_STEEL, 'rib'], [130, 260, 0, 0, 9, 9, ACTORS_DARK, 'rib']]);
 const actors_syrTex = () => actors_tool('syr', 380, [[0, 22, 0, 2, 1.7, 2, ACTORS_STEEL], [22, 46, 2, 5, 2.2, 3.4, ACTORS_STEEL], [46, 60, 5, 6, 4.5, 6, ACTORS_DARK], [60, 64, 6, 6, 8, 8, ACTORS_STEEL], [64, 140, 6, 6, 9, 9, ACTORS_STEEL], [74, 128, 6, 6, 6, 6, ACTORS_IVORY.concat('#ffffff')], [92, 94, 6, 6, 6, 6, ACTORS_BROWN.concat('#fff')], [110, 112, 6, 6, 6, 6, ACTORS_BROWN.concat('#fff')], [140, 147, 6, 6, 15, 15, ACTORS_STEEL], [147, 210, 6, 6, 3.5, 3.5, ACTORS_STEEL], [210, 380, 6, 6, 9, 9, ACTORS_BLUE, 'rib']]);
 const actors_lightTex = on => actors_tool('light' + on, 380, [[0, 4, 0, 0, 6, 6, on ? ['#9fe4ff', '#c8f2ff', '#e4faff', '#fff', '#fff', '#fff', '#fff'] : ACTORS_BLUE], [4, 34, 0, -2, 5.5, 5.5, on ? ACTORS_BLUE : ACTORS_DARK], [34, 58, -2, -7, 5.5, 8, ACTORS_DARK], [58, 64, -7, -7, 10, 10, ACTORS_STEEL], [64, 160, -7, -7, 11, 11, ACTORS_STEEL], [84, 100, -7, -7, 4, 4, ACTORS_BLUE], [118, 146, -7, -7, 11, 11, ACTORS_DARK, 'knurl'], [160, 380, -7, -7, 9, 9, ACTORS_DARK, 'rib']]);
@@ -341,13 +341,17 @@ function actors_drill(g, t) {
   const lean = clamp((130 - bx) / Math.max(60, by - 140), -.32, .32), jit = cut ? Math.floor(t * 60) % 2 : 0;
   const sk = ramp(t, 18.15, 18.55) * (1 - ramp(t, 20.95, 21.35)); actors_lean(g, actors_suckTex(), lerp(20, ACTORS_MOUTH[0], sk), lerp(-30, ACTORS_MOUTH[1], sk), -.22);
   actors_lean(g, actors_drillTex(), bx + jit, by + 6, lean);
-  for (let k = 0; k < 7; k++) { const a = k / 7 * TAU + (t > 18.2 ? t * 41 : 0), x = Math.cos(a) * 5; if (Math.sin(a) > 0) px(g, bx + jit + x, by - 3 + (k % 4) * 2, 2, 1, k % 2 ? '#fffbe6' : '#5c5344'); }   // spinning grit
   for (let k = Math.floor((t - .3) * 200); k <= t * 200; k++) {   // water jet: from the head to the burr, bursting into mist
     const b = k / 200, u = (t - b) / .28; if (b < 18.42 || b > 20.58 || u < 0 || u >= 1) continue; const o = actors_burr(b), sd = k % 2 ? 1 : -1; let x, y;
     if (u < .4) { const w = u / .4; x = bx + sd * lerp(8, 3, w) + lean * 28; y = by - 24 + w * 26; } else { const w = (u - .4) / .6, a = hash(k, 73) * Math.PI; x = lerp(bx, o[0], .3) + Math.cos(a) * w * 34; y = by + 2 - Math.sin(a) * w * 26 + w * w * 14; }
     if (y > G.enamel) { const m = holeHalf(y, h) - 1; if (Math.abs(x - G.cx) > m) continue; } px(g, x, y, u < .75 ? 2 : 1, u < .4 ? 3 : u < .75 ? 2 : 1, ['#e8fbff', '#9adcf4', '#58b4dc'][k % 3]);
   }
-  if (cut) for (let y = -14; y <= 14; y += 1) for (let x = -24; x <= 24; x += 1) { const X = Math.round(bx) + x, Y = Math.round(by) + y, d = Math.hypot(x / 24, y / 14); if (d < 1 && actors_dith(X, Y + Math.floor(t * 20), (1 - d) * .4) && (Y < G.enamel || Math.abs(X - G.cx) < holeHalf(Y, h) - 1)) px(g, X, Y, 1, 1, 'rgba(206,240,250,.6)'); }
+  const turn = t > 18.2 ? Math.floor(t * 30) % 6 : 0;
+  actors_put(g, actors_spr('burr' + turn, 17, 17, (dx, dy, ix, iy) => {   // fluted steel ball: bright cutting edges wind round it
+    const d = Math.hypot(dx, dy); if (d > 8.2) return null; if (d > 7.1) return '#0e1820';
+    const f = ((Math.asin(clamp(dx / Math.sqrt(Math.max(1, 62 - dy * dy)), -1, 1)) * 5.4 + dy * .55 + turn) % 6 + 6) % 6, l = .62 - (dx * .5 + dy * .75) / 8 * .5;
+    return Math.hypot(dx + 3, dy + 3.5) < 1.5 ? '#ffffff' : actors_tone(ACTORS_STEEL, f < 1.6 ? l - .45 : f < 3 ? l + .3 : l, ix, iy);
+  }), bx + jit, by);
 }
 const actors_fillY = t => typeof tooth_fillY === 'function' ? tooth_fillY(t) : lerp(hole(t).depth, G.enamel, fillK(t));
 const ACTORS_CURE = [22.0, 22.8, 23.6], ACTORS_CURELEN = .35;
@@ -359,8 +363,8 @@ function actors_fill(g, t) {
   const sk = ramp(t, 21, 21.25) * (1 - ramp(t, 23.6, 23.95)), near = ACTORS_CURE.reduce((m, c) => Math.max(m, ramp(t, c - .22, c) * (1 - ramp(t, c + .3, c + .5))), 0) * (t > 21.5);
   const w = Math.max(6, holeHalf(clamp(fy - 4, 172, h.depth - 10), h, 0) - 9), left = lerp(-w, Math.min(w, 14), Math.max(near, ramp(t, 21.5, 21.8) * .45)), sx = G.cx + lerp(left, w, .5 + .5 * Math.sin((t - 21.2) * TAU / .8 - 1.2)), sy = lerp(-30, fy - 2, sk);
   if (on > 0) for (let y = L[1] + 1; y <= fy + 7; y++) for (let x = -44; x <= 44; x++) {   // blocky blue cone
-    const X = L[0] + x, d = y - L[1], hw = 6 + Math.floor(d / 4) * 4 * .75; if (Math.abs(x) > hw || y > G.enamel && Math.abs(X - G.cx) >= holeHalf(y, h)) continue;
-    const e = 1 - Math.abs(x) / (hw + 2); if (actors_dith(X >> 1, y >> 1, (y > fy ? .4 : .5 + e * .5) * on)) px(g, X, y, 1, 1, e > .62 ? 'rgba(120,206,255,.8)' : 'rgba(40,120,255,.68)');
+    const X = L[0] + x, d = y - L[1], hw = (6 + Math.floor(d / 4) * 3) * on; if (Math.abs(x) > hw || y > G.enamel && Math.abs(X - G.cx) >= holeHalf(y, h)) continue;
+    const e = 1 - Math.abs(x) / (hw + 2); if (y <= fy + 1) px(g, X, y, 1, 1, e > .72 ? '#c8f2ff' : e > .4 ? '#4fb0f6' : '#1c62cc'); else if (e > (y - fy) * .12) px(g, X, y, 1, 1, '#a9e2fb');   // three hard bands of light, soaking into the resin
   }
   if (sk > .98 && t < 23.6) { const m = Math.max(4, w); for (let d = -7; d <= 7; d++) { const x = sx + d, H = Math.round(Math.sqrt(49 - d * d) * .6); if (Math.abs(x - G.cx) < m + 6) px(g, x, fy - H, 1, H + 1, H > 2 && d < 0 ? '#fff6dc' : '#ecd9ae'); } }   // fresh bead of resin
   actors_lean(g, actors_syrTex(), sx, sy, clamp((150 - sx) / Math.max(60, sy - 120), -.1, .3));
@@ -390,8 +394,8 @@ const ACTOR_TARGETS = {
   sugar: t => actors_sugarPos(ACTORS_SUGAR[0], t).slice(0, 2),
   bacteria: t => { if (t > 9.6) { const S = actors_sim(); return actors_at(S.P[0], t); } const q = actors_hero(t); if (t >= ACTORS_T0 + .2) { actors_sim(); return actors_at(ACTORS_SIM.P[0], t) || q; } return q; },
   acid: t => [lerp(137, G.cx, ramp(t, 9.5, 10)), Math.max(G.enamel, hole(t).depth - 2)],
-  drill: actors_burr,
-  light: actors_lightPos,
+  drill: t => { const [x, y] = actors_burr(t); return [x - 6, y - 36]; },   // the head: the dot must not cover the burr
+  light: t => { const [x, y] = actors_lightPos(t); return [x - 4, y - 18]; },   // the barrel: keeps the glowing tip free
 };
 let ACTORS_LAYER = null;
 function drawActors(g, t) {

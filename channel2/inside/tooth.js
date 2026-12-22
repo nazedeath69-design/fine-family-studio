@@ -4,15 +4,18 @@ const tooth_RX = 46, tooth_RY = 164, tooth_RW = 179, tooth_RH = 182;            
 const tooth_rgb = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
 const tooth_ramp = s => s.split(' ').map(tooth_rgb);
 const tooth_MOUTH = tooth_ramp('#020a0a #04100f #061514 #091b1a #0d2322');
+const tooth_FAR = tooth_ramp('#020a0a #061615 #0a1f1e #0d2927 #123431 #1d4a45');
 const tooth_ENAMEL = tooth_ramp('#4a6886 #6f90aa #97b5c7 #bbd1d8 #d8e4e2 #edf0e6 #fbf9ee #ffffff');
-const tooth_IVORY = tooth_ramp('#6b7484 #98a0a4 #c0c3b8 #dcd9c6 #efe8d2 #faf3df #fffaec #ffffff');
 const tooth_DENTIN = tooth_ramp('#6a3512 #96531a #bd7424 #da9434 #edb04a #f8c968 #ffe293 #fff3c0');
 const tooth_PULP = tooth_ramp('#4a0a1c #6d1228 #8e1c35 #ae2c45 #c94259 #dd6072 #ee8590');
 const tooth_DECAY = tooth_ramp('#120806 #24100a #3b1c0f #573015 #784819 #9c6824 #c08c3c');
-const tooth_RESIN = tooth_ramp('#a89a88 #cdc0ab #e2d8c6 #efe8da #f8f4ea #fffdf6 #ffffff');
+const tooth_RESIN = tooth_ramp('#86745c #bfa985 #dcc8a2 #ecdcbc #f7edd4 #fffaea #ffffff');
+// stains keep the shading of the material under them: its brightness picks the tone
+const tooth_CHALK = tooth_ramp('#b9a878 #d3c598 #e9dfba #f7f1d6 #fffdf0'), tooth_DEMIN = tooth_ramp('#80571f #a87a34 #c99c52 #e2bf7c #f2dba6'), tooth_ROT = [tooth_ramp('#341808 #4a240c #653410 #7e4416 #98581e'), tooth_ramp('#54290c #723b10 #925016 #b0671e #c88030')];
+const tooth_top = x => G.enamel + Math.round((.9 + Math.sin(x / 13) * .9) * ramp(Math.abs(x - 135), 54, 84));   // first enamel row in column x
 const tooth_BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 const tooth_bay = (x, y) => (tooth_BAYER[(x & 3) + (y & 3) * 4] + .5) / 16;
-const tooth_pick = (r, v, x, y, d = .55) => r[clamp(Math.floor(clamp(v) * (r.length - 1) + .5 + (tooth_bay(x, y) - .5) * d), 0, r.length - 1)];
+const tooth_pick = (r, v, x, y, d = .2) => r[clamp(Math.floor(clamp(v) * (r.length - 1) + .5 + (tooth_bay(x, y) - .5) * d), 0, r.length - 1)];
 function tooth_noise(x, y) {                                                     // smooth value noise, 0..1
   const i = Math.floor(x), j = Math.floor(y), u = smooth(x - i), v = smooth(y - j);
   return lerp(lerp(hash(i, j), hash(i + 1, j), u), lerp(hash(i, j + 1), hash(i + 1, j + 1), u), v);
@@ -64,37 +67,41 @@ let tooth_c = null;
 function tooth_tube(g, pts, r, col) { for (const [x, y] of pts) disc(g, x, y, r, col); }
 function tooth_mix(a, b, k) { return `rgb(${Math.round(lerp(a[0], b[0], k))},${Math.round(lerp(a[1], b[1], k))},${Math.round(lerp(a[2], b[2], k))})`; }
 
+function tooth_far(x, y) {                                                       // the far side of the mouth, dim and cool: palate ridges, a row of upper molars, cheek
+  const n = Math.floor((x + 40) / 46), u = ((x + 40) % 46 + 46) % 46 / 23 - 1, gum = 47 + 5 * Math.cos(u * Math.PI), end = 104 + hash(n, 4) * 5 - 3 * Math.cos(u * 9), w = .93 - .14 * smooth((y - gum) / 60);
+  if (y < gum) return tooth_FAR[Math.abs(y - 8 - 9 * Math.sin(x / 40) - 18 * Math.round((y - 8 - 9 * Math.sin(x / 40)) / 18)) < 2 ? 2 : 1];
+  if (Math.abs(u) < w && y < end - 16 * Math.pow(Math.abs(u) / w, 5)) return tooth_FAR[y < gum + 2 ? 0 : u < -w + .1 || y > end - 3 ? 5 : u < -.1 ? 4 : u > w - .25 ? 2 : 3];
+  return tooth_MOUTH[y > 146 + 4 * Math.sin(x / 24) ? 3 : y > 122 + 5 * Math.sin(x / 31 + 2) ? 2 : 1];
+}
 function tooth_hard() {                                                          // mouth, enamel, dentin
   const cv = tooth_canvas(tooth_W, tooth_H), g = cv.getContext('2d'), im = g.createImageData(tooth_W, tooth_H), d = im.data;
   for (let j = 0; j < tooth_H; j++) for (let i = 0; i < tooth_W; i++) {
     const x = i + tooth_X, y = j + tooth_Y, o = (j * tooth_W + i) * 4;
-    const top = G.enamel + Math.round((.9 + Math.sin(x / 13) * .9) * ramp(Math.abs(x - 135), 54, 84));
+    const top = tooth_top(x);
     const sc = ((x + 3 * Math.sin(x / 31) + 700) % 15) / 15, dej = G.dentin - 4 + Math.round(5.4 * Math.sin(Math.PI * sc));
     let c;
-    if (y < top) c = tooth_pick(tooth_MOUTH, .06 + .3 * tooth_noise(x / 46, y / 34) + .3 * clamp((y - 20) / 150) ** 2, x, y, .9);
+    if (y < top) c = tooth_far(x, y);
     else if (y < dej) {
-      const k = (y - G.enamel) / 80, u = x + 4.5 * Math.sin(y / 15 + x / 52) + 1.1 * Math.sin(y / 8 + x / 23) * k + 600;
-      const n = Math.floor(u / 5), f = Math.floor(u - n * 5), len = 13 + Math.floor(hash(n, 3) * 6), v = y + Math.floor(hash(n, 9) * len), s = v % len, seg = Math.floor(v / len);
-      let q = .67 - .2 * k + [.1, .17, .06, -.03, -.25][f];                      // lit from the left, dark seam on the right
-      if (s === 0) q -= .2; else if (s === 1 && f < 3) q += .12;
-      q += (hash(n, seg + 40) - .5) * .13 + .085 * Math.sin((y + x * .32 + 7 * Math.sin(x / 34)) / 6.5);   // rod tone + growth bands
-      q -= .16 * smooth((y - dej + 9) / 9);
+      const k = (y - G.enamel) / 80, u = x + 6 * Math.sin(y / 19 + x / 60) + 600, n = Math.floor(u / 7), f = Math.floor(u - n * 7);
+      const len = 30 + Math.floor(hash(n, 3) * 14), v = y + Math.floor(hash(n, 9) * len), s = v % len, seg = Math.floor(v / len);
+      let q = .7 - .17 * k + [.06, .2, .1, .02, .02, -.1, -.3][f];              // glassy rods: lit from the left, dark seam on the right
+      if (s === 0 && f < 6) q -= .16; else if (s === 1 && f < 5) q += .1;         // where one rod ends and the next begins
+      q += (hash(n, seg + 40) - .5) * .1 + .07 * Math.sin((y + x * .32 + 7 * Math.sin(x / 34)) / 9);       // rod tone + growth bands
+      q -= .18 * smooth((y - dej + 9) / 9);
       if (y - top < 9) q += .26 * (1 - (y - top) / 9);
-      c = tooth_pick(hash(n, 12) < .3 ? tooth_IVORY : tooth_ENAMEL, q, x, y, .45);
-      if (y === top) c = tooth_ENAMEL[5]; else if (y - top < 4) c = tooth_ENAMEL[hash(Math.floor(x / 7), 2) < .14 ? 6 : 7]; else if (y - top === 4) c = tooth_ENAMEL[f === 4 ? 3 : 5];
+      c = tooth_pick(tooth_ENAMEL, q, x, y, .12);
+      if (y === top) c = tooth_ENAMEL[5]; else if (y - top < 4) c = tooth_ENAMEL[7]; else if (y - top === 4) c = tooth_ENAMEL[f === 6 ? 3 : 5];
       if (dej - y <= 2) c = dej - y === 2 ? tooth_ENAMEL[2] : tooth_ENAMEL[7];     // bright junction line
     } else {
-      const k = (y - G.dentin) / 95, u = x + 7 * Math.sin(k * 5.2 + x / 60) + .9 * Math.sin(y / 7 + x / 9) + 700;
+      const k = (y - G.dentin) / 95, u = x + 7 * Math.sin(k * 5.2 + x / 60) + 700;
       const n = Math.floor(u / 7), f = Math.floor(u - n * 7), inc = (y + 4 * Math.sin(x / 22) + 2 * Math.sin(x / 9)) / 17, lay = inc - Math.floor(inc);
-      let q = .66 - .2 * k + .1 * (tooth_noise(x / 24, y / 15) - .5) + (.5 - lay) * .15 - (lay < .07 ? .13 : 0);   // incremental layers
-      q += [-.34, -.08, .05, .13, .1, .02, -.05][f];
-      if (f === 0 && (y + n * 5) % 13 < 2) q += .2;                               // broken tubule walls
-      if (f === 3 && (y + Math.floor(hash(n, 8) * 11)) % 11 === 0) q += .28;
-      if (f === 4 && (y + Math.floor(hash(n, 6) * 9)) % 9 < 2) q -= .24;          // side pores
+      let q = .66 - .2 * k + (.5 - lay) * .1 - (lay < .06 ? .1 : 0);   // incremental layers
+      q += [-.34, -.06, .15, .1, .02, .02, -.08][f];
+      const pore = (y + Math.floor(hash(n, 6) * 23)) % 23; if (pore < 5 && f > 2 && f < 5) q += pore < 1 || pore > 3 ? -.12 : f === 3 ? -.34 : -.2;   // an oval pore here and there
       if (k < .22 && Math.abs(f - 3.5 - (y - dej) * .16) < .5) q -= .24;           // tubules fork near the junction
       if (y - dej < 2) q = y === dej ? .04 : .2; else if (y - dej < 6) q -= .08;
       if (y > 335) q = .9 + (f === 0 ? -.2 : 0) - (y > 341 ? .16 : 0);              // pale predentin
-      c = tooth_pick(tooth_DENTIN, q, x, y, .5);
+      c = tooth_pick(tooth_DENTIN, q, x, y, .12);
     }
     d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255;
   }
@@ -107,15 +114,16 @@ function tooth_soft() {                                                         
   for (let j = G.pulp - tooth_Y; j < tooth_H; j++) for (let i = 0; i < tooth_W; i++) {
     const x = i + tooth_X, y = j + tooth_Y, o = (j * tooth_W + i) * 4, deep = clamp((y - 370) / 200);
     const wx = x + 10 * tooth_noise(x / 30, y / 30), fib = Math.sin((y * 1.0 + 9 * Math.sin(wx / 19) + 20 * tooth_noise(x / 38, y / 26)) / 3.1);
-    const q = .57 - .26 * deep + .34 * (tooth_noise(x / 17, y / 13) - .5) + (fib > .86 ? .13 : fib < -.9 ? -.1 : 0);
-    const c = tooth_pick(tooth_PULP, q, x, y, .7);
+    const q = .46 - .24 * deep + .26 * (tooth_noise(x / 17, y / 13) - .5) + (fib > .9 ? .1 : 0);
+    const c = tooth_pick(tooth_PULP, q, x, y, .1);
     d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255;
   }
   g.putImageData(im, 0, 0); g.translate(-tooth_X, -tooth_Y);
   // star-shaped tissue cells on a jittered grid
   for (let r = 0; r < 15; r++) for (let q = 0; q < 17; q++) {
+    if (hash(q + 9, r + 3) < .4) continue;
     const x = Math.round(q * 19 - 16 + (r & 1) * 9 + (hash(q, r) - .5) * 9), y = Math.round(391 + r * 15 + (hash(r, q + 30) - .5) * 8), n = 3 + Math.floor(hash(q, r + 60) * 3), a0 = hash(q + 5, r) * TAU;
-    for (let p = 0; p < n; p++) { const a = a0 + p * TAU / n, l = 6 + hash(p, q + r) * 4; line(g, x, y + 1, x + Math.cos(a) * l, y + 1 + Math.sin(a) * l * .7, '#6d1228'); line(g, x, y, x + Math.cos(a) * l, y + Math.sin(a) * l * .7, '#ee8590'); }
+    for (let p = 0; p < n; p++) { const a = a0 + p * TAU / n, l = 6 + hash(p, q + r) * 4; line(g, x, y + 1, x + Math.cos(a) * l, y + 1 + Math.sin(a) * l * .7, '#6d1228'); line(g, x, y, x + Math.cos(a) * l, y + Math.sin(a) * l * .7, '#c9506a'); }
     disc(g, x, y + 1, 4, '#6d1228'); disc(g, x, y, 3.4, '#e67585'); px(g, x - 2, y - 3, 3, 1, '#ffc0c0'); px(g, x - 3, y - 2, 1, 2, '#ffc0c0');
     disc(g, x + 1, y, 1.5, '#5c1440'); px(g, x, y - 1, 1, 1, '#a04a78');
   }
@@ -163,18 +171,18 @@ function tooth_build() {
   const [hard, base] = tooth_hard(), work = tooth_canvas(tooth_W, tooth_H), patch = tooth_canvas(tooth_RW, tooth_RH), tint = tooth_canvas(tooth_W, tooth_H);
   const tg = tint.getContext('2d');
   for (let y = 336; y < 470; y++) for (let x = 20; x < 250; x++) {                // stepped, dithered glow around the pulp horn
-    const v = 1 - Math.hypot((x - 135) / 104, (y - 348) / 112), q = Math.floor(clamp(v * 1.3) * 5 + tooth_bay(x, y)) / 5;
+    const v = 1 - Math.hypot((x - 135) / 104, (y - 348) / 112), q = Math.floor(clamp(v * 1.3) * 5 + .5 + (tooth_bay(x, y) - .5) * .3) / 5;
     if (q > 0) px(tg, x - tooth_X, y - tooth_Y, 1, 1, `rgba(${y < 380 ? 255 : 226},${y < 380 ? 26 : 8},24,${(q * .62).toFixed(2)})`);
   }
   // blood cell sprites: [big, small] x 4 steps from oxygen-rich red to dark
   const cells = [2.5, 1.2].map(r => [0, 1, 2, 3].map(k => { const c = tooth_canvas(7, 7), g = c.getContext('2d'), m = (a, b) => tooth_mix(tooth_rgb(a), tooth_rgb(b), k / 3); disc(g, 3, 3, r, m('#8e0f1c', '#4a1240')); if (r > 2) { px(g, 1, 2, 4, 2, m('#e8343a', '#96285a')); px(g, 2, 1, 3, 4, m('#e8343a', '#96285a')); px(g, 2, 1, 2, 1, m('#ff8a78', '#cc6c9c')); px(g, 1, 2, 1, 1, m('#ff8a78', '#cc6c9c')); px(g, 3, 3, 1, 1, m('#a01624', '#5c1642')); } else { px(g, 2, 3, 2, 1, m('#f04a48', '#a23466')); px(g, 3, 2, 1, 1, m('#ff9a88', '#cc6c9c')); } return c; }));
-  const N = tooth_RW * tooth_RH, h1 = new Float32Array(N), h2 = new Float32Array(N), low = new Float32Array(N), dark = new Float32Array(N), ws = new Float32Array(N);
+  const N = tooth_RW * tooth_RH, low = new Float32Array(N), dark = new Float32Array(N), ws = new Float32Array(N);
   for (let j = 0, p = 0; j < tooth_RH; j++) for (let i = 0; i < tooth_RW; i++, p++) {
     const x = i + tooth_RX, y = j + tooth_RY;
-    h1[p] = hash(x, y); h2[p] = hash(x >> 1, (y >> 1) + 500); low[p] = tooth_noise(x / 7, y / 7); dark[p] = .36 + .3 * tooth_noise(x / 46, y / 34) - .3 * clamp((y - 170) / 130);
-    ws[p] = Math.sqrt(((x - 135) / 34) ** 2 + ((y - 170) / 25) ** 2) + (low[p] - .5) * .35 + (tooth_bay(x, y) - .5) * .22;   // white-spot order: smaller turns chalky first
+    low[p] = tooth_noise(x / 7, y / 7); dark[p] = .36 + .3 * tooth_noise(x / 46, y / 34) - .3 * clamp((y - 170) / 130);
+    ws[p] = Math.sqrt(((x - 135) / 34) ** 2 + ((y - 170) / 25) ** 2) + (low[p] - .5) * .35 + (tooth_bay(x, y) - .5) * .06;   // white-spot order: smaller turns chalky first
   }
-  tooth_c = { hard, base, soft: tooth_soft(), nerve: tooth_nerve(), tint, work, patch, cells, h1, h2, low, dark, ws, key: '' };
+  tooth_c = { hard, base, soft: tooth_soft(), nerve: tooth_nerve(), tint, work, patch, cells, low, dark, ws, key: '' };
 }
 
 // core's hole jumps from a cone to a full-width slot when it reaches the dentin; ease that over the next 20 px of depth
@@ -209,9 +217,9 @@ function tooth_patch(t) {                                                       
   if (drilling) for (const s of [0, 1]) E[s] = E[s].map((w, j) => Math.max(w, E0[s][j]));
   const kk = k * 3, li = Math.min(2, Math.floor(kk)), lk = k >= 1 ? 1 : smooth(kk - li), tops = [h.depth, 278, 224, G.enamel], level = lerp(tops[li], tops[li + 1], lk);
   const put = (o, c, a = 1) => { if (a >= 1) { d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; } else for (let q = 0; q < 3; q++) d[o + q] = lerp(d[o + q] || base[o + q], c[q], a); d[o + 3] = 255; };
-  const chalk = [[255, 250, 226], [240, 230, 196], [196, 180, 140]], demin = [[226, 200, 122], [201, 158, 74]], rot = [[150, 80, 24], [112, 54, 18]];
+  const stain = (o, r, k = 0) => put(o, r[clamp(Math.round((base[o] + base[o + 1] + base[o + 2]) / 765 * 7 - 2.4 + k), 0, 4)]);
   for (let j = 0, p = 0; j < tooth_RH; j++) for (let i = 0; i < tooth_RW; i++, p++) {
-    const x = i + tooth_RX, y = j + tooth_RY, o = p * 4, dx = x - G.cx, side = dx < 0 ? 0 : 1, W = E[side], ax = Math.abs(dx), h1 = C.h1[p], h2 = C.h2[p];
+    const x = i + tooth_RX, y = j + tooth_RY, o = p * 4, dx = x - G.cx, side = dx < 0 ? 0 : 1, W = E[side], ax = Math.abs(dx);
     if (y < G.enamel) {
       if (k >= .97 && y >= 168) { const half = h.wTop - (y === 169 ? 3 : 11); if (ax <= half) put(o, tooth_RESIN[y === 168 || dx < -half * .3 ? 5 : ax > half - 3 ? 2 : 4]); }   // polished dome
       continue;
@@ -221,34 +229,33 @@ function tooth_patch(t) {                                                       
       if (k > 0 && men >= 0) {
         const s = y >= 278 ? 0 : y >= 224 ? 1 : 2, seam = (y === 278 && li > 0) || (y === 224 && li > 1);
         const up = (y - tops[s + 1]) / (tops[s] - tops[s + 1]);                     // each layer is lighter on top, denser at its base
-        let q = .74 - up * .2 - Math.max(0, dx / h.wMid) * .16 + (C.low[p] - .5) * .1 + (h2 > .95 ? .2 : h2 < .07 ? -.17 : 0) + (h1 < .03 ? -.3 : 0);
+        const gl = (dx + (y - tops[s + 1]) * .55 + 200) % 200;                       // smooth paste: one soft slab of light per layer, from the upper left
+        let q = .74 - up * .16 - Math.max(0, dx / h.wMid) * .14 + (gl > 166 && gl < 180 || gl > 184 && gl < 188 ? .17 : 0);
         if (seam) q = .2; else if (y === 279 || y === 225) q = .97;
         if (e < 1) q = .02; else if (e < 6) q -= .2 * (1 - e / 6) * (dx < 0 ? .5 : 1.3);
         if (men < 2 && k < 1) q = .95; else if (men < 4 && k < 1) q += .12;
         if (k >= 1 && y < 174) q = .97;
-        put(o, tooth_pick(tooth_RESIN, q, x, y, .5));
+        put(o, tooth_pick(tooth_RESIN, q, x, y, .1));
       } else {                                                                   // open to the dark mouth, with loose crumbs and a shadowed wall
-        const c = tooth_pick(tooth_MOUTH, C.dark[p], x, y, .9);
+        const c = tooth_pick(tooth_MOUTH, C.dark[p], x, y, .1);
         put(o, c);
         const e0 = drilling ? Math.min(E0[side][j] - ax, h0.depth - y) : e;
-        if (e0 >= 0 && e < 6 && e0 < 6 * dirt && h2 > .55 + e0 * .07) put(o, tooth_DECAY[e0 < 1 ? 1 : h2 > .92 ? 4 : 3]);
-        else if (e < 7 && tooth_bay(x, y) > .3 + e * .1) put(o, [20, 13, 9]);
+        if (e0 >= 0 && e0 < (1 + 5 * C.low[p]) * dirt) put(o, tooth_DECAY[e0 < 1.5 || C.low[p] < .5 ? 1 : 2]);
+        else if (e < 4 + 4 * C.low[p]) put(o, [20, 13, 9]);
       }
       continue;
     }
     if (white > 0 && C.ws[p] < white && y < 200) {                                // chalky white spot
-      const pit = h2 > .9 - .12 * white, edge = C.ws[p] > white - .09;
-      put(o, edge ? chalk[1] : pit ? chalk[2] : chalk[h1 > .8 || (y < 172 && h2 > .4) ? 1 : 0], edge ? .75 : 1);
+      stain(o, tooth_CHALK, C.ws[p] > white - .08 ? -1 : C.low[p] > .74 ? -2 : 0);
     }
     if (!open || y > 344) continue;
     const D = tooth_dist(E0, i, j, 18), size = Math.min(1, (h.depth - G.enamel) / 30), rim0 = (3.5 + 6 * C.low[p]) * size, rim = rim0 * dirt, col = C.low[Math.min(j, 60) * tooth_RW + i];
-    const halo0 = rim0 + (y >= G.dentin ? 5 + 8 * col : 4 + 3 * h2) * size, halo = halo0 * dirt;
+    const halo0 = rim0 + (y >= G.dentin ? 5 + 8 * col : 4 + 3 * C.low[p]) * size, halo = halo0 * dirt;
     if (D <= rim) {
-      const u = D / rim0; let q = D < 1.5 ? .1 : .3 + .3 * u + (h2 - .5) * .5; if (h2 > .88) q = .95; else if (h2 < .1) q = .05; if (rim0 - D < 1 && h2 < .7) q = .22;
-      put(o, tooth_pick(tooth_DECAY, q, x, y, .3));
+      const u = D / rim0; const n = C.low[(p + 7 * tooth_RW + 3) % C.low.length]; put(o, tooth_DECAY[D < 1.5 ? 1 : rim0 - D < 1 ? 2 : n > .7 ? 5 : n > .55 || u > .6 ? 4 : 3]);   // crumbly clusters, lit in places
     } else if (D <= halo) {
-      const f = 1 - Math.max(0, D - rim0) / (halo0 - rim0), hot = tooth_bay(x, y) * .45 + h2 * .55 < f + .08;
-      if (hot) put(o, (y >= G.dentin - 2 ? rot : demin)[f > .55 ? 1 : 0], .6);
+      const f = 1 - Math.max(0, D - rim0) / (halo0 - rim0), e = f + (C.low[p] - .5) * .5;
+      if (e > .12) { if (y >= G.dentin - 2) stain(o, tooth_ROT[e > .55 ? 0 : 1]); else stain(o, tooth_DEMIN, e > .55 ? -1 : 0); }
     } else if (h.clean > .55 && tooth_dist(E, i, j, 4) < 3.2) {
       const D = tooth_dist(E, i, j, 4), en = y < G.dentin; put(o, D < 1.5 ? (en ? tooth_ENAMEL[7] : tooth_DENTIN[7]) : (en ? tooth_ENAMEL[6] : tooth_DENTIN[6]), D < 1.5 || Math.abs(y - 247) < 5 ? 1 : .7);
     }
@@ -281,10 +288,11 @@ function drawTooth(g, t) {
     if (up > 0) g.drawImage(C.work, x - tooth_X, 330 - tooth_Y, 1, 66, x, 330 - up, 1, 66 + up);
   }
   // the finished tooth gleams: a glint runs along the polished edge
-  if (t >= T.sealed) {
-    const u = (t - T.sealed) % 1.3 / .9, sx = lerp(10, 262, u);
-    for (let q = -9; q <= 9; q++) { const x = Math.round(sx + q), y = Math.abs(x - 135) < 38 ? 168 : Math.abs(x - 135) < 47 ? 169 : 171; if (u < 1) { px(g, x, y, 1, 2, '#ffffff'); if (Math.abs(q) < 5) px(g, x - 3, y + 2, 1, 6 - Math.abs(q), '#dffcff'); } }
-    px(g, 104, 172, 24, 1, '#ffffff'); px(g, 100, 174, 9, 1, '#ffffff');
+  if (t >= T.sealed || t >= T.sugar && t < 7) {   // 7: the last healthy glint has left the frame
+    const u = (t < 7 ? t - T.sugar : t - T.sealed) % 1.3 / .9, sx = lerp(10, 262, u);
+    for (let q = -9; q <= 9; q++) { const x = Math.round(sx + q), y = t < 7 || Math.abs(x - 135) > 46 ? tooth_top(x) : Math.abs(x - 135) < 38 ? 168 : 169; if (u < 1) { px(g, x, y, 1, 2, '#ffffff'); } }
+    if (u < 1) for (let j = 6; j < 74; j++) { px(g, sx - j * .5, G.enamel + j, j < 60 ? 4 : 3, 1, '#ffffff'); px(g, sx + 7 - j * .5, G.enamel + j, 1, 1, '#ffffff'); }   // and slides down the glassy face
+    if (t >= T.sealed) { px(g, 104, 172, 24, 1, '#ffffff'); px(g, 100, 174, 9, 1, '#ffffff'); }
   }
   g.restore();
 }

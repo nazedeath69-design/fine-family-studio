@@ -30,7 +30,7 @@ const drawOutside = (() => {
   MAT.forEach((k, i) => { M[k] = i; HEX[k].forEach((h, j) => { PAL[i * 8 + j] = rgb(h); }); });
   const BAY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + .5) / 16 - .5);
   const DARK = rgb('#04100f');
-  const tone = (m, l, b) => { let i = 1 + Math.floor((l + b * .055) * 7); return PAL[m * 8 + (i < 1 ? 1 : i > 7 ? 7 : i)]; };
+  const tone = (m, l, b) => { let i = 1 + Math.floor((l + b * .02) * 7); return PAL[m * 8 + (i < 1 ? 1 : i > 7 ? 7 : i)]; };
   const vnoise = (x, y, s = 0) => { const a = Math.floor(x), b = Math.floor(y), u = smooth(x - a), v = smooth(y - b); return lerp(lerp(hash(a + s, b), hash(a + 1 + s, b), u), lerp(hash(a + s, b + 1), hash(a + 1 + s, b + 1), u), v); };
   const ell = (x, y, cx, cy, rx, ry) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2;
   const LX = -.46, LY = -.6, LZ = .655;
@@ -87,7 +87,7 @@ const drawOutside = (() => {
   function bakeFace() {
     const B = makeBuf(-185, -440, 640, 1240);
     const hd = (x, y) => y < 60 ? ell(x, y, MX, 60, 212, 268) < 1 : Math.pow(Math.abs(x - MX) / 212, 2.5) + Math.pow((y - 60) / 456, 2.9) < 1;
-    const pore = (x, y) => (hash(x >> 1, y >> 1) > .975 ? -.05 : 0) + (vnoise(x / 26, y / 26, 3) - .5) * .05;
+    const pore = (x, y) => (vnoise(x / 26, y / 26, 3) - .5) * .05;
     // neck, shirt
     layer(B, [30, 420, 210, 260], M.skin, (x, y) => Math.abs(x - MX) < 74 + Math.max(0, y - 560) * .25, { R: 40, soft: 5, paint: (x, y, l) => l * .72 + pore(x, y) });
     layer(B, [-185, 550, 640, 250], M.shirt, (x, y) => y > 580 + ((x - MX) / 90) ** 2 * 6 - (Math.abs(x - MX) < 84 ? 0 : 16) && y > 566 + Math.max(0, Math.abs(x - MX) - 190) * .4 && ell(x, y, MX, 556, 84, 46) > 1, { R: 24, soft: 5, shadow: .3, bump: (x, y) => 3 * Math.sin(x / 19 + Math.sin(y / 23) * 2), paint: (x, y, l) => l + ((x + y) % 4 === 0 ? -.05 : 0) - (ell(x, y, MX, 556, 95, 57) < 1 ? .16 : 0) });
@@ -203,7 +203,7 @@ const drawOutside = (() => {
         const i = by * B.w + bx, id = B.id[i]; sid[p] = id; if (!id) continue;
         let l = B.lum[i], m = B.mat[i], b = BAY[(y & 3) * 4 + (x & 3)];
         if (avg && bx + o1 < B.w && by + o1 < B.h) l = (l + B.lum[i + o1] + B.lum[i + o1 * B.w] + B.lum[i + o1 * B.w + o1]) / 4;
-        const f = B.fill[i]; if (f && b + .5 < fillOn) { m = M.fill; l = f === 2 ? .02 : l * .5 + .42; }
+        const f = B.fill[i]; if (f && (bx + B.x0 - 94) / 64 < fillOn) { m = M.fill; l = f === 2 ? .02 : l * .5 + .42; }
         out[p] = tone(m, l, b);
       }
     }
@@ -314,7 +314,7 @@ const drawOutside = (() => {
 
   // ---- macro: straight down on the chewing surface ----
   const NT = Float32Array.from({ length: 16384 }, (_, i) => hash(i & 127, i >> 7));
-  const RAG = Float32Array.from({ length: 2048 }, (_, i) => { const th = i / 2048 * TAU; return 1 + .13 * Math.sin(th * 3 + 1) + .07 * Math.sin(th * 7) + .04 * Math.sin(th * 17 + 2) + .03 * Math.sin(th * 41); });   // ragged pit edge by angle
+  const RAG = Float32Array.from({ length: 2048 }, (_, i) => { const th = i / 2048 * TAU; return 1 + .13 * Math.sin(th * 3 + 1) + .07 * Math.sin(th * 7) + .03 * Math.sin(th * 13 + 2); });   // ragged pit edge by angle
   const PIT = { x: 135, y: 236, r: 12 }; let mac;
   function bakeMacro() {
     const pad = 12, w = PW + pad * 2, h = PH + pad * 2, H = new Float32Array(w * h), L = new Float32Array(w * h), C = new Float32Array(w * h), LC = new Float32Array(w * h), E = new Float32Array(w * h);
@@ -340,7 +340,7 @@ const drawOutside = (() => {
     for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
       const i = y * w + x; let nx = (HB[i - 1] - HB[i + 1]) * .62, ny = (HB[i - w] - HB[i + w]) * .62, q = 1 / Math.hypot(nx, ny, 1), nl = (nx * LX + ny * LY + LZ) * q;
       L[i] += .16 + .74 * Math.max(0, nl); if (C[i - 3 * w - 2 > 0 ? i - 3 * w - 2 : i] > 0) L[i] *= .72;
-      const hh = j => { const k = clamp(CB[j] / 7); return 7 * Math.sqrt(1 - (1 - k) ** 2); }; nx = (hh(i - 1) - hh(i + 1)) / 2; ny = (hh(i - w) - hh(i + w)) / 2; q = 1 / Math.hypot(nx, ny, 1); nl = (nx * LX + ny * LY + LZ) * q; LC[i] = nl > .955 ? 1.2 : .08 + .74 * Math.max(0, nl);
+      const hh = j => { const k = clamp(CB[j] / 7); return 7 * Math.sqrt(1 - (1 - k) ** 2); }; nx = (hh(i - 1) - hh(i + 1)) / 2; ny = (hh(i - w) - hh(i + w)) / 2; q = 1 / Math.hypot(nx, ny, 1); nl = (nx * LX + ny * LY + LZ) * q; LC[i] = nl > .955 ? 1.2 : .13 + .74 * Math.max(0, nl);
     }
     return { pad, w, h, L, C: CB, LC, E };
   }
@@ -353,12 +353,12 @@ const drawOutside = (() => {
       const dx = X - PIT.x, dy = Y - PIT.y;
       const near = dx * dx + dy * dy < 1600; let r = 99;
       if (near) { r = Math.sqrt(dx * dx + dy * dy * .85) / pr * RAG[(Math.atan2(dy, dx) / TAU + 1) * 2048 & 2047]; }
-      const gx = Math.floor(X * oct * .5), gy = Math.floor(Y * oct * .5), gh = NT[(gy & 127) << 7 | gx & 127], gn = gh - .5;
-      if (c > 0) col = c * z < 1.1 ? PAL[M.cara * 8] : tone(M.cara, (LC[i] * k0 + LC[i + 1] * k1 + LC[i + w] * k2 + LC[i + w + 1] * k3) + (gh > .97 ? .2 : 0), bay);
-      else if (r < 1) { const lit = near ? (dx * .55 + dy * .7) / pr : 0; const step = r > .86 ? .52 : r > .7 ? .36 : r > .52 ? .2 : r > .4 ? .08 : -.1; col = r > 1 - 1.3 / (z * pr) ? PAL[M.decay * 8 + 2] : tone(M.decay, step + lit * .3 + gn * .16 * (r > .4 ? 1 : 0), bay); }
-      else { const e = (E[i] * k0 + E[i + 1] * k1 + E[i + w] * k2 + E[i + w + 1] * k3) ; let l = (L[i] * k0 + L[i + 1] * k1 + L[i + w] * k2 + L[i + w + 1] * k3) + gn * .06;
+      const gx = Math.floor(X * oct * .5), gy = Math.floor(Y * oct * .5), gh = NT[(gy & 127) << 7 | gx & 127];
+      if (c > 0) col = c * z < 1.1 ? PAL[M.cara * 8] : tone(M.cara, (LC[i] * k0 + LC[i + 1] * k1 + LC[i + w] * k2 + LC[i + w + 1] * k3), bay);
+      else if (r < 1) { const lit = near ? (dx * .55 + dy * .7) / pr : 0; const step = r > .86 ? .52 : r > .7 ? .36 : r > .52 ? .2 : r > .4 ? .08 : -.1; col = r > 1 - 1.3 / (z * pr) ? PAL[M.decay * 8 + 2] : tone(M.decay, step + lit * .3, bay); }
+      else { const e = (E[i] * k0 + E[i + 1] * k1 + E[i + w] * k2 + E[i + w + 1] * k3) ; let l = (L[i] * k0 + L[i + 1] * k1 + L[i + w] * k2 + L[i + w + 1] * k3);
         if (e < 0) { col = e > -.02 ? PAL[M.gum * 8] : tone(M.gum, .34 + (gh > .85 ? .14 : 0) + clamp(-e) * .3, bay); }
-        else { const st = r < 2.2 ? (2.2 - r) / 1.2 : 0; col = st > .12 && st + bay * .5 + gn * .25 > .55 ? tone(M.decay, .62 + (l - .5) * .7, bay) : tone(M.tooth, l - st * .16, bay); } }
+        else { const st = r < 2.2 ? (2.2 - r) / 1.2 : 0; col = st + bay * .08 > .5 ? tone(M.decay, .62 + (l - .5) * .7, bay) : tone(M.tooth, l - st * .16, bay); } }
       out[p] = col;
     }
     for (let i = 0; i < 190; i++) {   // sugar grains lie on the caramel and in the grooves

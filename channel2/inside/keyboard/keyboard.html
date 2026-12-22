@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Inside the keyboard</title>
+<style>@font-face{font-family:Silk;src:url(../fonts/silkscreen.woff2)}html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="2160" height="3840"></canvas><script src="../core.js"></script><script src="beats.js"></script><script src="../nib.js"></script><script src="keyboard.js"></script>
+<script>
+const C = document.getElementById('c'), X = C.getContext('2d'), wc = document.createElement('canvas'); wc.width = 312; wc.height = 560; const WORLD = wc.getContext('2d');
+const TYPED = [[0, 2.3, 'new keyboard who dis', 0], [DROP, K.old + 1, 'eating lunch at my desk lol', 1], [K.old + 1.2, K.coffee, 'why is the J key crunchy', 1], [K.coffee + .2, K.short, 'NO NO NO MY COFFEE', 1], [K.short + .1, K.blast, 'is it supposed to spark??', 1], [K.blast, K.win, 'hhhhhhhhhhhhhhhhhhhhhh', 1], [K.win + .1, 30, 'new keyboard who dis', 1]];
+const LABELS = [[DROP + .45, DROP + 2, 'KEYCAP', () => [kx(HOME) + 20, 162], 690], [DROP + 2.2, K.run - .1, 'NIB', t => [kx(nibKey(t)) - 13, 238], 120], [K.run + .4, K.old - .4, 'SPRING', t => [kx(Math.floor(nibKey(t) + 1)) + 6, 243], 660], [K.old + .5, K.coffee - .4, 'OLD CRUMBS', () => [kx(7.62), 243], 320], [K.coffee + .5, K.short - .4, 'COFFEE', t => [kx(nibKey(t)) - 42, surf(kx(nibKey(t)) - 42, t) + 5], 90], [K.short + .3, K.charge - .2, 'SHORT CIRCUIT', () => [kx(HOME) - 42, 291], 270], [K.win + .15, K.refit + .1, 'NIB 1 - HUMAN 0', null, 60]];
+function txt(s, x, y, size, col = '#fff') { X.font = `${size}px Silk`; X.textBaseline = 'top'; X.fillStyle = '#04100f'; for (const [a, b] of [[-6, 0], [6, 0], [0, -6], [0, 6], [6, 6], [-6, -6], [6, -6], [-6, 6]]) X.fillText(s, x + a, y + b); X.fillStyle = col; X.fillText(s, x, y); }
+function render(t) {
+  t %= DUR;   // 30 s is frame 0 again
+  X.setTransform(2, 0, 0, 2, 0, 0); X.imageSmoothingEnabled = false; const hit = thump(t), cam = kcamAt(t), s = 4 * cam.z * (1 + .03 * hit), f = Math.floor(t * 30 + 1e-6), big = t >= K.blast && t < K.win; cam.y += hit * 4 + (big ? (hash(f, 2) - .5) * 5 : 0); cam.x += big ? (hash(f, 1) - .5) * 5 : 0;
+  const x0 = Math.round(cam.x) - 156; drawKeyboard(WORLD, t, x0); X.fillStyle = '#04070f'; X.fillRect(0, 0, 1080, 1920); X.drawImage(wc, 540 - (cam.x - x0) * s, 960 - (cam.y + SY) * s, 312 * s, 560 * s);
+  vignette(X); if (big && t < K.blast + .1) { X.fillStyle = `rgba(255,248,214,${(.8 * (1 - (t - K.blast) / .1)).toFixed(2)})`; X.fillRect(0, 0, 1080, 1920); }
+  for (const [a, b, l, tgt, x] of LABELS) if (t >= a && t < b) {
+    const y = 400, k = clamp((t - a) / .18); X.font = '60px Silk'; const w = X.measureText(l).width, xx = Math.min(x, 1010 - w);
+    if (tgt) { const [wx, wy] = tgt(t), tx = 540 + (wx - cam.x) * s, ty = 960 + (wy - cam.y) * s, sx = clamp(tx, xx + 12, xx + w - 12), sy = y + 74, ex = lerp(sx, tx, k), ey = lerp(sy, ty, k);
+      for (const [c, lw] of [['#04100f', 16], ['#fff', 6]]) { X.strokeStyle = c; X.lineWidth = lw; X.beginPath(); X.moveTo(sx, sy); X.lineTo(ex, ey); X.stroke(); }
+      if (k === 1) for (const [r, c] of [[18, '#04100f'], [12, '#fff'], [6, '#04100f']]) { X.fillStyle = c; X.fillRect(tx - r, ty - r, r * 2, r * 2); } }
+    X.fillStyle = '#04100f'; X.fillRect(xx - 24, y - 14, w + 48, 88); X.fillStyle = tgt ? '#13213a' : '#7a2412'; X.fillRect(xx - 18, y - 8, w + 36, 76); txt(l.slice(0, Math.ceil(k * l.length)), xx, y, 60, tgt ? '#fff' : '#ffe789'); }
+  const m = TYPED.findLast(m => t >= m[0]);   // what the human types, in a chat bar at the top
+  if (m) { const n = m[3] ? Math.ceil(clamp((t - m[0]) / ((m[1] - m[0]) * .75)) * m[2].length) : m[2].length, sh = (hit * 6) | 0; X.fillStyle = '#04100f'; X.fillRect(52, 212 + sh, 976, 116); X.fillStyle = '#26354d'; X.fillRect(60, 220 + sh, 960, 100); X.fillStyle = '#101a2b'; X.fillRect(66, 226 + sh, 948, 88);
+    X.font = '46px Silk'; X.textBaseline = 'top'; X.fillStyle = '#eaf4ff'; let str = m[2].slice(0, n); while (X.measureText(str).width > 860) str = str.slice(1); X.fillText(str, 92, 246 + sh); if (t % .5 < .3) { X.fillStyle = '#7ff0d8'; X.fillRect(100 + X.measureText(str).width, 246 + sh, 22, 48); } }
+}
+window.render = render;
+</script></body></html>

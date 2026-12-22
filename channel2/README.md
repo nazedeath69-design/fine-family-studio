@@ -13,6 +13,9 @@ licensed set (`skills/fine-family-studio/assets/sfx/CREDITS.md`, `assets/music/C
 
 ## Inside (pixel-art cutaway loops, `inside/`)
 30 s, no narration: time stamps, pointer labels, seamless loop. `core.js` holds the clock and pixel helpers, `cap.js` captures frames (`PAGE=` picks the page).
-- **Inside a cavity**: `inside/render.sh` (`outside.js` face shots, `tooth.js` cross-section, `actors.js` bacteria and tools, `music.py`, `cues.py`).
+- **Inside a cavity**: `inside/render.sh` (`outside.js` face shots, `tooth.js` cross-section, `actors.js` bacteria and tools, `phonk_theme.py`, `cues.py`).
 - **The Forgotten Sandwich**: `inside/sandwich/render.sh`, first episode with **Nib**, the angry toast crumb in a hard hat. `sound.py` writes the phonk loop; `warp()` puts every day jump on a beat.
+- **Inside the Keyboard**: `inside/keyboard/render.sh`. Nib lives under the H key; every kick drum in `beats.js` slams a key.
+- **Inside the Washing Machine**: `inside/washer/render.sh`. Nib in a jeans pocket; the drum swings on the beat, the spin cycle is the drop.
+- `nib.js` is Nib (one design for all episodes), `tools/phonk.py` the shared phonk kit. Output is 2160x3840. `node inside/thumbs.js outdir` makes the thumbnails.
 - Font: Silkscreen (OFL, licence in `inside/fonts/`). All art, music and effects are our own.

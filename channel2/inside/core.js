@@ -36,3 +36,10 @@ const fillK = t => clamp((t - T.fill - .2) / 2.4);     // 0..1: how much of the 
 // camera for the cross-section: [t, centre x, centre y, zoom] (zoom 1 = whole 270x480 world window)
 const CAM = [[2.4, 135, 300, 1.25], [3.39, 135, 305, 1.35], [3.4, 135, 250, 1], [6.5, 135, 235, 1.1], [7.3, 135, 185, 1.9], [9.5, 135, 190, 1.9], [10.2, 135, 215, 1.5], [12.5, 135, 235, 1.4], [15.5, 135, 270, 1.25], [16.3, 135, 330, 1.6], [18, 135, 325, 1.6], [18.5, 135, 240, 1], [21, 135, 240, 1.05], [21.6, 135, 250, 1.2], [24.5, 135, 240, 1.15], [25, 135, 205, 1.25], [26.5, 135, 235, 1]];
 function camAt(t) { let i = 0; while (i < CAM.length - 2 && CAM[i + 1][0] <= t) i++; const a = CAM[i], b = CAM[i + 1], k = smooth((t - a[0]) / (b[0] - a[0])); return { x: lerp(a[1], b[1], k), y: lerp(a[2], b[2], k), z: lerp(a[3], b[3], k) }; }
+let VIG; function vignette(X) {   // soft darkening at the edges: depth, and the eye goes to the middle
+  if (!VIG) { VIG = X.createRadialGradient(540, 960, 520, 540, 960, 1180); VIG.addColorStop(0, 'rgba(0,4,10,0)'); VIG.addColorStop(1, 'rgba(0,4,10,.5)'); } X.fillStyle = VIG; X.fillRect(0, 0, 1080, 1920);
+}
+const thump = t => typeof KICKS === 'undefined' ? 0 : KICKS.reduce((m, k) => { const u = (t - k + DUR) % DUR; return Math.max(m, u < .5 ? Math.exp(-u * 11) : 0); }, 0);   // 1 on a kick, fading; KICKS comes from beats.js
+// "Inside a cavity" on a 128 BPM grid: beat 0 is the candy impact. Real time -> story time, so every chapter starts on a beat.
+const GRID = [[0, 0], [.45, .45], ...[[2.4, 4], [3.4, 6], [6.5, 13], [9.5, 19], [12.5, 26], [15.5, 32], [18, 38], [21, 44], [24.5, 51], [26.5, 56], [29, 61]].map(([s, b]) => [s, .45 + b * 60 / 128]), [30, 30]];
+function storyTime(t) { let i = 0; while (i < GRID.length - 2 && GRID[i + 1][1] <= t) i++; const a = GRID[i], b = GRID[i + 1]; return lerp(a[0], b[0], (t - a[1]) / (b[1] - a[1])); }

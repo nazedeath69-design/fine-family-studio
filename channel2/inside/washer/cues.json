@@ -1,0 +1,328 @@
+{
+ "length": 30.05,
+ "lufs": -14,
+ "bus_ratio": 1.5,
+ "cues": [
+  {
+   "t": 0,
+   "layer": "MUS",
+   "snd": "./music/theme.wav",
+   "g": -14,
+   "d": 30.05,
+   "desc": "phonk loop"
+  },
+  {
+   "t": 0.0,
+   "layer": "SFX",
+   "snd": "./sfx/flop.wav",
+   "g": -6,
+   "desc": "the next jeans land"
+  },
+  {
+   "t": 0.35,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 2.45,
+   "layer": "SFX",
+   "snd": "./sfx/pour.wav",
+   "g": -15,
+   "desc": "water pours in"
+  },
+  {
+   "t": 2.9,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 3.25,
+   "layer": "SFX",
+   "snd": "./sfx/flop.wav",
+   "g": -14,
+   "desc": "sock, coin and tissue drop in"
+  },
+  {
+   "t": 3.35,
+   "layer": "SFX",
+   "snd": "./sfx/clink.wav",
+   "g": -17,
+   "desc": "coin"
+  },
+  {
+   "t": 6.431,
+   "layer": "SFX",
+   "snd": "./sfx/slosh.wav",
+   "g": -15,
+   "desc": "the drum swings",
+   "rate": 1.1
+  },
+  {
+   "t": 6.85,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 7.369,
+   "layer": "SFX",
+   "snd": "./sfx/slosh.wav",
+   "g": -17,
+   "desc": "and swings back",
+   "rate": 0.95
+  },
+  {
+   "t": 8.306,
+   "layer": "SFX",
+   "snd": "./sfx/slosh.wav",
+   "g": -17,
+   "desc": "the drum swings",
+   "rate": 1
+  },
+  {
+   "t": 8.4,
+   "layer": "SFX",
+   "snd": "./sfx/clink.wav",
+   "g": -20,
+   "desc": "coin on the drum",
+   "rate": 1.1
+  },
+  {
+   "t": 9.244,
+   "layer": "SFX",
+   "snd": "./sfx/slosh.wav",
+   "g": -17,
+   "desc": "and swings back",
+   "rate": 0.88
+  },
+  {
+   "t": 10.181,
+   "layer": "SFX",
+   "snd": "./sfx/slosh.wav",
+   "g": -15,
+   "desc": "the drum swings",
+   "rate": 0.9
+  },
+  {
+   "t": 10.3,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 10.603,
+   "layer": "SFX",
+   "snd": "./../sfx/bubbling.wav",
+   "g": -20,
+   "desc": "bubbles",
+   "d": 2.5,
+   "fi": 0.3,
+   "fo": 0.5
+  },
+  {
+   "t": 11.119,
+   "layer": "SFX",
+   "snd": "./sfx/slosh.wav",
+   "g": -17,
+   "desc": "and swings back",
+   "rate": 1.05
+  },
+  {
+   "t": 11.975,
+   "layer": "SFX",
+   "snd": "./../sfx/crumble.wav",
+   "g": -18,
+   "desc": "the tissue falls apart"
+  },
+  {
+   "t": 12.056,
+   "layer": "SFX",
+   "snd": "./sfx/slosh.wav",
+   "g": -17,
+   "desc": "the drum swings",
+   "rate": 1.1
+  },
+  {
+   "t": 12.525,
+   "layer": "SFX",
+   "snd": "./sfx/clink.wav",
+   "g": -20,
+   "desc": "coin on the drum",
+   "rate": 1.1
+  },
+  {
+   "t": 12.7,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 12.994,
+   "layer": "SFX",
+   "snd": "./sfx/slosh.wav",
+   "g": -17,
+   "desc": "and swings back",
+   "rate": 0.95
+  },
+  {
+   "t": 13.931,
+   "layer": "SFX",
+   "snd": "./sfx/slosh.wav",
+   "g": -15,
+   "desc": "the drum swings",
+   "rate": 1
+  },
+  {
+   "t": 14.869,
+   "layer": "SFX",
+   "snd": "./sfx/slosh.wav",
+   "g": -17,
+   "desc": "and swings back",
+   "rate": 0.88
+  },
+  {
+   "t": 15.575,
+   "layer": "SFX",
+   "snd": "./sfx/gurgle.wav",
+   "g": -13,
+   "desc": "drain"
+  },
+  {
+   "t": 17.3,
+   "layer": "SFX",
+   "snd": "./sfx/pour.wav",
+   "g": -16,
+   "desc": "clean water",
+   "d": 1.5,
+   "fo": 0.3,
+   "rate": 1.1
+  },
+  {
+   "t": 17.681,
+   "layer": "SFX",
+   "snd": "./sfx/slosh.wav",
+   "g": -15,
+   "desc": "the drum swings",
+   "rate": 1.1
+  },
+  {
+   "t": 18.0,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 18.525,
+   "layer": "SFX",
+   "snd": "./sfx/clink.wav",
+   "g": -20,
+   "desc": "coin on the drum",
+   "rate": 1.1
+  },
+  {
+   "t": 18.619,
+   "layer": "SFX",
+   "snd": "./sfx/slosh.wav",
+   "g": -17,
+   "desc": "and swings back",
+   "rate": 0.95
+  },
+  {
+   "t": 19.556,
+   "layer": "SFX",
+   "snd": "./sfx/slosh.wav",
+   "g": -17,
+   "desc": "the drum swings",
+   "rate": 1
+  },
+  {
+   "t": 20.212,
+   "layer": "SFX",
+   "snd": "./sfx/gurgle.wav",
+   "g": -16,
+   "desc": "drain again",
+   "rate": 1.15
+  },
+  {
+   "t": 20.494,
+   "layer": "SFX",
+   "snd": "./sfx/slosh.wav",
+   "g": -17,
+   "desc": "and swings back",
+   "rate": 0.88
+  },
+  {
+   "t": 21.15,
+   "layer": "SFX",
+   "snd": "./sfx/motor.wav",
+   "g": -11,
+   "desc": "spin cycle winds up"
+  },
+  {
+   "t": 21.65,
+   "layer": "SFX",
+   "snd": "./../sandwich/sfx/charge.wav",
+   "g": -11,
+   "desc": "Nib powers up"
+  },
+  {
+   "t": 24.9,
+   "layer": "SFX",
+   "snd": "./sfx/burst.wav",
+   "g": -3,
+   "desc": "he bursts out"
+  },
+  {
+   "t": 25.15,
+   "layer": "SFX",
+   "snd": "./../sandwich/sfx/steam.wav",
+   "g": -18,
+   "desc": "steam"
+  },
+  {
+   "t": 25.62,
+   "layer": "SFX",
+   "snd": "./../sandwich/sfx/steam.wav",
+   "g": -18,
+   "desc": "steam"
+  },
+  {
+   "t": 26.09,
+   "layer": "SFX",
+   "snd": "./../sandwich/sfx/steam.wav",
+   "g": -18,
+   "desc": "steam"
+  },
+  {
+   "t": 26.955,
+   "layer": "SFX",
+   "snd": "./../sfx/boing.wav",
+   "g": -16,
+   "desc": "lands"
+  },
+  {
+   "t": 27.275,
+   "layer": "SFX",
+   "snd": "./../sfx/sparkle.wav",
+   "g": -16,
+   "desc": "squeaky clean"
+  },
+  {
+   "t": 29.45,
+   "layer": "SFX",
+   "snd": "./../sfx/zoom_whoosh.wav",
+   "g": -19,
+   "desc": "jeans fall",
+   "d": 0.5,
+   "fo": 0.1
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><title>Inside: a cavity</title>
 <style>@font-face{font-family:Silk;src:url(fonts/silkscreen.woff2)}html,body{margin:0;background:#000}canvas{display:block}</style></head>
-<body><canvas id="c" width="1080" height="1920"></canvas>
-<script src="core.js"></script><script src="outside.js"></script><script src="tooth.js"></script><script src="actors.js"></script>
+<body><canvas id="c" width="2160" height="3840"></canvas>
+<script src="core.js"></script><script src="beats.js"></script><script src="outside.js"></script><script src="tooth.js"></script><script src="actors.js"></script>
 <script>
 const C = document.getElementById('c'), X = C.getContext('2d');
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c.getContext('2d'); };
@@ -11,34 +11,37 @@ const STAMPS = [[T.sugar, 'SECONDS'], [T.acid, 'MINUTES', 1], [T.enamel, 'MONTHS
 const at = (name, fx, fy) => t => (typeof ACTOR_TARGETS !== 'undefined' && ACTOR_TARGETS[name]) ? ACTOR_TARGETS[name](t) : [fx, fy];
 // pointer labels: [from, to, text, target(t) in world px, text position on the 1080x1920 frame, 'l' or 'r' side]
 const LABELS = [
-  [3.9, 6.3, 'SUGAR', at('sugar', 150, 166), 640, 330], [7.0, 8.2, 'BACTERIA', at('bacteria', 120, 160), 110, 330], [8.3, 9.4, 'ACID', at('acid', 140, 170), 700, 330],
-  [10.2, 12.3, 'ENAMEL', () => [185, 200], 640, 330], [13.2, 15.3, 'DENTIN', () => [215, 290], 660, 330], [16.2, 17.8, 'NERVE', () => [138, 372], 660, 330],
-  [18.8, 20.4, 'DRILL', at('drill', 135, 280), 110, 330], [21.4, 22.5, 'RESIN', () => [140, 322], 110, 330], [22.6, 24.0, 'CURING LIGHT', at('light', 135, 200), 110, 330]];
-function txt(s, x, y, size) {
-  X.font = `${size}px Silk`; X.textBaseline = 'top'; X.textAlign = 'left';
-  X.fillStyle = '#04100f'; for (const [dx, dy] of [[-6, 0], [6, 0], [0, -6], [0, 6], [6, 6], [-6, -6], [6, -6], [-6, 6]]) X.fillText(s, x + dx, y + dy);
-  X.fillStyle = '#fff'; X.fillText(s, x, y);
+  [3.9, 6.3, 'SUGAR', at('sugar', 150, 166), 640, 330], [7.0, 8.25, 'BACTERIA', at('bacteria', 120, 160), 110, 330], [8.3, 9.9, 'ACID', at('acid', 140, 170), 740, 330],
+  [10.2, 12.3, 'ENAMEL', () => [190, 205], 700, 330], [13.2, 15.3, 'DENTIN', () => [215, 290], 700, 330], [16.2, 17.8, 'NERVE', () => [139, 384], 700, 760],
+  [18.8, 20.4, 'DRILL', at('drill', 135, 280), 110, 330], [21.4, 22.58, 'RESIN', () => [120, 326], 76, 1000], [22.6, 24.0, 'CURING LIGHT', at('light', 135, 200), 110, 330]];
+const box = (c, x, y, w, h) => { X.fillStyle = c; X.fillRect(x + 4, y, w - 8, h); X.fillRect(x, y + 4, w, h - 8); };   // rounded by one pixel
+function txt(s, x, y, w, rim) {   // 64 px = Silkscreen on an 8 px grid; a solid plate keeps it readable over any art
+  box('#04100f', x - 24, y - 10, w + 48, 84); box(rim, x - 20, y - 6, w + 40, 76); box('#0a1f1e', x - 16, y - 2, w + 32, 68);
+  X.font = '64px Silk'; X.textBaseline = 'top'; X.textAlign = 'left'; X.fillStyle = '#fff'; X.fillText(s, x, y);
 }
-function render(t) {
-  X.setTransform(1, 0, 0, 1, 0, 0); X.imageSmoothingEnabled = false; let cam = null;
-  if (t < T.teaser || t >= T.out) { drawOutside(OUTB, t); X.drawImage(OUTB.canvas, 0, 0, 1080, 1920); }
+function render(real) {
+  const t = storyTime(real), hit = thump(real);
+  X.setTransform(2, 0, 0, 2, 0, 0); X.imageSmoothingEnabled = false; let cam = null;
+  if (t < T.teaser || t >= T.out) { drawOutside(OUTB, t); const e = 27 * hit; X.drawImage(OUTB.canvas, -e, -e * 16 / 9, 1080 + 2 * e, 1920 + 2 * e * 16 / 9); }
   else {
-    cam = camAt(t); WORLD.setTransform(1, 0, 0, 1, 0, 0); WORLD.clearRect(0, 0, 310, 640); WORLD.setTransform(1, 0, 0, 1, WOX, WOY);
+    cam = camAt(t); cam.z *= 1 + .035 * hit; WORLD.setTransform(1, 0, 0, 1, 0, 0); WORLD.clearRect(0, 0, 310, 640); WORLD.setTransform(1, 0, 0, 1, WOX, WOY);
     drawTooth(WORLD, t); drawActors(WORLD, t);
     const s = 4 * cam.z; X.fillStyle = '#04100f'; X.fillRect(0, 0, 1080, 1920);
     X.drawImage(WORLD.canvas, 540 - (cam.x + WOX) * s, 960 - (cam.y + WOY) * s, 310 * s, 640 * s);
   }
   for (const [a, b, s, tgt, x, y] of LABELS) if (cam && tgt && t >= a && t < b) {
     const k = clamp((t - a) / .18), [wx, wy] = tgt(t), sc = 4 * cam.z, tx = 540 + (wx - cam.x) * sc, ty = 960 + (wy - cam.y) * sc;
-    X.font = '60px Silk'; const w = X.measureText(s).width, x0 = Math.min(x, 1010 - w), sx = x0 + w / 2, sy = y + 78, ex = lerp(sx, tx, k), ey = lerp(sy, ty, k);
-    for (const [c, lw] of [['#04100f', 14], ['#fff', 5]]) { X.strokeStyle = c; X.lineWidth = lw; X.beginPath(); X.moveTo(sx, sy); X.lineTo(ex, ey); X.stroke(); }
-    if (k === 1) { X.lineWidth = 6; X.strokeStyle = '#fff'; X.fillStyle = '#04100f'; X.beginPath(); X.arc(tx, ty, 13, 0, TAU); X.fill(); X.stroke(); }
-    txt(s.slice(0, Math.ceil(k * s.length)), x0, y, 60);
+    X.font = '64px Silk'; const w = X.measureText(s).width, x0 = Math.min(x, 996 - w), sx = (x0 + w / 2) / 4, sy = (y + 60) / 4, ex = lerp(sx, tx / 4, k), ey = lerp(sy, ty / 4, k);
+    X.save(); X.scale(4, 4); line(X, sx - 1, sy, ex - 1, ey, '#04100f', 4); line(X, sx, sy + 1, ex, ey + 1, '#fff', 2);   // pointer in 4 px steps
+    if (k === 1) { const p = .5 + .5 * Math.sin((t - a) * TAU * 1.5); disc(X, ex, ey, 6, '#04100f'); disc(X, ex, ey, 5, '#fff'); disc(X, ex, ey, 2 + p, '#0a9c8c'); }
+    X.restore(); txt(s.slice(0, Math.ceil(k * s.length)), x0, y - 12 * Math.sin(k * Math.PI), w, '#d8fff6');
   }
   const st = STAMPS.findLast(s => t >= s[0]);
   if (st && st[1]) {   // teal play / fast-forward arrows, blinking once a second
-    if (t % 1 < .75) for (let n = 0; n <= (st[2] || 0); n++) { X.fillStyle = '#7ff0d8'; for (let i = 0; i < 5; i++) X.fillRect(64 + n * 26 + i * 5, 222 + i * 5, 5, 50 - i * 10); }
-    txt(st[1], st[2] ? 128 : 102, 214, 52);
+    const u = clamp((t - st[0]) / .25), sl = Math.round((Math.pow(1 - u, 3) * -90 + Math.sin(u * Math.PI) * 5)) * 4, x = (st[2] ? 144 : 116) + sl;   // slides in, overshoots, settles
+    X.font = '64px Silk'; txt(st[1], x, 206, X.measureText(st[1]).width, '#2aa39c');
+    box('#04100f', x - 100 + (st[2] ? 0 : 28), 196, st[2] ? 88 : 60, 84); box('#0f5c57', x - 96 + (st[2] ? 0 : 28), 200, st[2] ? 80 : 52, 76);
+    for (let n = 0; n <= (st[2] || 0); n++) { X.fillStyle = t % 1 < .75 ? '#9ffbe6' : '#1c8a80'; for (let i = 0; i < 6; i++) X.fillRect(x - (st[2] ? 86 : 58) + n * 28 + i * 4, 214 + i * 4, 4, 48 - i * 8); }
   }
 }
 window.render = render;

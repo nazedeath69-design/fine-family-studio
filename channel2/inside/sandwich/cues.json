@@ -224,7 +224,7 @@
    "t": 21.15,
    "layer": "SFX",
    "snd": "./sfx/charge.wav",
-   "g": -15,
+   "g": -8,
    "desc": "Nib powers up"
   },
   {
@@ -246,14 +246,14 @@
    "t": 23.025,
    "layer": "SFX",
    "snd": "./sfx/blast.wav",
-   "g": -9,
+   "g": -3,
    "desc": "beam right"
   },
   {
    "t": 23.728,
    "layer": "SFX",
    "snd": "./sfx/blast.wav",
-   "g": -10,
+   "g": -3,
    "desc": "beam left",
    "rate": 0.92
   },
