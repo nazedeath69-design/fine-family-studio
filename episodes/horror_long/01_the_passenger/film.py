@@ -7,6 +7,8 @@ LINES = json.load(open(f'{D}/lines.json')); _w = f'{D}/voice/words.json'
 if os.path.exists(_w): VO = json.load(open(_w))
 else: VO = [dict(file='', dur=len(l['text'].split()) / 2.4 + .3, words=[[w, k / 2.4, (k + 1) / 2.4 - .05] for k, w in enumerate(l['text'].split())]) for l in LINES]   # estimate until the voices are recorded
 for l, v in zip(LINES, VO):
+    v['mute'] = {'tired': 1.38, 'sad': .79, 'determined': .79}.get(l.get('emo'), 0)   # vo.py puts the same sigh or breath before these lines; the mix silences it (no breathing noises), so mouths and subtitles start after it too
+    if v['mute'] and v['words']: v['words'][0][1] = max(v['words'][0][1], v['mute'])
     if l.get('fx') == 'counter': v['dur'] /= .84; v['words'] = [[w, a / .84, b / .84] for w, a, b in v['words']]   # the mix plays the Counter slower and deeper
 # ---- silence before each line (s); 1.1 unless the story needs more
 GAP = [1.1] * len(LINES)
@@ -66,7 +68,7 @@ def srt():
         ws = l['text'].split(); c = []; k0 = 0
         for k, x in enumerate(ws):
             c.append(x)
-            if x[-1] in '.?' and len(' '.join(c)) > 24 or len(' '.join(c)) > 70 or k == len(ws) - 1: o.append((T0[i] + v['words'][k0][1], T0[i] + (v['words'][k + 1][1] if k + 1 < len(ws) else v['dur'] + .2) - .02, ' '.join(c))); c = []; k0 = k + 1
+            if x[-1] in '.?' and len(' '.join(c)) > 24 or len(' '.join(c)) > 70 or k == len(ws) - 1: o.append((T0[i] + v['words'][k0][1], T0[i] + (v['words'][k + 1][1] if k + 1 < len(ws) else v['dur'] + .2) - .02, ' '.join(c).replace('call it it.', 'call it "it".'))); c = []; k0 = k + 1
     open(f'{D}/the_passenger.srt', 'w').write('\n'.join(f'{n + 1}\n{f(a)} --> {f(b)}\n{t}\n' for n, (a, b, t) in enumerate(o)))
 def encode(fr, fn, audio=None): 
     p = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', 'pipe:0', '-vf', f'scale={W * K}:{H * K}:flags=neighbor:out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-threads', '1', '-preset', 'veryfast', '-crf', '16', '-g', '60', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', fn], stdin=subprocess.PIPE)

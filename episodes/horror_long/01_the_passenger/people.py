@@ -789,7 +789,7 @@ def blue_bus(j, wv=0):   # an ordinary blue bus from behind, painted for its dis
         if z > .6: o.put(o.rect(X(-3), Y(98), 1, 2) | o.rect(X(3), Y(98), 1, 2), 'void', S(1)); o.put(o.rect(X(-2), Y(95), max(2, 4 * z), 1), 'red', S(1))
         ty = 112 + wv; part(o, o.line([(X(-24), Y(ty)), (X(16), Y(ty + 1))], max(2, round(4 * z))), 'wood', 3); part(o, o.ell(X(20), Y(ty), 7 * z, 6 * z) | o.ell(X(31), Y(ty), 9 * z, 7.5 * z), 'wood', 6); o.put(o.ell(X(24), Y(ty), 2.4 * z, 2.4 * z), 'wood', S(1))
         for sd in (-1, 1): part(o, o.line([(X(sd * 11), Y(88)), (X(sd * 14), Y(ty - 3))], max(2, round(5 * z))), 'jean', 5)
-        q = (o.m > 0) & w; L.m[q], L.s[q], L.e[q] = o.m[q], o.s[q], 0
+        q = (o.m > 0) & w & ((L.xx * 7 + L.yy * 13) % 11 < 11 * (z - .3) / .14); L.m[q], L.s[q], L.e[q] = o.m[q], o.s[q], 0
     L.put(w & (np.abs(L.xx - X(0)) < .6), 'metal', S(4)) if z < .3 else None
     for sd in (-1, 1): pt(L, R(sd * 56 - 5, 50, 10, 16), 'red', 6); L.put(R(sd * 56 - 4, 49, 8, 7), 'eye', S(5), .85)
     pt(L, R(-34, 52, 68, 28), 'sky', 4); [L.put(R(-30, 48 - 6 * i, 60, 2), 'sky', S(2)) for i in range(4)] if z > .45 else None; pt(L, R(-62, 22, 124, 7), 'metal', 6); pt(L, R(-15, 34, 30, 9), 'white', 6)

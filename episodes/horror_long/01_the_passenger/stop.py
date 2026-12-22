@@ -608,7 +608,7 @@ def merge2(*Ls):
 def dash(t, T):   # how far he has run after t seconds: starts, runs, runs out of breath; always exactly to the same bench
     g = lambda u: (u * u / .2 if u < .1 else u - .05) - (max(0, u - .8) ** 2 / .4); q = min(1, t / (T - .7)); return 2 * PER * g(q) / g(1.)
 def c6_run(t, T, c):
-    cam = 34; S_ = dash(t, T); x = int(S_ // 3) * 3; v = dash(min(T, t + .05), T) - S_; P = []; P.append((once(sky, 'moon'), 0, 0, 1)); extra = 0; fl = flame(t); li = .30; near = .30; LX = []
+    cam = 34; S_ = dash(t, T); x = int(S_ // 3) * 3; v = dash(min(T, t + .05), T) - S_; P = []; P.append((once(sky, 'cloud'), 0, 0, 1)); extra = 0; fl = flame(t); li = .30; near = .30; LX = []
     for n in range(3):
         lx = 248 + n * PER - x
         if -260 < lx < W + 260: LX.append(lx); q = lamp(lx + swing(t), LAMP[1] - cam + 40, 165, fl, 1, 1.05); k = lamp(lx, GY + 10 - cam, 130, .62 * fl, 1.25, .5); li = li + q * 1.25 + k * 1.2; near = near + q * .8 + k * 1.7

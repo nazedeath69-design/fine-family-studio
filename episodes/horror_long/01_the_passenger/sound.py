@@ -35,7 +35,9 @@ CH = dict(hor=(-17, VOICE + 'equalizer=f=3200:t=q:w=1.2:g=2'),                  
 def voices(film, N):
     vo = np.zeros((N, 2), np.float32)
     for l, v, t in zip(film.LINES, film.VO, film.T0):
-        if v['file']: db, af = CH[l.get('fx') or l['who']]; put(vo, load(f"{D}/voice/{v['file']}", af='aresample=48000,' + af + ',apad=pad_dur=0.25'), t, db, .004, .02)
+        if v['file']:
+            db, af = CH[l.get('fx') or l['who']]
+            put(vo, load(f"{D}/voice/{v['file']}", af=f"aresample=48000,volume=0:enable='lt(t,{v['mute']})',{af},apad=pad_dur=0.25"), t, db, .004, .02)
     return vo
 
 def cues(film, bed, fx, mu):
