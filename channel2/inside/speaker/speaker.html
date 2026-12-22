@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>How a speaker works</title>
+<style>@font-face{font-family:Silk;src:url(../fonts/silkscreen.woff2)}html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="2160" height="3840"></canvas><script src="../core.js"></script><script src="beats.js"></script><script src="../nib.js"></script><script src="speaker.js"></script>
+<script>
+const C = document.getElementById('c'), X = C.getContext('2d'), wc = document.createElement('canvas'); wc.width = 312; wc.height = 560; const WORLD = wc.getContext('2d');
+// time, title, colour, word on the right
+const HEAD = [[0, 'BASS', '#b9a5ee', 'VOLUME'], [E.sig, '1 SIGNAL', '#ffc768', 'ELECTRICITY'], [E.coil, '2 COIL', '#ffc768', 'MAGNET ON'], [E.mag, '3 FORCE', '#ff7a6a', t => sig(t) >= 0 ? 'PUSH' : 'PULL'], [E.cone, '4 CONE', '#8fd0ff', 'MOVES AIR'], [E.up, 'TURN IT UP', '#ff7a3d', 'VOLUME'], [E.max, 'MAX VOLUME', '#ff5a4a', 'BASS'], [E.wave, '5 WAVE', '#8fd0ff', 'MOVES AIR'], [E.ear, '6 EARDRUM', '#ff9d8a', 'YOU HEAR IT'], [E.back + .3, 'TURN IT DOWN', '#b9a5ee', 'VOLUME'], [E.land, 'BASS', '#b9a5ee', 'VOLUME']];
+const LABELS = [[.2, E.sig - .3, 'PAPER CONE', t => [CX - 74, coneY(74) + cap(t) - REST], 90], [E.sig + .35, E.sig + 1.5, 'MUSIC AS CURRENT', t => [262, 222 + (cap(t) - REST) * .4], 230], [E.sig + 1.65, E.coil - .1, 'FLOWS BOTH WAYS', t => [236, 206 + cap(t) - REST], 260], [E.coil + .3, E.coil + 1.5, 'COPPER COIL', t => [CX - 34, 300 + cap(t) - REST], 90], [E.coil + 1.65, E.mag - .1, 'CURRENT = MAGNET', t => [CX + 34, 300 + cap(t) - REST], 230], [E.mag + .25, E.mag + 1.4, 'FIXED MAGNET', () => [CX + 61, 338], 470], [E.mag + 1.6, E.mag + 2.95, 'CURRENT FLIPS', t => [CX - 34, 300 + cap(t) - REST], 90], [E.mag + 3.1, E.mag + 4.45, 'SO FORCE FLIPS', () => null, 0], [E.mag + 4.6, E.cone - .1, 'SPRINGY CLOTH', t => [CX - 76, 250 + (cap(t) - REST) / 2], 90], [E.cone + .5, E.cone + 2.6, 'EACH PUSH SQUEEZES AIR', () => null, 0], [E.cone + 3, E.up - .1, 'LOUDER = BIGGER PUSH', () => null, 0], [E.max + .3, E.wave - .1, '50 HZ = 50 SHAKES A SEC', () => null, 0], [E.wave + .5, E.ear - .3, '343 METERS A SECOND', () => null, 0], [E.ear + .2, E.back - .1, 'IT SHAKES TOO', t => [CX - 26, DRUM + 2], 90]];
+const box = (c, x, y, w, h) => { X.fillStyle = c; X.fillRect(x + 4, y, w - 8, h); X.fillRect(x, y + 4, w, h - 8); };
+function render(t) {
+  X.setTransform(2, 0, 0, 2, 0, 0); X.imageSmoothingEnabled = false; const hit = thump(t), cam = scamAt(t), s = 4 * cam.z * (1 + .03 * hit), f = Math.floor(t * 30) % 900, q = t >= E.max && t < E.wave ? .6 : t >= E.ear && t < E.back ? .3 : t >= E.up && t < E.max ? .5 * ramp(t, E.up, E.max) : 0;
+  const hw = 540 / s, x = clamp(cam.x + (hash(f, 11) - .5) * 6 * q, hw, 312 - hw), y = cam.y + hit * 2 + (hash(f, 12) - .5) * 6 * q, oy = Math.round(y) - 280;
+  drawSpeaker(WORLD, t, oy); X.drawImage(wc, 540 - x * s, 960 - (y - oy) * s, 312 * s, 560 * s); vignette(X);
+  for (const [a, k0] of [[E.max, .7], [E.ear, .5]]) if (t >= a && t < a + .1) { X.fillStyle = `rgba(255,243,200,${(k0 * (1 - (t - a) / .1)).toFixed(2)})`; X.fillRect(0, 0, 1080, 1920); }
+  X.textBaseline = 'top'; const put = (str, px0, py, size, rim, col = '#fff', full = str) => { X.font = size + 'px Silk'; const w = X.measureText(full).width; box('#070a12', px0 - 24, py - 10, w + 48, size + 20); box(rim, px0 - 20, py - 6, w + 40, size + 12); box('#111a2e', px0 - 16, py - 2, w + 32, size + 4); X.fillStyle = col; X.fillText(str, px0, py); return w; };
+  for (const [a, b, l, tgt, lx] of LABELS) if (t >= a && t < b) {
+    const z = l.length > 18 ? 48 : 64, k = clamp((t - a) / .18); X.font = z + 'px Silk'; const w = X.measureText(l).width, x1 = lx ? Math.min(lx, 996 - w) : (1080 - w) / 2, ly = 400, pt = tgt(t);
+    if (pt) { const tx = (540 + (pt[0] - x) * s) / 4, ty = (960 + (pt[1] - y) * s) / 4, sx = (x1 + w / 2) / 4, sy = (ly + 70) / 4, ex = lerp(sx, tx, k), ey = lerp(sy, ty, k); X.save(); X.scale(4, 4); line(X, sx - 1, sy, ex - 1, ey, '#070a12', 4); line(X, sx, sy + 1, ex, ey + 1, '#fff', 2); if (k === 1) { disc(X, ex, ey, 6, '#070a12'); disc(X, ex, ey, 5, '#fff'); disc(X, ex, ey, 2 + .5 * Math.sin((t - a) * 9), '#e4483c'); } X.restore(); }
+    put(l.slice(0, Math.ceil(k * l.length)), x1, ly, z, '#d5e2f5', '#fff', l); }
+  const h = HEAD.findLast(h => t >= h[0]), col = h[2], word = typeof h[3] === 'function' ? h[3](t) : h[3], jx = Math.round((hash(f, 5) - .5) * 14 * q), V = vol(t);   // chapter, and the volume in ten steps
+  box('#070a12', 84 + jx, 200, 912, 140); box(col, 90 + jx, 206, 900, 128); box('#111a2e', 98 + jx, 214, 884, 112); X.font = '56px Silk'; X.fillStyle = '#fff'; X.fillText(h[1], 124 + jx, 228); X.fillStyle = col; X.fillText(word, 958 + jx - X.measureText(word).width, 228);
+  for (let i = 0; i < 10; i++) box(i < V ? i < 5 ? '#6ee08a' : i < 8 ? '#ffd23f' : '#ff4a3d' : '#2f4060', 124 + i * 84 + jx, 298, 74, 16);
+}
+window.render = render;
+</script></body></html>

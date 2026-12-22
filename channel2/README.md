@@ -19,5 +19,6 @@ licensed set (`skills/fine-family-studio/assets/sfx/CREDITS.md`, `assets/music/C
 - **Inside the Washing Machine**: `inside/washer/render.sh`. Nib in a jeans pocket; the drum swings on the beat, the spin cycle is the drop.
 - **Inside the Toaster**: `inside/toaster/render.sh`. The bread in the slot is Nib's mom; the pop is the drop, a hand takes her for breakfast.
 - **How a Car Engine Works**: `inside/engine/render.sh`. Nib rides a piston through the four real strokes (intake, compression, power, exhaust); the bangs land on the kicks, the drop is all four cylinders firing 1-3-4-2, then he leaves by the tailpipe and comes back in through the air intake. Music is 160 BPM (20 bars = 30 s) instead of the kit's 128.
+- **How a Speaker Works**: `inside/speaker/render.sh`. 160 BPM. The kicks drive current, coil, cone and air; Nib is thrown by the cone, surfs a wave up into an ear, hits the eardrum and falls back.
 - `nib.js` is Nib (one design for all episodes), `tools/phonk.py` the shared phonk kit. Output is 2160x3840. `node inside/thumbs.js outdir` makes the thumbnails.
 - Font: Silkscreen (OFL, licence in `inside/fonts/`). All art, music and effects are our own.

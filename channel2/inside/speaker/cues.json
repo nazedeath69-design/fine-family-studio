@@ -1,0 +1,339 @@
+{
+ "length": 30.05,
+ "lufs": -14,
+ "bus_ratio": 1.5,
+ "cues": [
+  {
+   "t": 0,
+   "layer": "MUS",
+   "snd": "./music/theme.wav",
+   "g": -12,
+   "d": 30.05,
+   "desc": "phonk loop"
+  },
+  {
+   "t": 0.0,
+   "layer": "SFX",
+   "snd": "./../washer/sfx/flop.wav",
+   "g": -8,
+   "desc": "lands on the cone",
+   "rate": 1.2
+  },
+  {
+   "t": 0.2,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 2.18,
+   "layer": "SFX",
+   "snd": "./../keyboard/sfx/zap_1.wav",
+   "g": -17,
+   "desc": "signal arrives"
+  },
+  {
+   "t": 2.2,
+   "layer": "SFX",
+   "snd": "./sfx/hum.wav",
+   "g": -17,
+   "desc": "current"
+  },
+  {
+   "t": 2.55,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 3.85,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 5.2,
+   "layer": "SFX",
+   "snd": "./sfx/hum.wav",
+   "g": -17,
+   "desc": "coil energised"
+  },
+  {
+   "t": 5.5,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 6.85,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 8.2,
+   "layer": "SFX",
+   "snd": "./sfx/push.wav",
+   "g": -10,
+   "desc": "coil pushed up"
+  },
+  {
+   "t": 8.45,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 8.95,
+   "layer": "SFX",
+   "snd": "./sfx/pull.wav",
+   "g": -11,
+   "desc": "coil pulled down"
+  },
+  {
+   "t": 9.7,
+   "layer": "SFX",
+   "snd": "./sfx/push.wav",
+   "g": -10,
+   "desc": "coil pushed up"
+  },
+  {
+   "t": 9.8,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 10.45,
+   "layer": "SFX",
+   "snd": "./sfx/pull.wav",
+   "g": -11,
+   "desc": "coil pulled down"
+  },
+  {
+   "t": 11.2,
+   "layer": "SFX",
+   "snd": "./sfx/push.wav",
+   "g": -10,
+   "desc": "coil pushed up"
+  },
+  {
+   "t": 11.3,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 11.95,
+   "layer": "SFX",
+   "snd": "./sfx/pull.wav",
+   "g": -11,
+   "desc": "coil pulled down"
+  },
+  {
+   "t": 12.7,
+   "layer": "SFX",
+   "snd": "./sfx/push.wav",
+   "g": -10,
+   "desc": "coil pushed up"
+  },
+  {
+   "t": 12.8,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 13.45,
+   "layer": "SFX",
+   "snd": "./sfx/pull.wav",
+   "g": -11,
+   "desc": "coil pulled down"
+  },
+  {
+   "t": 14.2,
+   "layer": "SFX",
+   "snd": "./sfx/boom.wav",
+   "g": -8,
+   "desc": "first real throw"
+  },
+  {
+   "t": 14.575,
+   "layer": "SFX",
+   "snd": "./../sfx/boing.wav",
+   "g": -20,
+   "desc": "Nib thrown",
+   "rate": 0.8
+  },
+  {
+   "t": 14.7,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 15.7,
+   "layer": "SFX",
+   "snd": "./../sfx/boing.wav",
+   "g": -20,
+   "desc": "Nib thrown",
+   "rate": 0.8
+  },
+  {
+   "t": 16.45,
+   "layer": "SFX",
+   "snd": "./../sfx/boing.wav",
+   "g": -20,
+   "desc": "Nib thrown",
+   "rate": 0.8
+  },
+  {
+   "t": 17.2,
+   "layer": "SFX",
+   "snd": "./sfx/boom.wav",
+   "g": -8,
+   "desc": "louder"
+  },
+  {
+   "t": 17.2,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 17.95,
+   "layer": "SFX",
+   "snd": "./../sfx/boing.wav",
+   "g": -20,
+   "desc": "Nib thrown",
+   "rate": 0.8
+  },
+  {
+   "t": 18.7,
+   "layer": "SFX",
+   "snd": "./../sfx/boing.wav",
+   "g": -20,
+   "desc": "Nib thrown",
+   "rate": 0.8
+  },
+  {
+   "t": 19.45,
+   "layer": "SFX",
+   "snd": "./../sfx/boing.wav",
+   "g": -20,
+   "desc": "Nib thrown",
+   "rate": 0.8
+  },
+  {
+   "t": 20.2,
+   "layer": "SFX",
+   "snd": "./../sandwich/sfx/charge.wav",
+   "g": -11,
+   "desc": "volume up, Nib powers up"
+  },
+  {
+   "t": 21.7,
+   "layer": "SFX",
+   "snd": "./sfx/boom.wav",
+   "g": -3,
+   "desc": "max volume"
+  },
+  {
+   "t": 22.0,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 23.95,
+   "layer": "SFX",
+   "snd": "./../sandwich/sfx/blast.wav",
+   "g": -9,
+   "desc": "launched"
+  },
+  {
+   "t": 24.0,
+   "layer": "SFX",
+   "snd": "./sfx/surf.wav",
+   "g": -12,
+   "desc": "surfing the wave"
+  },
+  {
+   "t": 26.2,
+   "layer": "SFX",
+   "snd": "./sfx/boom.wav",
+   "g": -7,
+   "desc": "hits the eardrum"
+  },
+  {
+   "t": 26.2,
+   "layer": "SFX",
+   "snd": "./sfx/drum_skin.wav",
+   "g": -8,
+   "desc": "eardrum shakes"
+  },
+  {
+   "t": 26.4,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 26.575,
+   "layer": "SFX",
+   "snd": "./sfx/drum_skin.wav",
+   "g": -8,
+   "desc": "eardrum shakes"
+  },
+  {
+   "t": 26.95,
+   "layer": "SFX",
+   "snd": "./sfx/drum_skin.wav",
+   "g": -8,
+   "desc": "eardrum shakes"
+  },
+  {
+   "t": 27.231,
+   "layer": "SFX",
+   "snd": "./sfx/drum_skin.wav",
+   "g": -8,
+   "desc": "eardrum shakes"
+  },
+  {
+   "t": 27.512,
+   "layer": "SFX",
+   "snd": "./sfx/drum_skin.wav",
+   "g": -8,
+   "desc": "eardrum shakes"
+  },
+  {
+   "t": 27.7,
+   "layer": "SFX",
+   "snd": "./../sfx/boing.wav",
+   "g": -12,
+   "desc": "flung back",
+   "rate": 0.7
+  },
+  {
+   "t": 27.8,
+   "layer": "SFX",
+   "snd": "./../toaster/sfx/fall.wav",
+   "g": -16,
+   "desc": "falls",
+   "rate": 0.6
+  }
+ ]
+}
