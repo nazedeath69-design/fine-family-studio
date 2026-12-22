@@ -1,0 +1,85 @@
+# What every horror Short needs around its shots: timeline, captions, HUD, parallel frame render, mix and master.
+# An episode's make.py gives the lines, gaps, cuts, a frame function and a sound function (see 02_now_there_are_two/make.py).
+import sys, os, json, subprocess
+import numpy as np
+from engine.px import *
+SR = 48000
+
+def timeline(D, GAP):   # -> lines, voice files with word times, start and end of every line
+    L = json.load(open(f'{D}/lines.json')); VO = json.load(open(f'{D}/voice/words.json')); assert len(L) == len(VO) == len(GAP), (len(L), len(VO), len(GAP)); T0 = []; t = 0
+    for g, v in zip(GAP, VO): t += g; T0.append(t); t += v['dur']
+    return L, VO, T0, [a + v['dur'] for a, v in zip(T0, VO)]
+def cuts(cut, end):   # [(name, start second)] -> [(name, first frame, end frame)]
+    c = [(n, round(a * FPS), round(b * FPS)) for (n, a), b in zip(cut, [x[1] for x in cut[1:]] + [end])]; assert all(b - a >= 15 for _, a, b in c), c; return c
+
+# ---- text
+def captions(L, VO, T0, T1):   # (start, end, line, [(word, start)]) in chunks of up to 3 words / 15 letters, never across a sentence end
+    CAP = []
+    for i, (l, v) in enumerate(zip(L, VO)):
+        ws = [(w, T0[i] + a) for w, (_, a, b) in zip(l['text'].split(), v['words'])]; c = []; out = []
+        for w in ws:
+            if c and (len(c) == 3 or len(' '.join(x[0] for x in c)) + len(w[0]) > 14 or c[-1][0][-1] in '.,?'): out.append(c); c = []
+            c.append(w)
+        out.append(c)
+        for a, b in zip(out, out[1:] + [None]): CAP.append((a[0][1] - .03, b[0][1] - .03 if b else T1[i] + .15, l, a))
+    return CAP
+def caption(img, now, CAP, y=300):
+    for a, b, l, ws in CAP:
+        if a <= now < b:
+            t = [w.upper() for w, _ in ws]; f = fnt(16, True); d = ImageDraw.Draw(Image.new('L', (4, 4))); wd = [d.textlength(w, f) for w in t]; sp = 7; x = round((W - sum(wd) - sp * (len(t) - 1)) / 2)
+            im = Image.fromarray(img); d = ImageDraw.Draw(im); d.fontmode = '1'; assert x > 4, t
+            for i, (w, n) in enumerate(zip(t, wd)):
+                hot = now >= ws[i][1] - .03 and (i == len(ws) - 1 or now < ws[i + 1][1] - .03)
+                col = ((255, 214, 120) if hot else (244, 240, 226)) if l['who'] == 'hor' else ((255, 140, 60) if hot else (196, 214, 214))
+                d.text((x, y), w, fill=col, font=f, stroke_width=2, stroke_fill=(5, 8, 14)); x += round(n) + sp
+            return np.array(im)
+    return img
+def arrow(img, x, y, c=(92, 214, 200)):
+    for i in range(4): img[y + i:y + 7 - i, x + i] = c
+    return img
+def hud(img, top, line, t, hot=False):   # clock and counter, typed on; hot = the counter just changed
+    img = label(arrow(img, 14, 17), 21, 14, top, n=t * 14); return label(img, 14, 25, line, (255, 168, 84) if hot else (150, 176, 180), n=(t - .3) * 16)
+def tag(img, x, y, tx, ty, text, t):   # typed label with a thin leader line to a ringed dot
+    if t < 0: return img
+    c = (222, 236, 234); p = min(1, t / .25); im = Image.fromarray(img); d = ImageDraw.Draw(im); q = (tx + (x - tx) * p, ty + (y - ty) * p)
+    d.line([(tx, ty), q], fill=c); d.rectangle([tx - 2, ty - 2, tx + 2, ty + 2], outline=c); im = np.array(im)
+    return label(im, x + (3 if x > tx else -3 - round(ImageDraw.Draw(Image.new('L', (4, 4))).textlength(text, fnt(8)))), y - 6, text, c, n=(t - .2) * 28)
+
+# ---- sound: real recordings only
+def load(f, ss=0, d=None, af='anull'):
+    r = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-ss', str(ss)] + (['-t', str(d)] if d else []) + ['-i', f, '-af', af, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
+    x = np.frombuffer(r, np.float32).reshape(-1, 2).copy(); assert len(x), f'{f} has nothing at {ss} s'; return x
+def rms(x, db): e = np.sqrt(np.mean(x[np.abs(x).max(1) > .02 * np.abs(x).max()] ** 2)); return x * 10 ** (db / 20) / e
+def put(bus, x, at, db=None, fi=.01, fo=.05, pan=0):   # lay a recording on a bus at a second, at an RMS level in dB, with fades
+    N = len(bus); x = rms(x, db) if db is not None else x; n = len(x); e = np.minimum(1, np.minimum(np.arange(n) / SR / max(fi, 1e-3), np.arange(n)[::-1] / SR / max(fo, 1e-3)))[:, None]
+    x = x * e * [1 - max(0, pan), 1 + min(0, pan)]; a = round(at * SR); s = max(0, -a); m = min(n, N - a); bus[max(0, a):a + m] += x[s:m]
+VOICE = 'highpass=f=75,acompressor=threshold=-24dB:ratio=3:attack=5:release=90,equalizer=f=3200:t=q:w=1.2:g=2'
+def voices(D, L, VO, T0, N):   # Wren dry and close, the stranger with a short echo, the Counter ("fx": "counter" in lines.json) deep and far
+    vo = np.zeros((N, 2), np.float32)
+    for l, v, t in zip(L, VO, T0):
+        c = l.get('fx') == 'counter'; af = VOICE + (',asetrate=48000*0.84,aresample=48000,aecho=0.8:0.4:70|130:0.25|0.12' if c else ',aecho=0.8:0.35:22:0.12' if l['who'] == 'str' else '')
+        put(vo, load(f"{D}/voice/{v['file']}", af=af), t, -14 if c else -17, .004, .02)
+    return vo
+def master(bed, fx, vo, TMP):   # beds and effects step back under the voice; -14 LUFS
+    k = np.convolve(np.abs(vo).max(1), np.ones(4800) / 4800, 'same'); duck = 1 - .45 * np.clip(k / .05, 0, 1); k = np.convolve(duck, np.ones(9600) / 9600, 'same')[:, None]
+    m = (bed + fx) * k + vo; m[-round(.03 * SR):] *= np.linspace(1, 0, round(.03 * SR))[:, None]; os.makedirs(TMP, exist_ok=True); m.astype(np.float32).tofile(f'{TMP}/mix.f32')
+    src = ['-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', f'{TMP}/mix.f32']
+    j = subprocess.run(['ffmpeg', '-nostdin', '-hide_banner', *src, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; j = json.loads(j[j.rindex('{'):])
+    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', *src, '-af', f"volume={-14 - float(j['input_i'])}dB,alimiter=limit=0.8:level=0:attack=3:release=60", '-ar', str(SR), f'{TMP}/mix.wav'], check=True)
+
+# ---- command line of an episode: plan | still <sec> out.png | strip out.png <sec,sec,...> | frames | mix | all
+def main(file, frame, cut, mix, TMP, OUT, n=4):
+    NF = cut[-1][2]; c = sys.argv[1] if len(sys.argv) > 1 else 'all'
+    if c == 'plan': print('\n'.join(f'{m:9s} {a / FPS:6.2f} {b / FPS:6.2f}  {(b - a) / FPS:.2f}' for m, a, b in cut), f'\ntotal {NF / FPS:.2f}s')
+    elif c == 'still': save(frame(round(float(sys.argv[2]) * FPS)), sys.argv[3], 3)
+    elif c == 'strip': f = [frame(min(NF - 1, round(float(s) * FPS))) for s in sys.argv[3].split(',')]; f += [f[0] * 0] * (-len(f) % 8); Image.fromarray(np.vstack([np.hstack(f[i:i + 8]) for i in range(0, len(f), 8)])).save(sys.argv[2])
+    elif c == 'worker':   # one share of the frames as a lossless chunk
+        k = int(sys.argv[2]); os.makedirs(TMP, exist_ok=True)
+        p = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', 'pipe:0', '-c:v', 'libx264rgb', '-qp', '0', '-preset', 'veryfast', f'{TMP}/c{k}.mkv'], stdin=subprocess.PIPE)
+        for i in range(NF * k // n, NF * (k + 1) // n): f = frame(i); assert f.shape == (H, W, 3) and f.dtype == np.uint8, i; p.stdin.write(f.tobytes())
+        p.stdin.close(); assert p.wait() == 0
+    else:
+        if c in ('frames', 'all'): ps = [subprocess.Popen([sys.executable, file, 'worker', str(k)]) for k in range(n)]; assert all([p.wait() == 0 for p in ps])
+        mix(); open(f'{TMP}/l.txt', 'w').write(''.join(f"file 'c{k}.mkv'\n" for k in range(n)))
+        subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{TMP}/l.txt', '-i', f'{TMP}/mix.wav', '-vf', f'scale={W * K}:{H * K}:flags=neighbor:out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '15',
+                        '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', OUT], check=True); print(OUT)

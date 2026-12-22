@@ -9,12 +9,15 @@ def look(L): return RAMP[L.m, np.clip(np.floor(np.maximum(L.s, L.e) * 8), 0, 7).
 def poses():
     o = {f'face {n.lower()}': L for n, L in wren.sheet_faces()}; o |= {f'seated {p}': wren.seated(p) for p in ('calm', 'scared', 'look', 'up')}
     o |= {f'standing_wide {p}': wren.standing_wide(p) for p in ('alone', 'reach')}
-    o['head turned'] = wren.merge(wren.q_back(), wren.q_head(), wren.q_eyes(), wren.q_brows(), wren.q_mouth(), wren.q_hat(), wren.q_body()); return o | {'standing': wren.standing(), 'back': wren.back(), 'bag': wren.bag()}
+    o['head turned'] = wren.merge(wren.q_back(), wren.q_head(), wren.q_eyes(), wren.q_brows(), wren.q_mouth(), wren.q_hat(), wren.q_body())
+    for l, m in zip(wren.LID, ('shut', 'press', 'small', 'mid', 'round')): o |= {f'ask {l}': wren.merge(wren.q_eyes(l), wren.q_mouth(m)), f'glance {l}': wren.merge(wren.f_eyes(l), wren.f_mouth('press'))}
+    return o | {'standing': wren.standing(), 'back': wren.back(), 'bag': wren.bag()}
 def print_of(L): return hashlib.sha1(look(L).tobytes()).hexdigest()
 def drift(want, P): return [n for n in want if n not in P or print_of(P[n]) != want[n]]
 def stars(ep):   # what is missing for this episode to star the locked Wren
-    src = '\n'.join(open(f).read() for f in glob.glob(f'{ep}/*.py')); bad = []
+    src = '\n'.join(re.sub(r'#.*', '', open(f).read()) for f in glob.glob(f'{ep}/*.py') if not f.endswith('cast_sheet.py')); bad = []
     if os.path.exists(f'{ep}/wren.py'): bad.append('it has its own wren.py: delete it and import cast/wren.py')
+    if os.path.exists(f'{ep}/engine'): bad.append('it has its own engine folder: delete it, the shared engine/ draws him')
     if not re.search(r'\bwren\.(shot_|seated|standing|sheet_faces|f_|back)', src): bad.append('Wren is never drawn (no wren.seated / standing / shot_... in its scripts)')
     f = f'{ep}/lines.json'
     if not os.path.exists(f) or not any(l['who'] == 'hor' for l in json.load(open(f))): bad.append("Wren never speaks (no 'hor' line in lines.json)")

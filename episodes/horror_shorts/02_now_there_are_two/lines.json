@@ -1,0 +1,88 @@
+[
+ {
+  "who": "hor",
+  "emo": "scared",
+  "text": "I broke the only rule at this bus stop."
+ },
+ {
+  "who": "hor",
+  "emo": "cold",
+  "text": "Never wait alone."
+ },
+ {
+  "who": "hor",
+  "emo": "quiet",
+  "text": "Now every time the lamp goes out, it gets closer."
+ },
+ {
+  "who": "hor",
+  "emo": "quiet",
+  "text": "The bench was covered in marks. One for everyone who waited alone."
+ },
+ {
+  "who": "hor",
+  "emo": "scared",
+  "text": "Then it reached for me."
+ },
+ {
+  "who": "hor",
+  "emo": "quiet",
+  "text": "So I said the only thing I could think of."
+ },
+ {
+  "who": "hor",
+  "emo": "scared",
+  "text": "Good. Now there are two of us."
+ },
+ {
+  "who": "str",
+  "emo": "quiet",
+  "text": "Two.",
+  "fx": "counter"
+ },
+ {
+  "who": "hor",
+  "emo": "amused",
+  "text": "And it sat down."
+ },
+ {
+  "who": "hor",
+  "emo": "amused",
+  "text": "It doesn't talk much."
+ },
+ {
+  "who": "hor",
+  "emo": "tired",
+  "text": "That was forty one nights ago."
+ },
+ {
+  "who": "hor",
+  "emo": "quiet",
+  "text": "Tonight, somebody new laughed at the sign."
+ },
+ {
+  "who": "hor",
+  "emo": "scared",
+  "text": "She can't see it yet."
+ },
+ {
+  "who": "hor",
+  "emo": "cold",
+  "text": "And I finally understood. The stranger wasn't being kind. He was trading places."
+ },
+ {
+  "who": "hor",
+  "emo": "scared",
+  "text": "Bus thirteen is here. There's one seat left."
+ },
+ {
+  "who": "hor",
+  "emo": "quiet",
+  "text": "If I get on, she waits with it."
+ },
+ {
+  "who": "hor",
+  "emo": "quiet",
+  "text": "Would you get on?"
+ }
+]
