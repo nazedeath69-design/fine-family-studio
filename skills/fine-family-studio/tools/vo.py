@@ -41,6 +41,8 @@ BIBLE = {
  'che': dict(name='Chef',           voice='am_adam',                  sp=0.96, st=0,  fx=''),   # NPC: easy, warm
  'hor': dict(name='Horror teller',  voice='am_michael:70,am_liam:30',  sp=0.95, st=-.5, fx=''),  # horror Shorts: young man, tired, close to the mic
  'str': dict(name='The stranger',   voice='bm_george:60,am_onyx:40',  sp=0.86, st=-3, fx='lowpass=f=5200,aecho=0.8:0.4:40:0.12'),  # horror Shorts: too calm
+ 'tob': dict(name='Tobias Marsh',   voice='bm_george:60,am_onyx:40',  sp=0.93, st=-1.5, fx=''),  # the stranger as a man: same voice, warmer, no echo (horror long videos)
+ 'els': dict(name='Elsie',          voice='af_sky:60,af_bella:40',   sp=0.95, st=3,  fx=''),   # synthetic child of nine: adult blend raised, not a child's recording
  'ygr': dict(name='Young Gramps',   voice='bm_lewis:50,bm_fable:50',  sp=0.92, st=0,  fx='lowpass=f=5000,aecho=0.8:0.6:60:0.15'),  # memory-soft
 }
 BIBLE['krl'] = BIBLE['vil']
@@ -82,9 +84,14 @@ def cbx(text, ref, ex, cfg, seed):
     return np.interp(np.arange(0, len(a), sr / SR), np.arange(len(a)), a) if sr != SR else a
 NUM = dict(zip('0 1 2 3 4 5 6 7 8 9 10 11 12 20 25 30 40 41 42 100'.split(), 'zero one two three four five six seven eight nine ten eleven twelve twenty twentyfive thirty forty fortyone fortytwo hundred'.split()))
 def words(t):  # words as Whisper may spell them: digits -> words, hm/hmm/mm/mmm -> one filler, hyphenated numbers joined
-    t = re.sub(r'(twenty|thirty|forty|fifty)[- ](one|two|three|four|five|six|seven|eight|nine)', r'\1\2', t.lower())
+    t = re.sub(r'(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[- ](one|two|three|four|five|six|seven|eight|nine)', r'\1\2', t.lower())
+    t = re.sub(r'\b(a|one) (hundred|100)\b', 'hundred', re.sub(r'(\d),(\d{3})', r'\1\2', t))
     w = [NUM.get(x, x) for x in re.findall(r"[a-z0-9']+", t.replace('-', ' '))]
     return ['hm' if re.fullmatch(r'h?m+|hm+', x) else x for x in w]
+for _n, _w in {13: 'thirteen', 14: 'fourteen', 15: 'fifteen', 16: 'sixteen', 17: 'seventeen', 18: 'eighteen', 19: 'nineteen', 50: 'fifty', 60: 'sixty', 70: 'seventy', 80: 'eighty', 90: 'ninety'}.items(): NUM[str(_n)] = _w
+for _t in (20, 30, 40, 50, 60, 70, 80, 90):
+    for _u in range(1, 10): NUM[f'{_t + _u}'] = NUM[str(_t)] + NUM[str(_u)]
+NUM |= {f'{n}th': w + 'th' for n, w in NUM.items() if n.isdigit() and 13 <= int(n) <= 19}
 assert words('Hmm, 41 and Mm. forty-one') == ['hm', 'fortyone', 'and', 'hm', 'fortyone']
 def ref(who):  # the character's timbre: a neutral Kokoro read in its Voice Bible voice (pitch included)
     os.makedirs(CACHE, exist_ok=True)

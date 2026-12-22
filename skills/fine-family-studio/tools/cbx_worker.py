@@ -7,7 +7,7 @@ warnings.filterwarnings('ignore')
 with contextlib.redirect_stdout(sys.stderr):
     import torch, torchaudio as ta
     from chatterbox.tts import ChatterboxTTS
-    torch.set_num_threads(os.cpu_count() or 4)
+    torch.set_num_threads(int(os.environ.get('FF_VO_THREADS', os.cpu_count() or 4)))   # fewer when other work shares the machine: preempted threads stall all the others
     M = ChatterboxTTS.from_pretrained(device='cpu')
 _A = None
 def heard(w, sr):  # Whisper (faster-whisper small.en, MIT) transcript, used to reject takes with added or missing words

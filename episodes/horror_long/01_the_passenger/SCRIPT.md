@@ -1,5 +1,5 @@
 # The Passenger
-Long video 1, widescreen. Pixel horror, told by Wren. Target 10 to 15 minutes. Draft 1, waiting for the director's approval.
+Long video 1, widescreen. Pixel horror, told by Wren. Target 10 to 15 minutes. Approved by the director.
 
 **The story in three lines:** While Wren waits beside the monster, he finds the stranger's notebook behind the sign. Page by page it tells how a bus driver left a little girl alone at this stop, and spent sixty-eight years trying to make up for it. The last page is about Wren.
 
