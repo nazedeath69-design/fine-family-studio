@@ -1,0 +1,301 @@
+{
+ "length": 30.05,
+ "lufs": -14,
+ "bus_ratio": 1.5,
+ "cues": [
+  {
+   "t": 0,
+   "layer": "MUS",
+   "snd": "./music/theme.wav",
+   "g": -14,
+   "d": 30.05,
+   "desc": "phonk loop"
+  },
+  {
+   "t": 0.0,
+   "layer": "SFX",
+   "snd": "./../washer/sfx/flop.wav",
+   "g": -8,
+   "desc": "lands on the piston",
+   "rate": 1.2
+  },
+  {
+   "t": 0.2,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 0.88,
+   "layer": "SFX",
+   "snd": "./sfx/starter.wav",
+   "g": -13,
+   "desc": "starter motor"
+  },
+  {
+   "t": 1.4,
+   "layer": "SFX",
+   "snd": "./../sfx/fill_squish.wav",
+   "g": -10,
+   "desc": "Nib is squashed"
+  },
+  {
+   "t": 2.42,
+   "layer": "SFX",
+   "snd": "./sfx/valve.wav",
+   "g": -12,
+   "desc": "intake valve opens"
+  },
+  {
+   "t": 2.45,
+   "layer": "SFX",
+   "snd": "./sfx/suck.wav",
+   "g": -12,
+   "desc": "suck",
+   "d": 2.6,
+   "rate": 0.55
+  },
+  {
+   "t": 2.65,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 3.9,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 5.213,
+   "layer": "SFX",
+   "snd": "./sfx/valve.wav",
+   "g": -12,
+   "desc": "intake valve shuts",
+   "rate": 0.85
+  },
+  {
+   "t": 5.312,
+   "layer": "SFX",
+   "snd": "./sfx/squeeze.wav",
+   "g": -12,
+   "desc": "squeeze",
+   "rate": 0.53
+  },
+  {
+   "t": 5.463,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 7.175,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 8.025,
+   "layer": "SFX",
+   "snd": "./sfx/bang.wav",
+   "g": -3,
+   "desc": "BANG"
+  },
+  {
+   "t": 9.675,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 10.838,
+   "layer": "SFX",
+   "snd": "./sfx/valve.wav",
+   "g": -12,
+   "desc": "exhaust valve opens"
+  },
+  {
+   "t": 10.867,
+   "layer": "SFX",
+   "snd": "./sfx/blow.wav",
+   "g": -11,
+   "desc": "blow",
+   "rate": 0.6
+  },
+  {
+   "t": 11.088,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 12.388,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 13.45,
+   "layer": "SFX",
+   "snd": "./../sfx/fill_squish.wav",
+   "g": -14,
+   "desc": "squashed again",
+   "rate": 1.1
+  },
+  {
+   "t": 13.65,
+   "layer": "SFX",
+   "snd": "./sfx/valve.wav",
+   "g": -16,
+   "desc": "valve tick",
+   "rate": 1.1
+  },
+  {
+   "t": 14.35,
+   "layer": "SFX",
+   "snd": "./../sfx/label_pop.wav",
+   "g": -19,
+   "desc": "label pop"
+  },
+  {
+   "t": 14.588,
+   "layer": "SFX",
+   "snd": "./sfx/valve.wav",
+   "g": -16,
+   "desc": "valve tick",
+   "rate": 1.1
+  },
+  {
+   "t": 15.525,
+   "layer": "SFX",
+   "snd": "./sfx/bang.wav",
+   "g": -7,
+   "desc": "bang",
+   "rate": 1.12
+  },
+  {
+   "t": 16.462,
+   "layer": "SFX",
+   "snd": "./sfx/valve.wav",
+   "g": -16,
+   "desc": "valve tick",
+   "rate": 1.1
+  },
+  {
+   "t": 17.4,
+   "layer": "SFX",
+   "snd": "./sfx/valve.wav",
+   "g": -16,
+   "desc": "valve tick",
+   "rate": 1.1
+  },
+  {
+   "t": 18.337,
+   "layer": "SFX",
+   "snd": "./sfx/bang.wav",
+   "g": -8,
+   "desc": "bang",
+   "rate": 1.12
+  },
+  {
+   "t": 18.806,
+   "layer": "SFX",
+   "snd": "./sfx/valve.wav",
+   "g": -16,
+   "desc": "valve tick",
+   "rate": 1.1
+  },
+  {
+   "t": 19.275,
+   "layer": "SFX",
+   "snd": "./sfx/valve.wav",
+   "g": -16,
+   "desc": "valve tick",
+   "rate": 1.1
+  },
+  {
+   "t": 20.212,
+   "layer": "SFX",
+   "snd": "./sfx/bang.wav",
+   "g": -8,
+   "desc": "bang",
+   "rate": 1.12
+  },
+  {
+   "t": 20.681,
+   "layer": "SFX",
+   "snd": "./sfx/valve.wav",
+   "g": -16,
+   "desc": "valve tick",
+   "rate": 1.1
+  },
+  {
+   "t": 21.15,
+   "layer": "SFX",
+   "snd": "./sfx/rev.wav",
+   "g": -9,
+   "desc": "pedal down"
+  },
+  {
+   "t": 21.17,
+   "layer": "SFX",
+   "snd": "./../sandwich/sfx/charge.wav",
+   "g": -13,
+   "desc": "Nib powers up"
+  },
+  {
+   "t": 23.025,
+   "layer": "SFX",
+   "snd": "./sfx/bang.wav",
+   "g": -3,
+   "desc": "four cylinders"
+  },
+  {
+   "t": 23.075,
+   "layer": "SFX",
+   "snd": "./sfx/redline.wav",
+   "g": -15,
+   "desc": "redline"
+  },
+  {
+   "t": 26.775,
+   "layer": "SFX",
+   "snd": "./sfx/blow.wav",
+   "g": -10,
+   "desc": "blown out"
+  },
+  {
+   "t": 27.525,
+   "layer": "SFX",
+   "snd": "./sfx/bang.wav",
+   "g": -5,
+   "desc": "backfire",
+   "rate": 1.2
+  },
+  {
+   "t": 27.675,
+   "layer": "SFX",
+   "snd": "./../toaster/sfx/fall.wav",
+   "g": -17,
+   "desc": "over the car",
+   "rate": 0.62
+  },
+  {
+   "t": 29.119,
+   "layer": "SFX",
+   "snd": "./sfx/suck.wav",
+   "g": -11,
+   "desc": "into the scoop",
+   "rate": 1.5
+  }
+ ]
+}

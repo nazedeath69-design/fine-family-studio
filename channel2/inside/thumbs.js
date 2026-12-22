@@ -1,4 +1,4 @@
-// node thumbs.js outdir [cavity washer sandwich keyboard toaster]   -> <name>_thumbnail.png (1080x1920): the episode's own art, one bold moment, a few big words
+// node thumbs.js outdir [cavity washer sandwich keyboard toaster engine]   -> <name>_thumbnail.png (1080x1920): the episode's own art, one bold moment, a few big words
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const EPS = {   // page, time, what to draw, camera [x, y, zoom], words (yellow line last)
   cavity: { page: 'inside.html', size: [310, 640, 20, 20], cam: [135, 306, 1.42], words: ['IT REACHED', 'THE NERVE'], draw: g => { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 310, 640); g.setTransform(1, 0, 0, 1, 20, 20); drawTooth(g, 16.9); drawActors(g, 16.9); } },
@@ -6,6 +6,7 @@ const EPS = {   // page, time, what to draw, camera [x, y, zoom], words (yellow 
   sandwich: { page: 'sandwich/sandwich.html', size: [310, 520, 20, 20], follow: 'const c = scamAt(warp(22.8)); return [c.x, c.y - 26, 1.75]', words: ['DAY 32', 'OF MOLD'], draw: g => drawWorld(g, warp(22.8)) },
   keyboard: { page: 'keyboard/keyboard.html', size: [312, 560, -324, 40], cam: [480, 208, 1.9], words: ['HE LIVES', 'UNDER H'], draw: g => drawKeyboard(g, 0, 324) },
   toaster: { page: 'toaster/toaster.html', size: [312, 560, 0, 600], cam: [156, -366, 1.32], words: ['THEY TOASTED', 'HIS MOM'], draw: g => drawToaster(g, 25.8, -600) },
+  engine: { page: 'engine/engine.html', size: [312, 560, 0, 40], cam: [156, 158, 1.95], words: ['200 BANGS', 'A SECOND'], draw: g => drawOne(g, 8.5) },
 };
 (async () => {
   const [out, ...names] = process.argv.slice(2), b = await chromium.launch(); fs.mkdirSync(out, { recursive: true });

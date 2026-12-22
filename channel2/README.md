@@ -18,5 +18,6 @@ licensed set (`skills/fine-family-studio/assets/sfx/CREDITS.md`, `assets/music/C
 - **Inside the Keyboard**: `inside/keyboard/render.sh`. Nib lives under the H key; every kick drum in `beats.js` slams a key.
 - **Inside the Washing Machine**: `inside/washer/render.sh`. Nib in a jeans pocket; the drum swings on the beat, the spin cycle is the drop.
 - **Inside the Toaster**: `inside/toaster/render.sh`. The bread in the slot is Nib's mom; the pop is the drop, a hand takes her for breakfast.
+- **How a Car Engine Works**: `inside/engine/render.sh`. Nib rides a piston through the four real strokes (intake, compression, power, exhaust); the bangs land on the kicks, the drop is all four cylinders firing 1-3-4-2, then he leaves by the tailpipe and comes back in through the air intake.
 - `nib.js` is Nib (one design for all episodes), `tools/phonk.py` the shared phonk kit. Output is 2160x3840. `node inside/thumbs.js outdir` makes the thumbnails.
 - Font: Silkscreen (OFL, licence in `inside/fonts/`). All art, music and effects are our own.
