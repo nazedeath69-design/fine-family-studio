@@ -1,0 +1,104 @@
+# The Operator: timeline, shot plan, watermark, subtitles, render. Every shot hangs on a spoken line, so pictures follow the voices.
+#   python3 film.py plan | times <shot> | still <shot> <sec> out.png | strip <shot> out.png [n] | sheet out.png | clip <shot> out.mp4 | srt | mix | frames | all
+import sys, os, json, re, subprocess, importlib; D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [D, os.path.dirname(D)]
+from engine.wpx import *
+TMP = os.environ.get('HL_TMP', '/tmp/claude-0/s/391580751063/scratchpad/op/film'); SUBS = os.environ.get('HL_SUBS', '1') == '1'; OUT = f'{D}/the_operator{"" if SUBS else "_clean"}.mp4'; MARK = 'LifeOfTravelerOG'
+LINES = json.load(open(f'{D}/lines.json')); _w = f'{D}/voice/words.json'
+if os.path.exists(_w): VO = json.load(open(_w))
+else: VO = [dict(file='', dur=len(l['text'].split()) / 2.4 + .3, words=[[w, k / 2.4, (k + 1) / 2.4 - .05] for k, w in enumerate(l['text'].split())]) for l in LINES]   # estimate until the voices are recorded
+for l, v in zip(LINES, VO):
+    v['mute'] = {'tired': 1.38, 'sad': .79, 'determined': .79}.get(l.get('emo'), 0)   # vo.py puts the same sigh or breath before these lines; the mix silences it (no breathing noises), so mouths and subtitles start after it too
+    if v['mute'] and v['words']: v['words'][0][1] = max(v['words'][0][1], v['mute'])
+# ---- silence before each line (s); 1.1 unless the story needs more
+GAP = [1.1] * len(LINES)
+for i, g in {0: 3.2, 1: 1.8, 2: 1.6, 3: 2., 4: 2.2, 5: 7., 6: 1.8, 7: 1.2, 8: 2.4, 9: 1.8, 10: 1.6, 11: 1.8, 12: 2., 13: 1.6, 14: 2.6, 15: 2.4, 16: 1.6, 17: 4., 18: 3.6, 19: 2., 20: 1.4, 21: 4., 22: 2.4, 23: 5.,
+             24: 5.5, 25: 2.6, 26: 4., 27: 4.5, 28: 2.6, 29: 8., 30: 2.2, 31: 4., 32: 4.5, 33: 9., 34: 6.5, 35: 7.5, 36: 3.6, 37: 4.5, 38: 1.6, 39: 5., 40: 2., 41: 2.8, 42: 3.6, 43: 5.5, 44: 2.4, 45: 3.4, 46: 6.5, 47: 1.8, 48: 1.6, 49: 1.4, 50: 4.6, 51: 2.8,
+             52: 1.8, 53: 1.8, 54: 1.6, 55: 1.4, 56: 3.4, 57: 4.4, 58: 1.8, 59: 5., 60: 5., 61: 1.8, 62: 5., 63: 3.6, 64: 3., 65: 4.5, 66: 5.5, 67: 6., 68: 2.8, 69: 2.8, 70: 16., 71: 3., 72: 5., 73: 2.2, 74: 1.6, 75: 2.8, 76: 3., 77: 3., 78: 3.6,
+             79: 11., 80: 4., 81: 13., 82: 12., 83: 4.5, 84: 2.4, 85: 3.6, 86: 3.4, 87: 2., 88: 3., 89: 2.4, 90: 4., 91: 2.6, 92: 3.6}.items(): GAP[i] = g
+T0 = []; _t = 0
+for g, v in zip(GAP, VO): _t += g; T0.append(_t); _t += v['dur']
+T1 = [a + v['dur'] for a, v in zip(T0, VO)]; END = T1[-1] + 3.5
+s = lambda i, o=0.: T0[i] + o                     # o seconds after line i starts
+e = lambda i, o=0.: T1[i] + o                     # o seconds after line i ends
+w = lambda i, n, o=-.1: T0[i] + VO[i]['words'][n][1] + o   # when word n of line i starts
+# ---- the shots: (name, module that draws it, start)
+CUT = [('c1_box', 'pbox', 0), ('c1_ear', 'acts_a', w(0, 10, -.4)), ('c1_clock', 'pbox', s(3, -.6)), ('c1_card', 'pbox', s(4, -.9)), ('title', 'film', e(4, .9)),
+ ('c2_road', 'pwoods', s(5, -3.)), ('c2_joke', 'acts_a', s(6, -.6)), ('c2_two', 'acts_a', s(8, -.8)), ('c2_far', 'acts_a', s(12, -.7)), ('c2_rain', 'callers', s(14, -.5)), ('c2_who', 'acts_a', s(15, -.8)),
+ ('c3_coin', 'pbox', s(17, -2.6)), ('c3_ask', 'acts_a', w(17, 11)), ('c3_refl', 'acts_a', s(20, -.6)), ('c3_cord', 'pbox', s(22, -.8)), ('c3_pull', 'pbox', e(22, .4)), ('c3_door', 'pbox', s(23, -.4)),
+ ('c4_walk', 'pwoods', s(24, -4.2)), ('c4_behind', 'pwoods', s(25, -.8)), ('c4_stop', 'acts_a', s(27, -.9)), ('c4_hang', 'pwoods', s(29, -6.)), ('c4_kept', 'pwoods', s(30, -.8)), ('c4_empty', 'pwoods', s(31, -2.8)),
+ ('c5_ivy', 'exch_now', s(33, -8.)), ('c5_room', 'exch_now', s(33, -3.4)), ('c5_tea', 'exch_now', w(33, 21)), ('c5_rule', 'exch_now', s(34, -4.4)), ('c5_log', 'exch_now', e(34, .7)), ('c5_want', 'acts_a', s(35, -.9)), ('c5_lamp', 'exch_now', w(35, 7)), ('c5_set', 'acts_a', s(36, -.8)), ('c5_chair', 'exch_now', s(38, -.5)),
+ ('c6_desk', 'edith', s(39, -3.)), ('c6_plugs', 'exch_then', w(39, 16)), ('c6_hale', 'callers', w(40, 2, -.2)), ('c6_smile', 'edith', s(41, -.8)), ('c6_back', 'acts_a', s(42, -1.6)),
+ ('c7_rain', 'exch_then', s(43, -3.4)), ('c7_line', 'exch_then', w(43, 16)), ('c7_pell', 'edith', s(44, -1.5)), ('c7_light', 'exch_then', s(45, -2.)), ('c7_coin', 'callers', s(46, -5.2)), ('c7_call', 'callers', s(46, -.6)), ('c7_ask', 'edith', s(48, -.5)), ('c7_forty', 'callers', s(49, -.6)), ('c7_hand', 'acts_b', e(49, .5)), ('c7_dear', 'edith', s(50, -1.6)), ('c7_boots', 'callers', s(51, -2.)),
+ ('c7_busy', 'edith', s(52, -.8)), ('c7_driver', 'callers', s(55, -.7)), ('c7_girl', 'edith', s(56, -2.4)), ('c7_dust', 'exch_now', e(56, .4)), ('c7_rude', 'callers', s(57, -1.3)), ('c7_plug', 'exch_then', e(58, .8)),
+ ('c8_man', 'edith', s(60, -3.)), ('c8_rings', 'pbox', w(61, 5)), ('c8_count', 'acts_b', s(63, -1.8)), ('c8_log', 'edith', s(64, -2.)), ('c8_years', 'exch_then', s(65, -2.6)), ('c8_hair', 'edith', w(65, 15)), ('c8_lost', 'callers', s(66, -1.8)), ('c8_mute', 'callers', e(66, .3)), ('c8_hung', 'edith', s(67, -.8)), ('c8_us', 'acts_b', s(69, -1.8)),
+ ('c9_cord', 'exch_now', s(70, -14.5)), ('c9_turn', 'dialop', s(70, -9.5)), ('c9_face', 'dialop', s(70, -3.6)), ('c9_say', 'acts_b', s(71, -1.2)), ('c9_dial', 'dialop', e(71, .4)), ('c9_hear', 'acts_b', s(73, -.9)), ('c9_lamp', 'exch_now', s(76, -1.4)), ('c9_ends', 'pbox', w(76, 3)), ('c9_mist', 'pbox', s(78, -1.)),
+ ('c10_amber', 'dialop', s(79, -10.)), ('c10_rise', 'dialop', s(79, -5.8)), ('c10_tight', 'acts_b', w(79, 9)), ('c10_woods', 'pwoods', e(80, .5)), ('c10_fall', 'pwoods', s(81, -7.)), ('c10_in', 'pbox', e(81, 1.)), ('c10_hand', 'dialop', s(82, -8.)), ('c10_print', 'pbox', s(82, -3.2)),
+ ('c11_know', 'acts_b', s(83, -2.4)), ('c11_out', 'pbox', s(84, -.7)), ('c11_empty', 'pwoods', w(84, 17)), ('c11_hold', 'acts_b', s(85, -.9)), ('c11_clock', 'pbox', w(85, 22)), ('c11_bent', 'dialop', s(86, -1.)), ('c11_two', 'acts_b', s(87, -.9)), ('c11_finger', 'dialop', s(88, -1.2)), ('c11_hear', 'acts_b', s(89, -1.2)), ('c11_hook', 'acts_b', s(90, -2.4)), ('c11_end', 'acts_b', s(91, -1.2)), ('black', 'film', e(91, 1.8))]
+cut = [(n, m, round(a * FPS), round(b * FPS)) for (n, m, a), b in zip(CUT, [x[2] for x in CUT[1:]] + [END])]; NF = cut[-1][3]
+assert all(b - a >= 30 for _, _, a, b in cut), [n for n, _, a, b in cut if b - a < 30]
+S = {n: a / FPS for n, _, a, b in cut}; LEN = {n: (b - a) / FPS for n, _, a, b in cut}
+
+class Ctx:   # what a shot may ask: everything in seconds from the start of that shot
+    def __init__(s, a): s.a = a
+    def on(s, i): return T0[i] - s.a          # line i starts
+    def off(s, i): return T1[i] - s.a         # line i ends
+    def word(s, i, n): return T0[i] + VO[i]['words'][n][1] - s.a
+    def mouth(s, i, t):   # 0 shut, 1 half, 2 open: lips for whoever says line i on screen
+        t = t + s.a - T0[i]; k = next((j for j, x in enumerate(VO[i]['words']) if x[1] <= t < x[2]), None)
+        return 0 if k is None else (1, 2, 1, 2, 2, 1, 0)[int((t - VO[i]['words'][k][1]) * 9 + k) % 7]
+_mod = {}
+def shot(name, mod, t, T, a):
+    if mod == 'film': return globals()[name](t, T)
+    if mod not in _mod: _mod[mod] = importlib.import_module(mod)
+    f = getattr(_mod[mod], name, None)
+    if f is None: return label(np.full((H, W, 3), 40, np.uint8), 150, 120, f'{name}: not drawn yet', size=16)
+    img = f(t, T, Ctx(a)); assert img.shape == (H, W, 3) and img.dtype == np.uint8, (name, img.shape, img.dtype); return img
+def centre(img, y, t, col, size, bold=True): return label(img, round((W - ImageDraw.Draw(Image.new('L', (4, 4))).textlength(t, fnt(size, bold))) / 2), y, t, col, size, bold)
+def title(t, T):
+    img = np.zeros((H, W, 3), np.uint8); img[:] = (4, 6, 10); k = min(1, max(0, (t - .5) / 1.)) * min(1, max(0, (T - .4 - t) / .6))
+    if k <= 0: return img
+    im = img.copy(); im = centre(im, 112, 'THE OPERATOR', (240, 226, 186), 32); im = centre(im, 154, 'NEVER HANG UP FIRST', (200, 74, 44), 16); return dissolve(img, im, k)
+def black(t, T): img = np.zeros((H, W, 3), np.uint8); img[:] = (4, 6, 10); return img
+def mark(img, a=.5):   # the director wants the name on every video
+    im = Image.fromarray(img); d = ImageDraw.Draw(im); d.fontmode = '1'; f = fnt(8, font='PressStart2P-Regular.ttf'); d.text((W - 8 - round(d.textlength(MARK, f)), H - 15), MARK, fill=(250, 246, 232), font=f, stroke_width=1, stroke_fill=(5, 8, 14)); return (img * (1 - a) + np.array(im) * a).astype(np.uint8)
+def frame(i):
+    n, m, a, b = next(c for c in cut if c[2] <= i < c[3]); img = mark(shot(n, m, (i - a) / FPS, (b - a) / FPS, a / FPS)); return subtitle(img, i / FPS) if SUBS else img
+def cues():   # subtitles: (start, end, text, who)
+    o = []
+    for i, (l, v) in enumerate(zip(LINES, VO)):
+        ws = l['text'].split(); c = []; k0 = 0
+        for k, x in enumerate(ws):
+            c.append(x)
+            if x[-1] in '.?' and len(' '.join(c)) > 24 or len(' '.join(c)) > 62 and len(ws) - k > 3 or k == len(ws) - 1: o.append((T0[i] + v['words'][k0][1], T0[i] + (v['words'][k + 1][1] if k + 1 < len(ws) else v['dur'] + .2) - .02, ' '.join(c), l['fx'] if l.get('fx', '').startswith('phone') else l['who'])); c = []; k0 = k + 1
+    return o
+CUES = cues() if SUBS else []; INK = dict(hor=(250, 246, 232), edi=(255, 190, 170), els=(255, 206, 84), pel=(176, 190, 206), phone=(150, 222, 206), phone2=(188, 206, 255))   # one colour per voice
+def subtitle(img, t):   # burned in unless HL_SUBS=0: into the picture, one or two lines, clear of the watermark
+    q = next((x for x in CUES if x[0] <= t < x[1]), None)
+    if q is None: return img
+    f = fnt(16, font='PixelifySans.ttf'); im = Image.fromarray(img); d = ImageDraw.Draw(im); d.fontmode = '1'; ws = q[2].split(); L = [q[2]]
+    if d.textlength(q[2], f) > 300: L = min(([' '.join(ws[:k]), ' '.join(ws[k:])] for k in range(1, len(ws))), key=lambda p: max(d.textlength(x, f) for x in p))
+    for j, x in enumerate(L): w = d.textlength(x, f); assert w < W - 16, x; d.text((round((W - w) / 2), 246 - 17 * (len(L) - j)), x, fill=INK.get(q[3], INK['hor']), font=f, stroke_width=2, stroke_fill=(5, 8, 14))
+    return np.array(im)
+def srt():
+    f = lambda t: '%02d:%02d:%02d,%03d' % (t // 3600, t // 60 % 60, t % 60, t * 1000 % 1000)
+    open(f'{D}/the_operator.srt', 'w').write('\n'.join(f'{n + 1}\n{f(a)} --> {f(b)}\n{t}\n' for n, (a, b, t, _) in enumerate(cues())))
+def encode(fr, fn, audio=None): 
+    p = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', 'pipe:0', '-vf', f'scale={W * K}:{H * K}:flags=neighbor:out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-threads', '1', '-preset', 'veryfast', '-crf', '16', '-g', '60', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', fn], stdin=subprocess.PIPE)
+    for x in fr: p.stdin.write(x.tobytes())
+    p.stdin.close(); assert p.wait() == 0
+if __name__ == '__main__':
+    c, A = sys.argv[1], sys.argv[2:]; at = lambda n: next(x for x in cut if x[0] == n)
+    if c == 'plan': print('\n'.join(f'{n:12s} {m:10s} {a / FPS:7.2f} {(b - a) / FPS:6.2f}' for n, m, a, b in cut), f'\ntotal {NF / FPS / 60:.2f} min, {len(cut)} shots')
+    elif c == 'times': n, m, a, b = at(A[0]); print(n, 'T =', round((b - a) / FPS, 2)); [print(f'  line {i} {T0[i] - a / FPS:6.2f} to {T1[i] - a / FPS:6.2f}  {l["who"]}: {l["text"]}') for i, l in enumerate(LINES) if T1[i] > a / FPS and T0[i] < b / FPS]
+    elif c == 'still': save(frame(at(A[0])[2] + round(float(A[1]) * FPS)), A[2], 3)
+    elif c == 'strip': n, m, a, b = at(A[0]); k = int(A[2]) if len(A) > 2 else 8; f = [frame(round(a + (b - 1 - a) * i / (k - 1))) for i in range(k)]; f += [f[0] * 0] * (-k % 4); Image.fromarray(np.vstack([np.hstack(f[i:i + 4]) for i in range(0, len(f), 4)])).save(A[1])
+    elif c == 'sheet': f = [frame((a + b) // 2)[::2, ::2] for _, _, a, b in cut]; f += [f[0] * 0] * (-len(f) % 8); Image.fromarray(np.vstack([np.hstack(f[i:i + 8]) for i in range(0, len(f), 8)])).save(A[0])
+    elif c == 'clip': n, m, a, b = at(A[0]); encode((frame(i) for i in range(a, b)), A[1])
+    elif c == 'srt': srt()
+    elif c == 'worker': k, n = int(A[0]), int(A[1]); os.makedirs(TMP, exist_ok=True); encode((frame(i) for i in range(NF * k // n, NF * (k + 1) // n)), f'{TMP}/c{k:02d}.mp4')
+    elif c == 'mix': import sound; sound.mix(TMP)
+    elif c in ('frames', 'all'):
+        n = 4; ps = [subprocess.Popen([sys.executable, __file__, 'worker', str(k), str(n)]) for k in range(n)]; assert all([p.wait() == 0 for p in ps])
+        if c == 'all': import sound; sound.mix(TMP)
+        srt(); open(f'{TMP}/l.txt', 'w').write(''.join(f"file 'c{k:02d}.mp4'\n" for k in range(n)))
+        subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{TMP}/l.txt', '-i', f'{TMP}/mix.wav', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', OUT], check=True); print(OUT)
