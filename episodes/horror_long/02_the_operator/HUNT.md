@@ -72,3 +72,11 @@ Active, clever, scared but thinking. Poses only from `cast/wren.py`, locked desi
 
 ## Hand-over
 `wren-poses` delivers first, at the end of `cast/wren.py`: `phone_run(k)` 8 frames side view with a proper run cycle, `phone_run_front(k)` 4 to 6 frames, `phone_crouch()`, `phone_push()` (against a door), and big hands: `hand_flat_ground()`, `hand_strip()` (holding a strip of card), `hand_page(k)`, `hand_point()` (one fingertip forward), `hands_wire(k)` 5 held steps of twisting two wire ends. `dialop` delivers first: `walk(k, h)` 8 frames side view, `walk_front(k)`, `hem_shoes(k)` (skirt hem with two shoes, large). Others: put a simple stand-in first and swap it when the real one is there.
+
+New files: `hunt.py` = c4_quiet, c4_tall, c4_run, c4_feet, c4_near, c10_woods, c10_fall. `clues.py` = c5_shut, c5_coat, c5_wire, c5_join, c6_door, c11_clues. Everything else stays in the module of `film.py plan`.
+
+## Working rules for everybody
+- Read HUNT.md, SCRIPT.md, CONTRACT.md first. Write only your own files. No git, no installs, no paid tools, no full render; no command over a minute (longer: in the background). Test pictures only in `/tmp/claude-0/s/391580751063/scratchpad/op/<your name>/`.
+- Look at every new shot as a strip of 8 or more (`film.py strip`), open it with Read, write down what is weak and fix it, at least three rounds. For walks and runs also look at 8 neighbouring frames in a row: feet don't slide, weight goes over the standing leg, head and hands follow late.
+- At most 80 ms a frame. Subtitles y 210 to 247: keep clues above y 208. A shot develops until its end.
+- Finish with a report under 150 words: done, looked at, weak or missing.
