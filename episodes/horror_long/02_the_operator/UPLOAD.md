@@ -13,16 +13,16 @@ This story works on its own. If you've waited at the bus stop with me, you'll kn
 Hang up, or hold on? Tell me in the comments.
 
 0:00 Thirteen minutes past three
-0:32 Two of me
-1:52 Something only I would know
-2:51 The cord
-4:07 The exchange
-5:18 The night desk
-6:05 One line
-8:09 Four minutes
-9:47 Two ends
-11:08 The cord goes tight
-12:07 You first
+0:29 Two of me
+1:35 Something only I would know
+2:25 The cord
+3:28 The exchange
+4:28 The night desk
+5:08 One line
+6:54 Four minutes
+8:18 Two ends
+9:28 The cord goes tight
+10:21 You first
 
 An original pixel horror story by LifeOfTravelerOG. The voices are computer-made.
 
