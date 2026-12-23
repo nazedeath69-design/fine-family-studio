@@ -1,5 +1,6 @@
 # Pixel horror Shorts
 One insane rule per Short, a hook in frame 1, a cliffhanger at the end. Vertical 1080x1920, 30 fps, 270x480 art pixels shown x4.
+- **Before planning a new story read `brand/CHANNEL.md`** (director, 23 Dec 2026): long films first, no two stories on the same pattern, the About text.
 - `engine/px.py`: the pixel engine (materials with 8-step colour ramps, texture clusters, lamps, wet-road mirror, text).
 - `cast/`: Wren, the main character of every Short (`WREN.md`, `wren_sheet.png`). `python3 cast/lock.py <episode>` fails if he drifted or is missing.
 - `brand/`: `pfp.png`, `banner.png` (2560x1440, text inside the phone-safe middle), made by `brand.py`.
