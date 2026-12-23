@@ -1,4 +1,4 @@
-# Upload text: Now There Are Two, Part 2 (uploaded as Unlisted on 23 Dec 2026 to LifeOfTravelerOG, at the director's request; still to do: thumbnail check, Public, pinned comment)
+# Upload text: Now There Are Two, Part 2 (uploaded on 23 Dec 2026 to LifeOfTravelerOG at the director's request, goes Public by itself at 02:25 UTC that day; still to do: thumbnail check, pinned comment)
 
 **Title:** This Bus Stop Has One Rule... (Part 2) #shorts
 
