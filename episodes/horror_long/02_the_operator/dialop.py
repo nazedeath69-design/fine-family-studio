@@ -96,8 +96,8 @@ def hair_front():
     return L
 @lru_cache(12)
 def face(ang=0, glow=0, R=R0, cx=C, cy=CY): L = Layer(); dial(L, cx, cy, R, ang, glow); return L
-def big_parts(ang=0, glow=0, nod=0, light=1.):   # for compose(); nod = the head sinks by whole pixels
-    q = lambda f, dy=0: (f, 0, dy, light); return [q(hair_back(), nod), q(neck(), nod // 2), q(torso()), q(collar()), q(face(round(ang, 1), round(glow, 1)), nod), q(hair_front(), nod)]
+def big_parts(ang=0, glow=0, nod=0, light=1., R=R0):   # for compose(); nod = the head sinks by whole pixels
+    q = lambda f, dy=0: (f, 0, dy, light); return [q(hair_back(), nod), q(neck(), nod // 2), q(torso()), q(collar()), q(face(round(ang, 1), round(glow, 1), R), nod), q(hair_front(), nod)]
 @lru_cache(8)
 def _big(a, g): return merge(*[p[0] for p in big_parts(a, g)])
 def big(dial=0, glow=0): return _big(round(dial, 1), round(glow, 1)).copy()
@@ -262,15 +262,17 @@ def front(img, parts, k=.3):   # she stands out of the blue room: her own, paler
 FALL = np.clip(1.15 - np.hypot((XX - C) / 300, (YY - 70) / 210), .1, 1).astype(np.float32)   # the light stands over her
 
 # ================================================================== chapter 9
-def c9_turn(t, T, c):   # the chair turns the rest of the way, without a sound and without a hurry
-    a = YAW[0] + (180 - YAW[0]) * float(ease((t / T - .07) / .74)); j = max(i for i, q in enumerate(YAW) if q <= a + .5)
-    img = xn.near_board(t, light=.6 - .25 * float(ease((t / T - .3) / .6)), lamps=.55, parts=[(seat_at(j)[0], 0, 0, .9 + .3 * FALL)]); return dust(front(img, [(seat_at(j)[1], 0, 0, .8 + .24 * FALL)], .42), t, FALL * .4, 20)
+@lru_cache(None)
+def _over_back(): import acts_b as ab; L = Layer(); ab._headback(L, C, 24, 36); return L
+def c9_turn(t, T, c):   # the chair turns the rest of the way, without a sound and without a hurry. First the back of her head stands over it, 24 px low as c9_cord leaves it; it sinks behind the back while the chair turns
+    a = YAW[0] + (180 - YAW[0]) * float(ease((t / T - .07) / .74)); j = max(i for i, q in enumerate(YAW) if q <= a + .5); down = float(ease((a - 26) / 34)); dy = round(24 * (1 - float(ease((t / T - .07) / .6)))); hd = [] if down >= 1 else [(place(_over_back(), round(xn.spot(N0 + j, 0, 0, 10)[0] - C), round(96 * down) + dy), 0, 0, 1.)]
+    img = xn.near_board(t, light=.6 - .25 * float(ease((t / T - .3) / .6)), lamps=.55, parts=hd + [(seat_at(j)[0], 0, dy, .9 + .3 * FALL)]); return dust(front(img, [(seat_at(j)[1], 0, dy, .8 + .24 * FALL)], .42), t, FALL * .4, 20)
 @lru_cache(None)
 def stray():   # one cable that has come out of its place. It sinks, slowly
     L = Layer(); cable(L, [(C - 30, -30), (C - 72, -4), (C - 98, 30), (C - 103, 70), (C - 101, 112), (C - 103, 148)], 3, 3); plug(L, C - 103, 149); return L
 def c9_face(t, T, c):   # she has turned round. She only waits; but she is wet, a cable sinks, and once the wheel moves by itself, as if she had heard her name
-    k = float(ease(t / T)); d = 1 - .45 * k; u = t - c.off(98) - .35; a = 0 if u < 0 else round(6 * float(ease(u / .5)) * (1 - float(ease((u - 1.1) / 1.6)))) ; nod = int(t > c.on(70) - .5) + int(t > c.off(70) + .6)
-    img = xn.near_board(t, light=.35 - .2 * k, lamps=.55 - .2 * k, parts=[(roots(), 0, 0, d), (chair_near(), 0, 0, d * (.6 + .6 * FALL)), (stray(), 0, round(18 * k), 1 - .2 * k)]); img = front(img, big_parts(a, 0, nod, 1. + .05 * k), .24); return dust(drip(img, t, ((178, 224, 2.1, 4.6), (307, 214, 5.9, 5.2))), t, FALL * .7, 24)
+    k = float(ease(t / T)); d = 1 - .45 * k; u = t - c.off(98) - .35; a = 0 if u < 0 else round(6 * float(ease(u / .5)) * (1 - float(ease((u - 1.1) / 1.6)))) ; lean = float(ease(t / T * .94 + .03)); nod = round(17 * lean)   # and all the time she leans nearer, too slowly to be caught at it: the dial grows and sinks pixel by pixel
+    img = xn.near_board(t, light=.35 - .2 * k, lamps=.55 - .2 * k, parts=[(roots(), 0, 0, d), (chair_near(), 0, 0, d * (.6 + .6 * FALL)), (stray(), 0, round(18 * k), 1 - .2 * k)]); img = front(img, big_parts(a, 0, nod, 1. + .05 * k, R0 + round(8 * lean)), .24); return dust(drip(img, t, ((178, 224, 2.1, 4.6), (307, 214, 5.9, 5.2))), t, FALL * .7, 24)
 def drip(img, t, spots):   # x, y where a cable ends, first second, period: a drop gathers, hangs, falls
     for x, y, a, per in spots:
         u = (t - a) % per if t > a - 1.2 else 9; v = u - (per - 1.2)
@@ -304,7 +306,7 @@ AX, AY, AR = 296, 106, 96
 def held(): return lift(ed._w.phone_hold(), 82, -168)   # his hand holds the receiver out to her
 def c10_amber(t, T, c):   # hello? And one hole after the other begins to glow
     n = float(np.clip((t / T - .16) / .066, 0, 10)); B, F = curtain(AX, AY, AR); q = round(n * 4) / 4
-    x = round(-20 + 20 * float(ease(t / T / .3))); img = front(xn.near_board(t, light=.1, dx=-8), [(B, 0, 0, .9), (near_dial(0, q, AX, AY, AR), 0, 0, 1), (F, 0, 0, 1), (held(), x, -x // 2, .72 + .034 * n)], .3 - .02 * n); return dust(dialled(img, 0, q, AX, AY, AR), t, FALL * .5, 26)
+    x = round(-20 + 20 * float(ease(t / T / .3))); img = front(xn.near_board(t, light=.1, dx=-8, lamps=.55), [(B, 0, 0, .9), (near_dial(0, q, AX, AY, AR), 0, 0, 1), (F, 0, 0, 1), (held(), x, -x // 2, .72 + .034 * n)], .3 - .02 * n); return dust(dialled(img, 0, q, AX, AY, AR), t, FALL * .5, 26)
 FL = 206   # floor line of the low picture
 @lru_cache(None)
 def low_room():
@@ -334,20 +336,19 @@ def legs():   # what the hem uncovers: too long; one dark stocking and a neat ol
 def pleats(L, k, y0, y1):
     for i in range(-8, 9):
         X_ = lambda y: C + i * (5.1 + .005 * (y + 24)); q = L.line([(X_(y0), y0), (X_(y1), y1)], 1) & k; step(L, q, -1); step(L, sh(q, 1, 0) & k, 1); step(L, sh(q, -1, 0) & k & (i % 2 == 0), -1)
+@lru_cache(40)
+def skirt(w, hem=199):   # the long skirt from her waist (y w) to the hem: it comes along as she rises and gets longer and longer
+    L = Layer(); w = max(-PAD, w); X_ = lambda y: 47 + 9 * np.clip((y + 24) / 222, 0, 1); k = part(L, L.poly([(C - X_(w), w), (C + X_(w), w), (C + 56, hem - 3), (C + 51, hem), (C - 51, hem), (C - 56, hem - 3)]), ed.DRESS[0], 2); tone(L, k & (L.xx < C - 26), 3); tone(L, k & (L.xx > C + 34), 1); pleats(L, k, w, hem + 1); step(L, k & (L.yy > hem - 9), -1); return L
 @lru_cache(None)
-def skirt():   # the long skirt, straight down
-    L = Layer(); k = part(L, L.poly([(C - 44, -30), (C + 44, -30), (C + 55, 198), (C + 50, 201), (C - 50, 201), (C - 55, 198)]), ed.DRESS[0], 2); tone(L, k & (L.xx < C - 26), 3); tone(L, k & (L.xx > C + 34), 1); pleats(L, k, -24, 202)
-    step(L, k & (L.yy > 191), -1); L.put(k & (L.yy == 194) & (L.xx.astype(int) % 4 < 2), 'white', S(4)); return L
-@lru_cache(None)
-def rising():   # what goes up with her, painted as she sits: collar, folded hands, two knees
+def rising(lap=1):   # what goes up with her, painted as she sits: collar, folded hands, two knees
     L = Layer(); mat = ed.DRESS[0]
     k = part(L, shape(L, [(C - 30, -40), (C + 30, -40), (C + 64, -14), (C + 62, 24), (C + 44, 72), (C + 50, 112), (C - 50, 112), (C - 44, 72), (C - 62, 24), (C - 64, -14)]), mat, 2); tone(L, k & (L.xx < C - 26), 3); tone(L, k & (L.xx > C + 30), 1)
     for a in (-36, -20, 20, 36): q = lock(L, [(C + a, 20), (C + a * .8, 60), (C + a * .9, 110)], 6, 0, .3) & k; step(L, q, -1); step(L, sh(q, -2, 0) & k & ~q, 1)
     for y in (44, 60, 76): part(L, L.ell(C, y, 3, 3), 'white', 4); L.put(L.rect(C - 1, y - 1, 1, 1), 'white', S(7))
-    sk = L.poly(crv([(C - 56, 112), (C - 42, 100), (C, 105), (C + 42, 100), (C + 50, 112), (C + 53, 140)], False) + [(C + 54, 178), (C - 54, 178)] + crv([(C - 53, 140), (C - 50, 112)], False)); L.put(grow(sk) & ~sk & (L.yy < 178), 'void', S(2)); L.put(sk, mat, S(2)); tone(L, sk & (L.xx < C - 26), 3); tone(L, sk & (L.xx > C + 34), 1)
-    fade = sk & ((178 - L.yy) / 22 < _bay(L)); pleats(L, sk, 148, 178); tone(L, sk & (L.yy < 150), 3); step(L, sk & (L.yy > 153) & (L.yy < 166) & (np.abs(L.xx - C) < 50), -1)
-    for sd in (-1, 1): tone(L, sk & L.ell(C + sd * 26, 146, 22, 5), 4 if sd < 0 else 3)
-    step(L, sk & (np.abs(L.xx - C) < 2) & (L.yy > 108), -1); L.m[fade] = 0
+    if lap:   # two knees under the cloth
+        sk = L.poly(crv([(C - 56, 112), (C - 42, 100), (C, 105), (C + 42, 100), (C + 50, 112), (C + 53, 140)], False) + [(C + 56, 194), (C + 51, 199), (C - 51, 199), (C - 56, 194)] + crv([(C - 53, 140), (C - 50, 112)], False)); L.put(grow(sk) & ~sk, 'void', S(2)); L.put(sk, mat, S(2)); tone(L, sk & (L.xx < C - 26), 3); tone(L, sk & (L.xx > C + 34), 1); pleats(L, sk, 148, 200); tone(L, sk & (L.yy < 150), 3); step(L, sk & (L.yy > 153) & (L.yy < 166) & (np.abs(L.xx - C) < 50), -1); step(L, sk & (L.yy > 190), -1)
+        for sd in (-1, 1): tone(L, sk & L.ell(C + sd * 26, 146, 22, 5), 4 if sd < 0 else 3)
+        step(L, sk & (np.abs(L.xx - C) < 2) & (L.yy > 108), -1)
     for sd in (1, -1):   # sleeves, cuffs, hands in her lap
         band(L, [(C + sd * 60, -12), (C + sd * 66, 40), (C + sd * 63, 88), (C + sd * 44, 112), (C + sd * 30, 118)], 18, mat, 3 if sd < 0 else 2); k = part(L, L.poly([(C + sd * 37, 103), (C + sd * 26, 107), (C + sd * 27, 127), (C + sd * 39, 131)]), 'white', 6 if sd < 0 else 5); tone(L, k & ~sh(k, 0, 1), 7)
     for sd, d in ((1, 0), (-1, 1)):   # one hand laid over the other, long fingers side by side
@@ -371,12 +372,22 @@ def fallen(L, x, th, fy, u):   # a cable u seconds after it let go: the plug fir
 @lru_cache(None)
 def _lying(ds, front):   # the cables that have come to rest
     L = Layer(); [fallen(L, x, th, fy, 9.) for x, th, fy, _ in ds if (fy > 224) == bool(front)]; return L
+@lru_cache(None)
+def low_lamps(y):   # one lit row of the board, as in near_board
+    L = Layer()
+    for x in range(-20, 500, 20): L.put(L.ell(x, y, 2.4, 2.4), 'eye', S(4), .5); L.put(L.rect(x - 1, y - 1, 2, 2), 'glow', S(5), .8)
+    return L
+LOW_ROWS = ((-2, .30), (26, .56), (54, 9.))   # rows 5, 6 and 7 of the board (0 = top): y, when it goes out (part of T). Of the whole board rows 1, 4 and 7 stay on until the end
 def c10_rise(t, T, c):   # low and still: she gets up, and she does not stop getting up. The cables let go of the board one by one
-    k = float(ease((t / T - .08) / .86)); up_ = round(230 * k); hem = round(88 * max(0, k - .22) / .78); lies = tuple(d for d in DROPS if t - d[3] * T > np.sqrt((d[2] + 14) / 520) + .8); A, B = _lying(lies, 0).copy(), _lying(lies, 1).copy()   # behind her, in front of her
+    k = float(ease((t / T - .06) / .92)); up_ = round(236 * k); hem = 199 - round(5 * min(1, 2 * k)); cam = -round(19 * float(ease((t / T - .15) / .50))); lies = tuple(d for d in DROPS if t - d[3] * T > np.sqrt((d[2] + 14) / 520) + .8); A, B = _lying(lies, 0).copy(), _lying(lies, 1).copy()   # behind her, in front of her; the picture moves up, so her feet stay clear of the subtitles
     for x, th, fy, f in DROPS:
         if t > f * T and (x, th, fy, f) not in lies: fallen(B if fy > 224 else A, x, th, fy, t - f * T)
-    s_ = np.clip(1 - np.hypot((XX - C) / 95, (YY - FL - 10) / 16), 0, 1); li = (.42 + .55 * FALL) * (1 - .5 * s_)
-    img = compose([(low_room(), 0, 0, li), (low_chair(), 0, 0, .95), (A, 0, 0, .9), (legs(), 0, 0, .95), (place(skirt(), 0, -hem), 0, 0, 1.), (place(rising(), 0, -up_), 0, 0, 1.), (B, 0, 0, 1.)]); return dust(xn.night(img, .5), t, FALL * .7)
+    s_ = np.clip(1 - np.hypot((XX - C) / 95, (YY - FL - 10 - cam) / 16), 0, 1); li = (.42 + .55 * FALL) * (1 - .5 * s_)
+    on = [.55 * (1 if t < f * T else .5 * (int((t - f * T) * 5) % 2) if t < f * T + .5 else 0) for _, f in LOW_ROWS]; sm = sum(on) / 1.65   # each one dips, comes back weakly, and is gone
+    li = li + .22 * sum(q * np.exp(-((YY - y - cam) / 34) ** 2) for q, (y, _) in zip(on, LOW_ROWS)).astype(np.float32)
+    back = [(low_room(), 0, cam, li)] + [(low_lamps(y), 0, cam, 1.7 * q) for q, (y, _) in zip(on, LOW_ROWS) if q > 0] + [(low_chair(), 0, cam, .95), (A, 0, cam, .9), (legs(), 0, cam, .95)]; knees = 1 - float(ease((up_ - 6) / 46))
+    def her(lap): return compose(back + [(skirt(106 - up_ if not lap else 150, hem), 0, cam, 1.), (place(rising(lap), 0, cam - up_), 0, 0, 1.), (B, 0, cam, 1.)])
+    img = her(1) if knees >= 1 else her(0) if knees <= 0 else dissolve(her(0), her(1), knees); return dust(xn.warm(xn.night(img, .5 - .3 * sm), .16 * sm * np.clip(1 - YY / 230, 0, 1)), t, FALL * .7)
 
 # ================================================================== at the glass
 @lru_cache(None)
@@ -510,19 +521,19 @@ def _walk(q, h, d, face, dark, bend=0, low=0, glow=0):   # bend = degrees she is
     ink(L); L = dusk(L, h) if dark else L; return flip(L) if d < 0 else L
 def walk(k=0, h=214, d=1, face=1, dark=0): return _walk(round(k * 8) % 64, int(h), d, int(bool(face)), int(bool(dark))).copy()
 @lru_cache(24)
-def _front(q, h, face, dark, glow, g=236):   # g = ground line (taller than the picture: g = h + 10, then place()). coming towards us: the weight goes from one foot over the other
-    L = Layer(); p = q / 64; z = h / 214; Y = lambda f: g - h * (1 - f); mat = ed.DRESS[0]; w = np.sin(2 * np.pi * (p - .05)); x = C - round(.012 * h * w); a, b = stride(p), stride(p + .5); lag = np.sin(2 * np.pi * (p - .17)); hd = Y(0) + 14.5 * z * 1.3; R = 14.5 * z
+def _front(q, h, face, dark, glow, g=236, v=1.):   # g = ground line (taller than the picture: g = h + 10, then place()). coming towards us: the weight goes from one foot over the other
+    L = Layer(); p = q / 64; z = h / 214; top = g - h; Y = lambda f: top + h * (min(f, .235) + v * max(0, f - .235)); wide = 1 + (1 - v) * .75; hard = v < 1; mat = ed.DRESS[0]; w = np.sin(2 * np.pi * (p - .05)); x = C - round((.026 if hard else .012) * h * w); a, b = stride(p), stride(p + .5); lag = np.sin(2 * np.pi * (p - .17)); hd = Y(0) + 14.5 * z * 1.3; R = 14.5 * z
     for ft, sd, shoe in sorted(((a, -1, 0), (b, 1, 1)), key=lambda q_: q_[0][0]):   # p 0: her bare right foot (screen left) is in front. A foot further back stands higher and is drawn shorter
         fx, fy = C + sd * .034 * h, g - .014 * h * (1 - ft[0]) - .035 * h * ft[1]; s_ = .118 * h * (1 + .10 * ft[0]); k = part(L, L.line([(fx, Y(.90)), (fx, fy - .3 * s_)], round(max(2, .026 * h))), 'coat' if shoe else SK, 3); foot_front(L, fx, fy, s_ * (1 + .22 * max(0, ft[2]) / 27), shoe, 0 if ft[0] > -.3 else 1, -sd)
-    k0 = .010 * h * lag; E = lambda y: (.045 + .062 * np.clip((y - .47) / .13, 0, 1) ** .8 * .62 + .040 * np.clip((y - .60) / .345, 0, 1)); xs = lambda yy: (lambda f: (x - E(f) * h + k0 * max(0, f - .55) * 2.4 - .012 * h * max(0, a[0]) * (f - .47) * 2, x + E(f) * h + k0 * max(0, f - .55) * 2.4 + .012 * h * max(0, b[0]) * (f - .47) * 2))((yy - Y(0)) / h)
-    ys = np.linspace(Y(.47), Y(.945), 24); hem = np.linspace(1, 0, 9); k = part(L, L.poly([(xs(y)[1], y) for y in ys] + [(xs(ys[-1])[0] + (xs(ys[-1])[1] - xs(ys[-1])[0]) * u, Y(.945) + .008 * h * (np.sin(u * 7 + 2 * np.pi * p) + (u - .5) * 1.6 * w)) for u in hem] + [(xs(y)[0], y) for y in ys[::-1]]), mat, 2); tone(L, k & (L.xx < x - .035 * h), 3); tone(L, k & (L.xx > x + .055 * h), 1); cloth(L, k, xs, Y(.48), Y(.95), h); step(L, k & (L.yy > Y(.932)), -1)
+    k0 = (.022 if hard else .010) * h * lag; kb = lambda f, ft: .034 * h * hard * max(0, 1 - abs(ft[0] - .2) * 1.3) * np.exp(-((f - .70) / .09) ** 2); E0 = lambda y: (.045 + .062 * np.clip((y - .47) / .13, 0, 1) ** .8 * .62 + .040 * np.clip((y - .60) / .345, 0, 1)); E = lambda y: E0(y) * (1 + (wide - 1) * np.clip((y - .47) / .2, 0, 1)); ff_ = np.linspace(0, 1, 41); fy_ = [Y(f) for f in ff_]; xs = lambda yy: (lambda f: (x - E(f) * h + k0 * max(0, f - .55) * 2.4 - .012 * h * max(0, a[0]) * (f - .47) * 2 - kb(f, a), x + E(f) * h + k0 * max(0, f - .55) * 2.4 + .012 * h * max(0, b[0]) * (f - .47) * 2 + kb(f, b)))(np.interp(yy, fy_, ff_))
+    ys = np.linspace(Y(.47), Y(.945), 24); hem = np.linspace(1, 0, 9); k = part(L, L.poly([(xs(y)[1], y) for y in ys] + [(xs(ys[-1])[0] + (xs(ys[-1])[1] - xs(ys[-1])[0]) * u, Y(.945) + .008 * h * (np.sin(u * 7 + 2 * np.pi * p) + (u - .5) * 1.6 * w)) for u in hem] + [(xs(y)[0], y) for y in ys[::-1]]), mat, 2); tone(L, k & (L.xx < x - .035 * h * wide), 3); tone(L, k & (L.xx > x + .055 * h * wide), 1); cloth(L, k, xs, Y(.48), Y(.95), h); step(L, k & (L.yy > Y(.932)), -1)
     for ft, sd in ((a, -1), (b, 1)):   # the knee that comes forward carries the light under the cloth
-        u = max(0, 1 - abs(ft[0] - .25) * 1.5); q = k & lock(L, [(C + sd * .030 * h, Y(.62)), (C + sd * .040 * h, Y(.72)), (C + sd * .036 * h, Y(.90))], .040 * h, 0, .4); step(L, q, 1) if u > .3 else None; step(L, k & L.line([(C + sd * .036 * h, Y(.82)), (C + sd * .030 * h, Y(.94))], 1), -1)
-    T_ = _figtop(h, face, glow, g=g); return dusk(ink(merge(L, (T_, x - C, 0))), h) if dark else ink(merge(L, (T_, x - C, 0)))
+        u = max(0, 1 - abs(ft[0] - .25) * 1.5); q = k & lock(L, [(C + sd * .030 * h * wide, Y(.62)), (C + sd * .040 * h * wide, Y(.72)), (C + sd * .036 * h * wide, Y(.90))], (.085 if hard else .040) * h, 0, .4); step(L, q, 1) if u > .3 else None; step(L, sh(q, round(sd * .05 * h), 0) & k & ~q, -1) if hard and u > .5 else None; step(L, L.ell(C + sd * .042 * h * wide, Y(.70), .034 * h, .05 * h * v) & k, 1) if hard and u > .4 else None; step(L, k & L.line([(C + sd * .036 * h, Y(.82)), (C + sd * .030 * h, Y(.94))], 1), -1)
+    T_ = _figtop(h, face, glow, g=g, v=v); return dusk(ink(merge(L, (T_, x - C, 0))), h) if dark else ink(merge(L, (T_, x - C, 0)))
 @lru_cache(6)
-def _figtop(h, face, glow, yaw=0, tip=0, apart=0, g=236):
+def _figtop(h, face, glow, yaw=0, tip=0, apart=0, g=236, v=1.):
     """From the waist up, from the front. Head turned by yaw degrees; tip 0..1 = she looks down at her feet; apart 0..1 = the folded hands come loose."""
-    L = Layer(); z = h / 214; x = C; Y = lambda f: g - h * (1 - f); X = lambda f: x + f * h; mat = ed.DRESS[0]; R = 14.5 * z; hd = Y(0) + (1.3 + .55 * tip) * R; mix = lambda a, b: a + (b - a) * apart; head_hair(L, x, hd, R, yaw, .36 * h, 0)
+    L = Layer(); z = h / 214; x = C; Y = lambda f: g - h + h * (min(f, .235) + v * max(0, f - .235)); X = lambda f: x + f * h; mat = ed.DRESS[0]; R = 14.5 * z; hd = Y(0) + (1.3 + .55 * tip) * R; mix = lambda a, b: a + (b - a) * apart; head_hair(L, x, hd, R, yaw, .36 * h, 0)
     k = part(L, shape(L, [(X(-.076), Y(.252)), (X(-.03), Y(.225)), (X(.03), Y(.225)), (X(.076), Y(.252)), (X(.064), Y(.36)), (X(.046), Y(.46)), (X(.048), Y(.485)), (X(-.048), Y(.485)), (X(-.046), Y(.46)), (X(-.064), Y(.36))]), mat, 2); tone(L, k & (L.xx < x - .03 * h), 3); tone(L, k & (L.xx > x + .04 * h), 1); L.put(k & (np.abs(L.yy - Y(.47)) < max(1, 1.6 * z)), 'coat', S(3))
     if h > 150:
         for u in (-.026, -.013, .013, .026): q = L.line([(X(u), Y(.30)), (X(u * .8), Y(.46))], 1) & k; step(L, q, -1); step(L, sh(q, -1, 0) & k, 1)
@@ -655,7 +666,7 @@ def jamb_hand(L, x, y, u, d=-1):   # four long fingers fold round a door frame a
 def _jamb(u): L = Layer(); jamb_hand(L, C, 186, u / 4); return L   # u in quarter steps
 def c10_door(t, T, c):
     import pwoods; f = t / T; cam = round(-10 + 34 * float(ease(f))); F, op_, leak = _outside(); X0, X1, Y0 = xn.DOOR; X0, X1, Y0 = X0 + cam, X1 - 11 + cam, Y0; img = pwoods.woods_bg(t, 300 - cam // 2, .9)
-    fl = 1 + .05 * np.sin(t * 6) * np.sin(t * 1.7); img = over(img, [(F, cam, 0, .92), (leak, cam, 0, 1.1 * fl), (op_, cam, 0, .9), (xn.lay(xn._yard), cam, 0, .95)]); img = bloom(img, 256 + cam, 160, 150, (190, 112, 40), .13 * fl, 5)
+    fl = 1 + .05 * np.sin(t * 6) * np.sin(t * 1.7); img = over(img, [(F, cam, 0, .92), (leak, cam, 0, .78 * fl), (op_, cam, 0, .9), (xn.lay(xn._yard), cam, 0, .95)]); img = bloom(img, 256 + cam, 160, 150, (190, 112, 40), .07 * fl, 5)
     h = 204; u = max(0, f - .20) / .80; k = 1 + 9.4 * u; hx = 352 + cam - k * h / 16; out = float(ease((f - .66) / .34)); bend = round((86 - 34 * out) / 3) * 3; low = round(17 - 11 * out)   # she can only get through folded over; outside she begins to unfold
     if f > .20:
         her = at_(_walk(round(k * 8) % 64, h, -1, 1, 0, bend, low, 10), hx, 1); fig = over(img, [(her, 0, 0, .74 + .10 * out)]); fig = xn.night(fig, .5); inside = (XX >= X0) & (XX < X1) & (YY >= Y0) & (YY < 236); dark_ = np.clip((XX - X0) / 40, 0, 1)
@@ -667,10 +678,10 @@ def c10_door(t, T, c):
         sx, sy = hx - hyx[2], hyx[3] + 8; w = (X0 + 6, 193); 
         if sx < X0 + 40: k_ = part(hand, L_line(hand, [(sx, sy), ((sx + w[0]) / 2 - 10, (sy + w[1]) / 2 + 10), w], 8), ed.DRESS[0], 3); tone(hand, k_ & ~sh(k_, 0, 1), 4)
     img = over(img, [(hand, 0, 0, .9), (place(_jamb(round(hu * 4)), X0 - 1 - C, 0), 0, 0, .9)])
-    px = max(0., (f - .06) / .60) * 330; kx = px / 10; x = 262 + cam - px; img = over(img, [(place(xn.lay(xn._yard_front), round(cam * 1.6), 0), 0, 0, .8)]) if f > 2 else img; hx_, hy_ = x - 48, 292 - 363 + 241
-    if x > -70 and f > .04:
-        me = at_(_him_small(int(kx) % 6), x, 5); o = over(img, [(me, 0, 0, .95)]); m = (XX < X0) | ((XX < X1) & (YY > Y0)); img = np.where(m[..., None], o, img)
-    cx, cy = (hx_, hy_) if f > .04 else (256 + cam, 206); tr = int(t * 11) % 2
+    px = f / .60 * 330; kx = px / 10; x = 250 + cam - px; img = over(img, [(place(xn.lay(xn._yard_front), round(cam * 1.6), 0), 0, 0, .8)]) if f > 2 else img; hx_, hy_ = x - 48, 292 - 363 + 241
+    if x > -70:
+        me = at_(_him_small(int(kx) % 6), x, 5); img = over(img, [(me, 0, 0, .70 + .25 * min(1, f / .07))])
+    cx, cy = hx_, hy_; tr = int(t * 11) % 2
     if cx > -30: img = xn.line_(img, [(cx, cy), (cx * .5 - 30, cy + 13 + tr), (-40, cy + 26)], (8, 10, 16), (96, 136, 160))
     return over(fog(img, t * 2, .55, 150), [(place(xn.lay(xn._yard_front), round(cam * 1.6), 0), 0, 0, .8)])
 def L_line(L, pts, w): return L.line(crv(pts, False), w)
@@ -681,14 +692,14 @@ def _door_head(bend, low, h):   # where dial and shoulder of the folded figure a
 
 # ---- c10_run: he stumbles towards us, she fills the sky behind him
 def c10_run(t, T, c):
-    import hunt, pwoods; f = t / T; near = float(.45 * ease(f / .5) + .55 * f ** 1.6); h = int(300 + 330 * near) // 6 * 6; k = t * 1.15; w = np.sin(2 * np.pi * (k / 8 - .05))
+    import hunt, pwoods; f = t / T; tq = int(t * 12) / 12; near = min(1., (tq + .08) / T); h = int(236 * 2.75 ** near) // 4 * 4; v = round(.86 - .46 * near, 2); k = tq * 8 / 2.1; w = np.sin(2 * np.pi * (k / 8 - .05))   # drawn anew twelve times a second, she never stops growing; a step takes her a second
     img = compose([(pwoods.once(pwoods.P.sky, 'cloud'), 0, -pwoods.CAM, 1), (pwoods.strip_view(pwoods.once(pwoods.P.strip_, 0), 300, 600, pwoods.CAM), 0, -30, .9), (hunt.ahead(t, 1.25), 0, 0, .9)]); img = fog(img, t, 1., 50, (74, 104, 126))
-    top = round(30 - 34 * near) + round(1.5 * np.cos(4 * np.pi * (k / 8 - .02))); her = place(_front(round(k * 8) % 64, h, 1, 0, 10, h + 10), round(14 - 2 * near), top - 10); a = .34 + .66 * float(ease((f - .04) / .34)); o = xn.night(over(img, [(her, 0, 0, .62 + .22 * near)]), .5)
-    img = (img + (o.astype(np.float32) - img) * np.where(YY > 150, a * (1 - .45 * np.clip((YY - 150) / 70, 0, 1) * (1 - .6 * near)), a)[..., None]).astype(np.uint8)
-    R = 14.5 * h / 214; dx, dy = 254 - 2 * near - round(.012 * h * w), top + 1.3 * R; fl = 1 + .05 * np.sin(t * 5.3)   # ten small lamps, seen before anything else of her
+    top = round(24 - 48 * near) + round((2 + 4 * near) * np.cos(4 * np.pi * (k / 8 - .02))); her = place(_front(round(k * 4) * 2 % 64, h, 1, 0, 10, h + 10, v), round(14 - 2 * near), top - 10); a = .40 + .60 * float(ease((f - .02) / .30)); x = 214 + round(5 * np.sin(t * 2.1)); s_ = np.clip(1 - np.hypot((XX - x) / 26, (YY - 236) / 5), 0, 1); img = (img * (1 - .5 * (s_ > .25))[..., None]).astype(np.uint8); o = xn.night(over(img, [(her, 0, 0, .62 + .22 * near)]), .5)
+    img = (img + (o.astype(np.float32) - img) * np.where(YY > 150, a * (1 - .30 * np.clip((YY - 150) / 70, 0, 1) * (1 - near)), a)[..., None]).astype(np.uint8)
+    R = 14.5 * h / 214; dx, dy = 254 - 2 * near - round(.026 * h * w), top + 1.3 * R; fl = 1 + .05 * np.sin(t * 5.3)   # ten small lamps, seen before anything else of her
     img = dialled(img, 0, 10, dx, dy, R, .9 * fl); img = bloom(img, dx, dy, 3.1 * R, (255, 168, 66), .30 * fl, 6); img = bloom(img, dx, dy + 40, 150, (210, 124, 48), .14 * near * fl, 6); img = fog(img, t * 1.4 + 9, .75 - .35 * near, 150)
     kk = int(t * 13) % 6; trip = max(0, 1 - abs(f - .56) / .035); x = 214 + round(5 * np.sin(t * 2.1)) + round(4 * trip); y = 1 + round(5 * trip); me = _run_front(kk); hx, hy = x + 111 - 118 + (1, 0, -1)[kk % 3] * (1 if kk < 3 else -1), 236 - 363 + 286 + (2, 0, -3)[kk % 3] + y
-    s_ = np.clip(1 - np.hypot((XX - x) / 26, (YY - 236) / 5), 0, 1); img = (img * (1 - .5 * (s_ > .25))[..., None]).astype(np.uint8); img = over(img, [(place(me, x - 240, y), 0, 0, .90 + .10 * near)])
+    img = over(img, [(place(me, x - 240, y), 0, 0, .90 + .10 * near)])
     tr = int(t * 11) % 2; return xn.line_(img, [(hx, hy), (hx - 34, hy + 38 + tr), (hx - 96, 292)], (6, 8, 13), (104, 146, 168), 2)   # the cord runs past us, tight
 @lru_cache(None)
 def _run_front(k): return lift(ed._w.phone_run_front(k), 122, 236 - 363)

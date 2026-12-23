@@ -464,7 +464,12 @@ def _loop(t, tight=0.):   # the cord inside the low pane: down from above, one l
     s_ = 2 * np.sin(t * 1.1); u = 1.6 * np.sin(t * .8 + 1); return [(318 + s_ * .5, -14), (320 + s_, 40), (306 + s_, 96 + u), (262 + s_, 150 + u), (206 + s_ * .5, 176 + u), (176, 158 + u), (190, 128 + u), (222 + s_ * .5, 134 + u), (222, 168 + u), (178, 190), (136, 184), LH]
 OUT = [LH, (92, 178), (128, 166), (196, 172), (250, 162), (300, 163), (338, 155), (352, 146)]   # the same cord outside: over the wet road and away into the fog
 def c3_cord(t, T, c):   # it does not go into the phone. It goes out
-    return dust(cordline(lowglass_front(lowglass_back(t), t, loose=False), _loop(t), 2), t, 10, 9)
+    q = t - T + 7; img = lowglass_front(lowglass_back(q), q, loose=False); a = float(ease((t - T + 1.45) / .75)); g = float(ease((t - T + .62) / .6))   # his hand comes in and takes the loop; g: the loop runs through it and is gone. The last picture is the first of c3_pull
+    B = np.concatenate([_even(HELD[0], 40), _even(HELD[1], 24)[1:]]); n = len(B); A = _even(_loop(t), n); img = cordline(img, [tuple(p) for p in A * (1 - g) + B * g], 2) if g > 0 else cordline(img, _loop(t), 2)
+    if a > 0: img = over(img, [(place(once(_pullhand), 188 - 150 + R(60 * (1 - a)), 160 - 113 + R(130 * (1 - a))), 0, 0, .92)])
+    return dust(img, q, 8, 9)
+HELD = [(388, -14), (392, 60), (386, 150), (352, 196), (228, 220), (202, 164), (188, 160)], [(188, 160), (142.4, 172.2), LH]   # the cord in his hand, as c3_pull begins
+def _even(pts, n=63): p = np.array(crv(pts, False, 12), float); d = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))]); u = np.linspace(0, d[-1], n); return np.stack([np.interp(u, d, p[:, 0]), np.interp(u, d, p[:, 1])], 1)
 def _pullhand(): a, b = wren.phone_hold(1), wren.phone_hold(0); return lift(a, 40, -190, (a.m != b.m) | (np.abs(a.s - b.s) > 1e-6))
 def marks(img, pts, off, gap=26):   # drops of fog on the cord: they travel with it, so one sees it slide. off = pixels it has come in
     p = np.array(crv(pts, False, 9), float); d = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))]); u = np.arange(off % gap, d[-1], gap); x, y = np.interp(u, d, p[:, 0]), np.interp(u, d, p[:, 1]); img = img.copy(); _px(img, x, y - 1, (190, 214, 216)); _px(img, x + 1, y - 1, (120, 150, 160)); return img
@@ -472,14 +477,14 @@ def c3_pull(t, T, c):   # he pulls, and more comes; he stops. Then the other end
     u = t / T; pull = lambda a, b: float(ease((u - a) / (b - a))); a, b = pull(.03, .22), pull(.28, .47); r = pull(.22, .28); go = a - r + b; y0 = .655; back = float(np.clip((u - y0) / .055, 0, 1)) ** 2; tight = pull(.58, y0); n = 118 * (a + b) * (1 - back) - 40 * back; after = max(0., u - y0 - .055) * T
     jit = (0, 1, 0, -1)[int(t * 15) % 4] * (after > 0 and after < .5); ox, oy = R(188 + 104 * go), R(160 - 84 * go + 1.5 * np.sin(t * 2.1) * (1 - tight)); ox, oy = R(ox + (141 - ox) * back - 2 * tight), R(oy + (177 - oy) * back) + jit
     z = max(tight * .35, back); far = [(x, y + (172 - (x - 112) * .16 - y) * z + (.9 * np.sin(t * 50 + x) * np.exp(-4 * after) if after > 0 else 0)) for x, y in OUT]   # outside, the slack comes up off the road
-    img = lowglass_front(lowglass_back(t, out=far), t, loose=False); sw = 2 * np.sin(t * 1.4) + 9 * np.exp(-4 * after) * np.sin(after * 11) * (after > 0)
+    img = lowglass_front(lowglass_back(t + 7, out=far), t + 7, loose=False); sw = 2 * np.sin(t * 1.4) + 9 * np.exp(-4 * after) * np.sin(after * 11) * (after > 0)
     k = max(0, n) / 62   # what has come in lies in loops on the ledge; it goes out again faster than it came
     for i in range(int(np.ceil(k))):
         f = min(1, k - i); w_ = (30 + 5 * (i % 3)) * (.3 + .7 * f); x, y = 352 + (i * 37) % 23 - 11, 206 - i * 3.4; img = cordline(img, [(x - w_, y), (x - w_ * .4, y - 5 * f), (x + w_ * .5, y - 5 * f), (x + w_, y), (x + w_ * .4, y + 4 * f), (x - w_ * .5, y + 4 * f), (x - w_, y)], 1, (104, 132, 140))
     low = 196 - k - 34 * back; img = cordline(img, [(ox + 14, oy + 4), (ox + 40 + sw + 40 * back, oy + 60 + 34 * go * (1 - back) - 40 * back), (352 + sw, low), (386, 150 - 20 * back), (392 + sw * .5, 60), (388, -14)], 2)
     sag = 5 * (1 - go) * (1 - min(1, a * 8)) + 9 * pull(.47, .55) * (1 - tight); q = [LH, (LH[0] * .6 + ox * .4, LH[1] * .6 + oy * .4 + sag), (ox, oy)]; img = marks(cordline(img, q, 2), q, n)
     if after > 0: img = img.copy(); i = np.arange(7); _px(img, 118 + i * 5 % 31, 178 + i * 3 % 7 + 60 * after ** 2 + 6 * i * after, (190, 214, 216), np.clip(1 - after * 1.2, 0, 1))   # the drops it shook off
-    h = once(_pullhand); L = place(h, ox - 150, oy - 113); return dust(over(img, [(L, 0, 0, .92)]), t, 8, 9)
+    h = once(_pullhand); L = place(h, ox - 150, oy - 113); return dust(over(img, [(L, 0, 0, .92)]), t + 7, 8, 9)
 def _patch():   # what stays on the wall where the strip was: clean wood in its shape, and the nails
     L = Layer(); k = place(cardtop(), 0, -56).m > 0; g = streaks(L.m.shape, 95, 8, 34, axis=0); L.put(k, 'wood2', np.clip(.70 - .0018 * L.yy + .05 * g, .1, .86)); L.put(k & ~sh(k, 0, 1), 'wood2', S(2)); L.put(k & ~sh(k, 1, 0), 'wood2', S(3)); ys, xs = np.where(k); a, b, y = xs.min() - PAD, xs.max() - PAD, ys.max() - PAD
     for x in (a + 4, b - 4): part(L, L.ell(x, y - 4, 2, 2), 'wood', 4); L.put(L.rect(x - 1, y - 5, 1, 1), 'metal', S(7))
@@ -550,6 +555,9 @@ def c10_in(t, T, c):   # he falls in, she is one step behind; the door shuts in 
     out = cordline(img, [q(271, 219), q(300, 219 + 14 * s_), q(345, 218 + 25 * s_), q(400, 216 + 26 * s_), q(470, 214 + 32 * s_), q(560, 212 + 32 * s_)], 1)
     for Q, x, y in ([her] if in_ else [her, (L, dx, 5)]): k = place(Q, x + X0 - MID + D_, y - 30).m[PAD:-PAD, PAD:-PAD] > 0; out[k] = img[k]   # it runs behind them
     return out
-def c11_out(t, T, c):   # him inside, her outside, bent so low that she can look in
-    import dialop; D_ = drift(t, T, -4, 5); fl = 1 - .16 * (np.sin(t * 1.7) > .97); X0 = 196; img = roadside(t + 80, figs=[me('ear')], before=[(dialop.bent(), 0, 0, .85)], x=X0, vx=390, drift=D_, on=fl, strip=0); q = lambda x, y: (x + X0 - MID + R(D_), y - 30)
-    out = cordline(img, [q(271, 219), q(300, 233), q(345, 243), q(400, 242), q(470, 246), q(560, 244)], 1); k = place(dialop.bent(), X0 - MID + R(D_), -30).m[PAD:-PAD, PAD:-PAD] > 0; out[k] = img[k]; return out   # the slack cord of c10_in, behind her
+def c11_out(t, T, c):   # him inside, her outside: she folds down slowly from the waist, until her dial lies against the side pane, as high as his face
+    import dialop; D_ = drift(t, T, -4, 5); fl = 1 - .16 * (np.sin(t * 1.7) > .97); X0 = 196; h = 188; b = R(26 + 38 * float(ease((t / T - .04) / .84))); her = dialop._walk(16, h, -1, 1, 0, b); gx = 280 - _reach(h, 64)
+    img = roadside(t + 80, figs=[me('ear')], before=[(her, gx, 1, 1.08)], x=X0, vx=390, drift=D_, on=fl, strip=0); q = lambda x, y: (x + X0 - MID + R(D_), y - 30)
+    out = cordline(img, [q(271, 219), q(300, 233), q(345, 243), q(400, 242), q(470, 246), q(560, 244)], 1); k = place(her, gx + X0 - MID + R(D_), 1 - 30).m[PAD:-PAD, PAD:-PAD] > 0; out[k] = img[k]; return out   # the slack cord of c10_in, behind her
+@cached
+def _reach(h, b): import dialop; return int(np.where((dialop._walk(16, h, -1, 1, 0, b).m > 0).any(0))[0][0]) - PAD   # how far left her face comes, bent b degrees

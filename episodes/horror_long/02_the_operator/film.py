@@ -66,7 +66,7 @@ def centre(img, y, t, col, size, bold=True): return label(img, round((W - ImageD
 def title(t, T):
     img = np.zeros((H, W, 3), np.uint8); img[:] = (4, 6, 10); k = min(1, max(0, (t - .5) / 1.)) * min(1, max(0, (T - .4 - t) / .6))
     if k <= 0: return img
-    im = img.copy(); im = centre(im, 112, 'THE OPERATOR', (240, 226, 186), 32); im = centre(im, 154, 'NEVER HANG UP FIRST', (200, 74, 44), 16); return dissolve(img, im, k)
+    im = img.copy(); im = centre(im, 112, 'THE OPERATOR', (240, 226, 186), 32); im = centre(im, 154, 'NEVER HANG UP FIRST', (200, 74, 44), 16); return (img + (im.astype(float) - img) * k).round().astype(np.uint8)   # a real fade, no dots
 def black(t, T): img = np.zeros((H, W, 3), np.uint8); img[:] = (4, 6, 10); return img
 def mark(img, a=.5):   # the director wants the name on every video
     im = Image.fromarray(img); d = ImageDraw.Draw(im); d.fontmode = '1'; f = fnt(8, font='PressStart2P-Regular.ttf'); d.text((W - 8 - round(d.textlength(MARK, f)), H - 15), MARK, fill=(250, 246, 232), font=f, stroke_width=1, stroke_fill=(5, 8, 14)); return (img * (1 - a) + np.array(im) * a).astype(np.uint8)

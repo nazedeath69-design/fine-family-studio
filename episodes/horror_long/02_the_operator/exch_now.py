@@ -373,9 +373,9 @@ def _lens_trunk(): L = Layer(); trunk(L, 240, -PAD, H + PAD, 58, 'near', 77, .20
 def c5_ivy(t, T, c):   # HUNT. He runs in from the left, pulls the door open and is gone. Far behind him somebody walks
     import pwoods, dialop as op; F = pwoods.P.fog; cam = round(20 - 40 * float(ease(t / (.75 * T)))); far = round(cam * .5); wall = .90 * (.9 + .10 * np.sin(t * .5)) + .5 * lamp(330, 30, 260); ta = .60 * T; op_ = t > ta + .10
     img = bloom(pwoods.woods_bg(t, 300 - far * 2, .9), 300, 26, 190, (120, 166, 190), .30, 6); img = over_(img, [(lay(_side_trees), far, 0, .9)]); q = t * 8 / 1.5   # one step of hers in 0.75 s
-    img = F(over_(img, [(op.walk(q, 186, 1, 0, 1), round(-292 + 186 / 16 * q + far), 2, .8)]), t, .85, 120); img = over_(img, [(lay(_brick), cam, 0, wall), (lay(_ivy), cam, 0, wall + .12)] + [(lay(_open), cam, 0, .9)] * op_); img = F(img, t, .55, 150)
+    img = F(img, t, .85, 120); img = over_(img, [(lay(_brick), cam, 0, wall), (lay(_ivy), cam, 0, wall + .12)] + [(lay(_open), cam, 0, .9)] * op_); img = F(img, t, .55, 150)
     X = -34 + (DOOR[0] + 12 + 34) * min(1., t / ta) + 46 * max(0, t - ta - .12); k = int(t * 15) % 8; up_ = -round(6 * ramp(t, ta - .25, ta)); inn = ramp(t, ta + .10, ta + .34)   # his way along the ground
-    img = over_(img, [(lay(_yard), cam, 0, .95), (lay(_cord_in), cam, 0, 1.5)]); img = line_(img, [(a + cam, b - 1) for a, b in WAY_IN[:-1]], (98, 134, 158), (6, 10, 18))
+    img = over_(img, [(lay(_yard), cam, 0, .95), (lay(_cord_in), cam, 0, 1.5), (op.walk(q, 186, 1, 0, 1), round(-276 + 186 / 16 * q + cam), 5, .85)]); img = line_(img, [(a + cam, b - 1) for a, b in WAY_IN[:-1]], (98, 134, 158), (6, 10, 18))
     if inn < 1:
         L = lay(_him_at, round(X), k); me = over_(img, [(L, cam, up_, .95 * (1 - .8 * inn))]); door = (XX < DOOR[1] - 11 + cam) if inn > 0 else np.True_; img = np.where((door & ((XX < DOOR[0] + cam) | (YY < 236) | (inn == 0)))[..., None], me, img) if inn > 0 else me
         x, y = X + 3 + cam, 243 - 363 + 286 + (1, 3, 0, -3)[k % 4] + up_   # the cord flies out behind him and lies down again
@@ -554,8 +554,8 @@ def _trail(): return [(n * 4, 'bare' if n % 2 == 0 else 'shoe', foot(-196 + 240 
 CC = (300, 166, .67); CORD = [(-30, 262), (40, 236), (104, 246), (150, 232), (196, 243), (236, 236), (262, 222)]
 def _hall():   # floor and board for somebody who looks down
     L = Layer(); g = streaks(L.m.shape, 121, 6, 30); n = blobs(L.m.shape, 122, 36, 3); L.put(L.m == 0, 'near', np.clip(.30 + .05 * n, 0, 1))
-    for j in range(7):
-        for i in range(39): cell(L, -14 + 13 * i, 19 * j, 1.9, i * 13 + j)
+    for j in range(-2, 7):
+        for i in range(39): cell(L, -14 + 13 * i, 19 * j, 1.9, abs(i * 13 + j))
     for x in (84, 227, 370): k = L.rect(x - 4, -PAD, 9, 160); L.put(k, 'wood2', np.clip(.32 + .05 * g, 0, 1)); L.rim(k, 1, 0, .16, -.16)
     k = L.rect(-PAD, 130, 528, 22); L.put(k, 'white', np.clip(.26 + .004 * (L.yy - 130) + .04 * g, 0, 1)); L.put(L.rect(-PAD, 129, 528, 1), 'void', S(0)); k = L.rect(-PAD, 151, 528, 5); L.put(k, 'wood2', S(4)); L.rim(k, 0, -1, .16, -.24); k = L.rect(-PAD, 156, 528, 36); L.put(k, 'wood2', np.clip(.21 + .04 * g, 0, 1))
     for i in range(7): q = L.rect(-10 + 76 * i, 162, 64, 23); L.add(q, -.07); L.rim(q, 1, 1, .16, -.06)
@@ -566,7 +566,7 @@ def _hall():   # floor and board for somebody who looks down
 def _cord9(): L = Layer(); k = L.line([(x, y + 3) for x, y in crv(CORD, False, 14)], 3); L.put(k, 'void', S(1)); cable(L, CORD, 3, 140, 7); return L
 def _beads9():
     L = Layer()
-    for j in range(7):
+    for j in range(-2, 7):
         for i in range(39): x, y = -14 + 13 * i, 19 * j; L.put(L.ell(x, y, 2.4, 2.4), 'glow', S(2)); L.put(L.ell(x, y, 1.4, 1.4), 'glow', S(5))
     k = np.zeros(L.m.shape, bool)
     for x in (84, 227, 370): k |= L.rect(x - 4, -PAD, 9, 160)
@@ -575,11 +575,13 @@ def _prints9(): return [foot(x, y, ('shoe', 'bare')[i % 2], .66, a, .62) for i, 
 def _climb():   # the same cord on the chair: up its back and into the split leather
     q = lambda a, b: on_shell(a, b, 1, CC[2], CC[0], CC[1], 4); L = Layer(); P = [CORD[-1], q(-30, -60), q(-10, -26), q(-16, 20), q(2, 52), q(-4, 86), q(12, 112), q(16, 124)]; cable(L, P, 4, 141, 7); return L, [tuple(p) for p in crv(P, False, 14)]
 def _chair9(): return _chair(1, 3, CC[2], *CC[:2])
+def _head9():   # her head over the back, where c8_sits has it: 250 over the seat, 33 wide
+    import acts_b as ab; L = Layer(); x, y = spot(1, 0, 250, -20, CC[2], *CC[:2]); ab._headback(L, round(x), round(CC[1] - 250 * CC[2]), 33 * CC[2]); return L
 def c9_cord(t, T, c):
-    dy = drift(t, T, -6, 6); b = _slant(); L, up_ = lay(_climb); way = crv(CORD, False, 14)[:-1] + up_; x, y = way[int(ramp(t, .1, T * .66) * (len(way) - 1))]; y += dy; eye = lamp(x, y, 92, 1.1 * (1 - .3 * ramp(t, T * .7, T)))   # our look goes along it as a soft light
+    dy = drift(t, T, 12, 24); b = _slant(); L, up_ = lay(_climb); way = crv(CORD, False, 14)[:-1] + up_; x, y = way[int(ramp(t, .1, T * .66) * (len(way) - 1))]; y += dy; eye = lamp(x, y, 92, 1.1 * (1 - .3 * ramp(t, T * .7, T)))   # our look goes along it as a soft light
     li = .58 + .22 * b + .5 * eye; hall = compose([(lay(_hall), 0, dy, li + .04), (lay(_beads9), 0, dy, .55)])
     for i, m in enumerate(lay(_prints9)): hall = wet_(hall, sh(m, 0, dy), t, .4 + 1.2 * ramp(x, 52 * i - 20, 52 * i + 30))   # wet, one shoe, one bare foot; the light finds them one by one
-    img = shine(night(over_(hall, [(lay(_chair9), 0, dy, li + .34), (lay(_cord9), 0, dy, li + .5), (L, 0, dy, li + .5)]), .7), b, .13); img = warm(img, .38 * np.clip(1.2 - YY / 190, .2, 1)); k = np.hypot(XX - x, YY - y)
+    img = shine(night(over_(hall, [(lay(_head9), 0, dy, li + .30), (lay(_chair9), 0, dy, li + .34), (lay(_cord9), 0, dy, li + .5), (L, 0, dy, li + .5)]), .7), b, .13); img = warm(img, .38 * np.clip(1.2 - YY / 190, .2, 1)); k = np.hypot(XX - x, YY - y)
     s_ = slice(PAD - dy, PAD - dy + H), slice(PAD, PAD + W); cord = (lay(_cord9).m[s_] == MATS['fog3']) | (L.m[s_] == MATS['fog3']); img[cord & (k < 26)] = (168, 206, 220)
     img = amber(img, 401, 37 + dy, .92 + .08 * np.sin(t * 1.7), 1.3)   # the one living lamp, to the right of the chair as in near_board()
     im = Image.fromarray(img); d = ImageDraw.Draw(im); j = int(ramp(t, .1, T * .66) * (len(way) - 1)); p = [(round(a) + 1, round(e) - 1 + dy) for a, e in way[:j + 1]]

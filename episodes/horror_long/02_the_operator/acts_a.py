@@ -69,17 +69,17 @@ def _beams():   # where the moon falls into the dusty air, 0..1
     b = np.zeros((H, W), np.float32)
     for x in (338, 424): u = XX - x + (YY - 60) * .95; b = np.maximum(b, ((u > 0) & (u < 62) & (YY > 40)) * np.clip(1 - (YY - 40) / 330, 0, 1) * np.where(np.abs(u - 31) < 3, .5, 1))
     return b
-def _lit(k):   # the same board alive: every lamp of _exch burning, k = how strongly
+def _lit(k, rows=range(10)):   # the same board alive: every lamp of _exch burning, k = how strongly
     L = Layer()
     for i in range(24):
-        for j in range(10):
+        for j in rows:
             x, y, n = -8 + i * 13 + (i > 7) * 2 + (i > 15) * 2, 6 + 27 * j, S(5 + (i * 5 + j * 3) % 3) * k
             if x <= 290: L.put(L.ell(x, y, 2.6, 2.6), 'glow', S(3) * k, S(3) * k); L.put(L.ell(x, y, 1.6, 1.6), 'glow', n, n)
     return L
-def EXCH(t, dx=0, lamps=0.):
-    """-> list of compose() parts, back to front, for a face in the dusty exchange; dx = camera drift in px, lamps 0..1 = the switchboard burns (1 from c5_three to the end of chapter 8, .55 in chapter 9)"""
-    P = [(lay(_exch), round(dx), 0, .92 + .3 * lay(_beams) + .02 * np.sin(t * .9) + .75 * lamps * lay(lamp, 120, 130, 330, 1))]
-    return P + [(lay(_lit, lamps), round(dx), 0, 1)] if lamps else P
+def EXCH(t, dx=0, lamps=0., rows=tuple(range(10))):
+    """-> list of compose() parts, back to front, for a face in the dusty exchange; dx = camera drift in px, lamps 0..1 = the switchboard burns (1 from c5_three to the end of chapter 8, .55 in chapter 9), rows = which of its rows"""
+    P = [(lay(_exch), round(dx), 0, .92 + .3 * lay(_beams) + .02 * np.sin(t * .9) + .75 * lamps * lay(lamp, 120, 130, 330, 1) * len(rows) / 10)]
+    return P + [(lay(_lit, lamps, rows), round(dx), 0, 1)] if lamps else P
 def _dust(): return .5 + .5 * blobs((H, W + 600), 31, 60, 3)
 def air(img, t=0, a=.24):   # moonlight standing in the dust, which drifts through it in slow veils
     x = round(t * 7) % 600; b = np.floor(lay(_beams) * (.35 + lay(_dust)[:, x:x + W]) * 4 + BAYER * .8) / 4 * a; return (img + (np.array((120, 160, 170)) - img) * b[..., None]).astype(np.uint8)
@@ -138,22 +138,19 @@ def lidat(t, lid, *at):   # a lid with blinks at chosen seconds only
     u = next((t - a for a in at if a <= t < a + .19), None); return lid if u is None else 'shut' if .05 <= u < .13 else 'half'
 
 # ------------------------------------------------------------------ the shots
-def c1_ear(t, T, c):   # the first picture of the film. Dark; the lamp comes up on a face that looks at us; the caller speaks with his voice. While he tells us who it is, somebody very tall goes by behind the glass
-    a, b = c.on(1), c.off(1); w = c.word(2, 0); X = -58; up_ = ramp(t, .12, .55); on = .10 + .90 * up_
-    dx, dy = track(t, (0, (0, 0)), (a + .10, (-7, 0)), (b + .65, (-7, 3)), (w - .12, (0, 0)), (c.off(2) + .45, (3, 2))); fear = t > a + .4
+def c1_ear(t, T, c):   # the first picture of the film. A lit face that looks at us; the caller speaks with his voice. While he tells us who it is, somebody very tall goes by behind the glass
+    a, b = c.on(1), c.off(1); w = c.word(2, 0); X = -58
+    dx, dy = track(t, (0, (0, 0)), (a + .10, (-7, 0)), (b + .65, (-7, 3)), (w - .12, (0, 0))); fear = t > a + .4
     lid = 'half' if w - .30 < t < w - .05 else 'wide' if t < a - .25 or a + .15 < t < b + .5 else lidat(t, 'calm', a - .2, c.word(2, 2) + .5)
-    nod = round(1 * ramp(t, a + .1, a + .4) - 2 * ramp(t, w - .3, w + .1) + 1 * ramp(t, c.word(2, 2), c.word(2, 2) + .5)); li = flick(t) * (.52 + .48 * up_)
-    B = BOX(t, on, 5 - 10 * t / T); s0 = w - .7
-    if t > s0: B.insert(2, tall_at(t, 550 - (t - s0) / (T - s0) * 500))
+    nod = round(1 * ramp(t, a + .1, a + .4) - 2 * ramp(t, w - .3, w + .1) + 1 * ramp(t, c.word(2, 2), c.word(2, 2) + .5)); li = flick(t)
+    B = BOX(t, 1, 5 - 10 * t / T); B.insert(2, tall_at(t, 540 - 440 * t / T))   # she needs the whole shot for it
     img = compose(B + front(t, lid, dx, dy, 'sad' if t > w + .2 else 'uneasy' if fear else 'calm', 'press' if a + .5 < t < w else 'uneasy' if t > w else 'calm', .84 if fear and t < w else 1., nod, x=X, li=li))
     return motes(cord(img, 193 + X, 220 + nod, t), t)
-def c2_joke(t, T, c):   # half a smile for the joke, then it says something else
-    w, a, b = c.word(6, 6), c.on(7), c.word(7, 3); d = 6 - 12 * t / T
-    dx, dy = track(t, (0, (6, 1)), (.9, (-4, 5)), (w - .1, (6, 0)), (a, (2, 3)), (b, (8, -1))); fear = ramp(t, b, b + .5); amused = ramp(t, .5, .9) * (1 - ramp(t, w - .2, w + .4))
-    lid = 'wide' if t > b + .05 else 'low' if .9 < t < w - .2 else blink(t, 'calm', 2); smile = t > .6 and t < w
-    P = turned(t, lid, dx, dy, 5 * amused, 6 * fear, 'press' if t > b else 'shut', 1 - .18 * (fear > .5), round(ramp(t, .6, 1.) - ramp(t, w - .2, w + .2)), round(-3 * ramp(t, b, b + .3)), li=flick(t))
-    if smile: P[4] = (lay(_part, 'q_smile', (1 + (t > .75 and t < w - .25),), QX, QY), P[4][1], P[4][2], P[4][3])
-    return motes(cord(compose(BOX(t, 1, d) + P), 227 + P[-1][1], 212 + P[-1][2], t), t, seed=8)
+def c2_joke(t, T, c):   # past his shoulder: his face is only in the dark glass. Half a smile for the joke, then it says something else
+    w, a, b = c.word(6, 6), c.on(7), c.word(7, 3); d = 2 - 4 * t / T; joke = .5 < t < w - .1
+    dx = track(t, (0, 5), (.6, -4), (w - .1, 0), (a, -5), (b, 0)); lid = 'wide' if t > b + .05 else 'low' if .6 < t < w - .2 else blink(t, 'calm', 2)
+    B = BOX(t, .8, d); img = compose(B[:4]); img = glass(img, lay(_mirror, lid, dx, 'up' if joke else 'uneasy' if t > b else 'calm', 'press' if t > b else 'calm', 359), .92, (120, 130, 130), .14, .96, dy=breath(t) + round(2 * ramp(t, .5, .9) - 2 * ramp(t, w - .2, w + .2)) - 22)
+    return motes(over(over(img, [B[4]]), behind(-128 - 3 * ramp(t, b, b + .3), 12 + breath(t))), t, seed=8)
 def _mirror(lid, dx, brow, mouth, x):   # his face as the dark glass gives it back: mirrored, receiver and all. x = middle of the face
     L = wren.merge(wren.f_back(), wren.f_head(), wren.f_eyes(lid, dx, 0), wren.f_brows(brow), wren.f_talk(mouth), wren.f_hat(), wren.f_body(), wren.phone_arm()); return flip(lift(L, W - 1 - x - 131, -36))
 def _cold(L, tint, k, li):   # the colours of a reflection, worked out once: cold, no light of its own
@@ -174,11 +171,18 @@ def c2_two(t, T, c):   # him, and two of him in the glass: the left one speaks, 
     img = over(img, [B[4]]); dx, dy = track(t, (0, (0, 2)), (c.word(8, 3) + .5, (6, 0)), (s1 - .5, (0, 1)), (s1 + .15, (-6, 0)), (s1 + 1.9, (0, 2)), (s2 + .15, (6, 0)), (c.off(10) + .5, (0, 0)))
     lid = 'wide' if s2 + .1 < t < s2 + 1.6 else blink(t, 'calm', 3); P = front(t, lid, dx, dy, 'uneasy' if t > c.word(8, 3) else 'calm', 'uneasy' if t > s2 else 'calm', .9, round(ramp(t, c.off(10) + .5, c.off(10) + .9)), track(t, (0, 0), (s1 + .2, -1), (s1 + 1.9, 0), (s2 + .2, 1), (c.off(10) + .5, 0)), li=flick(t))
     return motes(cord(over(img, P), 193, 220 + P[1][2], t), t)
-def c2_far(t, T, c):   # he hears a third voice, far behind the two; by "One" he knows it, and shuts his eyes
+def _gap():   # the box door, very near and dark, open by a hand's breadth: rain on its edges
+    L = Layer(); a, b = L.rect(-PAD, -PAD, 156 + PAD, H + 2 * PAD), L.rect(330, -PAD, 190, H + 2 * PAD); g = streaks(L.m.shape, 17, 5, 60, 0); wear = blobs(L.m.shape, 18, 16, 3); L.put(a | b, 'red', np.clip(.20 + .05 * g, .1, .34)); L.put((a | b) & (wear > .66), 'metal', S(1))
+    for x0, x1 in ((-20, 118), (368, 500)):   # the panels of the door, sunk in
+        for y0, y1 in ((-20, 84), (108, 290)): k = L.rect(x0, y0, x1 - x0, y1 - y0); L.put(k & ~(sh(k, 3, 3) & sh(k, -3, -3)), 'void', S(2)); L.put(sh(k, 0, 1) & ~k | k & ~sh(k, 1, 0) & (L.xx > x1 - 2), 'red', S(3))
+    for x, e in ((151, 155), (330, 330)): L.put(L.rect(x, -PAD, 5, H + 2 * PAD), 'red', S(3)); L.put(L.rect(e, -PAD, 1, H + 2 * PAD), 'red', S(5))
+    for x, y, n in np.random.default_rng(6).integers((0, 0, 1), (480, 270, 9), (70, 3)): L.put(L.rect(x, y, 1, n) & (a | b), 'fog3', S(4))
+    return L
+def c2_far(t, T, c):   # a detail, through the gap of the door: the receiver, his ear, one eye. He hears a third voice, far behind the two; by "One" he knows it, and shuts his eyes
     a = c.on(13); far = c.word(12, 4); k = ramp(t, a + .15, a + .7); sad = ramp(t, a - .9, a + .4); d = -6 + 12 * t / T
-    dx, dy = track(t, (0, (5, 2)), (far - .2, (9, -2)), (far + 1.5, (7, -1)), (a - 1., (2, 4))); lid = 'shut' if t > a + .42 else 'half' if t > a + .22 else blink(t, 'calm', 4) if t < a - 1.6 else 'calm'
-    P = turned(t, lid, dx, dy, round(2 * ramp(t, far, far + .5) * (1 - sad)), round(6 * sad), 'press' if t > a + .3 else 'shut', 1., round(4 * k), round(2 * ramp(t, far - .2, far + .5) - 2 * k), x=-24, li=flick(t))
-    return motes(cord(compose(BOX(t + 30, 1, d) + P), 203 + P[-1][1], 212 + P[-1][2], t), t, seed=11)
+    dx, dy = track(t, (0, (3, 5)), (far - .2, (-8, 0)), (far + 1.5, (-9, -2)), (a - 1., (-4, 3))); lid = 'shut' if t > a + .42 else 'half' if t > a + .22 else blink(t, 'calm', 4) if t < a - 1.6 else 'calm'
+    P = turned(t, lid, dx, dy, round(2 * ramp(t, far, far + .5) * (1 - sad)), round(6 * sad), 'press' if t > a + .3 else 'shut', 1., round(4 * k), round(2 * ramp(t, far - .2, far + .5) - 2 * k), x=40, li=flick(t))
+    img = cord(compose(BOX(t + 30, 1, d) + P), 267 + P[-1][1], 212 + P[-1][2], t); return over(img, [(lay(_gap), round(d * 2), 0, 1.)])
 def c2_who(t, T, c):   # what is left of her; then the question he cannot answer, and a look at the receiver
     m, n = c.off(15) + .3, 1e6; d = 8 - 14 * t / T; q = n + 1.5
     dx, dy = track(t, (0, (1, 6)), (c.word(15, 2) - .1, (4, 4)), (c.word(15, 10), (0, 5)), (m - .2, (0, 0)), (n - .1, (-7, 2)), (T - .9, (0, 0))); lid = 'low' if dy > 3 else blink(t, 'calm', 6)

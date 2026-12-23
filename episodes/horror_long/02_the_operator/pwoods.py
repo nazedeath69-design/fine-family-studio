@@ -254,7 +254,7 @@ def c4_walk(t, T, c):   # every tree moves back, except one
     return forest(t, cam, mid=[(3, place(once(_trunkish), far - 240, -14), 0, 0, .9)], front=[(place(once(_bent, 'phone_walk_low', k[1]), x - 240, 0), 0, 0, .82), (tail(x + 10, int(cam)), 0, 4, 1)])
 def c4_tracks(t, T, c):   # the whole trail; then one print, and his hand beside it
     cut_ = c.word(99, 7) - .15; return _trail(t, cut_) if t < cut_ else _measure(t - cut_, T - cut_, c.word(99, 9) - cut_)   # 7 = "One shoe.", 9 = "One bare foot."
-TRAIL = [(30, 112, 3, 96, 'shoe', 1), (206, 134, -4, 96, 'bare', 0), (386, 108, 2, 96, 'shoe', 1), (112, 188, 184, 96, 'bare', 0), (296, 172, 177, 96, 'shoe', 1), (468, 190, 181, 96, 'bare', 0)]
+TRAIL = [(30, 112, 3, 96, 'shoe', 1), (206, 134, -4, 96, 'bare', 0), (386, 108, 2, 96, 'shoe', 1), (112, 170, 184, 96, 'bare', 0), (296, 190, 177, 96, 'shoe', 1), (468, 168, 181, 96, 'bare', 0)]
 def _trailbed():
     L = mud(5, 190, 9, [(x + i, y, 17) for x, y, *_ in TRAIL for i in (-36, -12, 12, 36)], .56); w = [press(L, *q) for q in TRAIL]
     q = L.line(wren.crv([(-60, 66), (40, 58), (120, 72), (220, 61), (300, 70), (390, 56), (540, 66)], False), 2); L.put(sh(q, 1, 2) & ~q, 'void', .3); L.put(q, 'metal', .12); L.put(q & ~sh(q, 0, 1), 'fog1', .72); return L, w
