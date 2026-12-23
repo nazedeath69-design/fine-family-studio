@@ -11,7 +11,7 @@ from functools import lru_cache
 from engine.wpx import *
 sys.path.append(os.path.join(D, '..', '01_the_passenger'))
 import edith as ed, exch_now as xn, pbox
-from stop import over, place, fog
+from stop import over, place, fog, bloom
 S, crv, grow, shape, part, tone, step, lock, strand, ink, tube = ed.S, ed.crv, ed.grow, ed.shape, ed.part, ed.tone, ed.step, ed.lock, ed.strand, ed.ink, ed.tube
 C, CY, R0 = 240, 84, 60
 HOLES = [-135 + 30 * i for i in range(10)]   # degrees from the top, clockwise; the gap is at the bottom, where a mouth would be
@@ -353,10 +353,13 @@ def fallen(L, x, th, fy, u):   # a cable u seconds after it let go: the plug fir
     cable(L, [(x + sd * 9, fy - 1)] + [(x + sd * (4 + (17 + q) * np.cos(q * 1.25)), fy - 1 + 5.4 * np.sin(q * 1.25)) for q in range(1, 2 + int(9 * k))], w, 3)
     if top < fy - 12: cable(L, [(x + sd * 6, fy - 2), (x + sd * 2, (top + fy) / 2), (x, top)], w, 3)
     plug(L, x + sd * 9, fy - 1 - max(0, .25 - v) * 14, 90 * sd)
+@lru_cache(None)
+def _lying(ds, front):   # the cables that have come to rest
+    L = Layer(); [fallen(L, x, th, fy, 9.) for x, th, fy, _ in ds if (fy > 224) == bool(front)]; return L
 def c10_rise(t, T, c):   # low and still: she gets up, and she does not stop getting up. The cables let go of the board one by one
-    k = float(ease((t / T - .08) / .86)); up_ = round(230 * k); hem = round(88 * max(0, k - .22) / .78); A, B = Layer(), Layer()   # behind her, in front of her
+    k = float(ease((t / T - .08) / .86)); up_ = round(230 * k); hem = round(88 * max(0, k - .22) / .78); lies = tuple(d for d in DROPS if t - d[3] * T > np.sqrt((d[2] + 14) / 520) + .8); A, B = _lying(lies, 0).copy(), _lying(lies, 1).copy()   # behind her, in front of her
     for x, th, fy, f in DROPS:
-        if t > f * T: fallen(B if fy > 224 else A, x, th, fy, t - f * T)
+        if t > f * T and (x, th, fy, f) not in lies: fallen(B if fy > 224 else A, x, th, fy, t - f * T)
     s_ = np.clip(1 - np.hypot((XX - C) / 95, (YY - FL - 10) / 16), 0, 1); li = (.42 + .55 * FALL) * (1 - .5 * s_)
     img = compose([(low_room(), 0, 0, li), (low_chair(), 0, 0, .95), (A, 0, 0, .9), (legs(), 0, 0, .95), (place(skirt(), 0, -hem), 0, 0, 1.), (place(rising(), 0, -up_), 0, 0, 1.), (B, 0, 0, 1.)]); return dust(xn.night(img, .5), t, FALL * .7)
 
@@ -364,13 +367,14 @@ def c10_rise(t, T, c):   # low and still: she gets up, and she does not stop get
 @lru_cache(None)
 def fogged():   # the night outside, near the glass: soft fog with a trace of trunks
     L = Layer(); n = blobs(L.m.shape, 31, 70, 3); L.put(L.m == 0, 'fog2', np.clip(.40 + .10 * n - .0011 * np.abs(L.yy - 120), 0, 1))
-    for x, w in ((38, 30), (112, 18), (420, 34), (352, 16)): k = L.rect(x - w / 2, -40, w, 400); L.add(k, -.10); L.add(k & (L.xx > x + w / 2 - 3), .04)
+    for x, w, n in ((30, 26, .30), (66, 11, .37), (414, 13, .36), (450, 24, .29)): pbox.P.trunk(L, x, -PAD, H + PAD, w, 'fog2', x, n, -1, x % 9 - 4)
     return L
 @lru_cache(None)
 def frame_():   # red glazing bars seen from inside, warm from the lamp in the roof
-    L = Layer(); g = streaks(L.m.shape, 9, 5, 16, 0); b = blobs(L.m.shape, 12, 9, 2)
-    for x, w in ((86, 12), (394, 12)): k = part(L, L.rect(x - w / 2, -30, w, 330), 'red', 3); tone(L, k & (np.abs(L.xx - x) < 2), 4); tone(L, k & (L.xx == x - w / 2 + 1), 5); step(L, k & (g > .8), -1)
-    for y, h in ((2, 11), (222, 13)): k = part(L, L.rect(-30, y - h / 2, 540, h), 'red', 3); tone(L, k & ~sh(k, 0, 2), 5); tone(L, k & ~sh(k, 0, -2), 2); step(L, k & (b > .7), -1)
+    L = Layer(); k = L.rect(-PAD, -PAD, W + 2 * PAD, PAD + 8) | L.rect(-PAD, 215, W + 2 * PAD, 15) | L.rect(78, -PAD, 15, H + 2 * PAD) | L.rect(387, -PAD, 15, H + 2 * PAD); L.put(k, 'red', S(4)); pbox._wear(L, k, 'now', 51, 22)   # the same old paint as in pbox's low pane
+    for d, n in ((0, .20), (1, .08)): L.add(k & (sh(k, 0, d) if d else k) & ~sh(k, 0, d + 1), n)
+    L.add(k & ~sh(k, 0, -1), -.2); L.add(k & ~sh(k, 1, 0) & (L.xx > C), .12); L.add(k & ~sh(k, -1, 0) & (L.xx < C), .12); e = grow(k) & ~k; L.put(e, 'void', S(2))
+    for x in (85, 394): L.put(L.ell(x, 222, 3, 3), 'metal', S(4)); L.put(L.rect(x - 2, 222, 4, 1), 'void', S(1))
     return L
 def panes_shine(img):   # the lamp above, mirrored in the glass: two slanted bands
     q = XX + YY * .55; k = ((q > 118) & (q < 140) | (q > 147) & (q < 153)) & (XX > 92) & (XX < 388) & (YY < 216); a = (BAYER < .5) * .10 + .05; return np.where(k[..., None], img + (np.array((190, 214, 214)) - img) * a[..., None], img).astype(np.uint8)
@@ -386,7 +390,7 @@ def breath_on(img, x, y, r, k, clear=None):   # a patch of mist on the pane, in 
 def at_glass(t, ang=0, dx=0):   # her dial against the pane, seen from inside the box
     B, F = curtain(C, 98, 76); P = [(hunched(), dx, 0, .62), (B, dx, 0, .85), (near_dial(ang, 0, C, 98, 76), dx, 0, .96), (F, dx, 0, .9)]
     return fog(xn.night(compose([(fogged(), round(6 * np.sin(t * .3)), 0, 1)] + P), .35), t, .8, 128)
-def finish(img, t): return over(panes_shine(img), [(frame_(), 0, 0, .95 + .05 * np.sin(t * 7) * np.sin(t * 1.3))])
+def finish(img, t): return over(panes_shine(img), [(frame_(), 0, 0, .86 + .05 * np.sin(t * 7) * np.sin(t * 1.3))])
 def c11_bent(t, T, c):   # she listens at the glass; the frightened voice comes out of her
     return finish(breath_on(at_glass(t, (0, 3, 6)[c.mouth(86, t)]), C, 160, 58, .78 + .22 * np.sin(t * 1.5)), t)
 @lru_cache(None)
