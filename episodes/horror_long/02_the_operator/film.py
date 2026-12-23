@@ -70,6 +70,7 @@ def cues():   # subtitles: (start, end, text, who)
         for k, x in enumerate(ws):
             c.append(x)
             if x[-1] in '.?' and len(' '.join(c)) > 24 or len(' '.join(c)) > 62 and len(ws) - k > 3 or k == len(ws) - 1: o.append((T0[i] + v['words'][k0][1], T0[i] + (v['words'][k + 1][1] if k + 1 < len(ws) else v['dur'] + .2) - .02, ' '.join(c), l['fx'] if l.get('fx', '').startswith('phone') else l['who'])); c = []; k0 = k + 1
+    for j, (a, b, *r) in enumerate(o): o[j] = (a, next((x / FPS for _, _, x, _ in cut if b - .3 < x / FPS < b), b), *r)   # a line that ends just after a cut leaves with the picture
     return o
 CUES = cues() if SUBS else []; INK = dict(hor=(250, 246, 232), edi=(255, 190, 170), els=(255, 206, 84), pel=(176, 190, 206), phone=(150, 222, 206), phone2=(188, 206, 255))   # one colour per voice
 def subtitle(img, t):   # burned in unless HL_SUBS=0: into the picture, one or two lines, clear of the watermark

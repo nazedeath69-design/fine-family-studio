@@ -97,9 +97,9 @@ def c8_us(t, T, c):   # his own voice in the receiver: he takes it from his ear 
     a, d = c.on(69), c.word(69, 3); off = track(t, (d + .5, 0.), (d + 1.5, 1.))
     dx = track(t, (a - .1, 1), (a + .1, -5), (d + .5, -5), (d + .8, -8)); dy = track(t, (a - .1, 3), (a + .1, 1), (d + .5, 1), (d + 1.3, 5))
     lid = lids(t, close(t, (0, 'low'), (a - .05, 'calm'), (d + .05, 'wide'), (d + 1., 'low')), T * .12)
-    x, y = [round(track(t, *((k * a, v) for k, v in q))) for q in (((.18, 0), (.40, 34), (.80, 150)), ((.18, 0), (.40, -10), (.80, 190)))]; m = slide(t, T, 0, 4)
-    set_ = [(pc('headset', at=(24, 0)), m + x, y, flame(t)), (once(_hand_at, 136, 4), m + x, y, flame(t))] if t < .8 * a else []
-    return dusty(t, face(lid, round(dx), round(dy), .8 if d < t < d + 1. else .95, 'uneasy', -round(track(t, (d, 0), (d + .15, 4), (d + 1.2, 4), (d + 2., 1))), 'uneasy' if t > d else 'calm', round(2 * off), slide(t, T, 0, 4), breath(t), flame(t), (round(-24 * off), round(16 * off)), lean=-round(2 * off), px=24) + set_, 7)
+    x, y = [round(track(t, *((k * a, v) for k, v in q))) for q in (((.18, 0), (.42, 120), (.56, 380)), ((.18, 0), (.42, 6), (.56, 60)))]; m = slide(t, T, 0, 4)
+    set_ = [(pc('headset', at=(-32, 0)), m + x, y, flame(t)), (once(_hand_at, 80, 4), m + x, y, flame(t))] if t < .8 * a else []
+    return dusty(t, face(lid, round(dx), round(dy), .8 if d < t < d + 1. else .95, 'uneasy', -round(track(t, (d, 0), (d + .15, 4), (d + 1.2, 4), (d + 2., 1))), 'uneasy' if t > d else 'calm', round(2 * off), slide(t, T, 0, 4), breath(t), flame(t), (round(-24 * off), round(16 * off)), lean=-round(2 * off), px=-32) + set_, 7)
 
 # ------------------------------------------------------------------ chapter 9
 def her_back():   # near and dark at the right edge: the back of her head, black cables where hair should be

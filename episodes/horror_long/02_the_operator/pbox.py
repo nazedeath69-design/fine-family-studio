@@ -482,5 +482,5 @@ def c10_in(t, T, c):   # pulled in; the door falls shut; the cord goes slack
     if not in_: k = place(L, dx + X0 - MID + D_, 5 - 30).m[PAD:-PAD, PAD:-PAD] > 0; out[k] = img[k]   # it runs behind him
     return out
 def c11_out(t, T, c):   # him inside, her outside, bent so low that she can look in
-    import dialop; D_ = drift(t, T, -4, 5); fl = 1 - .16 * (np.sin(t * 1.7) > .97); X0 = 196; img = roadside(t + 80, figs=[me('ear')], before=[(dialop.bent(), 0, 0, 1.5)], x=X0, vx=390, drift=D_, on=fl); q = lambda x, y: (x + X0 - MID + R(D_), y - 30)
+    import dialop; D_ = drift(t, T, -4, 5); fl = 1 - .16 * (np.sin(t * 1.7) > .97); X0 = 196; img = roadside(t + 80, figs=[me('ear')], before=[(dialop.bent(), 0, 0, .85)], x=X0, vx=390, drift=D_, on=fl); q = lambda x, y: (x + X0 - MID + R(D_), y - 30)
     out = cordline(img, [q(271, 219), q(300, 233), q(345, 243), q(400, 242), q(470, 246), q(560, 244)], 1); k = place(dialop.bent(), X0 - MID + R(D_), -30).m[PAD:-PAD, PAD:-PAD] > 0; out[k] = img[k]; return out   # the slack cord of c10_in, behind her

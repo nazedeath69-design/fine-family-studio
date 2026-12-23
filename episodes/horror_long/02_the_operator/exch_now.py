@@ -126,7 +126,7 @@ def _room():
     _board(L, g, n); _desk(L, g, n)
     cx, cy, r = ROOM['clock']; L.put(L.ell(cx, cy, r + 1, r + 1), 'void', S(1)); L.put(L.ell(cx, cy, r, r), 'wood2', S(4)); k = L.ell(cx, cy, r - 2.4, r - 2.4); L.put(k, 'white', S(4)); L.add(k & (L.xx - L.yy < cx - cy - 4), -.13)   # clock over the board: 3:13
     for i in range(12): L.put(L.rect(round(cx + (r - 4) * np.sin(i * .5236)), round(cy - (r - 4) * np.cos(i * .5236)), 1, 1), 'void', S(1))
-    L.put(L.line([(cx, cy), (cx + 5, cy + 1)], 2) | L.line([(cx, cy), (cx + 8, cy + 2)], 1), 'void', S(0)); return L
+    L.put(L.line([(cx, cy), (cx + 5, cy + 1)], 2) | L.line([(cx, cy), (cx + 8, cy - 2)], 1), 'void', S(0)); return L
 def _board(L, g, n):
     x0, y0, x1, y1 = ROOM['board']; k = L.rect(x0 - 2, y0, x1 - x0 + 4, y1 - y0); L.put(sh(k, 3, 2) & ~k, 'void', S(1)); L.put(k, 'wood2', np.clip(.34 + .04 * g + .03 * n, 0, 1))
     q = L.rect(x0 - 5, y0 - 2, x1 - x0 + 10, 5); L.put(q, 'wood2', S(3)); L.rim(q, 0, -1, .25, -.15); L.put(L.rect(x0 - 5, y0 - 3, x1 - x0 + 10, 1) & (g > -.4), 'white', S(3)); q = L.rect(x0 - 3, y0 + 3, x1 - x0 + 6, 5); L.put(q, 'wood2', S(3)); L.rim(q, 0, -1, .1, -.2)   # crown moulding with dust on it
