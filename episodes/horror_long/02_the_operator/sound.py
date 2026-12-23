@@ -117,7 +117,7 @@ def cues(film, bed, fx, mu):
     F(X('coin', .15, .8, lp(4000)), at('c7_coin', .325) - .7, -32, .01, .06); [F(X('wood1', 0, .3, lp(900)), at('c7_coin', q), g, .002, .15) for q, g in ((.33, -33), (.385, -37), (.645, -37))]   # it sticks; she pushes; once more, politely
     [relay(t, -40, .35) for t in (S['c7_dear'] + .5, S['c7_busy'] + .5, e(52, .4), S['c7_girl'] + .5, S['c7_girl'] + 1.4)]   # somebody else wants the line
     line(e(58, .3), gone, -47, 1, .012)
-    click(gone, -27)   # So I did. One small click, and then nothing at all: no rain, no hum, no room, until she speaks again
+    click(gone, -22)   # So I did. One small click, and then nothing at all: no rain, no hum, no room, until she speaks again
     # ---- 8 four minutes
     desk(s(60, .3), S['c8_rings'] + .3, 1, 3, .4); relay(e(61, -1.2), -36); r = S['c8_rings']; booth(r - .2, S['c8_count'] + .4, .5, .8); ring(r, S['c8_count'] + .6, -31, 1100, .95, 1.5); F(X('creak', 1., .4, slow(.7, 1000)), at('c8_rings', .4), -42, .1, .2)
     dust(S['c8_count'] - .3, S['c8_log'] + .5); B(X('blackbirds', 5.5, 40, 'highpass=f=300,' + lp(2500)), S['c8_log'], S['c8_years'] + .6, -49, 1.5, 1.5); B(dead, S['c8_log'] - .3, S['c8_lost'] + .4, -47, 1, .6)
