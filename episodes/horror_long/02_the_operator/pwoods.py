@@ -2,6 +2,7 @@
 # Coordinates: feet and road line y 236 (FEET). The woods are endless strips: the camera position (cam, in pixels) may be any number, bigger = further right (away from the box).
 import sys, os; D = os.path.dirname(os.path.abspath(__file__)); L_ = os.path.dirname(D); sys.path[:0] = [p for p in (D, L_) if p not in sys.path]; sys.path.append(f'{L_}/01_the_passenger')
 _keep = sys.path[:]; import stop as P; sys.path[:] = _keep   # stop.py puts its own folder first: film.py and sound.py exist in both
+from functools import lru_cache
 from engine.wpx import *
 from stop import once, conifer, trunk, fog, bloom, over, loop, strip_view, place, _px
 wren = P.wren; FEET, CAM = 236, 16   # CAM: the strips of The Passenger stand on y 252, ours on 236
@@ -166,16 +167,138 @@ def forest(t, cam, mid=(), front=(), light=1., red=None, up=0, near=True, thick=
     img = fog(img, t, .8 * thick, 100); img = over(img, floor_parts(cam, light, up, cord) + list(front)); img = fog(img, t + 30, .5 * thick, 190)
     return over(img, [near_part(cam, up)]) if near else img
 
+# ---------------------------------------------------------------- the one that stands among the poles
+@lru_cache(64)
+def tallone(h=202, nod=0, arm=0, mat='near', shade=.30):
+    """A telephone pole that is somebody. Foot at (240, FEET - 8), h px high. nod 0..10: the top bows to the right and is a head; arm 0..14: the cross arm folds down and is two long hands. (0, 0) = only a pole. No face, no dial."""
+    L = Layer(); z = h / 202; x, b = 240, FEET - 8; a, n = arm / 14, nod / 10; Y = lambda q: b - (202 - q) * z; X = lambda q: x + q * z; g = streaks(L.m.shape, 940, 3, 14, axis=0); S_ = lambda d=0: np.clip(shade + d + .05 * g, .02, 1)
+    P_ = lambda pts: L.poly([(X(u), Y(v)) for u, v in pts]); sk = max(0, a * 1.5 - .5)   # the skirt: the wood comes loose from below
+    nk = 5 - 1.6 * n; body = P_([(-nk, 40), (nk, 40), (nk, 48 + 4 * n), (4.6 + 2.6 * a, 54), (5.4 + 4.6 * a, 60), (6 + 4 * a, 74), (5 + a, 104), (6 + 4 * sk, 150), (6.5 + 9 * sk, 203), (-6.5 - 9 * sk, 203), (-6 - 4 * sk, 150), (-5 - a, 104), (-6 - 4 * a, 74), (-5.4 - 4.6 * a, 60), (-4.6 - 2.6 * a, 54), (-nk, 48 + 4 * n)]); L.put(body, mat, S_()); L.rim(body, 1, 0, .16, -.08)
+    for i in range(-2, 3): L.put(P_([(i * 2.2, 112), (i * 2.2 + .6, 112), (i * (2.4 + 3.2 * sk) + .6, 203), (i * (2.4 + 3.2 * sk), 203)]) & body, mat, S_(-.10)) if sk > .2 else None
+    # head: the upper end of the pole sinks forward, and is round
+    t = np.radians(13 * n); c, s_ = np.cos(t), np.sin(t); R = lambda u, v: (u * c - v * s_, 41 + 9 * n + u * s_ + v * c); r = 5 + 4.8 * n; tp = -39 + 9 * n; m = lambda p, q: p + (q - p) * n
+    hd = P_([R(sd * u, v) for sd, Q in ((1, 1), (-1, -1)) for u, v in ((m(5, 3), 2), (m(5, 6.5), m(-4, -3)), (m(5, r), -12), (m(5, r), m(-20, -19)), (m(5, 7.4), m(-34, -26)), (m(5, 3), tp))[::Q]]); L.put(hd, mat, S_(-.02)); L.rim(hd, 1, 0, .16, -.08)
+    for u, ln, w in ((-1, 20, 2), (-.72, 27, 1), (.62, 17, 1), (.86, 31, 1), (1, 22, 2)):   # cables that lay close to the wood fall free
+        if n > .15: p = R(u * r, -17); L.put(L.line(wren.crv([(X(p[0]), Y(p[1])), (X(p[0] + u * 2.5 * n), Y(p[1] + 9 * n)), (X(p[0] + u * 1.5), Y(p[1] + 12 + ln * n))], False), max(1, round(w * z))), mat, shade - .10)
+    if n > .4 and z > .4: L.put(P_([(-4 - a, 51), (4 + a, 51), (5 + 1.5 * a, 54), (-5 - 1.5 * a, 54)]), 'fog2', .26 + .14 * n)   # a pale collar
+    # cross arm: upper arm out, forearm folded back over it, the hand flat along the wood
+    ta, tf = np.radians(74 * ease(a)), np.radians(180 - 92 * ease(a * 1.25) + 20 * ease(a * 2 - 1))
+    for sd in (-1, 1):
+        S0 = (sd * 3, 56 + 2 * a); l1 = 31 + 9 * a; l2 = 20 + 14 * a; E_ = (S0[0] + sd * l1 * np.cos(ta), S0[1] + l1 * np.sin(ta)); W_ = (E_[0] + sd * l2 * np.cos(tf), E_[1] + l2 * np.sin(tf)); ln = lambda p, q, w: L.line([(X(p[0]), Y(p[1])), (X(q[0]), Y(q[1]))], max(1, round(w * z)))
+        k = ln(S0, E_, 4 + a) | (ln(E_, W_, 4) if a > .02 else False); L.put(k, mat, S_(.02 * sd)); L.rim(k, 0, -1, .14, 0)
+        for i in range(4):   # four long fingers
+            u = i - 1.5; l = 13 * a + 1; q = (W_[0] + sd * l * np.cos(tf + u * .10 * a), W_[1] + l * np.sin(tf + u * .10 * a)); L.put(ln((W_[0] + sd * u * a, W_[1]), q, 1.4), 'fog2' if z > .4 else mat, .16 + .30 * a) if a > .1 else None
+        for q in (30, 17):   # the glass caps; they were knuckles
+            if a < .3: p = (S0[0] + sd * q * np.cos(ta), S0[1] + q * np.sin(ta) - 5 + 4 * a); L.put(L.rect(X(p[0]) - 1, Y(p[1]), max(1, 3 * z), max(1, 4 * z)), mat, min(1, shade + .24))
+    return L
+def seen(img, L, dx, dy, k, light=1.): return dissolve(img, over(img, [(place(L, int(dx), int(dy)), 0, 0, light)]), k) if k > 0 else img
+
+# ---------------------------------------------------------------- tin number plates, close
+NUM = {'0': ([(.5, 0), (.08, .22), (.06, .5), (.08, .78), (.5, 1), (.92, .78), (.94, .5), (.92, .22), (.5, 0)],), '4': ([(.72, 1), (.72, 0)], [(.72, 0), (.02, .70)], [(.02, .70), (1, .70)]),
+       '3': ([(.08, .18), (.26, .03), (.52, 0), (.86, .1), (.88, .32), (.68, .46), (.42, .48)], [(.42, .48), (.76, .53), (.94, .72), (.8, .94), (.48, 1), (.2, .96), (.05, .8)]),
+       '9': ([(.92, .34), (.78, .05), (.48, 0), (.14, .08), (.06, .32), (.16, .55), (.48, .63), (.80, .54), (.92, .34)], [(.92, .30), (.9, .62), (.7, .88), (.34, 1)])}
+def number(L, x, y, h, txt):   # hand-made numerals, h px high, x = middle -> mask
+    w = h * .56; st = round(h * .19); k = L.m < 0
+    for i, ch in enumerate(txt):
+        for p in NUM[ch]:
+            q = [(x + (i - (len(txt) - 1) / 2) * (w + st + h * .13) - w / 2 + u * w, y + st / 2 + v * (h - st)) for u, v in p]; q = wren.crv(q, False) if len(q) > 2 else q; k |= L.line(q, st)
+            for a, b in q: k |= L.ell(a, b, st / 2, st / 2)
+    return k
+def tin(L, x, y, w, h, txt, seed=1):   # a tin plate with a number, its middle at (x, y)
+    a, b = np.abs(L.xx - x), np.abs(L.yy - y); k = (a < w / 2) & (b < h / 2) & (w / 2 - a + h / 2 - b > 5); L.put(sh(k, 3, 4) & ~k, 'void', .3); g = blobs(L.m.shape, seed, h // 4, 3); L.put(k, 'pale', np.clip(.70 + .08 * g, 0, 1)); L.rim(k, 0, -1, .16, -.24); L.rim(k, -1, 0, .08, -.16)
+    L.put(k & (g > .42) & (np.hypot(a / w, b / h) > .36), 'wood', .58); q = (a < w / 2 - 5) & (b < h / 2 - 5); L.add(q & ~sh(q, 1, 1), -.16); L.add(q & ~sh(q, -1, -1), .10)
+    n = number(L, x, y - round(h * .32), round(h * .64), txt); L.put(sh(n, 1, 1) & k, 'pale', .95); L.put(n, 'coat', np.clip(.30 + .10 * g, 0, 1))
+    for sd in (-1, 1): X = x + sd * (w // 2 - 9); L.put(k & (np.abs(L.xx - X) < 1.6) & (L.yy > y + 2) & (L.yy < y + 15), 'wood', .6); L.put(L.ell(X, y, 2.6, 2.6), 'metal', .3); L.put(L.rect(X - 1, y - 1, 2, 1), 'metal', .8)
+    return k
+
+# ---------------------------------------------------------------- prints in the mud, from above
+SOLE = [(0, -.04), (.0, .045), (.05, .082), (.2, .085), (.31, .058), (.43, .055), (.58, .10), (.74, .112), (.88, .082), (.97, .03), (1, -.012), (.97, -.052), (.86, -.098), (.72, -.115), (.55, -.098), (.4, -.066), (.25, -.074), (.08, -.082)]
+FOOT = [(0, 0), (.03, .058), (.12, .076), (.24, .054), (.38, .028), (.52, .052), (.64, .098), (.74, .112), (.80, .085), (.81, .02), (.78, -.05), (.72, -.098), (.6, -.106), (.44, -.092), (.26, -.078), (.1, -.07), (.03, -.05)]
+TOES = ((.90, .078, .072, .031), (.915, .026, .070, .023), (.895, -.018, .064, .021), (.858, -.056, .058, .019), (.808, -.090, .048, .018))   # u, v, half length, half width
+def foot(L, x, y, deg, ln, kind, left):   # print with its middle at (x, y), toes towards deg (0 = right, 90 = up) -> (mask, distance of every pixel in it from its edge)
+    a = np.radians(deg); d, r = np.array((np.cos(a), -np.sin(a))), np.array((np.sin(a), np.cos(a))) * (1 if left else -1); P_ = lambda u, v: tuple(np.array((x, y)) + d * (u - .5) * ln + r * v * ln); dx, dy = L.xx - x, L.yy - y; u, v = (dx * d[0] + dy * d[1]) / ln + .5, (dx * r[0] + dy * r[1]) / ln
+    if kind == 'shoe': k = L.poly(wren.crv([P_(*q) for q in SOLE])) & ((u < .255) | (u > .30))
+    else:
+        k = L.poly(wren.crv([P_(*q) for q in FOOT]))
+        for a_, b_, c, e in TOES: k |= ((u - a_) / c) ** 2 + ((v - b_ + (u - a_) * .10) / e) ** 2 < 1
+    q, o = k.copy(), np.zeros(k.shape, np.int16)
+    while q.any(): o += q; q = q & sh(q, 1, 0) & sh(q, -1, 0) & sh(q, 0, 1) & sh(q, 0, -1)
+    return k, o
+def press(L, *q):   # presses it into the mud: a soft raised rim, a dark wall on the side of the moon, a lit one opposite
+    k, o = foot(L, *q); b = max(1, q[3] // 60); rim_ = sh(k, b, b + 1) & ~k; L.add(rim_, .13); L.add((sh(k, -b, -b) | sh(k, 0, -b)) & ~k & ~rim_, .07); L.m[k] = MATS['road']; L.s[k] = .20 + .05 * streaks(L.m.shape, 5, 3, 9)[k]; L.add(k & ~sh(k, b, b), -.14); L.add(k & ~sh(k, -b, -b), .20); return k, o
+def leaf(L, x, y, a, n, mat, sh_):   # one fallen leaf, n px long, with its midrib
+    c, s_ = np.cos(a), np.sin(a); T_ = lambda pts: [(x + (u * c - v * s_) * n, y + (u * s_ + v * c) * n) for u, v in pts]; k = L.poly(T_([(-.5, 0), (-.22, .2), (.12, .22), (.5, 0), (.15, -.2), (-.25, -.18)])); L.put(sh(k, 1, 1) & ~k, 'void', .4); L.put(k, mat, sh_); L.rim(k, -1, -1, .16, -.10)
+    if n > 7: L.put(L.line(T_([(-.62, 0), (.45, 0)]), 1), mat, sh_ + .12)
+def mud(seed, n, big, free=(), pud=.42):   # wet forest floor from straight above. free = (x, y, r): places without leaves
+    L = Layer(); r = np.random.default_rng(seed); b = blobs(L.m.shape, seed, 46, 3); g = blobs(L.m.shape, seed + 1, 9, 2); L.put(L.m == 0, 'road', np.clip(.36 + .10 * b + .06 * g, .1, .6)); L.put(b < -pud, 'fog3', np.clip(.40 + .1 * g, 0, 1)); q = b < -pud - .2; L.put(q, 'fog2', .32 + .1 * (g > .2)); L.rim(q, 0, 1, .2, -.1)   # puddles that hold a little sky
+    for _ in range(n * 3): x, y = r.integers(-20, W + 20), r.integers(-20, H + 20); L.put(L.line([(x, y), (x + r.integers(-9, 10), y + r.integers(-5, 6))], 1), 'wood', r.uniform(.2, .42))   # needles
+    for _ in range(n):
+        x, y = r.integers(-20, W + 20), r.integers(-20, H + 20); p = r.uniform(0, 6.3), int(r.integers(big // 2, big + 5)), ('plum', 'wood', 'leaf', 'wood2')[r.integers(4)], r.uniform(.34, .56)
+        if all(np.hypot(x - a, y - d) > e for a, d, e in free): leaf(L, x, y, *p)
+    return L
+YYP, XXP = np.mgrid[-PAD:H + PAD, -PAD:W + PAD].astype(np.float32)
+def wet(img, k, o, lvl, t, seed=0):   # water rises in a print: lvl 0..1. It starts in the deepest place
+    c = np.s_[PAD:PAD + H, PAD:PAD + W]; q = (o > (1 - lvl) * o.max() + 1.2 * np.sin(XXP / 5 + seed)) & k; e = q & ~(sh(q, 0, 1) & sh(q, 1, 0)); w_ = np.floor(2.2 + 1.3 * np.sin((XXP + 2 * YYP) / 13 + t * 1.3 + seed) * np.sin(YYP / 7 - t * .9)) / 8; col = RAMP[MATS['fog1']][np.clip((.30 + w_) * 8, 0, 6).astype(int)]
+    img = img.copy(); img[q[c]] = col[c][q[c]]; img[e[c]] = RAMP[MATS['fog1']][7]; return img
+
 # ---------------------------------------------------------------- the shots
-def c2_road(t, T, c):   # out of the black: fog, then the road, then the box; on "here" its light is clear and steady
-    u = float(ease(t / (.85 * c.word(5, 22)))); return road(t, .62 + .38 * u, round(-7 + 12 * float(ease(t / T))), 1.7 - 1.05 * u)
-def c4_walk(t, T, c):
-    cam = 40 + 33 * t; k = gait('phone_walk', cam); x = 196
-    return forest(t, cam, front=[(him(*k, x=x), 0, 0, .80), (tail(x, int(cam), (112, 283 + (k[1] % 4 < 2))), 0, 0, 1)], red=(104 - .11 * cam, 182, .95))
-def c4_behind(t, T, c):   # he stops, looks back; nobody; when he walks on, the fog has taken the red light
-    a, b = c.off(25) + .15, c.on(26) + .5; v = 33; cam = 700 + v * min(t, a) + v * max(0, t - b); x = 330; go = t < a or t >= b; k = gait('phone_walk', cam)
-    look = c.off(25) + .7 < t < c.on(26) - .1; man = him(*k, x=x) if go else him('phone_stand', 'look' if look else 'right', x=x); lost = 1 - float(ease((t - b) / (.45 * (T - b))))
-    return forest(t, cam, front=[(man, 0, 0, .80), (tail(x, int(cam), (112, 283 + (k[1] % 4 < 2)) if go else (107, 284) if look else (111, 284)), 0, 0, 1)], red=(87 - .11 * (cam - 700), 182, .75 * lost), thick=1.15)
+def c2_road(t, T, c):   # out of the black: fog, then the road, then the box; on "here" its light is clear and steady. Where the road goes over the hill somebody stood, until the fog came back
+    u = float(ease(t / (.85 * c.word(5, 22)))); dx = round(-7 + 12 * float(ease(t / T))); img = road(t, .62 + .38 * u, dx, 1.7 - 1.05 * u); a, b = c.on(5) - .6, c.word(5, 13) + .3   # 13 = "The road"
+    return seen(img, tallone(32, 0, 14, 'fog3', .16), VX - 240 + round(dx * .55) - 14, VY + 13 - FEET + 8, .96 * float(ease((t - a) / 1.6) * (1 - ease((t - b) / 1.8))))
+def low_eyes(fn, k):   # his own walk, bent low, his eyes on the ground
+    keep = wren.EYE_S['look']; wren.EYE_S['look'] = ('....', 'KKKK', 'SKKK', 'WWDD', '.SDD')
+    try: return _bent(fn, k)
+    finally: wren.EYE_S['look'] = keep
+def c4_walk(t, T, c):   # every tree moves back, except one
+    import dialop; cam = 40 + 40 * t; k = gait('phone_walk', cam); x = 236; far = 92 + round(3 * np.sin(t * .9))
+    return forest(t, cam, mid=[(3, place(once(dialop.sil, 118), far - 240, -14), 0, 0, .9)], front=[(place(once(low_eyes, *k), x - 240, 0), 0, 0, .82), (tail(x + 10, int(cam)), 0, 4, 1)])
+def c4_tracks(t, T, c):   # the whole trail; then one print, and his hand beside it
+    cut_ = c.word(99, 7) - .15; return _trail(t, cut_) if t < cut_ else _measure(t - cut_, T - cut_, c.word(99, 9) - cut_)   # 7 = "One shoe.", 9 = "One bare foot."
+TRAIL = [(30, 112, 3, 96, 'shoe', 1), (206, 134, -4, 96, 'bare', 0), (386, 108, 2, 96, 'shoe', 1), (112, 188, 184, 96, 'bare', 0), (296, 172, 177, 96, 'shoe', 1), (468, 190, 181, 96, 'bare', 0)]
+def _trailbed():
+    L = mud(5, 190, 9, [(x + i, y, 17) for x, y, *_ in TRAIL for i in (-36, -12, 12, 36)], .56); w = [press(L, *q) for q in TRAIL]
+    q = L.line(wren.crv([(-60, 66), (40, 58), (120, 72), (220, 61), (300, 70), (390, 56), (540, 66)], False), 2); L.put(sh(q, 1, 2) & ~q, 'void', .3); L.put(q, 'metal', .12); L.put(q & ~sh(q, 0, 1), 'fog1', .72); return L, w
+def _trail(t, T):   # the cord, and beside it the way there and the way back
+    L, w = once(_trailbed); dx = round(9 - 18 * t / T); img = compose([(L, dx, 0, 1.)])
+    for i, (k, o) in enumerate(w): img = wet(img, sh(k, dx, 0), sh(o, dx, 0), .80 + .06 * np.sin(i * 2) + .12 * t / T, t, i)
+    return img
+def _measurebed():
+    L = mud(11, 70, 20, [(x + i * j, y + i * j, 34) for x, y in ((78, 112), (212, 132)) for i in (-1, 1) for j in (0, 30, 60)]); return L, press(L, 78, 112, 315, 206, 'shoe', 1), press(L, 212, 132, 135, 206, 'bare', 0)
+def _hand(): return wren.hand_flat_ground()
+def _measure(t, T, b):   # his hand comes down next to the bare one; the water is still running in
+    L, s1, s2 = once(_measurebed); img = wet(wet(compose([(L, 0, 0, 1.)]), *s1, .30 + .3 * t / T, t), *s2, .12 + .55 * t / T, t, 2); q = float(ease((t - b + .5) / .9)); h = once(_hand); o = round(130 * (1 - q)); s_ = 3 + round(9 * (1 - q)); X, Y = 62 + o, 26 + o
+    k = sh(place(h, X + s_, Y + s_).m > 0, 0, 0)[PAD:PAD + H, PAD:PAD + W]; img = np.where(k[..., None], img * .45, img).astype(np.uint8); return over(img, [(place(h, X, Y), 0, 0, .86)]) if q > 0 else img
+def c4_poles(t, T, c):   # 39 under the moss. 40. Then a hole in the woods, and beyond it 42
+    a, b = c.word(102, 5) - .2, c.word(102, 6) - .1; return _plate(t, a) if t < a else _plate(t - a, b - a, '40') if t < b else _hollow(t - b, T - b)
+def _bark(txt):
+    L = Layer(); sd = 70 + int(txt); fl = (lambda x: x) if txt == '39' else (lambda x: 480 - x); g = streaks(L.m.shape, sd, 14, 60, axis=0); b = blobs(L.m.shape, sd, 40, 3); k = L.rect(118, -PAD, 244, H + 2 * PAD); u = (L.xx - 240) / 122; L.put(k, 'wood2', np.clip(.46 - .20 * u * np.abs(u) - .14 * np.abs(u) ** 3 + .09 * g + .05 * b, .05, 1))
+    for x, y, n in ((150, -20, 120), (176, 150, 140), (214, 170, 130), (283, -24, 70), (318, 60, 190), (340, -10, 90), (262, 196, 90)): q = L.line(wren.crv([(fl(x), y), (fl(x) + 3, y + n * .4), (fl(x) - 2, y + n * .7), (fl(x) + 1, y + n)], False), 2); L.put(q & k, 'void', .4); L.add(sh(q, 2, 0) & k & ~q, .13)   # long cracks
+    tin(L, 240, 104, 150, 92, txt, int(txt)); return L
+def _moss():   # what has grown over the plate; e = when the hand has been there: how far along its way (0..1)
+    L = Layer(); b = blobs(L.m.shape, 9, 22, 3); g = blobs(L.m.shape, 10, 5, 2); k = (np.hypot((L.xx - 236) / 118, (L.yy - 106) / 72) + .22 * b < 1) & (np.abs(L.xx - 240) < 121); L.put(sh(k, 1, 2) & ~k, 'void', .4); L.put(k, 'leaf', np.clip(.44 + .16 * g + .10 * b, .1, .8)); L.rim(k, -1, -1, .16, -.14); L.put(k & (g > .72), 'grass', .78)
+    e = np.full(L.m.shape, 9.)
+    for q in np.linspace(1, 0, 90): x, y = _wipe(q); e[np.hypot((L.xx - x) / 1.25, L.yy - y) < 25 + 5 * g] = q
+    return L, e
+def _wipe(q): return 312 - 146 * (.5 - .5 * np.cos(q * 3 * np.pi)), 76 + 58 * q   # middle of the palm: across, back, across
+def _plate(t, T, txt='39'):
+    img = fog(compose(woods_parts(300, .8, 40)[:3]), t, 1., 0); img = over(img, [(once(_bark, txt), 0, 0, 1)])
+    if txt != '39': return img
+    a, b = .16 * T, .70 * T; q = float(np.clip((t - a) / (b - a), 0, 1)); L, e = once(_moss); M = L.copy(); M.m[e <= q - 1e-6 if t > a else e < -1] = 0; img = over(img, [(M, 0, 0, .95)]); r = np.random.default_rng(4); P_ = Layer()
+    for i in range(26):   # crumbs of moss fall
+        s_ = t - a - (i + .5) / 26 * (b - a); x, y = _wipe((i + .5) / 26); y += 10 + 150 * max(0, s_) ** 2; x += r.uniform(-34, 30) + r.uniform(-14, 6) * max(0, s_); n = int(r.integers(2, 5))
+        if s_ > 0 and y < H: P_.put(P_.rect(round(x), round(y), n, n - 1), 'leaf', .5); P_.put(P_.rect(round(x), round(y), n - 1, 1), 'leaf', .72)
+    x, y = _wipe(q); o = 230 * float(1 - ease(t / a) + ease((t - b) / (.26 * T))); h = place(once(_hand), round(x - 262 + o), round(y - 112 + o * .8)); k = place(h, 5, 7).m[PAD:PAD + H, PAD:PAD + W] > 0; img = over(img, [(P_, 0, 0, 1)])
+    return over(np.where(k[..., None], img * .5, img).astype(np.uint8), [(h, 0, 0, .86)]) if o < 228 else img
+def _hollow(t, T): import gap; return gap.hollow(t, dx=round(-46 * (1 - float(ease(t / (.7 * T))))), front=[])
+def _back(t):   # c4_behind and c4_pole are one standing picture with one clock: t = seconds since "Who's that behind you?" was said
+    a, b, v = .15, 2.75, 44; go = t < a or t >= b; cam = POLECAM + 33 * min(0, t - a); x = round(330 + v * max(0, t - b)); k = gait('phone_walk', cam + x - 330); lk = .65 < t < b - .35
+    return cam, [(him(*k, x=x) if go else him('phone_stand', 'look' if lk else 'right', x=x), 0, 0, .80), (tail(x, int(cam), (112, 283 + (k[1] % 4 < 2)) if go else (107, 284) if lk else (111, 284)), 0, 0, 1)] if x < 540 else []
+POLECAM = 700
+def _standing(t, nod=0, arm=0):
+    cam, man = _back(t); px = round(POLECAM - cam); img = bloom(compose(woods_parts(cam)), 240 + px, 92, 150, (96, 140, 160), .30, 6); img = over(fog(img, t + 60, .92, 100), [(place(tallone(202, nod, arm), px, 0), 0, 0, 1.)]); return over(fog(over(img, floor_parts(cam) + man), t + 90, .5, 190), [near_part(cam)])
+def c4_behind(t, T, c): return _standing(t - c.off(25))   # he stops, looks back; nobody. Only trees, and an old pole
+def c4_pole(t, T, c):   # he has gone. Then the pole lowers its head, and unfolds its hands
+    a = .42 * T; return _standing(t - c.off(25), round(10 * float(ease((t - a) / (.26 * T)))), round(14 * float(ease((t - a - .20 * T) / (.28 * T)))))
 NEARH = [(38, 74, 30, .8, 1), (212, 96, 34, -.6, 2), (296, 58, 30, .7, 3), (372, 112, 34, .5, 4.4), (446, 70, 30, -.7, 5.2), (250, 26, 30, .5, 6)]
 MIDH = [(x, y, 15, 0, i * 1.7) for i, (x, y) in enumerate(((14, 118), (76, 40), (104, 92), (186, 52), (232, 132), (270, 104), (330, 30), (348, 140), (408, 44), (424, 128), (470, 120)))]
 FARH = [(int(x), int(y), 9, 0, i * 1.3) for i, (x, y) in enumerate(zip(np.linspace(-6, 486, 26) + np.random.default_rng(3).integers(-7, 7, 26), np.random.default_rng(4).integers(34, 158, 26)))]

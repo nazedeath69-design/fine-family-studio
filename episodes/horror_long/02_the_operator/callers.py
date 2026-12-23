@@ -70,10 +70,24 @@ def beads(img, t, mask, seed=3, n=130, a=1.):   # rain on the outside of the gla
     St._px(q, np.repeat(x[run], 16), (y[run][:, None] - j).ravel(), (150, 178, 192), a * .30 * (1 - np.broadcast_to(j, (run.sum(), 16)).ravel() / 18))
     for u, d, c, k in ((x, 0, (190, 212, 216), .62), (x + w - 1, 0, (190, 212, 216), .62), (x, 1, (18, 30, 46), .6), (x + 1, 1, (18, 30, 46), .6)): St._px(q, u, y + d, c, k * a)
     return q if mask is None else np.where(mask[..., None], q, img)
-def BOXIN(t, dx=0, car=None):   # background for faces inside the new box
+TX, TY = 374, 152   # her tally on the misty pane: eight fives and one, forty-one hundreds
+@lru_cache(None)
+def _tally(n, part_=9):   # masks: the mist on the pane, and what a small finger has drawn into it. n strokes, of the last one part_ / 9
+    L = Layer(); o = np.zeros(L.m.shape, bool); r = np.random.default_rng(6)
+    for i in range(n):
+        g, k = divmod(i, 5); x, y = TX + 25 * (g % 4) + r.integers(0, 2), TY + 23 * (g // 4) + r.integers(-1, 2); f = part_ / 9 if i == n - 1 else 1
+        if g == 8: x, y = TX - 15, TY + 23
+        a, b = ((x + 4 * k, y), (x + 4 * k - 1, y + 14)) if k < 4 else ((x - 3, y + 11), (x + 15, y + 2)); o |= L.line([a, (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)], 2)
+    m = L.rect(349, 147, 140, 69); d = np.clip(1.25 - np.hypot((L.xx - 412) / 86, (L.yy - 180) / 48), 0, 1); q = slice(PAD, PAD + H), slice(PAD, PAD + W); return (d * m)[q], (o & m)[q]
+def tally(img, n, part_=9, dx=0, a=.42):
+    m, o = _tally(n, part_); m, o = sh(m, dx, 0), sh(o, dx, 0); d = np.floor(m * 4 + BAYER * .9) / 4 * a; e = o & ~sh(o, 1, 1) | sh(o, 0, 1) & ~o & (XX % 5 < 2); d = np.where(o, 0, d)
+    img = img + (np.array((150, 172, 184)) - img) * d[..., None]; img[e & ~o] = img[e & ~o] * .7 + np.array((190, 206, 210)) * .3; img[o] *= .72; return np.clip(img, 0, 255).astype(np.uint8)
+def BOXIN(t, dx=0, car=None, marks=None):   # background for faces inside the new box
     img = compose([(lay(night_out), dx // 2, 0, .95)]); img = bloom(img, FAR[0] + dx // 2, FAR[1], 34, a=.6); St._px(img, FAR[0] + dx // 2 + A2(-1, 0, 1, 0, 0), FAR[1] + A2(0, 0, 0, 1, -1), (255, 214, 130))
     if car is not None: img = bloom(img, *car, 46, a=.8, col=(255, 226, 170))
-    img = rain(img, t * .9, False, .7); img = beads(img, t, glass_mask()); fl = .97 + .02 * np.sin(t * 7.3)
+    img = rain(img, t * .9, False, .7); img = beads(img, t, glass_mask())
+    if marks: img = tally(img, *marks, dx)
+    fl = .97 + .02 * np.sin(t * 7.3)
     img = over(img, [(lay(cage), dx, 0, fl)]); return bloom(img, 250 + dx, -26, 170, a=.30 * fl)
 
 # ------------------------------------------------------------------ Elsie, big, with the receiver
@@ -90,6 +104,13 @@ def e_hold(two=True):   # receiver, both hands, sleeves: over elsie_bust, moves 
 @lru_cache(96)
 def e_phone(mood, mouth, look, lid, hx, hy, two=True):
     return merge((P.elsie_bust(mood, mouth, look, lid, (hx, hy)), 0, 0), (e_hold(two), hx, hy))
+@lru_cache(None)
+@cached
+def e_point():   # her free hand, one finger out, back of the hand to us; finger tip at (400, 160), arm from below
+    L = Layer(); x, y = 400, 160; sleeve(L, [(x - 34, 350, 38), (x + 4, 284, 30), (x + 19, 226, 19)], n=3); tube(L, [(x + 19, y + 58, 9.5), (x + 16, y + 38, 12.5)], 'skin', 5, 1.2)
+    tube(L, [(x + 8, y + 46, 5.6), (x + 1, y + 34, 5), (x + 6, y + 26, 4.4)], 'skin', 5, 1.3)   # thumb
+    for i, (a, b, r_) in enumerate(((27, 34, 4.8), (21, 30, 5.2), (15, 27, 5.4))): k = tube(L, [(x + a, y + b + 4, r_), (x + a - 3, y + b - 5, r_), (x + a - 8, y + b + 1, r_ * .9)], 'skin', 5, 1.5); step(L, k & L.line([(x + a - 6, y + b - 6), (x + a + 2, y + b - 7)], 1), -1)   # three curled away
+    k = tube(L, [(x + 9, y + 30, 5.4), (x + 5, y + 15, 5), (x + 1, y + 4, 4.2)], 'skin', 6, 1.2); step(L, k & L.line([(x + 1, y + 16), (x + 9, y + 14)], 1), -1); L.put(L.ell(x + .5, y + 3, 2.2, 2.8) & k, 'skin', S(7)); return L
 def talk(c, t, *lines): return next((m for m in (c.mouth(i, t) for i in lines) if m), 0)
 def c7_call(t, T, c):   # she says it all in the right order, as she was taught; at the end she is afraid she did it wrong
     w = c.word; m = talk(c, t, 46, 47); lamp_ = w(47, 3) - .35 < t < w(47, 5) - .1 or w(47, 13) - .2 < t < w(47, 15) + .3
@@ -101,7 +122,14 @@ def c7_call(t, T, c):   # she says it all in the right order, as she was taught;
     elif w(47, 16) - .25 < t < c.off(47) + .25: mood, look = 'quiet', (1, 5)
     else: mood, look = 'calm', (0, 0)
     hy = int(c.off(46) + .3 < t < c.off(46) + .5 or w(47, 11) < t < w(47, 11) + .25 or w(47, 16) - .2 < t < c.off(47) + .3) * 2; toes = -10 + (t > w(47, 5)) + (t > w(47, 16)) + br(t, 1.7)   # she stands on tiptoe, and slowly comes down
-    dr = round(9 - 18 * float(ease(t / T))); return over(BOXIN(t, round(dr * .45)), [(e_phone(mood, m, look, blink(t, 3.3, .4), 0, hy), dr, toes, 1)])
+    dr = round(9 - 18 * float(ease(t / T))); bx = round(dr * .45); dy = toes + hy
+    # she keeps count on the misty pane beside her: eight fives stand there already, and while she explains it she adds one
+    go, st = c.off(46) + .35, w(47, 8) - .1; en = w(47, 11) + .3; f = float(np.clip((t - st) / (en - st), 0, 1)); down, up_ = at(t, go, .4), at(t, go + .5, .6); out = at(t, w(47, 20), .7)
+    if st - .5 < t < en + .2: look = (6, 3)
+    parts = [(P.elsie_bust(mood, m, look, blink(t, 3.3, .4), (0, hy)), dr, toes, 1), (half_hold('left'), dr, dy, 1)]
+    if down < 1: parts.append((half_hold('right'), dr + 26 * down, dy + 110 * down, 1))
+    if up_ > 0 and out < 1: tx, ty = (TX - 15 - f, TY + 23 + 14 * f); q = (1 - up_) + out; near = 5 * (1 - at(t, st - .25, .2)) + 5 * at(t, en, .2); parts.append((e_point(), round(tx - 400 + bx + near + 8 * q), round(ty - 160 + near + 130 * q), 1))
+    k = 41 if f > 0 else 40; return over(BOXIN(t, bx, None, (k, max(1, int(9 * f)) if k == 41 else 9)), [(P_place(L, round(x), round(y)), 0, 0, li) for L, x, y, li in parts])
 CAR = lambda t: (212 - 60 * t, 152 + 2 * t)   # one car goes by on the road and does not stop
 def c7_driver(t, T, c):   # she is not angry. She has only noticed that it is the same sentence
     p = CAR(t); back = c.word(55, 3); look = (-6, 1) if .15 < t < back else (0, 0); end = t > c.off(55) + .15
@@ -143,7 +171,7 @@ def c7_rude(t, T, c):   # she explains the rule, kindly. Then her hand comes to 
     parts = [(P.elsie_bust(mood, m, look, blink(t, 3.1, 1.), (0, 0)), 0, dy, 1), (half_hold('left'), 0, dy, 1)]
     if down < 1: parts.append((P_place(half_hold('right'), round(26 * down), round(100 * down) + dy), 0, 0, 1))
     if up_ > 0: parts.append((P_place(hand_glass(int(pr)), 0, round(120 * (1 - up_)) + 10), 0, 0, 1))
-    img = over(BOXIN(t, -20), parts); img = glow_on_glass(img)
+    img = over(BOXIN(t, -20, None, (41, 9)), parts); img = glow_on_glass(img)
     if pr: img = breath(img, C + 100, 168, 44 * at(t, a + 1., 1.2) + 14, .62 * at(t, a + 1., .8), over_=P_place(hand_glass(1), 0, 10))
     img = beads(img, t, None, 9, 120, .8); return over(img, [(lay(cage_out, *OUT_), 0, 0, .92 + .02 * np.sin(t * 7.3))])
 def breath(img, x, y, r, a, over_=None):   # mist on the cold glass, in hard steps; keeps clear of a layer that touches the glass
@@ -407,14 +435,24 @@ def man_arm(k):   # 0 at his ear, 1 half way, 2 in front of his face, 3 on the h
         E, M = (Bx.HOOK[0] + 24 + 1, 139), (Bx.HOOK[0] + 24 + 1, 193); g = LOST; w_ = (E[0] - 52 - g, 206)
         sleeve(L, [(X - 60, 330, 44), (X + 30, 292, 36), (w_[0] - 4, w_[1] + 6, 23)], 'wood', 3); palm(L, (E[0] - g, E[1]), (M[0] - g, M[1]), .5, w_, 1, .62, 6.4); grip(L, (E[0] - g, E[1]), (M[0] - g, M[1]), .5, 1, .62, 6.2)
     return L
+@lru_cache(None)
+@cached
+def road_map():   # a folded road map in his other hand, held up under the lamp; it is no use at all
+    L = Layer(); A = [(128, 176), (162, 168), (196, 177), (230, 169)]
+    for i in range(3):
+        (x0, y0), (x1, y1) = A[i], A[i + 1]; k = part(L, L.poly([(x0, y0), (x1, y1), (x1 + 6, y1 + 58), (x0 + 6, y0 + 58)]), 'paper', 6 - i % 2); b = blobs(L.m.shape, 7, 16, 2); L.put(k & (b > .55), 'leaf', S(6)); L.put(k & (b < -.95), 'sky', S(6)); L.put(k & (L.xx < x0 + 1.5), 'paper', S(4))
+    k = L.m > 0
+    for p, m, n in (([(130, 214), (160, 196), (188, 206), (236, 182)], 'red', 5), ([(150, 170), (164, 200), (160, 236)], 'red', 4), ([(196, 176), (204, 206), (228, 226)], 'wood', 4), ([(134, 190), (176, 186), (214, 200), (240, 212)], 'wood', 5)): L.put(k & strand(L, p) & (L.m > 0), m, S(n))
+    tube(L, [(150, 262, 13), (146, 240, 12)], 'skin', 4, 1.3); [tube(L, [(136 + 7 * i, 238 - 2 * i, 4.6), (135 + 7 * i, 224 - 2 * i, 4.4)], 'skin', 5, 1.4) for i in range(4)]; sleeve(L, [(120, 350, 34), (146, 268, 20)], 'wood', 3, cuff=True); return L
 LOST = -72   # he stands at the left edge of c8_lost
 @lru_cache(64)
 def man(o=0, eye_='calm', brow=0, hy=0): return merge((man_head(o, eye_, brow), 0, hy), lay(man_coat))
 def c8_lost(t, T, c):
     w = lambda n: c.word(66, n); slam = min(c.off(66) + .02, T - .4); look_ = w(19) - .1; k = 0 if t < look_ - .15 else 1 if t < look_ else 2 if t < slam - .14 else 3
-    asks = w(8) - .2 < t < w(12) + .3; o = babble(t) if asks else 0; e_ = 'shut' if blink(t, 3.2, .3) == 'shut' and k < 2 else 'wide' if k == 2 and t > look_ + .5 or k == 3 else 'calm'; hit = 0 <= t - slam < .07
+    asks = w(8) - .2 < t < w(12) + .3; o = babble(t) if asks else 0; e_ = 'shut' if blink(t, 3.2, .3) == 'shut' and k < 2 else 'wide' if k == 2 and t > look_ + .5 or k == 3 else 'calm'; hit = 0 <= t - slam < .07; read_ = .3 < t < w(8) - .3 and not w(3) - .2 < t < w(5); low = at(t, w(13) - .1, .5)   # his eyes are on the map until he asks; when she asks, it sinks
+    if read_ and e_ == 'calm': e_ = 'down'
     img = Bx.inside_pic(t, 'now', 1., int(k < 3), None, 0., 1, '', (), 24)
-    img = over(img, [(man(o, e_, 3 if k == 2 else int(asks), int(asks and o == 2)), LOST, br(t, 1.6), 1), (man_arm(k), LOST + int(hit), (0 if k == 3 else br(t, 1.6)), 1)]); return bloom(img, 250, -20, 170, a=.16)
+    img = over(img, [(man(o, e_, 3 if k == 2 else int(asks), int(asks and o == 2)), LOST, br(t, 1.6), 1), (man_arm(k), LOST + int(hit), (0 if k == 3 else br(t, 1.6)), 1), *([(road_map(), 0, round(110 * low) - 6 + br(t + 1, 1.3), 1)] if low < 1 else [])]); return bloom(img, 250, -20, 170, a=.16)
 @lru_cache(None)
 def red_box(): return Bx.outside('now', .5, 1.)
 @lru_cache(None)

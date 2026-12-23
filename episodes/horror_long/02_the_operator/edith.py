@@ -1,6 +1,6 @@
 # Edith Crane, night operator, about 30, sixty-eight years ago; and Mr Pell. One drawing at any size: every outline goes through a frame P (size z, place, tilt), so nothing is ever a scaled pixel. Lit from the LEFT by her desk lamp.
 #   bust(mood, mouth=0, look=(0, 0), lid=None, tilt=0, head=(0, 0))   close-up, middle x 240, eyes y 104, chin y 163, brooch y 202. moods: MOODS
-#   desk(mood, mouth=0, look=(0, 0), lid=None, tilt=0, arms='fold')   waist up behind her desk (desk top y 186), head 65 px. arms: fold, cup, write0..write3
+#   desk(mood, mouth=0, look=(0, 0), lid=None, tilt=0, arms='fold')   waist up behind her desk (desk top y 186), head 65 px. arms: fold, cup, cup1 (her other hand is busy), write0..write3
 #   seated(stage=0)    small, from behind, facing the board: middle x 240, crown y 122, seat y 205. Put the chair over or under it yourself
 #   behind(stage)      0..3 in quarters, from behind, waist up, x 240: the bun comes loose and becomes shiny black cables that run off the bottom
 #   pell()             full figure for a doorway, x 240, crown y 38, soles y 236, lantern in his right hand (screen left) at PELL_LAMP
@@ -173,9 +173,9 @@ def _arms(kind):
         _hand(L, [(C - 20, 183), (C - 9, 180), (C - 1, 182), (C + 2, 188), (C - 3, 195), (C - 20, 196)], 6)
         for j in (3, 2, 1, 0): q = part(L, lock(L, [(C - 5, 183 + 3.2 * j), (C + 5, 183 + 3.5 * j), (C + 14 - (j in (0, 3)) * 3, 186 + 3.3 * j)], 4.6, .75, .9), 'skin', 6 if j < 3 else 5); tone(L, q & ~sh(q, 0, 1), 7 if j < 3 else 6)
         q = part(L, lock(L, [(C - 11, 183), (C - 2, 179), (C + 7, 180)], 4.6, .75, .9), 'skin', 6); tone(L, q & ~sh(q, 0, 1), 7)
-    elif kind == 'cup':
-        [_arm(L, sd, (C + sd * 24, 189)) for sd in (1, -1)]; cup(L, C, 190)
-        for sd in (1, -1):
+    elif kind[:3] == 'cup':
+        SD = (1, -1) if kind == 'cup' else (-1,); [_arm(L, sd, (C + sd * 24, 189)) for sd in SD]; cup(L, C, 190)
+        for sd in SD:
             _hand(L, [(C + sd * 21, 183), (C + sd * 13, 179), (C + sd * 9, 184), (C + sd * 10, 193), (C + sd * 20, 195)], 5 + (sd < 0))
             for i in range(4): q = part(L, lock(L, [(C + sd * 15, 181 + 3.6 * i), (C + sd * 9, 180 + 3.7 * i), (C + sd * (3 + (i in (0, 3)) * 1.2), 181 + 3.6 * i)], 4, .8, .9), 'skin', 6 if sd < 0 else 5); tone(L, q & ~sh(q, 0, 1), 7 if sd < 0 else 6)
     else:   # she writes: the pen moves along the line, step 0..3
@@ -316,15 +316,17 @@ def at(t, *q):   # q = (from second, value) in order -> the value that holds now
     for a, b in q[1:]: v = b if t >= a else v
     return v
 WARMTH = lamp(70, 130, 360, .50, 1.15, 1)
-def scene(t, fig, dx=0, riv=0., oth=0., n=9, fdx=0, amb=.62, front=(), pool=1.):   # soft board, lamps, somebody before it. dx = drift of the camera; riv, oth = the two lamps 0..1
-    fl = (1 + .012 * np.sin(t * 5.1)) * pool; bl = (amb + WARMTH * .7) * fl; P = [(board(), dx // 2, 0, bl), (bulb(talk(t, n)), dx // 2, 0, 1)]
-    for (x, y), v in ((RIV, riv), (OTH, oth)):
+def scene(t, fig, dx=0, riv=0., oth=0., n=9, fdx=0, amb=.62, front=(), pool=1., hand=(), own=(), back=()):   # soft board, lamps, somebody before it. dx = drift of the camera; riv, oth = the two lamps 0..1; hand = layers that touch the board, (layer, dx, dy); own = more lamps ((x, y), v)
+    fl = (1 + .012 * np.sin(t * 5.1)) * pool; bl = (amb + WARMTH * .7) * fl; call = [q for q in talk(t, n) if q not in [p for p, _ in own]]; P = [(board(), dx // 2, 0, bl), (bulb(call), dx // 2, 0, 1)]
+    for (x, y), v in ((RIV, riv), (OTH, oth), *own):
         if v > .02: P.append((bulb(((x, y),)), dx // 2, 0, 1)); L = P[-1][0].copy(); L.s *= v; L.e *= v; P[-1] = (L, dx // 2, 0, 1)
-    f = (.88 + WARMTH * .42) * fl + .20 * oth * lamp(430, 110, 260) + .16 * riv * lamp(40, 100, 260); P += [(fig, dx + fdx, 0, f)] + [(L, dx, 0, (.74 + WARMTH * .7) * fl) for L in front]; img = compose(P)
+    f = (.88 + WARMTH * .42) * fl + .20 * oth * lamp(430, 110, 260) + .16 * riv * lamp(40, 100, 260); P += [(*E.moved(L, dx // 2 + a, b), f) for L, a, b in back] + [(fig, dx + fdx, 0, f)] + [(L, dx, 0, (.74 + WARMTH * .7) * fl) for L in front]; on_ = [E.moved(L, dx // 2 + a, b) for L, a, b in hand]; P += [(*q, f) for q in on_]; img = compose(P)
     k = sh(fig.m, dx + fdx, 0)[PAD:PAD + H, PAD:PAD + W] > 0
     for L in front: k |= sh(L.m, dx, 0)[PAD:PAD + H, PAD:PAD + W] > 0
+    for L, a, b_ in on_: k |= sh(L.m, a, b_)[PAD:PAD + H, PAD:PAD + W] > 0
     b = img
-    for x, y in talk(t, n): b = bloom(b, x + dx // 2, y, 13, (255, 206, 110), .28)
+    for (x, y), v in own: b = bloom(b, x + dx // 2, y, 24, (255, 196, 100), .4 * v)
+    for x, y in call: b = bloom(b, x + dx // 2, y, 13, (255, 206, 110), .28)
     if riv > .02: b = bloom(b, RIV[0] + dx // 2, RIV[1], 44, (255, 150, 60), .6 * riv)
     if oth > .02: b = bloom(b, OTH[0] + dx // 2, OTH[1], 36, (255, 150, 60), .55 * oth)
     return np.where(k[..., None], img, b)
@@ -332,23 +334,32 @@ def bloom(img, cx, cy, r, col=(255, 200, 110), a=.5):   # the engine's stepped h
     y0, y1, x0, x1 = max(0, int(cy - r)), min(H, int(cy + r) + 1), max(0, int(cx - r)), min(W, int(cx + r) + 1)
     if y1 <= y0 or x1 <= x0: return img
     q = np.s_[y0:y1, x0:x1]; d = np.clip(1 - np.hypot(XX[q] - cx, YY[q] - cy) / r, 0, 1) ** 1.6; d = np.floor(d * 5 + BAYER[q] * .9) / 5 * a; o = img.copy(); o[q] = np.clip(o[q] + (np.array(col) - o[q] * .4) * d[..., None], 0, 255); return o
+def reach(x, y, t, t0, t1, sd=1, z=.62, ang=78, mat='red', pull=0, out=None, press=0):   # her hand with a plug for the lamp at (x, y): comes up from t0, there at t1, goes down again from out. -> for scene(hand=)
+    if t < t0 or out is not None and t > out + .8: return []
+    u = 1 - float(ease((t - t0) / (t1 - t0))) if t < t1 else float(ease((t - out) / .7)) if out is not None and t > out else 0.; return [(E.held(x, y + 17, z, sd, pull, True, mat, press, ang=ang), sd * 26 * u, 190 * u)]
 def drift(t, T, a=-5, b=5): return round(a + (b - a) * ease(t / T))
 
 # ================================================================== the shots
-def c6_desk(t, T, c):   # the first time we see her: tea, lamplight, and a look as if she had been expecting us
-    a, z = c.on(39), c.off(39); up = a - 1.5; opp = c.word(39, 11); m = c.mouth(39, t); d = drift(t, T)
-    mood = at(t, (0, 'listen'), (up + .4, 'warm'), (opp - .2, 'smile'), (z - 1.6, 'warm')); look = at(t, (0, (0, 3)), (up, (0, 0)), (a + (z - a) * .52, (-3, 0)), (a + (z - a) * .6, (0, 0)), (z - 1.9, (4, -1)), (z - .7, (0, 0)))
-    lid = 'down' if t < up - .1 else 'shut' if t < up else 'happy' if m == 0 and t > z + .2 else blink(t, 4.1, .9); fig = desk(mood, m, look, lid, at(t, (0, -3), (up, 0), (opp, 3), (z - 1.9, 0)), 'cup', (0, (1 if t < up else 0) + br(t) * 0))
-    img = scene(t, fig, d, n=13, amb=.86, front=(desktop(), desklamp(), _arms('cup'))); img = bloom(img, 92 + d, 134, 80, (255, 206, 120), .20); return motes(steam(img, t, C + d - 1, 168), t)
-def c6_smile(t, T, c):   # close: she could wait for ever
-    a, z = c.on(41), c.off(41); m = c.mouth(41, t); once = c.word(41, 6); need = c.word(41, 14); mood = at(t, (0, 'warm'), (once, 'smile'), (need - .5, 'warm'), (z + .1, 'smile')); look = at(t, (0, (0, 0)), (once + 1., (3, 1)), (once + 1.9, (0, 0)), (need + 1.2, (-4, 1)), (need + 2.2, (0, 0)))
-    lid = 'happy' if once < t < once + .6 and m == 0 or z + .7 < t < z + 1.5 else blink(t, 3.6, 2.); return motes(scene(t, bust(mood, m, look, lid, at(t, (0, 0), (once, 3), (need - .5, 0), (need + 1.2, -3), (z, 0)), (0, br(t))), drift(t, T, 4, -4), n=12, amb=.86), t)
+CALLER, WAITS = (336, 37), (390, 37)   # the lamps of c6: somebody she puts through without looking; somebody who needs a long time
+@lru_cache(None)
+def _cuff(L): L = L.copy(); L.m[L.xx < C + 20] = 0; return L   # only the forearm shows beside her; the rest is behind her back
+def c6_desk(t, T, c):   # the first time we see her: she looks up from her tea as if she had been expecting us, and puts a call through behind her back without looking
+    a, z = c.on(39), c.off(39); up = a - .7; opp = c.word(39, 11); m = c.mouth(39, t); d = drift(t, T); go = c.word(39, 9); in_ = c.word(39, 14); r = t > go
+    mood = at(t, (0, 'listen'), (up + .3, 'warm'), (opp - .2, 'smile'), (z - 1.6, 'warm')); look = at(t, (0, (0, 3)), (up, (0, 0)), (go + .3, (4, -1)), (go + .8, (0, 0)))
+    lid = 'down' if t < up - .1 else 'shut' if t < up else blink(t, 4.1, .9); arms = 'cup1' if r else 'cup'; fig = desk(mood, m, look, lid, at(t, (0, -3), (up, 0), (opp, 3)), arms, (0, 1 if t < up else 0))
+    H_ = reach(*CALLER, t, go, in_ - .1, -1, .46, 57, 'bank', 24 if t < in_ - .1 else 10 if t < in_ else 0, press=2 if in_ < t < in_ + .3 else 0); B = [(_cuff(L), x, y * .5) for L, x, y in H_]
+    img = scene(t, fig, d, n=13, amb=.86, front=(desktop(), desklamp(), _arms(arms)), back=B, own=((CALLER, 1. if t > in_ else .85 * (t % .9 < .5) * (t > a + 1.)),)); img = bloom(img, 92 + d, 134, 80, (255, 206, 120), .20); return motes(steam(img, t, C + d - 1, 168), t)
+def c6_smile(t, T, c):   # close: she holds one line and waits. All the other lamps go to bed; then this one too, and only now she takes the plug out
+    a, z = c.on(41), c.off(41); m = c.mouth(41, t); once = c.word(41, 6); need = c.word(41, 14); fin = c.word(41, 20); out = fin + .35; mood = at(t, (0, 'warm'), (once, 'smile'), (need - .5, 'warm'), (fin + .4, 'smile')); look = at(t, (0, (0, 0)), (once + 1., (3, 1)), (once + 1.9, (0, 0)), (need + .8, (5, -2)), (fin + .9, (0, 0)))
+    lid = 'happy' if once < t < once + .6 and m == 0 or z + .7 < t < z + 1.5 else blink(t, 3.6, 2.); n = int(round(12 * (1 - np.clip((t - a) / (fin - a), 0, 1)))); fig = bust(mood, m, look, lid, at(t, (0, 0), (once, 3), (need - .5, 0), (need + .8, -3), (z, 0)), (0, br(t)))
+    H_ = reach(*WAITS, t, -2, -1, 1, mat='bank', pull=0 if t < out else 12 if t < out + .12 else 30, out=out + .45, press=int(out - .4 < t)); return motes(scene(t, fig, drift(t, T, 4, -4), n=n, amb=.86, hand=H_, own=((WAITS, float(np.clip((fin + .2 - t) / .3, 0, 1))),)), t)
 def _listening(mood, m, look, lid, tilt, hy): return merge(bust(mood, m, look, lid, tilt, (0, hy)), (hand_ear(), 0, hy))
-def c7_ask(t, T, c):   # one hand on the earpiece: such a small voice
-    q = c.word(48, 2) - .15; m = c.mouth(48, t) if t >= q else 0; return grade(scene(t, _listening(at(t, (0, 'listen'), (q, 'ask')), m, at(t, (0, (-2, 2)), (q, (-3, 0)), (c.off(48) + .2, (-3, 2))), blink(t, 3., 1.2), at(t, (0, 0), (q, -3)), br(t)), drift(t, T, 3, -3), riv=.85 + .15 * np.sin(t * 2), n=0, amb=.5), FLOOD)
-def c7_dear(t, T, c):   # the second lamp. She looks at it, and only then asks
-    q = c.word(50, 2) - .15; o = pulse(t - .5) if t > .5 else 0.; m = c.mouth(50, t) if t >= q else 0
-    fig = bust(at(t, (0, 'listen'), (.9, 'busy'), (q - .3, 'ask')), m, at(t, (0, (-3, 1)), (.85, (5, 0)), (q - .3, (-3, 0)), (c.off(50) + .25, (5, 0))), 'half' if .75 < t < .85 or q - .4 < t < q - .3 else blink(t, 3.3, .2), at(t, (0, 0), (q - .3, -3)), (0, br(t))); return grade(scene(t, fig, drift(t, T, -3, 3), .9, o, 0, amb=.5), FLOOD)
+def c7_ask(t, T, c):   # her hand goes up to the earpiece: such a small voice
+    q = c.word(48, 2) - .15; m = c.mouth(48, t) if t >= q else 0; hy = br(t); y = round(130 * (1 - ease((t + .1) / .6))); look = at(t, (0, (-2, 2)), (q, (-3, 0)), (c.off(48) + .2, (-3, 2)))
+    fig = merge(bust(at(t, (0, 'listen'), (q, 'ask')), m, look, blink(t, 3., 1.2), at(t, (0, 0), (q, -3)), (0, hy)), E.moved(hand_ear(), 0, hy + y)); return grade(scene(t, fig, drift(t, T, 3, -3), riv=.85 + .15 * np.sin(t * 2), n=0, amb=.5), FLOOD)
+def c7_dear(t, T, c):   # the second lamp. Her hand has a plug for it before she knows. It stops half way, and she asks. Lantern light creeps in from the left
+    q = c.word(50, 2) - .15; o = pulse(t - .5) if t > .5 else 0.; m = c.mouth(50, t) if t >= q else 0; H_ = [(L, x, y + 30) for L, x, y in reach(*OTH, t, .7, 1.5, mat='bank', pull=24, press=int(t > q))]
+    fig = bust(at(t, (0, 'listen'), (.9, 'busy'), (q - .3, 'ask')), m, at(t, (0, (-3, 1)), (.85, (5, 0)), (q - .3, (-3, 0)), (c.off(50) + .25, (5, 0))), 'half' if .75 < t < .85 or q - .4 < t < q - .3 else blink(t, 3.3, .2), at(t, (0, 0), (q - .3, -3)), (0, br(t))); img = scene(t, fig, drift(t, T, -3, 3), .9, o, 0, amb=.5, hand=H_); return grade(bloom(img, -30, 200, 170, (255, 190, 90), .26 * float(ease(t / T))), FLOOD)
 @lru_cache(None)
 @cached
 def _loom():   # Mr Pell close to us at the edge of the picture: brim, collar, a wet shoulder. No face
@@ -364,17 +375,18 @@ def drops(img, t, pts, col=(170, 200, 220)):   # (x, y, period, offset, fall): g
         for i in range(n):
             if 0 <= int(Y) - i < H and 0 <= x < W: img[int(Y) - i, int(x)] = col
     return img
-def c7_busy(t, T, c):   # she looks from one lamp to the other. Then somebody stands beside her
-    b, p0, p1, q = c.off(52), c.on(53), c.off(53), c.word(54, 3) - .15; pol = c.word(52, 11); z = c.off(54); g = float(ease((t - p0 + 1.1) / .9) * (1 - ease((t - p1 - .5) / 1.)))   # his coming and going
-    mood = at(t, (0, 'listen'), (pol - .2, 'warm'), (b - 1.2, 'busy'), (p0, 'torn'), (q, 'brave'), (z + .1, 'torn')); look = at(t, (0, (-4, 1)), (pol - .2, (-3, 0)), (b - 1.2, (5, 0)), (p0 - .7, (-2, 2)), (p0 + .3, (-5, -3)), (p1 + .3, (0, 3)), (q - .1, (-3, 0)), (z + .2, (0, 4)))
-    lid = 'half' if any(abs(t - x) < .06 for x in (pol - .25, b - 1.25, p0 + .25, q - .15)) else blink(t, 4.3, 1.); fig = bust(mood, c.mouth(54, t) if t >= q else 0, look, lid, at(t, (0, 0), (pol, 3), (b - 1.2, 0), (p1 + .3, 3), (q, 0)), (0, br(t) + (t > z + .2)))
-    img = scene(t, fig, drift(t, T, 4, -4), .9, pulse(t), 0, amb=.5, fdx=12); img = grade(img, FLOOD)
-    if g > .01: x = round(-124 * (1 - g)); img = bloom(img, 30 + x, 196, 170, (255, 190, 90), .30 * g); L = merge((_loom(), x, 0)); a = compose([(L, 0, br(t + 1, 1.3), 1)]); k = sh(L.m, 0, br(t + 1, 1.3))[PAD:PAD + H, PAD:PAD + W] > 0; img = np.where(k[..., None], a, img); img = drops(img, t, [(66 + x, 57, 1.9, .4, 60), (40 + x, 57, 2.7, 1.5, 50)])
-    return img
-def c7_girl(t, T, c):   # she shuts her eyes for a moment; then she says it as kindly as she can
+def looming(img, t, x, g):   # Mr Pell and the light of his lantern over a finished picture; x = how far he stands outside
+    if g < .01: return img
+    img = bloom(img, 30 + x, 196, 170, (255, 190, 90), .34 * g); y = br(t + 1, 1.3); a = compose([(_loom(), x, y, 1)]); k = sh(_loom().m, x, y)[PAD:PAD + H, PAD:PAD + W] > 0; return drops(np.where(k[..., None], a, img), t, [(66 + x, 57, 1.9, .4, 60), (40 + x, 57, 2.7, 1.5, 50)])
+def c7_busy(t, T, c):   # her hand with the plug, between two lamps: it sinks at "polite". Then somebody stands beside her, says nothing, and it goes up again
+    pol, bz, b = c.word(52, 11), c.word(52, 13), c.off(52); g = float(ease((t - bz + .5) / 1.1)); near = t > b + .5; w_ = 1 - float(ease((t - pol + .2) / .6)) + float(ease((t - bz - .5) / .9))
+    mood = at(t, (0, 'listen'), (pol - .2, 'warm'), (bz - .2, 'busy'), (b - .2, 'torn')); look = at(t, (0, (-4, 1)), (1.6, (5, 0)), (3., (-4, 1)), (pol - .2, (-3, 0)), (bz, (-5, -3)), (b, (5, 0)), (b + 1., (0, 3)))
+    lid = 'half' if any(abs(t - x) < .06 for x in (1.55, 2.95, pol - .25, bz - .05, b - .05)) else blink(t, 4.3, 1.); H_ = [(L, x, y + 52 - 34 * w_ - 18 * near) for L, x, y in reach(*OTH, t, -2, -1, mat='bank', pull=24 if not near else 14, press=1 + near)]
+    return looming(grade(scene(t, bust(mood, 0, look, lid, at(t, (0, 0), (pol, 3), (bz, 0), (b, -3)), (0, br(t) + (t > b + 1.))), drift(t, T, 4, -4), .9, pulse(t), 0, amb=.5, fdx=12, hand=H_), FLOOD), t, round(-124 * (1 - g)), g)
+def c7_girl(t, T, c):   # he still stands there. She shuts her eyes for a moment; then she says it as kindly as she can
     a = c.word(56, 2) - .15; gd = c.word(56, 6) - .2; z = c.off(56); m = c.mouth(56, t) if t >= a else 0
-    fig = _listening(at(t, (0, 'torn'), (a - .3, 'brave'), (z + .05, 'guilt')), m, at(t, (0, (5, 0)), (.6, (0, 2)), (a - .3, (-3, 0)), (gd, (-3, 2)), (z, (-3, 3))), 'half' if .5 < t < .6 or a - .4 < t < a - .3 else 'shut' if .6 <= t <= a - .4 or z + .05 < t < z + .2 else None, at(t, (0, 0), (.6, 3), (a - .3, -3)), br(t) + (.6 < t < a - .3))
-    return grade(scene(t, fig, drift(t, T, -4, 2), .9, pulse(t + .3), 0, amb=.46), FLOOD)
+    fig = _listening(at(t, (0, 'torn'), (a - .3, 'brave'), (z + .05, 'guilt')), m, at(t, (0, (-5, -2)), (.6, (0, 2)), (a - .3, (-3, 0)), (gd, (-3, 2)), (z, (-3, 3))), 'half' if .5 < t < .6 or a - .4 < t < a - .3 else 'shut' if .6 <= t <= a - .4 or z + .05 < t < z + .2 else None, at(t, (0, 0), (.6, 3), (a - .3, -3)), br(t) + (.6 < t < a - .3))
+    return looming(grade(scene(t, fig, drift(t, T, -4, 2), .9, pulse(t + .3), 0, amb=.46, fdx=12), FLOOD), t, -round(26 + 6 * ease(t / T)), 1.)
 @lru_cache(None)
 @cached
 def _hall():   # the door of the exchange, open on the rain: frame, wall, night
@@ -382,28 +394,45 @@ def _hall():   # the door of the exchange, open on the rain: frame, wall, night
     for x in range(-20, 510, 34): k = L.rect(x, -24, 2, 330); tone(L, k, 1); step(L, sh(k, 2, 0), 1)
     k = part(L, L.rect(-24, 150, 540, 6), 'wood', 4); tone(L, k & (L.yy < 152), 5); L.put(L.rect(-24, 232, 540, 80), 'wood', S(2)); tone(L, L.rect(-24, 228, 540, 5), 1)
     part(L, L.rect(196, 8, 156, 226), 'wood', 4); tone(L, L.rect(196, 8, 3, 226), 5); tone(L, L.rect(346, 8, 6, 226), 2); part(L, L.rect(208, 20, 132, 214), 'fog3', 1); f = L.rect(208, 20, 132, 214); b = blobs(L.m.shape, 4, 26); L.put(f, 'fog3', S(np.clip(np.round(2 + b * 1.2 - (L.yy - 120) / 90), 0, 4))); L.put(f & (L.yy > 200), 'road', S(2)); L.put(f & (L.yy > 200) & (streaks(L.m.shape, 5, 4, 16) > .4), 'road', S(5))
-    k = part(L, L.poly([(340, 20), (392, 6), (392, 246), (340, 234)]), 'wood', 3); [tone(L, k & L.poly([(348, a), (384, a - 5), (384, b_ + 3), (348, b_)]), 2) for a, b_ in ((36, 110), (128, 214))]; part(L, L.ell(349, 122, 3, 3), 'glow', 4)   # the door, opened towards us
-    k = part(L, L.rect(108, 52, 58, 44), 'wood', 2); L.put(L.rect(112, 56, 50, 36), 'paper', S(4)); [L.put(L.rect(117, 61 + 6 * i, 40 - 9 * (i % 2), 1), 'wood', S(2)) for i in range(5)]
-    for i, x in enumerate((420, 446)): L.put(L.line([(x, 60), (x, 66)], 2), 'glow', S(3)); k = part(L, shape(L, [(x - 5, 66), (x + 6, 66), (x + 10, 120), (x + 6, 170), (x - 8, 168), (x - 10, 110)]), ('jean', 'leaf')[i], 2); step(L, k & (L.xx < x - 2), 1)
+    k = part(L, L.poly([(340, 20), (392, 6), (392, 246), (340, 234)]), 'wood', 3); [tone(L, k & L.poly([(348, a), (384, a - 5), (384, b_ + 3), (348, b_)]), 2) for a, b_ in ((36, 110), (128, 214))]; part(L, L.ell(385, 126, 3, 3), 'glow', 4)   # the door, opened towards us
+    return L
+@lru_cache(None)
+@cached
+def _hooks(crane):   # four hooks beside the door, a name card over each. Her coat hangs on the last one, or it does not
+    L = Layer(); part(L, L.rect(66, 60, 126, 7), 'wood', 4); tone(L, L.rect(66, 60, 126, 1), 6)
+    for i, (n, m, v) in enumerate((('WARD', 'jean', 2), ('HOLT', 'leaf', 2), ('DOYLE', 'wood', 3), ('CRANE', 'sky', 3))):
+        x = (82, 111, 143, 177)[i]; w = E.tw(n, fnt(8)) + 2; k = part(L, L.rect(x - w // 2, 48, w, 9), 'paper', 6); L.text(x - w // 2 + 1, 47, n, 'void', S(2), 8); L.put(L.rect(x, 62, 2, 4), 'glow', S(5)); L.put(L.rect(x - 1, 66, 4, 2), 'glow', S(6))
+        if i == 3 and not crane: L.put(L.rect(x + 2, 69, 1, 3), 'glow', S(3)); continue
+        k = part(L, shape(L, [(x - 2, 67), (x + 4, 67), (x + 11, 76), (x + 13, 110), (x + 12, 150 + 5 * (i % 2)), (x, 154 + 5 * (i % 2)), (x - 10, 151 + 5 * (i % 2)), (x - 11, 110), (x - 9, 76)]), m, v); step(L, k & (L.xx < x - 5), -1); step(L, k & (L.xx > x + 8), 1); [step(L, k & lock(L, [(x + a, 84), (x + a - 1, 120), (x + a * 1.3, 150)], 3, .4, .3), -1) for a in (-4, 5)]
+        if i == 3: q = part(L, shape(L, [(x - 8, 73), (x, 69), (x + 2, 69), (x + 10, 73), (x + 7, 82), (x + 1, 76), (x - 5, 82)]), 'white', 5); [part(L, L.ell(x + 2, y, 1.6, 1.6), 'glow', 4) for y in (92, 106, 120)]; tube(L, [(x + 9, 78, 3.6), (x + 12, 104, 3.4), (x + 11, 126, 3)], m, v, 1)
     return L
 def _night(img, t, x0, y0, x1, y1, n=70, col=(110, 146, 186)):   # rain seen through a doorway
     r = np.random.default_rng(3); o = img.copy()
     for i in range(n): x, y, v, l = r.integers(x0, x1), r.uniform(0, y1 - y0), r.uniform(190, 300), int(r.integers(4, 9)); Y = int(y0 + (y + v * t) % (y1 - y0)); e = min(y1, Y + l); o[Y:e, x] = o[Y:e, x] * .6 + np.array(col) * .4
     return o
-@lru_cache(None)
-def _moved(): return merge((_pell(), 24, 0)), merge((_plamp(), 24, 0))
 @lru_cache(4)
-def _over(b): return merge((behind(0), -148, 34 + b))
-def c7_pell(t, T, c):   # her supervisor in the doorway. She has turned her head; we look past her
-    g = float(ease((t + .15) / 1.1)); sw = round(1.3 * np.sin(t * 1.7) * np.exp(-t * .15)); d = drift(t, T, 3, -3); fl = 1 + .03 * np.sin(t * 6.3) + .02 * np.sin(t * 13); lx, ly = PELL_LAMP[0] + 34, PELL_LAMP[1] + 18; Lt = lamp(lx, ly, 210, .95 * g * fl, 1.1, 1)
-    img = compose([(_hall(), d, 0, .42 + Lt * .9)]); img = _night(img, t, 208 + d, 20, 340 + d, 214); M, Q_ = _moved(); P = compose([(M, d, 0, .55 + Lt * .95), (Q_, d + sw, 0, .3 + .7 * g)]); k = (sh(M.m, d, 0) | sh(Q_.m, d + sw, 0))[PAD:PAD + H, PAD:PAD + W] > 0; img = np.where(k[..., None], P, img)
-    img = bloom(img, lx - 10 + d + sw, ly, 74, (255, 196, 100), .42 * g * fl); img = drops(img, t, [(240 + d, 60, 1.5, .2, 150), (262 + d, 63, 2.3, 1.1, 140), (286 + d, 60, 1.9, .7, 150)]); img = grade(img, (.92, .94, 1.04))
-    B = _over(br(t)); a = compose([(B, d * 2, 0, .34 + .5 * lamp(200, 170, 200, g, 1, 1.2))]); k = sh(B.m, d * 2, 0)[PAD:PAD + H, PAD:PAD + W] > 0; return np.where(k[..., None], a, img)
-def c8_man(t, T, c):   # a wet cellar. We can see the moment when she understands
-    a, z = c.on(60), c.off(60); f = c.on(61); r = c.off(61); lit = float(1 - ease((t - .7) / .3)); o = pulse(t) if t < .9 else 1.; u = np.clip((t - z) / max(.1, T - z), 0, 1)
-    mood = at(t, (0, 'busy'), (1., 'listen'), (a + .55 * (z - a), 'busy'), (z - .2, 'torn'), (f + .2, 'guilt'), (f + 1.5, 'empty')); look = at(t, (0, (5, 0)), (1., (2, 0)), (a + .55 * (z - a), (0, 1)), (z - .2, (0, 3)), (f - .5, (-5, 1)), (f + 1.4, (0, 3)))
-    lid = 'half' if abs(t - z + .2) < .07 or abs(t - f + .5) < .07 else 'shut' if f + 1.35 < t < f + 1.55 else blink(t, 4.6, 2.2) if t < z else None
-    fig = _listening(mood, 0, look, lid, at(t, (0, 0), (z - .2, 0), (f + 1.4, 3)), br(t) + (t > z) + (t > f + 1.4)); pl = float(1 - .22 * u); img = scene(t, fig, drift(t, T, 3, -5), 0, o, 0, amb=.5, pool=pl); g = np.array(FLOOD) * (1 - u) + np.array((.74, .84, 1.)) * u; return grade(img, g)
+def _over(b): return merge((behind(0), -166, 34 + b))
+def c7_pell(t, T, c):   # her supervisor comes in out of the rain and holds the light up. She has turned her head; we look past her. Her coat hangs on its hook
+    HX = 20; n = float(np.clip((t - .05) / .95, 0, 1)); st_ = int(n * 3.99); px = round(62 * (1 - ease(n))); up = -(st_ < 3 and int(t * 6) % 2)   # three steps, then he stands
+    g = float(ease((t + .3) / 1.1)); sw = round((2.6 * (1 - n) + 1.3 * np.exp(-t * .15)) * np.sin(t * 3.1)); d = HX + drift(t, T, 3, -3); fl = 1 + .03 * np.sin(t * 6.3) + .02 * np.sin(t * 13); X0 = d + 24 + px; lx, ly = PELL_LAMP[0] + X0, PELL_LAMP[1] + 18; Lt = lamp(lx, ly, 210, .95 * g * fl, 1.1, 1)
+    img = compose([(_hall(), d, 0, .42 + Lt * .9), (_hooks(True), d, 0, .52 + Lt * .75)]); img = _night(img, t, 208 + d, 20, 340 + d, 214); P = compose([(_pell(), X0, up, .55 + Lt * .95), (_plamp(), X0 + sw, up, .3 + .7 * g)]); k = ((sh(_pell().m, X0, up) | sh(_plamp().m, X0 + sw, up))[PAD:PAD + H, PAD:PAD + W] > 0) & ((XX < 340 + d) | (n >= 1)); img = np.where(k[..., None], P, img)
+    if lx < 346 + d: img = bloom(img, lx, ly, 74, (255, 196, 100), .42 * g * fl)
+    img = drops(img, t, [(240 + d, 60, 1.5, .2, 150), (262 + d, 63, 2.3, 1.1, 140), (286 + d, 60, 1.9, .7, 150)] if n >= 1 else []); img = grade(img, (.92, .94, 1.04))
+    B = _over(br(t)); q = d - HX; a = compose([(B, q * 2, 0, .34 + .5 * lamp(226, 170, 200, g, 1, 1.2))]); k = sh(B.m, q * 2, 0)[PAD:PAD + H, PAD:PAD + W] > 0; return np.where(k[..., None], a, img)
+@lru_cache(None)
+def _over_late(): return merge((behind(1.), -166, 34))
+def home_time(t, T):   # the same door, a grey morning years later: they all go home past her, and nobody turns his head. Her hook is empty
+    d = 20 + drift(t, T, 1, -1); day = .62 + .35 * lamp(230 + d, 100, 230); men = Layer(); step_ = lambda x0: int((t + x0) * 4.4) % 4
+    img = compose([(_hall(), d, 0, day), (_hooks(False), d, 0, day + .25)]); k = (sh(_hall().m, d, 0)[PAD:PAD + H, PAD:PAD + W] == MATS['fog3'])[..., None]; img = np.where(k, img * .25 + np.array((150, 164, 168)) * (.62 + .2 * (BAYER > YY / 230))[..., None], img).astype(np.uint8)
+    for kind, x0 in ((1, 338), (0, 462)): _slide(men, walker(kind, step_(x0)), round(x0 - 74 * t) - C, 18 + step_(x0) % 2)
+    F = [(men, 0, 0, .62), (_over_late(), 0, 0, .60)]; k = (men.m | _over_late().m)[PAD:PAD + H, PAD:PAD + W] > 0; return motes(grade(np.where(k[..., None], compose(F), img), GREY, (6, 10, 14)), t, 10, (200, 220, 235))
+def c8_man(t, T, c):   # a wet cellar. She takes the call; while he talks we can see the moment when she understands. Then her other hand takes the plug of the box
+    a, z = c.on(60), c.off(60); f = c.on(61); r = c.off(61); in_ = .55; o = pulse(t) if t < in_ else 1.; u = np.clip((t - z) / max(.1, T - z), 0, 1); back = max(f + 1.1, T - 1.5); rv = T - .28
+    mood = at(t, (0, 'busy'), (1., 'listen'), (a + .55 * (z - a), 'busy'), (z - .2, 'torn'), (f + .2, 'guilt')); look = at(t, (0, (5, 0)), (1., (2, 0)), (a + .55 * (z - a), (0, 1)), (z - .2, (0, 3)), (f - .5, (-5, 1)))
+    lid = 'half' if abs(t - z + .2) < .07 or abs(t - f + .5) < .07 else blink(t, 4.6, 2.2) if t < z else None; h = br(t) + (t > z); y = round(150 * (1 - ease((t - 1.3) / .6)))
+    fig = merge(bust(mood, 0, look, lid, 0, (0, h)), *([E.moved(hand_ear(), 0, h + y)] if t > 1.3 else [])); H_ = [(E.held(OTH[0], OTH[1] + 17, .62, 1, 0, False, 'bank', ang=78), 0, 0)] if t > in_ else []
+    H_ += reach(*OTH, t, -2, -1, mat='bank', pull=24 if t < in_ - .12 else 10 if t < in_ else 0, out=in_ + .25, press=2) + reach(*RIV, t, back, rv - .25, -1, pull=24 if t < rv - .1 else 10 if t < rv else 0, press=2)
+    pl = float(1 - .22 * u); img = scene(t, fig, drift(t, T, 3, -5), 0, o, 0, amb=.5, pool=pl, hand=H_); g = np.array(FLOOD) * (1 - u) + np.array((.74, .84, 1.)) * u; return grade(img, g)
 @lru_cache(None)
 def walker(kind, i):   # a man in a hat going by, to the left, seen to the hips; i = 0..3 swing of the arm. Middle x 240, hat y 14
     L = Layer(); x = C; m, n = (('coat', 5), ('wood2', 3), ('jean', 3))[kind]; g = streaks(L.m.shape, 20 + kind, 4, 12, axis=0, keep=.6); a = (-1, 0, 1, 0)[i] * 13

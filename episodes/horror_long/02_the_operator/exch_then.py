@@ -123,13 +123,17 @@ def fields():   # light maps: hanging lamps, desk lamp, window
         dy = np.maximum(YY - 24, 0); cone = np.clip(1.25 - np.abs(XX - cx) / (24 + dy * 1.15), 0, 1) * (YY > 24); f = np.maximum(f, cone * np.clip(1.12 - dy / 330, 0, 1)); f = np.maximum(f, .55 * lamp(cx, 22, 60))
     d = np.maximum(lamp(98, 164, 90, 1.1, 1.25, .9), 0); return f, d, np.clip(1.1 - np.hypot((XX - 470) / 190, (YY - 100) / 150), 0, 1), np.clip(1 - np.abs(XX - 240) / 330, 0, 1)
 @lru_cache(None)
-def skirt():   # what shows of her below the seat when she sits forward
-    L = Layer(); [part(L, L.poly([(x - 5, 232), (x + 3, 232), (x + 7, 236), (x + 7, 238), (x - 6, 238)]), 'coat', 4) for x in (262, 272)]
+def skirt(bare=False):   # what shows of her below the seat when she sits forward: two neat strap shoes; after that night one shoe and one bare foot, and nobody says so
+    L = Layer()
+    for x in (262, 273):
+        b = bare and x == 262; part(L, L.poly([(x - 4, 231), (x + 2, 231), (x + 4, 234), (x + 8, 236), (x + 8, 238), (x - 6, 238)]), 'skin' if b else 'coat', 3 if b else 4)
+        if not b: L.put(L.rect(x - 3, 233, 5, 1), 'coat', S(6)); L.put(L.rect(x + 1, 233, 1, 1), 'brass', S(6))
+        else: L.put(L.rect(x + 4, 236, 4, 1), 'skin', S(5))
     k = L.poly([(236, 200), (277, 198), (282, 206), (281, 228), (278, 233), (268, 231), (260, 234), (250, 232), (236, 233)]); part(L, k, 'white', 3); step(L, k & (L.xx > 274), 1)
     for a, b in ((256, 252), (265, 264), (273, 275)): q = k & L.line([(a, 206), (b, 232)], 1); step(L, q, -1); step(L, k & sh(q, 1, 0), 1)
     return L
-def at_desk(stage=0, lean=1., turn=2, cables=0):   # Edith in her tall chair (the one of exch_now), seen from behind. lean 1 = she sits forward and works, 0 = the chair hides her
-    import edith, exch_now; d = round(8 + 26 * lean); return ([(*moved(skirt(), d, 0), 1)] if lean > 0 else []) + [(*moved(edith.seated(stage), d if lean > 0 else 0, 0), 1), (exch_now.chair(turn, cables), round(-10 * lean), 0, 1)]
+def at_desk(stage=0, lean=1., turn=2, cables=0, bare=False):   # Edith in her tall chair (the one of exch_now), seen from behind. lean 1 = she sits forward and works, 0 = the chair hides her
+    import edith, exch_now; d = round(8 + 26 * lean); return ([(*moved(skirt(bare), d, 0), 1)] if lean > 0 else []) + [(*moved(edith.seated(stage), d if lean > 0 else 0, 0), 1), (exch_now.chair(turn, cables), round(-10 * lean), 0, 1)]
 CORDS = [((2, 14), 178, 'red'), ((5, 10), 132, 'bank'), ((3, 4), 116, 'red'), ((6, 26), 330, 'bank'), ((1, 31), 354, 'red'), ((4, 34), 378, 'coat'), ((5, 22), 306, 'red'), ((6, 2), 92, 'coat')]
 @lru_cache(None)
 def cord_masks():
@@ -212,9 +216,8 @@ def lamp_layer(g, z=1., pos=None, key='lc'):   # g = {(r, c): v}
     L = _L.setdefault(key, Layer()); L.m[:] = 0; L.e[:] = 0
     for q, v in g.items(): x, y = (pos or jack)(*q); glowlamp(L, x, round(y - 17 * z), z, v)
     return L
-AX = (np.cos(np.radians(33)), np.sin(np.radians(33)))
-def way(jx, jy, z, sd):   # (u, v) -> screen: u along the plug from the hole towards us, v = across it, up and outwards
-    return lambda u, v=0: (jx + sd * z * (u * AX[0] + v * AX[1]), jy + z * (u * AX[1] - v * AX[0]))
+def way(jx, jy, z, sd, ang=33):   # (u, v) -> screen: u along the plug from the hole towards us, v = across it, up and outwards; ang = how steeply the arm comes up
+    a, b = np.cos(np.radians(ang)), np.sin(np.radians(ang)); return lambda u, v=0: (jx + sd * z * (u * a + v * b), jy + z * (u * b - v * a))
 def tb(L, pts, mat, n, amp=1.6, light=(-.62, -.78), ink_=True):   # smooth limb, worked out only where it is
     c = np.array(crv(pts, False, 24), np.float32); m = c[:, 2].max() + 3; h, w = L.m.shape; k = np.zeros((h, w), bool)
     y0, y1 = [int(np.clip(v + PAD, 0, h)) for v in (c[:, 1].min() - m, c[:, 1].max() + m)]; x0, x1 = [int(np.clip(v + PAD, 0, w)) for v in (c[:, 0].min() - m, c[:, 0].max() + m)]
@@ -252,11 +255,12 @@ def fist(L, P, z, sd, press=0, open_=0):   # a slim hand holding the plug like a
 def nail(L, P, z, u, v, turn):   # short, clean nail
     c, s_ = np.cos(np.radians(turn)), np.sin(np.radians(turn)); T = lambda a, b: P(u + a * c - b * s_, v + a * s_ + b * c); k = shape(L, [T(-5, 0), T(-4, 2.8), T(2, 3), T(5, 1.6), T(5, -1.6), T(2, -3), T(-4, -2.8)]); L.put(grow(k) & ~k, 'skin', S(4)); L.put(k, 'skin', S(7)); L.put(k & (L.xx + L.yy > sum(T(1, 0))), 'skin', S(6)); L.put(L.rect(round(T(-3, 0)[0]), round(T(-3, 0)[1]), 1, 1), 'white', S(7))
 @lru_cache(None)
-def held(jx, jy, z, sd, pull=0, hand=True, mat='red', press=0, plug_=True, open_=0, cord=None):   # a plug (and the hand on it), pull = how far it is out of the hole, in units of z; what is still inside the hole is not drawn
-    L = Layer(); P0 = way(jx, jy, z, sd); P = lambda u, v=0: P0(u + pull, v)
+def held(jx, jy, z, sd, pull=0, hand=True, mat='red', press=0, plug_=True, open_=0, cord=None, ang=33):   # a plug (and the hand on it), pull = how far it is out of the hole, in units of z; what is still inside the hole is not drawn
+    L = Layer(); P0 = way(jx, jy, z, sd, ang); P = lambda u, v=0: P0(u + pull, v)
     if plug_:
+        if ang != 33: a, b = np.cos(np.radians(ang)), np.sin(np.radians(ang)); cord = ((90, -4), (114, -7), *[(u * a + v * b, u * b - v * a) for u, v in ((100 * a - 4, 100 * b + 60), (100 * a - 12, 100 * b + 140), (100 * a - 20, 100 * b + 400))])   # it hangs straight down
         plug(L, P, z, mat, cord or ((90, -4), (118, -34), (140, -80), (150, -150), (166, -270)), pull > 0)
-        inside = ((L.xx - jx) * sd * AX[0] + (L.yy - jy) * AX[1] < 0) & (np.hypot(L.xx - jx, L.yy - jy) < 40 * z)
+        inside = ((L.xx - jx) * sd * np.cos(np.radians(ang)) + (L.yy - jy) * np.sin(np.radians(ang)) < 0) & (np.hypot(L.xx - jx, L.yy - jy) < 40 * z)
         if pull < 28: L.m[inside] = 0; L.s[inside] = 0
     if hand: fist(L, P, z, sd, press, open_)
     return L
@@ -363,14 +367,15 @@ def _clock_big():
     f = fnt(8)
     for h in range(1, 13): an = h * np.pi / 6; t_ = str(h); L.text(round(CX_ + (R_ - 11) * np.sin(an) - tw(t_, f) / 2 + .5), round(CY_ - (R_ - 11) * np.cos(an) - 5), t_, 'void', S(2), 8)
     return L
-def c7_light(t, T, c):   # the clock comes to 3:13 and stops; one lamp wakes
-    a, b = c.word(45, 3), c.word(45, 7); m = 13 if t > a else 12; v = np.clip((t - b) / .5, 0, 1); v = round(v * 4) / 4
+def c7_light(t, T, c):   # no words: the clock comes to 3:13 and stops; one lamp wakes; her hand comes up and answers it
+    a, b, h, d = .20 * T, .36 * T, .50 * T, .80 * T; m = 13 if t > a else 12; v = np.clip((t - b) / .5, 0, 1); v = round(v * 4) / 4
     H_ = _L.setdefault('hc', Layer()); H_.m[:] = 0; P = lambda an, r, o=0: (CX_ + r * np.sin(an) + o * np.cos(an), CY_ - r * np.cos(an) + o * np.sin(an))
     for an, r, w_ in (((3 + m / 60) * np.pi / 6, 20, 1.9), (m * np.pi / 30, 33, 1.1)): k = H_.poly([P(an, -4, w_ * .6), P(an, r * .7, w_), P(an, r), P(an, r * .7, -w_), P(an, -4, -w_ * .6)]); H_.put(k, 'void', S(3))
-    s_ = int(np.floor(min(t, b) - b)) % 60; an = s_ * np.pi / 30; H_.put(H_.line([P(an, -8), P(an, 35)], 1), 'red', S(5)); H_.put(H_.ell(CX_, CY_, 3, 3), 'brass', S(5)); H_.put(H_.rect(CX_ - 1, CY_ - 1, 1, 1), 'brass', S(7))
-    X0, Y0 = 336, 164 - round(17 * 1.7); base = .62 + wet(t) + .34 * lamp(CX_ - 40, -30, 260); li = base + 1.0 * v * lamp(X0, Y0, 170); dx = round(8 * ease(t / T))
-    img = X.compose([(_clock_wall(), 4 - dx, 0, li), (_clock_big(), 4 - dx, 0, li + .06), (H_, 4 - dx, 0, .9), (lamp_layer({(0,): v}, 1.7, lambda *_: (X0, 164), 'l1'), 4 - dx, 0, 1)], .95)
-    img = tint(img, COLD, .5 * (1 - .45 * v)); return halo(img, X0 + 4 - dx, Y0, v * (1 - .1 * (t % 1.6 < .8)), 58, .6)
+    s_ = int(np.floor(min(t, a) - a)) % 60; an = s_ * np.pi / 30; H_.put(H_.line([P(an, -8), P(an, 35)], 1), 'red', S(5)); H_.put(H_.ell(CX_, CY_, 3, 3), 'brass', S(5)); H_.put(H_.rect(CX_ - 1, CY_ - 1, 1, 1), 'brass', S(7))
+    X0, Y0 = 336, 164 - round(17 * 1.7); base = .62 + wet(t) + .34 * lamp(CX_ - 40, -30, 260); li = base + 1.0 * v * lamp(X0, Y0, 170); dx = 4 - round(8 * ease(t / T)); P = [(_clock_wall(), dx, 0, li), (_clock_big(), dx, 0, li + .06), (H_, dx, 0, .9), (lamp_layer({(0,): v}, 1.7, lambda *_: (X0, 164), 'l1'), dx, 0, 1)]
+    if t > h:   # up from below, a breath in front of the hole, in
+        u = 1 - float(ease((t - h) / (.7 * (d - h)))); q = 26 if t < d - .1 else 12 if t < d else 0; L, x, y = moved(held(X0, 164, 1.15, 1, q, True, 'red', 2 if t > d and t < d + .25 else 0), dx + 120 * u, 130 * u); P.append((L, x, y, np.minimum(li, 1.05) + .05))
+    img = tint(X.compose(P, .95), COLD, .5 * (1 - .45 * v)); return halo(img, X0 + dx, Y0, v * (1 - .1 * (t % 1.6 < .8)), 58, .6)
 PX, PY = 178, 88
 @lru_cache(None)
 def _plug_board():
@@ -399,47 +404,37 @@ def calendar(i):
     for r in range(3): [L.put(L.rect(184 + 3 * q, 90 + 4 * r, 2, 2), 'red' if q == 5 else 'void', S(4)) for q in range(6)]
     if i > 2: L.m[(L.xx - 181 + 104 - L.yy) < (i - 2) * 6] = 0
     return L
+ROWS, RX, RY = 6, 60, 52   # the log near by: six nights on one page
 @lru_cache(None)
-def porter(k, n):   # the others leave, to the left, soles at y 246, middle x 240: 0 a stout man, flat cap and white moustache; 1 a young woman, headscarf and pale coat. k = 0..7, the standing foot goes back 6 px a step
-    L = Layer(); x = L.xx; bob = -(k % 4 in (1, 2)); hip = 194 + bob
-    def leg(i):
-        p = (k + 4 * i) % 8; ax, up = ((-9, 0), (-3, 0), (3, 0), (9, 0), (9, 4), (2, 7), (-6, 5), (-11, 2))[p]; ax += 240; ay = 240 - up; d = np.hypot(ax - 240, ay - hip); h = max(0., 24.1 ** 2 - (d / 2) ** 2) ** .5; kx, ky = (240 + ax) / 2 - h * (ay - hip) / d, (hip + ay) / 2 + h * (ax - 240) / d
-        if n == 0: tb(L, [(240, hip, 8), (kx, ky, 6.6), (ax, ay, 5)], 'coat', 4 - i, 1.4)
-        else: tb(L, [(240, hip, 6), (kx, ky, 4.6), (ax, ay, 3)], 'skin', 4 - i, 1.4)
-        part(L, L.poly([(ax - 12, ay + 6), (ax - 10, ay + 2), (ax - 3, ay - 2), (ax + 5, ay - 2), (ax + 6, ay + 6)]), 'wood' if n == 0 else 'red', 3 - i)
-    leg(1); y = bob; Z = lambda pts: [(a, b + y, *r) for a, b, *r in pts]
-    if n == 0:   # shirt sleeves, waistcoat over a round belly
-        leg(0); k_ = part(L, shape(L, Z([(234, 146), (226, 160), (221, 178), (226, 194), (252, 195), (257, 174), (254, 153), (245, 144)])), 'plum', 4); step(L, k_ & (x > 247), -1); step(L, k_ & (x < 227), 1); tb(L, Z([(241, 147, 6), (238, 138, 5.5)]), 'skin', 4, 1)
-        f = part(L, shape(L, Z([(229, 120), (227, 127), (223, 131), (227, 134), (227, 140), (234, 144), (243, 140), (247, 128), (244, 118), (236, 116)])), 'skin', 5); step(L, f & (x > 239), -1); L.put(L.poly(Z([(241, 121), (248, 119), (248, 134), (243, 137), (242, 129)])), 'white', S(5)); part(L, L.ell(239, 129 + y, 2, 3), 'skin', 4)
-        part(L, L.poly(Z([(224, 135), (227, 133), (232, 133), (233, 136), (227, 138)])), 'white', 5); L.put(L.rect(228, 126 + y, 2, 2), 'void', S(2)); L.put(L.rect(226, 123 + y, 5, 1), 'white', S(5)); h = part(L, L.poly(Z([(218, 122), (226, 119), (229, 113), (240, 109), (250, 114), (250, 121), (230, 122)])), 'wood', 4); step(L, h & (L.yy < 114), 1)
-    else:   # long pale coat with a belt, scarf tied under her chin
-        leg(0); s_ = (-2, -1, 1, 2, 2, 1, -1, -2)[k]; k_ = part(L, shape(L, Z([(234, 152), (231, 163), (234, 176), (226 + s_, 212), (240, 214), (255 + s_, 211), (247, 176), (247, 160), (244, 151)])), 'paper', 5); step(L, k_ & (x > 243), -1); step(L, k_ & (x > 249), -1); L.put(k_ & (np.abs(L.yy - 177 - y) < 1.6), 'wood', S(3)); step(L, k_ & L.line([(238, 182), (234, 212)], 1), -2); tb(L, Z([(240, 152, 4), (238, 145, 3.6)]), 'skin', 4, 1)
-        f = part(L, shape(L, Z([(231, 128), (229, 134), (226, 138), (229, 140), (230, 146), (236, 149), (243, 143), (244, 130), (237, 125)])), 'skin', 5); step(L, f & (x > 239), -1); L.put(L.rect(230, 134 + y, 2, 2), 'void', S(2)); L.put(L.rect(228, 143 + y, 3, 1), 'red', S(4)); L.put(L.poly(Z([(228, 131), (232, 124), (240, 124), (236, 131)])), 'glow', S(3))
-        h = part(L, shape(L, Z([(233, 123), (239, 119), (249, 123), (252, 134), (247, 147), (236, 152), (234, 149), (241, 143), (241, 132)])), 'bank', 5); step(L, h & (x > 246), -1); step(L, h & (L.yy < 123), 1); part(L, L.poly(Z([(248, 144), (257, 149), (250, 152)])), 'bank', 4)
-    w, t_, m = ((36, 160, 'wood'), (28, 168, 'red'))[n]; x0 = 228 - w; q = part(L, L.rect(x0, t_ + y, w, 24 - 4 * n), m, 4); L.put(L.rect(x0, t_ + y, w, 2), m, S(6)); L.put(L.rect(x0 + w - 4, t_ + y, 4, 24 - 4 * n), m, S(3))
-    if n == 0: [L.put(L.rect(x0 + 6 + 8 * i, t_ - 6 + y, 2, 6), ('red', 'coat', 'bank')[i], S(5)) or L.put(L.rect(x0 + 6 + 8 * i, t_ - 9 + y, 2, 3), 'brass', S(6)) for i in range(3)]
-    else: [part(L, L.ell(x0 + a, t_ - b + y, 5, 4), 'leaf', 5 + i % 2) for i, (a, b) in enumerate(((8, 5), (16, 8), (21, 4)))]
-    s0, s1, y1 = ((243, 152), (242, 172), 181) if n == 0 else ((243, 158), (242, 174), 185); r = 6 - 1.4 * n; tb(L, Z([(*s0, r + 1), (*s1, r), (232, y1 - 2, r - 1.4)]), 'white' if n == 0 else 'paper', 5, 1.5); tb(L, Z([(232, y1 - 2, 3.6), (222, y1 + 1, 3.6)]), 'skin', 5, 1); return ink(L)
-YEARS = [dict(warm=.75, sky=.62, k=.8, lean=1., turn=2, cab=0, e=0, col=(1.02, 1., .98)), dict(warm=.4, sky=.74, k=.4, lean=.5, turn=1, cab=0, e=.25, col=(.94, 1., 1.05), sheet=1), dict(warm=.22, sky=.8, k=.18, lean=0, turn=0, cab=1, e=.5, col=(.9, .98, 1.06), men=1, sheet=1), dict(warm=0, sky=.5, k=.09, lean=0, turn=0, cab=2, e=.75, col=(.74, .93, 1.12))]
-def year(i, t, T, c):
-    if i == 4: import exch_now; return exch_now.room(t, 1., cables=3)   # and here we are: the room as Wren finds it
-    Y = YEARS[i]; g = busy(t + 7 * i, Y['k']) * (busy(3. + i, .9) > 0)
+def _page():
+    L = Layer(); g = streaks(L.m.shape, 31, 14, 60, keep=.5); L.put(L.m == 0, 'mahog', S(3) + .05 * g); k = L.poly([(24, 8), (468, 8), (474, 300), (18, 300)]); L.put(sh(k, 5, 5), 'mahog', S(1)); part(L, k, 'red', 2)
+    k = L.poly([(32, 13), (460, 13), (464, 300), (28, 300)]); part(L, k, 'paper', 6); L.put(k, 'paper', S(6) + .03 * blobs(L.m.shape, 82, 46, 3) - .10 * np.exp(-(L.xx - 30) / 14))
+    for i in range(-1, 10): L.put(k & (L.yy == RY + 5 + 25 * i), 'paper', S(4))
+    for x in (54, 112): L.put(k & (L.xx == x), 'red', S(4))
+    return L
+@lru_cache(None)
+def _ink():   # ink of every row, and how far along it is when the pen has come that far
+    import exch_now; return [exch_now._hand([(RX, RY + 25 * i, '3:13.'), (RX + 62, RY + 25 * i, 'River Road box. Caller waiting.')], 40 + i, 9.4) for i in range(ROWS)]
+@lru_cache(4)
+def _pen(k):   # her hand with the pencil, tip at (60, 60); k = small strokes
+    L = Layer(); P = way(60, 60, .95, 1, 40 + 3 * (k % 2)); tb(L, [(*P(4), 1.4), (*P(16), 3.2), (*P(50, 3), 3.4), (*P(85, 6), 3.4), (*P(120, 9), 3.4), (*P(160, 12), 3.4)], 'glow', 4, 1.4); L.put(L.ell(*P(3), 1.6, 1.6), 'void', S(2)); fist(L, lambda u, v=0: P(u - 6, v - 2), .95, 1, 1); return L
+def log_page(t, T1_):   # every night the same line; she never writes anything else. Each row takes less time than the one before
+    e = np.cumsum([1, .8, .62, .48, .38, .30]); e = e / e[-1] * T1_; i = int(np.searchsorted(e, min(t, T1_ - 1e-3), 'right')); s0 = e[i - 1] if i else 0; f = min(1, (t - s0) / (e[i] - s0) / .82); w_ = 292; x = RX + w_ * f
+    day = .82 + .16 * np.cos(np.pi * 2 * (t - s0) / (e[i] - s0) + np.pi) * (i > 0); P = _page().copy(); q = P.m == MATS['paper']
+    for j in range(i + 1): k = _ink()[j]; k = k * (P.xx < x) if j == i else k; P.put(q & (k > .42), 'jean', S(3)); P.put(q & (k > .75), 'jean', S(2))
+    li = day * (.80 + .25 * lamp(120, 60, 330)); L, a, b = moved(_pen(int(t * 11) % 2), x - 58, RY + 25 * i - 63 - 3 * (int(t * 13) % 2) - round(8 * (f >= 1))); return tint(X.compose([(P, 0, 0, li), (L, a, b, li)]), (.80, .92, 1.08), 1)
+def last_night(t, T, c):
+    g = busy(t, .5) * (busy(3., .9) > 0); cut_ = c.word(65, 13)
     g[RIVER] = 0   # that one stays out until Wren
-    if i == 3: g *= t < c.word(65, 12)   # they cut the wires
-    img = room(t, g, 0, at_desk(Y['e'], Y['lean'], Y['turn'], Y['cab']), Y['warm'], sky=Y['sky'], clock=((8, 5), (10, 22), (2, 48), (3, 13))[i], extra=[(calendar(i), 0, 0, .8)]); fr = []; li = .6 + .3 * Y['warm'] + .22 * np.clip((XX - 60) / 420, 0, 1)
-    if Y.get('sheet'): fr.append((sheet(), -14, 0, li))
-    if Y.get('men'):
-        t0 = c.word(65, 4) - .3
-        for n, off in ((0, 20), (1, 112)): s_ = int(46 * (t - t0) // 6); fr.append((*moved(porter(s_ % 8, n), 90 + off - 6 * s_, 0), .62))
-    if fr: img = over(img, fr)
-    return dust(tint(img, Y['col'], 1), t, 10 + 5 * i, 5 + i, (190, 200, 205))
+    for j in range(36): g[:, j] *= t < cut_ + .012 * j   # they cut the wires: the lamps go out from the door to the window
+    img = room(t, g, 0, at_desk(.5, .6, 1, 1, True), .34 * (t < cut_ + .45), sky=.8, clock=(3, 13), extra=[(calendar(2), 0, 0, .8)]); li = .65 + .22 * np.clip((XX - 60) / 420, 0, 1)
+    return dust(tint(over(img, [(sheet(), -14, 0, li)]), (.86, .97, 1.08), 1), t, 16, 5, (190, 200, 205))
 def over(img, parts):   # more layers in front of a finished picture
     m = np.zeros((H, W), bool)
     for L, dx, dy, *_ in parts: m |= L.m[PAD - dy:PAD - dy + H, PAD - dx:PAD - dx + W] > 0
     return np.where(m[..., None], X.compose(parts), img)
-def c8_years(t, T, c):   # the camera does not move, and neither does she
-    cuts = [c.word(65, 0) + .3, c.word(65, 4), c.word(65, 9), c.word(65, 13)]; n = .55; i = sum(t > a for a in cuts)
-    if i and t < cuts[i - 1] + n: return dissolve(year(i - 1, t, T, c), year(i, t, T, c), (t - cuts[i - 1]) / n)
-    return year(i, t, T, c)
+def c8_years(t, T, c):   # three pictures: she writes the same line night after night; everybody goes home past her and nobody looks; the wires are cut, and she is still there
+    import edith; a, b = c.word(65, 5) - .12, c.word(65, 10) - .1; n = .2; F = (lambda: log_page(t, a), lambda: edith.home_time(t - a, b - a), lambda: last_night(t, T, c)); i = int(t > a) + int(t > b); s0 = (0, a, b)[i]
+    return dissolve(F[i - 1](), F[i](), (t - s0) / n) if i and t < s0 + n else F[i]()
 if __name__ == '__main__':   # self-check: the room, both sizes of hand, and what the lamps description may be
     assert (grid({RIVER}) == grid(lambda r, c: (r, c) == RIVER)).all() and room(1., busy(1.)).shape == (H, W, 3) and hands(3).m.any(); print('ok')

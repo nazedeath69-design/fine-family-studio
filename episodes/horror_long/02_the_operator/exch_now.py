@@ -163,12 +163,25 @@ def _floor_cables():
     for i, P in enumerate(([(224, 214), (200, 236), (150, 232), (110, 246), (70, 238), (28, 215)], [(256, 214), (290, 238), (340, 230), (372, 250), (430, 262)], [(232, 220), (210, 250), (170, 262), (120, 300)], [(250, 222), (262, 250), (300, 262), (330, 300)], [(262, 206), (312, 222), (352, 214), (396, 222), (424, 214)], [(218, 206), (170, 220), (128, 214), (84, 222), (56, 214)])): cable(L, P, (2.4, 3, 3.4, 2.6, 2, 2)[i], i + 30)
     return L
 _beam = {}
-def beam(dx=0):   # the moon through the gaps in the boards, falling to the left: 0..1
+def _stripes(dx):   # the moon through the four gaps in the boards, falling to the left, one picture 0..1 for each
     if dx not in _beam:
-        X_ = XX - dx; v = YY - (446 - X_) * .5; b = np.zeros((H, W), np.float32)
-        for a, c, p in ((63, 71, 1.), (80, 89, .8), (100, 109, 1.), (121, 128, .7)): s_ = 1 + (446 - X_) / 260; b = np.maximum(b, p * np.clip((v - a) / (2.5 * s_), 0, 1) * np.clip((c + 3 * s_ - v) / (2.5 * s_), 0, 1))
-        _beam[dx] = (b * (X_ < 446) * np.clip(1.08 - (446 - X_) / 470, 0, 1)).astype(np.float32)
+        X_ = XX - dx; v = YY - (446 - X_) * .5; s_ = 1 + (446 - X_) / 260; f = (X_ < 446) * np.clip(1.08 - (446 - X_) / 470, 0, 1)
+        _beam[dx] = [(p * np.clip((v - a) / (2.5 * s_), 0, 1) * np.clip((c + 3 * s_ - v) / (2.5 * s_), 0, 1) * f).astype(np.float32) for a, c, p in ((63, 71, 1.), (80, 89, .8), (100, 109, 1.), (121, 128, .7))]
     return _beam[dx]
+def beam(dx=0, stripes=(1, 1, 1, 1)): return np.maximum.reduce([b * k for b, k in zip(_stripes(dx), stripes)])   # stripes = how bright each one is, the highest first
+def window(i):   # the four corners of window i (0 the far one, 1 the near one) on the right wall, on screen: top left, top right, bottom right, bottom left
+    X, Y = ROOM['vp']; a, b = ROOM['windows'][i]; yy = lambda x, y: Y + (y - Y) * (x - X) / (ROOM['wall'][2] - X); return [(a, yy(a, 49)), (b, yy(b, 49)), (b, yy(b, 139)), (a, yy(a, 139))]
+def _panes(): L = Layer(); k = L.poly(window(0)) | L.poly(window(1)); return (k & (lay(_room).m == MATS['sky']))   # the night one can see between the boards
+# the board alive again (from c5_three on). lamps = one number 0..1, or eight, one for every row from the top
+def rows(lamps): return np.clip(np.full(8, lamps, float) if np.isscalar(lamps) else np.array(lamps, float), 0, 1)
+def _beads(row):
+    L = Layer()
+    for p in range(3):
+        for c in range(12): x, y = jack(p, c, row); dab(L, x - 1, y - 1, 4, 4, 'glow', S(2)); dab(L, x, y - 1, 2, 4, 'glow', S(3)); dab(L, x - 1, y, 4, 2, 'glow', S(3)); dab(L, x, y, 2, 2, 'glow', S(5))
+    return L
+def _shine_room(): return (np.clip(1.15 - np.hypot(np.maximum(np.abs(XX - 240) - 150, 0) / 120, np.maximum(np.maximum(60 - YY, YY - 150), 0) / 110), 0, 1) ** 1.2).astype(np.float32)   # how far the light of the board reaches
+def warm(img, f):   # honey light f (0..1, number or picture) over a finished picture
+    f = np.floor(np.clip(f, 0, 1) * 9 + BAYER * .95) / 9; g = img.astype(np.float32); return np.clip(g * (1 + f[..., None] * np.array((.95, .42, -.12), np.float32)) + f[..., None] * np.array((16, 8, 0), np.float32), 0, 255).astype(np.uint8)
 def night(img, k=1.):   # moonlight colour over the finished picture
     f = img.astype(np.float32); return np.clip(f * (1 - k + k * np.array((.74, 1., 1.22), np.float32)) + k * np.array((1, 4, 9), np.float32), 0, 255).astype(np.uint8)
 def shine(img, m, a=.5, col=(150, 196, 214), n=5): m = np.floor(np.clip(m, 0, 1) * n + BAYER * .95) / n * a; f = img.astype(np.float32); return (f + (np.array(col, np.float32) - f * .55) * np.clip(m, 0, 1)[..., None]).clip(0, 255).astype(np.uint8)
@@ -185,14 +198,17 @@ def steam(img, x, y, t, h=30, w=5, a=.6, col=(206, 224, 226), k=1.):   # two twi
 def amber(img, x, y, on=1., big=1.):   # the living lamp, small in the wide room
     if on <= 0: return img
     img = bloom(img, x + 1, y + 1, 34 * big, (232, 132, 40), .34 * on, 5); img = bloom(img, x + 1, y + 1, 9 * big, (255, 190, 90), .6 * on, 3); q = .35 + .65 * on; img[y:y + 2, x:x + 2] = np.array((255, 206, 110)) * q; img[y, x + 1] = np.array((255, 240, 190)) * q; return img
-def room(t, light=1., parts=(), chair_=0, cables=2, on=1., dx=0, tea=1.):
+def room(t, light=1., parts=(), chair_=0, cables=2, on=1., dx=0, tea=1., lamps=0, stripes=(1, 1, 1, 1), passer=None):
     """-> finished picture (H, W, 3): the dusty room now. light = how much moon 0..1, parts = compose parts standing in the room behind the chair (light them about .8),
-    chair_ = turn of the chair 0..3 or None for no chair, on = the amber lamp, dx = slow drift in whole pixels (-12..12)."""
-    far, near = round(dx), round(dx * 1.35); b = beam(far) * light; li = .58 + .16 * light + .5 * b; P = [(lay(_room), far, 0, li), (lay(_floor_cables), far, 0, li + .25)]
+    chair_ = turn of the chair 0..3 or None for no chair, on = the amber lamp, dx = slow drift in whole pixels (-12..12),
+    lamps = the board's lamps (0..1, or eight numbers, one for each row), stripes = brightness of the four moonbeams, passer = x of something tall outside the windows (430..477; None = nobody)."""
+    far, near = round(dx), round(dx * 1.35); b = beam(far, stripes) * light; R = rows(lamps); w = R.mean() * lay(_shine_room) if R.any() else 0; li = .58 + .16 * light + .5 * b + .34 * w; P = [(lay(_room), far, 0, li)] + [(lay(_beads, i), far, 0, k) for i, k in enumerate(R) if k > .05] + [(lay(_floor_cables), far, 0, li + .25)]
     if chair_ is not None: P.append((lay(_roots), far, 0, li + .2))
     P += list(parts)
     if chair_ is not None: P.append((chair(chair_, cables), near, 0, .80 + .2 * light + .55 * b))
-    img = shine(night(compose(P)), b, .30); x, y = ROOM['amber']; img = amber(img, x + far, y, on * (.92 + .08 * np.sin(t * 1.7)))
+    img = compose(P); img = shine(night(img) if not R.any() else warm(night(img, 1 - .6 * R.mean()), w), b, .30 - .12 * R.mean()); x, y = ROOM['amber']
+    if passer is not None: k = lay(_panes)[PAD:PAD + H, PAD - far:PAD - far + W] & (np.abs(XX - far - passer) < 9 + (passer - 430) * .12); img[k] = img[k] // 7
+    img = amber(img, x + far, y, on * (.92 + .08 * np.sin(t * 1.7)))
     if tea: x, y = ROOM['cup']; img = steam(img, x + far, y - 9, t, 34, 5, .62 * tea)
     return motes(img, t, b)
 
@@ -213,15 +229,68 @@ def _wall_near():   # behind the big chair: lamps every 18 px, rows 26 px apart,
     for i, P in enumerate((((-24, 40), (30, 62), (80, 92), (120, 150), (160, 230)), ((-24, 120), (40, 170), (100, 176), (170, 150)), ((504, 66), (440, 120), (380, 132), (330, 110), (300, 150)), ((504, 180), (430, 196), (360, 170), (310, 190)))): cable(L, P, (4, 3, 4, 3)[i], 80 + i)
     return L
 NEAR_LAMP = (402, 60)
-def near_board(t, dx=0, on=1., light=.6, parts=()):
-    """-> finished picture (H, W, 3): the dead board close behind the big chair_back() (which stands at its own 240, 236). Give the chair and whoever sits in it as parts, compose() style, light about .9."""
+def _beads_near():
+    L = Layer()
+    for j in range(8):
+        for i in range(29):
+            x, y = -12 + 18 * i, 8 + 26 * j
+            if x not in (96, 384): L.put(L.ell(x, y, 3.4, 3.4), 'glow', S(2)); L.put(L.ell(x, y, 2.4, 2.4), 'glow', S(4)); L.put(L.ell(x, y, 1.5, 1.5), 'glow', S(6)); L.put(L.rect(x, y - 1, 1, 1), 'glow', S(7))
+    return L
+def near_board(t, dx=0, on=1., light=.6, parts=(), lamps=0):
+    """-> finished picture (H, W, 3): the dead board close behind the big chair_back() (which stands at its own 240, 236). Give the chair and whoever sits in it as parts, compose() style, light about .9. lamps 0..1 = the whole board glows (from c5_three on); then the one living lamp is only the strongest."""
     dx = round(dx); x, y = NEAR_LAMP; fl = min(1., on * (.92 + .08 * np.sin(t * 1.7)));   # over 1 the bead would run over 255 and turn green
-    wm = lamp(x + dx, y, 130, fl); b = _slant() * light; img = night(compose([(lay(_wall_near), dx, 0, .42 + .30 * b + .9 * wm)] + [(L, a, c, q * (.72 + .35 * b + .7 * wm)) for L, a, c, q in parts])); img = shine(img, b, .16); x += dx
+    wm = lamp(x + dx, y, 130, fl); b = _slant() * light; img = night(compose([(lay(_wall_near), dx, 0, .42 + .30 * b + .9 * wm + .16 * lamps)] + [(lay(_beads_near), dx, 0, lamps * (.9 + .04 * np.sin(t * 1.1)))] * (lamps > .05) + [(L, a, c, q * (.72 + .35 * b + .7 * wm + .10 * lamps)) for L, a, c, q in parts]), 1 - .6 * lamps); img = shine(warm(img, .55 * lamps) if lamps else img, b, .16); x += dx
     if on > 0 and not any(L.m[y + PAD - c, x + PAD - a] for L, a, c, _ in parts): img = bloom(img, x, y, 90, (226, 122, 36), .30 * fl, 6); img = bloom(img, x, y, 20, (255, 184, 84), .6 * fl, 4); k = np.hypot(XX - x, YY - y) < 2.6; img[k] = np.array((255, 208, 112)) * (.3 + .7 * fl); img[y - 1, x + 1] = (255, 244, 206)
     return motes(img, t, .25 + .6 * b, 60, 7)
 def _slant():   # one broad soft shaft of moonlight from the upper right
     if 's' not in _beam: v = YY + XX * .5; _beam['s'] = np.maximum(np.clip(1 - np.abs(v - 268) / 26, 0, 1), .7 * np.clip(1 - np.abs(v - 340) / 18, 0, 1)).astype(np.float32)
     return _beam['s']
+
+# ---------------------------------------------------------------- at the floor, from under the desk: we look out into the room. The door is off to the left, the big chair stands on the right
+LOW = dict(desk=40, wall=122, vp=(240, 96), chair=(356, 184), walk=204)   # lower edge of the desk over us, foot of the far wall, vanishing point, middle of the chair's foot, the line big feet walk on (soles)
+def _low_floor():
+    L = Layer(); g = streaks(L.m.shape, 131, 7, 34); gv = streaks(L.m.shape, 132, 5, 26, 0); n = blobs(L.m.shape, 133, 40, 3); f = blobs(L.m.shape, 134, 9, 2); X, Y = LOW['vp']; w = LOW['wall']
+    L.put(L.m == 0, 'metal', np.clip(.25 + .05 * n + .03 * gv, 0, 1)); k = (L.yy >= 60) & (L.yy < w); L.put(k, 'wood2', np.clip(.27 + .05 * gv, 0, 1)); L.add(k & (L.xx % 17 < 1), -.12); L.add(k & (L.xx % 17 == 1), .05)   # far wall, panelled below
+    L.put(L.rect(-PAD, w - 9, 600, 9), 'wood2', S(3)); L.put(L.rect(-PAD, w - 9, 600, 1), 'white', S(3)); L.put(L.rect(-PAD, w - 1, 600, 1), 'void', S(0))
+    k = L.yy >= w; d = np.maximum(1, L.yy - Y); u = (L.xx - X) / d * 1.9; pl = np.floor(u).astype(int); L.put(k, 'wood2', np.clip(.36 + .05 * ((pl * 7919) % 5 - 2) + .03 * gv * (L.yy > 150) + .06 * n + .0008 * (L.yy - w), 0, 1)); q = u - pl; L.put(k & (q < 2.6 / d), 'void', S(2)); L.add(k & (q >= 2.6 / d) & (q < 5 / d), .13)
+    for i, y in ((-3, 140), (-2, 176), (-1, 151), (0, 232), (0, 138), (1, 166), (2, 146), (3, 208), (4, 158)):   # where the boards are joined, with their nails
+        a, b = X + i * (y - Y) / 1.9, X + (i + 1) * (y - Y) / 1.9; L.put(L.line([(a, y), (b, y)], 1), 'void', S(2)); z = 1 + (y > 190)
+        for x in (a + (b - a) * .2, a + (b - a) * .8): L.put(L.rect(round(x), y - 4 - z, z, z), 'void', S(0)); L.put(L.rect(round(x), y + 3, z, z), 'void', S(0))
+    j = k & (g + .8 * n > .75) & (f > -.2); L.add(j, .07); r = np.random.default_rng(8)   # dust lies along the boards, with crumbs in it
+    for a, b in r.random((240, 2)): y = w + 3 + 140 * b ** 1.5; z = 1 + (b > .55); L.put(L.rect(round(a * 560 - 40), round(y), z + (a * 50 % 1 > .6), 1), 'white', S(2 if a * 37 % 1 < .5 else 3))
+    return L
+def _low_desk():   # what frames the picture: the underside of the desk with its joists, a leg on either side, cobwebs, a cable that hangs down
+    L = Layer(); g = streaks(L.m.shape, 135, 7, 40); gv = streaks(L.m.shape, 136, 7, 40, 0); y0 = LOW['desk']; k = L.yy < y0; L.put(k, 'near', np.clip(.24 + .07 * g + .0022 * L.yy, .05, 1))
+    for y in (10, 25): L.add(L.rect(-PAD, y, 600, 1), -.2); L.add(L.rect(-PAD, y + 1, 600, 1), .08)
+    for x in (112, 236, 372): q = L.poly([(x - 9, -PAD), (x + 9, -PAD), (x + 7, y0 - 9), (x - 7, y0 - 9)]); L.put(q, 'near', np.clip(.32 + .06 * gv, 0, 1)); L.rim(q, 1, 0, .14, -.18)
+    q = L.rect(-PAD, y0 - 8, 600, 9); L.put(q, 'wood2', np.clip(.26 + .05 * g, 0, 1)); L.rim(q, 0, 1, .16, -.12); L.put(L.rect(-PAD, y0 + 1, 600, 1), 'void', S(0))
+    for sd, x in ((-1, 10), (1, 470)):   # legs, turned
+        q = L.poly([(x - 13, y0), (x + 13, y0), (x + 13, y0 + 34), (x + 8, y0 + 44), (x + 11, y0 + 58), (x + 8, 222), (x + 12, 232), (x + 12, 250), (x - 12, 250), (x - 12, 232), (x - 8, 222), (x - 11, y0 + 58), (x - 8, y0 + 44), (x - 13, y0 + 34)]); L.put(sh(q, 0, 4) | sh(q, 3 * sd, 2), 'void', S(1)); L.put(q, 'wood2', np.clip(.25 + .06 * gv, 0, 1)); L.rim(q, -sd, 0, .24, -.12)
+        for y in (y0 + 46, 226): L.add(q & (L.yy == y), -.2); L.add(q & (L.yy == y + 1), .14)
+        c = (x - sd * 13, y0 + 1); pt = [(c[0] - sd * 44 * np.cos(a), c[1] + 36 * np.sin(a)) for a in (.05, .5, 1., 1.5)]
+        for p in pt: L.put(L.line([c, p]), 'white', S(2))
+        for r_ in (.35, .62, .9): L.put(L.line(crv([(c[0] + (p[0] - c[0]) * r_, c[1] + (p[1] - c[1]) * r_) for p in pt], False)), 'white', S(2))
+    cable(L, [(150, 20), (156, y0 + 4), (178, y0 + 17), (206, y0 + 12), (218, 20)], 3, 150); return L
+def _low_chair():   # foot of the wing chair: seat, column, four claws, cables down to the floor
+    L = Layer(); x, y = LOW['chair']; g = streaks(L.m.shape, 137, 4, 20); q = L.poly([(x - 70, -PAD), (x + 70, -PAD), (x + 70, 66), (x + 62, 74), (x - 62, 74), (x - 70, 66)]); L.put(q, 'plum', np.clip(.24 + .04 * g + .08 * ((x - L.xx) / 70), .08, .6)); L.rim(q, -1, 0, .12, -.1); L.put(L.rect(x - 70, 62, 140, 1), 'plum', S(1)); [L.put(L.rect(x - 66 + 7 * i, 67, 2, 2), 'metal', S(4)) for i in range(20)]
+    for dx, dy, w in ((-20, -14, 7), (26, -13, 7), (-60, 5, 10), (58, 8, 10)): k = L.line(crv([(x, y - 34), (x + dx * .4, y - 26), (x + dx * .8, y + dy - 12), (x + dx, y + dy)], False), w); L.put(grow(k), 'void', S(0)); L.put(k, 'wood2', S(3)); L.rim(k, -1, -1, .2, -.14)
+    k = L.poly([(x - 8, 74), (x + 8, 74), (x + 7, 100), (x + 12, 108), (x + 8, 116), (x + 10, y - 28), (x + 5, y - 18), (x - 5, y - 18), (x - 10, y - 28), (x - 8, 116), (x - 12, 108), (x - 7, 100)]); L.put(grow(k), 'void', S(0)); L.put(k, 'wood2', S(3)); L.rim(k, -1, 0, .22, -.14)
+    for i, P in enumerate(([(x - 48, 74), (x - 52, 120), (x - 40, 166), (x - 70, 178), (x - 130, 168), (x - 210, 174)], [(x + 34, 74), (x + 30, 130), (x + 48, 168), (x + 100, 172), (x + 180, 160)], [(x - 16, 74), (x - 26, 130), (x - 14, 172), (x + 20, 186), (x + 60, 214), (x + 150, 222)])): cable(L, P, (3, 3, 4)[i], 152 + i)
+    return L
+def _low_light(): return np.maximum.reduce([np.clip(1 - np.abs(XX - x - (YY - 122) * .9) / (w + np.maximum(0, YY - 122) * .12), 0, 1) ** .6 * (YY > 122) * a for x, w, a in ((62, 13, .9), (104, 11, .7), (150, 12, 1.))]).astype(np.float32)   # the moon lies on the floor in stripes
+def low(t, dx=0, lamps=0, light=1., parts=(), front=(), chair_=1., wet=None, desk=1.):
+    """-> finished picture: from under the desk, at floor level. parts = compose parts out in the room, behind the desk's legs (soles on LOW['walk'], light about .8); front = parts in here with us, before everything. lamps 0..1 = the board over us glows onto the floor. wet = mask (H, W) of prints, see foot(). desk = 0: without the desk round the picture."""
+    far, near = round(dx), round(dx * 1.6); b = lay(_low_light) * light; g = np.clip((YY - 116) / 60, 0, 1) * np.clip(1.25 - np.abs(XX - 240) / 330, 0, 1) * lamps; li = .52 + .34 * b + .36 * g; img = compose([(lay(_low_floor), far, 0, li)]); img = shine(img, b, .20)
+    if wet is not None: img = wet_(img, wet, t)
+    P = [(lay(_low_chair), far, 0, (.66 + .2 * b + .5 * g) * chair_)] * bool(chair_) + list(parts); img = over_(img, P) if P else img; img = warm(night(img, 1 - .7 * lamps), g); F = [(lay(_low_desk), near, 0, .60 + .25 * np.clip((YY - 40) / 90, 0, 1))] * bool(desk) + list(front); return motes(over_(img, F) if F else img, t, .25 + .6 * b, 46, 31)
+SOLE = dict(shoe=(((-30, 0), (-29, 6), (-22, 8), (-12, 6), (-11, -5), (-21, -7), (-28, -6)), ((-3, 5), (6, 8), (18, 10), (28, 8), (35, 2), (33, -4), (24, -8), (10, -8), (-3, -5))),   # sole and heel of the neat shoe; a long bare foot: heel, outer edge, ball, five toes. (forward, inward)
+            bare=(((-34, 0), (-32, 6), (-24, 7), (-14, 3), (0, -1), (8, 8), (18, 10), (24, 5), (24, -5), (16, -9), (0, -9), (-16, -8), (-28, -7)), *(tuple((u + r * np.cos(a), v + .8 * r * np.sin(a)) for a in np.linspace(0, 6.28, 9)[:-1]) for u, v, r in ((32, 7, 4.6), (33, 1.5, 3.4), (31.5, -2.6, 3), (29, -6.2, 2.7), (26, -9.2, 2.4)))))
+def foot(x, y, kind='shoe', s=1., ang=0., sq=.6):   # one print on the boards -> mask (H, W). kind 'shoe' = always her LEFT foot, 'bare' = always the right; 70 px long at s 1; ang = where it goes (0 right, 90 away from us); sq = how flat we see the floor. Use |= to add them up
+    a = np.radians(ang); sd = -1 if kind == 'shoe' else 1; im = Image.new('L', (W, H)); d = ImageDraw.Draw(im)
+    for q in SOLE[kind]: d.polygon([(x + s * (u * np.cos(a) - sd * v * np.sin(a)), y - s * sq * (u * np.sin(a) + sd * v * np.cos(a))) for u, v in q], fill=255)
+    return np.array(im) > 0
+def wet_(img, m, t=0, a=1.):   # water on wood: darker, with the light on its far edge and a few slow gleams. a = how wet
+    up_ = m & ~sh(m, 0, 1); lo = m & ~sh(m, 0, -1); g = np.sin(XX * .23 + YY * .4 + t * .8) + np.sin(XX * .11 - t * .5); f = img.astype(np.float32); f[m] *= 1 - .46 * a; f[m & (g > .9)] += np.array((10, 20, 26)) * a; f[up_] += np.array((26, 44, 52)) * a; f[lo & (g > 0)] += np.array((52, 76, 84)) * a; return f.clip(0, 255).astype(np.uint8)
 
 # ---------------------------------------------------------------- the framed card
 CARD = (140, 40, 200, 74)   # x, y of the printed card, width, height of its upper half at the tear
@@ -241,7 +310,7 @@ RULES = _card('top')
 def drift(t, T, a, b): return round(a + (b - a) * float(ease(t / T)))
 def over_(img, parts):   # compose() in front of a finished picture
     k = np.zeros((H, W), bool)
-    for L, dx, dy, _ in parts: k |= L.m[PAD - dy:PAD - dy + H, PAD - dx:PAD - dx + W] > 0
+    for L, dx, dy, _ in parts: k |= (L.m[PAD - dy:PAD - dy + H, PAD - dx:PAD - dx + W] if max(abs(dx), abs(dy)) <= PAD else sh(L.m, dx, dy)[PAD:PAD + H, PAD:PAD + W]) > 0
     return np.where(k[..., None], compose(parts), img)
 def line_(img, pts, col, lit, w=1):   # a cord drawn on the finished picture
     im = Image.fromarray(img); d = ImageDraw.Draw(im); p = [tuple(int(round(v)) for v in q) for q in crv(pts, False, 9)]; d.line([(x + 1, y) for x, y in p], fill=lit, width=1); d.line(p, fill=col, width=w); return np.array(im)
@@ -298,15 +367,27 @@ def _side_trees():
     L = Layer()
     for x, w, m, v in ((16, 26, 'fog3', .30), (66, 15, 'fog2', .36), (446, 24, 'fog3', .28), (418, 13, 'fog2', .34)): trunk(L, x, -PAD, 244, w, m, int(x), v, 1, 4); branch(L, x, 70 + x % 40, 40 if x < 200 else 140, 60, w // 5, m, int(x) + 1, v - .04, 3)
     return L
-def _him(pose): return lift(wren.phone_stand(pose), 82 - 118, 243 - 363)
-def c5_ivy(t, T, c):
-    import pwoods; F = pwoods.P.fog; dx = drift(t, T, 5, -5); far = round(dx * .5); wall = .90 * (.9 + .10 * np.sin(t * .5)) + .5 * lamp(330, 30, 260)
-    img = bloom(pwoods.woods_bg(t, 300 - far, .9), 300, 26, 190, (120, 166, 190), .30, 6); img = over_(img, [(lay(_side_trees), far, 0, .9), (lay(_brick), dx, 0, wall), (lay(_ivy), dx, 0, wall + .12)]); img = F(img, t, .75, 150)
-    img = over_(img, [(lay(_yard), dx, 0, .95), (lay(_cord_in), dx, 0, 1.5), (lay(_him, 'up' if t > .45 * T else 'ear'), dx, 0, .92)]); x, y = 75 + dx, 164   # he has come along the cord, and looks up
-    img = line_(img, [(x, y), (x - 5, y + 22), (x - 8, y + 60), (x - 9, y + 84), (x - 2, y + 93)], (8, 12, 22), (74, 104, 128)); img = line_(img, [(a + dx, b - 1) for a, b in WAY_IN[:-1]], (98, 134, 158), (6, 10, 18)); return over_(F(img, t + 30, .45, 170), [(lay(_yard_front), round(dx * 1.8), 0, .8)])
+def _open():   # the door stands open: dark inside, the leaf swung inwards on the right, a little wet light on the sill
+    L = Layer(); a, b, y = DOOR; L.put(L.rect(a, y, b - a, 94), 'void', S(0)); k = L.poly([(b, y), (b - 11, y + 7), (b - 11, 229), (b, 236)]); L.put(k, 'roof', S(2)); L.rim(k, -1, 0, .2, 0); L.put(L.poly([(a, 236), (b, 236), (b - 11, 229), (a + 4, 229)]), 'wood2', S(2)); return L
+def _lens_trunk(): L = Layer(); trunk(L, 240, -PAD, H + PAD, 58, 'near', 77, .20, 1, 6); return L
+def c5_ivy(t, T, c):   # HUNT. He runs in from the left, pulls the door open and is gone. Far behind him somebody walks
+    import pwoods, dialop as op; F = pwoods.P.fog; cam = round(20 - 40 * float(ease(t / (.75 * T)))); far = round(cam * .5); wall = .90 * (.9 + .10 * np.sin(t * .5)) + .5 * lamp(330, 30, 260); ta = .60 * T; op_ = t > ta + .10
+    img = bloom(pwoods.woods_bg(t, 300 - far * 2, .9), 300, 26, 190, (120, 166, 190), .30, 6); img = over_(img, [(lay(_side_trees), far, 0, .9)]); q = t * 8 / 1.5   # one step of hers in 0.75 s
+    img = F(over_(img, [(op.walk(q, 186, 1, 0, 1), round(-292 + 186 / 16 * q + far), 2, .8)]), t, .85, 120); img = over_(img, [(lay(_brick), cam, 0, wall), (lay(_ivy), cam, 0, wall + .12)] + [(lay(_open), cam, 0, .9)] * op_); img = F(img, t, .55, 150)
+    X = -34 + (DOOR[0] + 12 + 34) * min(1., t / ta) + 46 * max(0, t - ta - .12); k = int(t * 15) % 8; up_ = -round(6 * ramp(t, ta - .25, ta)); inn = ramp(t, ta + .10, ta + .34)   # his way along the ground
+    img = over_(img, [(lay(_yard), cam, 0, .95), (lay(_cord_in), cam, 0, 1.5)]); img = line_(img, [(a + cam, b - 1) for a, b in WAY_IN[:-1]], (98, 134, 158), (6, 10, 18))
+    if inn < 1:
+        L = lay(_him_at, round(X), k); me = over_(img, [(L, cam, up_, .95 * (1 - .8 * inn))]); door = (XX < DOOR[1] - 11 + cam) if inn > 0 else np.True_; img = np.where((door & ((XX < DOOR[0] + cam) | (YY < 236) | (inn == 0)))[..., None], me, img) if inn > 0 else me
+        x, y = X + 3 + cam, 243 - 363 + 286 + (1, 3, 0, -3)[k % 4] + up_   # the cord flies out behind him and lies down again
+        img = line_(img, [(x, y), (x - 9, y + 16), (x - 30, y + 22 + 5 * np.sin(t * 17)), (x - 52, y + 46 + 6 * np.sin(t * 17 - 1)), (x - 80, 256)], (8, 12, 22), (74, 104, 128))
+    img = over_(F(img, t + 30, .45, 170), [(lay(_yard_front), max(-24, min(24, round(cam * 1.8))), 0, .8)]); u = t / (.42 * T)
+    return over_(img, [(lay(_lens_trunk), round(150 - 560 * u), 0, .8)]) if u < 1 else img   # a trunk tears past the lens
+def _him_at(x, k): return lift(wren.phone_run(k), x - 118, 243 - 363)
 
-# ---- c5_room: the moon comes out and walks over the board to the chair
-def c5_room(t, T, c): return room(t, .30 + .70 * ramp(t, .6, T * .55) - .14 * ramp(t, T * .72, T), chair_=0, dx=drift(t, T, 6, -6))
+# ---- c5_room: the moon walks over the board to the chair; then something passes outside, and one stripe after the other goes out
+def c5_room(t, T, c):
+    a, b, z = .34 * T, .60 * T, .80 * T; x = 424 + 41 * ramp(t, a, b) + 34 * ramp(t, z, z + .13 * T); st = tuple(1 - .94 * ramp(t, a + (b - a) * (.18 + .22 * i), a + (b - a) * (.34 + .22 * i)) * (1 - ramp(t, z + .035 * T * i, z + .035 * T * i + .06 * T)) for i in range(4))   # it stops at the near window and listens
+    return room(t, .30 + .70 * ramp(t, .4, .30 * T), chair_=0, dx=drift(t, T, 6, -6), stripes=st, passer=x if t > a - .3 else None)
 
 # ---- c5_tea: a cup nobody could have put there
 CUP = (240, 128)   # middle of the rim
@@ -333,7 +414,9 @@ def c5_tea(t, T, c):
     dx = drift(t, T, -5, 5); b = _slant() * .9; li = .50 + .34 * b + .5 * lamp(330, 90, 190); img = night(compose([(lay(_tea_bg), dx, 0, li - .08), (lay(_cup), round(dx * 1.4), 0, li + .28)]), .85); x, y = CUP; x += round(dx * 1.4)
     for i in range(3):   # the tea is still moving
         r_ = (t * .22 + i / 3) % 1; e = ((XX - x) / (46 * r_ + 1)) ** 2 + ((YY - y - 4) / (6.6 * r_ + .5)) ** 2; k = (np.abs(e - 1) < .16 / (r_ + .25)) & (e < 1.3) & (BAYER < .75 * (1 - r_)); img[k] = np.minimum(255, img[k] * .7 + np.array((74, 62, 52)))
-    img = steam(shine(img, b, .10), x + 2, y + 3, t, 138, 30, .62, (214, 230, 230)); img = steam(img, x - 14, y + 3, t * .8 + 5, 96, 18, .40, (190, 214, 220)); return motes(img, t, .2 + .7 * b, 70, 12)
+    hot = min(c.off(33) + .55, T - 1.5); k = ramp(t, hot - 1.5, hot - .25) * .86 + .14 * ramp(t, hot - .25, hot); back = ramp(t, hot + .10, hot + .26) - .35 * ramp(t, hot + .5, hot + 1.5); sh_ = round(np.sin(t * 38) * max(0, 1 - abs(t - hot - .4) / .3))   # his finger comes, touches, and is back at once
+    img = steam(shine(img, b, .10), x + 2, y + 3, t, 138, 30, .62, (214, 230, 230)); img = steam(img, x - 14, y + 3, t * .8 + 5, 96, 18, .40, (190, 214, 220)); return motes(over_(img, [(lay(_point), round(200 * (1 - k) + 52 * back) + round(dx * 1.4), round(34 * (1 - k) - 26 * back) + sh_, li + .12)]) if k > 0 else img, t, .2 + .7 * b, 70, 12)
+def _point(): return wren.hand_point()
 
 # ---- c5_rule: the two halves
 def _frame():
@@ -348,12 +431,14 @@ def _frame():
         for p in pt: L.put(L.line([(a, b), p]), 'white', S(2))
         for f in (.4, .7, .95): L.put(L.line([(a + (p[0] - a) * f, b + (p[1] - b) * f) for p in pt]), 'white', S(2))
     return L
-def c5_rule(t, T, c):
-    a, b, z = c.word(34, 11), c.word(34, 13), c.word(34, 14) + .1; dx, dy = drift(t, T, -3, 3), drift(t, T, 4, -4) - 4; b_ = _slant(); m = ramp(t, a - .4, z)   # m: his thought grows brighter than the room
-    li = .60 + .20 * b_ + .45 * lamp(250, 90, 210) * (1 + .35 * m) + .03 * np.sin(t * .8); fr, up_ = (lay(_frame), dx, dy, li - .10 - .10 * m), (RULES, dx, dy, li); img = night(compose([fr, up_]), .8 - .35 * m); k = ramp(t, a - .5, a + .3)
-    if k > 0: img = dissolve(img, night(compose([fr, (lay(_card, 'low'), dx, dy + round(34 * (1 - ramp(t, b - .35, z))), li + .04), up_]), .8 - .35 * m), k)
-    f = max(0, 1 - abs(t - z - .1) / .5)
-    if f > 0: img[(np.abs(YY - CARD[1] - CARD[3] - dy - tear(np.clip((XX - CARD[0] - dx) / CARD[2], 0, 1))) < 1.6) & (XX >= CARD[0] + dx) & (XX < CARD[0] + CARD[2] + dx) & (BAYER < f)] = (255, 236, 180)   # the edges meet
+def _hold(which): return wren.hand_strip(which)
+def c5_rule(t, T, c):   # his hand brings the strip from the box: beside the card, a first try too far to the left, and on "somebody's" it goes home
+    a, b, z = c.word(34, 11), c.word(34, 13), c.word(34, 14) + .1; dx, dy = drift(t, T, -3, 3), drift(t, T, 4, -4) - 4; b_ = _slant(); m = ramp(t, a - .4, z); K = ((.7, 90, 190), (2.0, 34, 66), (2.6, 30, 60), (3.5, -20, 34), (a - 1.5, -17, 31), (a - .5, 6, 22), (a, 5, 20), (b, 1, 5), (b + .16, 0, 0))   # (time, x, y) of the strip
+    j = next((i for i, q in enumerate(K) if t < q[0]), len(K)); q = K[0][1:] if j == 0 else K[-1][1:] if j == len(K) else [K[j - 1][i] + (K[j][i] - K[j - 1][i]) * ramp(t, K[j - 1][0], K[j][0]) for i in (1, 2)]; X, Y = round(q[0]) + dx, round(q[1] + .8 * np.sin(t * 1.9) * (t < b)) + dy
+    li = .60 + .20 * b_ + .45 * lamp(250, 90, 210) * (1 + .35 * m) + .03 * np.sin(t * .8); P = [(lay(_frame), dx, dy, li - .10 - .10 * m), (RULES, dx, dy, li)]
+    if t > .7: P += [(lay(_hold, 'under'), X, Y, li + .08), (lay(_card, 'low'), X, Y, li + .04), (lay(_hold, 'over'), X, Y, li + .08)]
+    img = night(compose(P), .8 - .35 * m); f = max(0, 1 - abs(t - b - .3) / .55)
+    if f > 0: img[(np.abs(YY - CARD[1] - CARD[3] - dy - tear(np.clip((XX - CARD[0] - dx) / CARD[2], 0, 1))) < 1.6) & (XX >= CARD[0] + dx) & (XX < CARD[0] + CARD[2] - 34 + dx) & (BAYER < f)] = (255, 236, 180)   # the edges meet
     return motes(shine(img, b_, .12), t, .2 + .6 * b_, 60, 15)
 
 # ---- c5_log: thirteen minutes past three, on every row
@@ -361,25 +446,60 @@ LOGX, LOGY, LOGS, LASTROW = 52, 66, 21, 5
 def _hand(rows, seed, xh):   # her small tidy writing: [(x, y, text)] -> how much ink on every pixel
     import reading as R_; R_.CAP.update(R=[[(.15, 2), (.1, 0)], [(.05, 1.95), (.7, 2), (.9, 1.5), (.5, 1.05), (.2, 1.), (.6, .6), (1., 0), (1.2, .15)]], B=[[(.15, 2), (.1, 0)], [(.05, 1.95), (.7, 2), (.8, 1.5), (.3, 1.1), (.9, .9), (.9, .2), (.4, 0), (.08, .05)]], C=[[(1.05, 1.65), (.7, 2), (.2, 1.5), (.1, .6), (.5, 0), (1.1, .35)]]); R_.MARK[':'] = [[(.2, .1), (.28, .18)], [(.25, .9), (.33, .98)]]
     r = np.random.default_rng(seed); return R_.pencil(Layer().m.shape, [[(x + (a + .22 * b) * xh, y - b * xh) for a, b in q] for x, y, tx in rows for q in R_.words(tx, r, .12)[0]], 1.05)
-def _row(i): return _hand([(LOGX + a, LOGY + LOGS * i, q) for a, q in zip((0, 9, 14, 22, 32), '3:13.')] + [(LOGX + 54, LOGY + LOGS * i, 'River Road box. Caller waiting.')], 10 + i, 8.2)
-def _log():
+def _row(i, seed=0): return _hand([(LOGX + a, LOGY + LOGS * i, q) for a, q in zip((0, 9, 14, 22, 32), '3:13.')] + [(LOGX + 54, LOGY + LOGS * i, 'River Road box. Caller waiting.')], 10 + i + seed, 8.2)
+def _book(kind):   # 'old' and 'old2' = earlier pages, 'last' = the one she is still writing, 'torn' = what is left of the next one, on top of a clean page, 'back' = the back of a leaf
     L = Layer(); g = streaks(L.m.shape, 81, 6, 30); n = blobs(L.m.shape, 82, 46, 3); f = blobs(L.m.shape, 83, 12, 2); L.put(L.m == 0, 'white', np.clip(.26 + .04 * g + .05 * n, 0, 1)); k = L.poly([(16, 6), (470, 6), (476, 300), (10, 300)]); L.put(sh(k, -6, 4), 'void', S(1)); L.put(k, 'wood', np.clip(.40 + .05 * g, 0, 1)); L.rim(k, 1, -1, .2, -.2)   # desk, cloth cover
     for i in range(4, 0, -1): L.put(L.poly([(26 - i, 12), (456 + i * 2, 12), (460 + i * 2, 300), (22 - i, 300)]), 'paper', .56 if i % 2 else .38)
     k = L.poly([(26, 12), (456, 12), (460, 300), (22, 300)]); ed = np.minimum(np.minimum(L.xx - 24, 458 - L.xx), L.yy - 12); L.put(k, 'paper', np.clip(.80 + .035 * n - .16 * np.clip(1 - ed / (12 + 6 * f), 0, 1) - .10 * np.exp(-(L.xx - 24) / 14), 0, 1)); j = k & (blobs(L.m.shape, 84, 60, 2) < -.55); L.add(j, -.05); L.add(j & ~sh(j, 1, 1), -.06)
     for i in range(-1, 11): L.add(k & (L.yy == LOGY + 4 + LOGS * i), -.13)
     for x in (46, 98): L.put(k & (L.xx == x) & (L.yy > 44), 'red', S(5))
-    L.put(k & (L.yy == LOGY - LOGS + 3), 'red', S(5)); c = _hand([(150, 35, 'Night desk: Edith Crane')], 3, 7.4); L.put(k & (c > .42), 'jean', S(2)); L.put(k & (c > .72), 'jean', S(1))
-    for i in range(LASTROW): c = _row(i); L.add(k & (c > .2), -.14); L.put(k & (c > .42), 'plum', S(3 if i > 1 else 4)); L.put(k & (c > .78), 'plum', S(2 if i > 1 else 3))   # every row the same; the older ones are paler
-    tube = wren.tube; tube(L, [(352, 142, 6), (430, 78, 9), (446, 65, 7)], 'near', 2, 1.4); q = L.line([(386, 114), (392, 109)], 9); L.put(q, 'metal', S(5)); L.rim(q, 0, -1, .2, -.2); q = L.poly([(338, 154), (347, 141), (353, 147)]); L.put(sh(q, -2, 3) & (L.m == MATS['paper']), 'paper', S(3)); L.put(grow(q), 'void', S(1)); L.put(q, 'metal', S(6)); L.put(L.line([(338, 154), (347, 146)]), 'void', S(0)); L.put(L.line([(360, 132), (426, 78)]), 'fog3', S(6))   # her pen, put down a moment ago
+    L.put(k & (L.yy == LOGY - LOGS + 3), 'red', S(5))
+    if kind == 'back': return L
+    if kind != 'torn': c = _hand([(150, 35, 'Night desk: Edith Crane')], 3, 7.4); L.put(k & (c > .42), 'jean', S(2)); L.put(k & (c > .72), 'jean', S(1))
+    for i in range(dict(old=7, old2=7, last=LASTROW).get(kind, 0)): c = _row(i, dict(old=40, old2=70).get(kind, 0)); v = kind == 'last' and i > 1; L.add(k & (c > .2), -.14); L.put(k & (c > .42), 'plum', S(4 - v)); L.put(k & (c > .78), 'plum', S(3 - v))   # every row the same; the older ones are paler
+    if kind == 'torn':
+        e = 104 + 9 * np.sin(L.yy * .043 + 1) + 6 * np.sin(L.yy * .13) + 3.4 * np.sin(L.yy * .41 + 2) + 2 * np.sign(np.sin(L.yy * .9)) + 3 * f - 26 * np.clip((L.yy - 150) / 90, 0, 1) - 20 * np.clip((60 - L.yy) / 40, 0, 1); q = k & (L.xx < np.round(e)); L.put(k & (L.xx < np.round(e) + 7) & ~q & ((L.xx - e) / 7 < np.tile(BAYER[:4, :4], (L.m.shape[0] // 4 + 1, L.m.shape[1] // 4 + 1))[:L.m.shape[0], :L.m.shape[1]] * 1.6), 'paper', S(3))
+        L.put(q, 'paper', np.clip(.84 + .04 * n - .20 * np.exp(-(L.xx - 24) / 12), 0, 1)); w = q & (L.xx > np.round(e) - 3.5 - 1.5 * f); L.put(w, 'white', S(7)); L.add(w & (f < 0), -.09); [L.add(q & ~w & (L.yy == LOGY + 4 + LOGS * i), -.15) for i in range(-1, 11)]; L.put(q & (L.xx == 46), 'red', S(5))   # white fibres along the tear
+        c = _hand([(50, LOGY + LOGS * 2, 'Gone')], 5, 12.5); L.add(q & (c > .2), -.10); L.put(q & (c > .40), 'near', S(4)); L.put(q & (c > .70), 'near', S(2)); z = _hand([(97, LOGY + LOGS * 2, 't')], 6, 12.5); L.put(q & (z > .4), 'near', S(3))   # pencil, not her pen; the next word is torn through
     return L
 def _wet(): L = Layer(); c = _row(LASTROW); L.put(c > .22, 'jean', S(1)); L.put(c > .6, 'void', S(1)); return L   # the last row: thick, dark, standing on the paper
-def c5_log(t, T, c):
-    dx, dy = drift(t, T, 2, -2), drift(t, T, 5, -6); Wt = lay(_wet); y0 = LOGY + LOGS * LASTROW + dy; yb = y0 - 5; k0 = ramp(t, .2, T * .5); band = np.clip(1 - np.abs(YY - yb + (XX - 240) * .10) / 34, 0, 1)
-    img = night(compose([(lay(_log), dx, dy, .70 + .14 * lamp(240, 90, 300) + .22 * band * k0), (Wt, dx, dy, 1)]), .42); s_ = slice(PAD - dy, PAD - dy + H), slice(PAD - dx, PAD - dx + W); m = Wt.m[s_] > 0; g = lay(_gloss)[s_]
-    halo = grow(grow(m)) & ~m; img[halo] = (img[halo] * .72).astype(np.uint8); edge = m & ~sh(m, -1, 1); img[edge & (g > -.1)] = (104, 156, 210)   # damp paper round the strokes, light on their upper edge
-    sw = (t * 150 + 40) % 460 - 40; near = np.exp(-((XX + (YY - yb) * .8 - sw) / 34) ** 2); img[edge & (near + .25 * (g > 0) > .55)] = (236, 248, 250);    # a gleam walks along the wet ink
-    x, y = LOGX + 268 + dx, y0 + 2; d = y + round(15 * ramp(t, T * .25, T)); img[(np.abs(XX - x) < 1.2) & (YY > y - 4) & (YY < d)] = (14, 20, 44); e = np.hypot(XX - x, (YY - d) * .85) < 3.4   # one drop gathers at the end of the line and creeps down
-    img[e] = (10, 14, 34); img[e & (np.hypot(XX - x + 1, YY - d - 1) < 1.2)] = (62, 92, 140); img[np.hypot(XX - x - 1, YY - d + 1.4) < 1.1] = (240, 250, 250); return motes(shine(img, band * k0, .13, (190, 214, 220)), t, None, 40, 18)
+def _smear():   # the last row after his finger went over the end of it
+    a = _row(LASTROW) > .3; L = Layer(); m = np.zeros(a.shape, bool); r_ = np.random.default_rng(2).random(a.shape)
+    for j in range(1, 16): m |= sh(a, -j, j // 6) & (r_ > .18 + .045 * j)
+    L.put(m & (L.xx > SMEAR[0]) & (L.xx < SMEAR[1]), 'jean', S(2)); return L
+SMEAR = (236, 318)
+def _inky():   # the same finger with ink on its tip
+    L = lay(_point).copy(); k = L.ell(204, 125, 8, 6.5) & (L.m == MATS['skin']); L.put(k, 'jean', np.clip(L.s - .42, S(0), S(2))); L.put(k & L.ell(202, 122, 1.8, 1.2), 'jean', S(6)); return L
+def _turned(A, B, back, k):   # leaf A turns over to the left and shows B under it; k 0..1. back = picture of its other side. -> picture, x of the free edge
+    if k <= 0: return A, 458
+    e = 458 - 868 * k; s_ = (YY - 200) * .16 * np.sin(np.pi * min(1, k * 1.15)); f = (458 + e) / 2 + s_; E = e + 2 * s_; g = B.astype(np.float32); d = XX - f; g *= (1 - .45 * np.clip(1 - d / 26, 0, 1) * (d > 0) * (1 - k))[..., None]   # its shadow runs ahead of it
+    a = A.astype(np.float32) * (1 - .4 * np.clip(1 - (E - XX) / 16, 0, 1))[..., None]; g = np.where((XX < E)[..., None], a, g); u = np.clip((XX - E) / np.maximum(f - E, 1), 0, 1); q = (XX >= E) & (XX < f) & (YY > 11)
+    g[q] = (back * (.62 + .34 * u - .50 * np.clip((u - .86) / .14, 0, 1))[..., None])[q]; g[q & (XX < E + 1)] = (224, 206, 158); g[q & (XX >= f - 1.2)] = (30, 26, 30); return g.clip(0, 255).astype(np.uint8), float(E[134, 0])
+def c5_log(t, T, c):   # he leafs on: the same line, page after page, up to the wet one; he wipes it; then the leaf after that
+    dx, dy = drift(t, T, 2, -2), drift(t, T, 3, -3); on = c.on(104); gone = c.word(104, 3); D = (.25, 1.05, gone - .75); n_ = sum(t >= a for a in D); seq = ('old', 'old2', 'last', 'torn'); y0 = LOGY + LOGS * LASTROW + dy; w0, w1 = 2.25, 3.05   # he wipes from w0 to w1
+    foc = np.maximum(np.clip(1 - np.abs(YY - y0 + 5 + (XX - 240) * .10) / 34, 0, 1) * ramp(t, 1.6, 2.3) * (1 - ramp(t, D[2] - .2, D[2] + .3)), 1.1 * lamp(80, 104, 110) * ramp(t, D[2] + .4, D[2] + 1.6)); li = .68 + .14 * lamp(240, 90, 300) + .24 * foc; W_ = ramp(t, w0, w1); tip = SMEAR[1] - (SMEAR[1] - SMEAR[0]) * W_
+    def page(kind):
+        img = night(compose([(lay(_book, kind), dx, dy, li)] + [(lay(_wet), dx, dy, 1)] * (kind == 'last')), .42)
+        if kind != 'last': return img
+        s_ = slice(PAD - dy, PAD - dy + H), slice(PAD - dx, PAD - dx + W); m = lay(_wet).m[s_] > 0; g = lay(_gloss)[s_]; halo = grow(grow(m)) & ~m; img[halo] = (img[halo] * .72).astype(np.uint8); edge = m & ~sh(m, -1, 1); img[edge & (g > -.1)] = (104, 156, 210)   # damp paper, light on the upper edge of the strokes
+        sw = ((t - D[1]) * 260) % 460 - 40; img[edge & (np.exp(-((XX + (YY - y0) * .8 - sw) / 34) ** 2) + .25 * (g > 0) > .55)] = (236, 248, 250)   # a gleam walks along the wet ink
+        if t > w0: q = (lay(_smear).m[s_] > 0) & (XX > tip + dx); img[q] = (img[q] * .3 + np.array((20, 32, 62)) * .7).astype(np.uint8)
+        return img
+    j = max(0, n_ - 1); k = 0 if n_ == 0 else ramp(t, D[j], D[j] + (.50, .55, .95)[j]); A = page(seq[j if k < 1 else j + 1] if n_ else 'old'); E = 458
+    if 0 < k < 1: A, E = _turned(A, page(seq[j + 1]), page('back'), k)
+    img = shine(A, foc, .10, (190, 214, 220)); P = []
+    if t < w0 - .55 or t > D[2] - .45:   # the hand that turns: takes the edge, goes with it to the middle, lets go
+        if 0 < k < 1 and E > 150: h = 1 if E > 330 else 2 if E > 210 else 3; X = E - (262, 206, 146)[h - 1]; P = [(lay(_paging, h), round(X), 10, .95)]
+        else:
+            nx = next((a for a in D if a > t), None); a = 1 - ramp(t, nx - .42, nx) if nx else 1; b = ramp(t, D[j] + .3, D[j] + .75) if n_ else 1; o = min(a, 1) if t < D[0] else a if nx and t > nx - .42 else b
+            if n_ and k >= 1 or n_ == 0 or E <= 150: P = [(lay(_paging, 0 if o > .5 else 1), round(196 + 190 * (o if n_ != 1 else .4 * o)), round(10 + 60 * (o if n_ != 1 else .4 * o)), .95)]
+    else:   # one finger along the last row, up into the light with ink on it
+        a, u = ramp(t, w0 - .5, w0), ramp(t, w1, w1 + .35); o = ramp(t, D[2] - .7, D[2] - .45); P = [(lay(_inky) if t > w0 + .25 else lay(_point), round(tip - 201 + 170 * (1 - a) + 34 * u + 200 * o), round(y0 - 3 - 124 + 40 * (1 - a) - 44 * u + 60 * o), .95 + .10 * u)]
+    if P: img = over_(_cast(img, P[0]), P)
+    return motes(img, t, None, 40, 18)
+def _paging(k): return wren.hand_page(k)
+def _cast(img, p):   # soft shadow of the hand on the paper under it
+    k = sh(p[0].m, p[1] - 6, p[2] + 9)[PAD:PAD + H, PAD:PAD + W] > 0; img = img.copy(); img[k] = (img[k] * .62).astype(np.uint8); return img
 
 # ---- c5_lamp, c9_lamp: RIVER ROAD BOX
 def _wall_close():
@@ -394,8 +514,15 @@ def _wall_close():
     for i, (P, w_) in enumerate((([(-30, 176), (40, 156), (110, 176), (142, 210)], 7), ([(520, 226), (430, 262), (380, 212), (352, 146), (338, 118)], 6), ([(520, 30), (452, 60), (420, 40), (392, 12), (380, -30)], 8), ([(-30, 20), (30, 52), (62, 30), (60, -30)], 5))): cable(L, P, w_, 110 + i, 6)
     for x, y in ((142, 210), (338, 118)): q = L.ell(x, y, 7, 7); L.put(grow(q), 'void', S(0)); L.put(q, 'near', S(2)); L.rim(q, 1, -1, .3, -.1)
     return L
+def _beads_close():   # the rest of the board, dimmer than hers
+    L = Layer()
+    for j in range(-1, 3):
+        for i in range(-1, 6):
+            x, y = 44 + 98 * i, 88 + 92 * j
+            if (i, j) != (2, 0): L.put(L.ell(x, y, 5.6, 5.6), 'glow', S(2)); L.put(L.ell(x, y, 3.8, 3.8), 'glow', S(4)); L.put(L.ell(x + .5, y - .5, 1.8, 1.8), 'glow', S(6))
+    return L
 def _lampshot(t, on, dx, dy, feel):
-    x, y = 240 + dx, 88 + dy; br = on * (.90 + .10 * np.sin(t * 1.6)); wm = lamp(x, y, 170, br); img = compose([(lay(_wall_close), dx, dy, .40 + .10 * _slant() + .75 * wm + .5 * lamp(x, y, 60, br))]); q = np.clip(wm * 2.2, 0, 1)[..., None]; img = (night(img) * (1 - q) + img * q).astype(np.uint8)
+    x, y = 240 + dx, 88 + dy; br = on * (.90 + .10 * np.sin(t * 1.6)); wm = lamp(x, y, 170, br); img = compose([(lay(_wall_close), dx, dy, .40 + .10 * _slant() + .75 * wm + .5 * lamp(x, y, 60, br)), (lay(_beads_close), dx, dy, .62)]); q = np.clip(wm * 2.2, 0, 1)[..., None]; img = (night(img) * (1 - q) + img * q).astype(np.uint8)
     img = bloom(bloom(img, x, y, 150, (226, 116, 32), .26 * br, 7), x, y, 44, (255, 164, 62), .42 * br, 5); d = np.hypot(XX - x, YY - y)   # then the glass bead itself
     for r_, col in ((6.6, (206, 96, 24)), (5.6, (246, 160, 52)), (4.2, (255, 204, 100)), (2.4, (255, 240, 190))): k = d < r_; img[k] = (img[k] * (1 - br) + np.array(col) * br).astype(np.uint8)
     img[y - 4:y - 2, x + 2:x + 4] = (255, 252, 236); return feeler(img, (386 + dx, 272), [(-18, -28), (-34, -66), (-26, -108), (-50, -136), (-78, -150), (-102, -161)], feel, t, 3)
@@ -403,15 +530,29 @@ def c5_lamp(t, T, c): dx, dy = drift(t, T, 5, -5), drift(t, T, 3, -2); return mo
 def c9_lamp(t, T, c): return motes(_lampshot(t + 5, 1., drift(t, T, -2, -6), drift(t, T, 0, 3), .92), t + 9, .22 + .5 * lamp(240, 88, 150), 60, 22, (230, 186, 126))
 
 # ---- c5_chair: only her voice, and the chair
-def c5_chair(t, T, c):
-    dx = drift(t, T, -4, 4); a, b = c.on(38), c.off(38); v = ramp(t, a - .2, a + .5) * (1 - .6 * ramp(t, b, b + .8))   # the lamp warms while she speaks
-    img = near_board(t, dx, .76 + .3 * v, .75, [(chair_back(0, 2), round(dx * 1.5), 0, 1.3)]); return feeler(img, (307 + round(dx * 1.5), 116), [(14, -16), (30, -20), (42, -34), (56, -38), (66, -50)], .2 + .75 * ramp(t, T * .2, T), t, 1)
+def c5_chair(t, T, c):   # nobody in it, and one cable after the other wakes up
+    dx = drift(t, T, -4, 4); a, b = c.on(38), c.off(38); v = ramp(t, a - .2, a + .5) * (1 - .6 * ramp(t, b, b + .8)); q = round(dx * 1.5)   # the strong lamp warms while she speaks
+    G = lambda P: near_board(t, dx, .76 + .3 * v, .75, P, .9); ch = chair_back(0, 2)
+    img = feeler(G([]), (196 + q, 60), [(-14, -20), (-22, -44), (-8, -58), (22, -48), (34, -34), (30, -16)], ramp(t, b - .3, T * 1.02), t + 2, 3)   # comes up behind the chair, once she has stopped speaking
+    img = np.where((ch.m[PAD:PAD + H, PAD - q:PAD - q + W] > 0)[..., None], G([(ch, q, 0, 1.3)]), img); return feeler(img, (307 + q, 116), [(14, -16), (30, -20), (42, -34), (56, -38), (66, -50)], .2 + .75 * ramp(t, T * .2, T), t, 1)
 
-# ---- c7_dust: it has turned a little
-def _chair_side(turn): L = chair_back(turn, 2); o = L.copy(); o.m, o.s, o.e = (sh(q, 126, 6) for q in (L.m, L.s, L.e)); return o   # where acts_a's c6_back has it
+# ---- c7_dust: from under the desk. The hem, the shoe and the bare foot walk on, to the chair
+def _soles():   # stand-in for his big sneakers until cast/wren.py has them
+    if hasattr(wren, 'sneakers_low'): return wren.sneakers_low()
+    L = Layer(); part, tube = wren.part, wren.tube
+    for x, y, n in ((74, 236, 1), (44, 246, 0)):
+        tube(L, [(x - 60, 120, 24), (x - 34, 170, 22), (x - 12, y - 42, 18)], 'jean', 4 - n, 1.4); k = part(L, L.poly(crv([(x - 32, y - 34), (x - 6, y - 44), (x + 16, y - 36), (x + 34, y - 24), (x + 58, y - 18), (x + 64, y - 6), (x + 60, y + 3), (x - 32, y + 3)])), 'white', 5 - n); tone(L, k & (L.yy < y - 24) & (L.xx > x - 6), 6 - n); tone(L, k & (L.xx < x - 18), 4 - n)
+        q = part(L, L.poly([(x - 34, y - 5), (x + 66, y - 5), (x + 64, y + 4), (x - 32, y + 4)]), 'white', 7 - n); L.put(q & (np.abs(L.yy - y + 1) < 1), 'red', S(4)); part(L, L.ell(x + 54, y - 9, 12, 7) & (L.yy < y - 5), 'white', 7 - n); part(L, L.poly([(x - 36, y - 46), (x + 12, y - 52), (x + 14, y - 36), (x - 32, y - 28)]), 'jean', 6 - n)
+        for i in range(4): L.put(L.line([(x + 6 + 9 * i, y - 38 + 5 * i), (x + 15 + 9 * i, y - 28 + 3 * i)], 2), 'white', S(7 - n)); L.put(L.line([(x + 6 + 9 * i, y - 36 + 5 * i), (x + 14 + 9 * i, y - 26 + 3 * i)], 1), 'near', S(4))
+    return L
+def _hem(q): import dialop as op; return op.hem_shoes(q / 8)
 def c7_dust(t, T, c):
-    import acts_a as A; img = over_(A.air(compose(A.EXCH(t))), [(lay(_chair_side, 1), drift(t, T, 2, 5), 0, .88 + .15 * lay(A._beams))]); img = A.amber(img, t, 480, 110, .18)
-    P = A.front(t, 'shut' if t > T * .5 else 'half', 1, 7, 'sad', 'press', 1., 3 + round(4 * ramp(t, T * .2, T * .8)), 0, ear=2, x=-76, li=A.flick(t)); return A.motes(A.cord(over_(img, P), 117, 220 + P[1][2], t), t, 26)
+    a = .25; k = 12 * np.clip((t - a) / (T - a - .5), 0, 1); k = round(8 * (k + .55 * np.sin(k * np.pi / 2) / (np.pi / 2) * -1)) / 8   # three steps of hers, each foot stands before the next one goes; then she waits at the chair
+    x = -196 + 20.8 * k; m = np.zeros((H, W), bool); q = lay(_trail)
+    for n, kind, mask in q:
+        if k >= n: m |= mask
+    return low(t, 0, 1., .8, [(lay(_hem, round(k * 8) % 64), round(x), 4, .92)], [(lay(_soles), -round(7 * ramp(t, .5, .9)), 0, .80)], wet=m)
+def _trail(): return [(n * 4, 'bare' if n % 2 == 0 else 'shoe', foot(-196 + 240 + 47 + 20.8 * 4 * n, 204 if n % 2 == 0 else 198, 'bare' if n % 2 == 0 else 'shoe', .9, 0, .5)) for n in range(-2, 4)]   # (from which k on, whose, where)
 
 # ---- c9_cord: along the floor, up the back of the chair, and in
 CC = (300, 166, .67); CORD = [(-30, 262), (40, 236), (104, 246), (150, 232), (196, 243), (236, 236), (262, 222)]
@@ -427,12 +568,22 @@ def _hall():   # floor and board for somebody who looks down
     for i, P in enumerate(([(320, 206), (380, 232), (440, 220), (520, 240)], [(330, 214), (372, 250), (430, 248), (520, 280)], [(284, 206), (200, 214), (110, 206), (-30, 220)], [(290, 60), (220, 20), (120, 36), (-30, 10)], [(330, 40), (400, 16), (520, 40)], [(346, 90), (420, 110), (520, 84)])): cable(L, P, (4, 3, 3, 3, 4, 3)[i], 130 + i)
     return L
 def _cord9(): L = Layer(); k = L.line([(x, y + 3) for x, y in crv(CORD, False, 14)], 3); L.put(k, 'void', S(1)); cable(L, CORD, 3, 140, 7); return L
+def _beads9():
+    L = Layer()
+    for j in range(7):
+        for i in range(39): x, y = -14 + 13 * i, 19 * j; L.put(L.ell(x, y, 2.4, 2.4), 'glow', S(2)); L.put(L.ell(x, y, 1.4, 1.4), 'glow', S(5))
+    k = np.zeros(L.m.shape, bool)
+    for x in (84, 227, 370): k |= L.rect(x - 4, -PAD, 9, 160)
+    L.m[k] = 0; return L
+def _prints9(): return [foot(x, y, ('shoe', 'bare')[i % 2], .52, a, .62) for i, (x, y, a) in enumerate(((16, 214, -3), (68, 228, 0), (120, 212, 2), (172, 226, 6), (222, 209, 14), (262, 216, 30)))]   # from the door to the chair
 def _climb():   # the same cord on the chair: up its back and into the split leather
     q = lambda a, b: on_shell(a, b, 1, CC[2], CC[0], CC[1], 4); L = Layer(); P = [CORD[-1], q(-30, -60), q(-10, -26), q(-16, 20), q(2, 52), q(-4, 86), q(12, 112), q(16, 124)]; cable(L, P, 4, 141, 7); return L, [tuple(p) for p in crv(P, False, 14)]
 def _chair9(): return _chair(1, 3, CC[2], *CC[:2])
 def c9_cord(t, T, c):
     dy = drift(t, T, -6, 6); b = _slant(); L, up_ = lay(_climb); way = crv(CORD, False, 14)[:-1] + up_; x, y = way[int(ramp(t, .1, T * .66) * (len(way) - 1))]; y += dy; eye = lamp(x, y, 92, 1.1 * (1 - .3 * ramp(t, T * .7, T)))   # our look goes along it as a soft light
-    li = .58 + .22 * b + .5 * eye; img = shine(night(compose([(lay(_hall), 0, dy, li - .06), (lay(_chair9), 0, dy, li + .34), (lay(_cord9), 0, dy, li + .5), (L, 0, dy, li + .5)]), .9), b, .13); k = np.hypot(XX - x, YY - y)
+    li = .58 + .22 * b + .5 * eye; hall = compose([(lay(_hall), 0, dy, li + .04), (lay(_beads9), 0, dy, .55)])
+    for i, m in enumerate(lay(_prints9)): hall = wet_(hall, sh(m, 0, dy), t, .5 + .7 * ramp(x, 60 * i - 20, 60 * i + 30))   # wet, one shoe, one bare foot; the light finds them one by one
+    img = shine(night(over_(hall, [(lay(_chair9), 0, dy, li + .34), (lay(_cord9), 0, dy, li + .5), (L, 0, dy, li + .5)]), .7), b, .13); img = warm(img, .38 * np.clip(1.2 - YY / 190, .2, 1)); k = np.hypot(XX - x, YY - y)
     s_ = slice(PAD - dy, PAD - dy + H), slice(PAD, PAD + W); cord = (lay(_cord9).m[s_] == MATS['fog3']) | (L.m[s_] == MATS['fog3']); img[cord & (k < 26)] = (168, 206, 220)
     img = amber(img, 401, 37 + dy, .92 + .08 * np.sin(t * 1.7), 1.3)   # the one living lamp, to the right of the chair as in near_board()
     im = Image.fromarray(img); d = ImageDraw.Draw(im); j = int(ramp(t, .1, T * .66) * (len(way) - 1)); p = [(round(a) + 1, round(e) - 1 + dy) for a, e in way[:j + 1]]
