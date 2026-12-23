@@ -46,7 +46,8 @@ def voices(film, N):
 
 def cues(film, bed, fx, mu):
     S, LEN, s, e = film.S, film.LEN, film.s, film.e; E = lambda n: S[n] + LEN[n]; w = lambda i, n: film.w(i, n, 0); lp = lambda f: f'lowpass=f={f}'; at = lambda n, k: S[n] + k * LEN[n]
-    B = lambda *a, **k: loop(bed, *a, **k); F = lambda *a, **k: put(fx, *a, **k); slow = lambda k, f: f'aresample=48000,asetrate=48000*{k},aresample=48000,{lp(f)}'
+    B = lambda x, a, b, db, *r, **k: loop(bed, x, a, b, db - 8 * (x is lane or x is lamp), *r, **k)   # the phone hum and the lamps' buzz 8 dB down: the director found them too loud
+    F = lambda *a, **k: put(fx, *a, **k); slow = lambda k, f: f'aresample=48000,asetrate=48000*{k},aresample=48000,{lp(f)}'
     # ---- the line: a real mains hum without its lowest octave, a breath of crackle, never quite the same level twice
     q = X('pw_hum', af='highpass=f=150,highpass=f=150,lowpass=f=700,lowpass=f=700'); h = np.zeros((47 * SR, 2), np.float32); loop(h, q, 0, 47, -45, .01, .01, 1); t = np.arange(len(h)) / SR
     h = h * (1 + .3 * np.sin(t * 2 * np.pi * 3 / 47) + .22 * np.sin(t * 2 * np.pi * 5 / 47 + 1))[:, None].astype(np.float32); c = X('crackle', .5, 9.5, 'highpass=f=400,lowpass=f=2200'); lane = np.zeros_like(h); loop(lane, c, 0, 47, -57, .1, .1, 1.5); lane += rms(h, -45)
