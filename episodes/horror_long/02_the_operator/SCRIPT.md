@@ -1,4 +1,7 @@
 # The Operator
+**YouTube title (director, 23 Dec 2026):** The Phone Rings at 3:13. The Caller Is Me.
+**Thumbnail plan:** the dial face, Wren with the receiver, "3:13" in big numbers. Do not name Edith or show Elsie's call.
+
 Long video 2, widescreen. Pixel horror, told by Wren. Target 10 to 15 minutes. Draft 2, checked by four readers, approved by the director on 23 Dec 2026.
 
 **The story in three lines:** The phone in the box up the road rings every night at 3:13, and the caller has Wren's own voice. He may not hang up, so he takes the receiver with him and follows its cord into the woods. At the other end sits the night operator who once hung up on a little girl, and has been calling back for sixty-eight years.
