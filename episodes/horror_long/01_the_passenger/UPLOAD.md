@@ -1,4 +1,4 @@
-# Upload text: The Passenger (the director uploads it by hand; do not publish it through vidIQ)
+# Upload text: The Passenger (planned by the director on 23 Dec 2026, posted through vidIQ: Unlisted at 1 AM Philippine time on 24 Dec, Public at 3 AM)
 
 **Title:** Never Wait Alone: I Found the Stranger's Notebook
 
@@ -45,4 +45,4 @@ Everything else is CC0, with thanks to its recordists on Freesound.
 
 **Tags:** pixel horror, horror story, scary story, never wait alone, bus stop horror, pixel art animation, creepy story, horror animation, animated horror story, ghost bus
 
-**Thumbnail:** `thumb.png` (made by `thumb.py`). **Subtitles:** `the_passenger.srt`, in YouTube Studio under Subtitles.
+**Thumbnail:** `thumb.png` (made by `thumb.py`). **Video:** `the_passenger_subtitled.mp4`, with the subtitles in the picture (`HL_SUBS=1 python3 film.py all`). `the_passenger.srt` is only for the version without them; adding it to this one would show the words twice.

@@ -33,3 +33,4 @@ episodes/horror_shorts/01_never_wait_alone/never_wait_alone_watermark.mp4
 # unreleased long video: same rule (rebuild: film.py all, thumb.py)
 episodes/horror_long/01_the_passenger/the_passenger.mp4
 episodes/horror_long/01_the_passenger/thumb.png
+episodes/horror_long/01_the_passenger/the_passenger_subtitled.mp4

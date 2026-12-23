@@ -2,7 +2,7 @@
 #   python3 film.py plan | times <shot> | still <shot> <sec> out.png | strip <shot> out.png [n] | sheet out.png | clip <shot> out.mp4 | srt | mix | frames | all
 import sys, os, json, re, subprocess, importlib; D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [D, os.path.dirname(D)]
 from engine.wpx import *
-TMP = os.environ.get('HL_TMP', '/tmp/claude-0/s/391580751063/scratchpad/long/film'); OUT = f'{D}/the_passenger.mp4'; MARK = 'LifeOfTravelerOG'
+TMP = os.environ.get('HL_TMP', '/tmp/claude-0/s/391580751063/scratchpad/long/film'); SUBS = bool(os.environ.get('HL_SUBS')); OUT = f'{D}/the_passenger{"_subtitled" * SUBS}.mp4'; MARK = 'LifeOfTravelerOG'
 LINES = json.load(open(f'{D}/lines.json')); _w = f'{D}/voice/words.json'
 if os.path.exists(_w): VO = json.load(open(_w))
 else: VO = [dict(file='', dur=len(l['text'].split()) / 2.4 + .3, words=[[w, k / 2.4, (k + 1) / 2.4 - .05] for k, w in enumerate(l['text'].split())]) for l in LINES]   # estimate until the voices are recorded
@@ -61,15 +61,26 @@ def black(t, T): img = np.zeros((H, W, 3), np.uint8); img[:] = (4, 6, 10); retur
 def mark(img, a=.5):   # the director wants the name on every video
     im = Image.fromarray(img); d = ImageDraw.Draw(im); d.fontmode = '1'; f = fnt(8, font='PressStart2P-Regular.ttf'); d.text((W - 8 - round(d.textlength(MARK, f)), H - 15), MARK, fill=(250, 246, 232), font=f, stroke_width=1, stroke_fill=(5, 8, 14)); return (img * (1 - a) + np.array(im) * a).astype(np.uint8)
 def frame(i):
-    n, m, a, b = next(c for c in cut if c[2] <= i < c[3]); return mark(shot(n, m, (i - a) / FPS, (b - a) / FPS, a / FPS))
-def srt():
-    f = lambda t: '%02d:%02d:%02d,%03d' % (t // 3600, t // 60 % 60, t % 60, t * 1000 % 1000); o = []
+    n, m, a, b = next(c for c in cut if c[2] <= i < c[3]); img = mark(shot(n, m, (i - a) / FPS, (b - a) / FPS, a / FPS)); return subtitle(img, i / FPS) if SUBS else img
+def cues():   # subtitles: (start, end, text, who)
+    o = []
     for i, (l, v) in enumerate(zip(LINES, VO)):
         ws = l['text'].split(); c = []; k0 = 0
         for k, x in enumerate(ws):
             c.append(x)
-            if x[-1] in '.?' and len(' '.join(c)) > 24 or len(' '.join(c)) > 70 or k == len(ws) - 1: o.append((T0[i] + v['words'][k0][1], T0[i] + (v['words'][k + 1][1] if k + 1 < len(ws) else v['dur'] + .2) - .02, ' '.join(c).replace('call it it.', 'call it "it".'))); c = []; k0 = k + 1
-    open(f'{D}/the_passenger.srt', 'w').write('\n'.join(f'{n + 1}\n{f(a)} --> {f(b)}\n{t}\n' for n, (a, b, t) in enumerate(o)))
+            if x[-1] in '.?' and len(' '.join(c)) > 24 or len(' '.join(c)) > 62 and len(ws) - k > 3 or k == len(ws) - 1: o.append((T0[i] + v['words'][k0][1], T0[i] + (v['words'][k + 1][1] if k + 1 < len(ws) else v['dur'] + .2) - .02, ' '.join(c).replace('call it it.', 'call it "it".'), 'counter' if l.get('fx') else l['who'])); c = []; k0 = k + 1
+    return o
+CUES = cues() if SUBS else []; INK = dict(hor=(250, 246, 232), tob=(255, 220, 150), els=(255, 206, 84), counter=(255, 140, 84))   # one colour per voice
+def subtitle(img, t):   # HL_SUBS=1: burned into the picture, one or two lines, clear of the watermark
+    q = next((x for x in CUES if x[0] <= t < x[1]), None)
+    if q is None: return img
+    f = fnt(16, font='PixelifySans.ttf'); im = Image.fromarray(img); d = ImageDraw.Draw(im); d.fontmode = '1'; ws = q[2].split(); L = [q[2]]
+    if d.textlength(q[2], f) > 300: L = min(([' '.join(ws[:k]), ' '.join(ws[k:])] for k in range(1, len(ws))), key=lambda p: max(d.textlength(x, f) for x in p))
+    for j, x in enumerate(L): w = d.textlength(x, f); assert w < W - 16, x; d.text((round((W - w) / 2), 246 - 17 * (len(L) - j)), x, fill=INK.get(q[3], INK['hor']), font=f, stroke_width=2, stroke_fill=(5, 8, 14))
+    return np.array(im)
+def srt():
+    f = lambda t: '%02d:%02d:%02d,%03d' % (t // 3600, t // 60 % 60, t % 60, t * 1000 % 1000)
+    open(f'{D}/the_passenger.srt', 'w').write('\n'.join(f'{n + 1}\n{f(a)} --> {f(b)}\n{t}\n' for n, (a, b, t, _) in enumerate(cues())))
 def encode(fr, fn, audio=None): 
     p = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', 'pipe:0', '-vf', f'scale={W * K}:{H * K}:flags=neighbor:out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-threads', '1', '-preset', 'veryfast', '-crf', '16', '-g', '60', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', fn], stdin=subprocess.PIPE)
     for x in fr: p.stdin.write(x.tobytes())
