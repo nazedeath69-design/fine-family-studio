@@ -1,34 +1,37 @@
 # Never Hang Up First: three Shorts around The Operator
 For the chat that makes the Shorts. The director approved the story on 23 Dec 2026; the lines here are suggestions. Release order: Part 1, Part 2, the long video (`SCRIPT.md`), Part 3. Before all of them comes Part 3 of the bus stop story (GET ON or STAY).
 
-**Same pattern as the first three:** one rule, a hook in frame 1, Wren tells it, Part 2 ends in a vote, Part 3 follows the most popular comment. Parts 1, 2 and the long video are one night.
+**Openings and endings follow `../../horror_shorts/brand/CHANNEL.md`, section 4** (23 Dec 2026): the trouble is in the first frame, the first line is about the viewer, every sentence has its own moving shot, no line that only explains, and the video stops when the story stops. Parts 1, 2 and the long video are one night. About 25 to 40 seconds each.
 
 ## Part 1: intro
-Wren doesn't say how he got here ("the road went here"), so it fits both results of the first vote.
-- *Frame 1: the red phone box in the fog, ringing. Above the phone a strip of card, torn along the top: NEVER HANG UP FIRST.*
-- WREN: This phone box has one rule. Never hang up first.
-- WREN: It rings every night, at thirteen minutes past three. Tonight I answered.
+Wren doesn't say how he got here, so it fits both results of the first vote.
+- *Frame 1, already wrong: Wren's face close, the receiver at his ear, his mouth shut. And his own voice is speaking.*
 - THE VOICE: Don't hang up.
-- WREN: It was my own voice.
+- WREN: You pick up a ringing phone, and the voice on it is yours.
+- *Pull back: the red box, alone in the fog. A strip of card, torn along the top: NEVER HANG UP FIRST. The clock: 3:13.*
+- WREN: It rings every night. There's one rule. Never hang up first.
 - THE VOICE: I did.
-- *A very old coin is stuck in the slot. He pushes it. It doesn't move.*
+- *His thumb pushes the very old coin in the slot. It doesn't move.*
 - WREN: I said, who is this? I'm alone out here.
 - THE VOICE: Then who's that behind you?
-- *Last picture: he turns. Nobody. But low on the inside of the glass there is a small handprint.*
+- *He turns. Nobody. Low on the inside of the glass, a small handprint. Cut to black on it. No closing question.*
 
 ## Part 2: they decide
-- WREN: The voice on the phone is mine. It asked who's behind me.
-- *He looks again. Only the small handprint.*
-- WREN: Then a second voice came on the line. That was me, too.
+- *Frame 1: the small handprint, big, and Wren's eyes next to it.*
+- WREN: There's a handprint on the glass. It's on your side.
+- *The receiver hums. In the dark glass, two reflections of him.*
 - THE VOICE (frightened): Hold on. / THE SECOND VOICE (soft, slow): Hang up.
-- WREN: And behind them both, a child was counting.
+- WREN: Two voices. Both mine.
+- *He shuts his eyes and listens. Behind them both, a child is counting.*
 - ELSIE: One. Two. Three.
-- WREN: One of them is wrong. Would you hang up?
-- **HANG UP or HOLD ON?** Your comment decides Part 3.
+- *His free hand stops above the hook.*
+- WREN: One of them is wrong.
+- *On screen for the last second and a half: HANG UP / HOLD ON. Ends there.* The vote is part of the story here, so it stays, but nobody says "comment below"; that goes into the pinned comment: "HANG UP or HOLD ON? The top answer decides Part 3."
 
 ## Part 3: the ending (write it after counting the comments)
-- **HANG UP:** click. The ringing stops for good, and the mist on the glass goes away. It's quiet for the first time in sixty-eight years. The door opens. The Operator bends down into the box. Wren opens his mouth, and nothing comes out. She asks him, in his own voice: "Is she with you?"
-- **HOLD ON:** he puts them through. Edith says she's here, and Elsie answers her: "You came back." The dial goes warm, and the long hand lets go of the glass. But Wren is the one in the middle now. Somewhere, another phone starts to ring, and the voice on it is his.
+Frame 1 is the decision already happening: the hook going down, or his fingers closing round the receiver. First line: "You chose this."
+- **HANG UP:** click. The ringing stops for good, and the mist on the glass goes away. It's quiet for the first time in sixty-eight years. The door opens. The Operator bends down into the box. Wren opens his mouth, and nothing comes out. She asks him, in his own voice: "Is she with you?" Black.
+- **HOLD ON:** he puts them through. Edith says she's here, and Elsie answers her: "You came back." The dial goes warm, and the long hand lets go of the glass. But Wren is the one in the middle now. Somewhere, another phone starts to ring, and the voice on it is his. Black.
 
 ## Clues that the long video pays off
 | In the Shorts | In The Operator |

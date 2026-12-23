@@ -15,6 +15,17 @@ At least one long film (10 to 15 minutes) for every story, and Shorts that lead 
 ## 3. Proof of how it is made
 Keep scripts, shot lists, drafts and the director's decisions in git. Never delete old versions.
 
+## 4. How a Short holds a stranger
+From a creator's report on 16 of their own Shorts and 567 others (TikTok @decodingyt677, applied at the director's request, 23 Dec 2026). One person's numbers, so test them on ours.
+- **Frame 1 is the thing going wrong**, never the moment before it.
+- **The first line is about the viewer** ("You pick up a ringing phone, and the voice on it is yours"). No names: a stranger doesn't know Wren yet.
+- **Every sentence gets its own shot, and something moves in it.** Act the line out. For us "moving" stays calm: a hand, an eye, fog, a cord. No shake, no jump scares.
+- **Cut every line that only explains.**
+- **Stop when the story stops.** No "comment below". A vote may stay only when it IS the story's last beat, 1.5 seconds on screen; the question itself goes into the pinned comment.
+- **One lane: ordinary things you meet alone at night** (a bus stop, a phone, a lift, a night light) that turn wrong. The lane stays, the pattern changes (section 2).
+- **Read two numbers in YouTube Studio after 2 days:** Viewed vs swiped away (aim for 75% or more) and Average percentage viewed (aim for 79% or more). Under 75%: change the first second next time. Under 79%: find where the line drops, and cut that kind of moment.
+- **Long films:** the same first 15 seconds (trouble at once, no slow start), but silence and slow shots are allowed later.
+
 ## About section (the director pastes it: YouTube Studio > Customization > Profile > Description)
 Original pixel horror, one connected world.
 
