@@ -25,12 +25,18 @@ def track(t, *keys):   # (second, value) keys, eased, in order
 @cached
 def boards():   # the floor under the desk from right above: old boards, dust in the cracks
     L = Layer(); ys = [-PAD, 34, 98, 168, 236, H + PAD + 1]
-    for j, y in enumerate(ys[:-1]): plank(L, -PAD, y, W + 2 * PAD, ys[j + 1] - y - 2, 'wood', .43 + .04 * (j % 2), 400 + j); L.put(L.rect(-PAD, ys[j + 1] - 2, W + 2 * PAD, 2), 'void', S(1))
-    b = blobs(L.m.shape, 21, 46, 3); L.put((b > .22) & (streaks(L.m.shape, 5, 4, 13) > -.3), 'wood2', np.clip(.46 + .14 * b, 0, .7)); return L
+    for j, y in enumerate(ys[:-1]): plank(L, -PAD, y, W + 2 * PAD, ys[j + 1] - y - 2, 'wood2', .50 + .04 * (j % 2), 400 + j); L.put(L.rect(-PAD, ys[j + 1] - 2, W + 2 * PAD, 2), 'void', S(1))
+    b = blobs(L.m.shape, 21, 46, 3); L.add((b > .22) & (streaks(L.m.shape, 5, 4, 13) > -.3), .07); return L
 def c7_hand(t, T, c):   # forty-one hundreds. His hand comes down flat on the boards, and there is a print beside it, almost twice as long, still wet. One finger feels the water, and the hand draws back a little
     import exch_now as X; p = go(t, T * .06, T * .24); feel = go(t, T * .56, T * .12); back_ = go(t, T * .74, T * .16); h = 1 - p; dx, dy = round(64 * h - 5 * feel + 26 * back_), round(46 * h + 3 * feel + 12 * back_)
-    m = once(X.foot, 150, 112, 'bare', 2.75, 62., .86); L = once(R.hand_flat_ground); li = .34 + lamp(330, 40, 330, .95); o = once(boards).copy(); step(o, sh(L.m > 0, dx - round(3 + 20 * h), dy + round(4 + 26 * h)), -2)
-    img = X.wet_(compose([(o, 0, 0, li)]), m, t * 1.6, 1.); img = over(img, [(L, dx, dy, .50 + .62 * li)]); q = np.clip(1.1 - np.hypot((XX - 300) / 300, (YY - 110) / 190), 0, 1); return dust(X.warm(img, .5 * q), t, 14, 8)
+    L = once(R.hand_flat_ground); li = .62 + lamp(330, 40, 330, .62); o = once(boards).copy(); step(o, sh(L.m > 0, dx - round(3 + 20 * h), dy + round(4 + 26 * h)), -2)
+    img = puddle(compose([(o, 0, 0, li)]), once(print_), t); img = over(img, [(L, dx, dy, .34 + .50 * li)]); return dust(X.warm(img, .24 * np.clip(1.1 - np.hypot((XX - 300) / 300, (YY - 110) / 190), 0, 1)), t, 14, 8)
+def print_():   # her long bare right foot, 200 px, toes up to the right: heel, outer edge, ball, five toes -> mask (H, W)
+    L = Layer(); a = np.radians(60); P = lambda u, v: (132 + u * np.cos(a) + v * np.sin(a), 118 - u * np.sin(a) + v * np.cos(a)); k = L.poly(crv([P(*q) for q in ((-92, 0), (-86, 15), (-66, 17), (-40, 14), (0, 18), (34, 25), (54, 20), (60, 0), (54, -20), (34, -25), (16, -14), (-20, 0), (-52, -13), (-76, -16), (-88, -11))]))
+    for u, v, r in ((78, -17, 10.5), (82, -1, 7.5), (78, 11, 6.6), (70, 20, 6), (60, 27, 5.4)): k |= L.ell(*P(u, v), r, r)
+    return k[PAD:PAD + H, PAD:PAD + W]
+def puddle(img, m, t):   # water standing in it: dark, a broken bright rim towards the lamp, long gleams that slide slowly
+    f = img.astype(np.float32); f[m] = f[m] * .40 + np.array((4, 9, 13)); q = once(streaks, (H, W), 44, 5, 16); e = m & ~sh(m, -1, 1) & (q > -.35); f[e] = f[e] * .5 + np.array((66, 82, 80)); g = m & (q > .2) & (np.abs((XX * .4 + YY - 7 * t) % 66 - 33) < 6); f[g] = f[g] * .6 + np.array((40, 54, 56)); return f.clip(0, 255).astype(np.uint8)
 
 # ------------------------------------------------------------------ the figure, in pieces
 import acts_a as A
@@ -78,18 +84,16 @@ def him(pose, k=0):   # small, feet on y 236, middle x 240
     return _worn(lift(R.phone_hide(k) if pose == 'hide' else R.phone_stand(k), 122, -127), 240, {'hide': 158}.get(pose, HAT))
 HAT = 112
 def c8_count(t, T, c):   # out from under the desk. Left: nobody. Right: nobody. His shoulders come down. And behind him something very tall sinks into the chair
-    import exch_now as X, dialop as O; q = t / T; gap = lambda *k: track(q, *k)
-    X0 = 96; crawl = q < .20; s_ = q > .47   # nobody there
-    if crawl: n = int(q / .20 * 9); a, x, y, k = 'crawl', X0 - 240 - 40 + n * 5, 0, n % 4
-    elif q < .27: a, x, y, k = 'hide', X0 - 240 + 5, 0, 'look'
-    else: a, x, y, k = 'stand', X0 - 240 + 5, 0, 'look' if q < .37 else 'right' if q < .46 else 'ear'
-    if .27 <= q < .285: y = 3
-    rel = round(gap((.50, 0), (.56, -1), (.62, 1)))   # one long breath, only in the body
-    sink = round(gap((.52, 0), (.93, 58))); her = once(_her, 206); lean = round(gap((.44, 10), (.54, 0)))
-    img = X.room(t, .5, [(her, lean, -26 + sink, .9)], 0, 2, dx=slide(t, T, 5, -5), lamps=.62 - .34 * go(q, .44, .4), tea=1.)
+    import exch_now as X; q = t / T
+    if q < .20: n = int(q / .20 * 9); a, x, y, k = 'crawl', -196 + n * 6, -14 + 5 * n, n % 4
+    elif q < .27: a, x, y, k = 'hide', -138, 34, 'look'
+    else: a, x, y, k = 'stand', -138, 34 + 3 * (q < .285), 'look' if q < .37 else 'right' if q < .46 else 'ear'
+    rel = round(track(q, (.50, 0), (.56, -1), (.62, 1)))   # one long breath, only in the body
+    rows = [.9 * go(q, .74 - .055 * i, .05) if i < 5 else .9 for i in range(8)]   # the upper rows of the board are dark. They come on again one by one, and somebody stands before them
+    img = X.room(t, .42, [(once(_her, 206), 0, -26 + round(49 * go(q, .74, .23)), .9)], 0, 2, dx=slide(t, T, 5, -5), lamps=rows)
     return over(img, [(once(him, a, k), x, y + rel, .92)])
-def _her(h):   # her back, black against the lamps: the round head, the long hair, the shoulders. No dial: she looks at her board
-    import dialop as O; return O.turn_head(0, h)
+def _her(h):   # her back, black against the lamps: the round head, the long hair, the shoulders (cut where the chair hides her)
+    import dialop as O; L = O.turn_head(0, h); L.m[L.yy > 236 - h + 112] = 0; return L
 def _headback(L, x, y, r):   # her head over the back of a chair, from behind: round, hung with cables. (x, y) = middle
     import dialop as O; L.put(L.ell(x, y, r, r * 1.12) | L.rect(x - r, y, 2 * r, r * 2.6), 'void', S(1)); n = 7
     for i in range(-n, n + 1): u = i / n; O.cable(L, [(x + 2 * u, y - r * 1.1), (x + r * .62 * u, y - r * 1.02 + r * .16 * abs(u)), (x + r * 1.02 * u, y - r * .1), (x + r * 1.06 * u, y + r), (x + r * (1.02 + .08 * np.sin(i * 2.3)) * u, y + r * 2.6)], 4, 2 + i % 2, 5)
@@ -104,7 +108,7 @@ def c8_sits(t, T, c):   # she explains the voice she uses. Behind him the chair 
     P = turned(lid, round(dx), round(track(t, (0, 4), (a, 4), (a + .2, 1))), .84 if t > knows else 1., round(2 * go(t, knows, .2)), round(track(t, (v, 1), (v + .4, 4), (knows, 4), (knows + .15, 8))), 'press' if t > v else 'shut', round(np.interp(t, [e + .3, e + .42, e + .55, e + .7], [0, -1, 2, 0])), 0, 0 if t > knows else breath(t), flame(t) * .97, ear=True, lean=round(2 * go(t, knows, .25)), px=84)
     return dust(over(img, P), t, seed=7)
 def c8_us(t, T, c):   # one bar of light over his eyes and the receiver, all the rest dark. He pulls the headset off; the frightened voice is his own; and he looks at the thing it comes from
-    a, d = c.on(69), c.word(69, 3); off = go(t, a * .30, a * .45); L = A.lay(A.slat, 126, -.30, 23, 262, .24, 1.10); far = A.lay(A.slat, 126, -.30, 23, 262, .34, .9); q = 1 - .12 * go(t, d, .4)
+    a, d = c.on(69), c.word(69, 3); off = go(t, a * .30, a * .45); L = A.lay(A.slat, 126, -.30, 23, 262, .24, .98); far = A.lay(A.slat, 126, -.30, 23, 262, .34, .9); q = 1 - .12 * go(t, d, .4)
     dx = track(t, (a * .5, 1), (a * .62, -7), (d + 1.1, -7), (d + 1.25, 0)); dy = track(t, (a * .5, 2), (a * .62, 4), (d + 1.1, 4), (d + 1.25, 0)); lid = lids(t, close(t, (0, 'calm'), (a * .6, 'low'), (d, 'wide'), (d + .9, 'low'), (d + 1.25, 'calm')), a * .45, d + 1.15)
     P = face(lid, round(dx), round(dy), .8 if t > d else 1., 'uneasy', -round(track(t, (d, 0), (d + .15, 3))), 'press' if t > d else 'calm', round(track(t, (a * .5, 0), (a * .7, 2), (d + 1.1, 2), (d + 1.3, 0))), 0, breath(t), L * flame(t), hold=(0, 14 - round(6 * go(t, a * .5, .5)), 6 - round(10 * go(t, a * .5, .5))), px=26)
     if off < 1: P.insert(-1, (pc('headset', at=(26, 0)), round(330 * off), round(30 * off), L)); P.append((once(_hand_at, 138, 4), round(330 * off), round(30 * off), L))
@@ -129,7 +133,7 @@ def c9_hear(t, T, c):   # over his shoulder: she listens, and hears nothing. The
     if t < cut:   # her dial tries a little to one side and back, like a head that is cocked to hear better
         ang = round(track(t, (.25, 0), (w(1), 7), (w(2), 7), (cut, 0)) * 2) / 2; r = [(l, x + 78, y + 20, .84) for l, x, y, _ in O.big_parts(ang)]
         return dust(compose(A.EXCH(t, 0, .55) + r + A.behind(-128 + slide(t, cut, 0, 3), 10 + breath(t), .92)), t, 14, 11)
-    k = go(t, cut, .5); L = np.where(np.hypot((XX - 214) / 150, (YY - 130) / (46 + 8 * k)) < 1, 1.1, np.where(np.hypot((XX - 214) / 168, (YY - 130) / (58 + 8 * k)) < 1, .62, .24)).astype(np.float32); u = w(8)
+    k = go(t, cut, .5); L = np.where(np.hypot((XX - 214) / 150, (YY - 130) / (46 + 8 * k)) < 1, .98, np.where(np.hypot((XX - 214) / 168, (YY - 130) / (58 + 8 * k)) < 1, .62, .24)).astype(np.float32); u = w(8)
     dx = track(t, (w(5), 8), (w(5) + .1, -4), (u, -4), (u + .15, -7), (w(11), -7), (w(11) + .4, 0)); dy = track(t, (w(5), -3), (w(5) + .1, 1), (w(11), 1), (w(11) + .5, 5)); lid = lids(t, close(t, (0, 'calm'), (u, 'calm'), (w(11), 'low'), (q + .05, 'half'), (q + .3, 'shut')), w(5) - .06)
     return dust(compose([(l, x, y, v * .34) for l, x, y, v in A.EXCH(t, 0, .55)] + turned(lid, round(dx), round(dy), 1., round(2 * k), round(track(t, (cut, 2), (cut + .4, 5), (w(11), 5), (q, 7))), 'press' if t > w(11) else 'shut', round(3 * go(t, w(11), 1.)), 0, breath(t), L, lean=-round(3 * k), px=24)), t, 12, 11)
 # ------------------------------------------------------------------ chapter 10
@@ -142,8 +146,8 @@ def drops(t, T):   # behind him the plugs fall out of the board, one after anoth
 def c10_tight(t, T, c):   # the whole room: she stands, he looks up at her, the cord lies loose. It snaps tight and pulls him off his feet. Then close: both hands, and they hold
     snap = c.off(79) + .45; cut = snap + 1.15; w = lambda n: c.word(80, n); u = w(5) - .1
     if t < cut:
-        import exch_now as X, dialop as O; n = int(max(0, t - snap) * 11); x = -26 - (0 if t < snap else min(74, 8 + 8 * n)); go_ = t > snap; dx = slide(t, cut, 3, -3); her = 210
-        img = X.room(t, .6, [(once(O.standing, her), 24 + dx, -26 - round(4 * go(t, snap + .3, .6)), .86)], None, dx=dx, lamps=.55, tea=1.); img = over(img, [(once(X.chair, 3, 0), 74 + dx, 0, .7)]); L = once(_small, 'stumble', n % 6) if go_ else once(_small, 'stand', 'right' if t < snap * .72 else 'ear')
+        import exch_now as X, dialop as O; n = min(9, int(max(0, t - snap) * 11)); x = -26 - (0 if t < snap else min(74, 8 + 8 * n)); go_ = t > snap; dx = slide(t, cut, 3, -3); her = 200
+        img = X.room(t, .6, [(once(O.standing, her), 24 + dx, -20 - round(4 * go(t, snap + .3, .6)), .86)], None, dx=dx, lamps=.55, tea=1.); img = over(img, [(once(X.chair, 3, 0), 74 + dx, 0, .7)]); L = once(_small, 'stumble', n % 6) if go_ else once(_small, 'stand', 'right' if t < snap * .72 else 'ear')
         ex, ey = 240 + x + (-48 if go_ else -7), 165 if go_ else 157; p = [(-6, 158), (ex, ey)] if go_ else crv([(ex, ey), (ex - 5, ey + 34), (ex - 16, 226), (ex - 70, 231), (60, 226), (-10, 230)], False, 10)
         img = np.array(_wire(Image.fromarray(over(img, [(L, x, 0, .95)])), p, go_ and int(t * 30) % 2 and t < snap + .4)); return img
     two = cut; pull = track(t, (cut, 18.), (cut + .5, 6.), (T * .97, 9.)); shake = int(t * 7) % 2
@@ -162,14 +166,14 @@ def c11_ask(t, T, c):   # over her shoulder, through the wet glass. He looks up 
     P = turned(lids(t, close(t, (0, 'low'), (a - 1.2, 'calm'), (e + .5, 'low')), a - 1.25, a - .15, e + .02), round(dx), round(dy), 1., round(3 * soft), round(5 - 2 * soft + 2 * go(t, e, .4)), m if a - .05 < t < e else 'shut', round(1 - 2 * soft), 0, breath(t), flame(t), lean=round(2 * soft), px=-66)
     img = bloom(outdoors(t, .95), 170, -10, 230, (255, 176, 92), .30, 6); img = A.outglass(over(img, P), t, .5, d, .16); return A.motes(over(img, [(once(her_back), 12 - d, 2 + breath(t * .5), .95)]), t, 5, 6)
 def _up(fn, *a): return lift(R.up_q(getattr(R, fn), *a), QX - 40, QY)   # turned face, head leaned back
-def _beyond():   # what he looks at: the wood past her, one old pole that stands alone in the fog, and her sleeve at the edge, quite still
-    L = Layer(); k = L.poly([(396, -30), (402, -30), (404, 300), (394, 300)]) | L.rect(370, 58, 58, 4) | L.rect(376, 74, 46, 3); L.put(k, 'fog3', S(1)); L.put(k & ~sh(k, 1, 0), 'fog3', S(3)); return L
+def _beyond():   # what he looks at: the wood past her, and one old pole that stands alone in the fog
+    L = Layer(); k = L.poly([(357, -30), (363, -30), (365, 300), (355, 300)]) | L.rect(331, 58, 58, 4) | L.rect(337, 74, 46, 3); L.put(k, 'void', S(4)); L.put(k & ~sh(k, 1, 0), 'fog3', S(3)); return L
 def c11_where(t, T, c):   # from low, by the phone: he looks up, past her, into the wood. She did go out that night
     w = lambda n: c.word(108, n); e = c.off(108); q = w(6) - .25; f = once(_up, 'phone_arm_q'); li = flame(t)
     dx = track(t, (w(1), 5), (w(1) + .15, 8), (q, 8), (q + .12, 4), (e + .1, 4), (e + .22, 9)); dy = track(t, (w(1), -4), (w(1) + .15, -1), (q, -1), (q + .12, 2), (e + .1, 2), (e + .22, -2)); lid = lids(t, close(t, (0, 'calm'), (w(3), 'low'), (q, 'calm'), (e + .22, 'wide')), w(1), q, e + .12)
     n = round(track(t, (w(3), 0), (w(5), 1), (q, 1), (q + .4, -1))); b = breath(t); kn = round(track(t, (0, 2), (q, 2), (q + .3, 5), (e, 5), (e + .3, 7)))
     P = [(once(_lift, 'q_back', QX - 40, QY), 0, b, li)] + [(once(_up, *g), 0, n, li) for g in (('q_head',), ('q_eyes', lid, round(dx), round(dy), .9 if t > e + .2 else 1.), ('q_brows', round(3 * go(t, q, .3)), kn), ('q_mouth', 'press' if t > e else 'shut'), ('q_hat',))] + [(once(_lift, 'q_body', QX - 40, QY), 0, b, li * FALL), (f, 0, n, li)]
-    B = A.BOX(t, 1, round(4 * np.sin(t * .35))); fade = .9 - .5 * go(t, q, 1.4); B[2:2] = [(once(_beyond), slide(t, T, 4, -10), 0, fade)]; img = A.cord(compose(B + P), QX - 40 + 116, 216 + n, t); return A.motes(over(img, [(once(_hook_at, 58, 40), slide(t, T, 6, 0), 0, .72 * li)]), t, 10, 3)
+    B = A.BOX(t, 1, round(4 * np.sin(t * .35))); fade = .9 - .5 * go(t, q, 1.4); B[2:2] = [(once(_beyond), slide(t, T, 4, -10), 0, fade)]; img = A.cord(compose(B + P), QX - 40 + 116, 216 + n, t); return A.motes(over(img, [(once(_hook_at, 112, 36), slide(t, T, 6, 0), 0, .72 * li)]), t, 10, 3)
 def c11_know(t, T, c):   # over his shoulder: she stands bent at the glass, quite near. The others only ever hung up on her
     import dialop as O; w = lambda n: c.word(83, n); d = slide(t, T, 4, -4); tilt_ = round(track(t, (w(5), 0), (w(5) + .5, 3), (w(10), 3), (w(12), 0)))
     r = [(l, x + 74 + d, y + 6 + breath(t * .5), .72) for l, x, y, _ in O.big_parts(0)]; B = A.BOX(t, 1, -d); turn = round(track(t, (w(5), 0), (w(5) + .4, 5), (w(13) - .2, 5), (w(13) + .2, -4)))   # his head goes over to her, and back to the receiver

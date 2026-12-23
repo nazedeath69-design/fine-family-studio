@@ -366,14 +366,21 @@ def _dark(h, k=0):   # her shape far off in the night, no blacker than the trunk
     import dialop; L = dialop.turn_head(k, h); k = L.m > 0; q = L.s[k]; L.m[k] = MATS['fog3']; L.s[k] = .13 + .12 * (q - q.mean()) + .04 * streaks(L.m.shape, 8, 3, 20, axis=0)[k]; return L
 def stands(img, L, x, foot, li=1., a=.8, low=.30):   # something far off (a layer, middle 240, feet 236) as the night leaves it to be seen: a = 1 clear .. 0 gone in the fog; low = how much the ground fog takes of its feet
     if a <= 0: return img
-    L = once(_placed, L, R(x) - MID, R(foot) - FOOT); o = over(img, [(L, 0, 0, li)]); k = np.clip(a - low * np.clip(1 - (foot - YY) / 60, 0, 1) * (1.6 - a), 0, 1); k = np.floor(k * 10 + BAYER * .95) / 10; return (img + (o.astype(np.float32) - img) * k[..., None]).astype(np.uint8)
+    L = once(_placed, L, R(x) - MID, R(foot) - FOOT); o = over(img, [(L, 0, 0, li)]); k = np.clip(a - low * np.clip(1 - (foot - YY) / 60, 0, 1) * (1.6 - a), 0, 1); return (img + (o.astype(np.float32) - img) * k[..., None]).astype(np.uint8)
 def _bare():   # dead trunks at the edge of the light, left of the box
     L = Layer()
     for x, f, w_, n, b in ((166, 226, 9, .16, -9), (203, 234, 8, .18, 5), (274, 238, 8, .14, 6)): P.trunk(L, x, -PAD, f, w_, 'fog3', x, n, 1, b)
     branch(L, 168, 96, -40, 26, 2, 'fog3', 5, .16, 3); branch(L, 192, 118, -140, 22, 2, 'fog3', 8, .2, 3); return L
-def c1_box(t, T, c):   # fog, an empty road, one red box, somebody in it. One of the trunks at the edge of the light isn't a trunk; when he says that he answered, it looks round to him, and goes into the fog
-    a, g = c.word(0, 10), c.off(0) - .25; D_ = drift(t, T, -4, 5); img = roadside(t, figs=[me()], drift=D_, bell=ring(t, lambda t: t < a), x=316)
-    img = stands(img, _dark(104, int(np.clip((t - a - .3) / .14, 0, 4))), 220 + D_ * .6, 163, .9, .84 * (1 - float(ease((t - g) / .9)))); img = stands(img, once(_bare), 240 + D_ * .7, 172, .9, .80); return P.moth(img, t * .8, 336 + R(D_), 48)
+def _edge(k): return once(_bare) if k > 4 else merge(place(_dark(104, k), -20, -9), once(_bare))
+def bank(img, x, y, rx, ry, a):   # one thick bank of fog, middle (x, y), soft and without dots; whatever is behind it is gone from sight. a 0..1
+    if a <= 0: return img
+    n = np.roll(once(_bankn), R(x) - 240, 1); d = np.clip((1.5 - np.hypot((XX - x) / rx, (YY - y) / np.where(YY < y, ry, ry * .5)) + .50 * n) * 1.25, 0, 1); d = (d * d * (3 - 2 * d) * a)[..., None]; c = np.array((44, 76, 98)) + (13 * n + 16 * np.clip((YY - 60) / 100, 0, 1))[..., None] * np.array((.8, 1., 1.05)); return (img + (c - img) * d).clip(0, 255).astype(np.uint8)
+def _bankn(): b = blobs((H, W), 77, 34, 3); return (.65 * np.repeat(np.repeat(b[::2, :], 2, 0)[:H, :W // 3], 3, 1)[:, :W] + .35 * once(_mb))   # long lazy swathes
+def c1_box(t, T, c):   # fog, an empty road, one red box, somebody in it. One of the trunks at the edge of the light isn't a trunk; when he says that he answered, it looks round to him, and then a bank of fog comes by and takes it along
+    a = c.word(0, 10); D_ = drift(t, T, -4, 5); img = roadside(t, figs=[me()], drift=D_, bell=ring(t, lambda t: t < a), x=316)
+    q = max(0., (t - a) / (T - a)); k = 9 if q > .61 else int(np.clip((t - a - .3) / .14, 0, 4))   # 9: in the middle of the fog bank she is gone
+    img = stands(img, once(_edge, k), 240 + D_ * .7, 172, .9, .82); f = bank(img, 70 + 300 * q * .82, 122, 88, 78, float(ease(q * 3)) * float(ease((1 - q) * 3.2))); u = XX - 316 - R(D_)
+    img = np.where(((u > -39) & (u < 38) & (YY > 58 + np.abs(u) * .15) & (YY < 210))[..., None], img, f); return P.moth(img, t * .8, 336 + R(D_), 48)
 
 def _front():   # the front of the phone, close: black bakelite, clock, and the top of the dial below it
     L = Layer(); g = np.clip(.62 - .0014 * L.yy - .0011 * np.abs(L.xx - 190) + .06 * blobs(L.m.shape, 91, 40, 2), .06, .8); L.put(L.m == 0, 'coat', g)

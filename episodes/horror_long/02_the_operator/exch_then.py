@@ -420,7 +420,8 @@ def _pen(k):   # her hand with the pencil, tip at (60, 60); k = small strokes
     L = Layer(); P = way(60, 60, .95, 1, 40 + 3 * (k % 2)); tb(L, [(*P(4), 1.4), (*P(16), 3.2), (*P(50, 3), 3.4), (*P(85, 6), 3.4), (*P(120, 9), 3.4), (*P(160, 12), 3.4)], 'glow', 4, 1.4); L.put(L.ell(*P(3), 1.6, 1.6), 'void', S(2)); fist(L, lambda u, v=0: P(u - 6, v - 2), .95, 1, 1); return L
 def log_page(t, T1_):   # every night the same line; she never writes anything else. Each row takes less time than the one before
     e = np.cumsum([1, .8, .62, .48, .38, .30]); e = e / e[-1] * T1_; i = int(np.searchsorted(e, min(t, T1_ - 1e-3), 'right')); s0 = e[i - 1] if i else 0; f = min(1, (t - s0) / (e[i] - s0) / .82); w_ = 292; x = RX + w_ * f
-    day = .82 + .16 * np.cos(np.pi * 2 * (t - s0) / (e[i] - s0) + np.pi) * (i > 0); P = _page().copy(); q = P.m == MATS['paper']
+    p_ = (t - s0) / (e[i] - s0); day = .82 + .16 * np.cos(np.pi * p_) if i == 0 else .66 + (.16, .10, .05, 0, 0)[i - 1] * (1 - np.cos(2 * np.pi * p_));
+    P = _page().copy(); q = P.m == MATS['paper']
     for j in range(i + 1): k = _ink()[j]; k = k * (P.xx < x) if j == i else k; P.put(q & (k > .42), 'jean', S(3)); P.put(q & (k > .75), 'jean', S(2))
     li = day * (.80 + .25 * lamp(120, 60, 330)); L, a, b = moved(_pen(int(t * 11) % 2), x - 58, RY + 25 * i - 63 - 3 * (int(t * 13) % 2) - round(8 * (f >= 1))); return tint(X.compose([(P, 0, 0, li), (L, a, b, li)]), (.80, .92, 1.08), 1)
 def last_night(t, T, c):

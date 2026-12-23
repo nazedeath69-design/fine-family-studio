@@ -113,12 +113,11 @@ def track(t, *keys):   # (time, value) steps: the last one reached. For eyes and
     return ([v for a, v in keys if t >= a] or [keys[0][1]])[-1]
 
 # ------------------------------------------------------------------ other angles
-def outglass(img, t, li=.5, dx=0, veil=.2):   # the finished inside, now seen from OUTSIDE: night mirrored in the pane, wet runs, and the bars dark against the lamp
-    import dialop; q = XX * .8 + YY * .5; band = ((q > 330) & (q < 368) | (q > 378) & (q < 386)) * .10; f = img.astype(np.float32); f += (np.array((58, 92, 112)) - f) * (veil * lay(_mirrored) + band)[..., None]
+def outglass(img, t, li=.5, dx=0, veil=.14):   # the finished inside, now seen from OUTSIDE: two bands of night on the pane, wet runs, and the bars dark against the lamp
+    import dialop; q = XX * .8 + YY * .5; band = ((q > 330) & (q < 368) | (q > 378) & (q < 386)) * .10; f = img.astype(np.float32); f += (np.array((58, 92, 112)) - f) * (veil + band)[..., None]
     for i, (a, b, c_) in enumerate(np.random.default_rng(12).random((34, 3))):   # drops that sit, and a few that run
         x, y = int(98 + a * 284 + dx), int((b * 196 + (i % 6 == 0) * (12 + 16 * c_) * t) % 204); n = 1 + (i % 6 == 0) * 11; k = slice(max(0, y - n), y + 1); f[k, x] += (np.array((170, 206, 214)) - f[k, x]) * .3; f[y, x] = (196, 222, 226)
     return over(f.clip(0, 255).astype(np.uint8), [(dialop.frame_(), dx, 0, li)], (.86, .94, 1.12))
-def _mirrored(): return .55 + .72 * (lay(_night).m[PAD:PAD + H, PAD:PAD + W] == MATS['fog1'])   # the wood behind the camera, faint in the pane
 def _behind():   # Wren from behind, near the lens and out of the light: the outline of his own front parts turned round (so the receiver is on screen RIGHT), hair where the face would be, no pin
     a = {n: lift(getattr(wren, n)(), FX, FY) for n in ('f_back', 'f_head', 'f_hat', 'f_body', 'phone_arm')}; L = Layer(); g = streaks(L.m.shape, 6, 5, 16, 0); hd, ht, ar = (a[n].m > 0 for n in ('f_head', 'f_hat', 'phone_arm')); q = a['f_hat']
     for n in ('f_back', 'f_body'): k = a[n].m > 0; L.m[k] = a[n].m[k]; L.s[k] = a[n].s[k] * .42
@@ -133,7 +132,7 @@ def _tall():   # somebody very tall right behind the glass: the head is above th
     for sd in (-1, 1): L.put(shape(L, [(c + sd * 2, -14), (c + sd * 26, -16), (c + sd * 27, -2), (c + sd * 14, 5), (c + sd * 4, 0)]), 'white', S(2))
     for i in range(11):
         for sd in (-1, 1): dialop.cable(L, [(c + sd * (20 + 3 * i), -50), (c + sd * (24 + 3.4 * i), 20), (c + sd * (22 + 3 * i + 4 * np.sin(i * 2)), 56 + 17 * (i % 4))], 3, 2, 4)
-    dialop.hands(L, c, 122, 2.6, 3); return L
+    dialop.hands(L, c, 122, 2.6, 2); return L
 def tall_at(t, x, li=1.): return (lay(_tall), round(x - 240 + 5 * np.sin(t * 4.2)), 22 + round(1.5 * np.sin(t * 8.4)), li)   # she walks: a long slow step, the body gives a little on each
 def lidat(t, lid, *at):   # a lid with blinks at chosen seconds only
     u = next((t - a for a in at if a <= t < a + .19), None); return lid if u is None else 'shut' if .05 <= u < .13 else 'half'
