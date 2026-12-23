@@ -76,11 +76,11 @@ def _chair(turn, cables, s, x, y):
     if cables: _cables(L, cables, s, vis, Q, seen, hgt)
     return outline(L)
 WOUNDS = [(16, 128, 1.), (-36, 84, .85), (40, 58, .8), (-20, 172, .7)]   # where they come out of the leather: (q, v, size)
-ROOTS = [   # hand-drawn ways of the cables, from each wound: (thickness, (dq, dv) steps)
- [(6, (6, -20), (3, -52), (12, -90), (8, -150)), (5, (-10, -14), (-20, -40), (-16, -80), (-26, -124), (-22, -160)), (5, (12, 6), (30, 14), (46, -8), (52, -50), (62, -100), (60, -160)), (4, (-8, 18), (-4, 40), (4, 62), (0, 100)), (4, (10, 20), (22, 36), (20, 60), (30, 82)), (3, (-14, 4), (-30, 16), (-42, 10), (-54, 26))],
- [(6, (-4, -18), (-10, -50), (-4, -110)), (5, (-12, -8), (-26, -20), (-30, -60), (-36, -114)), (4, (-10, 16), (-24, 34), (-26, 70), (-32, 112), (-28, 130)), (3, (10, 12), (18, 30), (12, 54), (18, 84)), (4, (10, -12), (20, -36), (16, -80), (20, -114))],
- [(5, (4, -20), (-4, -50), (2, -90)), (4, (12, -10), (26, -30), (24, -90)), (4, (10, 16), (22, 44), (18, 84), (26, 118)), (3, (-12, -8), (-24, -28), (-20, -90))],
- [(4, (-8, -14), (-18, -30), (-34, -34), (-42, -60), (-40, -110), (-48, -200)), (4, (6, 16), (12, 34), (8, 50)), (3, (-8, 12), (-20, 24), (-26, 40)), (3, (8, -12), (6, -34), (14, -52))]]
+ROOTS = [   # ways of the cables from each wound, mostly along the slit, so that they never look like legs: (thickness, (dq, dv) steps)
+    [(6, (3, 12), (4, -14), (12, -70), (8, -150)), (5, (-5, 9), (-12, -14), (-18, -70), (-22, -160)), (5, (6, 6), (14, -20), (34, -70), (58, -160)), (4, (-3, -10), (-7, 16), (2, 62), (0, 110)), (4, (5, -8), (10, 20), (20, 60), (24, 84))],
+    [(6, (-2, 10), (-4, -14), (-8, -64), (-4, -114)), (5, (-6, 7), (-14, -16), (-28, -64), (-36, -114)), (4, (-3, -8), (-8, 18), (-20, 68), (-26, 126)), (4, (5, 6), (10, -18), (16, -72), (20, -114))],
+    [(5, (2, 10), (4, -12), (0, -52), (2, -90)), (4, (5, 7), (12, -16), (22, -54), (24, -90)), (4, (3, -7), (8, 16), (18, 70), (26, 118))],
+    [(4, (-2, 7), (-10, -16), (-36, -74), (-48, -200)), (4, (3, -6), (8, 14), (12, 42), (8, 54))]]
 AWAY = ((-30, 0, 4, ((-30, -12), (-70, 34), (-130, 58), (-200, 20), (-290, -30))), (34, 0, 3.4, ((26, -14), (62, 22), (120, 40), (190, 4), (290, -44))), (-62, 0, 5, ((-18, -4), (-40, 50), (-80, 104), (-150, 118), (-290, 66))), (64, -20, 4, ((16, 0), (34, 60), (72, 120), (150, 128), (290, 84))))
 def _cables(L, stage, s, vis, Q, seen, hgt):
     big = s > .8; z = s if big else s * 1.25
@@ -215,7 +215,8 @@ def _wall_near():   # behind the big chair: lamps every 18 px, rows 26 px apart,
 NEAR_LAMP = (402, 60)
 def near_board(t, dx=0, on=1., light=.6, parts=()):
     """-> finished picture (H, W, 3): the dead board close behind the big chair_back() (which stands at its own 240, 236). Give the chair and whoever sits in it as parts, compose() style, light about .9."""
-    dx = round(dx); x, y = NEAR_LAMP; fl = on * (.92 + .08 * np.sin(t * 1.7)); wm = lamp(x + dx, y, 130, fl); b = _slant() * light; img = night(compose([(lay(_wall_near), dx, 0, .42 + .30 * b + .9 * wm)] + [(L, a, c, q * (.72 + .35 * b + .7 * wm)) for L, a, c, q in parts])); img = shine(img, b, .16); x += dx
+    dx = round(dx); x, y = NEAR_LAMP; fl = min(1., on * (.92 + .08 * np.sin(t * 1.7)));   # over 1 the bead would run over 255 and turn green
+    wm = lamp(x + dx, y, 130, fl); b = _slant() * light; img = night(compose([(lay(_wall_near), dx, 0, .42 + .30 * b + .9 * wm)] + [(L, a, c, q * (.72 + .35 * b + .7 * wm)) for L, a, c, q in parts])); img = shine(img, b, .16); x += dx
     if on > 0 and not any(L.m[y + PAD - c, x + PAD - a] for L, a, c, _ in parts): img = bloom(img, x, y, 90, (226, 122, 36), .30 * fl, 6); img = bloom(img, x, y, 20, (255, 184, 84), .6 * fl, 4); k = np.hypot(XX - x, YY - y) < 2.6; img[k] = np.array((255, 208, 112)) * (.3 + .7 * fl); img[y - 1, x + 1] = (255, 244, 206)
     return motes(img, t, .25 + .6 * b, 60, 7)
 def _slant():   # one broad soft shaft of moonlight from the upper right
@@ -385,20 +386,20 @@ def _wall_close():
     import reading as R_; L = Layer(); g = streaks(L.m.shape, 91, 8, 36); n = blobs(L.m.shape, 92, 44, 3); L.put(L.m == 0, 'wood2', np.clip(.31 + .05 * g + .05 * n, 0, 1)); r = np.random.default_rng(5)
     for j in range(-1, 3):
         for i in range(-1, 6):
-            x, y = 44 + 98 * i, 88 + 92 * j; cell(L, x, y, 7, 900 + i * 9 + j, 88); q = L.rect(x - 44, y + 14, 88, 15); L.put(sh(q, 1, 2), 'void', S(1)); L.put(q, 'metal', S(3)); L.rim(q, 1, -1, .2, -.15); q = L.rect(x - 42, y + 16, 84, 11); L.put(q, 'paper', np.clip(.50 + .05 * r.normal() + .05 * n + .04 * g, 0, 1)); L.add(L.rect(x - 42, y + 16, 84, 1), -.14)
-            if (i, j) == (2, 0): o = Layer(); o.text(round(x - ImageDraw.Draw(Image.new('L', (4, 4))).textlength('RIVER ROAD BOX', fnt(8)) / 2), y + 16, 'RIVER ROAD BOX', 'void', S(0)); L.put(o.m > 0, 'void', S(0))
-            else: L.put(q & (R_.pencil(L.m.shape, [[(x - 36 + (a + .2 * b) * 4.2, y + 25 - b * 4.2) for a, b in s_] for s_ in R_.words(' '.join(r.choice(R_.FAKE) for _ in range(int(r.integers(1, 3)))), r, .3, .7)[0]], 1.) > .4), 'paper', S(3))   # names nobody can read any more
-            for a in (-43, 42): dab(L, x + a, y + 21, 1, 1, 'void', S(0))
+            x, y = 44 + 98 * i, 88 + 92 * j; cell(L, x, y, 7, 900 + i * 9 + j); yl = y + 38; q = L.rect(x - 44, yl - 2, 88, 15); L.put(sh(q, 1, 2), 'void', S(1)); L.put(q, 'metal', S(3)); L.rim(q, 1, -1, .2, -.15); q = L.rect(x - 42, yl, 84, 11); L.put(q, 'paper', np.clip(.50 + .05 * r.normal() + .05 * n + .04 * g, 0, 1)); L.add(L.rect(x - 42, yl, 84, 1), -.14)
+            if (i, j) == (2, 0): L.add(q, .16); o = Layer(); o.text(round(x - ImageDraw.Draw(Image.new('L', (4, 4))).textlength('RIVER ROAD BOX', fnt(8)) / 2), yl, 'RIVER ROAD BOX', 'void', S(0)); L.put(o.m > 0, 'void', S(0))
+            else: L.put(q & (R_.pencil(L.m.shape, [[(x - 36 + (a + .2 * b) * 4.2, yl + 9 - b * 4.2) for a, b in s_] for s_ in R_.words(' '.join(r.choice(R_.FAKE) for _ in range(int(r.integers(1, 3)))), r, .3, .7)[0]], 1.) > .4), 'paper', S(3))   # names nobody can read any more
+            for a in (-43, 42): dab(L, x + a, yl + 5, 1, 1, 'void', S(0))
             L.put(L.rect(x - 9, y - 10, 18, 1) & (g > -.2), 'white', S(3))
-    for i, (P, w_) in enumerate((([(-30, 176), (40, 156), (110, 186), (142, 231)], 7), ([(520, 226), (430, 262), (380, 212), (352, 160), (338, 139)], 6), ([(520, 30), (452, 60), (420, 40), (392, 12), (380, -30)], 8), ([(-30, 20), (30, 52), (62, 30), (60, -30)], 5))): cable(L, P, w_, 110 + i, 6)
-    for x, y in ((142, 231), (338, 139)): q = L.ell(x, y, 7, 7); L.put(grow(q), 'void', S(0)); L.put(q, 'near', S(2)); L.rim(q, 1, -1, .3, -.1)
+    for i, (P, w_) in enumerate((([(-30, 176), (40, 156), (110, 176), (142, 210)], 7), ([(520, 226), (430, 262), (380, 212), (352, 146), (338, 118)], 6), ([(520, 30), (452, 60), (420, 40), (392, 12), (380, -30)], 8), ([(-30, 20), (30, 52), (62, 30), (60, -30)], 5))): cable(L, P, w_, 110 + i, 6)
+    for x, y in ((142, 210), (338, 118)): q = L.ell(x, y, 7, 7); L.put(grow(q), 'void', S(0)); L.put(q, 'near', S(2)); L.rim(q, 1, -1, .3, -.1)
     return L
 def _lampshot(t, on, dx, dy, feel):
     x, y = 240 + dx, 88 + dy; br = on * (.90 + .10 * np.sin(t * 1.6)); wm = lamp(x, y, 170, br); img = compose([(lay(_wall_close), dx, dy, .40 + .10 * _slant() + .75 * wm + .5 * lamp(x, y, 60, br))]); q = np.clip(wm * 2.2, 0, 1)[..., None]; img = (night(img) * (1 - q) + img * q).astype(np.uint8)
     img = bloom(bloom(img, x, y, 150, (226, 116, 32), .26 * br, 7), x, y, 44, (255, 164, 62), .42 * br, 5); d = np.hypot(XX - x, YY - y)   # then the glass bead itself
     for r_, col in ((6.6, (206, 96, 24)), (5.6, (246, 160, 52)), (4.2, (255, 204, 100)), (2.4, (255, 240, 190))): k = d < r_; img[k] = (img[k] * (1 - br) + np.array(col) * br).astype(np.uint8)
-    img[y - 4:y - 2, x + 2:x + 4] = (255, 252, 236); return feeler(img, (386 + dx, 272), [(-18, -28), (-34, -66), (-26, -108), (-52, -136), (-84, -140), (-104, -152)], feel, t, 3)
-def c5_lamp(t, T, c): dx, dy = drift(t, T, 5, -5), drift(t, T, 3, -2); return motes(_lampshot(t, .22 + .78 * ramp(t, -.1, .9), dx, dy, .15 + .55 * ramp(t, T * .35, T)), t, .22 + .5 * lamp(240 + dx, 88 + dy, 150), 60, 21, (230, 186, 126))
+    img[y - 4:y - 2, x + 2:x + 4] = (255, 252, 236); return feeler(img, (386 + dx, 272), [(-18, -28), (-34, -66), (-26, -108), (-50, -136), (-78, -150), (-102, -161)], feel, t, 3)
+def c5_lamp(t, T, c): dx, dy = drift(t, T, 5, -5), drift(t, T, 3, -2); return motes(_lampshot(t, .8 + .2 * ramp(t, 0, 1.5), dx, dy, .15 + .55 * ramp(t, T * .35, T)), t, .22 + .5 * lamp(240 + dx, 88 + dy, 150), 60, 21, (230, 186, 126))
 def c9_lamp(t, T, c): return motes(_lampshot(t + 5, 1., drift(t, T, -2, -6), drift(t, T, 0, 3), .92), t + 9, .22 + .5 * lamp(240, 88, 150), 60, 22, (230, 186, 126))
 
 # ---- c5_chair: only her voice, and the chair
@@ -433,6 +434,7 @@ def c9_cord(t, T, c):
     dy = drift(t, T, -6, 6); b = _slant(); L, up_ = lay(_climb); way = crv(CORD, False, 14)[:-1] + up_; x, y = way[int(ramp(t, .1, T * .66) * (len(way) - 1))]; y += dy; eye = lamp(x, y, 92, 1.1 * (1 - .3 * ramp(t, T * .7, T)))   # our look goes along it as a soft light
     li = .58 + .22 * b + .5 * eye; img = shine(night(compose([(lay(_hall), 0, dy, li - .06), (lay(_chair9), 0, dy, li + .34), (lay(_cord9), 0, dy, li + .5), (L, 0, dy, li + .5)]), .9), b, .13); k = np.hypot(XX - x, YY - y)
     s_ = slice(PAD - dy, PAD - dy + H), slice(PAD, PAD + W); cord = (lay(_cord9).m[s_] == MATS['fog3']) | (L.m[s_] == MATS['fog3']); img[cord & (k < 26)] = (168, 206, 220)
+    img = amber(img, 401, 37 + dy, .92 + .08 * np.sin(t * 1.7), 1.3)   # the one living lamp, to the right of the chair as in near_board()
     im = Image.fromarray(img); d = ImageDraw.Draw(im); j = int(ramp(t, .1, T * .66) * (len(way) - 1)); p = [(round(a) + 1, round(e) - 1 + dy) for a, e in way[:j + 1]]
     if j > 1: d.line(p, fill=(96, 136, 160), width=1); d.line(p[-9:], fill=(236, 248, 250), width=2)   # what we have followed stays lit
     img = np.array(im)

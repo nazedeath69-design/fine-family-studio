@@ -215,7 +215,7 @@ def _behind(L, P, z, stage):
         k = part(L, Q(L, P, [(-24 * wd, 38 + o), (-27 * wd, 22 + o), (-15, 8 + o), (2, 4 + o), (19, 10 + o), (28 * wd, 25 + o), (22 * wd, 42 + o), (0, 50 + o)]), *hm(2))
         for pts, w, n in (([(-21, 38), (-19, 18), (1, 10), (18, 19)], 9, 3), ([(23, 36), (21, 20), (4, 13), (-10, 21)], 8, 1), ([(-14, 40), (-10, 24), (3, 19), (13, 27)], 7, 3), ([(14, 41), (12, 28), (3, 25), (-4, 31)], 6, 2)): q = k & lk(L, P, z, [(a * wd, b + o) for a, b in pts], w, .3, .5); pt(q, hm(n)); pt(q & ~sh(q, 0, 1), hm(n + 1))
     if stage < 2.9: b = [P(*p) for p in crv([(-50, 98), (-53, 74), (-39, 48), (0, 33), (39, 48), (53, 74), (50, 98)], False)]; w = max(2, round(4 * z)); k = L.line(b, w); L.put(grow(k) & ~k, 'void', S(2)); L.put(k, 'metal', S(4)); L.put(k & ~sh(k, 1, 1), 'metal', S(6))
-    x, y = P(53, 110); k = part(L, L.ell(x, y, 6 * z, 15 * z), 'void', 6); L.put(k & (L.xx < x - 1) & (np.abs(L.yy - y) < 8 * z), 'metal', S(5))
+    x, y = P(-53, 110); k = part(L, L.ell(x, y, 6 * z, 15 * z), 'void', 6); L.put(k & (L.xx > x + 1) & (np.abs(L.yy - y) < 8 * z), 'metal', S(5))
     for i, (a, b, t0, shine) in enumerate(FALL):
         p = float(np.clip((stage - t0) / .9, 0, 1))
         if p <= 0: continue
@@ -262,10 +262,10 @@ RIV, OTH = (66, 93), (390, 93)   # the two lamps of her night: River Road box on
 jx, jy = (lambda c: 12 + 54 * c), (lambda r: 54 + 56 * r)
 @lru_cache(None)
 def board():   # the board of exch_then.board_close from a seat in front of it: same sockets, other lines, so that her head hides none of the two that matter
-    L = Layer(); E.field(L, 8); O = [q for q in E.NAMES if not (q[0].startswith('RIVER') or q[0].startswith('CELLAR'))] if isinstance(E.NAMES[0], (tuple, list)) else [q for q in E.NAMES if not q.startswith(('RIVER', 'CELLAR'))]; own = lambda w: next(q for q in E.NAMES if (q if isinstance(q, str) else q[0]).startswith(w))
+    L = Layer(); E.field(L, 8); own = lambda w: next(q for q in E.NAMES if q.startswith(w)); FIX = {(1, 0): own('TOWN'), (1, 1): own('RIVER'), (1, 2): own('INN'), (1, 7): own('CELLAR')}; O = iter([q for q in E.NAMES if q not in FIX.values()])   # RIVER ROAD always between TOWN LINE and INN
     for r in range(-1, 5): y = round(jy(r) - 27.5); L.put(L.rect(-PAD, y, W + 2 * PAD, 1), 'void', S(2)); L.put(L.rect(-PAD, y + 1, W + 2 * PAD, 1), 'mahog', S(5))
     for r in range(4):
-        for c in range(9): E.socket(L, jx(c), jy(r), 1, own('RIVER') if (r, c) == (1, 1) else own('CELLAR') if (r, c) == (1, 7) else O[(r * 9 + c) % len(O)])
+        for c in range(9): E.socket(L, jx(c), jy(r), 1, FIX.get((r, c)) or next(O))
     step(L, (L.m == MATS['paper']) & ~L.rect(28, 120, 76, 30) & ~L.rect(352, 120, 76, 30), -1)   # the other names stay quiet behind her face
     for c, r, e, m in ((0, 2, 34, 'red'), (2, 0, 136, 'bank'), (8, 0, 424, 'red'), (6, 1, 366, 'coat'), (8, 2, 462, 'bank'), (3, 0, 150, 'red')):   # callers who are talking
         x, y = jx(c), jy(r); p = [(x, y + 12), (x + (e - x) * .15, y + 46), (x + (e - x) * .7, y + 96), (e, 300)]; k = L.line(crv(p, False), 3); L.put(sh(k, 2, 1), 'void', S(2)); L.put(grow(k) & ~k, 'void', S(2)); L.put(k, m, S(3)); L.put(k & ~sh(k, 1, 0), m, S(5)); q = part(L, L.rect(x - 3, y - 2, 6, 15), m, 4); tone(L, q & (L.xx < x - 1), 6); q = L.rect(x - 3, y - 2, 6, 3); L.put(q, 'brass', S(5)); L.put(q & (L.xx < x), 'brass', S(6))

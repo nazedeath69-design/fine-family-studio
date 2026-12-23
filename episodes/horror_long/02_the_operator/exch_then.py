@@ -181,9 +181,9 @@ def room(t, lamps, rain=0, parts=(), warm=1., clock=(3, 13.), extra=(), sky=.18)
 
 # ================================================================== the board near by
 NAMES = ['MILL|LANE', 'DR|HOBBS', 'BAKERY', 'CHAPEL', 'WEIR|FARM', 'POST|OFFICE', 'MRS|OAKES', 'FERRY', 'SCHOOL',
-         'HILL|FARM', 'OLD|FORGE', 'MR|HALE', 'DAIRY', 'TOWN|LINE', 'RIVER RD|BOX', 'INN', 'LOCK|HOUSE', 'SAW|MILL',
+         'HILL|FARM', 'OLD|FORGE', 'MR|HALE', 'DAIRY', 'TOWN|LINE', 'RIVER RD|BOX', 'INN', 'CELLAR|ROW', 'SAW|MILL',
          'NURSE|PRICE', 'BRIDGE|FARM', 'GROCER', 'STATION', 'FIRE|BELL', 'MISS|LARK', 'QUARRY', 'VET', 'LOW|FIELD',
-         'CELLAR|ROW', 'HIGH|STREET', 'MANOR', 'TAILOR', 'WATER|LANE', 'ELM|FARM', 'DEPOT', 'BANK', 'NORTH|ROAD']
+         'LOCK|HOUSE', 'HIGH|STREET', 'MANOR', 'TAILOR', 'WATER|LANE', 'ELM|FARM', 'DEPOT', 'BANK', 'NORTH|ROAD']
 RIVER_C, TOWN_C = (1, 5), (1, 4)
 jack = lambda r, c: (24 + 54 * c, 35 + 56 * r)   # middle of the hole; its lamp sits 17 above it
 def tw(t, f): return round(ImageDraw.Draw(Image.new('L', (4, 4))).textlength(t, f))
@@ -350,7 +350,7 @@ def _clock_wall():
     L = Layer(); x, y = L.xx, L.yy; pat = (x % 28 < 2) * -.09 + ((np.abs((x % 28) - 15) + np.abs((y % 30) - 15)) < 5) * .06 - (((np.abs((x % 28) - 15) + np.abs((y % 30) - 15)) < 2)) * .06
     L.put(np.ones_like(x, bool), 'wall', S(4) + pat); g = streaks(L.m.shape, 21, 10, 50)
     k = L.rect(-PAD, 118, W + 2 * PAD, 200); L.put(k, 'mahog', S(2) + .02 + .05 * streaks(L.m.shape, 8, 30, 120, keep=.8)); k = L.rect(-PAD, 98, W + 2 * PAD, 16); L.put(k, 'mahog', S(5) + .05 * g); L.put(L.rect(-PAD, 97, W + 2 * PAD, 1), 'void', S(2)); L.put(L.rect(-PAD, 98, W + 2 * PAD, 1), 'mahog', S(7)); L.put(L.rect(-PAD, 106, W + 2 * PAD, 1), 'mahog', S(3)); L.put(L.rect(-PAD, 114, W + 2 * PAD, 3), 'mahog', S(2)); L.put(L.rect(-PAD, 117, W + 2 * PAD, 2), 'brass', S(5)); L.put(L.rect(-PAD, 117, W + 2 * PAD, 1), 'brass', S(7)); L.put(L.rect(-PAD, 119, W + 2 * PAD, 2), 'void', S(2))
-    for i, n in enumerate(('OLD|FORGE', 'MR|HALE', 'DAIRY', 'RIVER ROAD|BOX', 'INN')): socket(L, 48 + 96 * i, 164, 1.7, n)
+    for i, n in enumerate(('MR|HALE', 'DAIRY', 'TOWN|LINE', 'RIVER ROAD|BOX', 'INN')): socket(L, 48 + 96 * i, 164, 1.7, n)
     return L
 CX_, CY_, CR = 138, 60, 52
 @lru_cache(None)
@@ -377,14 +377,14 @@ def _plug_board():
     L = Layer(); field(L, 14)
     for y in (PY - 60, PY + 72): L.put(L.rect(-PAD, y, W + 2 * PAD, 2), 'void', S(2)); L.put(L.rect(-PAD, y + 2, W + 2 * PAD, 1), 'mahog', S(5))
     for i, n in enumerate(('TOWN|LINE', 'RIVER ROAD|BOX', 'INN', 'CELLAR|ROW')): socket(L, PX - 124 + 124 * i - (12 if i == 3 else 0), PY, 2, n, off=-17 * (i == 1))
-    for i, n in enumerate(('SAW|MILL', 'STATION', 'VET', 'QUARRY')): socket(L, PX - 124 + 124 * i, PY + 134, 2, n)
+    for i, n in enumerate(('FIRE|BELL', 'MISS|LARK', 'QUARRY', 'VET')): socket(L, PX - 124 + 124 * i, PY + 134, 2, n)
     return L
 def c7_plug(t, T, c):   # her hand on the plug. A very long pause. Then the amber lamp goes out, in the same moment as the click of sound.py; the rain light stands still from then on
     d = c.off(59) + .06; k = t - d; z = 1.4; pull = 0 if k < 0 else 7 if k < .1 else 16 if k < .2 else 38; press = 2 if -.7 < k < .4 else 1 if t > d * .45 else 0; v = 1. if k < .1 else .55 if k < .2 else .25 if k < .32 else 0
     sink = 0 if k < .3 else round(9 * ease((k - .3) / 2.2)); H_ = held(PX, PY, z, 1, pull, True, 'red', press); o = 1 if k < -.7 and (t % 3.1) > 1.7 else 0   # she breathes
     X0, Y0 = PX, PY - 34; bx = PX + 236; u = t % 1.7; b = np.clip(np.minimum(u, .95 - u) * 8, 0, .9); dy = -round(5 * ease(t / T))
     li = .66 + wet(min(t, d)) + v * .95 * lamp(X0, Y0, 270, 1, 1.15) + .30 * b * lamp(bx, Y0, 90); g = {(0,): v, (1,): b}
-    pos = lambda i: ((X0, bx)[i], PY); img = X.compose([(_plug_board(), 0, dy, li), (lamp_layer(g, 2, pos, 'lp'), 0, dy, 1), (H_, o, sink + dy + o, np.minimum(li, 1.0) + .04)], .8)
+    pos = lambda i: ((X0, bx)[i], PY); img = X.compose([(_plug_board(), 0, dy, li), (lamp_layer(g, 2, pos, 'lp'), 0, dy, 1), (H_, o, sink + dy + o, (np.minimum(li, 1.0) + .04) * (.7 + .3 * v))], .8)
     img = tint(img, COLD, .30 + .5 * (1 - v)); img = halo(img, X0, Y0 + dy, v, 74, .62); return halo(img, bx, Y0 + dy, b, 34, .45)
 @lru_cache(None)
 def sheet():   # a new machine under a white sheet, on wheels
@@ -400,10 +400,26 @@ def calendar(i):
     if i > 2: L.m[(L.xx - 181 + 104 - L.yy) < (i - 2) * 6] = 0
     return L
 @lru_cache(None)
-def porter(k, n):   # a man in a hat and coat carries a box out, to the left; seen against the light
-    import tobias; L = flip(tobias.standing(f'walk{k}', 'driver')); q = (L.m == MATS['red']) | (L.m == MATS['glow']) | (L.m == MATS['jean']); L.m[q] = MATS['coat']; q = (L.yy > 188) & ((L.m == MATS['skin']) | (L.m == MATS['white'])); L.put(q, 'coat', S(3)); x = 236; hx = 237; ys = np.where((L.m > 0).any(1))[0][0] - PAD; part(L, L.poly([(hx - 13, ys + 13), (hx - 12, ys - 1), (hx - 3, ys + 1), (hx + 9, ys - 2), (hx + 13, ys + 13)]), 'coat', 5); L.put(L.rect(hx - 12, ys + 9, 25, 3), 'coat', S(2)); part(L, L.poly([(hx - 21, ys + 16), (hx - 13, ys + 12), (hx + 13, ys + 12), (hx + 19, ys + 15), (hx + 13, ys + 17), (hx - 14, ys + 18)]), 'coat', 5); k_ = L.rect(x - 28, 166, 30, 22); part(L, k_, 'wood', 5); L.put(L.rect(x - 28, 166, 30, 4), 'wood', S(6)); L.put(L.rect(x - 28, 175, 30, 1), 'wood', S(3))
-    if n: [L.put(L.rect(x - 24 + 7 * i, 160, 2, 6), ('red', 'coat', 'bank')[i], S(5)) for i in range(3)]; [L.put(L.rect(x - 24 + 7 * i, 157, 2, 3), 'brass', S(6)) for i in range(3)]
-    part(L, L.ell(x - 14, 186, 4, 3), 'skin', 5); return L
+def porter(k, n):   # the others leave, to the left, soles at y 246, middle x 240: 0 a stout man, flat cap and white moustache; 1 a young woman, headscarf and pale coat. k = 0..7, the standing foot goes back 6 px a step
+    L = Layer(); x = L.xx; bob = -(k % 4 in (1, 2)); hip = 194 + bob
+    def leg(i):
+        p = (k + 4 * i) % 8; ax, up = ((-9, 0), (-3, 0), (3, 0), (9, 0), (9, 4), (2, 7), (-6, 5), (-11, 2))[p]; ax += 240; ay = 240 - up; d = np.hypot(ax - 240, ay - hip); h = max(0., 24.1 ** 2 - (d / 2) ** 2) ** .5; kx, ky = (240 + ax) / 2 - h * (ay - hip) / d, (hip + ay) / 2 + h * (ax - 240) / d
+        if n == 0: tb(L, [(240, hip, 8), (kx, ky, 6.6), (ax, ay, 5)], 'coat', 4 - i, 1.4)
+        else: tb(L, [(240, hip, 6), (kx, ky, 4.6), (ax, ay, 3)], 'skin', 4 - i, 1.4)
+        part(L, L.poly([(ax - 12, ay + 6), (ax - 10, ay + 2), (ax - 3, ay - 2), (ax + 5, ay - 2), (ax + 6, ay + 6)]), 'wood' if n == 0 else 'red', 3 - i)
+    leg(1); y = bob; Z = lambda pts: [(a, b + y, *r) for a, b, *r in pts]
+    if n == 0:   # shirt sleeves, waistcoat over a round belly
+        leg(0); k_ = part(L, shape(L, Z([(234, 146), (226, 160), (221, 178), (226, 194), (252, 195), (257, 174), (254, 153), (245, 144)])), 'plum', 4); step(L, k_ & (x > 247), -1); step(L, k_ & (x < 227), 1); tb(L, Z([(241, 147, 6), (238, 138, 5.5)]), 'skin', 4, 1)
+        f = part(L, shape(L, Z([(229, 120), (227, 127), (223, 131), (227, 134), (227, 140), (234, 144), (243, 140), (247, 128), (244, 118), (236, 116)])), 'skin', 5); step(L, f & (x > 239), -1); L.put(L.poly(Z([(241, 121), (248, 119), (248, 134), (243, 137), (242, 129)])), 'white', S(5)); part(L, L.ell(239, 129 + y, 2, 3), 'skin', 4)
+        part(L, L.poly(Z([(224, 135), (227, 133), (232, 133), (233, 136), (227, 138)])), 'white', 5); L.put(L.rect(228, 126 + y, 2, 2), 'void', S(2)); L.put(L.rect(226, 123 + y, 5, 1), 'white', S(5)); h = part(L, L.poly(Z([(218, 122), (226, 119), (229, 113), (240, 109), (250, 114), (250, 121), (230, 122)])), 'wood', 4); step(L, h & (L.yy < 114), 1)
+    else:   # long pale coat with a belt, scarf tied under her chin
+        leg(0); s_ = (-2, -1, 1, 2, 2, 1, -1, -2)[k]; k_ = part(L, shape(L, Z([(234, 152), (231, 163), (234, 176), (226 + s_, 212), (240, 214), (255 + s_, 211), (247, 176), (247, 160), (244, 151)])), 'paper', 5); step(L, k_ & (x > 243), -1); step(L, k_ & (x > 249), -1); L.put(k_ & (np.abs(L.yy - 177 - y) < 1.6), 'wood', S(3)); step(L, k_ & L.line([(238, 182), (234, 212)], 1), -2); tb(L, Z([(240, 152, 4), (238, 145, 3.6)]), 'skin', 4, 1)
+        f = part(L, shape(L, Z([(231, 128), (229, 134), (226, 138), (229, 140), (230, 146), (236, 149), (243, 143), (244, 130), (237, 125)])), 'skin', 5); step(L, f & (x > 239), -1); L.put(L.rect(230, 134 + y, 2, 2), 'void', S(2)); L.put(L.rect(228, 143 + y, 3, 1), 'red', S(4)); L.put(L.poly(Z([(228, 131), (232, 124), (240, 124), (236, 131)])), 'glow', S(3))
+        h = part(L, shape(L, Z([(233, 123), (239, 119), (249, 123), (252, 134), (247, 147), (236, 152), (234, 149), (241, 143), (241, 132)])), 'bank', 5); step(L, h & (x > 246), -1); step(L, h & (L.yy < 123), 1); part(L, L.poly(Z([(248, 144), (257, 149), (250, 152)])), 'bank', 4)
+    w, t_, m = ((36, 160, 'wood'), (28, 168, 'red'))[n]; x0 = 228 - w; q = part(L, L.rect(x0, t_ + y, w, 24 - 4 * n), m, 4); L.put(L.rect(x0, t_ + y, w, 2), m, S(6)); L.put(L.rect(x0 + w - 4, t_ + y, 4, 24 - 4 * n), m, S(3))
+    if n == 0: [L.put(L.rect(x0 + 6 + 8 * i, t_ - 6 + y, 2, 6), ('red', 'coat', 'bank')[i], S(5)) or L.put(L.rect(x0 + 6 + 8 * i, t_ - 9 + y, 2, 3), 'brass', S(6)) for i in range(3)]
+    else: [part(L, L.ell(x0 + a, t_ - b + y, 5, 4), 'leaf', 5 + i % 2) for i, (a, b) in enumerate(((8, 5), (16, 8), (21, 4)))]
+    s0, s1, y1 = ((243, 152), (242, 172), 181) if n == 0 else ((243, 158), (242, 174), 185); r = 6 - 1.4 * n; tb(L, Z([(*s0, r + 1), (*s1, r), (232, y1 - 2, r - 1.4)]), 'white' if n == 0 else 'paper', 5, 1.5); tb(L, Z([(232, y1 - 2, 3.6), (222, y1 + 1, 3.6)]), 'skin', 5, 1); return ink(L)
 YEARS = [dict(warm=.75, sky=.62, k=.8, lean=1., turn=2, cab=0, e=0, col=(1.02, 1., .98)), dict(warm=.4, sky=.74, k=.4, lean=.5, turn=1, cab=0, e=.25, col=(.94, 1., 1.05), sheet=1), dict(warm=.22, sky=.8, k=.18, lean=0, turn=0, cab=1, e=.5, col=(.9, .98, 1.06), men=1, sheet=1), dict(warm=0, sky=.5, k=.09, lean=0, turn=0, cab=2, e=.75, col=(.74, .93, 1.12))]
 def year(i, t, T, c):
     if i == 4: import exch_now; return exch_now.room(t, 1., cables=3)   # and here we are: the room as Wren finds it
@@ -414,7 +430,7 @@ def year(i, t, T, c):
     if Y.get('sheet'): fr.append((sheet(), -14, 0, li))
     if Y.get('men'):
         t0 = c.word(65, 4) - .3
-        for n, off in ((0, 20), (1, 112)): s_ = int(46 * (t - t0) // 6); fr.append((*moved(porter(s_ % 8, n), 90 + off - 6 * s_, 0), .42))
+        for n, off in ((0, 20), (1, 112)): s_ = int(46 * (t - t0) // 6); fr.append((*moved(porter(s_ % 8, n), 90 + off - 6 * s_, 0), .62))
     if fr: img = over(img, fr)
     return dust(tint(img, Y['col'], 1), t, 10 + 5 * i, 5 + i, (190, 200, 205))
 def over(img, parts):   # more layers in front of a finished picture
