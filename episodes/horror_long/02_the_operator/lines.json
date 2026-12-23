@@ -6,13 +6,13 @@
  },
  {
   "who": "hor",
-  "emo": "cold",
+  "emo": "scared",
   "text": "Don't hang up.",
   "fx": "phone"
  },
  {
   "who": "hor",
-  "emo": "quiet",
+  "emo": "cold",
   "text": "That's me. The caller is me."
  },
  {
@@ -37,7 +37,7 @@
  },
  {
   "who": "hor",
-  "emo": "cold",
+  "emo": "scared",
   "text": "Don't hang up. I did.",
   "fx": "phone"
  },
@@ -48,7 +48,7 @@
  },
  {
   "who": "hor",
-  "emo": "cold",
+  "emo": "scared",
   "text": "Hold on.",
   "fx": "phone"
  },
@@ -76,12 +76,12 @@
  },
  {
   "who": "hor",
-  "emo": "quiet",
+  "emo": "tender",
   "text": "Her name is Elsie. Sixty-eight years ago, a driver left her alone at a bus stop, at night. He told her to count to a hundred, and somebody would come."
  },
  {
   "who": "hor",
-  "emo": "quiet",
+  "emo": "tender",
   "text": "Nobody came. I've met what's left of her. She still counts."
  },
  {
@@ -102,7 +102,7 @@
  },
  {
   "who": "hor",
-  "emo": "quiet",
+  "emo": "cold",
   "text": "It didn't have my memories. It was only wearing my voice."
  },
  {
@@ -112,7 +112,7 @@
  },
  {
   "who": "hor",
-  "emo": "cold",
+  "emo": "scared",
   "text": "Hold on. Please. Hold on. Hold on.",
   "fx": "phone"
  },
@@ -133,7 +133,7 @@
  },
  {
   "who": "hor",
-  "emo": "cold",
+  "emo": "scared",
   "text": "Who's that behind you?",
   "fx": "phone"
  },
@@ -150,7 +150,7 @@
  },
  {
   "who": "hor",
-  "emo": "quiet",
+  "emo": "cold",
   "text": "I hadn't said anything about a girl."
  },
  {
@@ -170,7 +170,7 @@
  },
  {
   "who": "hor",
-  "emo": "quiet",
+  "emo": "cold",
   "text": "It was exactly my height."
  },
  {
@@ -180,7 +180,7 @@
  },
  {
   "who": "hor",
-  "emo": "quiet",
+  "emo": "cold",
   "text": "It was never a warning for the people who pick up. It was somebody's job."
  },
  {
@@ -205,12 +205,12 @@
  },
  {
   "who": "edi",
-  "emo": "tender",
+  "emo": "amused",
   "text": "I had the night desk for nine years. People think that's lonely. It's the opposite. I could hear everyone in the county."
  },
  {
   "who": "edi",
-  "emo": "tender",
+  "emo": "amused",
   "text": "Babies. Fires. Old Mister Hale, at two every morning, asking me for the time. He had a clock. He just wanted somebody to say goodnight to."
  },
  {
@@ -225,7 +225,7 @@
  },
  {
   "who": "edi",
-  "emo": "tender",
+  "emo": "quiet",
   "text": "Then came the Friday of the flood. The river took the poles down, one after the other. By midnight I had a single line left into town, and everybody wanted it."
  },
  {
@@ -235,12 +235,12 @@
  },
  {
   "who": "edi",
-  "emo": "tender",
+  "emo": "quiet",
   "text": "And at thirteen minutes past three, a light came on."
  },
  {
   "who": "els",
-  "emo": "neutral",
+  "emo": "happy",
   "text": "Hello. I've only got one coin, so I'll be quick."
  },
  {
@@ -250,7 +250,7 @@
  },
  {
   "who": "edi",
-  "emo": "tender",
+  "emo": "quiet",
   "text": "I asked how many times she'd counted."
  },
  {
@@ -260,17 +260,17 @@
  },
  {
   "who": "edi",
-  "emo": "tender",
+  "emo": "quiet",
   "text": "I said, is it an emergency, dear?"
  },
  {
   "who": "els",
-  "emo": "neutral",
+  "emo": "happy",
   "text": "I don't think so. I'm only waiting."
  },
  {
   "who": "edi",
-  "emo": "tender",
+  "emo": "cold",
   "text": "If she'd cried, I'd have woken the whole county. But she was polite. And I was busy."
  },
  {
@@ -280,7 +280,7 @@
  },
  {
   "who": "edi",
-  "emo": "tender",
+  "emo": "cold",
   "text": "So I told her somebody would be along."
  },
  {
@@ -290,72 +290,72 @@
  },
  {
   "who": "edi",
-  "emo": "tender",
+  "emo": "quiet",
   "text": "I said, hang up now, love. There's a good girl."
  },
  {
   "who": "els",
-  "emo": "neutral",
+  "emo": "happy",
   "text": "Mum says it's rude to hang up first."
  },
  {
   "who": "els",
-  "emo": "neutral",
+  "emo": "quiet",
   "text": "You first."
  },
  {
   "who": "edi",
-  "emo": "tender",
+  "emo": "cold",
   "text": "So I did."
  },
  {
   "who": "edi",
-  "emo": "tender",
+  "emo": "cold",
   "text": "The other call was a man with a wet cellar."
  },
  {
   "who": "edi",
-  "emo": "tender",
+  "emo": "cold",
   "text": "He talked for four minutes. Then I rang the box."
  },
  {
   "who": "edi",
-  "emo": "tender",
+  "emo": "quiet",
   "text": "It rang until morning. Nobody picked up."
  },
  {
   "who": "hor",
-  "emo": "quiet",
+  "emo": "tender",
   "text": "Forty-one hundreds. I sat beside her for forty-one nights before I said her name."
  },
  {
   "who": "edi",
-  "emo": "tender",
+  "emo": "quiet",
   "text": "I wrote it in the log. Three thirteen. River Road box. Caller waiting."
  },
  {
   "who": "edi",
-  "emo": "tender",
+  "emo": "quiet",
   "text": "They brought in new machines. They sent us all home, and they cut the wires. And I could still hear it ringing."
  },
  {
   "who": "edi",
-  "emo": "tender",
+  "emo": "quiet",
   "text": "Then one night, somebody answered. It wasn't her. He was lost, he wanted a garage. I said, is there a little girl with you?"
  },
  {
   "who": "edi",
-  "emo": "tender",
+  "emo": "quiet",
   "text": "They all hung up. A strange woman, asking for a child, at three in the morning. You would, too."
  },
  {
   "who": "edi",
-  "emo": "tender",
+  "emo": "cold",
   "text": "So I used a voice they wouldn't hang up on."
  },
  {
   "who": "hor",
-  "emo": "cold",
+  "emo": "scared",
   "text": "Don't hang up. I did.",
   "fx": "phone"
  },
@@ -371,7 +371,7 @@
  },
  {
   "who": "hor",
-  "emo": "cold",
+  "emo": "scared",
   "text": "Is she there? I listen and I listen. Is she there?",
   "fx": "phone"
  },
@@ -382,13 +382,13 @@
  },
  {
   "who": "els",
-  "emo": "neutral",
+  "emo": "quiet",
   "text": "Ninety-eight. Ninety-nine. A hundred.",
   "fx": "line"
  },
  {
   "who": "els",
-  "emo": "neutral",
+  "emo": "quiet",
   "text": "Hello? Are you still there?",
   "fx": "line"
  },
@@ -399,22 +399,22 @@
  },
  {
   "who": "hor",
-  "emo": "quiet",
+  "emo": "tender",
   "text": "Elsie never did. Her mum told her it was rude."
  },
  {
   "who": "hor",
-  "emo": "quiet",
+  "emo": "tender",
   "text": "Something of her went back to the bench. But she never left that box. She's still holding on. She's being polite."
  },
  {
   "who": "hor",
-  "emo": "quiet",
+  "emo": "cold",
   "text": "She'd heard her. And now she was going to her. And I was tied to the same line."
  },
  {
   "who": "hor",
-  "emo": "quiet",
+  "emo": "scared",
   "text": "If I drop it, that's hanging up."
  },
  {
@@ -429,7 +429,7 @@
  },
  {
   "who": "hor",
-  "emo": "quiet",
+  "emo": "cold",
   "text": "So here's what I know. The others only ever hung up on Edith. If I hang up now, I hang up on Elsie, too."
  },
  {
@@ -439,12 +439,12 @@
  },
  {
   "who": "hor",
-  "emo": "quiet",
+  "emo": "tender",
   "text": "If I hold on, I can put them through. After sixty-eight years, they can talk. But only while I'm holding the phone. So I can never put it down."
  },
  {
   "who": "hor",
-  "emo": "cold",
+  "emo": "scared",
   "text": "Hold on. Please. Hold on.",
   "fx": "phone"
  },
@@ -461,7 +461,7 @@
  },
  {
   "who": "els",
-  "emo": "neutral",
+  "emo": "quiet",
   "text": "Hello? Are you still there?",
   "fx": "line"
  },
@@ -477,7 +477,7 @@
  },
  {
   "who": "els",
-  "emo": "neutral",
+  "emo": "quiet",
   "text": "You first.",
   "fx": "line"
  }

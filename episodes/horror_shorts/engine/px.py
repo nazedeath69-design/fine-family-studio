@@ -160,7 +160,10 @@ def compose(parts, dither=.3, mirror=None):
     m = np.zeros((H, W), np.uint8); v = np.zeros((H, W), np.float32)
     for L, dx, dy, li in parts:
         dx, dy = int(round(dx)), int(round(dy)); a = slice(PAD - dy, PAD - dy + H), slice(PAD - dx, PAD - dx + W)
-        lm, ls, le = L.m[a], L.s[a], L.e[a]; k = lm > 0
+        if abs(dx) >= W + PAD or abs(dy) >= H + PAD: continue   # fully off screen
+        if max(abs(dx), abs(dy)) > PAD: a = slice(PAD, PAD + H), slice(PAD, PAD + W); lm, ls, le = (sh(q, dx, dy)[a] for q in (L.m, L.s, L.e))   # moved further than the spare border: a slice would run off the layer
+        else: lm, ls, le = L.m[a], L.s[a], L.e[a]
+        k = lm > 0
         m[k] = lm[k]; v[k] = np.maximum(ls * li, le)[k]
     if mirror:
         y0, y1, wet, st = mirror; ys = np.arange(y0, y1); src = np.clip(2 * y0 - ys - 1 - ((ys - y0) * .35).astype(int), 0, H - 1)

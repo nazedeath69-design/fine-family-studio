@@ -616,6 +616,203 @@ def hand_bench():   # his right hand from above on the wood: first two fingers r
     k = sh(o.m > 0, 2, 2) & (L.m == MATS['skin']) & (u > -12); step(L, k, -2); k = o.m > 0; L.m[k] = o.m[k]; L.s[k] = o.s[k]
     return L
 
+# ------------------------------------------------------------------ The Operator: Wren on the phone. Tall layers without a cord; every docstring says where the cord leaves
+BROW.update(sad=((-6, 3), (-6, 2)), firm=((3, 0), (3, -1)), up=((-4, -3), (-4, -3)))   # more brows for the front face
+TURN['left'] = -5; EYE_S['left'] = ('KKKK', 'LDWW', 'DDWW', 'DDWW', 'AA..')   # small face turned to screen left, not frightened
+@lru_cache(None)
+def f_talk(m='calm'):   # f_mouth, plus speaking lips: 'half' and 'open' (or 0 / 1 / 2)
+    m = {0: 'calm', 1: 'half', 2: 'open'}.get(m, m)
+    if m not in ('half', 'open'): return f_mouth(m)
+    L = Layer(); c, y = CX, 223; w, h = (10, 4) if m == 'half' else (11, 8)
+    k = shape(L, [(c - w, y + 1), (c - 4, y - 2), (c + 1, y - 1), (c + 5, y - 2), (c + w, y + 1), (c + w * .7, y + h - 1), (c, y + h), (c - w * .7, y + h - 1)])
+    L.put(grow(k) & ~k, 'skin', S(3)); L.put(sh(k, 0, -1) & ~k, 'skin', S(2)); L.put(k, 'red', S(1)); L.put(k & (L.yy < y + (h > 5)), 'white', S(6))
+    if h > 5: L.put(k & L.ell(c, y + h + 1, 6, 3.4), 'plum', S(5))
+    L.put(L.rect(c - 4, y + h + 2, 9, 2), 'skin', S(7)); L.put(strand(L, [(c - 6, y + h + 6), (c, y + h + 7), (c + 6, y + h + 6)]), 'skin', S(4)); return L
+def _frame(A, B):   # u runs along the receiver from ear to mouth, v from the handle towards his face
+    d = np.subtract(B, A) / np.hypot(*np.subtract(B, A)); return lambda u, v, *r: (A[0] + u * d[0] + v * d[1], A[1] + u * d[1] - v * d[0], *r)
+def _handset(L, A, B, open_=0):   # heavy black receiver, cups at A and B
+    P = _frame(A, B); n = float(np.hypot(*np.subtract(B, A)))
+    k = tube(L, [P(2, 0, 8), P(n * .2, -8, 7.5), P(n * .5, -11, 7.4), P(n * .8, -8, 7.5), P(n - 2, 0, 8)], 'metal', 2, 1.6); step(L, k & lock(L, [P(n * .16, -10), P(n * .5, -14), P(n * .84, -10)], 2.4, .4, .4), 2)
+    for u, s in ((0, -1), (n, 1)):
+        c = part(L, shape(L, [P(u - 9, -5), P(u - 5, -9), P(u + 5, -9), P(u + 9, -5), P(u + 12, 5), P(u - 12, 5)]), 'metal', 2); step(L, c & (L.xx > P(u + 3, 0)[0]), 1); step(L, c & L.poly([P(u - 7, -4), P(u - 4, -4), P(u - 7, 5), P(u - 10, 5)]), 2)
+        r = part(L, L.poly([P(u - 13, 4), P(u + 13, 4), P(u + 13, 9), P(u - 13, 9)]), 'metal', 1); tone(L, r & L.poly([P(u - 13, 4), P(u + 13, 4), P(u + 13, 5.5), P(u - 13, 5.5)]), 4)
+        if open_:   # the cup turned a little to us: a dark plate with holes
+            disc = lambda a, b, v: L.poly([P(u + a * np.cos(t), v + b * np.sin(t)) for t in np.linspace(0, 6.283, 40)]); part(L, disc(13, 6, 9), 'metal', 3); L.put(disc(10, 4, 9.6), 'metal', S(1))
+            for a, b in ((-6, 9), (-2, 7.5), (-2, 11), (2, 9.4), (5, 7.8), (6, 11)): x, y = P(u + a, b)[:2]; L.put(L.rect(round(x), round(y), 1, 1), 'void', S(0)); L.put(L.rect(round(x), round(y) + 1, 1, 1), 'metal', S(4))
+def _sleeve(L, pts, cuff_, folds, seed, n=4, lit=4.2):   # rust sleeve with a cream fur cuff at the end nearest the hand
+    k = tube(L, pts, 'red', n, 1.3); coat_detail(L, k, folds, [], seed); o = Layer(L.m.shape[1] - 2 * PAD, L.m.shape[0] - 2 * PAD); fur(o, cuff_, 22, seed, lambda x, y: lit + .05 * (x - cuff_[1][0]), 6, 2.2); ink(o); k = o.m > 0; step(L, sh(k, 1, 2) & (L.m == MATS['skin']) & ~k, -1); L.m[k] = o.m[k]; L.s[k] = o.s[k]
+def _fingers(L, P, us):   # four fingers over the handle, tips towards his face
+    for i, u in enumerate(us):
+        r = (6.2, 6.4, 6.1, 5.4)[i]; k = tube(L, [P(u, -30, r), P(u - 1, -21, r), P(u - .5, -11, r - .3), P(u + 1, -2 - (i == 3) * 2, r - 1.4)], 'skin', 5, 2.)
+        for v in (-19, -9): step(L, strand(L, [P(u - 3, v)[:2], P(u, v - 1)[:2], P(u + 3, v)[:2]]) & k, -1)
+        q = L.ell(*P(u + .8, -3.6 - (i == 3) * 2)[:2], 2.9, 2.4) & k; step(L, grow(q) & k & ~q, -1); L.put(q, 'skin', S(7)); L.put(q & ~sh(q, 1, 0), 'plum', S(7))
+def _grip(L, A, B, open_=0):   # receiver in his right hand: thumb up behind the ear cup, fingers across the handle
+    P = _frame(A, B); m = float(np.hypot(*np.subtract(B, A))) / 2
+    k = part(L, shape(L, [P(m - 19, -27), P(m - 14, -36), P(m + 6, -40), P(m + 26, -40), P(m + 34, -26), P(m + 22, -18), P(m - 14, -18)]), 'skin', 5); tone(L, k & shape(L, [P(m - 22, -40), P(m + 38, -50), P(m + 36, -34), P(m - 10, -32)]), 4)
+    _handset(L, A, B, open_); tube(L, [P(m - 12, -30, 7), P(m - 21, -24, 6.4), P(m - 30, -15, 5.2)], 'skin', 5, 2.); _fingers(L, P, [m - 14, m - 3, m + 8, m + 18])
+@lru_cache(None)
+def phone_arm():
+    """Receiver, hand and sleeve alone, in f_ coordinates. Cord leaves at (84, 262)."""
+    L = Layer(); tube(L, [(36, 226, 14), (28, 246, 13), (22, 264, 14)], 'skin', 4, 1.4)
+    _grip(L, (64, 180), (78, 250)); _sleeve(L, [(24, 266, 19), (8, 306, 25), (-22, 366, 30)], [(8, 250), (26, 257), (44, 260)], [([(14, 276), (6, 296), (12, 312)], 8), ([(28, 282), (20, 304), (26, 326)], 7), ([(-6, 306), (4, 322), (-2, 344)], 8)], 71)
+    part(L, L.poly([(80, 257), (88, 255), (88, 261), (81, 262)]), 'metal', 3); return L
+@lru_cache(None)
+def phone_arm_q():
+    """The same in q_ coordinates (turned face). Cord leaves at (118, 264)."""
+    L = Layer(); tube(L, [(72, 238, 14), (62, 254, 13), (54, 270, 14)], 'skin', 4, 1.4)
+    _grip(L, (68, 190), (118, 248)); _sleeve(L, [(54, 276, 20), (36, 316, 26), (8, 376, 32)], [(38, 260), (56, 268), (74, 272)], [([(44, 286), (34, 308), (40, 326)], 8), ([(58, 292), (48, 316), (54, 340)], 7), ([(22, 316), (30, 336), (24, 356)], 8)], 72)
+    part(L, L.poly([(113, 258), (121, 256), (122, 263), (115, 264)]), 'metal', 3); return L
+def _band(L, pts, w=5):   # steel band of the headset with a lit middle
+    k = part(L, lock(L, pts, w, 1), 'metal', 4); tone(L, k & lock(L, pts, w * .4, 1), 6); tone(L, k & ~sh(k, 0, -1), 2)
+def _boom(L, pts): b = part(L, lock(L, pts, 3, 1), 'metal', 4); step(L, b & ~sh(b, 0, 1), 2)
+def _horn(L, x, y):   # speaking horn of the headset, open to the left
+    k = part(L, shape(L, [(x + 12, y - 4), (x + 3, y - 7), (x - 2, y), (x + 3, y + 7), (x + 12, y + 4)]), 'metal', 2); tone(L, k & (L.yy < y - 2), 4); k = part(L, L.ell(x, y, 3.4, 7), 'metal', 1); L.put(k & ~sh(k, 1, 0), 'wood', S(6))
+@lru_cache(None)
+def headset():
+    """The operator's old headset on the other ear, f_ coordinates: goes over f_hat, moves with the head."""
+    L = Layer(); c = CX; _band(L, [(c - 71, 116), (c - 69, 86), (c - 54, 54), (c - 26, 37), (c + 6, 32), (c + 38, 39), (c + 60, 59), (c + 71, 88), (c + 74, 128), (c + 73, 172)])
+    k = part(L, L.ell(c - 71, 119, 5, 8), 'wood', 3); tone(L, k & (L.xx > c - 71), 4); _boom(L, [(c + 74, 196), (c + 70, 216), (c + 56, 232), (c + 40, 236)]); _horn(L, c + 30, 236)
+    k = part(L, L.ell(c + 71, 186, 13, 17), 'metal', 1); tone(L, L.ell(c + 73, 186, 12, 16) & k, 2); L.rim(k, 1, -1, .3, -.1); L.put(L.ell(c + 74, 186, 8, 11), 'wood', S(6)); L.put(L.ell(c + 74, 186.5, 6.6, 9.4), 'metal', S(2)); L.put(L.ell(c + 74, 186, 2, 2.6), 'wood', S(6)); L.put(L.rect(c + 77, 179, 2, 4), 'metal', S(5)); return L
+@lru_cache(None)
+def headset_q():
+    """The same in q_ coordinates (the ear piece is on the far side: only its edge, the band and the horn are seen)."""
+    L = Layer(); _band(L, [(58, 128), (56, 96), (70, 60), (96, 36), (126, 26), (152, 34), (172, 53)]); k = part(L, L.ell(58, 131, 7, 9), 'wood', 3); tone(L, k & (L.xx > 58), 4)
+    o = Layer(); k = part(o, o.ell(189, 184, 9, 17), 'metal', 1); tone(o, k & (o.xx > 190), 2); o.put(o.ell(191, 184, 6, 13) & ~o.ell(190, 184, 5, 12), 'wood', S(6)); _boom(o, [(192, 198), (194, 216), (190, 230), (184, 237)])
+    k = (o.m > 0) & ~grow(q_head().m > 0) & ~(q_hat().m > 0); L.m[k] = o.m[k]; L.s[k] = o.s[k]; _horn(L, 176, 238); return L
+@lru_cache(None)
+def phone_hold(two=0):
+    """Receiver held in front of his chest on screen left, f_ coordinates (also fits q_body), the cups half turned to us; two=1: both hands. Goes over f_body; may be moved up to 60 px up. Earpiece near (62, 256), cord leaves at (108, 324)."""
+    L = Layer(); tube(L, [(60, 306, 14), (50, 322, 13), (44, 338, 14)], 'skin', 4, 1.4)
+    _grip(L, (58, 256), (108, 308), 1); _sleeve(L, [(42, 344, 20), (26, 390, 26), (10, 500, 32)], [(26, 330), (44, 337), (62, 340)], [([(32, 354), (24, 376), (30, 394)], 8), ([(46, 360), (38, 386), (44, 410)], 7), ([(12, 390), (20, 410), (14, 440)], 8)], 73)
+    part(L, L.poly([(103, 317), (111, 315), (112, 322), (105, 324)]), 'metal', 3)
+    if two:   # the left hand closes round the lower end from the right
+        tube(L, [(140, 316, 14), (156, 330, 13), (170, 344, 14)], 'skin', 5, 1.4); k = part(L, shape(L, [(120, 296), (134, 292), (148, 304), (152, 322), (136, 330), (120, 322)]), 'skin', 5); tone(L, k & (L.xx > 142), 6)
+        for i, (a, b) in enumerate(((284, 296), (293, 304), (302, 312), (311, 319))): r = (6.2, 6.4, 6.1, 5.4)[i]; k = tube(L, [(138 - i, b, r), (122, b - 5, r), (108 - i, a + 2, r - .4), (97 + i, a + 3, r - 1.6)], 'skin', 5, 2.); step(L, k & strand(L, [(119, a - 3), (117, a + 3), (119, a + 9)]), -1)
+        _sleeve(L, [(174, 350, 20), (200, 394, 26), (214, 500, 32)], [(158, 348), (174, 340), (188, 330)], [([(182, 358), (190, 380), (186, 398)], 8), ([(170, 362), (178, 390), (174, 414)], 7), ([(206, 392), (196, 414), (204, 444)], 8)], 74, 5)
+    return L
+@lru_cache(256)
+def phone_front(lid='calm', dx=0, dy=0, brows='calm', mouth='calm', ear=2, br=0, nod=0, away=0, iris=1.):
+    """Big front face, receiver at his ear on screen left, one merged tall Layer. Cord leaves at (84, 262). lid, dx, dy, iris as f_eyes; brows as f_brows, also 'sad', 'firm', 'up'; mouth as f_mouth, also 'half', 'open' or 0 / 1 / 2 from c.mouth().
+    ear 1 = receiver only, 2 = also the headset. br 0 / 1 = breath (body moves), nod = pixels the head goes down, away 0..1 = receiver taken from the ear (cord then leaves at (84 - 26 * away, 262 + 14 * away)).
+    On the wide screen: lift(phone_front(...), 109, -42) puts his chin at y 209."""
+    P = [(f_back(), 0, br), (f_head(), 0, nod), (f_eyes(lid, dx, dy, iris), 0, nod), (f_brows(brows), 0, nod), (f_talk(mouth), 0, nod), (f_hat(), 0, nod), (f_body(), 0, br)]
+    return merge(*P, *[(headset(), 0, nod)] * (ear == 2), (phone_arm(), round(-26 * away), nod + round(14 * away)))
+@lru_cache(256)
+def phone_turn(lid='calm', dx=0, dy=0, raise_=0, knit_=0, mouth='shut', ear=2, br=0, nod=0, away=0, iris=1.):
+    """The same, turned three quarters to the right (q_ parts). Cord leaves at (118, 264). raise_, knit_ as q_brows; mouth as q_mouth or 0 / 1 / 2. On the wide screen: lift(phone_turn(...), 109, -52)."""
+    m = {0: 'shut', 1: 'small', 2: 'mid'}.get(mouth, mouth); P = [(q_back(), 0, br), (q_head(), 0, nod), (q_eyes(lid, dx, dy, iris), 0, nod), (q_brows(raise_, knit_), 0, nod), (q_mouth(m), 0, nod), (q_hat(), 0, nod), (q_body(), 0, br)]
+    return merge(*P, *[(headset_q(), 0, nod)] * (ear == 2), (phone_arm_q(), round(-26 * away), nod + round(14 * away)))
+
+# small figures, scale of standing_wide
+def _rcv(L, x0, y0, x1, y1, out=-1):   # little black receiver from ear cup to mouth cup; out = side the handle bows to
+    mx, my = (x0 + x1) / 2 + out * 3, (y0 + y1) / 2; k = L.line([(x0, y0), (mx, my - 3), (mx, my + 3), (x1, y1)], 3) | L.rect(round(x0) - 2, round(y0) - 2, 5, 5) | L.rect(round(x1) - 2, round(y1) - 2, 5, 5)
+    part(L, k, 'metal', 1); tone(L, k & ~sh(k, 1, 1), 4); tone(L, k & ~sh(k, 1, 0) & ~sh(k, 0, 1), 6)
+def _fist(L, x, y, n=6):   # hand closed round something, seen from the front: 7 x 8 px with finger lines
+    k = part(L, L.poly([(x - 3, y - 4), (x + 2, y - 4), (x + 3, y - 2), (x + 3, y + 3), (x + 1, y + 4), (x - 3, y + 4), (x - 4, y + 2), (x - 4, y - 2)]), 'skin', n); tone(L, k & (L.xx < x - 1), n - 1)
+    for d in (-2, 0, 2): tone(L, L.rect(x - 1, y + d, 4, 1), n - 2)
+def _limb(L, pts, w0, w1, mat, n):   # bent sleeve or trouser leg: joints pts, width w0 at the root, w1 at the end
+    p = np.array(pts, float); k = np.zeros(L.m.shape, bool); N = len(p) - 1
+    for i in range(N):
+        a, b = p[i], p[i + 1]; r0, r1 = (w0 + (w1 - w0) * i / N) / 2, (w0 + (w1 - w0) * (i + 1) / N) / 2; d = (b - a) / (np.hypot(*(b - a)) + 1e-6); q = np.array((-d[1], d[0])); k |= L.poly([a + q * r0, b + q * r1, b - q * r1, a - q * r0]) | L.ell(*b, r1, r1) | L.ell(*a, r0, r0)
+    part(L, k, mat, n); tone(L, k & ~sh(k, -2, 1), n + 1); tone(L, k & ~sh(k, 2, -1), n - 1); return k
+def _no_arm(L, x=118):   # takes the hanging arm on screen left off standing_wide and closes the parka behind it
+    k = L.poly([(x - 8, 282), (x - 15, 281), (x - 22, 296), (x - 22, 326), (x - 10, 326), (x - 9, 300)]) & (L.m != MATS['white']) & (L.m != MATS['sky']) & (L.m != MATS['metal']) | L.rect(x - 24, 306, 14, 20) & (L.m != MATS['jean']); t = L.poly([(x - 12, 280), (x - 6, 280), (x - 6, 322), (x - 16, 322), (x - 14, 306), (x - 14, 288)])
+    L.m[k & ~t] = 0; L.put(k & t, 'red', S(3)); L.put((k & t) & (L.yy > 320), 'red', S(2)); step(L, L.line([(x - 9, 300), (x - 11, 310), (x - 9, 318)], 1) & k, -1); L.put(grow(grow(t)) & (L.m == 0) & (L.yy > 284), 'void', S(2)); return L
+def _ear_arm(L, x, s=0, g=0):   # his right arm folded up, receiver at the ear on screen left; s = whole-pixel swing of the elbow, g = hand and receiver further left
+    a = x - g; _limb(L, [(x - 12, 285), (x - 21 - s, 298)], 9, 9, 'red', 3); _rcv(L, a - 11, 262, a - 7, 280); k = _limb(L, [(x - 21 - s, 298), (a - 17, 281)], 9, 8, 'red', 4); step(L, k & (L.line([(x - 24 - s, 294), (x - 18 - s, 296)], 1) | L.line([(a - 23, 288), (a - 16, 290)], 1)), -2)
+    cuff(L, a - 17, 280, 5, 3, 4); _fist(L, a - 15, 272); k = part(L, L.poly([(a - 11, 278), (a - 7, 277), (a - 5, 281), (a - 10, 283)]), 'metal', 1); tone(L, k & ~sh(k, 1, 1), 5)
+@lru_cache(None)
+def _phone_stand(pose):
+    x = 118
+    if pose == 'reach':
+        L = standing_wide('reach'); L.m[L.xx < x - 38] = 0; _rcv(L, 67, 273, 67, 293, 1); part(L, L.rect(74, 279, 7, 7), 'skin', 5); _fist(L, 72, 283); cuff(L, x - 35, 282, 4, 5, 5); return L
+    L = _no_arm(standing_wide(dict(look='left', right='look', up='up').get(pose, 'calm')))
+    if pose == 'down': k = _limb(L, [(x - 12, 285), (x - 17, 299), (x - 16, 311)], 9, 8, 'red', 3); [step(L, k & L.line([(x - 21, y + 1), (x - 13, y)], 1), -2) for y in (296, 302, 307)]; _rcv(L, x - 17, 309, x - 15, 329); _fist(L, x - 16, 319); cuff(L, x - 16, 312, 5, 3, 4)
+    else: _ear_arm(L, x, 0, 4 * (pose == 'look'))
+    return L
+def phone_stand(pose='ear'):
+    """Small, scale and place of standing_wide: middle x 118, soles y 363. 'ear'; 'look' = head turned to screen LEFT, 'right' = to the right, 'up' = looks up; cord leaves at (111, 284), for 'look' at (107, 284). 'down' = receiver hangs in his hand (103, 332), 'reach' = held out to the left (67, 297)."""
+    return _phone_stand(pose).copy()
+def _shoe(L, x, y, a, d, n=0):   # sneaker with the ankle at (x, y), 7 px high, toe to side d, pitched by a degrees (toe down is positive)
+    c, s_ = np.cos(np.radians(a)), np.sin(np.radians(a)); P = lambda pts: L.poly([(x + d * (u * c - v * s_), y + u * s_ + v * c) for u, v in pts])
+    k = part(L, P([(-5, 0), (3, 0), (8, 3), (9, 6), (-6, 6), (-6, 2)]), 'white', 5 - n); tone(L, k & P([(-7, 5), (10, 5), (10, 8), (-7, 8)]), 7 - n); L.put(k & P([(-6, 4), (9, 4), (9, 4.4), (-6, 4.4)]), 'red', S(4)); L.put(k & P([(1, 1), (4, 1.6), (3, 2.6), (0, 2)]), 'white', S(2))
+def _leg(L, hip, foot, d, a=0, far=0, patch=0):   # side leg: hip and ankle, knee towards d
+    h, f = np.array(hip, float), np.array(foot, float); v = f - h; q = min(np.hypot(*v), 39.4); e = v / np.hypot(*v); b = np.sqrt(max(0, 19.9 ** 2 - (q / 2) ** 2)); n = np.array((e[1], -e[0])); kn = h + e * q / 2 + n * b * (1 if n[0] * d > 0 else -1); f = h + e * q
+    _shoe(L, f[0], f[1], a, d, far); k = _limb(L, [h, kn, f - (0, 1)], 13, 9, 'jean', 4 - far); step(L, k & (L.yy < h[1] + 6), -1); e = (f - kn) / np.hypot(*(f - kn)); w = np.array((-e[1], e[0])); part(L, L.poly([f + w * 5.4 - e * 3, f - w * 5.4 - e * 3, f - w * 5.4, f + w * 5.4]), 'jean', 6 - far)
+    step(L, k & L.line([tuple(kn + (-4, 3)), tuple(kn + (3, 1))], 1), -1); step(L, k & L.line([tuple((kn + f) / 2 + (-4, 1)), tuple((kn + f) / 2 + (3, 3))], 1), -1)
+    if patch: x, y = np.round(kn + (d - 3, -3)); q = L.rect(x, y, 6, 6) & k; L.put(q, 'red', S(5 - far)); L.put((grow(q) & ~q) & k & ((L.xx + L.yy).astype(int) % 2 == 0), 'paper', S(6 - far))
+def _stride(p, half, up_):   # foot of a walk cycle at phase p 0..1: on the ground first, then through the air -> x, lift, pitch
+    p %= 1
+    if p < .5: q = p * 2; return half - 2 * half * q, 0 if q < .8 else (q - .8) * 8, -10 * (q < .1) + 80 * max(0, q - .75)
+    q = p * 2 - 1; return -half + 2 * half * ease(q), up_ * np.sin(np.pi * q) ** .8 + 1.5 * (1 - q), 34 * (1 - q) ** 1.5 - 14 * q
+def _trunk(L, cx, top, hip, d):   # parka seen three quarters from the side: collar middle (cx, top), hem middle hip, front towards d
+    a, b = np.array((cx, top), float), np.array(hip, float); P = lambda u, v: tuple(a + (b - a) * v + np.array((d * u, 0))); k = part(L, L.poly([P(-11, .06), P(-6, -.03), P(7, -.03), P(12, .08), P(13, .6), P(14, 1.05), P(-14, 1.05), P(-13, .6)]), 'red', 4)
+    lo = L.poly([P(d * u, v) for u, v in ((-20, -.1), (-6, -.1), (-7, .6), (-8, 1.2), (-20, 1.2))]); hi = L.poly([P(d * u, v) for u, v in ((6, -.1), (22, -.1), (22, 1.2), (7, 1.2))]); tone(L, k & lo, 3); tone(L, k & hi, 5)
+    z = L.line([P(5, .1), P(5, 1.05)], 1); L.put(k & z, 'red', S(1)); L.put(k & sh(z, -2 * d, 0) & (L.yy % 3 < 2), 'red', S(6)); step(L, k & L.poly([P(-15, .97), P(15, .97), P(15, 1.2), P(-15, 1.2)]), -1)
+    for v in (.3, .55, .8): x, y = P(5, v); L.put(L.rect(round(x) - 1, round(y), 2, 2), 'metal', S(6))
+    for q in ([P(-3, .45), P(-6, .7), P(-4, .95)], [P(9, .4), P(11, .65), P(9, .9)]): step(L, k & L.line(q, 1), -2)
+def _collar(L, x, y, pose):   # hood, head, scarf and headphones for a head with its chin at (x, y)
+    fur(L, [(x - 16, y + 7), (x - 13, y + 1), (x - 6, y - 3), (x + 6, y - 3), (x + 13, y + 1), (x + 16, y + 7)], 10, 5, lambda a, b: 3.5 + .9 * (a > x), 5, 2.2); head(L, x, y, 1, pose); step(L, (L.m == MATS['skin']) & (L.yy < y + 3) & (L.yy > y - 24) & (np.abs(L.xx - x) < 14), -1); scarf_s(L, x, y - 2, 12, 11)
+    for sd in (-1, 1): part(L, L.ell(x + sd * 12, y + 7, 2.6, 3.6), 'metal', 5 if sd > 0 else 3); L.put(L.rect(x + sd * 12, y + 6, 1, 3), 'red', S(5))
+def _tail(L, x, y, dx, n=16):   # loose end of the scarf, swinging by dx at its tip
+    k = part(L, L.poly([(x - 3, y), (x + 3, y), (x + 3 + dx, y + n), (x - 3 + dx, y + n)]), 'white', 5); q = k & ((L.yy.astype(int) - int(y)) % 8 >= 4); L.m[q] = MATS['sky']; tone(L, k & ~sh(k, 2, 0), 4)
+    for a in (-3, -1, 1, 3): L.put(L.rect(x + a + dx, y + n, 1, 3), 'white', S(5))
+@lru_cache(None)
+def _phone_walk(k):
+    L = Layer(); x = 118; bob = (1, 1, 0, 0)[k % 4]; hy = 318 + bob; far, near = _stride(k / 8 + .5, 13, 6), _stride(k / 8, 13, 6); sw = np.cos(k / 8 * 2 * np.pi)
+    _leg(L, (x + 2, hy), (x + 2 + far[0], 356 - far[1]), 1, far[2], 1, 1)
+    hx, up_ = x + 13 + round(6 * sw), bob - max(0, round(2 * sw)); _limb(L, [(x + 11, 285 + bob), (x + 15 + round(2 * sw), 298 + bob), (hx + 2, 309 + up_)], 9, 8, 'red', 4); part(L, L.ell(hx + 3, 315 + up_, 3.4, 4.4), 'skin', 5); cuff(L, hx + 2, 310 + up_, 4, 3, 5)
+    _leg(L, (x - 1, hy), (x - 1 + near[0], 356 - near[1]), 1, near[2]); o = Layer(); _trunk(o, x + 1, 278, (x, 321), 1); _tail(o, x + 1, 288, -round(sw)); _collar(o, x + 2, 277, 'look'); _ear_arm(o, x + 1, round(.5 - .5 * sw)); return ink(merge(L, (o, 0, bob)))
+def phone_walk(k=0):
+    """Walks to the RIGHT, frame k of 8 (one step = 4 frames, 26 px a step, so 6.5 px a frame), receiver at his ear. Middle x 118, soles y 363. Cord leaves at (112, 283 + (k % 4 < 2))."""
+    return _phone_walk(k % 8).copy()
+@lru_cache(None)
+def _phone_stumble(k):
+    L = Layer(); x = 118; bob = (2, 0, 1)[k % 3]; hy = 320 + bob; far, near = _stride(k / 6 + .5, 15, 9), _stride(k / 6, 15, 9); h = 292
+    _limb(L, [(x - 12, 288 + bob), (x - 28, 291), (x - 39, h - 1)], 9, 8, 'red', 3); cuff(L, x - 38, h - 1, 3, 5, 4)
+    _leg(L, (x + 3, hy), (x + 3 - far[0], 356 - far[1]), -1, far[2], 1); _leg(L, (x + 5, hy), (x + 5 - near[0], 356 - near[1]), -1, near[2], 0, 1)
+    o = Layer(); _trunk(o, x - 6, 280, (x + 4, 322), -1); _tail(o, x - 5, 290, (5, 7, 5)[k % 3], 15); _collar(o, x - 8, 278, 'reach'); L = merge(L, (o, 0, bob))
+    _rcv(L, x - 45, h - 9, x - 45, h + 10, 1); _fist(L, x - 42, h - 3, 5); q = _limb(L, [(x + 1, 291 + bob), (x - 16, 299 + bob // 2), (x - 32, h + 5)], 10, 8, 'red', 4); [step(L, q & L.line([(x - a, 292), (x - a + 2, 303)], 1), -2) for a in (6, 13, 21, 27)]; cuff(L, x - 33, h + 4, 4, 5, 5); _fist(L, x - 41, h + 4); return ink(L)
+def phone_stumble(k=0):
+    """Dragged to the LEFT, frame k of 6 (3 frames = one step of 30 px, so 10 px a frame), both hands on the receiver, stretched ahead on the tight cord. Middle x 118, soles y 363. Cord leaves to the left at (70, 292)."""
+    return _phone_stumble(k % 6).copy()
+@lru_cache(None)
+def _phone_fallen():
+    L = Layer(); _limb(L, [(92, 326), (80, 332), (73, 334)], 9, 8, 'red', 3); cuff(L, 74, 334, 3, 5, 4)
+    for far, o in ((1, -5), (0, 0)):   # shins flat on the ground, toes behind him
+        k = part(L, L.poly([(151 + o, 351), (156 + o, 352), (156 + o, 362), (152 + o, 363), (149 + o, 358)]), 'white', 5 - far); tone(L, k & (L.xx > 153 + o), 7 - far); L.put(k & (L.xx == 153 + o), 'red', S(4)); k = _limb(L, [(128 + o, 338), (121 + o, 357), (147 + o, 357)], 13, 8, 'jean', 4 - far); tone(L, k & (L.yy > 359), 3 - far)
+        part(L, L.rect(144 + o, 352, 4, 10), 'jean', 6 - far)
+        if not far: q = L.rect(115 + o, 352, 6, 6) & k; L.put(q, 'red', S(5)); L.put(grow(q) & ~q & k & ((L.xx + L.yy).astype(int) % 2 == 0), 'paper', S(6))
+    k = part(L, L.poly([(93, 318), (104, 311), (118, 315), (134, 325), (142, 334), (143, 345), (136, 351), (116, 347), (102, 338), (92, 332)]), 'red', 4); tone(L, k & L.poly([(88, 330), (104, 336), (118, 344), (136, 348), (130, 356), (90, 344)]), 3); tone(L, k & ~sh(k, -2, 3), 5)
+    for q in ([(112, 322), (118, 330), (116, 338)], [(124, 328), (129, 337), (126, 344)]): step(L, k & L.line(q, 1), -2)
+    _tail(L, 97, 326, -2, 15); _collar(L, 94, 314, 'reach')
+    k = _limb(L, [(108, 324), (103, 340), (95, 353)], 10, 8, 'red', 4); [step(L, k & L.line([(a - 6, b), (a + 4, b + 2)], 1), -2) for a, b in ((107, 332), (103, 339), (99, 346))]; part(L, L.poly([(91, 355), (97, 355), (97, 361), (95, 363), (83, 363), (83, 361), (88, 359)]), 'skin', 6); [tone(L, L.rect(a, 361, 1, 2), 4) for a in (86, 89, 92)]; cuff(L, 95, 353, 5, 3, 5)
+    _rcv(L, 66, 324, 66, 344, 1); _fist(L, 70, 334); return ink(L)
+def phone_fallen():
+    """On his knees, one hand on the ground, the receiver still held out to the LEFT. Middle x 118, ground y 363. Cord leaves to the left at (62, 334)."""
+    return _phone_fallen().copy()
+@lru_cache(None)
+def _phone_back():
+    L = back(); x = 50; k = L.rect(x + 18, 353, 14, 54); t = L.poly([(x + 10, 352), (x + 20, 357), (x + 22, 374), (x + 20, 390), (x + 23, 412), (x + 10, 412)]); L.m[k & ~t] = 0; L.put(k & t, 'red', S(5)); L.put(k & t & L.rect(x, 388, 30, 3), 'red', S(3)); outline(L)
+    _limb(L, [(x + 17, 360), (x + 31, 377)], 12, 12, 'red', 4); _rcv(L, x + 17, 329, x + 19, 352, 1); part(L, L.poly([(x + 17, 336), (x + 22, 334), (x + 25, 338), (x + 25, 348), (x + 19, 350), (x + 16, 344)]), 'skin', 5); [tone(L, L.rect(x + 16, y, 6, 1), 3) for y in (338, 341, 344)]; tone(L, L.rect(x + 23, 337, 2, 9), 6)
+    k = _limb(L, [(x + 31, 377), (x + 23, 353)], 12, 10, 'red', 5); [step(L, k & L.line([(a, b), (a + 9, b - 2)], 1), -2) for a, b in ((x + 24, 371), (x + 21, 363))]; cuff(L, x + 23, 351, 6, 4, 5); return L
+def phone_back():
+    """From behind, waist up, place of back(): middle x 50, cut at y 412. The receiver is at his right ear, which from behind is screen RIGHT. Cord leaves at (69, 356)."""
+    return _phone_back().copy()
+@lru_cache(None)
+def hand_hook():
+    """His free (left) hand, big, hovering palm down above the hook, sleeve coming in from the right. A WIDE layer: already in screen coordinates, use lift(hand_hook(), dx, dy) with 0, 0. Fingertips hang at about (200, 138)."""
+    L = Layer(480, 270); T = lambda *p, n=5: tube(L, list(p), 'skin', n, 2.)
+    tube(L, [(330, 106, 27), (362, 114, 23), (396, 122, 24)], 'skin', 5, 1.5); T((322, 118, 13), (296, 134, 11), (274, 143, 9.6), (256, 146, 7), n=4)
+    F = dict(i=T((292, 90, 12), (254, 78, 10.4), (226, 84, 9.6), (207, 101, 7), n=4), m=T((290, 98, 12.4), (247, 88, 11), (215, 99, 10), (196, 120, 7)), r=T((290, 108, 12), (253, 100, 10.6), (224, 113, 9.6), (208, 134, 6.8)), p=T((294, 119, 11), (264, 115, 9.4), (242, 127, 8.4), (229, 144, 6)))
+    b = shape(L, [(276, 88), (300, 80), (336, 80), (356, 92), (360, 116), (352, 132), (326, 134), (298, 131), (280, 122), (284, 110), (278, 100)]); L.put(b, 'skin', S(5)); L.put(grow(b) & ~b & (L.xx > 286) & (L.m != MATS['skin']), 'void', S(2)); tone(L, b & shape(L, [(286, 84), (306, 79), (340, 80), (356, 90), (330, 92), (300, 92)]), 6); tone(L, b & shape(L, [(290, 126), (320, 122), (356, 120), (356, 136), (320, 138)]), 4); tone(L, b & shape(L, [(306, 131), (330, 129), (354, 129), (350, 138), (320, 138)]), 3)
+    for x, y in ((290, 90), (287, 98), (288, 108), (293, 119)): e = L.ell(x, y, 6, 5); tone(L, e & ~L.ell(x + 1.5, y - 1.5, 6, 5), 4); tone(L, L.ell(x + 1, y - 1.5, 3.6, 2.4), 6)
+    for q in ([(296, 92), (318, 94), (344, 100)], [(296, 101), (318, 103), (344, 108)], [(300, 111), (320, 112), (344, 115)]): step(L, sh(lock(L, q, 3, 0, .4), 0, 2) & b, -1)
+    for n, *J in (('i', (246, 78), (229, 84)), ('m', (239, 88), (218, 98)), ('r', (246, 101), (228, 112)), ('p', (259, 115), (246, 124))):
+        for a, c in J: [step(L, F[n] & strand(L, [(a + j - 3, c - 7), (a + j, c), (a + j + 1, c + 7)]), -1) for j in (-2, 2)]
+    for n, x, y in (('i', 203, 101), ('m', 191, 120), ('r', 203, 134), ('p', 224, 144)): q = L.ell(x, y, 3.2, 5) & F[n]; step(L, grow(q) & F[n] & ~q, -1); L.put(q, 'skin', S(7)); L.put(q & ~sh(q, 0, 1), 'plum', S(6))
+    _sleeve(L, [(406, 126, 34), (440, 136, 40), (520, 156, 48)], [(374, 92), (378, 118), (372, 148)], [([(404, 104), (420, 124), (412, 146)], 9), ([(432, 100), (446, 126), (436, 156)], 10), ([(462, 112), (474, 140), (464, 176)], 10)], 75, 4, 5.2); return L
+
 if __name__ == '__main__':
     import time
     O = '/tmp/claude-0/s/087405508710/scratchpad/wren/'; os.makedirs(O, exist_ok=True)

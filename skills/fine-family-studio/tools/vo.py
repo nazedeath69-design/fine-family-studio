@@ -43,6 +43,8 @@ BIBLE = {
  'str': dict(name='The stranger',   voice='bm_george:60,am_onyx:40',  sp=0.86, st=-3, fx='lowpass=f=5200,aecho=0.8:0.4:40:0.12'),  # horror Shorts: too calm
  'tob': dict(name='Tobias Marsh',   voice='bm_george:60,am_onyx:40',  sp=0.93, st=-1.5, fx=''),  # the stranger as a man: same voice, warmer, no echo (horror long videos)
  'els': dict(name='Elsie',          voice='af_sky:60,af_bella:40',   sp=0.95, st=3,  fx=''),   # synthetic child of nine: adult blend raised, not a child's recording
+ 'edi': dict(name='Edith Crane',    voice='bf_alice:60,bf_lily:40',   sp=0.93, st=-2.5,fx=''),   # night operator, about 30: warm, calm, precise (horror long videos)
+ 'pel': dict(name='Mr Pell',        voice='bm_fable',                 sp=1.05, st=.5, fx=''),   # her supervisor: dry, in a hurry
  'ygr': dict(name='Young Gramps',   voice='bm_lewis:50,bm_fable:50',  sp=0.92, st=0,  fx='lowpass=f=5000,aecho=0.8:0.6:60:0.15'),  # memory-soft
 }
 BIBLE['krl'] = BIBLE['vil']

@@ -1,0 +1,202 @@
+# Wren's acting close-ups, chapters 1 to 6, and the soft backgrounds for faces (BOX = in the phone box, EXCH = in the dusty exchange).
+# He is stacked from his locked parts (cast/wren.py), so head, eyes, mouth, shoulders and the arm with the receiver move apart by whole pixels.
+#   python3 acts_a.py <shot> ...   strip of 8 and the time of a frame
+import sys, os; D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [D, os.path.dirname(D)]
+from engine.wpx import *
+wren = tall('wren'); S, part, tone, step, lock, shape, grow, strand = (getattr(wren, n) for n in 'S part tone step lock shape grow strand'.split())
+_m = {}
+def lay(fn, *a):   # painted layers stay in memory
+    k = (fn, a)
+    if k not in _m: _m[k] = fn(*a)
+    return _m[k]
+def ramp(t, a, b): return float(ease((t - a) / max(1e-3, b - a)))
+def flick(t): return 1 + .02 * np.sin(t * 9) + .012 * np.sin(t * 23)
+
+# ------------------------------------------------------------------ backgrounds
+def _fogbank(seed, thr, v):   # drifting fog, 900 px long: long low veils that thin out in dots, never a hard cloud
+    L = Layer(900, H); a = blobs((L.m.shape[0] * 2, L.m.shape[1]), seed, 150, 3)[::2] - .9 * np.clip((120 - L.yy) / 150, 0, 1) - thr; n = np.floor(a * 3.2 + np.tile(BAYER[:4, :4], (L.m.shape[0] // 4 + 1, L.m.shape[1] // 4 + 1))[:L.m.shape[0], :L.m.shape[1]] * 1.1)
+    L.put(n >= 1, 'fog1', S(v)); L.put(n >= 2, 'fog1', S(v + 1)); return L
+def _night():   # outside the box: cold fog with the ghosts of trees, brighter low down
+    L = Layer(); L.put(L.m == 0, 'fog1', np.clip(.02 + .0010 * (L.yy + 20) + .03 * blobs(L.m.shape, 4, 70, 2), 0, 1)); r = np.random.default_rng(8)
+    for i, (x, w, m, v) in enumerate(((12, 9, 'fog2', .30), (112, 7, 'fog2', .34), (143, 8, 'fog2', .32), (351, 9, 'fog2', .33), (452, 7, 'fog2', .34), (40, 22, 'fog3', .24), (375, 26, 'fog3', .22), (472, 14, 'fog3', .26))):
+        trunk(L, x, -PAD, H + PAD, w, m, 40 + i, v, 1, r.integers(-12, 12), False)
+        for a, y in ((r.choice([25, 40]), r.integers(10, 120)), (r.choice([140, 155]), r.integers(0, 90))): branch(L, x, y, a, 46, max(2, w // 5), m, 60 + i, v - .04, 3)
+    return L
+MULL, TRAN = (-14, 72, 158, 312, 398, 480), (44, 132, 220)   # left edges of the upright bars, top edges of the cross bars
+def _panes():   # what sits on the glass: old streaks of light, dust in the corners, drops
+    L = Layer(); r = np.random.default_rng(3)
+    for i, x in enumerate(MULL[:-1]):
+        for j, y in enumerate((-44, *TRAN)):
+            q = L.rect(x + 9, y + 9, 200, 80) & (L.xx < MULL[i + 1]); a = r.integers(4, 40)
+            for o, w in ((a, 5), (a + 9, 2)): L.put(q & (np.abs(L.xx - x - 9 - o - (y + 88 - L.yy) * .5) < w / 2) & ((L.xx + L.yy).astype(int) % 2 == 0), 'fog1', S(2))
+            for _ in range(5): u, v = x + r.integers(12, 74), y + r.integers(14, 78); L.put(L.rect(u, v, 1, 2) & q, 'fog1', S(4)); L.put(L.rect(u, v + 2, 1, r.integers(1, 12)) & q, 'fog1', S(2))
+    return L
+def _frame():   # the red frame from inside, a little out of focus: broad clean tones, worn edges
+    L = Layer(); b = blobs(L.m.shape, 21, 16, 2)
+    def bar(k, horizontal, a, w):
+        L.put(k, 'red', S(2)); u = (L.yy if horizontal else L.xx) - a; tone(L, k & (u < 2), 4 if horizontal else 1); tone(L, k & (u >= 2) & (u < w * .4), 3); tone(L, k & (u >= w - 2), 1)
+        L.put(k & (u >= w - 1), 'void', S(3)); step(L, k & (b > .55), 1); L.put(k & (b < -.86) & (u > 1) & (u < w - 2), 'metal', S(2))   # paint gone to the iron
+    for y in TRAN: bar(L.rect(-PAD, y, W + 2 * PAD, 8), 1, y, 8)
+    for x in MULL: w = 14 if x in (-14, 480) else 9; bar(L.rect(x, -PAD, w, H + 2 * PAD), 0, x, w)
+    for x in MULL:
+        for y in TRAN: L.put(L.ell(x + 4, y + 4, 1.6, 1.6), 'metal', S(4))
+    k = L.rect(-PAD, -PAD, W + 2 * PAD, PAD + 7); L.put(k, 'red', S(2)); tone(L, k & (L.yy > 4), 5); return L
+def BOX(t, on=1., fog=0):
+    """-> list of compose() parts, back to front, for a face inside the phone box; on 0..1 = the lamp in the roof, fog = shift in px (camera drift, -20..20)"""
+    f = round(fog); warm = .42 + (.08 + lay(lamp, 240, -30, 360, 1.25)) * on * flick(t); a = round(-((t * 3.1 + 40) % 390)); b = round(-((t * 5.3 + 150) % 390))
+    return [(lay(_night), round(f * .3), 0, 1 + .25 * lay(lamp, 240, 300, 330, 1) * on), (lay(_fogbank, 5, .30, 1), a, 0, 1), (lay(_fogbank, 6, .52, 2), b, 0, 1), (lay(_panes), f, 0, .8 + .2 * on), (lay(_frame), f, 0, warm)]
+def _exch():   # the dead switchboard on the left, plaster, two boarded windows with moon on the right
+    L = Layer(); g = blobs(L.m.shape, 9, 46, 3); L.put(L.m == 0, 'plum', np.clip(.24 + .05 * g - .0003 * L.yy, 0, 1)); L.put(g < -.62, 'wood2', S(2))   # plaster, fallen off in places
+    k = L.rect(-PAD, -PAD, 330, H + 2 * PAD); L.put(k, 'wood', np.clip(.34 + .05 * streaks(L.m.shape, 5, 8, 40, 0, .6), 0, 1)); L.put(L.rect(304, -PAD, 3, H + 2 * PAD), 'void', S(2)); L.put(L.rect(301, -PAD, 3, H + 2 * PAD), 'wood', S(4)); L.put(L.rect(296, -PAD, 1, H + 2 * PAD), 'wood', S(1))
+    for x in (92, 194): L.put(L.rect(x, -PAD, 2, H + 2 * PAD), 'void', S(2)); L.put(L.rect(x + 2, -PAD, 1, H + 2 * PAD), 'wood', S(4))
+    for i in range(24):   # rows of sockets, each with its dead lamp above
+        for j in range(10):
+            x, y = -8 + i * 13 + (i > 7) * 2 + (i > 15) * 2, 6 + 27 * j
+            if x > 290: continue
+            L.put(L.ell(x, y, 2.6, 2.6), 'metal', S(3)); L.put(L.ell(x, y, 1.7, 1.7), 'wood2', S(3 + (i * 7 + j * 3) % 5 // 3)); L.put(L.rect(x - 1, y - 2, 1, 1), 'metal', S(5))
+            L.put(L.ell(x, y + 11, 3.4, 3.4), 'wood', S(4)); L.put(L.ell(x, y + 11, 2.3, 2.3), 'void', S(1)); L.put(L.ell(x, y + 11, 3.4, 3.4) & ~L.ell(x, y + 10, 3.4, 3.4), 'wood', S(5))
+    r = np.random.default_rng(2)   # old cords, still plugged in
+    for x0, y0, x1, y1, d in ((44, 71, 135, 152, 60), (109, 44, 230, 98, 80), (200, 125, 280, 71, 70), (18, 179, 96, 206, 40), (243, 152, 170, 233, 50)):
+        k = lock(L, [(x0, y0), ((x0 * 2 + x1) / 3, max(y0, y1) + d * .7), ((x0 + 2 * x1) / 3, max(y0, y1) + d * .7), (x1, y1)], 4, 1); L.put(grow(k) & ~k, 'void', S(1)); L.put(k, 'coat', S(4)); tone(L, k & ~sh(k, 0, 1), 7)
+        for x, y in ((x0, y0), (x1, y1)): L.put(L.rect(x - 2, y - 3, 5, 8), 'wood', S(3)); L.put(L.rect(x, y - 3, 2, 8), 'wood', S(6))
+    for x in (338, 424):   # windows
+        k = L.rect(x, 18, 62, 150); L.put(grow(grow(grow(k))), 'wood2', S(3)); L.put(k, 'sky', np.clip(.50 + .16 * blobs(L.m.shape, 13, 40, 2) - .001 * L.yy, .3, .8))
+        foliage(L, [(x + r.integers(0, 62), y, r.integers(7, 13), r.integers(6, 11)) for y in range(10, 176, 13) for _ in (0, 1) if r.random() < .55 or y > 130], 'fog3', x, (1, -1), .2, .2, .5); q = ~k & (L.m == MATS['fog3']); L.put(q & (L.xx < 332), 'plum', S(1))
+        L.put(L.rect(x + 29, 18, 4, 150) | L.rect(x, 66, 62, 4) | L.rect(x, 116, 62, 4), 'wood2', S(2)); L.put(L.rect(x + 29, 18, 1, 150) | L.rect(x, 66, 62, 1), 'wood2', S(4))
+        q = L.poly([(x - 6, 30), (x + 68, 46), (x + 68, 60), (x - 6, 44)]); part(L, q, 'wood2', 3); tone(L, q & ~sh(q, 0, 1), 5)   # board nailed across
+    return L
+def _beams():   # where the moon falls into the dusty air, 0..1
+    b = np.zeros((H, W), np.float32)
+    for x in (338, 424): u = XX - x + (YY - 60) * .95; b = np.maximum(b, ((u > 0) & (u < 62) & (YY > 40)) * np.clip(1 - (YY - 40) / 330, 0, 1) * np.where(np.abs(u - 31) < 3, .5, 1))
+    return b
+def EXCH(t, dx=0):
+    """-> list of compose() parts, back to front, for a face in the dusty exchange; dx = camera drift in px"""
+    return [(lay(_exch), round(dx), 0, .92 + .3 * lay(_beams) + .02 * np.sin(t * .9))]
+def _dust(): return .5 + .5 * blobs((H, W + 600), 31, 60, 3)
+def air(img, t=0, a=.24):   # moonlight standing in the dust, which drifts through it in slow veils
+    x = round(t * 7) % 600; b = np.floor(lay(_beams) * (.35 + lay(_dust)[:, x:x + W]) * 4 + BAYER * .8) / 4 * a; return (img + (np.array((120, 160, 170)) - img) * b[..., None]).astype(np.uint8)
+
+# ------------------------------------------------------------------ Wren
+def _part(name, args, dx, dy): return lift(getattr(wren, name)(*args), dx, dy)
+FX, FY, QX, QY = 109, -42, 109, -52   # where the front and the turned face sit
+EDGE = np.where(((XX - 246) / 190) ** 2 + ((YY - 150) / 150) ** 2 < 1, 1, .8).astype(np.float32)
+def blink(t, lid='calm', seed=0):   # a blink now and then, never on a beat
+    k = int(t / 3.7 + seed); u = t + seed * 3.7 - k * 3.7 - .9 - 1.9 * ((k * .618 + seed * .37) % 1)
+    return 'shut' if .05 <= u < .13 and lid != 'shut' else 'half' if 0 <= u < .19 and lid != 'shut' else lid
+def breath(t, r=2.5): return round(.5 + .5 * np.sin(t * r))
+def front(t, lid='calm', dx=0, dy=0, brow='calm', mouth='calm', iris=1., nod=0, tilt=0, ear=1, arm=(0, 0), x=0, li=1., br=None, extra=()):
+    """compose parts of the front face; nod / tilt = head down / aside in px, arm = shift of hand and receiver, x = the whole of him"""
+    x += FX; b = breath(t) if br is None else br; li = li * (1. if x == FX else 1); E = li * EDGE; g = lambda n, *a: (lay(_part, n, a, x, FY), tilt, nod, li)
+    P = [(lay(_part, 'f_back', (), x, FY), 0, b, li), g('f_head'), g('f_eyes', lid, int(dx), int(dy), iris), g('f_brows', brow), g('f_talk', mouth), g('f_hat'), (lay(_part, 'f_body', (), x, FY), 0, b, E)]
+    if ear == 2: P.append(g('headset'))
+    ax, ay = round(arm[0]), round(arm[1]); return P + list(extra) + [(lay(_part, 'phone_arm', (), x + ax, FY + ay), tilt if not (ax or ay) else 0, nod if not (ax or ay) else 0, li)]
+def turned(t, lid='calm', dx=0, dy=0, raise_=0, knit_=0, mouth='shut', iris=1., nod=0, lean=0, ear=1, x=0, li=1., br=None):
+    """the same, turned three quarters to the right"""
+    x += QX; b = breath(t) if br is None else br; E = li * EDGE; g = lambda n, *a: (lay(_part, n, a, x, QY), lean, nod, li); m = {0: 'shut', 1: 'small', 2: 'mid'}.get(mouth, mouth)
+    P = [(lay(_part, 'q_back', (), x, QY), 0, b, li), g('q_head'), g('q_eyes', lid, int(dx), int(dy), iris), g('q_brows', int(raise_), int(knit_)), g('q_mouth', m), g('q_hat'), (lay(_part, 'q_body', (), x, QY), 0, b, E)]
+    return P + [g('headset_q')] * (ear == 2) + [g('phone_arm_q')]
+def cord(img, x, y, t, to=None):   # the black cord from the receiver down out of the picture, breathing with him
+    x, y = round(x), round(y); x1 = (to if to is not None else x - 14) + 1.5 * np.sin(t * .9); im = Image.fromarray(img); d = ImageDraw.Draw(im); q = np.linspace(0, 1, 12); X = x + (x1 - x) * q ** 1.6 + 5 * np.sin(np.pi * q); Y = y + (H + 6 - y) * q
+    p = list(zip(X.round(), Y.round())); d.line([(a + 1, b) for a, b in p], fill=tuple(int(v) for v in RAMP[MATS['void'], 1]), width=4); d.line(p, fill=tuple(int(v) for v in RAMP[MATS['metal'], 1]), width=2); d.line([(a + 1, b) for a, b in p], fill=tuple(int(v) for v in RAMP[MATS['metal'], 4]), width=1); return np.array(im)
+def motes(img, t, n=12, seed=4):   # dust in the light
+    for a, b, c, e in np.random.default_rng(seed).random((n, 4)): x, y = int((a * W + 6 * np.sin(t * (.4 + c) + 9 * e) + 4 * t) % W), int((b * H - 5 * t * (c + .3)) % H); img[y, x] = np.minimum(255, img[y, x] * .5 + np.array((120, 96, 58)) * (.6 + .4 * np.sin(t * 1.3 + 7 * e)))
+    return img
+def track(t, *keys):   # (time, value) steps: the last one reached. For eyes and brows, which jump and then rest
+    return ([v for a, v in keys if t >= a] or [keys[0][1]])[-1]
+
+# ------------------------------------------------------------------ the shots
+def c1_ear(t, T, c):   # listening, mouth shut; the caller speaks with his voice; on "That's me" his eyes come to us
+    a, b, m = c.on(1), c.off(1), c.on(2); w = c.word(2, 0)
+    dx, dy = track(t, (0, (4, 3)), (a * .55, (1, 4)), (a + .12, (-6, 0)), (b + .75, (-6, 3)), (w - .12, (0, 0))); fear = t > a + .5
+    lid = 'half' if w - .30 < t < w - .05 else 'wide' if a + .2 < t < b + .6 else blink(t, 'calm', 1) if t < a - .3 or t > w + 1.2 else 'calm'
+    nod = round(1 * ramp(t, a + .1, a + .4) - 2 * ramp(t, w - .3, w + .1) + 1 * ramp(t, c.word(2, 2), c.word(2, 2) + .5)); d = -5 + 10 * t / T; li = flick(t)
+    img = compose(BOX(t, 1, d) + front(t, lid, dx, dy, 'sad' if t > w + .2 else 'uneasy' if fear else 'calm', 'press' if a + .6 < t < w else 'uneasy' if t > w else 'calm', .85 if fear else 1., nod, li=li))
+    return motes(cord(img, 193, 220 + nod, t), t)
+def c2_joke(t, T, c):   # half a smile for the joke, then it says something else
+    w, a, b = c.word(6, 6), c.on(7), c.word(7, 3); d = 6 - 12 * t / T
+    dx, dy = track(t, (0, (6, 1)), (.9, (-4, 5)), (w - .1, (6, 0)), (a, (2, 3)), (b, (8, -1))); fear = ramp(t, b, b + .5); amused = ramp(t, .5, .9) * (1 - ramp(t, w - .2, w + .4))
+    lid = 'wide' if t > b + .05 else 'low' if .9 < t < w - .2 else blink(t, 'calm', 2); smile = t > .6 and t < w
+    P = turned(t, lid, dx, dy, 5 * amused, 6 * fear, 'press' if t > b else 'shut', 1 - .18 * (fear > .5), round(ramp(t, .6, 1.) - ramp(t, w - .2, w + .2)), round(-3 * ramp(t, b, b + .3)), li=flick(t))
+    if smile: P[4] = (lay(_part, 'q_smile', (1 + (t > .75 and t < w - .25),), QX, QY), P[4][1], P[4][2], P[4][3])
+    return motes(cord(compose(BOX(t, 1, d) + P), 227 + P[-1][1], 212 + P[-1][2], t), t, seed=8)
+def _mirror(lid, dx, brow, mouth, x):   # his face as the dark glass gives it back: mirrored, receiver and all. x = middle of the face
+    L = wren.merge(wren.f_back(), wren.f_head(), wren.f_eyes(lid, dx, 0), wren.f_brows(brow), wren.f_talk(mouth), wren.f_hat(), wren.f_body(), wren.phone_arm()); return flip(lift(L, W - 1 - x - 131, -36))
+def _cold(L, tint, k, li):   # the colours of a reflection, worked out once: cold, no light of its own
+    m = L.m > 0; ys, xs = np.where(m); y, x = slice(ys.min(), ys.max() + 1), slice(xs.min(), xs.max() + 1); r = RAMP[L.m[y, x], np.clip(np.floor(L.s[y, x] * li * 8), 0, 7).astype(int)].astype(np.float32)
+    return y.start - PAD, x.start - PAD, m[y, x], r * (1 - k) + r.mean(2, keepdims=True) / 128 * np.array(tint, np.float32) * k
+def glass(img, L, a, tint=(70, 120, 150), k=.35, li=.86, dy=0):   # lay a reflection into the picture, see-through
+    y, x, m, r = lay(_cold, L, tint, k, li); y += dy; q = slice(max(0, y), min(H, y + m.shape[0])), slice(max(0, x), min(W, x + m.shape[1])); p = tuple(slice(b.start - o, b.stop - o) for b, o in zip(q, (y, x)))
+    o = img.copy(); g = o[q]; o[q] = np.where(m[p][..., None], g * (1 - a) + r[p] * a, g).astype(np.uint8); return o
+def over(img, parts, tint=1.):   # painted layers on a finished picture
+    k = np.zeros((H, W), bool)
+    for L, dx, dy, _ in parts: k |= L.m[PAD - round(dy):PAD - round(dy) + H, PAD - round(dx):PAD - round(dx) + W] > 0
+    return np.where(k[..., None], compose(parts) * np.array(tint), img).astype(np.uint8)
+def c2_two(t, T, c):   # him, and two of him in the glass: the left one speaks, then the right one; he never does
+    B = BOX(t, .8, round(-3 + 6 * t / T)); img = compose(B[:4]); m1, m2 = c.mouth(9, t), c.mouth(10, t); a2 = ramp(t, c.word(8, 3), c.word(8, 3) + 1.4); b1, b2 = breath(t + .8, 2.1), breath(t + 1.7, 1.8)
+    s1, s2 = c.on(9), c.on(10); l1 = 'wide' if s1 - .4 < t < s1 + 2 else blink(t, 'calm', 5)
+    img = glass(img, lay(_mirror, l1, -5, 'sad', m1, 72), .66 + .12 * (s1 - .3 < t < s2 - .5), dy=b1); img = glass(img, lay(_mirror, 'low' if t < s2 - .3 or t > s2 + 2.4 else 'calm', 5, 'calm', m2, 404), .56 * a2, (64, 112, 176), .6, .8, dy=b2)
+    img = over(img, [B[4]]); dx, dy = track(t, (0, (0, 2)), (c.word(8, 3) + .5, (6, 0)), (s1 - .5, (0, 1)), (s1 + .15, (-6, 0)), (s1 + 1.9, (0, 2)), (s2 + .15, (6, 0)), (c.on(11) - .3, (0, 0)))
+    lid = 'wide' if s2 + .1 < t < s2 + 1.6 else blink(t, 'calm', 3); P = front(t, lid, dx, dy, 'uneasy' if t > c.word(8, 3) else 'calm', 'uneasy' if t > s2 else 'calm', .9, round(ramp(t, c.word(11, 2), c.word(11, 2) + .4)), track(t, (0, 0), (s1 + .2, -1), (s1 + 1.9, 0), (s2 + .2, 1), (c.on(11) - .3, 0)), li=flick(t))
+    return motes(cord(over(img, P), 193, 220 + P[1][2], t), t)
+def c2_far(t, T, c):   # he hears a third voice, far behind the two; by "One" he knows it, and shuts his eyes
+    a = c.on(13); far = c.word(12, 4); k = ramp(t, a + .15, a + .7); sad = ramp(t, a - .9, a + .4); d = -6 + 12 * t / T
+    dx, dy = track(t, (0, (5, 2)), (far - .2, (9, -2)), (far + 1.5, (7, -1)), (a - 1., (2, 4))); lid = 'shut' if t > a + .42 else 'half' if t > a + .22 else blink(t, 'calm', 4) if t < a - 1.6 else 'calm'
+    P = turned(t, lid, dx, dy, round(2 * ramp(t, far, far + .5) * (1 - sad)), round(6 * sad), 'press' if t > a + .3 else 'shut', 1., round(4 * k), round(2 * ramp(t, far - .2, far + .5) - 2 * k), x=-24, li=flick(t))
+    return motes(cord(compose(BOX(t + 30, 1, d) + P), 203 + P[-1][1], 212 + P[-1][2], t), t, seed=11)
+def c2_who(t, T, c):   # what is left of her; then the question he cannot answer, and a look at the receiver
+    m, n = c.on(16), c.word(16, 6); d = 8 - 14 * t / T; q = n + 1.5
+    dx, dy = track(t, (0, (1, 6)), (c.word(15, 2) - .1, (4, 4)), (c.word(15, 10), (0, 5)), (m - .2, (0, 0)), (n - .1, (-7, 2)), (T - .9, (0, 0))); lid = 'low' if dy > 3 else blink(t, 'calm', 6)
+    P = front(t, lid, dx, dy, 'sad' if t < m else 'uneasy' if t > n else 'calm', 'press' if t > q else 'uneasy' if t < m else 'calm', 1., round(3 * (1 - ramp(t, m - .4, m + .1)) + ramp(t, n, n + .4)), track(t, (0, 0), (n, -1), (T - .9, 0)), x=62, li=flick(t))
+    return motes(cord(compose(BOX(t + 55, 1, d) + P), 255, 220 + P[1][2], t), t, seed=5)
+def c3_ask(t, T, c):   # he asks out loud, waits, and gets his own question back
+    q, a, b, n = c.word(17, 14), c.on(18), c.off(18), c.on(19); d = -8 + 16 * t / T; mo = c.mouth(17, t) if t >= q - .02 else 0; back = c.word(18, 5)
+    dx, dy = track(t, (0, (3, 2)), (q - .3, (6, -1)), (q + 2.4, (5, 4)), (q + 3.6, (8, 0)), (a - .7, (3, 3)), (a + .2, (8, 0)), (back + .1, (2, 1)), (n + .2, (5, 4)), (c.word(19, 5), (7, 0)), (c.word(19, 9), (-3, 1)))
+    fear = ramp(t, back, back + .5); sly = ramp(t, q - .4, q) * (1 - ramp(t, a + .3, a + .9)); lid = 'wide' if back < t < n - .3 else 'low' if 0 <= t - q - 2.4 < 1. else blink(t, 'calm', 7)
+    P = turned(t, lid, dx, dy, round(5 * sly), round(5 * fear), mo or ('press' if t > back else 'shut'), .85 if t > back else 1., round(ramp(t, q + 2.2, q + 2.7) - ramp(t, a - .8, a - .3)), round(2 * ramp(t, a - .8, a - .2) - 4 * ramp(t, back, back + .35)), x=-58, li=flick(t))
+    return motes(cord(compose(BOX(t + 80, 1, d) + P), 169 + P[-1][1], 212 + P[-1][2], t), t, seed=8)
+def c3_refl(t, T, c):   # he takes the receiver from his ear; the one in the glass does not
+    go, v = c.word(20, 5), c.on(21); k = ramp(t, go, go + 1.3); see = v + 1.4; B = BOX(t + 20, .85, round(4 - 8 * t / T)); img = compose(B[:4])
+    img = glass(img, lay(_mirror, 'wide' if t > see + .6 else blink(t, 'calm', 9), 6 if t > go + .8 else 0, 'calm', 'calm', 78), .74, li=.92, dy=breath(t, 2.1)); img = over(img, [B[4]])
+    dx, dy = track(t, (0, (0, 2)), (go - .1, (-7, 4)), (go + 1.6, (0, 1)), (v + .1, (-6, 5)), (see, (-9, 0))); lid = 'wide' if t > see + .1 else blink(t, 'calm', 8) if t < v else 'calm'
+    P = front(t, lid, dx, dy, 'uneasy' if t > see else 'firm' if go - .4 < t < v else 'calm', 'press' if go < t < v or t > see else 'calm', .82 if t > see else 1., 0, 0, arm=(-34 * k, 17 * k + round(np.sin(t * 1.7)) * (k > .9)), x=104, li=flick(t))
+    return motes(cord(over(img, P), 297 - 34 * k, 220 + 17 * k, t), t)
+def c4_stop(t, T, c):   # walking, until the voice asks for her; then he listens to the wood over his head
+    import pwoods; a, b, n = c.on(27), c.word(27, 1), c.on(28); up_ = ramp(t, T - 1.7, T - 1.2); stop = b + .35; s = min(t, stop); go = 1 - ramp(t, b - .2, stop); st = s * 2 * np.pi / 1.05
+    X = 34 * (s - max(0, s - b + .2) ** 2 * .9); bob = round(go * 2.2 * np.abs(np.sin(st))); sw = round(go * 1.6 * np.sin(st)); img = pwoods.woods_bg(t, round(X + 3 * t))
+    img = (img * .86).astype(np.uint8); fear = ramp(t, b + .3, b + .8)
+    dx, dy = track(t, (0, (7, 2)), (b + .25, (2, 1)), (c.off(27) + .7, (-4, 2)), (n - .2, (6, 0)), (c.word(28, 6) - .1, (8, 1)), (T - 1.6, (5, -5))); lid = 'wide' if b + .25 < t < c.off(27) + 1.2 or t > T - 1.5 else blink(t, 'calm', 10)
+    P = turned(t, lid, dx, dy, round(3 * up_), round(6 * fear), 'press' if t > b + .4 else 'shut', .85 if t > b else 1., bob - round(2 * up_), sw - round(3 * ramp(t, b + .2, b + .5)), li=1., br=round(go * 2 * np.abs(np.sin(st + .4))) if go > .05 else None)
+    return pwoods.fog(cord(over(img, P, (.82, .82, .92)), 227 + P[-1][1], 212 + P[-1][2], t, 150), t + 9, .35, 190)
+def amber(img, t, x=470, y=120, a=.26): return bloom(img, x, y, 170, (255, 170, 70), a * (.94 + .06 * np.sin(t * 2.1)), 4)   # the one lamp that is still on, from outside the picture
+def c5_want(t, T, c):   # to the door, please; but there is a light
+    w = c.word(35, 4); b = w + 1.1; k = ramp(t, b, b + .5)
+    dx, dy = track(t, (0, (0, 2)), (w - .35, (-8, 0)), (b, (7, -1))); P = front(t, 'calm' if t < b + .1 else 'wide', dx, dy, 'uneasy' if t < b else 'up', 'press' if t < b else 'calm', 1., 0, track(t, (0, 0), (w - .3, -1), (w - .2, -2), (b + .05, 0), (b + .15, 1)), li=flick(t))
+    return motes(cord(amber(over(air(compose(EXCH(t, 5 - 10 * t / T)), t), P), t, a=.10 + .18 * k), 193, 220, t), t, 44)
+def _put_hand():   # his left hand on the ear piece of the headset, f_ coordinates: thumb hidden, four fingers from the right, sleeve out of the lower corner
+    L = Layer(480, 480); c = 131; tubes = wren.tube; tubes(L, [(c + 112, 208, 14), (c + 122, 226, 13), (c + 132, 246, 14)], 'skin', 5, 1.4); P = wren._frame((c + 72, 215), (c + 72, 155))
+    k = part(L, shape(L, [P(8, -28), P(6, -38), P(18, -44), P(40, -42), P(50, -34), P(48, -24), P(14, -20)]), 'skin', 5); tone(L, k & (L.xx > c + 106), 6); wren._fingers(L, P, [46, 36, 25, 15])
+    wren._sleeve(L, [(c + 136, 252, 20), (c + 156, 300, 26), (c + 176, 420, 32)], [(c + 118, 252), (c + 134, 244), (c + 150, 234)], [([(c + 142, 264), (c + 152, 286), (c + 146, 306)], 8), ([(c + 130, 270), (c + 140, 296), (c + 134, 318)], 7)], 81, 5, 5.); return L
+def _hand_w(x, dy): return lift(lay(_put_hand), x, FY + dy)
+def c5_set(t, T, c):   # one ear free: the headset goes on, a click, a clear warm room, and he asks
+    w = c.word(36, 9); a, b = w + .5, w + 1.9; n = c.on(37); click = n - 2.6; k = ramp(t, a, b); off = ramp(t, click + .1, click + 1.1); up_ = round(-150 * (1 - k)); warm = ramp(t, click, click + .8)
+    dx, dy = track(t, (0, (6, 6)), (c.word(36, 5), (3, 6)), (w - .1, (0, 1)), (a + .3, (7, -2)), (b, (4, 2)), (click + .05, (8, 0)), (click + 1.2, (3, 2)), (n - .5, (6, 0))); mo = c.mouth(37, t); x = -20
+    lid = 'low' if dy > 5 else 'half' if b - .12 < t < b + .1 else 'wide' if click + .05 < t < click + 1. else blink(t, 'calm', 11); brow = 'up' if click < t < n - .5 else 'uneasy' if t > n - .5 else 'calm'
+    P = front(t, lid, dx, dy, brow, mo or ('press' if a < t < b + .3 else 'calm'), 1., round(2 * (dy > 5) + 2 * np.sin(np.pi * np.clip((t - b + .06) / .3, 0, 1))), 0, x=x, li=flick(t))
+    if t > a:
+        hs = lay(_part, 'headset', (), FX + x, FY + up_) if up_ else P[1] and lay(_part, 'headset', (), FX + x, FY); nod = P[1][2] if not up_ else 0; P.insert(-1, (hs, 0, nod, 1))
+        if off < 1: hy = up_ + round(150 * off); P.append((lay(_hand_w, FX + x + round(26 * off), hy), 0, nod, 1))
+    return motes(cord(amber(over(air(compose(EXCH(t, 5 - 10 * t / T)), t), P), t, 480, 110, .20 + .16 * warm), 193 + x, 220 + P[1][2], t), t, 44)
+def c6_back(t, T, c):   # back in the dust: he liked her. The tall chair stands behind him
+    w = c.word(42, 3); e = c.off(42); d = round(-3 + 6 * t / T)
+    dx, dy = track(t, (0, (6, 2)), (c.on(42), (3, 4)), (w - .1, (0, 0)), (e + .4, (0, 5))); warm = 1 - ramp(t, w - .3, w + .5)
+    img = over(air(compose(EXCH(t, d * .4)), t), [(lay(_chair_r), d, 0, 1. + .2 * lay(_beams))])
+    P = front(t, 'low' if dy > 3 else blink(t, 'calm', 12), dx, dy, 'calm' if t < w else 'sad', 'calm' if t < w else 'uneasy' if t < e else 'press', 1., round(2 * ramp(t, e + .3, e + .8)), 0, ear=2, x=-76, li=flick(t))
+    return motes(cord(amber(over(img, P), t, 480, 110, .16 + .06 * warm), 117, 220 + P[1][2], t), t, 44)
+def _chair_r():
+    import exch_now; L = exch_now.chair_back(0, 2); o = L.copy(); o.m, o.s, o.e = sh(L.m, 126, 6), sh(L.s, 126, 6), sh(L.e, 126, 6); return o
+
+if __name__ == '__main__':
+    import time, film; O = '/tmp/claude-0/s/391580751063/scratchpad/op/acts_a/'
+    for n in sys.argv[1:]:
+        _, _, a, b = next(x for x in film.cut if x[0] == n); f = lambda: [film.frame(round(a + (b - 1 - a) * i / 7)) for i in range(8)]; t0 = time.time(); fr = f(); t1 = time.time(); f(); t2 = time.time()
+        Image.fromarray(np.vstack([np.hstack(fr[:4]), np.hstack(fr[4:])])).save(f'{O}{n}.png'); print(n, 'build', round(t1 - t0, 1), 's, frame', round((t2 - t1) / 8 * 1000), 'ms')
