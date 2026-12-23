@@ -26,8 +26,8 @@ def _boards():
     L = Layer(); r = np.random.default_rng(12); gv, n = tex(13, 0), blobs(L.m.shape, 14, 30, 3); x = -30
     for i, w in enumerate((62, 56, 64, 58, 60, 56, 62, 58, 70)):
         e = GAP + (0, 3, -2, 1, -3, 2, 0, 3, 0)[i] + np.round(1.6 * np.sin(L.xx * .41 + i) + 1.1 * np.sin(L.xx * .97)); k = L.rect(x, -PAD, w, 200) & (L.yy < e)
-        L.put(k, 'wood2', np.clip(.40 + (r.random() - .5) * .07 + .07 * gv + .05 * n - .0016 * np.clip(L.yy, 0, 200), 0, 1)); L.add(k & (L.xx < x + 1.5), .14); L.add(k & (L.xx > x + w - 2.5), -.24); L.add(k & (L.yy > e - 14) & (n > .05), -.09); L.put(k & (L.yy > e - 2), 'near', S(1)); x += w   # damp has eaten the ends
-    k = L.rect(-PAD, 24, 528, 34); g = tex(15); L.put(sh(k, 0, 5) & ~k, 'near', S(2)); L.put(k, 'wood2', np.clip(.46 + .07 * g + .04 * n, 0, 1)); L.rim(k, 0, -1, .16, -.24); L.put(L.rect(-PAD, 23, 528, 1) & (g > -.6), 'white', S(4))
+        L.put(k, 'roof', np.clip(.40 + (r.random() - .5) * .07 + .07 * gv + .05 * n - .0016 * np.clip(L.yy, 0, 200), 0, 1)); L.add(k & (L.xx < x + 1.5), .14); L.add(k & (L.xx > x + w - 2.5), -.24); L.add(k & (L.yy > e - 14) & (n > .05), -.09); L.put(k & (L.yy > e - 2), 'near', S(1)); L.put(k & (L.xx < x + 1.5) & (i > 0), 'fog1', S(5), .62); x += w   # damp has eaten the ends
+    k = L.rect(-PAD, 24, 528, 34); g = tex(15); L.put(sh(k, 0, 5) & ~k, 'near', S(2)); L.put(k, 'roof', np.clip(.46 + .07 * g + .04 * n, 0, 1)); L.rim(k, 0, -1, .16, -.24); L.put(L.rect(-PAD, 23, 528, 1) & (g > -.6), 'white', S(4))
     for i in range(9):
         for y in (33, 48): a = i * 59 + 2; q = L.ell(a, y, 2.6, 2.6); L.put(grow(q), 'void', S(1)); L.put(q, 'metal', S(4)); L.put(L.rect(a, y - 1, 1, 1), 'metal', S(6)); L.add(L.rect(a, y + 3, 1, 9), -.12)   # nails, and the rust that ran down from them
     return L
@@ -48,9 +48,9 @@ def _bare(x):   # long, grey, clean, no wound: the front of a bare foot
     return L
 def _strap(x):   # a neat old strap shoe, wet, with a small brass buckle
     L = Layer(); k = part(L, shape(L, [(x - 13, 60), (x + 12, 60), (x + 16, 100), (x + 19, 134), (x - 19, 134), (x - 16, 100)]), 'pale', 4); tone(L, k & (L.xx > x + 7), 3); tone(L, k & (L.xx < x - 1) & (L.xx > x - 9), 5)
-    s_ = shape(L, [(x - 25, 116), (x - 19, 114), (x - 17, 127), (x - 10, 135), (x, 137), (x + 10, 135), (x + 17, 127), (x + 19, 114), (x + 25, 116), (x + 27, 136), (x + 24, 150), (x + 13, 157), (x - 13, 157), (x - 24, 150), (x - 27, 136)]); part(L, s_, 'coat', 3); tone(L, s_ & (L.yy > 152), 1); tone(L, s_ & ~sh(s_, 0, 1) & (L.yy < 140), 6); tone(L, s_ & (np.abs(L.xx - x) > 21), 2)
+    s_ = shape(L, [(x - 21, 113), (x - 16, 112), (x - 15, 126), (x - 9, 134), (x, 136), (x + 9, 134), (x + 15, 126), (x + 16, 112), (x + 21, 113), (x + 24, 130), (x + 25, 142), (x + 20, 151), (x + 9, 157), (x - 9, 157), (x - 20, 151), (x - 25, 142), (x - 24, 130)]); part(L, s_, 'coat', 3); tone(L, s_ & (L.yy > 152), 1); tone(L, s_ & ~sh(s_, 0, 1) & (L.yy < 140), 6); tone(L, s_ & (np.abs(L.xx - x) > 19), 2)
     q = shape(L, [(x - 17, 142), (x - 9, 140), (x - 2, 141), (x - 6, 145), (x - 15, 147)]); L.put(q, 'fog2', S(5)); L.put(q & ~sh(q, 0, 1), 'fog1', S(7)); L.put(L.ell(x + 13, 144, 5, 1.2), 'fog2', S(4)); L.put(L.line([(x - 14, 155), (x + 14, 155)], 1), 'fog2', S(3))   # wet shine
-    b = L.poly([(x - 22, 112), (x, 115), (x + 22, 112), (x + 23, 119), (x, 123), (x - 23, 119)]); part(L, b, 'coat', 3); L.put(b & ~sh(b, 0, 1), 'fog2', S(4)); c = L.rect(x + 7, 110, 12, 12); L.put(grow(c), 'void', S(1)); L.put(c, 'glow', S(3)); L.put(L.rect(x + 10, 113, 6, 6), 'coat', S(1)); L.put(L.rect(x + 7, 110, 12, 1) | L.rect(x + 7, 110, 1, 9), 'glow', S(6)); L.put(L.rect(x + 11, 115, 7, 1), 'glow', S(4)); L.put(L.rect(x + 8, 111, 2, 2), 'glow', S(7)); return L
+    b = L.poly([(x - 19, 112), (x, 116), (x + 19, 112), (x + 21, 118), (x, 123), (x - 21, 118)]); part(L, b, 'coat', 3); L.put(b & ~sh(b, 0, 1), 'fog2', S(4)); c = L.rect(x + 7, 110, 12, 12); L.put(grow(c), 'void', S(1)); L.put(c, 'glow', S(3)); L.put(L.rect(x + 10, 113, 6, 6), 'coat', S(1)); L.put(L.rect(x + 7, 110, 12, 1) | L.rect(x + 7, 110, 1, 9), 'glow', S(6)); L.put(L.rect(x + 11, 115, 7, 1), 'glow', S(4)); L.put(L.rect(x + 8, 111, 2, 2), 'glow', S(7)); return L
 def _wetstep():   # what they leave: dark wet marks on the stone, and a little water that finds its way in to us
     L = Layer(); a, b = FEET
     for q in (L.ell(a, 153, 24, 4) | L.ell(a, 157, 13, 3), L.ell(b, 153, 23, 4.4) | L.ell(b, 159, 9, 2)):
@@ -114,10 +114,10 @@ def _pt(a):   # a point of the open door leaf: u 0..1 from the hinge, y as on th
 def _leaf(a):   # the door leaf from inside, a = degrees open
     L = Layer(); P = _pt(a); gv = tex(36, 0); r = np.random.default_rng(9)
     for i in range(6):
-        u0, u1 = i / 6, (i + 1) / 6; y = FY - 3 + i % 3; k = L.poly([P(u0, DY), P(u1, DY), P(u1, y), P(u0, y)]); L.put(k, 'wood2', np.clip(.45 + .05 * gv + (r.random() - .5) * .08, 0, 1)); q = L.line([P(u0, DY), P(u0, FY - 2)], 1); L.put(q, 'near', S(2)); L.add(sh(q, 1, 0) & k, .12)
-    for y in (62, 150): k = L.poly([P(.02, y), P(.98, y), P(.98, y + 13), P(.02, y + 13)]); L.put(sh(k, 0, 2), 'near', S(2)); L.put(k, 'wood2', S(4)); L.rim(k, 0, -1, .2, -.1)
+        u0, u1 = i / 6, (i + 1) / 6; y = FY - 3 + i % 3; k = L.poly([P(u0, DY), P(u1, DY), P(u1, y), P(u0, y)]); L.put(k, 'roof', np.clip(.45 + .05 * gv + (r.random() - .5) * .08, 0, 1)); q = L.line([P(u0, DY), P(u0, FY - 2)], 1); L.put(q, 'near', S(2)); L.add(sh(q, 1, 0) & k, .12)
+    for y in (62, 150): k = L.poly([P(.02, y), P(.98, y), P(.98, y + 13), P(.02, y + 13)]); L.put(sh(k, 0, 2), 'near', S(2)); L.put(k, 'roof', S(4)); L.rim(k, 0, -1, .2, -.1)
     x, y = P(.87, KN[1]); k = L.poly([P(.80, KN[1] - 9), P(.94, KN[1] - 9), P(.94, KN[1] + 11), P(.80, KN[1] + 11)]); L.put(k, 'metal', S(3)); q = L.ell(x, y, 3.6, 3.6); L.put(grow(q), 'void', S(1)); L.put(q, 'metal', S(5)); L.put(L.rect(round(x), round(y) - 2, 2, 2), 'metal', S(7))
-    if a: L.put(L.line([P(1, DY), P(1, FY - 2)], 2), 'wood2', S(6))
+    if a: L.put(L.line([P(1, DY), P(1, FY - 2)], 2), 'roof', S(6))
     return L
 BROOM = dict(lean=((304, 78), (312, 188)), up=((292, 92), (330, 196)), jam=((KN[0] + 1, KN[1] + 6), (318, 199)), floor=((262, 199), (344, 205)))
 def _broom(p):
@@ -132,8 +132,10 @@ def moon():   # the windows are behind us: two barred patches of moonlight on th
             for a, c in ((0, 18), (27, 45), (54, 74), (84, 112)): b = np.maximum(b, np.clip(np.minimum(v - a, c - v) / 2.5, 0, 1) * np.clip(np.minimum(u, w - u) / 2.5, 0, 1) * np.clip(np.abs(u - w / 2) - .8, 0, 1))
         _mb['b'] = b
     return _mb['b']
-def wall(t, dx=0, open_=0, broom=None, parts=(), light=1., jolt=0):   # -> picture. parts stand before the door, compose() style; open_ = degrees
-    b = moon() * light * (.92 + .08 * np.sin(t * .6)); o = min(1, open_ / 40); spill = o * lamp(250 + dx, 196, 150, .9, 1.2, .6)
+def wall(t, dx=0, open_=0, broom=None, parts=(), light=1., jolt=0, shade=None):   # -> picture. parts stand before the door, compose() style; open_ = degrees
+    b = moon() * light * (.92 + .08 * np.sin(t * .6))
+    if shade is not None: b = b * np.clip((np.abs(XX - shade - (YY - 100) * .1) - np.where(YY < 52, 11, np.minimum(9 + (YY - 52) * 1.2, 24))) / 4, 0, 1)   # a tall narrow shadow, head and shoulders
+    o = min(1, open_ / 40); spill = o * lamp(250 + dx, 196, 150, .9, 1.2, .6)
     li = .52 + .10 * light + .36 * b + .55 * spill; wb = np.zeros((H, W), np.float32); wb[FY - 1:FY + 26] = (np.exp(-np.arange(27) / 7.) * .8)[:, None] * ((XX[0] > DX + dx + 2) & (XX[0] < DX + DW + dx - 2))
     P = [(lay(_night), dx, 0, 1.), (lay(_wall), dx, 0, li + .30 * wb), (lay(_hooks), dx, jolt, li), (lay(_leaf, round(open_)), dx, 0, li + .05)]
     if broom: P.append((lay(_broom, broom), dx, 0, li + .12))
@@ -144,8 +146,8 @@ def wall(t, dx=0, open_=0, broom=None, parts=(), light=1., jolt=0):   # -> pictu
 # ================================================================ the handle, close (c5_shut, second beat)
 def _handle():
     L = Layer(); r = np.random.default_rng(41); gv, g, n = tex(42, 0), tex(43), blobs(L.m.shape, 44, 34, 3); L.put(L.m == 0, 'metal', np.clip(.40 + .05 * n + .03 * gv, 0, 1)); k = L.rect(330, -PAD, 46, 330); L.put(k, 'wood2', np.clip(.50 + .06 * gv, 0, 1)); L.rim(k, 1, 0, .2, -.2); L.put(L.rect(322, -PAD, 8, 330), 'void', S(1)); L.put(L.rect(325, -PAD, 2, 330), 'fog1', S(5), .55)   # frame, and the night in the crack
-    for i in range(6): x = -40 + 62 * i; k = L.rect(x, -PAD, 62, 330) & (L.xx < 322); L.put(k, 'wood2', np.clip(.42 + .07 * gv + .04 * n + .06 * (r.random() - .5), 0, 1)); L.add(k & (L.xx < x + 1.5), .15); L.add(k & (L.xx > x + 59), -.24)
-    k = L.rect(-PAD, 176, 346, 44); L.put(sh(k, 0, 5) & (L.xx < 322), 'near', S(2)); L.put(k, 'wood2', np.clip(.47 + .07 * g, 0, 1)); L.rim(k, 0, -1, .18, -.24)
+    for i in range(6): x = -40 + 62 * i; k = L.rect(x, -PAD, 62, 330) & (L.xx < 322); L.put(k, 'roof', np.clip(.42 + .07 * gv + .04 * n + .06 * (r.random() - .5), 0, 1)); L.add(k & (L.xx < x + 1.5), .15); L.add(k & (L.xx > x + 59), -.24); L.put(k & (L.xx < x + 1), 'fog1', S(5), .55)
+    k = L.rect(-PAD, 176, 346, 44); L.put(sh(k, 0, 5) & (L.xx < 322), 'near', S(2)); L.put(k, 'roof', np.clip(.47 + .07 * g, 0, 1)); L.rim(k, 0, -1, .18, -.24)
     k = shape(L, [(240, 14), (284, 14), (288, 50), (284, 104), (240, 104), (236, 50)]); L.put(sh(k, -3, 4), 'near', S(2)); part(L, k, 'metal', 3); L.rim(k, 1, -1, .22, -.2); L.put(L.ell(262, 90, 3, 4) | L.rect(261, 92, 3, 8), 'void', S(0))
     q = L.ell(262, 50, 19, 19); L.put(sh(q, -4, 6), 'near', S(1)); part(L, q, 'metal', 4); tone(L, q & ~L.ell(266, 46, 17, 17), 3); tone(L, L.ell(267, 44, 9, 8) & q, 5); L.put(L.ell(269, 41, 4, 3), 'metal', S(7)); return L
 def _shaft(): L = Layer(480, 330); k = L.line([(276, 72), (330, 140), (440, 278)], 13); part(L, k, 'wood', 4); tone(L, k & ~sh(k, 0, 4), 5); tone(L, k & ~sh(k, 0, 1), 6); tone(L, k & ~sh(k, 0, -4), 3); return L
@@ -172,7 +174,7 @@ def _coat(L, x, w, y1, m, v, belt=0, scarf=0, seed=0):   # an old coat on its ho
     if scarf: q = part(L, shape(L, [(x + 3, 88), (x + 13, 92), (x + 12, 120), (x + 15, 146), (x + 4, 147), (x + 4, 118)]), 'pale', 3); step(L, q & (L.yy.astype(int) % 11 < 3), -1)
     L.put(k & (n > .35) & (L.yy < 150) & (BIG < .45), 'white', S(3)); L.put(L.line([(x - w * .7, 98), (x - w * 1.02, 74)], 1) & (L.m != MATS[m]), 'white', S(3))   # a cobweb
 def _spot():   # where a pair of shoes has stood
-    a = xn.foot(CX4[3] + 13, 188, 'shoe', .95, 270, .46); b = xn.foot(W - 1 - (CX4[3] - 13), 188, 'shoe', .95, 270, .46)[:, ::-1]; return np.pad(a | b, PAD)
+    a = xn.foot(CX4[3] + 13, 188, 'shoe', 1.15, 270, .48); b = xn.foot(W - 1 - (CX4[3] - 13), 188, 'shoe', 1.15, 270, .48)[:, ::-1]; return np.pad(a | b, PAD)
 def _rack():
     L = Layer(); n, n2, g, gv = blobs(L.m.shape, 51, 34, 3), blobs(L.m.shape, 52, 14, 2), tex(53), tex(54, 0); L.put(L.m == 0, 'metal', np.clip(.38 + .06 * n + .03 * gv, 0, 1)); j = n2 > .55; L.add(j, .07); L.add(j & ~sh(j, 0, -1), -.12)
     k = L.rect(-PAD, 148, 528, 20); L.put(k, 'wood2', np.clip(.38 + .06 * g, 0, 1)); L.rim(k, 0, -1, .18, -.2); L.put(L.rect(-PAD, 146, 528, 2) & (g > -.6), 'white', S(3))
@@ -180,9 +182,9 @@ def _rack():
     k = L.rect(20, 24, 440, 44); L.put(sh(k, 3, 6) & ~k, 'near', S(1)); part(L, k, 'wood', 3); L.add(k, .06 * g); L.rim(k, 0, -1, .2, -.2); L.put(L.rect(20, 23, 440, 2) & (g > -.5), 'white', S(5)); L.put(L.rect(24, 28, 432, 1) | L.rect(24, 63, 432, 1), 'wood', S(2))
     for x in CX4:   # a brass hook under each card
         q = L.ell(x, 74, 9, 7); L.put(sh(q, 2, 3), 'near', S(1)); part(L, q, 'glow', 2); tone(L, q & ~sh(q, -1, 1), 4); q = L.line(crv([(x, 74), (x, 88), (x + 5, 94), (x + 11, 90), (x + 12, 83)], False), 5); L.put(sh(q, 3, 3), 'near', S(1)); part(L, q, 'glow', 2); tone(L, q & ~sh(q, 1, 1), 4); q = L.ell(x + 12, 82, 3.4, 3.4); part(L, q, 'glow', 3); L.put(L.rect(x + 12, 80, 2, 1), 'glow', S(6)); L.put(L.rect(x - 1, 77, 1, 9), 'glow', S(5))
-    _coat(L, 84, 34, 160, 'coat', 5, belt=1, seed=0); _coat(L, 184, 31, 146, 'plum', 3, seed=1); _coat(L, 284, 35, 163, 'jean', 3, scarf=1, seed=2)
+    _coat(L, 84, 25, 164, 'coat', 5, belt=1, seed=0); _coat(L, 184, 23, 154, 'plum', 3, seed=1); _coat(L, 284, 26, 165, 'jean', 3, scarf=1, seed=2)
     for x in CX4[:3]: L.put(L.line([(x, 80), (x, 87)], 3), 'glow', S(4)); L.add(L.ell(x, 173, 40, 5) & (L.yy >= BASE + 2), -.12)
-    k = _spot(); L.put(k, 'wood', np.clip(.40 + .05 * g, 0, 1)); L.put(grow(k) & ~k, 'white', S(4)); L.add(k & ~sh(k, 0, 1), -.12); return L
+    k = _spot(); L.put(k, 'wood', np.clip(.32 + .05 * g, 0, 1)); L.put(grow(grow(k)) & ~k, 'white', S(5)); L.add(k & ~sh(k, 0, 1), -.12); return L
 def _cards(clean):
     L = Layer(); n, g = blobs(L.m.shape, 57, 9, 2), tex(58); f = 'PixelifySans.ttf'
     for x, tx in zip(CX4, NAMES):
@@ -200,7 +202,7 @@ def moon2(dx):   # moonlight through the barred window, lying across hooks and f
 def rack(t, dx, tip=None, wiped=999, glow=0.):   # tip = fingertip on the screen, wiped = how far the dust is off the cards
     b = moon2(dx); li = .62 + .24 * b + .10 * lamp(384, 110, 200) * glow; c = lay(_cards, True).copy(); d = lay(_cards, False); k = (c.xx >= wiped - dx) & (d.m > 0); c.m[k], c.s[k] = d.m[k], d.s[k]; img = compose([(lay(_rack), dx, 0, li), (c, dx, 0, li + .06)])
     if tip:
-        f = lay(_finger); a, e = round(tip[0] - 201), round(tip[1] - 124); s_ = on_screen(f.m > 0, a - 5, e + 9); img[s_] = (img[s_] * .55).astype(np.uint8); img = np.where(on_screen(f.m > 0, a, e)[..., None], compose([(f, a, e, li + .28)]), img)
+        f = lay(_finger); a, e = round(tip[0] - 201), round(tip[1] - 114); s_ = on_screen(f.m > 0, a - 5, e + 9); img[s_] = (img[s_] * .55).astype(np.uint8); img = np.where(on_screen(f.m > 0, a, e)[..., None], compose([(f, a, e, li + .28)]), img)
     img = shine(night(img, .7), b, .13); return motes(shine(img, glow * lamp(384, 188, 70, 1, 1.2, .7), .20) if glow else img, t, .2 + .7 * b, 60, 23)
 
 # ================================================================ behind the board: two ends of a wire
@@ -234,7 +236,7 @@ def _done(pale):   # the finished joint, without the hands
     for i in range(6): x = 226 + i * 5.5; q = part(L, L.line([(x - 2, 109), (x + 3, 99)], 4), 'wood', 6); tone(L, q & ~sh(q, 1, 0), 7); tone(L, q & (L.yy > 106), 4)
     return L
 def bench(t, dx, parts, warmth=0., seed=0):
-    li = .30 + .62 * lamp(240 + dx, 96, 230, 1, 1.25); hl = .34 + .66 * lamp(240 + dx, 96, 300); img = night(compose([(lay(_behind), dx - 14 * seed, -12 * seed, li)] + [(L, dx + a, e, hl) for L, a, e in parts]), .55 * (1 - warmth))
+    li = .42 + .66 * lamp(240 + dx, 96, 250, 1, 1.25); hl = .46 + .60 * lamp(240 + dx, 96, 300); img = night(compose([(lay(_behind), dx - 14 * seed, -12 * seed, li)] + [(L, dx + a, e, hl) for L, a, e in parts]), .55 * (1 - warmth))
     img = shine(img, np.clip(1 - np.abs(YY - 6 * np.sin(t * .4) - XX * .25 - 4) / 13, 0, 1) * .5, .16)   # a thread of light through a gap in the boards
     if warmth: img = xn.warm(img, warmth * lamp(240 + dx, 104, 150))
     return motes(img, t, .15 + .5 * lamp(240, 90, 200), 50, 33, (200, 190, 170))
@@ -247,10 +249,10 @@ def _jamb():   # frame and wall on the right, the night in the opening
     k = L.rect(EDGE + 2, -PAD, 44, 330); L.put(k, 'wood2', np.clip(.52 + .06 * gv, 0, 1)); L.rim(k, 1, 0, .2, -.22); L.put(L.rect(EDGE + 2, -PAD, 6, 330), 'wood2', S(2)); return L
 def _leafnear():   # the door itself, its edge at EDGE
     L = Layer(); r = np.random.default_rng(47); gv, g, n = tex(48, 0), tex(49), blobs(L.m.shape, 50, 34, 3)
-    for i in range(7): x = EDGE - 58 * (i + 1); k = L.rect(x, -PAD, 58, 330); L.put(k, 'wood2', np.clip(.46 + .07 * gv + .04 * n + .05 * (r.random() - .5), 0, 1)); L.add(k & (L.xx < x + 1.5), .14); L.add(k & (L.xx > x + 55), -.24)
-    k = L.rect(-PAD, 6, EDGE + PAD - 3, 26); L.put(sh(k, 0, 5) & (L.xx < EDGE), 'near', S(2)); L.put(k, 'wood2', np.clip(.52 + .07 * g, 0, 1)); L.rim(k, 0, -1, .18, -.24)
+    for i in range(7): x = EDGE - 58 * (i + 1); k = L.rect(x, -PAD, 58, 330); L.put(k, 'roof', np.clip(.46 + .07 * gv + .04 * n + .05 * (r.random() - .5), 0, 1)); L.add(k & (L.xx < x + 1.5), .14); L.add(k & (L.xx > x + 55), -.24); L.put(k & (L.xx < x + 1) & (i < 6), 'fog1', S(4), .45)
+    k = L.rect(-PAD, 6, EDGE + PAD - 3, 26); L.put(sh(k, 0, 5) & (L.xx < EDGE), 'near', S(2)); L.put(k, 'roof', np.clip(.52 + .07 * g, 0, 1)); L.rim(k, 0, -1, .18, -.24)
     for x in range(18, EDGE, 58): q = L.ell(x, 19, 2.6, 2.6); L.put(grow(q), 'void', S(1)); L.put(q, 'metal', S(5))
-    L.put(L.rect(EDGE - 4, -PAD, 4, 330), 'wood2', S(6)); L.put(L.rect(EDGE - 5, -PAD, 1, 330), 'near', S(1))
+    L.put(L.rect(EDGE - 4, -PAD, 4, 330), 'roof', S(6)); L.put(L.rect(EDGE - 5, -PAD, 1, 330), 'near', S(1))
     k = shape(L, [(238, 142), (276, 142), (279, 172), (276, 214), (238, 214), (235, 172)]); L.put(sh(k, -3, 4), 'near', S(2)); part(L, k, 'metal', 3); L.rim(k, 1, -1, .22, -.2); L.put(L.ell(257, 204, 3, 4), 'void', S(0)); q = L.ell(257, 172, 16, 16); L.put(sh(q, -4, 5), 'near', S(1)); part(L, q, 'metal', 4); tone(L, q & ~L.ell(260, 169, 14, 14), 3); tone(L, L.ell(261, 167, 7, 6), 5); L.put(L.ell(263, 165, 3, 2), 'metal', S(7)); return L
 def _bar(): L = Layer(480, 420); k = L.line([(268, 190), (360, 330)], 11); part(L, k, 'wood', 4); tone(L, k & ~sh(k, 0, 4), 5); tone(L, k & ~sh(k, 0, 1), 6); return L
 FY4, FL = (48, 71, 94, 115), (84, 94, 88, 66)   # where the four fingers lie, how long
@@ -287,12 +289,12 @@ def c5_away(t, T, c):
     cut_ = c.on(97) - .55
     if t < cut_: u = t / cut_; return low(t, drift(t, T, -3, 3), [1 - float(ease((u - a) / .07)) for a in (.48, .62)], 0, 1., ramp(u, .60, 1.))
     v = t - cut_; dx = drift(t, T, -4, 4); d = round(30 * (1 - ramp(v, .1, 1.1))); sit = d < 12; br = int(np.sin(t * 2.4) > .3)   # he slides down the wood and stays there
-    p = (lay(him, 'phone_hide', 250, 'up' if v > T - cut_ - 1.4 else 'look', br * (d == 0)), 0, 0, .95) if sit else (lay(him, 'phone_stand', 250, 'ear'), 0, 0, .95)
-    img = wall(t, dx, 0, 'jam', [p]); x, y = 243 + dx, 166 if sit else 122; return xn.line_(img, [(x, y), (x - 6, 184), (x - 22, 199), (x - 60, 204), (x - 120, 214), (x - 260, 232)], (8, 12, 22), (74, 104, 128))
+    p = (lay(him, 'phone_hide', 250, 'up' if v > T - cut_ - 1.4 else 'look', br * (d == 0)), 0, 0, .95) if sit else (lay(him, *(('phone_crouch', 250) if d < 24 else ('phone_stand', 250, 'ear'))), 0, 0, .95)
+    img = wall(t, dx, 0, 'jam', [p], shade=330 - 330 * (v - (T - cut_ - 2.6)) / 2.6); x, y = 243 + dx, 166 if sit else 122; return xn.line_(img, [(x, y), (x - 6, 184), (x - 22, 199), (x - 60, 204), (x - 120, 214), (x - 260, 232)], (8, 12, 22), (74, 104, 128))
 def c5_coat(t, T, c):
     u = t / T; x = -20.; dx = drift(t, T, 3, -3)
     for a, cx in zip((.06, .20, .33, .47), CX4): x += ((cx + 40) - x) * float(ease((u - a) / (.12 if cx < 384 else .16)))   # from name to name, a short stop at each
-    out = ramp(u, .68, .84); return rack(t, dx, (x + dx + 150 * out, 47 + 1.4 * np.sin(x * .07) + 170 * out) if out < 1 else None, x, ramp(u, .76, .95))
+    out = ramp(u, .68, .84); return rack(t, dx, (x + dx + 150 * out, 47 + 1.4 * np.sin(x * .07) + 170 * out + 190 * (1 - ramp(u, 0, .07))) if out < 1 else None, x, ramp(u, .76, .95))
 def _twist(t, a, b, pale, dx, seed, n):   # a = the hands come, b = they let go, n = held steps a second
     if t < a: return bench(t, dx, [(lay(_ends, pale), 0, round(.8 * np.sin(t * 1.7)))], seed=seed)
     if t < a + .35: return bench(t, dx, [(lay(_ends, pale), 0, 0), (lay(_hw, 0, pale, 1), 0, round(150 * (1 - ease((t - a) / .35))))], seed=seed)
@@ -311,7 +313,7 @@ def c6_door(t, T, c):
     for i in range(4):
         v = (u - .46 - .085 * i) / .085
         if v > 0: L.append((lay(_fing, i, 1 if v < .45 else 2 if v < 1 else 3), dx - op, 0, .92))
-    img = compose(L); f = np.clip((XX - 60) / 420, 0, 1) * .55 + .12; f[(XX > EDGE + dx - op) & (XX < EDGE + dx + 3) & (img[..., 2] > img[..., 0] + 24)] = 0; return motes(xn.warm(night(img, .45), f), t, .35, 50, 27, (226, 196, 150))
+    img = compose(L); f = np.clip((XX - 60) / 420, 0, 1) * .55 + .12; f[(XX > EDGE + dx - op) & (XX < EDGE + dx + 3) & (img[..., 2] > img[..., 0] + 24)] = 0; return motes(xn.warm(night(img, .45), f), t, .2 + f, 50, 27, (226, 196, 150))
 def _facing(): import dialop as d_; return xn._chair(d_.N0 + len(d_.YAW) - 1, 0, xn.ROOM['chair'][2], *xn.ROOM['chair'][:2])   # her chair, turned to us, empty
 def c11_clues(t, T, c):
     a, b = c.word(105, 8) - .15, c.word(105, 13) - .15

@@ -917,14 +917,22 @@ def phone_hide(pose='look', b=0):
 def _hug():   # both arms round the receiver, f_ coordinates
     L = Layer(); _handset(L, (112, 262), (150, 330))
     _sleeve(L, [(166, 318, 19), (212, 340, 26), (262, 372, 34)], [(154, 300), (160, 318), (158, 336)], [([(186, 306), (194, 326), (188, 346)], 8), ([(214, 316), (224, 342), (216, 366)], 9)], 81, 5, 4.6); tube(L, [(156, 316, 15), (140, 312, 15)], 'skin', 5, 1.5)
-    for i in range(4): r = (6.4, 6.6, 6.3, 5.6)[i]; y = 296 + i * 11; k = tube(L, [(140, y + 4, r), (124, y + 1, r), (108, y + 3, r - .4), (97 + i * 2, y + 7, r - 1.4)], 'skin', 5, 2.); step(L, k & strand(L, [(121, y - 6), (119, y + 1), (121, y + 8)]), -1); q = L.ell(100 + i * 2, y + 6, 2.6, 3) & k; step(L, grow(q) & k & ~q, -1); L.put(q, 'skin', S(7))
-    _sleeve(L, [(92, 344, 19), (46, 356, 26), (-6, 384, 34)], [(104, 326), (102, 346), (106, 364)], [([(74, 332), (64, 352), (72, 372)], 8), ([(40, 336), (30, 360), (40, 386)], 9)], 82, 4, 4.); tube(L, [(106, 344, 15), (122, 340, 15)], 'skin', 5, 1.5)
-    for i in range(4): r = (6.4, 6.6, 6.3, 5.6)[i]; y = 324 + i * 10.5; k = tube(L, [(122, y + 6, r), (140, y + 2, r), (156, y + 3, r - .4), (167 - i * 3, y + 6, r - 1.4)], 'skin', 5, 2.); step(L, k & strand(L, [(143, y - 5), (145, y + 2), (143, y + 9)]), -1); q = L.ell(164 - i * 3, y + 5, 2.6, 3) & k; step(L, grow(q) & k & ~q, -1); L.put(q, 'skin', S(7))
+    for i in range(4): r = (6.4, 6.6, 6.3, 5.6)[i]; y = 292 + i * 10; k = tube(L, [(140, y + 4, r), (124, y + 1, r), (108, y + 3, r - .4), (97 + i * 2, y + 7, r - 1.4)], 'skin', 5, 2.); step(L, k & strand(L, [(121, y - 6), (119, y + 1), (121, y + 8)]), -1); q = L.ell(100 + i * 2, y + 6, 2.6, 3) & k; step(L, grow(q) & k & ~q, -1); L.put(q, 'skin', S(7))
+    _sleeve(L, [(92, 350, 19), (46, 362, 26), (-6, 390, 34)], [(102, 335), (101, 352), (105, 370)], [([(74, 332), (64, 352), (72, 372)], 8), ([(40, 336), (30, 360), (40, 386)], 9)], 82, 4, 4.); tube(L, [(106, 350, 15), (122, 346, 15)], 'skin', 5, 1.5)
+    for i in range(4): r = (6.4, 6.6, 6.3, 5.6)[i]; y = 330 + i * 10.5; k = tube(L, [(122, y + 6, r), (140, y + 2, r), (156, y + 3, r - .4), (167 - i * 3, y + 6, r - 1.4)], 'skin', 5, 2.); step(L, k & strand(L, [(143, y - 5), (145, y + 2), (143, y + 9)]), -1); q = L.ell(164 - i * 3, y + 5, 2.6, 3) & k; step(L, grow(q) & k & ~q, -1); L.put(q, 'skin', S(7))
+    return L
+@lru_cache(None)
+def _pinch():   # eyes pressed shut: lines at the outer corners, pushed-up cheeks, a crease between the brows
+    L = Layer(); y = EY + 9
+    for sd in (-1, 1):
+        x = CX + sd * 35; L.put(strand(L, [(x - 14, y + 9), (x, y + 12), (x + 13, y + 8)]), 'skin', S(4)); L.put(strand(L, [(x - 9, y - 9), (x, y - 11), (x + 9, y - 8)]), 'skin', S(4))
+        for d in (-3, 2): L.put(strand(L, [(x + sd * 17, y + d), (x + sd * 21, y + d * 2)]), 'skin', S(3))
+        L.put(strand(L, [(CX + sd * 4, y - 31), (CX + sd * 3, y - 24)]), 'skin', S(4))
     return L
 @lru_cache(256)
-def phone_smother(lid='shut', dx=0, dy=0, brows='uneasy', mouth='press', ear=1, br=0, nod=8, squeeze=0, iris=1.):
+def phone_smother(lid='shut', dx=0, dy=0, brows='terrified', mouth='press', ear=1, br=0, nod=12, squeeze=0, iris=1.):
     """Big front face and shoulders, both arms round the receiver, pressed against his chest under the scarf. f_ coordinates and arguments like phone_front; ear 1 = no headset, 2 = headset; nod = chin sunk into the scarf; squeeze = pixels the arms press up. On the wide screen: lift(phone_smother(...), 109, -104) (pin y 11, eyes y 78, chin y 155, hands y 186 to 232). No cord is seen: it is under his arms; if you need one it leaves at (150, 345)."""
-    P = [(f_back(), 0, br), (f_head(), 0, nod), (f_eyes(lid, dx, dy, iris), 0, nod), (f_brows(brows), 0, nod), (f_talk(mouth), 0, nod), (f_hat(), 0, nod), (f_body(), 0, br)]
+    P = [(f_back(), 0, br), (f_head(), 0, nod), (f_eyes(lid, dx, dy, iris), 0, nod), (f_brows(brows), 0, nod), (f_talk(mouth), 0, nod), *[(_pinch(), 0, nod)] * (lid == 'shut'), (f_hat(), 0, nod), (f_body(), 0, br)]
     return merge(*P, *[(headset(), 0, nod)] * (ear == 2), (_hug(), 0, br - squeeze))
 
 # big hands on the WIDE canvas, already in screen coordinates: lift(layer, dx, dy) with 0, 0
@@ -954,7 +962,7 @@ FLAT = dict(t=[(4, 14, 12), (22, 31, 10.6), (40, 45, 8.6), (56, 54, 6.4)], i=[(4
 CUFF = [(-20, 24), (-16, 10), (-15, 0), (-17, -12), (-21, -24)]
 @lru_cache(None)
 def hand_flat_ground():
-    """His free (left) hand flat on the ground from above, fingers spread and pointing up and left, sleeve from below right. WIDE layer. Middle finger tip at about (222, 72), wrist (300, 148): hand 110 px long, so a print 190 to 210 px long is almost twice as big."""
+    """His free (left) hand flat on the ground from above, fingers spread and pointing up and left, sleeve from below right. WIDE layer. Middle finger tip at about (228, 62), thumb tip (300, 74), wrist (300, 148): hand 110 px long, so a print 190 to 210 px long is almost twice as big."""
     L = Layer(480, 270); _hand(L, (302, 150), 135, .92, 1, FLAT, [(330, 178, 27), (376, 222, 32), (450, 300, 40)], CUFF, 83); return L
 PINCH = dict(t=[(10, 14, 11), (34, 30, 10), (60, 34, 8.4), (80, 25, 6.4)], i=[(50, 19, 8.8), (74, 30, 7.8), (88, 25, 7), (97, 15, 5.6)], m=[(54, 6, 8.8), (80, 9, 7.8), (95, 3, 7), (102, -6, 5.6)], r=[(48, -8, 8.4), (72, -7, 7.6), (84, -13, 7), (88, -21, 5.6)], p=[(40, -21, 8), (58, -24, 7), (68, -29, 6.2), (71, -35, 5)])
 @lru_cache(None)
@@ -968,7 +976,7 @@ def hand_strip(which=None):
         for x in (346, 350, 328): step(L, k & strand(L, [(x - 1, 114), (x - 2, 128), (x + 3, 144)]), -1)
         q = shape(L, [(322, 131), (314, 134), (309, 140), (314, 143), (322, 139)]) & k; step(L, grow(q) & k & ~q, -1); L.put(q, 'skin', S(7)); L.put(q & ~sh(q, 1, 0), 'plum', S(7))
     return L
-PAGE = (((352, 176), 150, FLAT, (244, 128)), ((352, 168), 158, PINCH, (262, 134)), ((292, 148), 152, PINCH, (206, 105)), ((222, 158), 140, PINCH, (146, 97)))
+PAGE = (((352, 176), 150, FLAT, (289, 105)), ((352, 168), 158, PINCH, (283, 127)), ((292, 148), 152, PINCH, (228, 100)), ((222, 158), 140, PINCH, (169, 97)))
 @lru_cache(None)
 def _hand_page(k):
     L = Layer(480, 270); o, a, F, _ = PAGE[k]; c, z = np.cos(np.radians(a)), np.sin(np.radians(a)); q = (o[0] - 34 * c, o[1] + 34 * z); _hand(L, o, a, .82, 1, F, [(*q, 23), ((q[0] + 500) / 2 - 20, (q[1] + 262) / 2, 29), (500, 285, 38)], CUFF, 85); return L
@@ -977,7 +985,7 @@ def hand_page(k=0):
     return _hand_page(k % 4).copy()
 @lru_cache(None)
 def hand_point():
-    """Free hand from the right, first finger stretched out to the left, the others curled. WIDE layer. Fingertip at (201, 124)."""
+    """Free hand from the right, first finger stretched out to the left, the others curled. WIDE layer. Fingertip at (201, 114)."""
     L = Layer(480, 270); _hand(L, (302, 142), 172, .9, 1, dict(t=[(8, 14, 11), (28, 26, 10), (48, 28, 8.4), (62, 20, 6.4)], i=[(48, 19, 8.8), (74, 20, 7.8), (94, 19, 7), (112, 16, 5.4)], m=[(50, 6, 8.8), (72, 4, 8.4), (76, 1, 7.6)], r=[(46, -8, 8.6), (67, -10, 8), (70, -12, 7.2)], p=[(38, -21, 8), (55, -24, 7.2), (58, -25, 6.4)]), [(338, 150, 25), (390, 170, 31), (500, 214, 40)], CUFF, 86, 'it', 'i'); return L
 WIRE = ((50, 0), (38, 6), (34, -6), (33, 6), (33, -4))   # hands_wire: half the gap between the hands, roll of the hands in degrees
 WPINCH = PINCH | dict(m=[(54, 6, 8.8), (78, 5, 7.8), (86, -4, 7), (84, -12, 5.6)], r=[(48, -8, 8.4), (68, -10, 7.6), (74, -17, 7), (71, -24, 5.6)], p=[(40, -21, 8), (55, -25, 7), (60, -31, 6.2), (57, -37, 5)])

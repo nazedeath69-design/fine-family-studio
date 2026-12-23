@@ -415,7 +415,7 @@ def c5_tea(t, T, c):
     for i in range(3):   # the tea is still moving
         r_ = (t * .22 + i / 3) % 1; e = ((XX - x) / (46 * r_ + 1)) ** 2 + ((YY - y - 4) / (6.6 * r_ + .5)) ** 2; k = (np.abs(e - 1) < .16 / (r_ + .25)) & (e < 1.3) & (BAYER < .75 * (1 - r_)); img[k] = np.minimum(255, img[k] * .7 + np.array((74, 62, 52)))
     hot = min(c.off(33) + .55, T - 1.5); k = ramp(t, hot - 1.5, hot - .25) * .86 + .14 * ramp(t, hot - .25, hot); back = ramp(t, hot + .10, hot + .26) - .35 * ramp(t, hot + .5, hot + 1.5); sh_ = round(np.sin(t * 38) * max(0, 1 - abs(t - hot - .4) / .3))   # his finger comes, touches, and is back at once
-    img = steam(shine(img, b, .10), x + 2, y + 3, t, 138, 30, .62, (214, 230, 230)); img = steam(img, x - 14, y + 3, t * .8 + 5, 96, 18, .40, (190, 214, 220)); return motes(over_(img, [(lay(_point), round(200 * (1 - k) + 52 * back) + round(dx * 1.4), round(34 * (1 - k) - 26 * back) + sh_, li + .12)]) if k > 0 else img, t, .2 + .7 * b, 70, 12)
+    img = steam(shine(img, b, .10), x + 2, y + 3, t, 138, 30, .62, (214, 230, 230)); img = steam(img, x - 14, y + 3, t * .8 + 5, 96, 18, .40, (190, 214, 220)); return motes(over_(img, [(lay(_point), round(90 + 150 * (1 - k) + 34 * back) + round(dx * 1.4), round(14 + 34 * (1 - k) - 20 * back) + sh_, li + .12)]) if k > 0 else img, t, .2 + .7 * b, 70, 12)
 def _point(): return wren.hand_point()
 
 # ---- c5_rule: the two halves
@@ -436,7 +436,7 @@ def c5_rule(t, T, c):   # his hand brings the strip from the box: beside the car
     a, b, z = c.word(34, 11), c.word(34, 13), c.word(34, 14) + .1; dx, dy = drift(t, T, -3, 3), drift(t, T, 4, -4) - 4; b_ = _slant(); m = ramp(t, a - .4, z); K = ((.7, 90, 190), (2.0, 34, 66), (2.6, 30, 60), (3.5, -20, 34), (a - 1.5, -17, 31), (a - .5, 6, 22), (a, 5, 20), (b, 1, 5), (b + .16, 0, 0))   # (time, x, y) of the strip
     j = next((i for i, q in enumerate(K) if t < q[0]), len(K)); q = K[0][1:] if j == 0 else K[-1][1:] if j == len(K) else [K[j - 1][i] + (K[j][i] - K[j - 1][i]) * ramp(t, K[j - 1][0], K[j][0]) for i in (1, 2)]; X, Y = round(q[0]) + dx, round(q[1] + .8 * np.sin(t * 1.9) * (t < b)) + dy
     li = .60 + .20 * b_ + .45 * lamp(250, 90, 210) * (1 + .35 * m) + .03 * np.sin(t * .8); P = [(lay(_frame), dx, dy, li - .10 - .10 * m), (RULES, dx, dy, li)]
-    if t > .7: P += [(lay(_hold, 'under'), X, Y, li + .08), (lay(_card, 'low'), X, Y, li + .04), (lay(_hold, 'over'), X, Y, li + .08)]
+    if t > .7: P += [(lay(_hold, 'under'), X + 17, Y, li + .08), (lay(_card, 'low'), X, Y, li + .04), (lay(_hold, 'over'), X + 17, Y, li + .08)]
     img = night(compose(P), .8 - .35 * m); f = max(0, 1 - abs(t - b - .3) / .55)
     if f > 0: img[(np.abs(YY - CARD[1] - CARD[3] - dy - tear(np.clip((XX - CARD[0] - dx) / CARD[2], 0, 1))) < 1.6) & (XX >= CARD[0] + dx) & (XX < CARD[0] + CARD[2] - 34 + dx) & (BAYER < f)] = (255, 236, 180)   # the edges meet
     return motes(shine(img, b_, .12), t, .2 + .6 * b_, 60, 15)
@@ -450,7 +450,7 @@ def _row(i, seed=0): return _hand([(LOGX + a, LOGY + LOGS * i, q) for a, q in zi
 def _book(kind):   # 'old' and 'old2' = earlier pages, 'last' = the one she is still writing, 'torn' = what is left of the next one, on top of a clean page, 'back' = the back of a leaf
     L = Layer(); g = streaks(L.m.shape, 81, 6, 30); n = blobs(L.m.shape, 82, 46, 3); f = blobs(L.m.shape, 83, 12, 2); L.put(L.m == 0, 'white', np.clip(.26 + .04 * g + .05 * n, 0, 1)); k = L.poly([(16, 6), (470, 6), (476, 300), (10, 300)]); L.put(sh(k, -6, 4), 'void', S(1)); L.put(k, 'wood', np.clip(.40 + .05 * g, 0, 1)); L.rim(k, 1, -1, .2, -.2)   # desk, cloth cover
     for i in range(4, 0, -1): L.put(L.poly([(26 - i, 12), (456 + i * 2, 12), (460 + i * 2, 300), (22 - i, 300)]), 'paper', .56 if i % 2 else .38)
-    k = L.poly([(26, 12), (456, 12), (460, 300), (22, 300)]); ed = np.minimum(np.minimum(L.xx - 24, 458 - L.xx), L.yy - 12); L.put(k, 'paper', np.clip(.80 + .035 * n - .16 * np.clip(1 - ed / (12 + 6 * f), 0, 1) - .10 * np.exp(-(L.xx - 24) / 14), 0, 1)); j = k & (blobs(L.m.shape, 84, 60, 2) < -.55); L.add(j, -.05); L.add(j & ~sh(j, 1, 1), -.06)
+    k = L.poly([(26, 12), (456, 12), (460, 300), (22, 300)]); ed = np.minimum(np.minimum(L.xx - 24, 458 - L.xx), L.yy - 12); L.put(k, 'paper', np.clip(.80 + .035 * n - .16 * np.clip(1 - ed / (12 + 6 * f), 0, 1) - .10 * np.exp(-(L.xx - 24) / 14), 0, 1)); j = k & (blobs(L.m.shape, 84, 60, 2) < -.55); j &= kind not in ('torn', 'back'); L.add(j, -.05); L.add(j & ~sh(j, 1, 1), -.06); L.add(k, -.07 * (kind == 'torn'))
     for i in range(-1, 11): L.add(k & (L.yy == LOGY + 4 + LOGS * i), -.13)
     for x in (46, 98): L.put(k & (L.xx == x) & (L.yy > 44), 'red', S(5))
     L.put(k & (L.yy == LOGY - LOGS + 3), 'red', S(5))
@@ -469,14 +469,16 @@ def _smear():   # the last row after his finger went over the end of it
     L.put(m & (L.xx > SMEAR[0]) & (L.xx < SMEAR[1]), 'jean', S(2)); return L
 SMEAR = (236, 318)
 def _inky():   # the same finger with ink on its tip
-    L = lay(_point).copy(); k = L.ell(204, 125, 8, 6.5) & (L.m == MATS['skin']); L.put(k, 'jean', np.clip(L.s - .42, S(0), S(2))); L.put(k & L.ell(202, 122, 1.8, 1.2), 'jean', S(6)); return L
+    L = lay(_point).copy(); k = L.ell(204, 115, 8, 6.5) & (L.m == MATS['skin']); L.put(k, 'jean', np.clip(L.s - .42, S(0), S(2))); L.put(k & L.ell(202, 112, 1.8, 1.2), 'jean', S(6)); return L
+def _reach():   # the same hand far over to the left, fingertip at (116, 112), its sleeve long enough
+    L = Layer(); wren.tube(L, [(345, 180, 28), (415, 212, 40), (540, 262, 50)], 'red', 4, 1.3); return merge(L, (lay(_inky), 116 - 201, -2))
 def _turned(A, B, back, k):   # leaf A turns over to the left and shows B under it; k 0..1. back = picture of its other side. -> picture, x of the free edge
     if k <= 0: return A, 458
     e = 458 - 868 * k; s_ = (YY - 200) * .16 * np.sin(np.pi * min(1, k * 1.15)); f = (458 + e) / 2 + s_; E = e + 2 * s_; g = B.astype(np.float32); d = XX - f; g *= (1 - .45 * np.clip(1 - d / 26, 0, 1) * (d > 0) * (1 - k))[..., None]   # its shadow runs ahead of it
-    a = A.astype(np.float32) * (1 - .4 * np.clip(1 - (E - XX) / 16, 0, 1))[..., None]; g = np.where((XX < E)[..., None], a, g); u = np.clip((XX - E) / np.maximum(f - E, 1), 0, 1); q = (XX >= E) & (XX < f) & (YY > 11)
+    a = A.astype(np.float32) * (1 - .4 * np.clip(1 - (E - XX) / 16, 0, 1))[..., None]; g = np.where((XX < E)[..., None], a, g); u = np.clip((XX - E) / np.maximum(f - E, 1), 0, 1); q = (XX >= np.maximum(E, 20)) & (XX < f) & (YY > 11)
     g[q] = (back * (.62 + .34 * u - .50 * np.clip((u - .86) / .14, 0, 1))[..., None])[q]; g[q & (XX < E + 1)] = (224, 206, 158); g[q & (XX >= f - 1.2)] = (30, 26, 30); return g.clip(0, 255).astype(np.uint8), float(E[134, 0])
 def c5_log(t, T, c):   # he leafs on: the same line, page after page, up to the wet one; he wipes it; then the leaf after that
-    dx, dy = drift(t, T, 2, -2), drift(t, T, 3, -3); on = c.on(104); gone = c.word(104, 3); D = (.25, 1.05, gone - .75); n_ = sum(t >= a for a in D); seq = ('old', 'old2', 'last', 'torn'); y0 = LOGY + LOGS * LASTROW + dy; w0, w1 = 2.25, 3.05   # he wipes from w0 to w1
+    dx, dy = drift(t, T, 2, -2), drift(t, T, 3, -3); on = c.on(104); gone = c.word(104, 3); D = (.3, 1.1, gone - .9); n_ = sum(t >= a for a in D); seq = ('old', 'old2', 'last', 'torn'); y0 = LOGY + LOGS * LASTROW + dy; w0, w1 = 2.25, 3.05   # he wipes from w0 to w1
     foc = np.maximum(np.clip(1 - np.abs(YY - y0 + 5 + (XX - 240) * .10) / 34, 0, 1) * ramp(t, 1.6, 2.3) * (1 - ramp(t, D[2] - .2, D[2] + .3)), 1.1 * lamp(80, 104, 110) * ramp(t, D[2] + .4, D[2] + 1.6)); li = .68 + .14 * lamp(240, 90, 300) + .24 * foc; W_ = ramp(t, w0, w1); tip = SMEAR[1] - (SMEAR[1] - SMEAR[0]) * W_
     def page(kind):
         img = night(compose([(lay(_book, kind), dx, dy, li)] + [(lay(_wet), dx, dy, 1)] * (kind == 'last')), .42)
@@ -485,16 +487,17 @@ def c5_log(t, T, c):   # he leafs on: the same line, page after page, up to the 
         sw = ((t - D[1]) * 260) % 460 - 40; img[edge & (np.exp(-((XX + (YY - y0) * .8 - sw) / 34) ** 2) + .25 * (g > 0) > .55)] = (236, 248, 250)   # a gleam walks along the wet ink
         if t > w0: q = (lay(_smear).m[s_] > 0) & (XX > tip + dx); img[q] = (img[q] * .3 + np.array((20, 32, 62)) * .7).astype(np.uint8)
         return img
-    j = max(0, n_ - 1); k = 0 if n_ == 0 else ramp(t, D[j], D[j] + (.50, .55, .95)[j]); A = page(seq[j if k < 1 else j + 1] if n_ else 'old'); E = 458
+    j = max(0, n_ - 1); k = 0 if n_ == 0 else ramp(t, D[j], D[j] + (.65, .65, 1.35)[j]); A = page(seq[j if k < 1 else j + 1] if n_ else 'old'); E = 458
     if 0 < k < 1: A, E = _turned(A, page(seq[j + 1]), page('back'), k)
     img = shine(A, foc, .10, (190, 214, 220)); P = []
     if t < w0 - .55 or t > D[2] - .45:   # the hand that turns: takes the edge, goes with it to the middle, lets go
-        if 0 < k < 1 and E > 150: h = 1 if E > 330 else 2 if E > 210 else 3; X = E - (262, 206, 146)[h - 1]; P = [(lay(_paging, h), round(X), 10, .95)]
+        if 0 < k < 1 and E > 150: h = 1 if E > 330 else 2 if E > 210 else 3; X = E - 10 - wren.PAGE[h][3][0]; P = [(lay(_paging, h), round(X), 10, .95)]
         else:
-            nx = next((a for a in D if a > t), None); a = 1 - ramp(t, nx - .42, nx) if nx else 1; b = ramp(t, D[j] + .3, D[j] + .75) if n_ else 1; o = min(a, 1) if t < D[0] else a if nx and t > nx - .42 else b
-            if n_ and k >= 1 or n_ == 0 or E <= 150: P = [(lay(_paging, 0 if o > .5 else 1), round(196 + 190 * (o if n_ != 1 else .4 * o)), round(10 + 60 * (o if n_ != 1 else .4 * o)), .95)]
+            nx = next((a for a in D if a > t), None); a = 1 - ramp(t, nx - .42, nx) if nx else 1; b = ramp(t, D[j] + .4, D[j] + .8) if n_ else 1; o = min(a, 1) if t < D[0] else a if nx and t > nx - .42 else b
+            if n_ and k >= 1 or n_ == 0 or E <= 150: P = [(lay(_paging, 0 if o > .5 else 1), round(165 + (120 if n_ < 2 else 230) * o), round(10 + 50 * o), .95)]
     else:   # one finger along the last row, up into the light with ink on it
-        a, u = ramp(t, w0 - .5, w0), ramp(t, w1, w1 + .35); o = ramp(t, D[2] - .7, D[2] - .45); P = [(lay(_inky) if t > w0 + .25 else lay(_point), round(tip - 201 + 170 * (1 - a) + 34 * u + 200 * o), round(y0 - 3 - 124 + 40 * (1 - a) - 44 * u + 60 * o), .95 + .10 * u)]
+        a, u = ramp(t, w0 - .5, w0), ramp(t, w1, w1 + .35); o = ramp(t, D[2] - .7, D[2] - .45); P = [(lay(_inky) if t > w0 + .25 else lay(_point), round(tip - 201 + 170 * (1 - a) + 34 * u + 200 * o), round(y0 - 3 - 114 + 40 * (1 - a) - 44 * u + 60 * o), .95 + .10 * u)]
+    if t > gone + 1.1: a = ramp(t, gone + 1.1, gone + 1.9); P = [(lay(_reach), round(260 * (1 - a) + dx), round(40 * (1 - a) + 1.4 * np.sin(t * 2.1)), .98)]   # his finger stops where the paper stops
     if P: img = over_(_cast(img, P[0]), P)
     return motes(img, t, None, 40, 18)
 def _paging(k): return wren.hand_page(k)
@@ -532,19 +535,12 @@ def c9_lamp(t, T, c): return motes(_lampshot(t + 5, 1., drift(t, T, -2, -6), dri
 # ---- c5_chair: only her voice, and the chair
 def c5_chair(t, T, c):   # nobody in it, and one cable after the other wakes up
     dx = drift(t, T, -4, 4); a, b = c.on(38), c.off(38); v = ramp(t, a - .2, a + .5) * (1 - .6 * ramp(t, b, b + .8)); q = round(dx * 1.5)   # the strong lamp warms while she speaks
-    G = lambda P: near_board(t, dx, .76 + .3 * v, .75, P, .9); ch = chair_back(0, 2)
-    img = feeler(G([]), (196 + q, 60), [(-14, -20), (-22, -44), (-8, -58), (22, -48), (34, -34), (30, -16)], ramp(t, b - .3, T * 1.02), t + 2, 3)   # comes up behind the chair, once she has stopped speaking
-    img = np.where((ch.m[PAD:PAD + H, PAD - q:PAD - q + W] > 0)[..., None], G([(ch, q, 0, 1.3)]), img); return feeler(img, (307 + q, 116), [(14, -16), (30, -20), (42, -34), (56, -38), (66, -50)], .2 + .75 * ramp(t, T * .2, T), t, 1)
+    ch = chair_back(0, 2); base = near_board(t, dx, .76 + .3 * v, .75, [(ch, q, 0, 1.3)], .9)
+    img = feeler(base, (196 + q, 120), [(-36, 4), (-54, -14), (-60, -44), (-82, -60), (-108, -52), (-118, -32), (-106, -20)], ramp(t, a + .6, T * 1.02), t + 2, 6)   # comes out from behind the chair and feels its way along the lamps
+    img = np.where((ch.m[PAD:PAD + H, PAD - q:PAD - q + W] > 0)[..., None], base, img); return feeler(img, (307 + q, 116), [(14, -16), (30, -20), (42, -34), (56, -38), (66, -50)], .2 + .75 * ramp(t, T * .2, T), t, 2)
 
 # ---- c7_dust: from under the desk. The hem, the shoe and the bare foot walk on, to the chair
-def _soles():   # stand-in for his big sneakers until cast/wren.py has them
-    if hasattr(wren, 'sneakers_low'): return wren.sneakers_low()
-    L = Layer(); part, tube = wren.part, wren.tube
-    for x, y, n in ((74, 236, 1), (44, 246, 0)):
-        tube(L, [(x - 60, 120, 24), (x - 34, 170, 22), (x - 12, y - 42, 18)], 'jean', 4 - n, 1.4); k = part(L, L.poly(crv([(x - 32, y - 34), (x - 6, y - 44), (x + 16, y - 36), (x + 34, y - 24), (x + 58, y - 18), (x + 64, y - 6), (x + 60, y + 3), (x - 32, y + 3)])), 'white', 5 - n); tone(L, k & (L.yy < y - 24) & (L.xx > x - 6), 6 - n); tone(L, k & (L.xx < x - 18), 4 - n)
-        q = part(L, L.poly([(x - 34, y - 5), (x + 66, y - 5), (x + 64, y + 4), (x - 32, y + 4)]), 'white', 7 - n); L.put(q & (np.abs(L.yy - y + 1) < 1), 'red', S(4)); part(L, L.ell(x + 54, y - 9, 12, 7) & (L.yy < y - 5), 'white', 7 - n); part(L, L.poly([(x - 36, y - 46), (x + 12, y - 52), (x + 14, y - 36), (x - 32, y - 28)]), 'jean', 6 - n)
-        for i in range(4): L.put(L.line([(x + 6 + 9 * i, y - 38 + 5 * i), (x + 15 + 9 * i, y - 28 + 3 * i)], 2), 'white', S(7 - n)); L.put(L.line([(x + 6 + 9 * i, y - 36 + 5 * i), (x + 14 + 9 * i, y - 26 + 3 * i)], 1), 'near', S(4))
-    return L
+def _soles(): return wren.sneakers_low()
 def _hem(q): import dialop as op; return op.hem_shoes(q / 8)
 def c7_dust(t, T, c):
     a = .25; k = 12 * np.clip((t - a) / (T - a - .5), 0, 1); k = round(8 * (k + .55 * np.sin(k * np.pi / 2) / (np.pi / 2) * -1)) / 8   # three steps of hers, each foot stands before the next one goes; then she waits at the chair
@@ -575,14 +571,14 @@ def _beads9():
     k = np.zeros(L.m.shape, bool)
     for x in (84, 227, 370): k |= L.rect(x - 4, -PAD, 9, 160)
     L.m[k] = 0; return L
-def _prints9(): return [foot(x, y, ('shoe', 'bare')[i % 2], .52, a, .62) for i, (x, y, a) in enumerate(((16, 214, -3), (68, 228, 0), (120, 212, 2), (172, 226, 6), (222, 209, 14), (262, 216, 30)))]   # from the door to the chair
+def _prints9(): return [foot(x, y, ('shoe', 'bare')[i % 2], .66, a, .62) for i, (x, y, a) in enumerate(((10, 217, -2), (62, 226, 2), (114, 217, 2), (166, 224, 3), (218, 216, 8)))]   # from the door to the chair
 def _climb():   # the same cord on the chair: up its back and into the split leather
     q = lambda a, b: on_shell(a, b, 1, CC[2], CC[0], CC[1], 4); L = Layer(); P = [CORD[-1], q(-30, -60), q(-10, -26), q(-16, 20), q(2, 52), q(-4, 86), q(12, 112), q(16, 124)]; cable(L, P, 4, 141, 7); return L, [tuple(p) for p in crv(P, False, 14)]
 def _chair9(): return _chair(1, 3, CC[2], *CC[:2])
 def c9_cord(t, T, c):
     dy = drift(t, T, -6, 6); b = _slant(); L, up_ = lay(_climb); way = crv(CORD, False, 14)[:-1] + up_; x, y = way[int(ramp(t, .1, T * .66) * (len(way) - 1))]; y += dy; eye = lamp(x, y, 92, 1.1 * (1 - .3 * ramp(t, T * .7, T)))   # our look goes along it as a soft light
     li = .58 + .22 * b + .5 * eye; hall = compose([(lay(_hall), 0, dy, li + .04), (lay(_beads9), 0, dy, .55)])
-    for i, m in enumerate(lay(_prints9)): hall = wet_(hall, sh(m, 0, dy), t, .5 + .7 * ramp(x, 60 * i - 20, 60 * i + 30))   # wet, one shoe, one bare foot; the light finds them one by one
+    for i, m in enumerate(lay(_prints9)): hall = wet_(hall, sh(m, 0, dy), t, .4 + 1.2 * ramp(x, 52 * i - 20, 52 * i + 30))   # wet, one shoe, one bare foot; the light finds them one by one
     img = shine(night(over_(hall, [(lay(_chair9), 0, dy, li + .34), (lay(_cord9), 0, dy, li + .5), (L, 0, dy, li + .5)]), .7), b, .13); img = warm(img, .38 * np.clip(1.2 - YY / 190, .2, 1)); k = np.hypot(XX - x, YY - y)
     s_ = slice(PAD - dy, PAD - dy + H), slice(PAD, PAD + W); cord = (lay(_cord9).m[s_] == MATS['fog3']) | (L.m[s_] == MATS['fog3']); img[cord & (k < 26)] = (168, 206, 220)
     img = amber(img, 401, 37 + dy, .92 + .08 * np.sin(t * 1.7), 1.3)   # the one living lamp, to the right of the chair as in near_board()

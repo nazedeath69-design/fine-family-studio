@@ -178,6 +178,9 @@ def tallone(h=202, nod=0, arm=0, mat='near', shade=.30):
     # head: the upper end of the pole sinks forward, and is round
     t = np.radians(13 * n); c, s_ = np.cos(t), np.sin(t); R = lambda u, v: (u * c - v * s_, 41 + 9 * n + u * s_ + v * c); r = 5 + 4.8 * n; tp = -39 + 9 * n; m = lambda p, q: p + (q - p) * n
     hd = P_([R(sd * u, v) for sd, Q in ((1, 1), (-1, -1)) for u, v in ((m(5, 3), 2), (m(5, 6.5), m(-4, -3)), (m(5, r), -12), (m(5, r), m(-20, -19)), (m(5, 7.4), m(-34, -26)), (m(5, 3), tp))[::Q]]); L.put(hd, mat, S_(-.02)); L.rim(hd, 1, 0, .16, -.08)
+    for sd in (-1, 1):   # the short upper arm was only stiff cables: they sink and hang down beside the head
+        f_ = np.radians(84 * ease(n * 1.15)); p = R(sd * m(3, r - 1), m(-11, -17)); q = (p[0] + sd * m(20, 26) * np.cos(f_), p[1] + 26 * np.sin(f_)); k = L.line(wren.crv([(X(p[0]), Y(p[1])), (X(m((p[0] + q[0]) / 2, p[0] + sd * 3)), Y((p[1] + q[1]) / 2 - 3 * np.sin(2 * f_))), (X(q[0]), Y(q[1]))], False), max(1, round(m(4, 2) * z))); L.put(k, mat, shade)
+        if n < .1: L.rim(k, 0, -1, .14, 0); [L.put(L.rect(X(sd * e) - 1, Y(25), max(1, 3 * z), max(1, 4 * z)), mat, min(1, shade + .24)) for e in (13, 21)]
     for u, ln, w in ((-1, 20, 2), (-.72, 27, 1), (.62, 17, 1), (.86, 31, 1), (1, 22, 2)):   # cables that lay close to the wood fall free
         if n > .15: p = R(u * r, -17); L.put(L.line(wren.crv([(X(p[0]), Y(p[1])), (X(p[0] + u * 2.5 * n), Y(p[1] + 9 * n)), (X(p[0] + u * 1.5), Y(p[1] + 12 + ln * n))], False), max(1, round(w * z))), mat, shade - .10)
     if n > .4 and z > .4: L.put(P_([(-4 - a, 51), (4 + a, 51), (5 + 1.5 * a, 54), (-5 - 1.5 * a, 54)]), 'fog2', .26 + .14 * n)   # a pale collar
@@ -230,7 +233,7 @@ def leaf(L, x, y, a, n, mat, sh_):   # one fallen leaf, n px long, with its midr
     c, s_ = np.cos(a), np.sin(a); T_ = lambda pts: [(x + (u * c - v * s_) * n, y + (u * s_ + v * c) * n) for u, v in pts]; k = L.poly(T_([(-.5, 0), (-.22, .2), (.12, .22), (.5, 0), (.15, -.2), (-.25, -.18)])); L.put(sh(k, 1, 1) & ~k, 'void', .4); L.put(k, mat, sh_); L.rim(k, -1, -1, .16, -.10)
     if n > 7: L.put(L.line(T_([(-.62, 0), (.45, 0)]), 1), mat, sh_ + .12)
 def mud(seed, n, big, free=(), pud=.42):   # wet forest floor from straight above. free = (x, y, r): places without leaves
-    L = Layer(); r = np.random.default_rng(seed); b = blobs(L.m.shape, seed, 46, 3); g = blobs(L.m.shape, seed + 1, 9, 2); L.put(L.m == 0, 'road', np.clip(.36 + .10 * b + .06 * g, .1, .6)); L.put(b < -pud, 'fog3', np.clip(.40 + .1 * g, 0, 1)); q = b < -pud - .2; L.put(q, 'fog2', .32 + .1 * (g > .2)); L.rim(q, 0, 1, .2, -.1)   # puddles that hold a little sky
+    L = Layer(); r = np.random.default_rng(seed); b = blobs(L.m.shape, seed, 46, 3); g = blobs(L.m.shape, seed + 1, 9, 2); L.put(L.m == 0, 'road', np.clip(.36 + .10 * b + .06 * g, .1, .6)); L.put(b < -pud, 'fog3', np.clip(.40 + .1 * g, 0, 1)); q = b < -pud - .2; L.put(q, 'fog2', .24 + .1 * (g > .2)); L.rim(q, 0, 1, .2, -.1)   # puddles that hold a little sky
     for _ in range(n * 3): x, y = r.integers(-20, W + 20), r.integers(-20, H + 20); L.put(L.line([(x, y), (x + r.integers(-9, 10), y + r.integers(-5, 6))], 1), 'wood', r.uniform(.2, .42))   # needles
     for _ in range(n):
         x, y = r.integers(-20, W + 20), r.integers(-20, H + 20); p = r.uniform(0, 6.3), int(r.integers(big // 2, big + 5)), ('plum', 'wood', 'leaf', 'wood2')[r.integers(4)], r.uniform(.34, .56)
@@ -249,9 +252,10 @@ def low_eyes(fn, k):   # his own walk, bent low, his eyes on the ground
     keep = wren.EYE_S['look']; wren.EYE_S['look'] = ('....', 'KKKK', 'SKKK', 'WWDD', '.SDD')
     try: return _bent(fn, k)
     finally: wren.EYE_S['look'] = keep
+def _trunkish(): import dialop; L = dialop.sil(118); k = L.m > 0; L.m[k] = MATS['near']; L.s[k] = .50 + .06 * streaks(L.m.shape, 3, 3, 14, axis=0)[k]; return L   # her silhouette in the colour of the trunks there
 def c4_walk(t, T, c):   # every tree moves back, except one
-    import dialop; cam = 40 + 40 * t; k = gait('phone_walk', cam); x = 236; far = 92 + round(3 * np.sin(t * .9))
-    return forest(t, cam, mid=[(3, place(once(dialop.sil, 118), far - 240, -14), 0, 0, .9)], front=[(place(once(low_eyes, *k), x - 240, 0), 0, 0, .82), (tail(x + 10, int(cam)), 0, 4, 1)])
+    cam = 40 + 40 * t; k = gait('phone_walk', cam); x = 236; far = 92 + round(3 * np.sin(t * .9))
+    return forest(t, cam, mid=[(3, place(once(_trunkish), far - 240, -14), 0, 0, .9)], front=[(place(once(low_eyes, *k), x - 240, 0), 0, 0, .82), (tail(x + 10, int(cam)), 0, 4, 1)])
 def c4_tracks(t, T, c):   # the whole trail; then one print, and his hand beside it
     cut_ = c.word(99, 7) - .15; return _trail(t, cut_) if t < cut_ else _measure(t - cut_, T - cut_, c.word(99, 9) - cut_)   # 7 = "One shoe.", 9 = "One bare foot."
 TRAIL = [(30, 112, 3, 96, 'shoe', 1), (206, 134, -4, 96, 'bare', 0), (386, 108, 2, 96, 'shoe', 1), (112, 188, 184, 96, 'bare', 0), (296, 172, 177, 96, 'shoe', 1), (468, 190, 181, 96, 'bare', 0)]
@@ -260,7 +264,7 @@ def _trailbed():
     q = L.line(wren.crv([(-60, 66), (40, 58), (120, 72), (220, 61), (300, 70), (390, 56), (540, 66)], False), 2); L.put(sh(q, 1, 2) & ~q, 'void', .3); L.put(q, 'metal', .12); L.put(q & ~sh(q, 0, 1), 'fog1', .72); return L, w
 def _trail(t, T):   # the cord, and beside it the way there and the way back
     L, w = once(_trailbed); dx = round(9 - 18 * t / T); img = compose([(L, dx, 0, 1.)])
-    for i, (k, o) in enumerate(w): img = wet(img, sh(k, dx, 0), sh(o, dx, 0), .80 + .06 * np.sin(i * 2) + .12 * t / T, t, i)
+    for i, (k, o) in enumerate(w): img = wet(img, sh(k, dx, 0), sh(o, dx, 0), .60 + .05 * np.sin(i * 2) + .10 * t / T, t, i)
     return img
 def _measurebed():
     L = mud(11, 70, 20, [(x + i * j, y + i * j, 34) for x, y in ((78, 112), (212, 132)) for i in (-1, 1) for j in (0, 30, 60)]); return L, press(L, 78, 112, 315, 206, 'shoe', 1), press(L, 212, 132, 135, 206, 'bare', 0)
@@ -273,7 +277,7 @@ def c4_poles(t, T, c):   # 39 under the moss. 40. Then a hole in the woods, and 
 def _bark(txt):
     L = Layer(); sd = 70 + int(txt); fl = (lambda x: x) if txt == '39' else (lambda x: 480 - x); g = streaks(L.m.shape, sd, 14, 60, axis=0); b = blobs(L.m.shape, sd, 40, 3); k = L.rect(118, -PAD, 244, H + 2 * PAD); u = (L.xx - 240) / 122; L.put(k, 'wood2', np.clip(.46 - .20 * u * np.abs(u) - .14 * np.abs(u) ** 3 + .09 * g + .05 * b, .05, 1))
     for x, y, n in ((150, -20, 120), (176, 150, 140), (214, 170, 130), (283, -24, 70), (318, 60, 190), (340, -10, 90), (262, 196, 90)): q = L.line(wren.crv([(fl(x), y), (fl(x) + 3, y + n * .4), (fl(x) - 2, y + n * .7), (fl(x) + 1, y + n)], False), 2); L.put(q & k, 'void', .4); L.add(sh(q, 2, 0) & k & ~q, .13)   # long cracks
-    tin(L, 240, 104, 150, 92, txt, int(txt)); return L
+    tin(L, 240, 104, 150, 92, txt, 39 if txt == '39' else 3); return L
 def _moss():   # what has grown over the plate; e = when the hand has been there: how far along its way (0..1)
     L = Layer(); b = blobs(L.m.shape, 9, 22, 3); g = blobs(L.m.shape, 10, 5, 2); k = (np.hypot((L.xx - 236) / 118, (L.yy - 106) / 72) + .22 * b < 1) & (np.abs(L.xx - 240) < 121); L.put(sh(k, 1, 2) & ~k, 'void', .4); L.put(k, 'leaf', np.clip(.44 + .16 * g + .10 * b, .1, .8)); L.rim(k, -1, -1, .16, -.14); L.put(k & (g > .72), 'grass', .78)
     e = np.full(L.m.shape, 9.)
@@ -289,13 +293,18 @@ def _plate(t, T, txt='39'):
         if s_ > 0 and y < H: P_.put(P_.rect(round(x), round(y), n, n - 1), 'leaf', .5); P_.put(P_.rect(round(x), round(y), n - 1, 1), 'leaf', .72)
     x, y = _wipe(q); o = 230 * float(1 - ease(t / a) + ease((t - b) / (.26 * T))); h = place(once(_hand), round(x - 262 + o), round(y - 112 + o * .8)); k = place(h, 5, 7).m[PAD:PAD + H, PAD:PAD + W] > 0; img = over(img, [(P_, 0, 0, 1)])
     return over(np.where(k[..., None], img * .5, img).astype(np.uint8), [(h, 0, 0, .86)]) if o < 228 else img
-def _hollow(t, T): import gap; return gap.hollow(t, dx=round(-46 * (1 - float(ease(t / (.7 * T))))), front=[])
+def _plates():   # 40 and 42 a little bigger than gap.plate, so that they can be read from here
+    L = Layer(W + 60, H)
+    for x, n in ((30, '40'), (470, '42')): k = L.rect(x - 16, 108, 33, 21); L.put(sh(k, 1, 2), 'void', .3); L.put(k, 'pale', .72); L.rim(k, 0, -1, .2, -.2); L.text(x - 13, 107, n, 'coat', .2, 16, True); L.put(L.rect(x - 14, 126, 5, 2), 'wood', .6)
+    return L
+def _hollow(t, T): import gap; dx = round(-44 + 58 * float(ease(t / (.62 * T)))); return over(gap.hollow(t, dx=dx), [(place(once(_plates), -dx, 0), 0, 0, 1)])   # from 40 over the black water to 42
 def _back(t):   # c4_behind and c4_pole are one standing picture with one clock: t = seconds since "Who's that behind you?" was said
     a, b, v = .15, 2.75, 44; go = t < a or t >= b; cam = POLECAM + 33 * min(0, t - a); x = round(330 + v * max(0, t - b)); k = gait('phone_walk', cam + x - 330); lk = .65 < t < b - .35
     return cam, [(him(*k, x=x) if go else him('phone_stand', 'look' if lk else 'right', x=x), 0, 0, .80), (tail(x, int(cam), (112, 283 + (k[1] % 4 < 2)) if go else (107, 284) if lk else (111, 284)), 0, 0, 1)] if x < 540 else []
-POLECAM = 700
+POLECAM = 780
 def _standing(t, nod=0, arm=0):
-    cam, man = _back(t); px = round(POLECAM - cam); img = bloom(compose(woods_parts(cam)), 240 + px, 92, 150, (96, 140, 160), .30, 6); img = over(fog(img, t + 60, .92, 100), [(place(tallone(202, nod, arm), px, 0), 0, 0, 1.)]); return over(fog(over(img, floor_parts(cam) + man), t + 90, .5, 190), [near_part(cam)])
+    cam, man = _back(t); px = round(POLECAM - cam); img = once(_wood, POLECAM) if px == 0 else _wood(cam); img = over(fog(img, t + 60, .92, 100), [(place(tallone(202, nod, arm), px, 0), 0, 0, 1.)]); return over(fog(over(img, floor_parts(cam) + man), t + 90, .5, 190), [near_part(cam)])
+def _wood(cam): return bloom(compose(woods_parts(cam)), 240 + round(POLECAM - cam), 92, 150, (96, 140, 160), .30, 6)
 def c4_behind(t, T, c): return _standing(t - c.off(25))   # he stops, looks back; nobody. Only trees, and an old pole
 def c4_pole(t, T, c):   # he has gone. Then the pole lowers its head, and unfolds its hands
     a = .42 * T; return _standing(t - c.off(25), round(10 * float(ease((t - a) / (.26 * T)))), round(14 * float(ease((t - a - .20 * T) / (.28 * T)))))
@@ -306,19 +315,21 @@ def canopy():   # the boughs they hang from
     L = Layer(); trunk(L, -4, -PAD, H + PAD, 44, 'near', 31, .40, 1, 4, roots=False); trunk(L, 474, -PAD, H + PAD, 34, 'near', 32, .40, -1, -5, roots=False)
     for x, y, a, n, w in ((0, 34, 14, 96, 9), (30, 4, 2, 150, 8), (200, 6, 178, 90, 5), (476, 26, 168, 84, 8), (470, 2, 179, 150, 8), (250, 4, 4, 80, 5)): branch(L, x, y, a, n, w, 'near', n + x, .42, 1)
     foliage(L, [(x, -12 + (x * 13) % 9, 34, 15) for x in range(-10, 500, 34)], 'near', 21, base=.34, amp=.3, dens=.5); return L
-def c4_hang(t, T, c):   # near ones first; then he sees the others, then the ones behind those
+def c4_hang(t, T, c):   # the last part is close, on "The ones who hung up."
+    q = c.word(29, 9) - .15; return _hang(t, q) if t < q else _kept(t - q, T - q, c.off(29) - q)
+def _hang(t, T):   # near ones first; then he sees the others, then the ones behind those
     up = 34; x = 150; p = round(5 - 10 * float(ease(t / T))); g = float(ease((t - .9) / 1.6)), float(ease((t - 2.8) / 2.2)); pr = woods_parts(300 + p, 1., up)
     img = compose(pr[:2]); img = dissolve(img, over(img, [(hangers(Layer(), FARH, t, dx=round(p * .4)), 0, 0, 1)]), g[1]) if g[1] else img; img = over(img, pr[2:]); img = dissolve(img, over(img, [(hangers(Layer(), MIDH, t, dx=round(p * .7)), 0, 0, .9)]), g[0]) if g[0] else img; img = fog(img, t, .7, 60)
     man = him('phone_stand', 'up' if t > .5 else 'right', x=x, dy=up); return over(fog(over(img, [(man, 0, 0, .82), (place(tail(x, 300), 0, up), 0, 0, 1)]), t + 30, .5, 190), [(hangers(Layer(), NEARH, t, dx=p), 0, 0, 1), (once(canopy), round(p * 1.3), 0, .8)])
-def c4_kept(t, T, c):   # close: the one in the middle turns its open side to us while he says it
-    p = 5 - 10 * float(ease(t / T)); f = float(ease((t - c.on(30)) / (.8 * (c.off(30) - c.on(30))))); img = compose(woods_parts(520 + p, .8, 40)[:3]); img = over(img, [(hangers(Layer(), FARH, t, dx=round(p * .4)), 0, 0, 1)]); img = over(fog(img, t, .8, 30), [(hangers(Layer(), [(x, y, 40, .5 * (-1) ** i, i * 1.9) for i, (x, y) in enumerate(((52, 60), (182, 118), (318, 40), (352, 128), (446, 84)))], t, dx=round(p)), 0, 0, .8)]); img = fog(img, t + 20, .6, 60)
+def _kept(t, T, e):   # close: the one in the middle turns its open side to us while he says it
+    p = 5 - 10 * float(ease(t / T)); f = float(ease(t / (.9 * e))); img = compose(woods_parts(520 + p, .8, 40)[:3]); img = over(img, [(hangers(Layer(), FARH, t, dx=round(p * .4)), 0, 0, 1)]); img = over(fog(img, t, .8, 30), [(hangers(Layer(), [(x, y, 40, .5 * (-1) ** i, i * 1.9) for i, (x, y) in enumerate(((52, 60), (182, 118), (318, 40), (352, 128), (446, 84)))], t, dx=round(p)), 0, 0, .8)]); img = fog(img, t + 20, .6, 60)
     L = Layer()
     for x, y, h, k in ((104, 66, 110, 3 + .9 * t), (244, 54, 110, 11 + 5 * f), (404, 24, 110, 9 - .8 * t)): X = round(x + 1.7 * p + 1.5 * np.sin(t * .6 + x)); drop(L, x + 1.7 * p, -PAD, X, y, 'void', 3); stamp(L, once(_handset, h, int(round(k)) % 16, 0, 'metal'), X - h, y - 2)
     return over(img, [(L, 0, 0, 1.05)])
 def c4_empty(t, T, c):
-    cut_ = c.off(31) + .45
+    cut_ = .40 * c.on(32)
     if t < cut_:   # he comes along bent low; one cord ends at the height of his face, and nothing is on it
-        d = min(1, t / (c.on(31) - .3)); cam = 420 + 58 * d; k = gait('phone_walk', cam); x = 206; L = Layer(); hx = round(286 + 58 * (1 - d) + 1.4 * np.sin(t * .9)); hy = 141; drop(L, hx, -PAD, hx, hy, 'void', 2); cord_end(L, hx, hy, t * .8)
+        d = min(1, t / (.70 * cut_)); cam = 420 + 58 * d; k = gait('phone_walk', cam); x = 206; L = Layer(); hx = round(286 + 58 * (1 - d) + 1.4 * np.sin(t * .9)); hy = 141; drop(L, hx, -PAD, hx, hy, 'void', 2); cord_end(L, hx, hy, t * .8)
         man = place(once(_bent, *k) if d < 1 else once(_bent, 'phone_stand', 'right'), x - 240, 0); L2 = hangers(Layer(), [(q[0] + 58 * (1 - d), *q[1:]) for q in ((58, 62, 30, .6, 1), (400, 84, 30, -.5, 3), (452, 50, 30, .5, 5))], t)
         return over(forest(t, cam, mid=[(4, hangers(Layer(), [q for q in MIDH if q[0] != 232], t, dx=round(40 * (1 - d))), 0, 0, .85)], front=[(man, 0, 0, .82), (tail(x + 10, int(cam)), 0, 4, 1), (L, 0, 0, 1)]), [(L2, 0, 0, 1)])
     s_ = t - cut_; e = c.on(32) - cut_; q = float(ease((s_ - .5) / .9)); z = float(ease((s_ - 1.5) / max(1., e - 2.1)))   # close: he goes down; the cord follows him, slowly, and stops

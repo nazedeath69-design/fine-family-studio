@@ -450,13 +450,17 @@ def foot_front(L, x, y, s, shoe, n=0, sd=1):   # the same foot from the front, s
     w = s * .15; P = lambda pts: shape(L, [(x + sd * a * w, y - b * s) for a, b in pts])
     if shoe:
         k = part(L, P([(-.75, .36), (.75, .36), (1.0, .20), (1.02, .07), (.45, .0), (-.45, .0), (-1.02, .07), (-1.0, .20)]), 'void', 6 - n); L.put(k & L.ell(x, y - .30 * s, .62 * w, .085 * s), 'coat', S(4 - n)); tone(L, k & (L.yy > y - .03 * s), 4 - n); L.put(k & L.ell(x - .3 * w, y - .13 * s, .30 * w, .035 * s), 'sky', S(6 - n))
-        L.put(L.rect(x - 1.0 * w, y - .255 * s, 2.0 * w, max(1, .055 * s)) & k, 'void', S(4 - n)); r = max(1, s / 26); q = L.ell(x - sd * .62 * w, y - .23 * s, r, r * 1.15); L.put(grow(q) & ~q, 'void', S(1)) if s > 30 else None; L.put(q, 'glow', S(4 - n), .15)
+        st = L.rect(x - 1.0 * w, y - .255 * s, 2.0 * w, max(1, .055 * s)) & k; L.put(st, 'void', S(4 - n))
+        if s > 60:   # near: worn black leather with wet light on it, a strap over the stocking
+            L.put(k, 'coat', S(3)); tone(L, k & ~sh(k, 2, 1), 5); tone(L, k & (L.yy > y - .10 * s) & (L.yy < y - .035 * s), 4); L.put(k & (L.yy > y - .03 * s), 'void', S(5)); o = L.ell(x, y - .31 * s, .66 * w, .115 * s) & k; L.put(grow(o) & ~o & k, 'void', S(2)); L.put(o, 'void', S(6)); tone(L, o & (L.xx < x - .2 * w), 7)
+            L.put(k & L.line(crv([(x - .62 * w, y - .10 * s), (x - .35 * w, y - .150 * s), (x + .1 * w, y - .160 * s)], False), 2), 'sky', S(6)); L.put(grow(st) & ~st & k, 'void', S(1)); L.put(st, 'coat', S(4)); L.put(st & ~sh(st, 0, 1), 'sky', S(5))
+        r = max(1, s / 26); q = L.ell(x - sd * .62 * w, y - .23 * s, r, r * 1.15); L.put(grow(q) & ~q, 'void', S(1)) if s > 30 else None; L.put(q, 'glow', S(4 - n), .15)
         if s > 40: L.put(L.ell(x - sd * .62 * w, y - .23 * s, r * .45, r * .5), 'void', S(1)); L.put(L.rect(round(x - sd * .62 * w) - 1, round(y - .23 * s - r), 2, 1), 'glow', S(6))
     else:
         k = part(L, P([(-.60, .42), (.60, .42), (.72, .26), (1.0, .11), (1.02, .04), (.5, .0), (-.6, .015), (-1.08, .05), (-1.02, .13), (-.72, .26)]), SK, 4 - n); tone(L, k & L.ell(x - .1 * w, y - .24 * s, .42 * w, .14 * s), 5 - n)
         if s > 24:
             for i in range(5):
-                a = (.68, .20, -.20, -.56, -.88)[i]; r = (.36, .22, .20, .18, .16)[i] * w; q = L.ell(x + sd * a * w, y - (.045 + .012 * i) * s, max(1, r), max(1.2, .050 * s)); L.put(grow(q) & ~q & k, SK, S(2)); tone(L, q & k, 5 - n); tone(L, q & k & (L.yy < y - (.055 + .012 * i) * s), 6 - n)
+                a = (.60, .08, -.28, -.60, -.88)[i]; r = (.40, .20, .18, .165, .15)[i] * w; q = L.ell(x + sd * a * w, y - (.045 + .012 * i) * s, max(1, r), max(1.2, (.060, .050, .046, .040, .036)[i] * s)); L.put(grow(q) & ~q & k, SK, S(2)); tone(L, q & k, 5 - n); tone(L, q & k & (L.yy < y - (.055 + .012 * i) * s), 6 - n)
             for a in (.35, .02, -.3): tone(L, k & L.line([(x + sd * a * w, y - .12 * s), (x + sd * a * .6 * w, y - .27 * s)], 1), 3)
         tone(L, k & (L.yy > y - .012 * s), 2)
 HOLD = [56, 78, 100, 122, 143, 160, 174, 187, 200, 217, 238, 260, 282, 304]   # where the cables grow round her head, degrees from the middle of the face
@@ -506,27 +510,27 @@ def _walk(q, h, d, face, dark, bend=0, low=0, glow=0):   # bend = degrees she is
     ink(L); L = dusk(L, h) if dark else L; return flip(L) if d < 0 else L
 def walk(k=0, h=214, d=1, face=1, dark=0): return _walk(round(k * 8) % 64, int(h), d, int(bool(face)), int(bool(dark))).copy()
 @lru_cache(24)
-def _front(q, h, face, dark, glow):   # coming towards us: the weight goes from one foot over the other
-    L = Layer(); p = q / 64; z = h / 214; g = 236; Y = lambda f: g - h * (1 - f); mat = ed.DRESS[0]; w = np.sin(2 * np.pi * (p - .05)); x = C - round(.012 * h * w); a, b = stride(p), stride(p + .5); lag = np.sin(2 * np.pi * (p - .17)); hd = Y(0) + 14.5 * z * 1.3; R = 14.5 * z
+def _front(q, h, face, dark, glow, g=236):   # g = ground line (taller than the picture: g = h + 10, then place()). coming towards us: the weight goes from one foot over the other
+    L = Layer(); p = q / 64; z = h / 214; Y = lambda f: g - h * (1 - f); mat = ed.DRESS[0]; w = np.sin(2 * np.pi * (p - .05)); x = C - round(.012 * h * w); a, b = stride(p), stride(p + .5); lag = np.sin(2 * np.pi * (p - .17)); hd = Y(0) + 14.5 * z * 1.3; R = 14.5 * z
     for ft, sd, shoe in sorted(((a, -1, 0), (b, 1, 1)), key=lambda q_: q_[0][0]):   # p 0: her bare right foot (screen left) is in front. A foot further back stands higher and is drawn shorter
         fx, fy = C + sd * .034 * h, g - .014 * h * (1 - ft[0]) - .035 * h * ft[1]; s_ = .118 * h * (1 + .10 * ft[0]); k = part(L, L.line([(fx, Y(.90)), (fx, fy - .3 * s_)], round(max(2, .026 * h))), 'coat' if shoe else SK, 3); foot_front(L, fx, fy, s_ * (1 + .22 * max(0, ft[2]) / 27), shoe, 0 if ft[0] > -.3 else 1, -sd)
     k0 = .010 * h * lag; E = lambda y: (.045 + .062 * np.clip((y - .47) / .13, 0, 1) ** .8 * .62 + .040 * np.clip((y - .60) / .345, 0, 1)); xs = lambda yy: (lambda f: (x - E(f) * h + k0 * max(0, f - .55) * 2.4 - .012 * h * max(0, a[0]) * (f - .47) * 2, x + E(f) * h + k0 * max(0, f - .55) * 2.4 + .012 * h * max(0, b[0]) * (f - .47) * 2))((yy - Y(0)) / h)
     ys = np.linspace(Y(.47), Y(.945), 24); hem = np.linspace(1, 0, 9); k = part(L, L.poly([(xs(y)[1], y) for y in ys] + [(xs(ys[-1])[0] + (xs(ys[-1])[1] - xs(ys[-1])[0]) * u, Y(.945) + .008 * h * (np.sin(u * 7 + 2 * np.pi * p) + (u - .5) * 1.6 * w)) for u in hem] + [(xs(y)[0], y) for y in ys[::-1]]), mat, 2); tone(L, k & (L.xx < x - .035 * h), 3); tone(L, k & (L.xx > x + .055 * h), 1); cloth(L, k, xs, Y(.48), Y(.95), h); step(L, k & (L.yy > Y(.932)), -1)
     for ft, sd in ((a, -1), (b, 1)):   # the knee that comes forward carries the light under the cloth
         u = max(0, 1 - abs(ft[0] - .25) * 1.5); q = k & lock(L, [(C + sd * .030 * h, Y(.62)), (C + sd * .040 * h, Y(.72)), (C + sd * .036 * h, Y(.90))], .040 * h, 0, .4); step(L, q, 1) if u > .3 else None; step(L, k & L.line([(C + sd * .036 * h, Y(.82)), (C + sd * .030 * h, Y(.94))], 1), -1)
-    T_ = _figtop(h, face, glow); return dusk(ink(merge(L, (T_, x - C, 0))), h) if dark else ink(merge(L, (T_, x - C, 0)))
+    T_ = _figtop(h, face, glow, g=g); return dusk(ink(merge(L, (T_, x - C, 0))), h) if dark else ink(merge(L, (T_, x - C, 0)))
 @lru_cache(6)
-def _figtop(h, face, glow, yaw=0, tip=0, apart=0):
+def _figtop(h, face, glow, yaw=0, tip=0, apart=0, g=236):
     """From the waist up, from the front. Head turned by yaw degrees; tip 0..1 = she looks down at her feet; apart 0..1 = the folded hands come loose."""
-    L = Layer(); z = h / 214; x = C; Y = lambda f: 236 - h * (1 - f); X = lambda f: x + f * h; mat = ed.DRESS[0]; R = 14.5 * z; hd = Y(0) + (1.3 + .55 * tip) * R; q = lambda a, b: a + (b - a) * apart; head_hair(L, x, hd, R, yaw, .36 * h, 0)
+    L = Layer(); z = h / 214; x = C; Y = lambda f: g - h * (1 - f); X = lambda f: x + f * h; mat = ed.DRESS[0]; R = 14.5 * z; hd = Y(0) + (1.3 + .55 * tip) * R; mix = lambda a, b: a + (b - a) * apart; head_hair(L, x, hd, R, yaw, .36 * h, 0)
     k = part(L, shape(L, [(X(-.076), Y(.252)), (X(-.03), Y(.225)), (X(.03), Y(.225)), (X(.076), Y(.252)), (X(.064), Y(.36)), (X(.046), Y(.46)), (X(.048), Y(.485)), (X(-.048), Y(.485)), (X(-.046), Y(.46)), (X(-.064), Y(.36))]), mat, 2); tone(L, k & (L.xx < x - .03 * h), 3); tone(L, k & (L.xx > x + .04 * h), 1); L.put(k & (np.abs(L.yy - Y(.47)) < max(1, 1.6 * z)), 'coat', S(3))
     if h > 150:
         for u in (-.026, -.013, .013, .026): q = L.line([(X(u), Y(.30)), (X(u * .8), Y(.46))], 1) & k; step(L, q, -1); step(L, sh(q, -1, 0) & k, 1)
     part(L, L.poly([(x - 2 * z, hd + R * .8), (x + 2 * z, hd + R * .8), (x + 3 * z, Y(.235)), (x - 3 * z, Y(.235))]), SK, 3); P = lambda a, c: (x + a * z * .27, Y(.232) + (c - 192) * z * .27)
     for sd in (1, -1):
-        k = shape(L, [(X(sd * q(a, a_)), Y(q(c, c_))) for a, c, a_, c_ in ((.064, .244, .064, .244), (.086, .262, .086, .262), (.094, .33, .098, .33), (.097, .41, .106, .41), (.090, .475, .110, .485), (.050, .531, .102, .545), (.036, .513, .080, .543), (.062, .462, .084, .48), (.070, .41, .080, .41), (.068, .33, .070, .33), (.058, .27, .058, .27))]); part(L, k, mat, 3 if sd < 0 else 2); tone(L, k & ~sh(k, 1, 1), 4 if sd < 0 else 3)
-        if apart > .02: loose_hand(L, X(sd * q(.047, .091)), Y(q(.517, .553)), sd, apart, h, 4 if sd < 0 else 3)
-        L.put(L.line([(X(sd * q(.054, .101)), Y(q(.507, .546))), (X(sd * q(.040, .081)), Y(q(.523, .546)))], max(2, round(q(8, 5) * z))), 'white', S(6 if sd < 0 else 5))
+        k = shape(L, [(X(sd * mix(a, a_)), Y(mix(c, c_))) for a, c, a_, c_ in ((.064, .244, .064, .244), (.086, .262, .086, .262), (.094, .33, .098, .33), (.097, .41, .106, .41), (.090, .475, .110, .485), (.050, .531, .102, .545), (.036, .513, .080, .543), (.062, .462, .084, .48), (.070, .41, .080, .41), (.068, .33, .070, .33), (.058, .27, .058, .27))]); part(L, k, mat, 3 if sd < 0 else 2); tone(L, k & ~sh(k, 1, 1), 4 if sd < 0 else 3)
+        if apart > .02: loose_hand(L, X(sd * mix(.047, .091)), Y(mix(.517, .553)), sd, apart, h, 4 if sd < 0 else 3)
+        L.put(L.line([(X(sd * mix(.054, .101)), Y(mix(.507, .546))), (X(sd * mix(.040, .081)), Y(mix(.523, .546)))], max(2, round(mix(8, 5) * z))), 'white', S(6 if sd < 0 else 5))
     if apart <= .02: hands(L, x, Y(.533), .82 * z)
     ed.collar(L, P, .27 * z) if z > .6 else L.put(L.rect(x - 7 * z, Y(.225), 14 * z, 3 * z), 'white', S(6)); head(L, x, hd, R, yaw, face, glow); head_hair(L, x, hd, R, yaw, .40 * h, 1); her_face(L, x, hd + .50 * R * tip, R, yaw, face, glow, np.cos(np.radians(62 * tip)))
     if tip: [L.put(L.line(crv([(x + a * R * .10, hd - 1.18 * R), (x + a * R * .5, hd - R * (.75 - .2 * tip)), (x + a * R * .98, hd - .1 * R)], False), round(max(1, R / 8))), 'coat', S(2 + (abs(a) > .5))) for a in (-.85, -.5, .5, .85)]
@@ -575,11 +579,11 @@ def _skirt(L, ys, bk, fr, p, wav):   # heavy grey wool, wet at the hem
         if i % 3 == 0: step(L, w(4), -1)
     n = blobs(L.m.shape, 61, 20, 2); step(L, k & (L.yy > y1 - 15 - 7 * n), -1); return ink(L)
 @lru_cache(6)
-def _hem_front(sink):
+def _hem_front(sink, z=1.):   # z = size (drawn anew, 1.75 in c11_shoe)
     L = Layer(); g = FLOOR
     for sd, shoe in ((-1, 0), (1, 1)):
-        x = C + sd * 19; k = part(L, L.poly([(x - 9, 90), (x + 9, 90), (x + 6.5, g - 20), (x - 6.5, g - 20)]), 'coat' if shoe else SK, 4 if shoe else 3); tone(L, k & (L.xx < x - 3), 5 if shoe else 4); tone(L, k & (L.xx > x + 3), 3 if shoe else 2); foot_front(L, x, g + 6, 74, shoe, 0, -sd)
-    ys = np.linspace(-40, 156 + sink, 50); u = np.linspace(0, 1, 50); return _skirt(L, ys, C - 44 - 20 * u, C + 44 + 20 * u, .1, 2.5)
+        x = C + sd * 19 * z; k = part(L, L.poly([(x - 9 * z, g - 110 * z), (x + 9 * z, g - 110 * z), (x + 6.5 * z, g - 20 * z), (x - 6.5 * z, g - 20 * z)]), 'coat' if shoe else SK, 4 if shoe else 3); tone(L, k & (L.xx < x - 3 * z), 5 if shoe else 4); tone(L, k & (L.xx > x + 3 * z), 3 if shoe else 2); foot_front(L, x, g + 6, 74 * z, shoe, 0, -sd)
+    ys = np.linspace(-40, g - 44 * z + sink, 50); u = np.linspace(0, 1, 50); return _skirt(L, ys, C - (64 * z - 20 * (1 - u)), C + (64 * z - 20 * (1 - u)), .1, 2.5 * z)
 def hem_shoes(k=None, d=1, sink=0):
     """Her skirt hem and feet, LARGE. The shoe is ALWAYS her left foot, the bare one her right: never flip(). Middle x 240; the skirt leaves the picture at the top, its hem hangs at y 156 + sink.
     k = 0..8 (8 frames = one cycle = two steps, fractions are fine): side view, soles of the near foot y 200, of the far one y 194; the ground slides 20.8 px per 1 of k, so x = x0 + d * 20.8 * k keeps the feet still.
@@ -615,9 +619,10 @@ def _lean_body():   # her back comes down in a long arch from the upper left; ha
     k = part(A, shape(A, [(-190, -260), (-70, -250), (10, -190), (60, -120), (x + 24, y - 70), (x + 14, y - 30), (x - 44, y - 24), (-30, y - 40), (-120, -90), (-200, -160)]), mat, 2); tone(A, k & ~sh(k, -6, 9), 3); tone(A, k & sh(k, 0, -12) & ~sh(k, 6, -16), 1)
     for p in ([(-60, -200), (0, -120), (44, y - 50)], [(-110, -170), (-50, -90), (10, y - 44)], [(-20, -190), (40, -130), (88, y - 66)]): q = lock(A, p, 9, 0, .3) & k; step(A, q, -1); step(A, sh(q, 2, -1) & k & ~q, 1)
     q = part(A, shape(A, [(x - 62, y - 86), (x - 8, y - 92), (x + 34, y - 72), (x + 26, y - 40), (x - 50, y - 44)]), 'white', 5); tone(A, q & ~sh(q, 0, 2), 6); tone(A, q & (A.yy > y - 56), 4)
-    B.put(B.ell(x - 7, y - 4, r * 1.30, r * 1.28) | B.poly([(x - 7 - r * 1.30, y), (x - 7 + r * 1.22, y), (x + r * .86, y + 230), (x - r * 1.35, y + 230)]), 'void', S(2))
+    B.put(B.ell(x - 7, y - 4, r * 1.30, r * 1.28) | B.poly([(x - 7 - r * 1.30, y), (x - 7 + r * 1.22, y), (x + r * .8, y + 118), (x + r * .3, y + 140), (x - r * .4, y + 128), (x - r * 1.2, y + 112)]), 'void', S(2))
+    for i in range(15): u = i / 14 * 2 - 1; cable(B, [(x + u * r * .8, y + r * .5), (x + u * r * .86, y + 90), (x - 4 + u * r * .84 + 5 * np.sin(i * 2.3), y + 146 + 30 * np.sin(i * 1.9))], 4 + i % 3, 2 + (i % 3 == 0))   # the longest hair hangs under her
     for i in range(17):
-        for sd in (-1, 1): u = i / 16; o = r * (1.0 + (.62 if sd < 0 else .30) * u); cable(B, [(x - 8 + sd * 3, y - r * (1.15 + .14 * u)), (x - 4 + sd * o * .62, y - r * (1.0 + .08 * u)), (x - 3 + sd * o, y - r * .35), (x - 3 + sd * o * (1.02 + .02 * np.sin(i * 2)), y + r * .5), (x - 3 + sd * o * (.96 + .05 * np.sin(i * 1.3)), y + r * (2.6 + .3 * np.sin(i)))], 3 + i % 3, 2 + i % 2)
+        for sd in (-1, 1): u = i / 16; o = r * (1.0 + (.62 if sd < 0 else .30) * u); cable(B, [(x - 8 + sd * 3, y - r * (1.15 + .14 * u)), (x - 4 + sd * o * .62, y - r * (1.0 + .08 * u)), (x - 3 + sd * o, y - r * .35), (x - 3 + sd * o * (1.02 + .02 * np.sin(i * 2)), y + r * .5), (x - 3 + sd * o * (.96 + .05 * np.sin(i * 1.3)), y + r * (2.5 + .45 * np.sin(i * 1.7)))], 3 + i % 3, 2 + i % 2)
     for i in range(4):
         for sd in (-1, 1): o = r * (.95 + .06 * i); cable(F, [(x - 5 + sd * 2, y - r * (1.05 + .03 * i)), (x - 2 + sd * o * .55, y - r * (.95 + .03 * i)), (x - 1 + sd * o * .95, y - r * .30), (x - 1 + sd * o * .99, y + r * .4), (x - 2 + sd * o * (.93 + .06 * np.sin(i * 2)), y + r * (2.3 + .2 * i))], 4 + i % 2, 2 + i % 2)
     return A, B, F
@@ -632,41 +637,42 @@ def c9_lean(t, T, c):   # she bends down to him, very slowly, until both have an
     seen = t > .30 * b0 + .2; look = seen and t < b0 - .15 or b1 + .5 < t < b1 + 1.4
     dx = round(ab.track(t, (0, 2), (.30 * b0, 2), (.30 * b0 + .25, -7), (b0 - .5, -8), (b0 - .3, 0), (b1 + .4, 0), (b1 + .6, -8), (b1 + 1.4, -8), (b1 + 1.6, 0))); dy = round(ab.track(t, (0, 0), (.30 * b0, 0), (.30 * b0 + .25, -5), (a1 + 1.2, -2), (b0 - .5, 0), (b0 - .3, 1)))
     lid = ab.lids(t, ab.close(t, (0, 'calm'), (.30 * b0 + .1, 'wide'), (b0 - .4, 'low'), (b0 + .5, 'half'), (b1 + .4, 'wide'), (b1 + 1.6, 'low')), .30 * b0 - .3, b1 + 1.45)
-    P = ab.face(lid, dx, dy, .82 if seen and t < b0 - .3 else .94, 'uneasy', -round(ab.track(t, (.3 * b0, 0), (.3 * b0 + .3, 3), (b0, 3), (b0 + .5, 1))), 'press' if seen else 'calm', round(ab.track(t, (0, 0), (b0 - .8, 0), (b0 + .2, 2))), 0, ab.breath(t * .7), ab.flame(t) * .96, lean=round(2 * u), px=62)
+    P = ab.face(lid, dx, dy, .82 if seen and t < b0 - .3 else .94, 'uneasy', -round(ab.track(t, (.3 * b0, 0), (.3 * b0 + .3, 3), (b0, 3), (b0 + .5, 1))), 'press' if seen else 'calm', round(ab.track(t, (0, 0), (b0 - .8, 0), (b0 + .2, 2))), 0, ab.breath(t * .7), 1., lean=round(2 * u), px=62)
     A, B, F = _lean_body(); bg = compose(ab.A.EXCH(t, ab.slide(t, T, -4, 4), .55)); sh_ = 1 - .30 * u * np.clip(1 - np.hypot((XX - 170) / 260, (YY - 90) / 200), 0, 1)
-    img = front((bg * sh_[..., None]).astype(np.uint8), [(place(q, x, y), 0, 0, l_) for q, l_ in ((A, .78), (B, .85), (_lean_dial(ang), 1.), (F, .95))], .30); img = xn.warm(img, .10 + .06 * np.sin(t * .8)); return dust(over(img, [(L, a, b, l_ * (1 - .10 * u)) for L, a, b, l_ in P]), t, FALL * .5, 18)
+    img = front((bg * sh_[..., None]).astype(np.uint8), [(place(q, x, y), 0, 0, l_) for q, l_ in ((A, .78), (B, .85), (_lean_dial(ang), 1.), (F, .95))], .30); img = xn.warm(img, .10 + .06 * np.sin(t * .8)); return dust(over(img, [(L, a, b, l_) for L, a, b, l_ in P]), t, FALL * .5, 18)
 
 # ---- c10_door: the cord pulls him out; the door is made for people of his size
 @lru_cache(None)
 def _outside():
     q = xn.lay; pr = [(q(f), 0, 0, l_) for f, l_ in ((xn._side_trees, .9), (xn._brick, .86), (xn._ivy, .98), (xn._open, .9))]; leak = Layer(); k = np.zeros(leak.m.shape, bool); w = q(xn._brick)   # the lamps inside shine through the boarded windows
     for x0, x1 in ((140, 174), (184, 218), (294, 328), (342, 376)): k |= leak.rect(x0, 133, x1 - x0, 56)
-    k &= (w.m == MATS['void']) & (w.s < .2); leak.put(k, 'eye', S(3)); return merge(*[p[0] for p in pr[:3]]), pr[3][0], leak
+    k &= (w.m == MATS['void']) & (w.s < .2); leak.put(k, 'eye', np.clip(S(2) - .09 + .07 * blobs(leak.m.shape, 4, 26, 2) - .0016 * np.abs(leak.yy - 158), .05, .4)); return merge(*[p[0] for p in pr[:3]]), pr[3][0], leak
 def jamb_hand(L, x, y, u, d=-1):   # four long fingers fold round a door frame at x, one after the other: u 0..4
     for i in range(4):
         k = min(1, max(0, u - i * .8)); yy = y + i * 5.5 - (i == 0)
-        if k > 0: ln = (17, 20, 19, 15)[i] * k; q = tube(L, [(x + 5, yy + 1, 2.8), (x - ln * .5, yy - 1.5 * k, 2.6), (x - ln, yy + 3 * k, 1.9)], SK, 4, .8, (-.3, -.9)); tone(L, L.rect(round(x - ln) - 1, round(yy + 3 * k) - 1, 3, 2) & (L.m == MATS[SK]), 6)
+        if k > 0: ln = (17, 20, 19, 15)[i] * k; q = tube(L, [(x + 5, yy + 1, 2.4), (x - ln * .5, yy - 1.5 * k, 2.2), (x - ln, yy + 3 * k, 1.5)], SK, 4, .8, (-.3, -.9)); tone(L, L.rect(round(x - ln) - 1, round(yy + 3 * k) - 1, 3, 2) & (L.m == MATS[SK]), 6)
+@lru_cache(None)
+def _jamb(u): L = Layer(); jamb_hand(L, C, 186, u / 4); return L   # u in quarter steps
 def c10_door(t, T, c):
     import pwoods; f = t / T; cam = round(-10 + 34 * float(ease(f))); F, op_, leak = _outside(); X0, X1, Y0 = xn.DOOR; X0, X1, Y0 = X0 + cam, X1 - 11 + cam, Y0; img = pwoods.woods_bg(t, 300 - cam // 2, .9)
     fl = 1 + .05 * np.sin(t * 6) * np.sin(t * 1.7); img = over(img, [(F, cam, 0, .92), (leak, cam, 0, 1.1 * fl), (op_, cam, 0, .9), (xn.lay(xn._yard), cam, 0, .95)]); img = bloom(img, 256 + cam, 160, 150, (190, 112, 40), .13 * fl, 5)
-    h = 204; u = max(0, f - .20) / .80; k = 1 + 6.2 * u; hx = 352 + cam - k * h / 16; out = float(ease((f - .62) / .38)); bend = round((86 - 34 * out) / 3) * 3; low = round(17 - 11 * out)   # she can only get through folded over; outside she begins to unfold
+    h = 204; u = max(0, f - .20) / .80; k = 1 + 9.4 * u; hx = 352 + cam - k * h / 16; out = float(ease((f - .66) / .34)); bend = round((86 - 34 * out) / 3) * 3; low = round(17 - 11 * out)   # she can only get through folded over; outside she begins to unfold
     if f > .20:
         her = at_(_walk(round(k * 8) % 64, h, -1, 1, 0, bend, low, 10), hx, 1); fig = over(img, [(her, 0, 0, .74 + .10 * out)]); fig = xn.night(fig, .5); inside = (XX >= X0) & (XX < X1) & (YY >= Y0) & (YY < 236); dark_ = np.clip((XX - X0) / 40, 0, 1)
-        m = her.m[PAD:PAD + H, PAD:PAD + W] > 0; am = (her.m[PAD:PAD + H, PAD:PAD + W] == MATS['eye']) | (her.e[PAD:PAD + H, PAD:PAD + W] > 0); shown = m & ((XX < X0) | inside); q = np.where((inside & ~am)[..., None], (fig * (1 - .72 * dark_ * (1 - .5 * out))[..., None]).astype(np.uint8), fig); img = np.where(shown[..., None], q, img)
+        m = her.m[PAD:PAD + H, PAD:PAD + W] > 0; am = (her.m[PAD:PAD + H, PAD:PAD + W] == MATS['eye']) | (her.e[PAD:PAD + H, PAD:PAD + W] > 0); shown = m & ((XX < X0 + 3 * max(0, X0 + 26 - hx)) | inside); q = np.where((inside & ~am)[..., None], (fig * (1 - .72 * dark_ * (1 - .5 * out))[..., None]).astype(np.uint8), fig); img = np.where(shown[..., None], q, img)
         hyx = _door_head(bend, low, h); dx_, dy_ = hx - hyx[0], hyx[1] + 1
         if dx_ < X1: img = bloom(img, dx_, dy_, 26 + 16 * out, (255, 172, 66), .42 * fl, 5); img = bloom(img, dx_, dy_, 70, (220, 130, 44), .16 * fl, 5)
-    hand = Layer(); hu = 4.2 * float(ease((f - .27) / .20)) * (1 - float(ease((f - .90) / .10)))
+    hand = Layer(); hu = 4.2 * float(ease((f - .27) / .20))
     if f > .45:   # the arm that goes with it
-        sx, sy = hx - hyx[2], hyx[3] + 8; w = (X0 + 7, 172); 
+        sx, sy = hx - hyx[2], hyx[3] + 8; w = (X0 + 6, 193); 
         if sx < X0 + 40: k_ = part(hand, L_line(hand, [(sx, sy), ((sx + w[0]) / 2 - 10, (sy + w[1]) / 2 + 10), w], 8), ed.DRESS[0], 3); tone(hand, k_ & ~sh(k_, 0, 1), 4)
-    if hu > 0: jamb_hand(hand, X0 - 1, 166, hu)
-    img = over(img, [(hand, 0, 0, .9)])
-    px = max(0., (f - .06) / .60) * 330; kx = px / 10; x = 262 + cam - px; img = over(img, [(xn.lay(xn._yard_front), round(cam * 1.6), 0, .8)]) if f > 2 else img; hx_, hy_ = x - 48, 292 - 363 + 241
+    img = over(img, [(hand, 0, 0, .9), (place(_jamb(round(hu * 4)), X0 - 1 - C, 0), 0, 0, .9)])
+    px = max(0., (f - .06) / .60) * 330; kx = px / 10; x = 262 + cam - px; img = over(img, [(place(xn.lay(xn._yard_front), round(cam * 1.6), 0), 0, 0, .8)]) if f > 2 else img; hx_, hy_ = x - 48, 292 - 363 + 241
     if x > -70 and f > .04:
         me = at_(_him_small(int(kx) % 6), x, 5); o = over(img, [(me, 0, 0, .95)]); m = (XX < X0) | ((XX < X1) & (YY > Y0)); img = np.where(m[..., None], o, img)
     cx, cy = (hx_, hy_) if f > .04 else (256 + cam, 206); tr = int(t * 11) % 2
     if cx > -30: img = xn.line_(img, [(cx, cy), (cx * .5 - 30, cy + 13 + tr), (-40, cy + 26)], (8, 10, 16), (96, 136, 160))
-    return over(fog(img, t * 2, .55, 150), [(xn.lay(xn._yard_front), round(cam * 1.6), 0, .8)])
+    return over(fog(img, t * 2, .55, 150), [(place(xn.lay(xn._yard_front), round(cam * 1.6), 0), 0, 0, .8)])
 def L_line(L, pts, w): return L.line(crv(pts, False), w)
 @lru_cache(None)
 def _him_small(k): return lift(ed._w.phone_stumble(k), 122, 236 - 363)
@@ -675,9 +681,9 @@ def _door_head(bend, low, h):   # where dial and shoulder of the folded figure a
 
 # ---- c10_run: he stumbles towards us, she fills the sky behind him
 def c10_run(t, T, c):
-    import hunt, pwoods; f = t / T; near = float(ease(f / .80)); h = int(300 + 150 * near) // 5 * 5; k = t * 1.15; w = np.sin(2 * np.pi * (k / 8 - .05))
+    import hunt, pwoods; f = t / T; near = float(.45 * ease(f / .5) + .55 * f ** 1.6); h = int(300 + 330 * near) // 6 * 6; k = t * 1.15; w = np.sin(2 * np.pi * (k / 8 - .05))
     img = compose([(pwoods.once(pwoods.P.sky, 'cloud'), 0, -pwoods.CAM, 1), (pwoods.strip_view(pwoods.once(pwoods.P.strip_, 0), 300, 600, pwoods.CAM), 0, -30, .9), (hunt.ahead(t, 1.25), 0, 0, .9)]); img = fog(img, t, 1., 50, (74, 104, 126))
-    top = round(30 - 24 * near) + round(1.5 * np.cos(4 * np.pi * (k / 8 - .02))); her = place(_front(round(k * 8) % 64, h, 1, 0, 10), round(14 - 2 * near), top - (236 - h)); a = .34 + .66 * float(ease((f - .04) / .34)); o = xn.night(over(img, [(her, 0, 0, .62 + .22 * near)]), .5)
+    top = round(30 - 34 * near) + round(1.5 * np.cos(4 * np.pi * (k / 8 - .02))); her = place(_front(round(k * 8) % 64, h, 1, 0, 10, h + 10), round(14 - 2 * near), top - 10); a = .34 + .66 * float(ease((f - .04) / .34)); o = xn.night(over(img, [(her, 0, 0, .62 + .22 * near)]), .5)
     img = (img + (o.astype(np.float32) - img) * np.where(YY > 150, a * (1 - .45 * np.clip((YY - 150) / 70, 0, 1) * (1 - .6 * near)), a)[..., None]).astype(np.uint8)
     R = 14.5 * h / 214; dx, dy = 254 - 2 * near - round(.012 * h * w), top + 1.3 * R; fl = 1 + .05 * np.sin(t * 5.3)   # ten small lamps, seen before anything else of her
     img = dialled(img, 0, 10, dx, dy, R, .9 * fl); img = bloom(img, dx, dy, 3.1 * R, (255, 168, 66), .30 * fl, 6); img = bloom(img, dx, dy + 40, 150, (210, 124, 48), .14 * near * fl, 6); img = fog(img, t * 1.4 + 9, .75 - .35 * near, 150)
@@ -690,17 +696,17 @@ def _run_front(k): return lift(ed._w.phone_run_front(k), 122, 236 - 363)
 # ---- c11_shoe: she looks down at herself
 @lru_cache(None)
 def _wetroad():   # the ground at her feet, near: wet tar with the red box in it
-    L = Layer(); g = streaks(L.m.shape, 6, 5, 26); n = blobs(L.m.shape, 8, 40, 3); L.put(L.m == 0, 'fog3', np.clip(.24 + .10 * n - .0006 * np.abs(L.yy - 60), .05, 1)); k = L.yy > 148 + 2 * np.sin(L.xx / 30); L.put(k, 'road', np.clip(.40 + .0016 * (L.yy - 148) + .07 * g + .09 * n, 0, 1)); tufts(L, -30, 510, 149, 'grass', 5, 3, 9, .24); q = k & (n > .18); L.put(q, 'fog2', np.clip(.34 + .10 * g + .0010 * (L.yy - 150), 0, 1)); L.rim(q, 0, -1, .14, -.05); return L
+    L = Layer(); g = streaks(L.m.shape, 6, 5, 26); n = blobs(L.m.shape, 8, 40, 3); L.put(L.m == 0, 'fog3', np.clip(.24 + .10 * n - .0006 * np.abs(L.yy - 60), .05, 1)); k = L.yy > 148 + 2 * np.sin(L.xx / 30); L.put(k, 'road', np.clip(.40 + .0016 * (L.yy - 148) + .07 * g + .09 * n, 0, 1)); tufts(L, -30, 510, 149, 'grass', 5, 3, 9, .24); q = k & (.55 * n + .7 * streaks(L.m.shape, 9, 3, 60) > .22); L.put(q, 'fog3', np.clip(.40 + .07 * g + .0010 * (L.yy - 150), 0, 1)); return L
 def c11_shoe(t, T, c):   # she does not move; then the dial goes down; one shoe, one bare foot; and the hands come apart
     a, b = .40 * T, .70 * T
     if a <= t < b:
-        u = (t - a) / (b - a); fl = 1 + .02 * np.sin(t * 9); red = lamp(20, 190, 330, fl, 1.2, .5); L = hem_shoes(); y = -round(3 + 5 * u); img = compose([(_wetroad(), 0, y, .66 + .5 * red)]); m = np.clip(1 - np.abs(XX - 34 - 3 * np.sin(YY / 5 + t * .9)) / 40, 0, 1) * (YY > 150); img = (img + (np.array((206, 70, 48)) - img) * (np.floor(m * 4 + BAYER * .9) / 4 * .34)[..., None]).astype(np.uint8)
+        u = (t - a) / (b - a); fl = 1 + .02 * np.sin(t * 9); red = lamp(20, 190, 330, fl, 1.2, .5); L = _hem_front(0, 1.75); y = -round(3 + 5 * u); img = compose([(_wetroad(), 0, y, .66 + .5 * red)]); img = bloom(img, 6, 90, 150, (190, 74, 44), .22 * fl, 6); m = np.clip(1 - np.abs(XX - 34 - 3 * np.sin(YY / 5 + t * .9)) / 40, 0, 1) * (YY > 150); img = (img + (np.array((206, 70, 48)) - img) * (np.floor(m * 4 + BAYER * .9) / 4 * .34)[..., None]).astype(np.uint8)
         r_ = L.copy(); r_.m[:] = 0; yy = np.arange(L.m.shape[0]); src = 2 * (FLOOR + 6 + PAD) - yy; ok = (src >= 0) & (src < L.m.shape[0]) & (yy > FLOOR + 6 + PAD); r_.m[ok], r_.s[ok] = L.m[src[ok]], L.s[src[ok]]; r_.m[(np.sin(L.yy * 1.7 + L.xx / 11 + round(t * 3)) > .45)] = 0; o = over(img, [(r_, 0, y, .5)]); img = (img + (o.astype(np.float32) - img) * .5).astype(np.uint8)   # their wet mirror
-        s_ = np.clip(1 - np.hypot((XX - 240) / 64, (YY - 205 - y) / 9), 0, 1); img = (img * (1 - .5 * np.floor(s_ * 3 + BAYER) / 3)[..., None]).astype(np.uint8); img = over(img, [(L, 0, y, .74 + .30 * lamp(60, 190, 300, fl))]); g = max(0, 1 - abs(u - .52) / .13); bx, by = 240 + 19 + 7, FLOOR + 6 - 17 + y
-        if g > 0: img = bloom(img, bx, by, 9, (255, 214, 130), .55 * g, 4); [img.__setitem__((by + j, bx + i), (255, 236, 176)) for i, j in ((0, 0),) + ((1, 0), (-1, 0), (0, 1), (0, -1)) * (g > .6)]   # the buckle, once
+        s_ = np.clip(1 - np.hypot((XX - 240) / 104, (YY - 205 - y) / 12), 0, 1); img = (img * (1 - .5 * np.floor(s_ * 3 + BAYER) / 3)[..., None]).astype(np.uint8); img = over(img, [(L, 0, y, .98 + .34 * lamp(60, 190, 300, fl))]); g = max(0, 1 - abs(u - .52) / .13); bx, by = 240 + round(1.75 * (19 + .62 * 11.1)), FLOOR + 6 - round(.23 * 74 * 1.75) + y
+        if g > 0: img = bloom(img, bx, by, 15, (255, 214, 130), .55 * g, 4); [img.__setitem__((by + j, bx + i), (255, 236, 176)) for i, j in ((0, 0),) + ((1, 0), (-1, 0), (0, 1), (0, -1)) * (g > .6)]   # the buckle, once
         return fog(img, t, .5, 150)
     tip = round(3 * float(ease((t - .10 * T) / (.27 * T)))) / 3 if t < a else 1.; tip = min(1., round(6 * float(ease((t - .10 * T) / (.27 * T)))) / 6) if t < a else 1.; ap = 0. if t < b else round(8 * float(ease((t - b - .05 * T) / (.17 * T)))) / 8; D_ = pbox.drift(t, T, 3, -3); fl = 1 - .16 * (np.sin(t * 1.7) > .97)
-    return pbox.roadside(t + 90, figs=[pbox.me('look')], before=[(_turn(0, 196, 1, 0, 1, tip, ap), 116, 0, .90)], x=150, vx=390, drift=D_, on=fl, strip=0)
+    return pbox.roadside(t + 90, figs=[pbox.me('look')], before=[(_turn(0, 196, 1, 0, 1, tip, ap), 116, 0, 1.22 + .55 * lamp(190, 150, 120, fl))], x=150, vx=390, drift=D_, on=fl, strip=0)
 
 if __name__ == '__main__':
     import time; O = '/tmp/claude-0/s/391580751063/scratchpad/op/dialop/'; b = Layer(); b.put(b.xx > -99, 'sky', .22)

@@ -32,13 +32,13 @@ def _body():   # she, at the glass: everything below the head. The head is above
 def _hand(sd):   # long grey hand flat on the pane, fingers spread and down. sd -1 = on screen left
     L = Layer(); x = MID + sd * 38; sd = -sd; T = lambda *p, n=5: tube(L, [(x + sd * a, b, r) for a, b, r in p], op.SK, n, .8, (-.3, -.9)); L.put(L.m < 0, 'pale', 0)
     k = part(L, L.poly([(x - 8, 107), (x + 8, 107), (x + 9, 115), (x - 9, 115)]), 'white', 4); tone(L, k & ~sh(k, 0, 2), 5); T((1, 116, 5.5), (0, 124, 6.4), n=3)
-    for p in (((-6, 129, 4), (-14, 138, 3.4), (-19, 149, 2.8), (-20, 154, 2.3)), ((-6, 138, 3.6), (-9, 152, 3), (-11, 166, 2.7), (-11, 171, 2.2)), ((-1, 139, 3.6), (-2, 156, 3), (-2, 173, 2.7), (-2, 178, 2.2)), ((5, 138, 3.6), (7, 153, 3), (8, 168, 2.7), (8, 173, 2.2)), ((10, 134, 3.3), (15, 146, 2.7), (18, 158, 2.4), (18, 162, 2))): T(*p)
+    for p in (((-6, 128, 4), (-17, 136, 3.4), (-24, 147, 2.8), (-26, 152, 2.3)), ((-7, 137, 3.5), (-11, 151, 2.9), (-14, 165, 2.6), (-14, 170, 2.2)), ((-1, 139, 3.6), (-2, 156, 3), (-2, 173, 2.7), (-2, 178, 2.2)), ((5, 138, 3.5), (8, 153, 2.9), (10, 168, 2.6), (10, 173, 2.2)), ((9, 134, 3.3), (17, 145, 2.7), (22, 156, 2.4), (23, 160, 2))): T(*p)
     k = part(L, L.ell(x + sd * 1, 131, 11, 11), op.SK, 5); T((1, 119, 6), (1, 126, 8), n=5); tone(L, L.ell(x - sd * 5, 130, 3.4, 5.5) | L.ell(x + sd * 6, 131, 3.4, 6) | L.ell(x + sd, 138, 7, 2.6), 6)
-    for a, b in ((-20, 151), (-11, 167), (-2, 174), (8, 169), (18, 159)): L.put(L.ell(x + sd * a, b, 1.7, 3.2), op.SK, S(7))   # pressed pale against the glass
+    for a, b in ((-26, 149), (-14, 166), (-2, 174), (10, 169), (23, 157)): L.put(L.ell(x + sd * a, b, 1.7, 3.2), op.SK, S(7))   # pressed pale against the glass
     for p in ([(-7, 126), (-2, 131), (-1, 138)], [(-6, 134), (1, 132), (9, 134)]): step(L, op.strand(L, [(x + sd * a, b) for a, b in p]), -2)
     return op.place(op.ink(L), 0, -10)
-def _print(sd):   # what the wet hand leaves on the pane: the same hand -> two masks (H, W): wet, and the hollow of the palm and the joints, where it hardly touched
-    L = lay(_hand, sd); x = MID + sd * 38; k = (L.m == MATS[op.SK]) & ((L.yy > 125) | L.ell(x, 125, 11, 13)) & (L.yy > 114); h = L.ell(x - sd, 121, 3, 5.5) | (np.abs(L.yy - 151) < 1) | (np.abs(L.yy - 137) < 1); c = np.s_[PAD:PAD + H, PAD:PAD + W]; return k[c], (k & h)[c]
+def _print(sd):   # what the wet hand leaves on the pane: the same hand -> two masks (H, W): wet, and the lines of the palm and the joints, where it hardly touched
+    L = lay(_hand, sd); x = MID + sd * 38; palm = shape(L, [(x + a, b) for a, b in ((-6, 111), (6, 111), (10, 117), (12, 125), (11, 131), (0, 133), (-11, 131), (-12, 125), (-10, 117))]); k = (L.m == MATS[op.SK]) & (L.yy > 124) | palm; h = palm & (L.line(crv([(x - 9, 119), (x, 124), (x + 10, 120)], False), 2) | L.line(crv([(x - sd * 8, 126), (x - sd * 2, 121), (x - sd * 3, 113)], False), 1)) | (np.abs(L.yy - 151) < 1) | (np.abs(L.yy - 139) < 1); c = np.s_[PAD:PAD + H, PAD:PAD + W]; return k[c], (k & h)[c]
 def _wall():   # the far wall of the room with the bare window: the frame hides whoever is taller than it
     L = Layer(); x0, y0, x1, y1 = WIN; g = streaks(L.m.shape, 3, 5, 24); n = blobs(L.m.shape, 6, 30, 3); n2 = blobs(L.m.shape, 9, 12, 2); L.put(L.m == 0, 'metal', np.clip(.40 + .06 * n, 0, 1)); j = n2 > .6; L.add(j, .07); L.add(j & ~sh(j, 0, -1), -.13)
     for x in range(-20, 520, 13): L.add(L.rect(x, 0, 1, 300) & (n > -.7), -.05)   # stripes of an old wallpaper
@@ -108,9 +108,9 @@ def c5_one(t, T, c):   # the first row: weak, unsure. Far off between the trees 
 def c5_two(t, T, c):   # three rows. Both hands lie on the glass. Then she begins to bend down, and the light goes
     z = ramp(t, .86 * T, .94 * T); R = [ramp(t, a * T, (a + .07) * T) * (1 - z) for a in (.09, .18, .27)]; dy = round(16 * ramp(t, .48 * T, .97 * T)); s_ = round(4 * ramp(t, .5 * T, .95 * T))
     return plate(t + 7, R + [0] * 5, [(lay(_body), 0, dy, .92)] + [(lay(_hand, sd), 0, s_, .84) for sd in (-1, 1)])
-RUNS = [(20, 145, 28, .10), (11, 162, 18, .25), (2, 168, 14, .0), (6, 131, 40, .40), (-8, 164, 17, .15), (-18, 153, 26, .30), (-3, 134, 42, .12), (-12, 140, 34, .5)]   # a, y, how far, when (part of the shot)
+RUNS = [(26, 143, 30, .10), (14, 161, 19, .25), (2, 168, 14, .0), (-10, 164, 17, .15), (-23, 151, 28, .30)]   # a, y, how far, when (part of the shot): one from every fingertip
 def _runs(img, t, T, a):
-    wet = np.array((176, 206, 186)) * (.10 + .95 * a); lit_ = np.array((255, 248, 214)) * (.06 + .94 * a)
+    wet = np.array((176, 206, 186)) * (.10 + .95 * min(a, .9)); lit_ = np.array((255, 248, 214)) * (.06 + .94 * min(a, .9))
     for sd in (-1, 1):
         k, h = lay(_print, sd); q = k & ~h; img[q] = (img[q] * .35 + wet * .65).clip(0, 255).astype(np.uint8); q = h & (BAYER > .5); img[q] = (img[q] * .6 + wet * .4).clip(0, 255).astype(np.uint8); e = k & ~sh(k, -1, 1); img[e] = lit_.astype(np.uint8)
         for a_, y, n, w in RUNS:
@@ -127,7 +127,7 @@ def c5_dark(t, T, c):
     lk = -8 if X < 120 else -4 if X < 215 else 2 if X < 300 else 6 if X < 400 else 8; hold = .42 < t / T < .50
     P = A.front(t, 'wide', lk, 0 if not hold else -1, 'up', 'press', .9, round(2 * ramp(t, .3 * T, .5 * T)), 0, x=0, li=li, br=0); img = compose([(lay(_dark), 0, 0, .55 + .25 * lit)] + P)
     k = np.zeros((H, W), bool); q = P[-1][0]; s_ = np.s_[PAD - P[-1][2]:PAD - P[-1][2] + H, PAD:PAD + W]; m = (q.m[s_] == MATS['metal']) | (q.m[s_] == MATS['near'])
-    z = 470 - 98 * ramp(t, .48 * T, .72 * T) - 20 * ramp(t, .78 * T, .90 * T); z += 3 * np.sin(t * 6) * (z > 353); d = ramp(t, .87 * T, .93 * T); img = over(img, [(lay(_wire3), -round(3 * d), 0, .40), (op.place(lay(_feel), round(z) - 201, 72), 0, 0, .20)])   # his free hand finds the last wire by itself
+    z = 500 - 128 * ramp(t, .48 * T, .72 * T) - 20 * ramp(t, .78 * T, .90 * T); z += 3 * np.sin(t * 6) * (z > 353); d = ramp(t, .87 * T, .93 * T); img = over(img, [(lay(_wire3), -round(3 * d), 0, .40), (op.place(lay(_feel), round(z) - 201, 82), 0, 0, .20)])   # his free hand finds the last wire by itself
     img = (img * np.array((.72, .98, 1.2))).clip(0, 255).astype(np.uint8); e = m & ~sh(m, 1, 1); img[e] = np.maximum(img[e], (np.array((92, 138, 158)) * (.75 + .25 * lit[e][:, None])).astype(np.uint8))   # the receiver's rim
     return xn.motes(img, t, .06 + .8 * lit, 60, 31)
 def _feel(): return lift(wren.hand_point(), 0, 0)
@@ -151,9 +151,9 @@ def _near():   # before the lens: a low beam he has to pass under, and cables
     for i, x in enumerate(range(-20, 1000, 74)): cable(L, [(x, 140), (x + 16, 156 + 6 * (i % 3)), (x + 44, 160 + 5 * (i % 2)), (x + 70, 142)], 2 + i % 3, 300 + i, 6)
     for i, x in enumerate((130, 420, 700)): cable(L, [(x, -40), (x + 8, 90), (x - 6, 180), (x + 14, 310)], 8, 320 + i, 6)
     k = L.yy > 256 + 3 * np.sin(L.xx / 40.); L.put(k, 'near', S(2)); return L
-def _crawler(k): return lift(wren.phone_crawl(k), 0, 226 - 363) if hasattr(wren, 'phone_crawl') else lift(wren.phone_fallen(), 0, 226 - 363)
+def _crawler(k): return lift(wren.phone_crawl(k), 0, 226 - 363)
 def c5_back(t, T, c):
-    n = int(t * 8); x = 24 + round(4.5 * n); cam = round(8 + 24 * t); L = lay(_crawler, n % 4)   # one drawn step = 4.5 px, so his hands do not slide
+    n = int(t * 5.5); x = 24 + 7 * n; cam = round(8 + 26 * t); L = lay(_crawler, n % 4)   # one drawn step = 7 px, so his hands do not slide
     sun = np.clip(1.15 - np.hypot((XX + cam - 20) / 330, (YY - 190) / 120), 0, 1); slit = sum(np.clip(1 - np.abs(XX + cam - a + (YY - 150) * .7) / 13, 0, 1) for a in (150, 235, 330, 420, 520)) * np.clip((YY - 146) / 12, 0, 1); li = .24 + .40 * sun + .16 * slit
     img = compose([(lay(_tunnel), -cam, 0, li * np.where(YY < 146, .62, 1)), (L, x - cam, 0, .52 + .55 * sun + .40 * slit)]); img = xn.shine(img, slit * (.35 + .4 * sun), .20); img = over(img, [(lay(_near), -round(cam * 1.8), 0, .42 + .3 * sun)])
     return xn.motes(xn.night(img, .8), t, .12 + .8 * np.clip(slit + .5 * sun, 0, 1) * (YY > 146), 130, 5)

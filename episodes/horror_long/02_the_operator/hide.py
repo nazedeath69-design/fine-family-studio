@@ -28,14 +28,13 @@ def _door():   # old green boards from very near, two cross rails
             for d in (-20, 24): q = L.ell(x + d, y + 13, 2.6, 2.6); L.put(sh(q, 1, 1), 'void', S(1)); L.put(q, 'metal', S(4)); L.put(L.rect(x + d - 1, y + 11, 2, 1), 'metal', S(6))
     return L
 RAIL = lambda: ((YY >= 4) & (YY < 30)) | ((YY >= 176) & (YY < 202))
+def _cracks():   # where they are, their soft light on the boards, and a phase for each
+    i = np.abs(XX[..., None] - np.array(GAPS)).argmin(-1); g = np.array(GAPS)[i]; k = (XX >= g) & (XX < g + 1 + (i % 3 == 1)) & ~RAIL(); return k, (np.clip(1 - np.abs(XX - g) / 9, 0, 1) * ~k * ~RAIL()).astype(np.float32), (YY / 37 + i).astype(np.float32)
 def door(t, lean):   # lean 0..1 = an ear is laid against the other side: the light in the cracks goes out from the middle, the boards come one pixel towards us
     b = np.hypot((XX - 362) / 120, (YY - 84) / 104); bow = lean * np.clip(1.25 - b, 0, 1); li = .50 + .34 * np.clip(1 - np.hypot((XX - 250) / 330, (YY - 120) / 190), 0, 1)
     A = compose([(lay(_door), 0, 0, li + .10 * bow * np.where(XX < 366, 1, -1.2))]); img = np.where((bow > .55)[..., None], compose([(lay(_door), -1, 0, li + .10 * bow * np.where(XX < 366, 1, -1.2))]), A)
     dark = np.clip((1.2 - b) * 2.4, 0, 1) * lean
-    for i, x in enumerate(GAPS):   # the cracks
-        k = (XX >= x) & (XX < x + 1 + (i % 3 == 1)) & ~RAIL(); v = (1 - dark) * (.78 + .12 * np.sin(t * .7 + YY / 37 + i)); q = k[..., None]; img = np.where(q, (np.array((4, 8, 16)) + np.array((112, 168, 178)) * v[..., None]).astype(np.uint8), img)
-        h = np.clip(1 - np.abs(XX - x) / 9, 0, 1) * (1 - dark) * ~k * ~RAIL(); img = (img + np.array((26, 52, 60)) * (np.floor(h * 3 + BAYER * .9) / 3)[..., None]).clip(0, 255).astype(np.uint8)
-    return img
+    k, h, ph = lay(_cracks); v = (1 - dark) * (.78 + .12 * np.sin(t * .7 + ph)); q = np.floor(h * (1 - dark) * 3 + BAYER * .9) / 3; img = np.minimum(img + np.array((26, 52, 60), np.float32) * q[..., None], 255); img[k] = np.array((4, 8, 16)) + np.array((112, 168, 178)) * v[k][:, None]; return img.astype(np.uint8)
 def mv(L, dx, dy): return L if not (dx or dy) else merge((L, round(dx), round(dy)))   # any distance (compose() and over_() only slide by PAD)
 def big(lid, dx=0, dy=0, brow='sad', nod=0, arm=None, hug=None, ear=1, fy=-84, x=109, li=.9, br=0):
     """Wren from near, from his locked parts. arm = (dx, dy) of the hand with the receiver, None = not there; hug = how many px both arms are still below their place against his chest, None = not there"""
@@ -56,15 +55,17 @@ def c5_hush(t, T, c):
 
 # ================================================================ his view: exch_now.low(), and she goes through it
 GY = xn.LOW['walk']; STEP = 20.8   # px of floor for 1 of k, see hem_shoes
-def shadow(x, y, w, h=5):
+def shadow(x, y, w, h=5): return _shadow(round(x), round(y), round(w), round(h))
+@lru_cache(64)
+def _shadow(x, y, w, h):
     L = Layer(); q = np.hypot((L.xx - x) / w, (L.yy - y) / h); L.put((q < 1) & ((L.xx + L.yy).astype(int) % 2 == 0) | (q < .62), 'void', S(2)); return L
-def walker(k, x0): x = round(x0 + STEP * k); return x, mv(op.hem_shoes(k % 8), x - 240, GY - 200)   # k in eighths, x goes on only with k: the standing foot stays on its board
+def walker(k, x0): x = round(x0 + STEP * k); return x, mv(lay(op.hem_shoes, k % 8), x - 240, GY - 200)   # k in eighths, x goes on only with k: the standing foot stays on its board
 def trail(k, x0, k0):   # wet prints of every foot that has come down between k0 and k
     m = np.zeros((H, W), bool)
     for j in range(-6, 14):   # her bare foot lands at whole cycles, the shoe half way between
         if k0 <= 4 * j + .5 <= k: m |= xn.foot(round(x0 + 4 * j * STEP + 50 + 17), GY - 2 - 6 * (j % 2), 'shoe' if j % 2 else 'bare', .88)
     return m
-KF, X0, XE = 19.75, -52, 392   # c6_feet: her way in eighths of k, where it starts; c6_bend: where she stops
+KF, X0, XE = 18.6, -44, 372   # c6_feet: her way in eighths of k, where it starts; c6_bend: where she stops
 def c6_feet(t, T, c):   # a hem from the left, one wet shoe, one bare foot. She has all the time in the world
     k = int(8 * KF * t / T) / 8; x, L = walker(k, X0); img = xn.low(t, lamps=1, wet=trail(k, X0, -99), parts=[(shadow(x, GY - 1, 66, 6), 0, 0, 1), (L, 0, 0, .68)])
     for j in (1, 2, 3, 4):   # each time her weight comes down, a little dust falls from the desk
@@ -84,7 +85,7 @@ def passing(x):   # the light that comes in to him over the floor, and her shado
 def c6_voice(t, T, c):
     a, b = c.on(112), c.off(112); f = passing(292 - 128 * float(min(1, t / (a + .3)))); s = a + .14   # her shadow slides over him, and stops when it hears
     lid = 'half' if .30 < t < .36 or .44 < t < .50 else 'shut' if .36 <= t <= .44 else 'calm' if t < s else 'wide'; dx, dy = (round(3 - 8 * min(1, t / a)), 1) if t < s else (-6, 5) if t < a + .60 else (-7, 0)
-    P = smothering(t, a + .40, min(b + .12, T - .35), dict(lid=lid, dx=dx, dy=dy, brow='sad'), ear=2, fy=-78, li=.52 + .50 * f); img = xn.warm(compose([(lay(_hole), 0, 0, .34 + .42 * f)] + P), .55 * f)
+    P = smothering(t, a + .40, min(b + .12, T - .35), dict(lid=lid, dx=dx, dy=dy, brow='sad'), ear=2, fy=-78, li=.50 + .44 * f); img = xn.warm(compose([(lay(_hole), 0, 0, .34 + .42 * f)] + P), .40 * f)
     u = t + .1; return one(img, 336 + 2 * np.sin(2.4 * u), 24 + 66 * u, .9, (250, 214, 160))
 
 # ---- c6_bend
@@ -92,11 +93,9 @@ def c6_voice(t, T, c):
 def gown(sink, turn):   # her hem from the front; sink px lower than when she stands, and the wider the lower: near the floor it lies down in folds. turn 0 / 1: which foot has come round to him already
     L = Layer(); y1 = 156 + sink; s = sink / 48; lies = max(0, sink - 30) / 18
     if turn: op.foot_front(L, 259, 206, 74, True, 0, -1); op.foot_front(L, 221, 206, 74, False, 0, 1)
-    else: op.foot_front(L, 262, 202, 72, True, 0, -1); op.foot_side(L, 230, GY, 62, 0, False)
-    for x, m, n in ((221, op.SK, 3), (259, 'coat', 4)): k = L.rect(x - 7, 120, 14, 66) & (L.m == 0); L.put(k, m, S(n)); tone(L, k & (L.xx > x + 3), n - 1)
+    else: op.foot_front(L, 262, 202, 72, True, 0, -1); op.foot_side(L, 210, GY, 62, 0, False)
+    for x, m, n in ((221 if turn else 205, op.SK, 3), (259, 'coat', 4)): k = L.rect(x - 7, 120, 14, 66) & (L.m == 0); L.put(k, m, S(n)); tone(L, k & (L.xx > x + 3), n - 1)
     ys = np.linspace(-40, y1, 50); u = np.linspace(0, 1, 50); w = 44 + 6 * s + (20 + 30 * s) * u + 40 * lies * np.clip((u - .72) / .28, 0, 1) ** 2; o = Layer(); op._skirt(o, ys, 240 - w, 240 + w, .1, 2.5 + 3 * lies); k = (o.m == MATS[op.ed.DRESS[0]])
-    if s > .3:   # two long knees come down towards him under the cloth
-        for sd in (-1, 1): q = k & L.ell(240 + sd * 27, y1 - 78, 21, 40 * s); r = L.ell(240 + sd * 27, y1 - 72, 21, 40 * s); step(o, q & ~r, 1); step(o, q & r & L.ell(240 + sd * 27 - 5, y1 - 74, 9, 26 * s), 1); step(o, k & ~q & L.ell(240 + sd * 27, y1 - 72, 24, 43 * s), -1)
     if lies: q = k & (o.yy > y1 - 7 * lies) & (np.sin(o.xx * .21) + .5 * np.sin(o.xx * .53) > 0); step(o, q, 1); step(o, sh(q, 0, 1) & ~q & k, -1)
     return merge(L, o)
 @lru_cache(90)
@@ -106,15 +105,15 @@ def tips(d):   # the ends of the black cables that hang from her head, d px belo
     return L
 def c6_bend(t, T, c):   # she stops. She turns, exactly. She bends down, and a hand is laid on the floor
     st, click = .09 * T, .72 * T; bend_ = ramp(t, .30 * T, .62 * T) * (1 - .8 * ramp(t, click + .45, T + .3)); x = XE; sink = round(46 * bend_); hang = round(58 * ramp(t, .40 * T, .68 * T) * (1 - ramp(t, click + .3, T - .1)))
-    k1 = 20.; x0 = XE - STEP * k1; k = k1 - max(0, int(8 * (st - t) * KF / 6.6) / 8)
+    k1 = 20.; x0 = X0; k = k1 - max(0, int(8 * (st - t) * KF / 6.6) / 8)
     if t < .19 * T: x, G = walker(k, x0)
     else: G = mv(gown(sink + round(3 * np.sin(np.pi * np.clip((t / T - .19) / .10, 0, 1))), int(t > .25 * T)), x - 240, 0)   # the hem dips a little while she steps round
     P = [(shadow(x, GY - 1, 66 + 46 * bend_, 6 + 3 * bend_), 0, 0, 1), (G, 0, 0, .68)]
     if hang > 2: P.append((mv(tips(hang), x - 240 + round(2 * np.sin(t * 1.5)), 0), 0, 0, .95))
     d1, d2 = .36 * T, .57 * T; up_ = ramp(t, click + .30, T + .15); y = -118 * (1 - float(ease((t - d1) / (d2 - d1)) if t < d2 else 1)) - 124 * up_; q = 0 if t < d2 - .05 or up_ > .10 else 1 if t < d2 + .16 or up_ > .03 else 2 if t < d2 + .36 or up_ > 0 else 3   # down; tips, fingers, palm. Then the same way back
-    if t > d1 and y > -180: P += [(shadow(250 - 12 * q, GY + 17, 60 + 12 * q + y * .3, 4), 0, 0, 1)] * (y > -60) + [(mv(op.hand_floor(q), HX, GY - 200 + 14 + y), 0, 0, .74)]
+    if t > d1 and y > -180: P += [(shadow(250 - 12 * q, GY + 17, 44 + 14 * q + y * .8, 3), 0, 0, 1)] * (y > -40) + [(mv(op.hand_floor(q), HX, GY - 200 + 14 + y), 0, 0, .74)]
     return xn.low(t, lamps=1 + .35 * np.exp(-max(0, t - click) * .9) * (t > click), wet=trail(k1, x0, -99), parts=P)
-HX = 44
+HX = 26   # the hand comes down beside her, nearer to him
 
 # ================================================================ from the room, at the floor, into the kneehole where he sits
 KX0, KX1, TOP, FB = 146, 292, 92, 188   # the opening, the desk's lower edge, and where the desk stands on the floor
@@ -157,8 +156,8 @@ def c6_dive(t, T, c):   # he sees the fingers on the door and is gone: down on o
     v = t / T; a, b, d = .15 * T, .29 * T, .60 * T; X, Y = 219, FB - 3; light = ramp(t, 0, .8 * T); sh_ = max(0., 1.05 * ramp(t, .42 * T, 1.12 * T))
     if t < a: p = him(122, 204, 'phone_stand', 'look'); cx, cy = 116, 128
     elif t < b: p = him(126, 203, 'phone_crouch', 'left'); cx, cy = 129, 155
-    elif t < d: u = (t - b) / (d - b); x = 138 + (X - 146) * u; y = 202 - (202 - Y) * float(ease(u)); p = him(round(x), round(y), 'phone_crawl', int((t - b) * 14) % 4); cx, cy = round(x) + 19, round(y) - 13
-    else: p = him(X, Y, 'phone_hide', 'left' if t < d + .5 else 'scared', int(t * 2.6) % 2); cx, cy = X - 7, Y - 35
+    elif t < d: u = (t - b) / (d - b); x = 138 + (X - 146) * u; y = 202 - (202 - Y) * float(ease(u)); p = him(round(x), round(y), 'phone_crawl', int((x - 138) / 6) % 4); cx, cy = round(x) + 19, round(y) - 13
+    else: p = him(X, Y, 'phone_hide', 'left' if not d + .55 < t < d + .8 else 'look', int(t * 2.6) % 2); cx, cy = X - 7, Y - 35
     li = .92 if t < d else .80 - .10 * ramp(t, d, d + .6); return cord(inn(t, 1, [(shadow(cx + 4, (204 if t < b else Y + 1), 30, 3), 0, 0, 1), (p, 0, 0, li)], light=light, shade=sh_), cx, cy)
 @lru_cache(None)
 def beside():   # she stands next to him, seen from the room: near, her hem over one bare foot and one shoe
@@ -166,8 +165,8 @@ def beside():   # she stands next to him, seen from the room: near, her hem over
     for x, y, shoe, n in ((262, g - 7, True, 1), (228, g, False, 0)): an = op.foot_side(L, x, y, 72, 0, shoe, n); k = part(L, L.poly([(an[0] - 8, 110), (an[0] + 9, 110), (an[0] + 6, an[1] + 2), (an[0] - 6, an[1] + 2)]), 'coat' if shoe else op.SK, 4 if shoe else 3); tone(L, k & (L.xx > an[0] + 2), 5 if shoe else 4)
     ys = np.linspace(-40, 158, 50); u = np.linspace(0, 1, 50); return op._skirt(L, ys, 240 - 50 - 24 * u, 240 + 48 + 18 * u, .1, 2.5)
 def c6_under(t, T, c):   # nobody moves. The kind voice begins in his ear, and the thing that listens stands next to him
-    a, b = c.on(113), c.off(113); X, Y = 219, FB - 3; face = 'left' if t < b - .2 else 'up' if b + .9 < t < b + 1.9 else 'left' if t < b + 2.9 else 'look'; e = 1 + .22 * ramp(t, b + .4, b + 1.4)
+    a, b = c.on(113), c.off(113); X, Y = 219, FB - 3; face = 'left' if t < b + .7 or t > b + 1.9 else 'look'; e = 1 + .22 * ramp(t, b + .4, b + 1.4)
     img = inn(t, e, [(shadow(X, Y + 1, 26, 3), 0, 0, 1), (him(X, Y, 'phone_hide', face, int(t * 1.6) % 2), 0, 0, .84)]); img = cord(img, X - 7, Y - 35)
-    m = np.hypot((XX - 92) / (30 + 16 * t / T), (YY - 208) / (3 + 2.6 * t / T)) + .12 * np.sin(XX * .3) < 1; img = xn.wet_(img, m, t)   # the water from her hem goes on running, towards him
+    m = np.hypot((XX - 100 - 26 * t / T) / (34 + 40 * t / T), (YY - 206 + 3 * t / T) / (3 + 3 * t / T)) + .12 * np.sin(XX * .3) < 1; img = xn.wet_(img, m, t)   # the water from her hem goes on running, towards him
     u = (t - .5) % 2.6; img = xn.over_(img, [(shadow(84, 207, 82, 6), 0, 0, 1), (mv(beside(), 84 - 240, 0), 0, 0, .74)]); one(img, 30 + 31 * (int((t - .5) // 2.6) % 3), 160 + 190 * u * u, .9 * (t > .5 and 160 + 190 * u * u < 205), (150, 190, 204))
     u = t - (b + .5); return one(img, 236 + 2 * np.sin(u * 2), TOP + 4 + 26 * u, .9 if 0 < u < 3.4 else 0, (250, 214, 160))

@@ -80,7 +80,9 @@ def ripple(rings, t, flat=.30):   # rings: (x, y, seconds when it began, strengt
         for j in range(3):
             a = t - t0 - j * .28; life = 1.1 + 1.1 * st
             if not 0 < a < life: continue
-            r = 4 + (26 + 22 * st) * a ** .8; ins = lambda q: np.hypot(XX - x, (YY - y) / flat) < q; k = ins(r); e = k & ~sh(k, 0, 1); f = k & ~sh(k, 0, -1); keep = BAYER < 1.25 * (1 - a / life); hi |= (e | f) & keep; lo |= (sh(e, 0, 1) | sh(f, 0, 1)) & keep; push[k & ~ins(r - 7)] += (2 if st > .5 else 1) * (-1) ** j
+            r = 4 + (26 + 22 * st) * a ** .8; y0, y1, x0, x1 = max(0, int(y - r * flat) - 2), min(H, int(y + r * flat) + 4), max(0, int(x - r) - 2), min(W, int(x + r) + 4)
+            if y0 >= y1 or x0 >= x1: continue
+            b = np.s_[y0:y1, x0:x1]; d = np.hypot(XX[b] - x, (YY[b] - y) / flat); k = d < r; e = k & ~sh(k, 0, 1); f = k & ~sh(k, 0, -1); keep = BAYER[b] < 1.25 * (1 - a / life); hi[b] |= (e | f) & keep; lo[b] |= (sh(e, 0, 1) | sh(f, 0, 1)) & keep; push[b][k & (d >= r - 7)] += (2 if st > .5 else 1) * (-1) ** j
     return hi, lo, push
 def water(img, mid, mk, t, wet, rings=(), calm=1., under=None, SHORE=SHORE, WL=WL, near=.58):   # img = finished picture, its rows above the water are mirrored. mid, mk = picture and mask of what stands in it; wet = where water is; under = (picture, mask) seen through it
     Y_, X_ = YY[SHORE:], XX[SHORE:]; dep = (Y_ - SHORE) / (H - SHORE); hi, lo, push = (q[SHORE:] for q in ripple(rings, t)); ys = np.arange(SHORE, H)[:, None]
@@ -100,7 +102,7 @@ def hollow(t, dx=0, parts=(), front=(), rings=(), roll=0., dip=0., calm=1., cord
     parts = layers in SCREEN pixels that stand on a bank or on the pole (they are mirrored in the water), front = layers in front of everything but the reeds, rings = [(x, y, start, strength 0..1)] in WORLD pixels, roll / dip = how the fallen pole lies, calm = 0 still water .. 2 restless.
     cam = where in the endless woods it lies (pwoods camera at dx 0)."""
     dx = int(round(dx)); img = fog(compose(PW.woods_parts(cam + dx, light, -46) + [(view(once(_bigtrees), dx), 0, 0, .8 * light), (view(once(_poles), dx), 0, 0, .9 * light)]), t, .7, 100)
-    pole = view(once(fallen, round(roll / 2) * 2, round(dip)), dx); ln = [(view(once(_cord), dx), 0, 0, 1.)] if cord else []; me = [(L, 0, 0, .84 * light) for L in parts]
+    pole = view(once(fallen, round(roll / 3) * 3, round(dip)), dx); ln = [(view(once(_cord), dx), 0, 0, 1.)] if cord else []; me = [(L, 0, 0, .84 * light) for L in parts]
     std = ln + [(pole, 0, 0, .95 * light)]; pic = compose(std); mk = _on(pole); ku = mk | _on(ln[0][0]) if ln else mk; mid = pic
     for L, *_ in me: mk = mk | _on(L)
     if me: mid = np.where(_on(pole)[..., None], pic, 0); mid = over(mid, me)
@@ -159,9 +161,9 @@ def c4_cross(t, T, c):   # out on the trunk; it turns under him; one knee; on
         dip = 3 + 2 * np.sin(5 * q) * np.exp(-q) + 4 * float(ease((q - knee + .08) / .1)) * np.exp(-2.2 * max(0, q - knee)) - 1.5 * float(ease((s - up_) / .4)); y = ptop(x, dip) + 1; rings += [(xs - 24, 214, b - .2, 1.), (xs + 34, 213, b - .05, .8), (xs + 4, 214, b + knee, 1.), (xs + 40, 214, b + knee + .1, .7), (xs - 6, 213, up_ + .1, .4)] + [(xs + 47 * z, 213, go + z, .25) for z in (.4, .8, 1.2)]
         dx = key(s, (b, -6), (8, 34)); sink = 0; deg = 0
         if q < knee:   # back, the arm goes up; forward, the arm goes down; back again, and the knees give
-            deg = key(q, (0, -15), (.10, -18), (.38, 15), (.46, 16), (.70, -9), (knee, -2)); pose = ('phone_balance', 0 if q < .2 else 1 if q < .28 else 2 if q < .54 else 3 if q < .64 else 0); sink = round(key(q, (0, 0), (.5, 0), (.68, 3), (knee, 11)))
+            deg = key(q, (0, -15), (.10, -18), (.38, 15), (.46, 16), (.70, -9), (knee, -2)); pose = ('phone_balance', 0 if q < .2 else 1 if q < .28 else 2 if q < .54 else 3 if q < .64 else 0); sink = round(key(q, (0, 0), (.5, 0), (.68, 4), (knee, 17)))
         elif s < up_: pose = ('phone_crouch', 'alone' if s < up_ - .75 else 'look'); deg = 2.4 * damp(q - knee, 9, 3); x += 4
-        elif s < go: sink = round(key(s, (up_, 11), (up_ + .12, 9), (go, 0))); pose = ('phone_balance', 1); deg = 4 * np.sin((s - up_) * 7) * (1 - (s - up_) / (go - up_))
+        elif s < go: sink = round(key(s, (up_, 18), (up_ + .1, 14), (go, 0))); pose = ('phone_balance', 1); deg = 4 * np.sin((s - up_) * 7) * (1 - (s - up_) / (go - up_))
         elif s < 7.72: pose = ('phone_balance', int((x - xs - 5) / 9 * 2 + 2) / 2 % 4); deg = 3 * np.sin((s - go) * 4 + 2.2)
         else: pose = ('phone_balance', 1); sink = round(2 * float(ease((s - 7.74) / .15)))
         cr = pose[0] == 'phone_crouch'; lean = np.tan(np.radians(deg)); hx, hy = (x + 3, y - 48) if cr else (x - 5 - 77 * lean, y - 78 + sink); sw = 11 * np.cos(5.6 * (q - .28)) * np.exp(-1.2 * q) if q < 3 else 3 * np.sin((s - go) * 4)
@@ -212,4 +214,4 @@ def c4_over(t, T, c):   # two steps, the jump, down on one knee; he looks back; 
     dx = round(key(s, (0, 66), (.3, 70), (1.25, 118), (3.2, 112))); X = x - dx; off = {'phone_run': (3, -77 + (1, 3, 0, -3)[pose[1] % 4] if len(pose) > 1 and pose[0] == 'phone_run' else -77), 'phone_crouch': (3, -48), 'phone_stand': (-11 if s < 2.85 else -7, -79), 'phone_balance': (-6, -78)}[pose[0]]; hx, hy = X + off[0], y + off[1] + sink
     lag = key(s, (0, x0 - 14), (.35, x0 - 10), (1.25, 372), (1.9, 380), (3.2, 380)); L = Layer(); wy = 219; land = x > 404
     line_(L, [(hx, hy), (hx - 5, hy + 30), (X - 16, y - 8 - 6 * fly), (lag - dx, wy)] if not land else [(hx, hy), (hx - 5, hy + (24 if pose[0] == 'phone_crouch' else 46)), (X - 18, SOLE - 1), (405 - dx, SOLE + 1), (398 - dx, SOLE + 10), (lag - dx, wy)])
-    return hollow(s, dx, [man(pose, X, y, 0, sink), L], (), [(x0 + 4, 214, .1, .4), (xj - 2, 215, j0 - .05, .8), (380, 219, 1.2, .4)], roll, dip, .5 + 1.3 * (1 - float(ease((s - 1.) / 1.6))))
+    return hollow(s, dx, [man(pose, X, y, 3 * damp(s - j1 - .07, 10, 4) if pose[0] == 'phone_crouch' else 0, sink), L], (), [(x0 + 4, 214, .1, .4), (xj - 2, 215, j0 - .05, .8), (380, 219, 1.2, .4)], roll, dip, .5 + 1.3 * (1 - float(ease((s - 1.) / 1.6))))
