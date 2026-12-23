@@ -1,595 +1,535 @@
 1
-00:00:01,600 --> 00:00:06,260
-This phone rings every night, at thirteen minutes past three.
-
-2
-00:00:06,279 --> 00:00:07,839
-Tonight I answered it.
-
-3
-00:00:08,859 --> 00:00:09,949
+00:00:00,900 --> 00:00:01,990
 Don't hang up.
 
-4
-00:00:11,369 --> 00:00:14,082
+2
+00:00:03,210 --> 00:00:05,923
 That's me. The caller is me.
 
+3
+00:00:07,543 --> 00:00:12,203
+This phone rings every night, at thirteen minutes past three.
+
+4
+00:00:12,222 --> 00:00:13,782
+Tonight I answered it.
+
 5
-00:00:15,902 --> 00:00:17,962
+00:00:15,602 --> 00:00:17,662
 I've been holding on for an hour.
 
 6
-00:00:17,982 --> 00:00:20,742
+00:00:17,682 --> 00:00:20,442
 It's still thirteen minutes past three.
 
 7
-00:00:22,761 --> 00:00:25,522
+00:00:22,462 --> 00:00:25,222
 There's one rule. I'm not allowed to hang up.
 
 8
-00:00:32,342 --> 00:00:36,501
+00:00:32,042 --> 00:00:36,202
 If you're new here, my name is Wren, and I don't get to go home.
 
 9
-00:00:36,522 --> 00:00:38,602
+00:00:36,222 --> 00:00:38,302
 The road only goes one way.
 
 10
-00:00:38,622 --> 00:00:40,263
+00:00:38,322 --> 00:00:39,963
 Tonight it went here.
 
 11
-00:00:41,882 --> 00:00:44,533
+00:00:41,583 --> 00:00:44,233
 I thought it was a joke. Then it said this.
 
 12
-00:00:45,554 --> 00:00:47,263
+00:00:45,254 --> 00:00:46,964
 Don't hang up. I did.
 
 13
-00:00:49,484 --> 00:00:51,141
+00:00:49,184 --> 00:00:50,842
 And then there was another one.
 
 14
-00:00:52,762 --> 00:00:53,832
+00:00:52,462 --> 00:00:53,532
 Hold on.
 
 15
-00:00:55,252 --> 00:00:56,297
+00:00:54,952 --> 00:00:55,997
 Hang up.
 
 16
-00:00:57,917 --> 00:01:00,099
-Two voices. Both mine.
-
-17
-00:01:01,919 --> 00:01:06,056
+00:00:57,817 --> 00:01:01,954
 And behind them both, very far away, a child was counting.
 
-18
-00:01:07,476 --> 00:01:09,917
+17
+00:01:03,374 --> 00:01:05,815
 One. Two. Three.
 
-19
-00:01:12,336 --> 00:01:17,136
+18
+00:01:08,235 --> 00:01:13,035
 Her name is Elsie. Sixty-eight years ago, a driver left her alone
 
-20
-00:01:17,156 --> 00:01:21,877
+19
+00:01:13,055 --> 00:01:17,775
 at a bus stop, at night. He told her to count to a hundred, and
 
-21
-00:01:21,896 --> 00:01:23,223
+20
+00:01:17,795 --> 00:01:19,122
 somebody would come.
 
-22
-00:01:25,443 --> 00:01:28,624
+21
+00:01:21,342 --> 00:01:24,522
 Nobody came. I've met what's left of her.
 
-23
-00:01:28,643 --> 00:01:29,890
+22
+00:01:24,542 --> 00:01:25,789
 She still counts.
 
-24
-00:01:31,310 --> 00:01:32,990
-So I knew who was counting.
-
-25
-00:01:33,010 --> 00:01:34,657
-I didn't know who was calling.
-
-26
-00:01:38,477 --> 00:01:43,057
+23
+00:01:29,609 --> 00:01:34,189
 I tried to catch it out. I asked it something only I would know.
 
-27
-00:01:43,077 --> 00:01:45,479
+24
+00:01:34,209 --> 00:01:36,611
 What was the name of my first dog?
 
-28
-00:01:48,899 --> 00:01:51,139
+25
+00:01:40,031 --> 00:01:42,271
 What was the name of my first dog?
 
-29
-00:01:52,959 --> 00:01:54,859
+26
+00:01:44,091 --> 00:01:45,991
 It didn't have my memories.
 
-30
-00:01:54,879 --> 00:01:56,889
+27
+00:01:46,011 --> 00:01:48,021
 It was only wearing my voice.
 
-31
-00:01:58,109 --> 00:02:01,389
-So I stopped talking. I gave it nothing at all.
-
-32
-00:02:05,209 --> 00:02:07,589
+28
+00:01:51,841 --> 00:01:54,221
 Hold on. Please. Hold on.
 
-33
-00:02:07,609 --> 00:02:08,419
+29
+00:01:54,241 --> 00:01:55,051
 Hold on.
 
-34
-00:02:10,639 --> 00:02:12,339
+30
+00:01:57,271 --> 00:01:58,971
 That's when I looked at the cord.
 
-35
-00:02:12,359 --> 00:02:14,378
+31
+00:01:58,991 --> 00:02:01,009
 It didn't go into the phone.
 
-36
-00:02:19,197 --> 00:02:21,697
+32
+00:02:06,379 --> 00:02:10,364
+That card was torn. So somewhere, there was another half.
+
+33
+00:02:13,184 --> 00:02:15,684
 The rule says never hang up.
 
-37
-00:02:21,718 --> 00:02:24,018
+34
+00:02:15,704 --> 00:02:18,005
 It doesn't say stay in the box.
 
+35
+00:02:24,375 --> 00:02:26,314
+Somebody walks this line.
+
+36
+00:02:26,334 --> 00:02:28,765
+There and back. One shoe.
+
+37
+00:02:28,785 --> 00:02:30,560
+One bare foot.
+
 38
-00:02:29,338 --> 00:02:31,518
-I followed it for about a mile.
+00:02:34,931 --> 00:02:37,881
+The poles had numbers. Thirty-nine.
 
 39
-00:02:31,538 --> 00:02:34,637
-It went round things. Like it had been looking for a way.
+00:02:37,901 --> 00:02:40,012
+Forty. And then forty-two.
 
 40
-00:02:37,057 --> 00:02:38,337
+00:02:58,833 --> 00:03:00,113
 Who's that behind you?
 
 41
-00:02:42,157 --> 00:02:44,317
-It had asked me that before.
-
-42
-00:02:44,337 --> 00:02:46,017
-I told it the same thing.
-
-43
-00:02:46,037 --> 00:02:48,181
-Nobody. There's nobody behind me.
-
-44
-00:02:52,501 --> 00:02:53,603
+00:03:11,933 --> 00:03:13,035
 Is she with you?
 
-45
-00:02:56,023 --> 00:02:58,118
+42
+00:03:15,454 --> 00:03:17,549
 I hadn't said anything about a girl.
 
-46
-00:03:05,938 --> 00:03:08,498
+43
+00:03:25,369 --> 00:03:27,929
 I think they're the ones who answered before me.
 
-47
-00:03:08,518 --> 00:03:09,681
+44
+00:03:27,950 --> 00:03:29,112
 The ones who hung up.
 
-48
-00:03:11,701 --> 00:03:13,871
-I don't know where they are now.
-
-49
-00:03:13,891 --> 00:03:15,391
-But it kept their voices.
-
-50
-00:03:19,211 --> 00:03:20,988
-One cord was empty.
-
-51
-00:03:25,308 --> 00:03:27,259
+45
+00:03:37,932 --> 00:03:39,883
 It was exactly my height.
 
+46
+00:03:43,753 --> 00:03:45,263
+Then they all went quiet.
+
+47
+00:03:49,683 --> 00:03:50,753
+Hold on.
+
+48
+00:03:52,823 --> 00:03:53,995
+It heard the phone.
+
+49
+00:03:57,045 --> 00:04:00,635
+It didn't run. It took one step for every ten of mine.
+
+50
+00:04:04,655 --> 00:04:05,935
+Who's that behind you?
+
+51
+00:04:13,255 --> 00:04:14,325
+Hold on.
+
 52
-00:03:36,079 --> 00:03:39,219
-A long time ago, you couldn't just call someone.
+00:04:23,185 --> 00:04:24,415
+I thought I'd shut it out.
 
 53
-00:03:39,239 --> 00:03:43,779
-A person sat in a room like this, and joined the two wires by hand.
+00:04:28,835 --> 00:04:31,975
+A long time ago, you couldn't just call someone.
 
 54
-00:03:43,799 --> 00:03:45,374
-They called her the operator.
+00:04:31,995 --> 00:04:36,535
+A person sat in a room like this, and joined the two wires by hand.
 
 55
-00:03:51,694 --> 00:03:54,774
-It was never a warning for the people who pick up.
+00:04:36,555 --> 00:04:38,130
+They called her the operator.
 
 56
-00:03:54,794 --> 00:03:56,430
-It was somebody's job.
+00:04:51,550 --> 00:04:54,630
+It was never a warning for the people who pick up.
 
 57
-00:04:03,750 --> 00:04:06,400
-I wanted to leave. I really did.
+00:04:54,650 --> 00:04:56,286
+It was somebody's job.
 
 58
-00:04:06,490 --> 00:04:08,753
-But one of those lamps was still on.
+00:05:01,186 --> 00:05:03,726
+And after that, a page was gone.
 
 59
-00:04:12,173 --> 00:04:14,453
-And there was a headset on the desk.
+00:05:10,596 --> 00:05:14,077
+The wire was cut. So I joined it by hand.
 
 60
-00:04:14,473 --> 00:04:16,676
-And I still had one ear free.
-
-61
-00:04:20,996 --> 00:04:22,148
+00:05:41,897 --> 00:05:43,049
 Who are you?
 
-62
-00:04:23,628 --> 00:04:26,663
+61
+00:05:44,529 --> 00:05:47,564
 Edith, dear. Night desk. Take your time.
 
-63
-00:04:31,483 --> 00:04:34,083
+62
+00:05:52,384 --> 00:05:54,984
 I had the night desk for nine years.
 
-64
-00:04:34,103 --> 00:04:35,523
+63
+00:05:55,004 --> 00:05:56,424
 People think that's lonely.
 
-65
-00:04:35,543 --> 00:04:38,842
+64
+00:05:56,444 --> 00:05:59,743
 It's the opposite. I could hear everyone in the county.
 
-66
-00:04:40,732 --> 00:04:45,402
-Babies. Fires. Old Mister Hale, at two every morning, asking me
-
-67
-00:04:45,422 --> 00:04:47,342
-for the time. He had a clock.
-
-68
-00:04:47,362 --> 00:04:49,944
-He just wanted somebody to say goodnight to.
-
-69
-00:04:52,564 --> 00:04:54,844
+65
+00:06:02,363 --> 00:06:04,643
 And I never hung up first.
 
-70
-00:04:54,864 --> 00:04:58,624
+66
+00:06:04,663 --> 00:06:08,423
 Not once. You'd be surprised how many people only need you to wait
 
-71
-00:04:58,644 --> 00:05:00,075
+67
+00:06:08,443 --> 00:06:09,874
 until they've finished.
 
-72
-00:05:03,495 --> 00:05:06,766
-I liked her. I wish I'd stopped listening there.
+68
+00:06:26,694 --> 00:06:27,764
+Hold on.
 
-73
-00:05:12,086 --> 00:05:14,706
+69
+00:06:34,134 --> 00:06:36,755
+It doesn't look for you. It listens.
+
+70
+00:06:44,075 --> 00:06:46,695
 Then came the Friday of the flood.
 
-74
-00:05:14,726 --> 00:05:18,366
+71
+00:06:46,715 --> 00:06:50,355
 The river took the poles down, one after the other.
 
-75
-00:05:18,386 --> 00:05:23,819
+72
+00:06:50,375 --> 00:06:55,808
 By midnight I had a single line left into town, and everybody wanted it.
 
-76
-00:05:26,039 --> 00:05:27,779
+73
+00:06:58,028 --> 00:06:59,768
 Emergencies only, Miss Crane.
 
-77
-00:05:27,799 --> 00:05:29,062
+74
+00:06:59,788 --> 00:07:01,051
 Keep that line clear.
 
-78
-00:05:32,282 --> 00:05:36,100
-And at thirteen minutes past three, a light came on.
-
-79
-00:05:42,420 --> 00:05:45,954
+75
+00:07:11,371 --> 00:07:14,905
 Hello. I've only got one coin, so I'll be quick.
 
-80
-00:05:47,574 --> 00:05:51,094
+76
+00:07:16,525 --> 00:07:20,045
 I'm at the bus stop. The driver said count to a hundred, and somebody
 
-81
-00:05:51,114 --> 00:05:53,674
+77
+00:07:20,065 --> 00:07:22,625
 would come. I think I'm doing it wrong.
 
-82
-00:05:55,094 --> 00:05:57,912
+78
+00:07:24,045 --> 00:07:26,863
 I asked how many times she'd counted.
 
-83
-00:05:59,262 --> 00:06:00,747
+79
+00:07:28,213 --> 00:07:29,698
 Forty-one hundreds.
 
-84
-00:06:05,167 --> 00:06:08,230
+80
+00:07:34,118 --> 00:07:37,181
 I said, is it an emergency, dear?
 
-85
-00:06:10,850 --> 00:06:13,383
+81
+00:07:39,801 --> 00:07:42,334
 I don't think so. I'm only waiting.
 
-86
-00:06:15,003 --> 00:06:18,043
+82
+00:07:43,954 --> 00:07:46,994
 If she'd cried, I'd have woken the whole county.
 
-87
-00:06:18,063 --> 00:06:20,877
+83
+00:07:47,014 --> 00:07:49,828
 But she was polite. And I was busy.
 
-88
-00:06:22,497 --> 00:06:23,944
-The line, Miss Crane.
-
-89
-00:06:25,364 --> 00:06:27,869
-So I told her somebody would be along.
-
-90
-00:06:29,088 --> 00:06:30,667
-That's what the driver said.
-
-91
-00:06:33,886 --> 00:06:35,727
+84
+00:07:53,048 --> 00:07:54,888
 I said, hang up now, love.
 
-92
-00:06:35,746 --> 00:06:36,896
+85
+00:07:54,908 --> 00:07:56,058
 There's a good girl.
 
-93
-00:06:41,116 --> 00:06:43,276
+86
+00:08:01,878 --> 00:08:04,038
 Mum says it's rude to hang up first.
 
-94
-00:06:44,896 --> 00:06:46,330
+87
+00:08:05,658 --> 00:08:07,092
 You first.
 
-95
-00:06:51,150 --> 00:06:52,169
+88
+00:08:11,912 --> 00:08:12,930
 So I did.
 
-96
-00:06:56,989 --> 00:06:59,562
+89
+00:08:17,750 --> 00:08:20,323
 The other call was a man with a wet cellar.
 
-97
-00:07:01,181 --> 00:07:03,466
+90
+00:08:21,943 --> 00:08:24,233
 He talked for four minutes.
 
-98
-00:07:03,561 --> 00:07:05,104
+91
+00:08:24,323 --> 00:08:25,865
 Then I rang the box.
 
-99
-00:07:09,924 --> 00:07:12,940
-It rang until morning. Nobody picked up.
-
-100
-00:07:16,530 --> 00:07:20,400
-Forty-one hundreds. I sat beside her for forty-one nights before
-
-101
-00:07:20,420 --> 00:07:21,493
-I said her name.
-
-102
-00:07:24,313 --> 00:07:27,113
-I wrote it in the log. Three thirteen.
-
-103
-00:07:27,133 --> 00:07:29,603
-River Road box. Caller waiting.
-
-104
-00:07:33,923 --> 00:07:35,883
+92
+00:08:40,685 --> 00:08:42,645
 They brought in new machines.
 
-105
-00:07:35,903 --> 00:07:38,366
+93
+00:08:42,665 --> 00:08:45,133
 They sent us all home, and they cut the wires.
 
-106
-00:07:38,463 --> 00:07:41,212
+94
+00:08:45,225 --> 00:08:47,974
 And I could still hear it ringing.
 
-107
-00:07:46,532 --> 00:07:49,192
+95
+00:08:53,295 --> 00:08:55,954
 Then one night, somebody answered.
 
-108
-00:07:49,212 --> 00:07:52,512
+96
+00:08:55,974 --> 00:08:59,275
 It wasn't her. He was lost, he wanted a garage.
 
-109
-00:07:52,532 --> 00:07:54,884
+97
+00:08:59,295 --> 00:09:01,646
 I said, is there a little girl with you?
 
-110
-00:08:00,704 --> 00:08:04,944
-They all hung up. A strange woman, asking for a child, at three
-
-111
-00:08:04,964 --> 00:08:07,255
-in the morning. You would, too.
-
-112
-00:08:10,015 --> 00:08:12,608
+98
+00:09:08,107 --> 00:09:10,700
 So I used a voice they wouldn't hang up on.
 
-113
-00:08:15,228 --> 00:08:16,938
+99
+00:09:13,319 --> 00:09:15,030
 Don't hang up. I did.
 
-114
-00:08:32,758 --> 00:08:34,704
+100
+00:09:30,889 --> 00:09:32,530
+I'd been running from Edith.
+
+101
+00:09:34,349 --> 00:09:36,295
 She was waiting until I'd finished.
 
-115
-00:08:37,524 --> 00:08:40,954
+102
+00:09:39,115 --> 00:09:42,545
 I said, I've met her. I know where she sits.
 
-116
-00:08:45,774 --> 00:08:47,954
+103
+00:09:47,365 --> 00:09:49,545
 Is she there? I listen and I listen.
 
-117
-00:08:47,974 --> 00:08:48,834
+104
+00:09:49,565 --> 00:09:50,425
 Is she there?
 
-118
-00:08:50,854 --> 00:08:53,574
+105
+00:09:52,445 --> 00:09:55,165
 She couldn't hear her. But I could.
 
-119
-00:08:53,594 --> 00:08:55,806
+106
+00:09:55,185 --> 00:09:57,397
 I'd been hearing her since I picked up.
 
-120
-00:08:57,286 --> 00:08:59,406
+107
+00:09:58,877 --> 00:10:00,998
 Ninety-eight. Ninety-nine.
 
-121
-00:08:59,426 --> 00:09:00,283
+108
+00:10:01,018 --> 00:10:01,875
 A hundred.
 
-122
-00:09:02,903 --> 00:09:05,020
+109
+00:10:04,494 --> 00:10:06,611
 Hello? Are you still there?
 
-123
-00:09:07,840 --> 00:09:11,258
+110
+00:10:09,431 --> 00:10:12,849
 Edith hung up. But there are two ends to a phone call.
 
-124
-00:09:14,078 --> 00:09:17,267
+111
+00:10:15,670 --> 00:10:18,858
 Elsie never did. Her mum told her it was rude.
 
-125
-00:09:20,687 --> 00:09:23,197
-Something of her went back to the bench.
-
-126
-00:09:23,217 --> 00:09:24,867
-But she never left that box.
-
-127
-00:09:24,887 --> 00:09:27,187
-She's still holding on. She's being polite.
-
-128
-00:09:38,007 --> 00:09:41,687
+112
+00:10:36,679 --> 00:10:40,359
 She'd heard her. And now she was going to her.
 
-129
-00:09:41,707 --> 00:09:43,753
+113
+00:10:40,379 --> 00:10:42,425
 And I was tied to the same line.
 
-130
-00:09:47,573 --> 00:09:49,383
+114
+00:10:46,245 --> 00:10:48,055
 If I drop it, that's hanging up.
 
-131
-00:10:02,203 --> 00:10:05,162
+115
+00:10:59,405 --> 00:11:02,335
+She wasn't chasing me. We were only going the same way.
+
+116
+00:11:10,655 --> 00:11:13,614
 She waited for me. That was the worst part.
 
-132
-00:10:16,982 --> 00:10:19,225
+117
+00:11:25,434 --> 00:11:27,677
 I'd thought that handprint was old.
 
-133
-00:10:23,545 --> 00:10:27,785
+118
+00:11:31,546 --> 00:11:34,257
+Edith told me she never left that desk.
+
+119
+00:11:34,276 --> 00:11:37,423
+But her coat was gone. And her feet were wet.
+
+120
+00:11:40,892 --> 00:11:43,274
+Edith. Where's your other shoe?
+
+121
+00:11:54,143 --> 00:11:56,024
+She did go out that night.
+
+122
+00:11:56,044 --> 00:11:57,743
+So where is she now?
+
+123
+00:11:59,363 --> 00:12:03,533
 So here's what I know. The others only ever hung up on Edith.
 
-134
-00:10:27,805 --> 00:10:30,681
+124
+00:12:03,623 --> 00:12:06,499
 If I hang up now, I hang up on Elsie, too.
 
-135
-00:10:32,901 --> 00:10:35,301
-The ringing stops, for good.
-
-136
-00:10:35,321 --> 00:10:38,761
-I get to walk away. But she hears that click again.
-
-137
-00:10:38,781 --> 00:10:42,159
-And there's one empty cord out there, and it's my height.
-
-138
-00:10:45,579 --> 00:10:48,239
+125
+00:12:09,920 --> 00:12:12,579
 If I hold on, I can put them through.
 
-139
-00:10:48,259 --> 00:10:50,769
+126
+00:12:12,599 --> 00:12:15,110
 After sixty-eight years, they can talk.
 
-140
-00:10:50,789 --> 00:10:52,533
+127
+00:12:15,130 --> 00:12:16,939
 But only while I'm holding the phone.
 
-141
-00:10:52,619 --> 00:10:54,343
+128
+00:12:16,959 --> 00:12:18,684
 So I can never put it down.
 
-142
-00:10:57,563 --> 00:11:00,173
+129
+00:12:21,503 --> 00:12:24,113
 Hold on. Please. Hold on.
 
-143
-00:11:01,993 --> 00:11:04,674
+130
+00:12:25,933 --> 00:12:28,614
 Hang up now, love. It's all right.
 
-144
-00:11:07,494 --> 00:11:11,297
-That one was Edith, too. That's the one who wanted me to go home.
-
-145
-00:11:13,517 --> 00:11:15,634
-Hello? Are you still there?
-
-146
-00:11:19,454 --> 00:11:21,594
+131
+00:12:31,834 --> 00:12:33,974
 Elsie won't hang up first.
 
-147
-00:11:21,614 --> 00:11:24,724
+132
+00:12:33,994 --> 00:12:37,104
 Edith never will again. That leaves me.
 
-148
-00:11:27,144 --> 00:11:30,228
+133
+00:12:39,524 --> 00:12:42,608
 Do I hang up? Or do I hold on?
 
-149
-00:11:33,648 --> 00:11:34,741
+134
+00:12:46,028 --> 00:12:47,122
 You first.
