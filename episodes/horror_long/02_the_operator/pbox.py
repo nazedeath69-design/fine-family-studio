@@ -320,7 +320,8 @@ def _lg_out():   # fog outside, the wet road seen low, grass at the foot of the 
     g = streaks(L.m.shape, 26, 6, 26); L.put(L.yy > 158 + 2 * np.sin(L.xx / 21), 'road', np.clip(.56 + .06 * g - .0006 * L.yy, 0, 1)); tufts(L, -PAD, W + PAD, 162, 'grass', 27, 3, 12, .34, 3); return L
 def lowglass_back(t, on=1.):
     """Finished picture: what one sees through the low pane (fog, wet road). Lay figures outside the box on it with over(), then call lowglass_front."""
-    img = compose([(once(_lg_out), R(3 * np.sin(t * .13)), 0, 1 + .22 * lamp(240, 220, 260, on))]); return fog(fog(img, t, 1., 10, (84, 116, 136)), t * 1.7 + 30, .7, 110, (96, 124, 138))
+    img = compose([(once(_lg_out), R(3 * np.sin(t * .13)), 0, 1 + .22 * lamp(240, 220, 260, on))]); img = fog(fog(img, t, 1., 10, (84, 116, 136)), t * 1.7 + 30, .7, 110, (96, 124, 138))
+    f = fog(img, t, 1., 60, (84, 116, 136)); q = cordline(img, OUT, 1, (58, 84, 100)); a = np.clip((352 - XX) / 170, .12, 1)[..., None]; return (f * (1 - a) + q * a).astype(np.uint8)   # the cord outside, seen through the glass
 def _lg_frame():
     L = Layer(); k = L.m == 0; g = L.rect(74, 12, 332, 180) | L.rect(-PAD, 12, 82, 180) | L.rect(422, 12, 90, 180) | L.rect(74, -PAD, 332, 26) | L.rect(-PAD, -PAD, 82, 26) | L.rect(422, -PAD, 90, 26)
     L.put(k, 'red', S(4)); _wear(L, k, 'now', 51, 22); u = np.clip(1 - np.abs(L.xx - 240) / 420, 0, 1); L.s = np.clip(L.s * (.72 + .4 * u), .05, .9); L.m[g] = 0; b = L.m > 0
@@ -333,14 +334,14 @@ def _lg_frame():
     r = np.random.default_rng(54)
     for _ in range(60): x, y = r.integers(76, 404), 190 - int(28 * r.random() ** 2.5); L.put(L.rect(x, y, int(r.integers(1, 4)), 1) & g, 'fog2', S(2))   # dirt in the corners
     x, y = LH; h = L.poly([(x - 9, y - 2), (x - 4, y - 8), (x + 5, y - 7), (x + 9, y - 1), (x + 5, y + 7), (x - 5, y + 6)]); L.put(grow(h) & ~h, 'white', S(6)); L.put(h, 'void', S(1))
-    for a in ((22, -26), (-24, -20), (34, 3), (-22, 12), (8, -34)): L.put(L.line(crv([(x + a[0] * .35, y + a[1] * .35), (x + a[0] * .7 + 2, y + a[1] * .6), (x + a[0], y + a[1]), (x + a[0] * 1.5 - 3, y + a[1] * 1.3)], False), 1) & g & ~h, 'white', S(5))
+    for p in ([(-8, -4), (-17, -13), (-24, -12), (-38, -25)], [(-17, -13), (-20, -30), (-15, -45), (-19, -58)], [(-5, 6), (-12, 13), (-9, 21)]): L.put(L.line([(x + a, y + b) for a, b in p], 1) & g & ~h, 'white', S(4))   # straight, forked cracks on one side only: curved ones all round looked like a spider
     return L
 def _lgm(): q = once(_lg_frame).m[PAD:PAD + H, PAD:PAD + W]; return (q == 0) | (q == MATS['fog1'])
-def lowglass_front(img, t, mist=0., on=1.):
-    """Adds the pane, its red frame (glass x 74..406, y 12..192), the hole for the cord at pbox.LH (112, 172), the child's print, 34 px high, middle (240, 88), and mist 0..1 round it."""
+def lowglass_front(img, t, mist=0., on=1., loose=True):
+    """Adds the pane, its red frame (glass x 74..406, y 12..192), the hole for the cord at pbox.LH (112, 172), the child's print, 34 px high, middle (240, 88), and mist 0..1 round it. loose: inside, the cord just drops from the hole to the floor; False = the shot draws it itself."""
     fl = on * (1 + .015 * np.sin(t * 9)); pm = once(_pm, *LP, 34); q = pm & (once(_mb) > -.62); img = img.copy(); l_ = img[q].mean(1, keepdims=True) > 88; img[q] = (img[q] + (np.where(l_, (30, 50, 64), (150, 178, 184)) - img[q]) * np.where(l_, .62, .40 * (1 - min(1, mist * 1.6)))).astype(np.uint8)   # pale on the night, dark on something pale (her palm)
     if mist > 0: img = _mistpatch(img, *LP, 58, mist, once(_lgm), pm)
-    return over(img, [(once(_lg_frame), 0, 0, .40 + .62 * fl)])
+    img = over(img, [(once(_lg_frame), 0, 0, .40 + .62 * fl)]); return cordline(img, [LH, (120, 181), (128, 194), (126, 214), (119, 240), (121, 290)], 2) if loose else img
 def lowglass(t, mist=0., on=1.): return lowglass_front(lowglass_back(t, on), t, mist, on)
 
 # ================================================================ the shots
@@ -426,16 +427,14 @@ def c3_coin(t, T, c):
 def _loop(t, tight=0.):   # the cord inside the low pane: down from above, one lazy loop, to the hole
     s_ = 2 * np.sin(t * 1.1); u = 1.6 * np.sin(t * .8 + 1); return [(318 + s_ * .5, -14), (320 + s_, 40), (306 + s_, 96 + u), (262 + s_, 150 + u), (206 + s_ * .5, 176 + u), (176, 158 + u), (190, 128 + u), (222 + s_ * .5, 134 + u), (222, 168 + u), (178, 190), (136, 184), LH]
 OUT = [LH, (92, 178), (128, 166), (196, 172), (250, 162), (300, 163), (338, 155), (352, 146)]   # the same cord outside: over the wet road and away into the fog
-def _cordbg(t, k=1.):   # the cord outside, seen through the glass
-    img = lowglass_back(t); f = fog(img, t, 1., 60, (84, 116, 136)); q = cordline(img, OUT, 1, (58, 84, 100)); a = np.clip((352 - XX) / 170, .12, 1)[..., None]; return (f * (1 - a) + q * a).astype(np.uint8) if k else img
 def c3_cord(t, T, c):   # it does not go into the phone. It goes out
-    return dust(cordline(lowglass_front(_cordbg(t), t), _loop(t), 2), t, 10, 9)
+    return dust(cordline(lowglass_front(lowglass_back(t), t, loose=False), _loop(t), 2), t, 10, 9)
 def _pullhand(): a, b = wren.phone_hold(1), wren.phone_hold(0); return lift(a, 40, -190, (a.m != b.m) | (np.abs(a.s - b.s) > 1e-6))
 def marks(img, pts, off, gap=26):   # drops of fog on the cord: they travel with it, so one sees it slide. off = pixels it has come in
     p = np.array(crv(pts, False, 9), float); d = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))]); u = np.arange(off % gap, d[-1], gap); x, y = np.interp(u, d, p[:, 0]), np.interp(u, d, p[:, 1]); img = img.copy(); _px(img, x, y - 1, (190, 214, 216)); _px(img, x + 1, y - 1, (120, 150, 160)); return img
 def c3_pull(t, T, c):   # he pulls, and more comes; he stops, and more still comes, all by itself
     u = t / T; pull = lambda a, b: float(ease((u - a) / (b - a))); a, b, r = pull(.06, .32), pull(.44, .72), pull(.33, .43); go = a - r + b; own = max(0, u - .80) * T; n = 118 * (a + b) + 60 * own; ox, oy = R(188 + 104 * go), R(160 - 84 * go + 1.5 * np.sin(t * 2.1))
-    img = lowglass_front(_cordbg(t), t); sw = 2 * np.sin(t * 1.4)
+    img = lowglass_front(lowglass_back(t), t, loose=False); sw = 2 * np.sin(t * 1.4)
     k = n / 62   # what has come in lies in loops on the ledge
     for i in range(int(k) + 1):
         f = min(1, k - i); w_ = (30 + 5 * (i % 3)) * (.3 + .7 * f); x, y = 352 + (i * 37) % 23 - 11, 206 - i * 3.4; img = cordline(img, [(x - w_, y), (x - w_ * .4, y - 5 * f), (x + w_ * .5, y - 5 * f), (x + w_, y), (x + w_ * .4, y + 4 * f), (x - w_ * .5, y + 4 * f), (x - w_, y)], 1, (104, 132, 140))
@@ -462,15 +461,16 @@ def c8_rings(t, T, c):   # it rings with its receiver off the hook, all night, f
 def c9_ends(t, T, c):   # the same box: the night of the flood, winters, autumns, now. The receiver was never put back
     a = c.off(76) + .5; e = c.on(77) + .55 * (c.off(77) - c.on(77)); st = (e - a) / 3; i = int(np.clip(np.floor((t - a) / st) + 1, 0, 3)); D_ = drift(t, T, -5, 5); sw = .9 + .7 * np.sin(t * .45) * (1 - .6 * t / T)
     def year(i):
-        img = roadside(t, 'then' if i < 3 else 'now', open=1, weather=('rain', 'snow', '', '')[i], z=1.5, x=292, drift=D_, swing=sw, fogk=(1, .8, .7, 1.25)[i])
+        img = roadside(t, 'then' if i < 3 else 'now', open=1, weather=('rain', 'snow', '', '')[i], z=1.5, x=292, drift=D_, swing=sw if i < 3 else None, fogk=(1, .8, .7, 1.25)[i])
         if i == 1: img = np.clip(img * np.array((.96, 1.02, 1.08)) + np.array((8, 12, 18)) * np.clip((YY - 120) / 60, 0, 1)[..., None], 0, 255).astype(np.uint8)
         if i == 2: img = P.leaffall(np.clip(img * np.array((1.26, 1.04, .80)) + (16, 9, 0), 0, 255).astype(np.uint8), t, 70, 5)
+        if i == 3: q = lambda x, y: (292 + R(D_) + x, y); img = cordline(cordline(img, [q(46, 201), q(58, 213), q(88, 222), q(140, 220), q(200, 224)], 1), [q(-16, 218), q(-14, 226), q(20, 233), q(90, 230), q(200, 233)], 1)   # now Wren has the receiver: only the cord goes away along the road
         return img
     img = year(i); q = (t - a) % st if i else 9.
     return dissolve(year(i - 1), img, q / .9) if i and q < .9 and t < a + i * st else img
 def breath(t, per=3.4): q = (t % per) / per; return float(ease(q / .36) if q < .36 else 1 - ease((q - .42) / .52))   # comes fast, goes slowly
 def c9_mist(t, T, c):   # somebody small is breathing on the glass
-    a = c.on(78) + .4; k = breath(t - a) * float(ease((t - a) / 2.)) if t > a else 0; img = lowglass_front(_cordbg(t), t, .85 * k); return dust(img, t, 10, 9)
+    a = c.on(78) + .4; k = breath(t - a) * float(ease((t - a) / 2.)) if t > a else 0; img = lowglass_front(lowglass_back(t), t, .85 * k); return dust(img, t, 10, 9)
 def c10_print(t, T, c):   # her hand outside, over the small one; and on the inside the mist comes and goes
     import dialop; q = float(ease(t / 1.2)); k = breath(t + .6) * q + .42 * (1 - q); img = over(lowglass_back(t + 7), [(dialop.hand_glass(), 0, 0, 1)]); return dust(lowglass_front(fog(img, t + 7, .5, 60), t, .8 * k), t, 10, 9)
 
@@ -482,4 +482,5 @@ def c10_in(t, T, c):   # pulled in; the door falls shut; the cord goes slack
     if not in_: k = place(L, dx + X0 - MID + D_, 5 - 30).m[PAD:-PAD, PAD:-PAD] > 0; out[k] = img[k]   # it runs behind him
     return out
 def c11_out(t, T, c):   # him inside, her outside, bent so low that she can look in
-    import dialop; D_ = drift(t, T, -4, 5); fl = 1 - .16 * (np.sin(t * 1.7) > .97); X0 = 196; img = roadside(t + 80, figs=[me('ear')], before=[(dialop.bent(), 0, 0, 1.25)], x=X0, vx=390, drift=D_, on=fl); return img
+    import dialop; D_ = drift(t, T, -4, 5); fl = 1 - .16 * (np.sin(t * 1.7) > .97); X0 = 196; img = roadside(t + 80, figs=[me('ear')], before=[(dialop.bent(), 0, 0, 1.5)], x=X0, vx=390, drift=D_, on=fl); q = lambda x, y: (x + X0 - MID + R(D_), y - 30)
+    out = cordline(img, [q(271, 219), q(300, 233), q(345, 243), q(400, 242), q(470, 246), q(560, 244)], 1); k = place(dialop.bent(), X0 - MID + R(D_), -30).m[PAD:-PAD, PAD:-PAD] > 0; out[k] = img[k]; return out   # the slack cord of c10_in, behind her
