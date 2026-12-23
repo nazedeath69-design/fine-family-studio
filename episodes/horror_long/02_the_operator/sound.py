@@ -48,16 +48,16 @@ def cues(film, bed, fx, mu):
     S, LEN, s, e = film.S, film.LEN, film.s, film.e; E = lambda n: S[n] + LEN[n]; w = lambda i, n: film.w(i, n, 0); lp = lambda f: f'lowpass=f={f}'; at = lambda n, k: S[n] + k * LEN[n]
     B = lambda *a, **k: loop(bed, *a, **k); F = lambda *a, **k: put(fx, *a, **k); slow = lambda k, f: f'aresample=48000,asetrate=48000*{k},aresample=48000,{lp(f)}'
     # ---- the line: a real mains hum without its lowest octave, a breath of crackle, never quite the same level twice
-    h = X('pw_hum', af='highpass=f=150,highpass=f=150'); h = np.concatenate([h] * 8)[:47 * SR]; t = np.arange(len(h)) / SR
+    q = X('pw_hum', af='highpass=f=150,highpass=f=150,lowpass=f=700,lowpass=f=700'); h = np.zeros((47 * SR, 2), np.float32); loop(h, q, 0, 47, -45, .01, .01, 1); t = np.arange(len(h)) / SR
     h = h * (1 + .3 * np.sin(t * 2 * np.pi * 3 / 47) + .22 * np.sin(t * 2 * np.pi * 5 / 47 + 1))[:, None].astype(np.float32); c = X('crackle', .5, 9.5, 'highpass=f=400,lowpass=f=2200'); lane = np.zeros_like(h); loop(lane, c, 0, 47, -57, .1, .1, 1.5); lane += rms(h, -45)
     def line(a, b, db=-44, fi=1.5, fo=1.5): B(lane, a, b, db, fi, fo)
-    lamp = X('pw_hum', af='aresample=48000,asetrate=48000*1.52,aresample=48000,highpass=f=250,highpass=f=250')[:4 * SR]; dead = X('wind_trees', 0, 48, 'highpass=f=60,' + lp(420))
+    lamp = X('pw_hum', af='aresample=48000,asetrate=48000*1.52,aresample=48000,highpass=f=250,highpass=f=250,lowpass=f=1100,lowpass=f=1100')[:4 * SR]; dead = X('wind_trees', 0, 48, 'highpass=f=60,' + lp(420))
     snow = X('wind', 0, 46, lp(1500)); trees = X('wind_trees', 0, 48, 'highpass=f=60,' + lp(1400)); rain = X('rain_out', 0, 100, lp(4000)); hut = X('rain_shelter', 0, 78, lp(4500)); pane = X('rain_bus', 0, 100, lp(2200)); river = X('river', 0, 24, lp(700)); tick = X('clock_tick', 1., .3, lp(3000))
     fog = lambda a, b, db=-42, fi=1.5, fo=1.5: (B(snow, a, b, db, fi, fo), B(trees, a, b, db - 2, fi, fo))                                    # outside
     box = lambda a, b, fi=.4, fo=.4: (B(dead, a, b, -45, fi, fo), B(lamp, a, b, -55, fi, fo))                                                 # inside the box: the wind behind glass, the lamp
     dust = lambda a, b, fi=.6, fo=.6: B(dead, a, b, -46, fi, fo)                                                                              # the exchange now
     desk = lambda a, b, wet=1, fi=.25, fo=.25: (B(lamp, a, b, -54, fi, fo), wet and (B(pane, a, b, -41, fi, fo), B(river, a, b, -45, fi, fo)))   # the exchange then
-    booth = lambda a, b, fi=.25, fo=.25: (B(hut, a, b, -37, fi, fo), B(pane, a, b, -41, fi, fo))                                              # the new box in the rain
+    booth = lambda a, b, fi=.25, fo=.25: (B(hut, a, b, -39, fi, fo), B(pane, a, b, -43, fi, fo))                                              # the new box in the rain
     def ring(a, b, db, f=700, k=.86, fo=.5):   # the bell, low and muffled, as if it rang under water; every 3 s, like the bell in the picture
         x = X('bell', .04, 3., f'highpass=f=150,aresample=48000,asetrate=48000*{k},aresample=48000,{lp(f)},{lp(f)}'); y = np.zeros((round((b - a) * SR), 2), np.float32); q = 0
         while q < len(y): m = min(len(x), len(y) - q); y[q:q + m] += x[:m]; q += 3 * SR
@@ -79,7 +79,7 @@ def cues(film, bed, fx, mu):
     [F(tick, S['c1_clock'] + 1.55 * k + .5 + q, -34 - g - 3 * k, .002, .1) for k in range(int((LEN['c1_clock'] - 1) / 1.55) + 1) for q, g in ((0, 0), (.3, 7))]   # the second hand tries, and stays where it is
     # ---- 2 two of me
     fog(S['c2_road'] - .5, S['c2_joke'] + .2, -40, 2, .5); box(S['c2_joke'] - .2, S['c2_rain'] + .3); line(S['c2_road'], S['c2_joke'], -50, 1, 1); line(S['c2_joke'] - .6, S['c2_rain'] + .5, -43, .8, 1.5)
-    B(rain, S['c2_rain'] - .4, S['c2_who'] + .6, -38, .8, 1.2); put(mu, X('sad_piano', 11., 9.7), S['c2_rain'] + .4, -34, .02, 3.5); box(S['c2_who'] - .3, S['c3_door'] + .6); line(S['c2_who'] - .5, S['c3_door'] + .5, -43, 1.5, 1.)
+    B(rain, S['c2_rain'] - .4, S['c2_who'] + .6, -41, .8, 1.2); put(mu, X('sad_piano', 11., 9.7), S['c2_rain'] + .4, -34, .02, 3.5); box(S['c2_who'] - .3, S['c3_door'] + .6); line(S['c2_who'] - .5, S['c3_door'] + .5, -43, 1.5, 1.)
     # ---- 3 something only I would know
     B(lane, e(17), s(18), -45, .6, .6)   # the long pause: the line leans in
     F(X('cloth', 1.6, .9, lp(3000)), S['c3_refl'] + .35, -37, .15, .4); F(X('rubber', .8, .8, slow(.7, 1300)), at('c3_cord', .35), -41, .2, .3)
@@ -117,7 +117,7 @@ def cues(film, bed, fx, mu):
     F(X('coin', .15, .8, lp(4000)), at('c7_coin', .325) - .7, -32, .01, .06); [F(X('wood1', 0, .3, lp(900)), at('c7_coin', q), g, .002, .15) for q, g in ((.33, -33), (.385, -37), (.645, -37))]   # it sticks; she pushes; once more, politely
     [relay(t, -40, .35) for t in (S['c7_dear'] + .5, S['c7_busy'] + .5, e(52, .4), S['c7_girl'] + .5, S['c7_girl'] + 1.4)]   # somebody else wants the line
     line(e(58, .3), gone, -47, 1, .012)
-    click(gone, -25)   # So I did. One small click, and then nothing at all: no rain, no hum, no room, until she speaks again
+    click(gone, -27)   # So I did. One small click, and then nothing at all: no rain, no hum, no room, until she speaks again
     # ---- 8 four minutes
     desk(s(60, .3), S['c8_rings'] + .3, 1, 3, .4); relay(e(61, -1.2), -36); r = S['c8_rings']; booth(r - .2, S['c8_count'] + .4, .5, .8); ring(r, S['c8_count'] + .6, -31, 1100, .95, 1.5); F(X('creak', 1., .4, slow(.7, 1000)), at('c8_rings', .4), -42, .1, .2)
     dust(S['c8_count'] - .3, S['c8_log'] + .5); B(X('blackbirds', 5.5, 40, 'highpass=f=300,' + lp(2500)), S['c8_log'], S['c8_years'] + .6, -49, 1.5, 1.5); B(dead, S['c8_log'] - .3, S['c8_lost'] + .4, -47, 1, .6)
@@ -130,12 +130,12 @@ def cues(film, bed, fx, mu):
     a = S['c9_cord']; dust(a - .3, S['c9_ends'] + .2, .6, .6); line(a, S['c9_face'], -47, 1, 3); [F(X('rubber', .8, .8, slow(.5, 700)), at('c9_cord', q), -43, .4, .5, r) for q, r in ((.25, -.4), (.65, .2))]
     F(X('drag', 3.4, 1.1, slow(.35, 420)), at('c9_turn', .12), -40, .8, 1.); F(X('bench', 0, 1.8, slow(.5, 500)), at('c9_turn', .45), -43, .5, .8); F(X('boom', .5, 6, lp(180)), S['c9_face'] - .2, -36, 1.8, 3.5)
     line(S['c9_say'] - .5, S['c9_ends'] + .4, -45, 1.5, 1); d = S['c9_dial']; tiny(71, 5, 9, d + .05, -29)
-    r = s(72) - d; F(X('dial', .1, .9, slow(.9 / max(.5, .22 * r), 3000)), d + .19 * r, -32, .03, .1); [F(X('dial', 1.24 + .1 * (n % 5), .1, slow(.62, 2600)), d + (.46 + .054 * n) * r, -35, .003, .06) for n in range(10)]   # wound right round, then back, one hole at a time
+    r = s(72) - d; F(X('dial', .1, .9, slow(.9 / max(.5, .22 * r), 3000)), d + .19 * r, -35, .03, .1); [F(X('dial', 1.24 + .1 * (n % 5), .1, slow(.62, 2600)), d + (.46 + .054 * n) * r, -35, .003, .06) for n in range(10)]   # wound right round, then back, one hole at a time
     B(lane, e(74, .2), s(75, -.1), -46, .4, .4); relay(S['c9_lamp'] + .15, -38); B(lamp, S['c9_lamp'], S['c9_ends'] + .3, -48, .3, .4)
     a, b = S['c9_ends'], S['c9_mist']; q = e(76, .5); booth(a - .2, q + 1.2, .5, 1.8); fog(q - .3, b + .4, -42, 2, 1); F(X('creak', 1., .4, slow(.7, 1000)), a + 1.2, -42, .1, .2); box(b - .3, S['c10_amber'] + .4); line(a, S['c10_amber'] + .4, -48, 1, 1); put(mu, X('sad_piano', 20.9, min(24, S['c10_amber'] - s(77))), s(77, -.4), -34, .02, 5)
     # ---- 10 the cord goes tight
     a, b = S['c10_amber'], S['c10_rise']; dust(a - .2, S['c10_woods'] + .3); line(a, S['c10_woods'] + .3, -45, .5, .5); tiny(75, 0, 0, a + .35, -28); [relay(at('c10_amber', .16 + .066 * i), -38 - .2 * i, -.4 + .08 * i, .9) for i in range(10)]
-    [drop(at('c10_rise', q), -33, i, p) for i, (q, p) in enumerate(((.10, -.6), (.20, .5), (.285, -.4), (.37, .4), (.45, -.7), (.52, .65), (.59, -.25), (.655, .25), (.72, -.5), (.785, .45), (.845, -.3), (.90, .6)))]; F(X('boom', .5, 6, lp(150)), b + .5, -39, 2, 3); snap = e(79, .5); F(X('rubber', 1.2, .42, slow(.8, 2500)), snap - .3, -30, .1, .03); F(X('wood2', 0, .4, slow(.7, 1200)), snap, -27, .002, .25); F(X('cloth', 1.6, .8, lp(3500)), snap + .5, -34, .05, .3)
+    [drop(at('c10_rise', q), -33, i, p) for i, (q, p) in enumerate(((.10, -.6), (.20, .5), (.285, -.4), (.37, .4), (.45, -.7), (.52, .65), (.59, -.25), (.655, .25), (.72, -.5), (.785, .45), (.845, -.3), (.90, .6)))]; F(X('boom', .5, 6, lp(150)), b + .5, -39, 2, 3); snap = e(79, .5); F(X('rubber', 1.2, .42, slow(.8, 2500)), snap - .3, -30, .1, .03); F(X('wood2', 0, .4, slow(.7, 1200)), snap, -34, .002, .25); F(X('cloth', 1.6, .8, lp(3500)), snap + .5, -34, .05, .3)
     a, f, up = S['c10_woods'], S['c10_fall'], s(81) + .55 * (e(81) - s(81)); fell = f + .10 * LEN['c10_fall']; fog(a - .2, S['c10_in'] + .3, -40, .4, .4); F(X('leaves', 8, 12, 'highpass=f=180,' + lp(3200))[:round((fell - a) * SR)], a, -34, .3, .05)
     F(X('rubber2', 1.15, .7, slow(.5, 900)), at('c10_woods', .3), -38, .3, .4); line(a, S['c10_in'], -46, .3, .3); z = (s(81, -.5) - a - .5) / 7
     for i, (n, p) in enumerate((('hold1', -.6), ('hold2', .5), ('hold4', -.25), ('hangup', .7), ('hold3', -.75), ('hold2', .25), ('hold1', .6))): small(n, a + .5 + i * z * (.8 if i < 4 else 1), -31 - (3 if i > 4 else 0), p, (1, 1.03, 1, 1, .96, .98, 1.02)[i])
