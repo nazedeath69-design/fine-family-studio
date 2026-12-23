@@ -4,8 +4,8 @@ import sys, os, json, re, subprocess, importlib; D = os.path.dirname(os.path.abs
 from engine.wpx import *
 TMP = os.environ.get('HL_TMP', '/tmp/claude-0/s/391580751063/scratchpad/op/film'); SUBS = os.environ.get('HL_SUBS', '1') == '1'; OUT = f'{D}/the_operator{"" if SUBS else "_clean"}.mp4'; MARK = 'LifeOfTravelerOG'
 LINES = json.load(open(f'{D}/lines.json')); _w = f'{D}/voice/words.json'
-if os.path.exists(_w): VO = json.load(open(_w))
-else: VO = [dict(file='', dur=len(l['text'].split()) / 2.4 + .3, words=[[w, k / 2.4, (k + 1) / 2.4 - .05] for k, w in enumerate(l['text'].split())]) for l in LINES]   # estimate until the voices are recorded
+VO = json.load(open(_w)) if os.path.exists(_w) else []
+VO += [VO[l['same']] if l.get('same', 999) < len(VO) else dict(file='', dur=len(l['text'].split()) / 2.4 + .3, words=[[w, k / 2.4, (k + 1) / 2.4 - .05] for k, w in enumerate(l['text'].split())]) for l in LINES[len(VO):]]   # estimate until the voices are recorded
 for l, v in zip(LINES, VO):
     v['mute'] = {'tired': 1.38, 'sad': .79, 'determined': .79}.get(l.get('emo'), 0)   # vo.py puts the same sigh or breath before these lines; the mix silences it (no breathing noises), so mouths and subtitles start after it too
     if v['mute'] and v['words']: v['words'][0][1] = max(v['words'][0][1], v['mute'])
@@ -15,25 +15,30 @@ for i, g in {0: 1.6, 1: 1.2, 2: 1.6, 3: 2., 4: 2.2, 5: 7., 6: 1.8, 7: 1.2, 8: 2.
              24: 5.5, 25: 2.6, 26: 4., 27: 4.5, 28: 2.6, 29: 8., 30: 2.2, 31: 4., 32: 4.5, 33: 9., 34: 6.5, 35: 7.5, 36: 3.6, 37: 4.5, 38: 1.6, 39: 5., 40: 2., 41: 2.8, 42: 3.6, 43: 5.5, 44: 2.4, 45: 3.4, 46: 6.5, 47: 1.8, 48: 1.6, 49: 1.4, 50: 4.6, 51: 2.8,
              52: 1.8, 53: 1.8, 54: 1.6, 55: 1.4, 56: 3.4, 57: 4.4, 58: 1.8, 59: 5., 60: 5., 61: 1.8, 62: 5., 63: 3.6, 64: 3., 65: 4.5, 66: 5.5, 67: 6., 68: 2.8, 69: 2.8, 70: 16., 71: 3., 72: 5., 73: 2.2, 74: 1.6, 75: 2.8, 76: 3., 77: 3., 78: 3.6,
              79: 11., 80: 4., 81: 13., 82: 12., 83: 4.5, 84: 2.4, 85: 3.6, 86: 3.4, 87: 2., 88: 3., 89: 2.4, 90: 4., 91: 2.6, 92: 3.6}.items(): GAP[i] = g
-T0 = []; _t = 0
-for g, v in zip(GAP, VO): _t += g; T0.append(_t); _t += v['dur']
-T1 = [a + v['dur'] for a, v in zip(T0, VO)]; END = T1[-1] + 3.5
+# ---- lines keep their number for good; lines 93 and up were added for the hunt (23 Dec), so the order they are heard in is written here
+SEQ = [1, 2, 0, *range(3, 23), 101, 23, 24, 99, 102, *range(25, 33), 93, 94, 96, 97, 33, 103, 34, 104, 35, 36, 100, 37, 38, 39, *range(41, 70), 98, *range(70, 81), 95, 81, 82, 105, 106, 107, 108, *range(83, 93)]; assert sorted(SEQ) == [i for i, l in enumerate(LINES) if not l.get('cut')]   # line 40 is cut: too much talk
+GAP[1], GAP[2], GAP[0] = .9, 1.4, 1.8
+for i, g in {27: 6.5, 93: 2.2, 94: 7.5, 96: 4.2, 97: 9.5, 33: 4.6, 43: 10., 57: 6., 98: 16., 70: 2., 95: 11.5, 81: 8.5, 101: 5.5, 23: 3., 99: 3.8, 25: 3., 100: 5., 37: 5.5, 102: 4., 103: 5., 104: 5., 35: 3.2, 105: 4., 106: 3.6, 107: 6., 108: 2.2}.items(): GAP[i] = g
+T0 = [1e6] * len(LINES); _t = 0
+for i in SEQ: _t += GAP[i]; T0[i] = _t; _t += VO[i]['dur']
+T1 = [a + v['dur'] for a, v in zip(T0, VO)]; END = T1[SEQ[-1]] + 3.5
 s = lambda i, o=0.: T0[i] + o                     # o seconds after line i starts
 e = lambda i, o=0.: T1[i] + o                     # o seconds after line i ends
 w = lambda i, n, o=-.1: T0[i] + VO[i]['words'][n][1] + o   # when word n of line i starts
 # ---- the shots: (name, module that draws it, start)
-CUT = [('c1_box', 'pbox', 0), ('c1_ear', 'acts_a', w(0, 10, -.4)), ('c1_clock', 'pbox', s(3, -.6)), ('c1_card', 'pbox', s(4, -.9)), ('title', 'film', e(4, .9)),
+CUT = [('c1_ear', 'acts_a', 0), ('c1_box', 'pbox', s(0, -.7)), ('c1_clock', 'pbox', s(3, -.6)), ('c1_card', 'pbox', s(4, -.9)), ('title', 'film', e(4, .9)),
  ('c2_road', 'pwoods', s(5, -3.)), ('c2_joke', 'acts_a', s(6, -.6)), ('c2_two', 'acts_a', s(8, -.8)), ('c2_far', 'acts_a', s(12, -.7)), ('c2_rain', 'callers', s(14, -.5)), ('c2_who', 'acts_a', s(15, -.8)),
- ('c3_coin', 'pbox', s(17, -2.6)), ('c3_ask', 'acts_a', w(17, 11)), ('c3_refl', 'acts_a', s(20, -.6)), ('c3_cord', 'pbox', s(22, -.8)), ('c3_pull', 'pbox', e(22, .4)), ('c3_door', 'pbox', s(23, -.4)),
- ('c4_walk', 'pwoods', s(24, -4.2)), ('c4_behind', 'pwoods', s(25, -.8)), ('c4_stop', 'acts_a', s(27, -.9)), ('c4_hang', 'pwoods', s(29, -6.)), ('c4_kept', 'pwoods', s(30, -.8)), ('c4_empty', 'pwoods', s(31, -2.8)),
- ('c5_ivy', 'exch_now', s(33, -8.)), ('c5_room', 'exch_now', s(33, -3.4)), ('c5_tea', 'exch_now', w(33, 21)), ('c5_rule', 'exch_now', s(34, -4.4)), ('c5_log', 'exch_now', e(34, .7)), ('c5_want', 'acts_a', s(35, -.9)), ('c5_lamp', 'exch_now', w(35, 7)), ('c5_set', 'acts_a', s(36, -.8)), ('c5_chair', 'exch_now', s(38, -.5)),
- ('c6_desk', 'edith', s(39, -3.)), ('c6_plugs', 'exch_then', w(39, 16)), ('c6_hale', 'callers', w(40, 2, -.2)), ('c6_smile', 'edith', s(41, -.8)), ('c6_back', 'acts_a', s(42, -1.6)),
- ('c7_rain', 'exch_then', s(43, -3.4)), ('c7_line', 'exch_then', w(43, 16)), ('c7_pell', 'edith', s(44, -1.5)), ('c7_light', 'exch_then', s(45, -2.)), ('c7_coin', 'callers', s(46, -5.2)), ('c7_call', 'callers', s(46, -.6)), ('c7_ask', 'edith', s(48, -.5)), ('c7_forty', 'callers', s(49, -.6)), ('c7_hand', 'acts_b', e(49, .5)), ('c7_dear', 'edith', s(50, -1.6)), ('c7_boots', 'callers', s(51, -2.)),
- ('c7_busy', 'edith', s(52, -.8)), ('c7_driver', 'callers', s(55, -.7)), ('c7_girl', 'edith', s(56, -2.4)), ('c7_dust', 'exch_now', e(56, .4)), ('c7_rude', 'callers', s(57, -1.3)), ('c7_plug', 'exch_then', e(58, .8)),
- ('c8_man', 'edith', s(60, -3.)), ('c8_rings', 'pbox', w(61, 5)), ('c8_count', 'acts_b', s(63, -1.8)), ('c8_log', 'edith', s(64, -2.)), ('c8_years', 'exch_then', s(65, -2.6)), ('c8_hair', 'edith', w(65, 15)), ('c8_lost', 'callers', s(66, -1.8)), ('c8_mute', 'callers', e(66, .3)), ('c8_hung', 'edith', s(67, -.8)), ('c8_us', 'acts_b', s(69, -1.8)),
- ('c9_cord', 'exch_now', s(70, -14.5)), ('c9_turn', 'dialop', s(70, -9.5)), ('c9_face', 'dialop', s(70, -3.6)), ('c9_say', 'acts_b', s(71, -1.2)), ('c9_dial', 'dialop', e(71, .4)), ('c9_hear', 'acts_b', s(73, -.9)), ('c9_lamp', 'exch_now', s(76, -1.4)), ('c9_ends', 'pbox', w(76, 3)), ('c9_mist', 'pbox', s(78, -1.)),
- ('c10_amber', 'dialop', s(79, -10.)), ('c10_rise', 'dialop', s(79, -5.8)), ('c10_tight', 'acts_b', w(79, 9)), ('c10_woods', 'pwoods', e(80, .5)), ('c10_fall', 'pwoods', s(81, -7.)), ('c10_in', 'pbox', e(81, 1.)), ('c10_hand', 'dialop', s(82, -8.)), ('c10_print', 'pbox', s(82, -3.2)),
- ('c11_know', 'acts_b', s(83, -2.4)), ('c11_out', 'pbox', s(84, -.7)), ('c11_empty', 'pwoods', w(84, 17)), ('c11_hold', 'acts_b', s(85, -.9)), ('c11_clock', 'pbox', w(85, 22)), ('c11_bent', 'dialop', s(86, -1.)), ('c11_two', 'acts_b', s(87, -.9)), ('c11_finger', 'dialop', s(88, -1.2)), ('c11_hear', 'acts_b', s(89, -1.2)), ('c11_hook', 'acts_b', s(90, -2.4)), ('c11_end', 'acts_b', s(91, -1.2)), ('black', 'film', e(91, 1.8))]
+ ('c3_coin', 'pbox', s(17, -2.6)), ('c3_ask', 'acts_a', w(17, 11)), ('c3_wait', 'pbox', e(17, .4)), ('c3_said', 'acts_a', s(18, -.5)), ('c3_refl', 'acts_a', s(20, -.6)), ('c3_cord', 'pbox', s(22, -.8)), ('c3_pull', 'pbox', e(22, .4)), ('c3_card', 'pbox', s(101, -1.4)), ('c3_door', 'pbox', s(23, -.4)),
+ ('c4_walk', 'pwoods', s(24, -4.2)), ('c4_tracks', 'pwoods', s(99, -2.4)), ('c4_poles', 'pwoods', s(102, -2.)), ('c4_behind', 'pwoods', s(25, -.8)), ('c4_pole', 'pwoods', e(26, .5)), ('c4_stop', 'acts_a', s(27, -.9)), ('c4_hang', 'pwoods', s(29, -6.)), ('c4_kept', 'pwoods', s(30, -.8)), ('c4_empty', 'pwoods', s(31, -2.8)),
+ ('c4_quiet', 'pwoods', s(93, -1.2)), ('c4_tall', 'pwoods', e(93, .4)), ('c4_look', 'acts_a', s(94, -2.2)), ('c4_run', 'pwoods', s(94, -.5)), ('c4_feet', 'pwoods', e(94, .3)), ('c4_near', 'pwoods', s(96, -.6)),
+ ('c5_ivy', 'exch_now', s(97, -8.2)), ('c5_shut', 'exch_now', s(97, -5.6)), ('c5_room', 'exch_now', s(33, -3.4)), ('c5_tea', 'exch_now', w(33, 21)), ('c5_coat', 'exch_now', s(103, -2.2)), ('c5_rule', 'exch_now', s(34, -4.4)), ('c5_log', 'exch_now', e(34, .7)), ('c5_want', 'acts_a', s(35, -.9)), ('c5_lamp', 'exch_now', w(35, 7)), ('c5_set', 'acts_a', s(36, -.8)), ('c5_wire', 'exch_now', s(100, -3.6)), ('c5_join', 'exch_now', e(100, .1)), ('c5_who', 'acts_a', s(37, -1.5)), ('c5_chair', 'exch_now', s(38, -.5)),
+ ('c6_desk', 'edith', s(39, -3.)), ('c6_plugs', 'exch_then', w(39, 16)), ('c6_smile', 'edith', s(41, -.8)), ('c6_back', 'acts_a', s(42, -1.6)),
+ ('c6_door', 'exch_now', e(42, .7)), ('c7_rain', 'exch_then', s(43, -3.4)), ('c7_line', 'exch_then', w(43, 16)), ('c7_pell', 'edith', s(44, -1.5)), ('c7_light', 'exch_then', s(45, -2.)), ('c7_coin', 'callers', s(46, -5.2)), ('c7_call', 'callers', s(46, -.6)), ('c7_ask', 'edith', s(48, -.5)), ('c7_forty', 'callers', s(49, -.6)), ('c7_hand', 'acts_b', e(49, .5)), ('c7_dear', 'edith', s(50, -1.6)), ('c7_boots', 'callers', s(51, -2.)),
+ ('c7_busy', 'edith', s(52, -.8)), ('c7_press', 'exch_then', s(53, -.6)), ('c7_told', 'edith', s(54, -.6)), ('c7_driver', 'callers', s(55, -.7)), ('c7_girl', 'edith', s(56, -2.4)), ('c7_dust', 'exch_now', e(56, .4)), ('c7_rude', 'callers', s(57, -1.3)), ('c7_plug', 'exch_then', e(58, .8)),
+ ('c8_man', 'edith', s(60, -3.)), ('c8_rings', 'pbox', w(61, 5)), ('c8_count', 'acts_b', s(63, -1.8)), ('c8_log', 'edith', s(64, -2.)), ('c8_years', 'exch_then', s(65, -2.6)), ('c8_hair', 'edith', w(65, 15)), ('c8_lost', 'callers', s(66, -1.8)), ('c8_mute', 'callers', e(66, .3)), ('c8_hung', 'edith', s(67, -.8)), ('c8_sits', 'acts_b', e(67, .5)), ('c8_us', 'acts_b', s(69, -1.8)),
+ ('c9_cord', 'exch_now', s(98, -14.5)), ('c9_turn', 'dialop', s(98, -9.5)), ('c9_face', 'dialop', s(98, -3.6)), ('c9_say', 'acts_b', s(71, -1.2)), ('c9_dial', 'dialop', e(71, .4)), ('c9_hear', 'acts_b', s(73, -.9)), ('c9_lean', 'dialop', e(73, .5)), ('c9_lamp', 'exch_now', s(76, -1.4)), ('c9_ends', 'pbox', w(76, 3)), ('c9_mist', 'pbox', s(78, -1.)),
+ ('c10_amber', 'dialop', s(79, -10.)), ('c10_rise', 'dialop', s(79, -5.8)), ('c10_tight', 'acts_b', w(79, 9)), ('c10_door', 'dialop', e(80, .5)), ('c10_woods', 'pwoods', s(95, -6.4)), ('c10_run', 'dialop', s(95, -1.)), ('c10_fall', 'pwoods', s(81, -7.)), ('c10_in', 'pbox', e(81, 1.)), ('c10_hand', 'dialop', s(82, -8.)), ('c10_print', 'pbox', s(82, -3.2)),
+ ('c11_clues', 'exch_now', s(105, -.8)), ('c11_ask', 'acts_b', s(106, -2.6)), ('c11_shoe', 'dialop', e(106, .5)), ('c11_where', 'acts_b', s(108, -.8)), ('c11_know', 'acts_b', s(83, -.9)), ('c11_out', 'pbox', s(84, -.7)), ('c11_empty', 'pwoods', w(84, 17)), ('c11_hold', 'acts_b', s(85, -.9)), ('c11_clock', 'pbox', w(85, 22)), ('c11_bent', 'dialop', s(86, -1.)), ('c11_two', 'acts_b', s(87, -.9)), ('c11_finger', 'dialop', s(88, -1.2)), ('c11_hear', 'acts_b', s(89, -1.2)), ('c11_hook', 'acts_b', s(90, -2.4)), ('c11_end', 'acts_b', s(91, -1.2)), ('black', 'film', e(91, 1.8))]
 cut = [(n, m, round(a * FPS), round(b * FPS)) for (n, m, a), b in zip(CUT, [x[2] for x in CUT[1:]] + [END])]; NF = cut[-1][3]
 assert all(b - a >= 30 for _, _, a, b in cut), [n for n, _, a, b in cut if b - a < 30]
 S = {n: a / FPS for n, _, a, b in cut}; LEN = {n: (b - a) / FPS for n, _, a, b in cut}
@@ -66,12 +71,13 @@ def frame(i):
 def cues():   # subtitles: (start, end, text, who)
     o = []
     for i, (l, v) in enumerate(zip(LINES, VO)):
+        if l.get('cut'): continue
         ws = l['text'].split(); c = []; k0 = 0
         for k, x in enumerate(ws):
             c.append(x)
             if x[-1] in '.?' and len(' '.join(c)) > 24 or len(' '.join(c)) > 62 and len(ws) - k > 3 or k == len(ws) - 1: o.append((T0[i] + v['words'][k0][1], T0[i] + (v['words'][k + 1][1] if k + 1 < len(ws) else v['dur'] + .2) - .02, ' '.join(c), l['fx'] if l.get('fx', '').startswith('phone') else l['who'])); c = []; k0 = k + 1
     for j, (a, b, *r) in enumerate(o): o[j] = (a, next((x / FPS for _, _, x, _ in cut if b - .3 < x / FPS < b), b), *r)   # a line that ends just after a cut leaves with the picture
-    return o
+    return sorted(o)
 CUES = cues() if SUBS else []; INK = dict(hor=(250, 246, 232), edi=(255, 190, 170), els=(255, 206, 84), pel=(176, 190, 206), phone=(150, 222, 206), phone2=(188, 206, 255))   # one colour per voice
 def subtitle(img, t):   # burned in unless HL_SUBS=0: into the picture, one or two lines, clear of the watermark
     q = next((x for x in CUES if x[0] <= t < x[1]), None)

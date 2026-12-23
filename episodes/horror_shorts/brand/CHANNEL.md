@@ -12,6 +12,10 @@ At least one long film (10 to 15 minutes) for every story, and Shorts that lead 
 - What may stay the same: Wren, the pixel look, the watermark, the connected world.
 - Test before a script goes to the director: say the last five videos in one sentence each. If two sentences sound alike, change the new one.
 
+**Ideas the director wants (23 Dec 2026)**
+- Long films: the monster is there from early on (hints, stalking, a hunt), and Wren does things (follows tracks, looks for clues, repairs), instead of only talking. Every film has a mystery with fair clues; the Shorts may solve it.
+- In a later story, not The Operator: Wren meets something he can't free, and has to kill. It should cost him something. Still no gore.
+
 ## 3. Proof of how it is made
 Keep scripts, shot lists, drafts and the director's decisions in git. Never delete old versions.
 

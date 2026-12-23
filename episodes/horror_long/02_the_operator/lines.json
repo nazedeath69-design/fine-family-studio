@@ -1,484 +1,111 @@
 [
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "This phone rings every night, at thirteen minutes past three. Tonight I answered it."
- },
- {
-  "who": "hor",
-  "emo": "scared",
-  "text": "Don't hang up.",
-  "fx": "phone"
- },
- {
-  "who": "hor",
-  "emo": "cold",
-  "text": "That's me. The caller is me."
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "I've been holding on for an hour. It's still thirteen minutes past three."
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "There's one rule. I'm not allowed to hang up."
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "If you're new here, my name is Wren, and I don't get to go home. The road only goes one way. Tonight it went here."
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "I thought it was a joke. Then it said this."
- },
- {
-  "who": "hor",
-  "emo": "scared",
-  "text": "Don't hang up. I did.",
-  "fx": "phone"
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "And then there was another one."
- },
- {
-  "who": "hor",
-  "emo": "scared",
-  "text": "Hold on.",
-  "fx": "phone"
- },
- {
-  "who": "hor",
-  "emo": "tender",
-  "text": "Hang up.",
-  "fx": "phone2"
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "Two voices. Both mine."
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "And behind them both, very far away, a child was counting."
- },
- {
-  "who": "els",
-  "emo": "neutral",
-  "text": "One. Two. Three.",
-  "fx": "line"
- },
- {
-  "who": "hor",
-  "emo": "tender",
-  "text": "Her name is Elsie. Sixty-eight years ago, a driver left her alone at a bus stop, at night. He told her to count to a hundred, and somebody would come."
- },
- {
-  "who": "hor",
-  "emo": "tender",
-  "text": "Nobody came. I've met what's left of her. She still counts."
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "So I knew who was counting. I didn't know who was calling."
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "I tried to catch it out. I asked it something only I would know. What was the name of my first dog?"
- },
- {
-  "who": "hor",
-  "emo": "cold",
-  "text": "What was the name of my first dog?",
-  "fx": "phone"
- },
- {
-  "who": "hor",
-  "emo": "cold",
-  "text": "It didn't have my memories. It was only wearing my voice."
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "So I stopped talking. I gave it nothing at all."
- },
- {
-  "who": "hor",
-  "emo": "scared",
-  "text": "Hold on. Please. Hold on. Hold on.",
-  "fx": "phone"
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "That's when I looked at the cord. It didn't go into the phone."
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "The rule says never hang up. It doesn't say stay in the box."
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "I followed it for about a mile. It went round things. Like it had been looking for a way."
- },
- {
-  "who": "hor",
-  "emo": "scared",
-  "text": "Who's that behind you?",
-  "fx": "phone"
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "It had asked me that before. I told it the same thing. Nobody. There's nobody behind me."
- },
- {
-  "who": "hor",
-  "emo": "cold",
-  "text": "Is she with you?",
-  "fx": "phone"
- },
- {
-  "who": "hor",
-  "emo": "cold",
-  "text": "I hadn't said anything about a girl."
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "I think they're the ones who answered before me. The ones who hung up."
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "I don't know where they are now. But it kept their voices."
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "One cord was empty."
- },
- {
-  "who": "hor",
-  "emo": "cold",
-  "text": "It was exactly my height."
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "A long time ago, you couldn't just call someone. A person sat in a room like this, and joined the two wires by hand. They called her the operator."
- },
- {
-  "who": "hor",
-  "emo": "cold",
-  "text": "It was never a warning for the people who pick up. It was somebody's job."
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "I wanted to leave. I really did. But one of those lamps was still on."
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "And there was a headset on the desk. And I still had one ear free."
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "Who are you?"
- },
- {
-  "who": "edi",
-  "emo": "tender",
-  "text": "Edith, dear. Night desk. Take your time."
- },
- {
-  "who": "edi",
-  "emo": "amused",
-  "text": "I had the night desk for nine years. People think that's lonely. It's the opposite. I could hear everyone in the county."
- },
- {
-  "who": "edi",
-  "emo": "amused",
-  "text": "Babies. Fires. Old Mister Hale, at two every morning, asking me for the time. He had a clock. He just wanted somebody to say goodnight to."
- },
- {
-  "who": "edi",
-  "emo": "tender",
-  "text": "And I never hung up first. Not once. You'd be surprised how many people only need you to wait until they've finished."
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "I liked her. I wish I'd stopped listening there."
- },
- {
-  "who": "edi",
-  "emo": "quiet",
-  "text": "Then came the Friday of the flood. The river took the poles down, one after the other. By midnight I had a single line left into town, and everybody wanted it."
- },
- {
-  "who": "pel",
-  "emo": "cold",
-  "text": "Emergencies only, Miss Crane. Keep that line clear."
- },
- {
-  "who": "edi",
-  "emo": "quiet",
-  "text": "And at thirteen minutes past three, a light came on."
- },
- {
-  "who": "els",
-  "emo": "happy",
-  "text": "Hello. I've only got one coin, so I'll be quick."
- },
- {
-  "who": "els",
-  "emo": "neutral",
-  "text": "I'm at the bus stop. The driver said count to a hundred, and somebody would come. I think I'm doing it wrong."
- },
- {
-  "who": "edi",
-  "emo": "quiet",
-  "text": "I asked how many times she'd counted."
- },
- {
-  "who": "els",
-  "emo": "neutral",
-  "text": "Forty-one hundreds."
- },
- {
-  "who": "edi",
-  "emo": "quiet",
-  "text": "I said, is it an emergency, dear?"
- },
- {
-  "who": "els",
-  "emo": "happy",
-  "text": "I don't think so. I'm only waiting."
- },
- {
-  "who": "edi",
-  "emo": "cold",
-  "text": "If she'd cried, I'd have woken the whole county. But she was polite. And I was busy."
- },
- {
-  "who": "pel",
-  "emo": "cold",
-  "text": "The line, Miss Crane."
- },
- {
-  "who": "edi",
-  "emo": "cold",
-  "text": "So I told her somebody would be along."
- },
- {
-  "who": "els",
-  "emo": "neutral",
-  "text": "That's what the driver said."
- },
- {
-  "who": "edi",
-  "emo": "quiet",
-  "text": "I said, hang up now, love. There's a good girl."
- },
- {
-  "who": "els",
-  "emo": "happy",
-  "text": "Mum says it's rude to hang up first."
- },
- {
-  "who": "els",
-  "emo": "quiet",
-  "text": "You first."
- },
- {
-  "who": "edi",
-  "emo": "cold",
-  "text": "So I did."
- },
- {
-  "who": "edi",
-  "emo": "cold",
-  "text": "The other call was a man with a wet cellar."
- },
- {
-  "who": "edi",
-  "emo": "cold",
-  "text": "He talked for four minutes. Then I rang the box."
- },
- {
-  "who": "edi",
-  "emo": "quiet",
-  "text": "It rang until morning. Nobody picked up."
- },
- {
-  "who": "hor",
-  "emo": "tender",
-  "text": "Forty-one hundreds. I sat beside her for forty-one nights before I said her name."
- },
- {
-  "who": "edi",
-  "emo": "quiet",
-  "text": "I wrote it in the log. Three thirteen. River Road box. Caller waiting."
- },
- {
-  "who": "edi",
-  "emo": "quiet",
-  "text": "They brought in new machines. They sent us all home, and they cut the wires. And I could still hear it ringing."
- },
- {
-  "who": "edi",
-  "emo": "quiet",
-  "text": "Then one night, somebody answered. It wasn't her. He was lost, he wanted a garage. I said, is there a little girl with you?"
- },
- {
-  "who": "edi",
-  "emo": "quiet",
-  "text": "They all hung up. A strange woman, asking for a child, at three in the morning. You would, too."
- },
- {
-  "who": "edi",
-  "emo": "cold",
-  "text": "So I used a voice they wouldn't hang up on."
- },
- {
-  "who": "hor",
-  "emo": "scared",
-  "text": "Don't hang up. I did.",
-  "fx": "phone"
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "She was waiting until I'd finished."
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "I said, I've met her. I know where she sits."
- },
- {
-  "who": "hor",
-  "emo": "scared",
-  "text": "Is she there? I listen and I listen. Is she there?",
-  "fx": "phone"
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "She couldn't hear her. But I could. I'd been hearing her since I picked up."
- },
- {
-  "who": "els",
-  "emo": "quiet",
-  "text": "Ninety-eight. Ninety-nine. A hundred.",
-  "fx": "line"
- },
- {
-  "who": "els",
-  "emo": "quiet",
-  "text": "Hello? Are you still there?",
-  "fx": "line"
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "Edith hung up. But there are two ends to a phone call."
- },
- {
-  "who": "hor",
-  "emo": "tender",
-  "text": "Elsie never did. Her mum told her it was rude."
- },
- {
-  "who": "hor",
-  "emo": "tender",
-  "text": "Something of her went back to the bench. But she never left that box. She's still holding on. She's being polite."
- },
- {
-  "who": "hor",
-  "emo": "cold",
-  "text": "She'd heard her. And now she was going to her. And I was tied to the same line."
- },
- {
-  "who": "hor",
-  "emo": "scared",
-  "text": "If I drop it, that's hanging up."
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "She waited for me. That was the worst part."
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "I'd thought that handprint was old."
- },
- {
-  "who": "hor",
-  "emo": "cold",
-  "text": "So here's what I know. The others only ever hung up on Edith. If I hang up now, I hang up on Elsie, too."
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "The ringing stops, for good. I get to walk away. But she hears that click again. And there's one empty cord out there, and it's my height."
- },
- {
-  "who": "hor",
-  "emo": "tender",
-  "text": "If I hold on, I can put them through. After sixty-eight years, they can talk. But only while I'm holding the phone. So I can never put it down."
- },
- {
-  "who": "hor",
-  "emo": "scared",
-  "text": "Hold on. Please. Hold on.",
-  "fx": "phone"
- },
- {
-  "who": "hor",
-  "emo": "tender",
-  "text": "Hang up now, love. It's all right.",
-  "fx": "phone2"
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "That one was Edith, too. That's the one who wanted me to go home."
- },
- {
-  "who": "els",
-  "emo": "quiet",
-  "text": "Hello? Are you still there?",
-  "fx": "line"
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "Elsie won't hang up first. Edith never will again. That leaves me."
- },
- {
-  "who": "hor",
-  "emo": "quiet",
-  "text": "Do I hang up? Or do I hold on?"
- },
- {
-  "who": "els",
-  "emo": "quiet",
-  "text": "You first.",
-  "fx": "line"
- }
+{"who": "hor", "emo": "quiet", "text": "This phone rings every night, at thirteen minutes past three. Tonight I answered it."},
+{"who": "hor", "emo": "scared", "text": "Don't hang up.", "fx": "phone"},
+{"who": "hor", "emo": "cold", "text": "That's me. The caller is me."},
+{"who": "hor", "emo": "quiet", "text": "I've been holding on for an hour. It's still thirteen minutes past three."},
+{"who": "hor", "emo": "quiet", "text": "There's one rule. I'm not allowed to hang up."},
+{"who": "hor", "emo": "quiet", "text": "If you're new here, my name is Wren, and I don't get to go home. The road only goes one way. Tonight it went here."},
+{"who": "hor", "emo": "quiet", "text": "I thought it was a joke. Then it said this."},
+{"who": "hor", "emo": "scared", "text": "Don't hang up. I did.", "fx": "phone"},
+{"who": "hor", "emo": "quiet", "text": "And then there was another one."},
+{"who": "hor", "emo": "scared", "text": "Hold on.", "fx": "phone"},
+{"who": "hor", "emo": "tender", "text": "Hang up.", "fx": "phone2"},
+{"who": "hor", "emo": "quiet", "text": "Two voices. Both mine."},
+{"who": "hor", "emo": "quiet", "text": "And behind them both, very far away, a child was counting."},
+{"who": "els", "emo": "neutral", "text": "One. Two. Three.", "fx": "line"},
+{"who": "hor", "emo": "tender", "text": "Her name is Elsie. Sixty-eight years ago, a driver left her alone at a bus stop, at night. He told her to count to a hundred, and somebody would come."},
+{"who": "hor", "emo": "tender", "text": "Nobody came. I've met what's left of her. She still counts."},
+{"who": "hor", "emo": "quiet", "text": "So I knew who was counting. I didn't know who was calling."},
+{"who": "hor", "emo": "quiet", "text": "I tried to catch it out. I asked it something only I would know. What was the name of my first dog?"},
+{"who": "hor", "emo": "cold", "text": "What was the name of my first dog?", "fx": "phone"},
+{"who": "hor", "emo": "cold", "text": "It didn't have my memories. It was only wearing my voice."},
+{"who": "hor", "emo": "quiet", "text": "So I stopped talking. I gave it nothing at all."},
+{"who": "hor", "emo": "scared", "text": "Hold on. Please. Hold on. Hold on.", "fx": "phone"},
+{"who": "hor", "emo": "quiet", "text": "That's when I looked at the cord. It didn't go into the phone."},
+{"who": "hor", "emo": "quiet", "text": "The rule says never hang up. It doesn't say stay in the box."},
+{"who": "hor", "emo": "quiet", "text": "I followed it for about a mile. It went round things. Like it had been looking for a way."},
+{"who": "hor", "emo": "scared", "text": "Who's that behind you?", "fx": "phone"},
+{"who": "hor", "emo": "quiet", "text": "It had asked me that before. I told it the same thing. Nobody. There's nobody behind me."},
+{"who": "hor", "emo": "cold", "text": "Is she with you?", "fx": "phone"},
+{"who": "hor", "emo": "cold", "text": "I hadn't said anything about a girl."},
+{"who": "hor", "emo": "quiet", "text": "I think they're the ones who answered before me. The ones who hung up."},
+{"who": "hor", "emo": "quiet", "text": "I don't know where they are now. But it kept their voices."},
+{"who": "hor", "emo": "quiet", "text": "One cord was empty."},
+{"who": "hor", "emo": "cold", "text": "It was exactly my height."},
+{"who": "hor", "emo": "quiet", "text": "A long time ago, you couldn't just call someone. A person sat in a room like this, and joined the two wires by hand. They called her the operator."},
+{"who": "hor", "emo": "cold", "text": "It was never a warning for the people who pick up. It was somebody's job."},
+{"who": "hor", "emo": "quiet", "text": "I wanted to leave. I really did. But one of those lamps was still on."},
+{"who": "hor", "emo": "quiet", "text": "And there was a headset on the desk. And I still had one ear free."},
+{"who": "hor", "emo": "quiet", "text": "Who are you?"},
+{"who": "edi", "emo": "tender", "text": "Edith, dear. Night desk. Take your time."},
+{"who": "edi", "emo": "amused", "text": "I had the night desk for nine years. People think that's lonely. It's the opposite. I could hear everyone in the county."},
+{"who": "edi", "emo": "amused", "text": "Babies. Fires. Old Mister Hale, at two every morning, asking me for the time. He had a clock. He just wanted somebody to say goodnight to.", "cut": 1},
+{"who": "edi", "emo": "tender", "text": "And I never hung up first. Not once. You'd be surprised how many people only need you to wait until they've finished."},
+{"who": "hor", "emo": "quiet", "text": "I liked her. I wish I'd stopped listening there."},
+{"who": "edi", "emo": "quiet", "text": "Then came the Friday of the flood. The river took the poles down, one after the other. By midnight I had a single line left into town, and everybody wanted it."},
+{"who": "pel", "emo": "cold", "text": "Emergencies only, Miss Crane. Keep that line clear."},
+{"who": "edi", "emo": "quiet", "text": "And at thirteen minutes past three, a light came on."},
+{"who": "els", "emo": "happy", "text": "Hello. I've only got one coin, so I'll be quick."},
+{"who": "els", "emo": "neutral", "text": "I'm at the bus stop. The driver said count to a hundred, and somebody would come. I think I'm doing it wrong."},
+{"who": "edi", "emo": "quiet", "text": "I asked how many times she'd counted."},
+{"who": "els", "emo": "neutral", "text": "Forty-one hundreds."},
+{"who": "edi", "emo": "quiet", "text": "I said, is it an emergency, dear?"},
+{"who": "els", "emo": "happy", "text": "I don't think so. I'm only waiting."},
+{"who": "edi", "emo": "cold", "text": "If she'd cried, I'd have woken the whole county. But she was polite. And I was busy."},
+{"who": "pel", "emo": "cold", "text": "The line, Miss Crane."},
+{"who": "edi", "emo": "cold", "text": "So I told her somebody would be along."},
+{"who": "els", "emo": "neutral", "text": "That's what the driver said."},
+{"who": "edi", "emo": "quiet", "text": "I said, hang up now, love. There's a good girl."},
+{"who": "els", "emo": "happy", "text": "Mum says it's rude to hang up first."},
+{"who": "els", "emo": "quiet", "text": "You first."},
+{"who": "edi", "emo": "cold", "text": "So I did."},
+{"who": "edi", "emo": "cold", "text": "The other call was a man with a wet cellar."},
+{"who": "edi", "emo": "cold", "text": "He talked for four minutes. Then I rang the box."},
+{"who": "edi", "emo": "quiet", "text": "It rang until morning. Nobody picked up."},
+{"who": "hor", "emo": "tender", "text": "Forty-one hundreds. I sat beside her for forty-one nights before I said her name."},
+{"who": "edi", "emo": "quiet", "text": "I wrote it in the log. Three thirteen. River Road box. Caller waiting."},
+{"who": "edi", "emo": "quiet", "text": "They brought in new machines. They sent us all home, and they cut the wires. And I could still hear it ringing."},
+{"who": "edi", "emo": "quiet", "text": "Then one night, somebody answered. It wasn't her. He was lost, he wanted a garage. I said, is there a little girl with you?"},
+{"who": "edi", "emo": "quiet", "text": "They all hung up. A strange woman, asking for a child, at three in the morning. You would, too."},
+{"who": "edi", "emo": "cold", "text": "So I used a voice they wouldn't hang up on."},
+{"who": "hor", "emo": "scared", "text": "Don't hang up. I did.", "fx": "phone"},
+{"who": "hor", "emo": "quiet", "text": "She was waiting until I'd finished."},
+{"who": "hor", "emo": "quiet", "text": "I said, I've met her. I know where she sits."},
+{"who": "hor", "emo": "scared", "text": "Is she there? I listen and I listen. Is she there?", "fx": "phone"},
+{"who": "hor", "emo": "quiet", "text": "She couldn't hear her. But I could. I'd been hearing her since I picked up."},
+{"who": "els", "emo": "quiet", "text": "Ninety-eight. Ninety-nine. A hundred.", "fx": "line"},
+{"who": "els", "emo": "quiet", "text": "Hello? Are you still there?", "fx": "line"},
+{"who": "hor", "emo": "quiet", "text": "Edith hung up. But there are two ends to a phone call."},
+{"who": "hor", "emo": "tender", "text": "Elsie never did. Her mum told her it was rude."},
+{"who": "hor", "emo": "tender", "text": "Something of her went back to the bench. But she never left that box. She's still holding on. She's being polite."},
+{"who": "hor", "emo": "cold", "text": "She'd heard her. And now she was going to her. And I was tied to the same line."},
+{"who": "hor", "emo": "scared", "text": "If I drop it, that's hanging up."},
+{"who": "hor", "emo": "quiet", "text": "She waited for me. That was the worst part."},
+{"who": "hor", "emo": "quiet", "text": "I'd thought that handprint was old."},
+{"who": "hor", "emo": "cold", "text": "So here's what I know. The others only ever hung up on Edith. If I hang up now, I hang up on Elsie, too."},
+{"who": "hor", "emo": "quiet", "text": "The ringing stops, for good. I get to walk away. But she hears that click again. And there's one empty cord out there, and it's my height."},
+{"who": "hor", "emo": "tender", "text": "If I hold on, I can put them through. After sixty-eight years, they can talk. But only while I'm holding the phone. So I can never put it down."},
+{"who": "hor", "emo": "scared", "text": "Hold on. Please. Hold on.", "fx": "phone"},
+{"who": "hor", "emo": "tender", "text": "Hang up now, love. It's all right.", "fx": "phone2"},
+{"who": "hor", "emo": "quiet", "text": "That one was Edith, too. That's the one who wanted me to go home."},
+{"who": "els", "emo": "quiet", "text": "Hello? Are you still there?", "fx": "line"},
+{"who": "hor", "emo": "quiet", "text": "Elsie won't hang up first. Edith never will again. That leaves me."},
+{"who": "hor", "emo": "quiet", "text": "Do I hang up? Or do I hold on?"},
+{"who": "els", "emo": "quiet", "text": "You first.", "fx": "line"},
+{"who": "hor", "emo": "scared", "text": "Then they all went quiet."},
+{"who": "hor", "emo": "scared", "text": "It didn't run. It took one step for every ten of mine."},
+{"who": "hor", "emo": "scared", "text": "She wasn't chasing me. We were only going the same way."},
+{"who": "hor", "emo": "scared", "text": "Who's that behind you?", "fx": "phone", "same": 25},
+{"who": "hor", "emo": "scared", "text": "I thought I'd shut it out."},
+{"who": "hor", "emo": "scared", "text": "I'd been running from Edith."},
+{"who": "hor", "emo": "quiet", "text": "Somebody walks this line. There and back. One shoe. One bare foot."},
+{"who": "hor", "emo": "quiet", "text": "The wire was cut. So I joined it by hand."},
+{"who": "hor", "emo": "quiet", "text": "That card was torn. So somewhere, there was another half."},
+{"who": "hor", "emo": "quiet", "text": "The poles had numbers. Thirty-nine. Forty. And then forty-two."},
+{"who": "hor", "emo": "quiet", "text": "Four hooks by the door. The one marked Crane was empty."},
+{"who": "hor", "emo": "quiet", "text": "And after that, a page was gone."},
+{"who": "hor", "emo": "quiet", "text": "Edith told me she never left that desk. But her coat was gone. And her feet were wet."},
+{"who": "hor", "emo": "scared", "text": "Edith. Where's your other shoe?"},
+{"who": "hor", "emo": "scared", "text": "She looked down. I don't think she knew."},
+{"who": "hor", "emo": "quiet", "text": "She did go out that night. So where is she now?"}
 ]

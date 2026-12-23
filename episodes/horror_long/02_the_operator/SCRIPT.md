@@ -4,6 +4,8 @@
 
 Long video 2, widescreen. Pixel horror, told by Wren. Target 10 to 15 minutes. Draft 2, checked by four readers, approved by the director on 23 Dec 2026.
 
+**Version 3 (director, 23 Dec 2026):** more monster, more doing, a mystery. The new and changed scenes are in `HUNT.md`, the exact words and their order in `lines.json` and `film.py` (SEQ). Where they differ from the text below, they win.
+
 **The story in three lines:** The phone in the box up the road rings every night at 3:13, and the caller has Wren's own voice. He may not hang up, so he takes the receiver with him and follows its cord into the woods. At the other end sits the night operator who once hung up on a little girl, and has been calling back for sixty-eight years.
 
 **Where it fits:** the same night as Parts 1 and 2 of the phone box Shorts (`SHORTS_OUTLINE.md`), before Part 3. It ends with Wren's hand above the hook, so it does **not** answer HANG UP or HOLD ON. It works after either result of the first vote (GET ON or STAY): Wren never says how he left the bus stop.

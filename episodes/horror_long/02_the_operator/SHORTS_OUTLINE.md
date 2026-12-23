@@ -28,10 +28,11 @@ Wren doesn't say how he got here, so it fits both results of the first vote.
 - WREN: One of them is wrong.
 - *On screen for the last second and a half: HANG UP / HOLD ON. Ends there.* The vote is part of the story here, so it stays, but nobody says "comment below"; that goes into the pinned comment: "HANG UP or HOLD ON? The top answer decides Part 3."
 
-## Part 3: the ending (write it after counting the comments)
-Frame 1 is the decision already happening: the hook going down, or his fingers closing round the receiver. First line: "You chose this."
-- **HANG UP:** click. The ringing stops for good, and the mist on the glass goes away. It's quiet for the first time in sixty-eight years. The door opens. The Operator bends down into the box. Wren opens his mouth, and nothing comes out. She asks him, in his own voice: "Is she with you?" Black.
-- **HOLD ON:** he puts them through. Edith says she's here, and Elsie answers her: "You came back." The dial goes warm, and the long hand lets go of the glass. But Wren is the one in the middle now. Somewhere, another phone starts to ring, and the voice on it is his. Black.
+## Part 3: the ending: the mystery is solved, and she is free (write it after counting the comments)
+Director, 23 Dec 2026: the film shows the clues, the Shorts solve them. **The answer:** Edith did leave her desk that night. She went out along the line to fetch the girl, and never got there. She lies at pole 41, and doesn't know it. Whatever people vote, Wren finds her and she goes free; the vote decides how, and what it costs him. May run up to about 60 seconds. Frame 1 is the decision already happening: the hook going down, or his fingers closing round the receiver. First line: "You chose this."
+- **How he finds her (both):** the prints, one shoe and one bare foot, lead to the gap between pole 40 and pole 42. Between the roots: a small brass buckle, her other shoe, and the page that was torn out of the log: "Gone to fetch her. Back soon. E. Crane." We see the shoe, the coat and the page. Never a body or bones.
+- **HOLD ON:** he holds the receiver down to the roots. ELSIE: "You came." EDITH: "I'm sorry I was so long, love." This time Elsie hangs up first: "Bye, Edith." A small click, a kind one. The dial goes dark, and for a moment there is a young woman with a neat bun, and then only fog. The price: another phone starts to ring, and the voice on it is his.
+- **HANG UP:** click. The line is dead, so he has to find her in the dark, with her walking behind him. He puts the shoe down in front of her bare foot. She steps into it, and remembers. She walks up the road, to the box, and takes a small hand that we don't see. The price: he wants to say goodbye, and nothing comes out.
 
 ## Clues that the long video pays off
 | In the Shorts | In The Operator |
@@ -44,4 +45,4 @@ Frame 1 is the decision already happening: the hook going down, or his fingers c
 | The card, torn along the top | The other half hangs in the telephone exchange |
 | The child counting | Elsie, from The Passenger |
 
-**Must not be given away in the Shorts:** Edith, the exchange, that Elsie made a call, and that the handprint is fresh (no mist round it). Don't let the voice sound evil: every line must also work as a plea. The bell stays low and muffled. No breathing noises.
+**Must not be given away in Parts 1 and 2:** Edith, one shoe, pole 41, the exchange, that Elsie made a call, and that the handprint is fresh (no mist round it). Don't let the voice sound evil: every line must also work as a plea. The bell stays low and muffled. No breathing noises.
