@@ -29,13 +29,15 @@ def _banks():
         for _ in range(150):
             x, y = int(r.integers(-150, 80) if sd < 0 else r.integers(412, 690)), int(r.integers(SOLE - 1, HH)); L.put(L.rect(x + OX, y, int(r.integers(2, 5)), 1), 'plum' if r.random() < .3 else 'grass', r.uniform(.3, .52))   # fallen leaves
     return L
-def plate(L, x, y, n):   # the small tin number plate, 17 x 11 px, middle (x, y) in layer pixels
-    k = L.rect(x - 8, y - 5, 17, 11); L.put(wren.grow(k) & ~k, 'void', .3); L.put(k, 'white', .66); L.rim(k, 0, -1, .14, -.16); L.put(L.rect(x - 7, y + 4, 4, 1), 'plum', .6); L.text(x - 6, y - 5, n, 'void', .2, 8)
-    for q in (-7, 7): L.put(L.rect(x + q, y - 4, 1, 1), 'metal', .3)
+SMALL = {'4': ('.....###.', '....####.', '...##.##.', '..##..##.', '.##...##.', '##....##.', '#########', '#########', '......##.', '......##.', '......##.'), '0': ('..#####..', '.#######.', '##.....##', '##.....##', '##.....##', '##.....##', '##.....##', '##.....##', '##.....##', '.#######.', '..#####..'),
+         '2': ('.######..', '########.', '##....##.', '......##.', '.....###.', '....###..', '...###...', '..###....', '.###.....', '########.', '########.')}
+def plate(L, x, y, n):   # the small tin number plate, 33 x 21 px, middle (x, y) in layer pixels
+    k = L.rect(x - 16, y - 10, 33, 21); L.put(sh(k, 1, 2), 'void', .3); L.put(k, 'pale', .80); L.rim(k, 0, -1, .2, -.2); L.put(L.rect(x - 14, y + 8, 5, 2), 'wood', .6)
+    for i, q in enumerate(n): wren.bmp(L, x - 10 + 12 * i, y - 6, SMALL[q], {'#': ('coat', 1)})
 @cached
 def _poles():   # 40 and 42, still standing
     L = world()
-    for x, n, w in ((30, '40', 1), (470, '42', 0)): PW.pole_(L, x + OX, SOLE + 2, 190, 'near', .52, 9, w); plate(L, x + OX, 118, n); PW.tufts(L, x + OX - 12, x + OX + 13, SOLE + 1, 'grass', x, 4, 12, .4)
+    for x, n, w in ((30, '40', 1), (470, '42', 0)): PW.pole_(L, x + OX, SOLE + 2, 190, 'near', .52, 9, w); plate(L, x + OX, 50, n); PW.tufts(L, x + OX - 12, x + OX + 13, SOLE + 1, 'grass', x, 4, 12, .4)
     return L
 @cached
 def _bigtrees():   # two dark trunks that frame the hollow

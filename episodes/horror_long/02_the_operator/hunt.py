@@ -174,16 +174,13 @@ def skirt(bx, xs, sway):   # the end of a very long skirt, coming down from far 
     hem = [(rt[-1] - i * (rt[-1] - lt[-1]) / 14, T_ + 2.5 * np.sin(i * 1.7 + sway)) for i in range(15)]; k = L.poly([*zip(rt, ys), *hem, *list(zip(lt, ys))[::-1]]); L.put(wren.grow(k) & ~k, 'void', .2); L.put(k, 'near', .56)
     for i in range(1, 12): u = i / 12; q = L.line([(a + (b - a) * u, y) for a, b, y in zip(lt, rt, ys)], 5) & k; L.put(q, 'near', .36); L.put(sh(q, 4, 0) & k & ~q, 'near', .72)
     L.put(k & ~sh(k, 2, 0), 'fog3', .66); L.put(k & ~sh(k, 0, -3), 'near', .30); L.put(k & (np.abs(L.yy - T_ + 6) < 1), 'near', .80); return L
-def sneaker(L, x, y, a):   # one of his white sneakers in the size of this picture, sole on y, ankle over x, toe right; a = pitch
-    c, s_ = np.cos(np.radians(a)), np.sin(np.radians(a)); Q = lambda pts: L.poly([(x + (u * c - v * s_), y + (u * s_ + v * c)) for u, v in pts]); leg = Q([(-13, -26), (13, -26), (16, -320), (-18, -320)]); L.put(wren.grow(leg), 'void', .2); L.put(leg, 'jean', .46); L.put(leg & Q([(-18, -320), (-13, -20), (-5, -20), (-7, -320)]), 'jean', .32); L.put(Q([(-16, -34), (16, -34), (15, -22), (-15, -22)]), 'jean', .72)
-    k = Q([(-17, -24), (10, -25), (20, -17), (36, -12), (40, -5), (40, 0), (-19, 0), (-20, -12)]); L.put(wren.grow(k), 'void', .2); L.put(k, 'white', .66); L.put(k & Q([(-22, -8), (42, -8), (42, 1), (-22, 1)]), 'white', .86); L.put(k & Q([(-22, -5), (42, -5), (42, -3), (-22, -3)]), 'red', .60); L.put(k & Q([(-20, -24), (-10, -24), (-12, -9), (-20, -9)]), 'white', .48)
-    for u in (12, 17, 22): L.put(k & Q([(u, -23 + (u - 10) * .5), (u + 3, -22 + (u - 10) * .5), (u - 2, -13), (u - 5, -13)]), 'red', .52)
 def c4_feet(t, T, c):   # he is through and gone; the leaves settle; then somebody else
-    img = fog(compose([(once(_low), 0, 0, .95)]), t, .9, 80); ta, st = .36 * T, 1.25; xa = 118; v = .25 * HH_ / st; half = .15 * HH_; L = Layer(); F = Layer(); his = ((.10, 84, GN), (.27, 300, GN + 3))
+    img = fog(compose([(once(_low), 0, 0, .95)]), t, .9, 80); ta, st = .36 * T, 1.25; xa = 118; v = .25 * HH_ / st; half = .15 * HH_; L = Layer(); F = Layer(); his = ((.27, 300, GN), (.10, 84, GN + 3))   # his left leg is the far one
     for q, x, _ in his: puddle(L, x - 20, GN + 3, 58, 4, float(np.clip((t - q - .15) / .8, 0, 1)), t) if t > q + .10 else None; ring(L, t, q + .02, x + 6, GN + 4)
+    legs = []
     for q, x, y in his:   # two steps of his run, legs only
-        a = t - q; X, Y, an = (x, y, 0) if abs(a) < .05 else (x + (a - .05) * 1500, y - 330 * (a - .05) - 6, 40) if a > 0 else (x + (a + .05) * 1500, y + 210 * (a + .05), -18)
-        if t < .6 and -70 < X < W + 70: sneaker(F, X, Y, an); [dot(F, X - 40 - 13 * i, Y - 8 - 11 * i, 30 + 9 * i, 1, 'white', .5) for i in range(3) if abs(a) >= .05]
+        a = t - q; X, Y, an = (x, y, 1) if abs(a) < .05 else (x + (a - .05) * 1500, y - 330 * (a - .05) - 6, 2) if a > 0 else (x + (a + .05) * 1500, y + 210 * (a + .05), 0)
+        if t < .6 and -70 < X < W + 70: legs.append((place(once(wren.run_feet_low, an, int(x == 300)), round(X) - 240, round(Y) - 200), 0, 0, .9)); [dot(F, X - 40 - 13 * i, Y - 8 - 11 * i, 30 + 9 * i, 1, 'white', .5) for i in range(3) if abs(a) >= .05]
         drops(F, t, q, x + 16, y, 34, 150, 60)
     ph = (t - ta) / (2 * st); bx = xa - half + v * (t - ta); feet = [(kind, bx + half * p[0], y - .10 * HH_ * p[1], p[2], ta + 2 * st * o, X0, y) for kind, y, o, X0 in (('shoe', GF, 0., xa), ('bare', GN, .5, xa + .25 * HH_)) for p in [dialop.stride(ph - o)]] if t > ta - .75 else []   # her left foot has the shoe and is further from us
     for kind, x, y, a, land, X0, y0 in feet:
@@ -194,7 +191,7 @@ def c4_feet(t, T, c):   # he is through and gone; the leaves settle; then somebo
     if feet: parts.append((skirt(bx, [q[1] for q in feet], -7 * np.sin(2 * np.pi * (2 * ph - .2))), 0, 0, .9))
     lf = t - .5; X = 226 + 26 * np.sin(lf * 2.6); Y = 40 + 92 * lf   # one leaf still comes down
     if 0 < lf and Y < 206: w = 4 + round(3 * abs(np.sin(lf * 5))); dot(F, X, Y, w, 2, 'plum', .72); dot(F, X + 1, Y - 1, w - 2, 1, 'plum', .85)
-    return over(fog(over(img, parts), t + 20, .35, 150), [(F, 0, 0, 1), (once(_reeds), 0, 0, .8)])
+    return over(fog(over(img, parts), t + 20, .35, 150), legs + [(F, 0, 0, 1), (once(_reeds), 0, 0, .8)])
 
 # ---------------------------------------------------------------- the way back: the cord pulls
 BV = 190   # px a second, three times as fast as she needs

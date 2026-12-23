@@ -142,7 +142,7 @@ def him(fn, *a, x=240, dy=0): return place(once(_him, fn, *a), x - 240, dy)
 def gait(fn, px):   # the pose after px pixels of way: drawn every 2 px, so the shoe on the ground stays where it is. Walk: 52 px for two steps, stumble 60
     n, per = (8, 52) if fn == 'phone_walk' else (6, 60); return fn, int(px % per / 2) * 2 * n / per
 def _him(fn, *a):
-    if a and isinstance(a[0], float):   # between two of his drawn poses only the legs go on: same drawing, stride a little later
+    if a and isinstance(a[0], float) and fn != 'phone_walk_low':   # between two of his drawn poses only the legs go on: same drawing, stride a little later
         k, keep = int(a[0]), wren._stride; f = (a[0] - k) / (8 if fn == 'phone_walk' else 6); wren._stride = lambda p, *q: keep(p + f, *q)
         try: L = getattr(wren, '_' + fn).__wrapped__(k)
         finally: wren._stride = keep
@@ -248,14 +248,10 @@ def wet(img, k, o, lvl, t, seed=0):   # water rises in a print: lvl 0..1. It sta
 def c2_road(t, T, c):   # out of the black: fog, then the road, then the box; on "here" its light is clear and steady. Where the road goes over the hill somebody stood, until the fog came back
     u = float(ease(t / (.85 * c.word(5, 22)))); dx = round(-7 + 12 * float(ease(t / T))); img = road(t, .62 + .38 * u, dx, 1.7 - 1.05 * u); a, b = c.on(5) - .6, c.word(5, 13) + .3   # 13 = "The road"
     return seen(img, tallone(32, 0, 14, 'fog3', .16), VX - 240 + round(dx * .55) - 14, VY + 13 - FEET + 8, .96 * float(ease((t - a) / 1.6) * (1 - ease((t - b) / 1.8))))
-def low_eyes(fn, k):   # his own walk, bent low, his eyes on the ground
-    keep = wren.EYE_S['look']; wren.EYE_S['look'] = ('....', 'KKKK', 'SKKK', 'WWDD', '.SDD')
-    try: return _bent(fn, k)
-    finally: wren.EYE_S['look'] = keep
 def _trunkish(): import dialop; L = dialop.sil(118); k = L.m > 0; L.m[k] = MATS['near']; L.s[k] = .50 + .06 * streaks(L.m.shape, 3, 3, 14, axis=0)[k]; return L   # her silhouette in the colour of the trunks there
 def c4_walk(t, T, c):   # every tree moves back, except one
     cam = 40 + 40 * t; k = gait('phone_walk', cam); x = 236; far = 92 + round(3 * np.sin(t * .9))
-    return forest(t, cam, mid=[(3, place(once(_trunkish), far - 240, -14), 0, 0, .9)], front=[(place(once(low_eyes, *k), x - 240, 0), 0, 0, .82), (tail(x + 10, int(cam)), 0, 4, 1)])
+    return forest(t, cam, mid=[(3, place(once(_trunkish), far - 240, -14), 0, 0, .9)], front=[(place(once(_bent, 'phone_walk_low', k[1]), x - 240, 0), 0, 0, .82), (tail(x + 10, int(cam)), 0, 4, 1)])
 def c4_tracks(t, T, c):   # the whole trail; then one print, and his hand beside it
     cut_ = c.word(99, 7) - .15; return _trail(t, cut_) if t < cut_ else _measure(t - cut_, T - cut_, c.word(99, 9) - cut_)   # 7 = "One shoe.", 9 = "One bare foot."
 TRAIL = [(30, 112, 3, 96, 'shoe', 1), (206, 134, -4, 96, 'bare', 0), (386, 108, 2, 96, 'shoe', 1), (112, 188, 184, 96, 'bare', 0), (296, 172, 177, 96, 'shoe', 1), (468, 190, 181, 96, 'bare', 0)]
@@ -293,11 +289,7 @@ def _plate(t, T, txt='39'):
         if s_ > 0 and y < H: P_.put(P_.rect(round(x), round(y), n, n - 1), 'leaf', .5); P_.put(P_.rect(round(x), round(y), n - 1, 1), 'leaf', .72)
     x, y = _wipe(q); o = 230 * float(1 - ease(t / a) + ease((t - b) / (.26 * T))); h = place(once(_hand), round(x - 262 + o), round(y - 112 + o * .8)); k = place(h, 5, 7).m[PAD:PAD + H, PAD:PAD + W] > 0; img = over(img, [(P_, 0, 0, 1)])
     return over(np.where(k[..., None], img * .5, img).astype(np.uint8), [(h, 0, 0, .86)]) if o < 228 else img
-def _plates():   # 40 and 42 a little bigger than gap.plate, so that they can be read from here
-    L = Layer(W + 60, H)
-    for x, n in ((30, '40'), (470, '42')): k = L.rect(x - 16, 108, 33, 21); L.put(sh(k, 1, 2), 'void', .3); L.put(k, 'pale', .72); L.rim(k, 0, -1, .2, -.2); L.text(x - 13, 107, n, 'coat', .2, 16, True); L.put(L.rect(x - 14, 126, 5, 2), 'wood', .6)
-    return L
-def _hollow(t, T): import gap; dx = round(-44 + 58 * float(ease(t / (.62 * T)))); return over(gap.hollow(t, dx=dx), [(place(once(_plates), -dx, 0), 0, 0, 1)])   # from 40 over the black water to 42
+def _hollow(t, T): import gap; dx = round(-44 + 58 * float(ease(t / (.62 * T)))); return gap.hollow(t, dx=dx)   # from 40 over the black water to 42
 def _back(t):   # c4_behind and c4_pole are one standing picture with one clock: t = seconds since "Who's that behind you?" was said
     a, b, v = .15, 2.75, 44; go = t < a or t >= b; cam = POLECAM + 33 * min(0, t - a); x = round(330 + v * max(0, t - b)); k = gait('phone_walk', cam + x - 330); lk = .65 < t < b - .35
     return cam, [(him(*k, x=x) if go else him('phone_stand', 'look' if lk else 'right', x=x), 0, 0, .80), (tail(x, int(cam), (112, 283 + (k[1] % 4 < 2)) if go else (107, 284) if lk else (111, 284)), 0, 0, 1)] if x < 540 else []

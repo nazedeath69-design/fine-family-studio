@@ -1023,6 +1023,37 @@ def sneakers_low():
         q = part(L, L.poly([(x, 241), (x + 90, 241), (x + 90, 246), (x + 86, 250), (x + 3, 250), (x, 247)]), 'white', 7 - far); L.put(q & (L.yy >= 243) & (L.yy < 245), 'red', S(4 - far)); step(L, q & (L.yy > 248), -2)
         c = part(L, L.poly([(x + 3, 190), (x + 48, 186), (x + 50, 205), (x + 5, 209)]), 'jean', 6 - far); tone(L, c & (L.xx < x + 14), 5 - far); step(L, c & (L.yy > 203) & (L.xx.astype(int) % 5 < 3), -1)   # turned-up cuff
     return L
+@lru_cache(None)
+def _run_feet_low(k, far):
+    L = Layer(480, 270); z = .66; a = np.radians((-16, 0, 36)[k]); c, n = np.cos(a), np.sin(a); X, Y = 240, 200
+    P = lambda *q: [(X + z * ((u - 26) * c - (v - 250) * n), Y + z * ((u - 26) * n + (v - 250) * c)) for u, v in q]   # measured like sneakers_low() (heel u 0, toe u 90, sole v 250), drawn a third smaller, turned round the sole under the ankle
+    U, V = ((L.xx - X) * c + (L.yy - Y) * n) / z + 26, (-(L.xx - X) * n + (L.yy - Y) * c) / z + 250
+    (ax, ay), = P((26, 200)); kx, ky = ax + (-16, 13, 44)[k], ay - (66, 67, 52)[k]; hx, hy = kx + (-34, -8, 24)[k], ky - 130
+    j = tube(L, [(hx, hy, 23), ((kx + hx) / 2, (ky + hy) / 2, 21), (kx, ky, 16.5)], 'jean', 4 - far, 1.2) | tube(L, [(kx, ky, 16.5), ((kx + ax) / 2 + 1, (ky + ay) / 2, 15), (ax, ay, 13)], 'jean', 4 - far, 1.2)
+    for p, w in (([(kx - 9, ky + 5), (kx + 2, ky + 9), (kx + 12, ky + 6)], 4), ([((kx + ax) / 2 - 10, (ky + ay) / 2 + 2), ((kx + ax) / 2, (ky + ay) / 2 + 7), ((kx + ax) / 2 + 11, (ky + ay) / 2 + 3)], 4), ([(ax - 10, ay - 10), (ax, ay - 14), (ax + 10, ay - 11)], 3)): step(L, j & lock(L, p, w, 0, .3), -1); step(L, j & lock(L, [(x, y + 2) for x, y in p], w * .6, 0, .3), 1)
+    if far: q = j & L.poly([(kx - 5, ky - 9), (kx + 11, ky - 7), (kx + 9, ky + 9), (kx - 7, ky + 7)]); L.put(q, 'red', S(4)); tone(L, q & (L.xx > kx + 4), 5); e = grow(grow(q)) & ~q & j; L.put(e & (((L.xx + L.yy).astype(int) // 2) % 2 == 0), 'paper', S(6))
+    part(L, shape(L, P((12, 206), (24, 202), (46, 206), (48, 220), (10, 220))), 'white', 3)   # sock
+    u = part(L, shape(L, P((3, 216), (10, 209), (18, 215), (34, 217), (46, 209), (54, 217), (68, 226), (82, 230), (89, 238), (88, 246), (2, 246), (1, 230))) & (U > 0) & (U < 89), 'white', 5 - far)   # upper
+    tone(L, u & (V > 236), 4 - far); tone(L, u & shape(L, P((48, 212), (66, 225), (80, 230), (70, 231), (50, 220))), 6 - far); t = u & (U > 71 + (V - 238) * .3); tone(L, t, 6 - far); step(L, t & ~sh(t, 1, 0), -3); q = u & (U < 13); tone(L, q, 4 - far); step(L, q & ~sh(q, -1, 0), -2)
+    for i in range(4): x, y = 50 + i * 6, 216 + i * 4; part(L, L.line(P((x - 7, y + 7), (x + 3, y)), 2), 'white', 6 - far); (ex, ey), = P((x - 8, y + 8)); L.put(L.rect(round(ex), round(ey), 1, 1), 'metal', S(2))   # laces
+    q = part(L, L.poly(P((0, 240), (90, 240), (90, 246), (86, 250), (3, 250), (0, 247))), 'white', 7 - far); L.put(q & (V >= 242.6) & (V < 245.4), 'red', S(4 - far)); step(L, q & (V > 248.2), -2)
+    w = part(L, L.poly(P((3, 188), (48, 184), (50, 205), (5, 209))), 'jean', 6 - far); tone(L, w & (U < 14), 5 - far); step(L, w & (V > 203) & (L.xx.astype(int) % 4 < 2), -1)   # turned-up cuff
+    return L
+def run_feet_low(k=0, far=0):
+    """ONE of his running legs, large, from floor level, toes to the RIGHT: k 0 reaches forward (heel first), 1 flat on the ground, 2 pushes off (toe down). far 0 = his right leg, near us; 1 = his left leg, a step darker, with the red patch. WIDE layer. Sole y 200 under the ankle (x 240), shoe 60 px long, the thigh leaves the picture at the top (shift it by at most 30 px down). Same shoe as sneakers_low(), a third smaller."""
+    return _run_feet_low(k, far).copy()
+
+# ---- eyes on the ground
+TURN['ground'] = 5; EYE_S['ground'] = ('....', 'KKKK', 'SKKK', 'WWDD', '.SDD')   # turned like 'look', the lids low, the pupils down
+@lru_cache(64)
+def _phone_walk_low(k):
+    L = Layer(); x = 118; i = int(k); bob = (1, 1, 0, 0)[i % 4]; hy = 318 + bob; far, near = _stride(k / 8 + .5, 13, 6), _stride(k / 8, 13, 6); sw = np.cos(i / 8 * 2 * np.pi)
+    _leg(L, (x + 2, hy), (x + 2 + far[0], 356 - far[1]), 1, far[2], 1, 1)
+    hx, up_ = x + 13 + round(6 * sw), bob - max(0, round(2 * sw)); _limb(L, [(x + 11, 285 + bob), (x + 15 + round(2 * sw), 298 + bob), (hx + 2, 309 + up_)], 9, 8, 'red', 4); part(L, L.ell(hx + 3, 315 + up_, 3.4, 4.4), 'skin', 5); cuff(L, hx + 2, 310 + up_, 4, 3, 5)
+    _leg(L, (x - 1, hy), (x - 1 + near[0], 356 - near[1]), 1, near[2]); o = Layer(); _trunk(o, x + 1, 278, (x, 321), 1); _tail(o, x + 1, 288, -round(sw)); _collar(o, x + 2, 277, 'ground'); _ear_arm(o, x + 1, round(.5 - .5 * sw)); return ink(merge(L, (o, 0, bob)))
+def phone_walk_low(k=0):
+    """phone_walk with his eyes on the ground. k 0..8 may be a fraction: between two drawn poses only the legs go on. Same place and cord as phone_walk."""
+    return _phone_walk_low(k % 8).copy()
 
 if __name__ == '__main__':
     import time
