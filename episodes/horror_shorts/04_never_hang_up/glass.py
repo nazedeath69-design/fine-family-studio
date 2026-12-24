@@ -4,9 +4,9 @@ import sys, os; _d = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = 
 from engine.px import *
 from functools import lru_cache
 from wren import S, crv, grow, step
-GO, SEEN = .28, .69   # shares of T: the look begins to go down / it comes to rest, the whole print in the frame
-CATCH = .50           # share of T: the lamp light begins to catch the print; full at SEEN
-TRAVEL = 350          # px of the wall page; at T = 4.5 never more than 9 px a frame
+GO, SEEN = .10, .60   # shares of T: the look begins to go down / it comes to rest, the whole print in the frame
+CATCH = .26           # share of T: the lamp light begins to catch the print; full at SEEN
+TRAVEL = 350          # px of the wall page; at T = 3.7 never more than 11 px a frame
 FAR = .86             # the night outside slides less: the print is on the glass, not out there
 HT = H + TRAVEL
 PX, PY, PH = 131, 547, 69   # the print on the wall page: middle, height
@@ -130,18 +130,18 @@ def slide(u):   # 0..1 -> 0..1: soft start, even way down, soft stop
 def look(t, T): return round(TRAVEL * slide((t / T - GO) / (SEEN - GO)))
 def turn(t, T):
     y0 = look(t, T); s = np.s_[y0:y0 + H]; c, a = once(_front); img = outside(t, y0) * a[s] + c[s]; k = float(np.clip((t / T - CATCH) / (SEEN - CATCH), 0, 1)); k = k * k * (3 - 2 * k)
-    p = once(_print)[s] * (.24 + .46 * k); img += (once(_tint)[s] - img) * p[..., None]; return np.clip(img, 0, 255).astype(np.uint8)
+    p = once(_print)[s] * (.34 + .60 * k); img += (once(_tint)[s] + 40 * k - img) * p[..., None]; return np.clip(img, 0, 255).astype(np.uint8)
 
 if __name__ == '__main__':   # python3 glass.py [out dir]: contact sheet, neighbours, self-check
     import time; out = sys.argv[1] if len(sys.argv) > 1 else '/tmp/claude-0/s/087405508710/scratchpad/p4/glass'; os.makedirs(out, exist_ok=True)
-    for T in (4.5, 4.1, 5.):
-        n = round(T * FPS); y = [look(i / FPS, T) for i in range(n)]; d = np.diff(y); assert (d >= 0).all() and y[0] == 0 and y[-1] == TRAVEL and (T < 4.5 or d.max() <= 9) and abs(np.diff(d)).max() <= 2, d
+    for T in (3.7, 3.3, 4.5):
+        n = round(T * FPS); y = [look(i / FPS, T) for i in range(n)]; d = np.diff(y); assert (d >= 0).all() and y[0] == 0 and y[-1] == TRAVEL and (T < 3.7 or d.max() <= 11) and abs(np.diff(d)).max() <= 2, d
         for t in (0, T / 2, T - 1 / FPS): i = turn(t, T); assert i.shape == (H, W, 3) and i.dtype == np.uint8 and (i == turn(t, T)).all()
-    T = 4.5; g = once(_print) > 0; ry, rx = np.where(g); assert ry.min() > H and 60 < ry.min() - TRAVEL and ry.max() - TRAVEL < 290 and rx.max() < 230; print('print at rest: x', rx.min(), rx.max(), 'y', ry.min() - TRAVEL, ry.max() - TRAVEL)
+    T = 3.7; g = once(_print) > 0; ry, rx = np.where(g); assert ry.min() > H and 60 < ry.min() - TRAVEL and ry.max() - TRAVEL < 290 and rx.max() < 230; print('print at rest: x', rx.min(), rx.max(), 'y', ry.min() - TRAVEL, ry.max() - TRAVEL)
     c = []; ring = np.zeros_like(g); ring[PY - 40:PY + 40, PX - 38:PX + 40] = True; ring &= ~g; lum = []
     for i in range(round(T * FPS)):
         a = time.time(); f = turn(i / FPS, T); c.append(time.time() - a)
         if i / FPS >= SEEN * T: q = f.mean(2); lum.append(q[(once(_print) > .7)[TRAVEL:]].mean() - q[ring[TRAVEL:]].mean())
-    assert min(lum) > 45, min(lum); print('frame %.3f, first %.1f s, slowest later %.3f; print lighter than the glass by %.0f..%.0f; peak %d px' % (np.median(c), c[0], max(c[1:]), min(lum), max(lum), max(np.diff([look(i / FPS, T) for i in range(135)]))))
+    assert min(lum) > 80, min(lum); print('frame %.3f, first %.1f s, slowest later %.3f; print lighter than the glass by %.0f..%.0f; peak %d px' % (np.median(c), c[0], max(c[1:]), min(lum), max(lum), max(np.diff([look(i / FPS, T) for i in range(round(T * FPS))]))))
     save(np.hstack([turn(t, T) for t in (0, .25 * T, .5 * T, .75 * T, T - 1 / FPS)]), f'{out}/turn.png', 1); save(turn(T - 1 / FPS, T), f'{out}/rest.png', 3); save(turn(.2 * T, T), f'{out}/top.png', 3)
     for n, u in (('start', GO), ('fast', .5), ('stop', SEEN)): save(np.hstack([turn(u * T + (i - 4) / FPS, T) for i in range(8)]), f'{out}/{n}.png', 1)

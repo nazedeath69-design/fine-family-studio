@@ -2,7 +2,7 @@ import sys, os; _d = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = 
 from engine.px import *
 # Wren's face in the phone box: ear (first picture of the video), cup, did, behind. And the red glazing bars with the fog behind him.
 import numpy as np, hashlib, wren
-from wren import S, part, tone, step, grow, lock, shape, strand, tube, ease
+from wren import S, part, tone, step, grow, lock, shape, strand, tube, ease, crv
 from film_art import art
 # all times are shares of T
 VOICE, GAZE, HOLD, TELL = .03, .15, .41, .76                  # ear: the voice speaks, eyes widen / eyes go to the receiver / they come back to us / the only blink, while he tells
@@ -91,16 +91,29 @@ def dim_(L, cx, cy):
     k = (L.m > 0) & (L.m != MATS['skin']); [step(L, k & (((L.xx - cx) / rx) ** 2 + ((L.yy - cy) / ry) ** 2 > 1), -1) for rx, ry in ((165, 180), (205, 245))]; return L
 
 # ------------------------------------------------------------------ ear
-def ear(t, T):   # his mouth is shut, and his own voice speaks
-    u = t / T; Z = (1.42, -44, -68); fl = flick(t); w = go(u, VOICE, VOICE + .05); back = go(u, HOLD, HOLD + .05); calm = go(u, HOLD + .06, HOLD + .2)
+EZ = (1.2, -43, -8)                                                            # his place: left and lower, so the window on screen right is free
+@cached
+def _pale():   # the fog in the lamp light, lighter round the one who stands in it
+    L = Layer(); b = blobs(L.m.shape, 23, 60, 3); d = np.hypot((L.xx - 232) / 105, (L.yy - 110) / 190); L.put(L.m == 0, 'fog1', np.clip(.74 - .40 * d + .07 * b, .06, .80)); return L
+def _tall(q):   # outside, close to the glass: long coat, long neck, long head bent down to him. q 0..1 = how far it has leaned
+    L = Layer(); x, y, a, r = 233 - 13 * q, 49 + 12 * q, np.radians(15 + 17 * q), 1 + .14 * q; s_, k_ = np.sin(a), np.cos(a); c = lambda *p: crv(list(p), False)
+    X, Y = ((L.xx - x) * k_ - (L.yy - y) * s_) / r, ((L.xx - x) * s_ + (L.yy - y) * k_) / r                  # the head's own axes: the crown sinks towards him, the chin stays at the neck
+    M = np.abs(X) < np.interp(Y, (-30, -28, -24, -17, -7, 6, 15, 21, 26, 29, 31), (0, 5, 9, 12.2, 13.4, 12.8, 11.8, 10.6, 8.4, 5, 0))                                     # long and narrow, with a jaw
+    p = c((x + 10 * s_, y + 10 * k_), (x + 32 * r * s_, y + 32 * r * k_), (242 - q, 108), (241, 124))
+    for i, (u, v) in enumerate(p): M |= L.ell(u, v, 5.6 + 3.4 * (i / len(p)) ** 3, 5.6)
+    M |= L.poly(c((233, 100), (230, 108), (222, 112), (212, 116), (208, 124), (207, 142), (209, 200), (207, 300), (203, 420)) + c((276, 420), (270, 300), (267, 200), (268, 142), (267, 124), (263, 116), (255, 112), (250, 108), (248, 100)))
+    L.put(M, 'void', S(1)); L.put(M & ~(sh(M, 1, 0) & sh(M, 0, 1)), 'fog1', S(7)); return L
+def ear(t, T):   # his mouth is shut, and his own voice speaks. Behind him, at the glass, stands somebody; he has not noticed
+    u = t / T; Z = EZ; z = Z[0]; fl = flick(t); w = go(u, VOICE, VOICE + .05); back = go(u, HOLD, HOLD + .05); calm = go(u, HOLD + .06, HOLD + .2)
     g = go(u, GAZE, GAZE + .04) - back; over = bump(u, GAZE + .035, GAZE + .09) - bump(u, HOLD + .045, HOLD + .10)
-    dx = round((-7.5 * g - .7 * over + .7 * bump(u, GAZE - .035, GAZE)) * 1.42) / 1.42; dy = round(1.4 * g) / 1.42; up = 11 + 3 * w - 2 * calm
-    op = blink(t - TELL * T); iris = round(1 - .14 * w + .06 * calm, 2)
+    dx = round((-7.5 * g - .7 * over + .7 * bump(u, GAZE - .035, GAZE)) * z) / z; dy = round(1.4 * g) / z; up = 13 + 1.6 * w - .8 * calm
+    op = blink(t - TELL * T); iris = round(.92 - .08 * w + .03 * calm, 2)
     nod = round(-2 * bump(u, VOICE, VOICE + .10) + 1.4 * go(u, GAZE, GAZE + .08) - 1.4 * go(u, HOLD, HOLD + .1) + 1.2 * bump(u, TELL - .04, TELL + .12)); lean = round(2 * go(u, GAZE - .01, GAZE + .09) - 1.4 * go(u, HOLD, HOLD + .12))   # he shrinks from the receiver
-    br = breath(t); C = lambda n: D_(Z, 140, 170, n); H_ = lambda n, *a: (P_(*Z, n, *a), lean, nod, fl)
-    P = box_(t, (-34, 33, 234, 300), (-60, 84, 214, 344, 474), 1, round(2 - 4 * u))
-    P += [(C('f_back'), 0, br, fl), H_('f_head'), (E_(*Z, 'f_eyes', lid(up, op), dx, dy, iris), lean, nod, fl), (E_(*Z, 'f_brows', mood(w - .5 * calm)), lean, nod, fl), H_('f_mouth', 'calm'), H_('f_hat'), (C('f_body'), 0, br, fl), (C('phone_arm'), round(lean * .5), nod, fl)]
-    return motes(cord(compose(P), 76 + round(lean * .5), 303 + nod, t, 58), t)
+    br = breath(t); C = lambda n: D_(Z, 122, 196, n); H_ = lambda n, *a: (P_(*Z, n, *a), lean, nod, fl)
+    P = box_(t, (-34, 40, 172, 290), (-150, -14, 194, 330, 466), 1, 0); q = round(48 * go(u, -.10, 1.05)) / 48
+    P[:4] = [(got('pale', _pale), 0, 0, 1), P[1], P[3], (got(('tall', q), lambda: _tall(q)), 0, 0, 1)]   # nothing lies over the black one but the bars
+    P += [(C('f_back'), 0, br, fl), H_('f_head'), (E_(*Z, 'f_eyes', lid(up, op), dx, dy, iris), lean, nod, fl), (E_(*Z, 'f_brows', mood(.75 + .25 * w - .25 * calm)), lean, nod, fl), H_('f_mouth', 'uneasy'), H_('f_hat'), (C('f_body'), 0, br, fl), (C('phone_arm'), round(lean * .5), nod, fl)]
+    return motes(cord(compose(P), 84.5 * z + Z[1] + round(lean * .5), 261.3 * z + Z[2] + nod, t, 50), t)
 
 # ------------------------------------------------------------------ cup
 CUP_A, CUP_B = (52, 178), (69, 250)                                                 # in his own coordinates: ear cup and mouth cup of the receiver, held a little off his ear and turned to us

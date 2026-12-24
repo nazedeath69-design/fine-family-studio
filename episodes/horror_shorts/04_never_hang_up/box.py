@@ -8,7 +8,7 @@ from film_art import art
 
 # shares of T
 COVER, SWAP, CLEAR = .18, .58, .92     # box: the fog bank begins to come over the far trees; stands thickest in front of the thing (it is taken away there); has gone by
-LEAN, LEANT = .62, .90                 # alone: the word "alone", its head comes out from before the trunk; it has stopped
+LEAN, LEANT = .24, .60                 # alone: its head and shoulder begin to come out from before the trunk (a creature by .45); it has stopped
 FOG, MIST, WARM = (84, 116, 138), (112, 146, 164), (214, 130, 78)
 
 # ---------------------------------------------------------------- tools
@@ -163,29 +163,37 @@ def a_wren(k):   # from behind, the receiver at his right ear, a bit of cheek; d
 def a_kiosk(k): return kiosk(AZ, a_wren(k), 4, -2, AX, AF, 1)
 # ---- the one who watches: a real trunk, and before it somebody as black and as broad as it
 NX, NY = 244, 160                                 # the root of its neck
-def bark(L, k, seed): g = streaks(L.m.shape, seed, 4, 18, axis=0, keep=.35); L.put(k, 'near', np.clip(.13 + .08 * g, .03, 1))
+@lru_cache(None)
+def grain(shape, seed): return streaks(shape, seed, 4, 18, axis=0, keep=.35)
+def bark(L, k, seed): g = grain(L.m.shape, seed); L.put(k, 'near', np.clip(.13 + .08 * g, .03, 1))
 @cached
 def a_tree():   # its foot spreads slowly to the left: what stands before it begins inside that line
-    L = Layer(); bare(L, 250, H + PAD, 45, 'near', 90, .22, [(70, 146, 74), (30, 128, 70), (4, 60, 60)], -1); g = streaks(L.m.shape, 90, 3, 14, axis=0, keep=.35)
-    k = L.poly(crv([(228, 96), (226, 128), (222, 156), (216, 184), (212, 216), (209, 262), (208, 320), (203, 400), (193, 520)], False) + [(330, 520), (330, 96)]) & (L.xx < 240 - 2 * g); k |= L.rect(226, 96, 80, 440); L.put(k, 'near', np.clip(.24 + .07 * g - .0010 * (L.xx - 200), 0, 1)); return L
+    L = Layer(); bare(L, 250, H + PAD, 45, 'near', 90, .22, [(14, 158, 56), (-8, 140, 60), (-20, 60, 60)], -1); g = streaks(L.m.shape, 90, 3, 14, axis=0, keep=.35)
+    k = L.poly(crv([(233, 20), (229, 80), (226, 128), (222, 156), (216, 184), (212, 216), (209, 262), (208, 320), (203, 400), (193, 520)], False) + [(330, 520), (330, 20)]) & (L.xx < 240 - 2 * g); k |= L.rect(230, 80, 80, 460); L.put(k, 'near', np.clip(.24 + .07 * g - .0010 * (L.xx - 200), 0, 1)); return L
 @cached
-def a_body(): L = Layer(); bark(L, L.poly(crv([(NX - 6, 142), (NX - 14, 153), (NX - 26, 162), (NX - 36, 174), (NX - 40, 198), (NX - 41, 250), (NX - 42, 320), (NX - 46, 400), (NX - 56, 520)], False) + [(330, 520), (330, 190), (276, 164), (256, 150), (250, 142)]), 91); return L
-@cached
-def a_head(): L = Layer(); bark(L, L.ell(NX, NY - 47, 15.5, 26) | L.poly([(NX - 9, NY - 34), (NX + 9, NY - 34), (NX + 11, NY + 6), (NX - 11, NY + 6)]), 92); return L
+def a_body(): L = Layer(); bark(L, L.poly(crv([(NX - 5, 146), (NX - 12, 155), (NX - 22, 161), (NX - 30, 171), (NX - 32, 192), (NX - 28, 246), (NX - 32, 320), (NX - 40, 400), (NX - 52, 520)], False) + [(330, 520), (330, 190), (NX + 32, 173), (NX + 22, 161), (NX + 12, 155), (NX + 5, 146)]), 91); return L
+def a_head(deg):   # long and narrow, on a long neck; leaned by deg round the root of the neck
+    L = Layer(); a = np.radians(deg); X, Y = (L.xx - NX) * np.cos(a) - (L.yy - NY) * np.sin(a), (L.xx - NX) * np.sin(a) + (L.yy - NY) * np.cos(a)
+    bark(L, np.abs(X) < np.interp(Y, (-83, -81, -77, -70, -60, -47, -38, -32, -28, -25, -22, -12, -4, 8), (0, 5, 9, 12, 13, 12.6, 11.6, 10.2, 8.2, 6, 5, 5, 7, 14)), 92); return L
+once = lru_cache(None)(lambda f: f())
+OUT = 42                                          # px its shoulder comes out
 @lru_cache(None)
-def a_thing(d, s):   # d = quarters of a degree its head has leaned, s = pixels its shoulder has come out from before the trunk
-    f, m = flat((a_tree(), 0, 0, 1), (a_body(), 10 - s, 0, 1.75 - .75 * s / 8), (wren.tilt(a_head(), d / 4, NX, NY), (10 - s) // 3, 0, 1.75 - .75 * s / 8)); e = m & ~sh(m, 1, 0); w = np.clip(1 - np.abs(YY - 230) / 150, 0, 1)   # the edge that looks to the lamp
-    f[e] = mix(f, (104, 70, 58), hard(w, 5) * .8)[e]; return f, m
+def a_thing(d, s):   # d = quarters of a degree its head has leaned, s = pixels its shoulder has come out from before the trunk; the coat leans from the ground
+    li = 1.75 - .75 * min(1, s / 8); b, c, n = once(a_body).copy(), a_head(d / 4), np.arange(H + 2 * PAD) - PAD
+    i = np.clip(np.arange(W + 2 * PAD)[None] + np.round(s * np.clip(470 - n, 0, None) / 310).astype(int)[:, None], 0, W + 2 * PAD - 1); b.m, b.s, b.e = (np.take_along_axis(q, i, 1) for q in (b.m, b.s, b.e))
+    f, m = flat((once(a_tree), 0, 0, 1), (b, 10, 0, li), (c, 10 - s, round(s / 6), li)); k = ((sh(at(b), 10, 0) > 0) | (sh(at(c), 10 - s, round(s / 6)) > 0))[..., None]; w = np.clip(1.6 - np.abs(YY - 170) / 150, 0, 1) * min(1, .45 + s / 12)   # the edge that looks to the lamp
+    e = m & ~sh(m, 1, 0); col = np.where(k, (214., 134., 84.), (104., 70., 58.)).astype(np.float32); f[e] = (f + (col - f) * (hard(w, 5) * np.where(k[..., 0], .9, .8))[..., None])[e]; return f, m
+def a_pale(): return hard(np.clip(1.15 - np.hypot((XX - 196) / 70, (YY - 120) / 90), 0, 1), 8) * .52   # lighter fog behind its head
 def alone(t, T):
     u = t / T; img = a_back().copy(); img = drift(img, t + 50, MIST, .46, WZ - 110, AF - 10, 5, (13, 8)); img = bank(img, 20 + 34 * t, WZ + 34, 52, 60, .5); img = bank(img, 214 - 16 * t, WZ - 20, 44, 40, .34); f = 1 + .03 * np.sin(t * 2.3)
     img = glow(img, AX, AF - 62, 104, .46 * f, 1.1); img = lay(img, a_kiosk(int(np.sin(t * 2.2) > 0))); img = glow(img, AX + 8, AF - 106, 24, .34 * f)
-    img = wet(img, AF + 3, a_wet(), t); img = drift(img, t * 1.5 + 20, FOG, .40, AF - 26, AF + 60, 6, (11, 6)); img = lay(img, flat_front())
-    q = float(ease((u - LEAN + .07) / (LEANT - LEAN + .07))); return lay(img, a_thing(round(4 * 16 * q), round(8 * q)))   # it needs .07 until one can see it
+    img = wet(img, AF + 3, a_wet(), t); img = drift(img, t * 1.5 + 20, FOG, .40, AF - 26, AF + 60, 6, (11, 6)); img = mix(img, (132, 164, 178), once(a_pale)); img = lay(img, flat_front())
+    q = float(ease((u - LEAN) / (LEANT - LEAN))); return lay(img, a_thing(round(4 * (13 * q + 4 * ease((u - LEANT) / (1 - LEANT)))), round(OUT * q)))   # then the head sinks on, very slowly
 @lru_cache(None)
 def flat_front(): return flat((a_front(), 0, 0, 1))
 
 if __name__ == '__main__':
-    import time; O = sys.argv[1] if len(sys.argv) > 1 else '/tmp/claude-0/s/087405508710/scratchpad/p4/box'; SHOTS = dict(box=2.4, alone=3.8)
+    import time; O = sys.argv[1] if len(sys.argv) > 1 else '/tmp/claude-0/s/087405508710/scratchpad/p4/box'; SHOTS = dict(box=2.4, alone=3.2)
     for n, T in SHOTS.items():
         f = globals()[n]; b = time.time(); f(0, T); b = time.time() - b; c = []
         for t in np.arange(0, T, 1 / FPS): a = time.time(); i = f(t, T); c.append(time.time() - a)

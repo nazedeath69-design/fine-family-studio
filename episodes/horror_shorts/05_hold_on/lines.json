@@ -1,0 +1,10 @@
+[
+{"who": "hor", "emo": "quiet", "text": "There's a handprint on the glass. It's on your side."},
+{"who": "hor", "emo": "scared", "text": "Hold on.", "fx": "phone"},
+{"who": "hor", "emo": "tender", "text": "Hang up.", "fx": "phone2"},
+{"who": "hor", "emo": "quiet", "text": "Two voices. Both mine."},
+{"who": "hor", "emo": "quiet", "text": "One of them is scared. One of them is kind."},
+{"who": "els", "emo": "neutral", "text": "One. Two. Three.", "fx": "line"},
+{"who": "hor", "emo": "cold", "text": "One of them is wrong."},
+{"who": "els", "emo": "neutral", "text": "Four. Five. Six.", "fx": "line"}
+]

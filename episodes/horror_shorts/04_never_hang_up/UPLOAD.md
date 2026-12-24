@@ -1,6 +1,6 @@
-# Upload text: Never Hang Up First, Part 1 (paused by the director on 24 Dec 2026, first full render done, not checked, not uploaded)
+# Upload text: Never Hang Up First, Part 1 (not uploaded: waits for the director's word)
 
-**Title:** This Phone Has One Rule... Never Hang Up First #shorts
+**Title:** I Picked Up the Phone. The Voice Was Mine. #shorts
 
 **Description:**
 It rings every night at thirteen minutes past three. This time I picked it up, and the voice on the phone was mine.
@@ -17,7 +17,7 @@ CC0, with thanks to oldbunny (the bell), Groschi (the open line), unfa (the cloc
 
 #shorts #horror #pixelart #scarystories #horrorstory
 
-**Pinned comment:** Look at the trees again. How many of them are trees?
+**Pinned comment:** When did you first see it behind him?
 
 **Related video (YouTube Studio, on the Short):** This Bus Stop Has One Rule... (Part 3): it ends with this phone ringing.
 
@@ -25,4 +25,4 @@ CC0, with thanks to oldbunny (the bell), Groschi (the open line), unfa (the cloc
 
 **Thumbnail:** `thumb.png` (made by `brand/thumbs.py`). YouTube Studio on a computer: Content > Shorts > open the Short > Upload file.
 
-**Next:** Part 2 (HANG UP / HOLD ON), then the long film, then Part 3: `../../horror_long/02_the_operator/SHORTS_OUTLINE.md`. Don't promise or link the film here: it isn't out.
+**Next:** Part 2 (`../05_hold_on/`, HANG UP / HOLD ON), then the long film, then Part 3: `../../horror_long/02_the_operator/SHORTS_OUTLINE.md`. Don't promise or link the film here: it isn't out.

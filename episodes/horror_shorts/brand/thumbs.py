@@ -21,6 +21,15 @@ def part1():   # staged like part 2: the rule on the left, and the man who said 
 def part2(): return words(counter_close.shot_behind(4.3, 5.03), 298, 'I BROKE IT', 'PART 2')
 def part3(): return words(door.hook(.4, 3.9), 298, 'I STAYED', 'PART 3')
 def phone1(): return words(face.ear(.5, 2.9), 298, "IT'S ME", 'PART 1')
+def phone2():   # the choice: two cold reflections of him in the panes, the left one frightened, the right one calm, and he looks at us
+    f = face; bg = f.box_(1., (-34, 33, 234, 300), (-60, 84, 214, 344, 474)); img = compose(bg)
+    for x, up_, look, mood, mouth in ((-124, 14, -1, 1., 'wide'), (80, 9, -5, 0., 'calm')):
+        Z = 1.05, x, -40; q = [f.P_(*Z, 'f_back'), f.P_(*Z, 'f_head'), f.E_(*Z, 'f_eyes', f.lids(up_), look, 0), f.E_(*Z, 'f_brows', f.mood(mood, 'calm')), f.P_(*Z, 'f_mouth', mouth), f.P_(*Z, 'f_hat'), f.P_(*Z, 'f_body')]
+        k = np.any([L.m[PAD:PAD + H, PAD:PAD + W] > 0 for L in q], 0); g = compose([(L, 0, 0, 1) for L in q]).mean(2, keepdims=True); img[k] = np.clip(img * .25 + g * (.42, .72, .92), 0, 255).astype(np.uint8)[k]
+    Z = 1.15, -2, -38; P = lambda n, *a: (f.P_(*Z, n, *a), 0, 0, 1); C = lambda n: (f.D_(Z, 135, 150, n), 0, 0, 1)
+    him = [C('f_back'), P('f_head'), (f.E_(*Z, 'f_eyes', f.lids(14), 0, 0, .86), 0, 0, 1), (f.E_(*Z, 'f_brows', f.mood(.75)), 0, 0, 1), P('f_mouth', 'calm'), P('f_hat'), C('f_body'), C('phone_arm')]
+    k = np.any([L.m[PAD:PAD + H, PAD:PAD + W] > 0 for L, *_ in him], 0); img[k] = compose(him)[k]; img = f.cord(img, 95, 263, 1., 76)
+    im = Image.fromarray(img); d = ImageDraw.Draw(im); d.fontmode = '1'; t = 'HANG UP'; g = fnt(40, True); d.text((round((W - d.textlength(t, g)) / 2), 252), t, font=g, fill=(176, 222, 255), stroke_width=4, stroke_fill=(5, 8, 14)); return words(np.array(im), 298, 'HOLD ON?', 'PART 2')
 
 if __name__ == '__main__':
-    for f, ep in ((part1, '01_never_wait_alone'), (part2, '02_now_there_are_two'), (part3, '03_stay'), (phone1, '04_never_hang_up')): i = f(); assert i.shape == (H, W, 3); save(i, f'{D}/../{ep}/thumb.png', 8)
+    for f, ep in ((part1, '01_never_wait_alone'), (part2, '02_now_there_are_two'), (part3, '03_stay'), (phone1, '04_never_hang_up'), (phone2, '05_hold_on')): i = f(); assert i.shape == (H, W, 3); save(i, f'{D}/../{ep}/thumb.png', 4 if f is phone2 else 8)

@@ -3,28 +3,27 @@ import sys, os; D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [
 from engine.px import *
 from engine.short import *
 TMP = os.environ.get('HS_TMP', '/tmp/hs04'); OUT = f'{D}/never_hang_up.mp4'
-L, VO, T0, T1 = timeline(D, [.02, .55, .50, .85, .75, .65, 1.05, .75, .65])
+L, VO, T0, T1 = timeline(D, [.02, .45, .40, .60, .60, .50, .75, .60, .50])
 word = lambda i, n: T0[i] + VO[i]['words'][n][1]   # when word n of line i starts
-LOOK = T1[8] + .85                                   # he has turned: what he sees
-cut = cuts([('ear', 0), ('cup', word(1, 5) - .08), ('box', T0[2] - .25), ('clock', T0[3] - .25), ('card', T0[4] - .3), ('did', T0[5] - .3), ('coin', T0[6] - .3), ('alone', T0[7] - .35), ('behind', T0[8] - .15), ('turn', LOOK), ('black', LOOK + 4.5)], LOOK + 5.2)
+LOOK = T1[8] + .60                                   # he has turned: what he sees
+cut = cuts([('ear', 0), ('cup', word(1, 5) - .08), ('box', T0[2] - .25), ('clock', T0[3] - .25), ('card', T0[4] - .3), ('did', T0[5] - .3), ('coin', T0[6] - .3), ('alone', T0[7] - .35), ('behind', T0[8] - .15), ('turn', LOOK)], LOOK + 3.7)   # ends on the print: the next frame is frame 1 again
 S = {n: a / FPS for n, a, b in cut}; LEN = {n: (b - a) / FPS for n, a, b in cut}; NF = cut[-1][2]; CAP = captions(L, VO, T0, T1)
 WIDE = ('box', 'alone'); MOD = dict(ear='face', cup='face', did='face', behind='face', box='box', alone='box', clock='phone', card='phone', coin='phone', turn='glass')
-WARP = {'coin': (word(6, 8) - S['coin'], .58), 'alone': (word(7, 6) - S['alone'], .62), 'card': (word(4, 3) - S['card'], .42)}   # {shot: (second in the edit, share of T in the art)}: a moment in the art that has to fall on a word
+WARP = {'coin': (word(6, 6) - S['coin'], .58), 'alone': (word(7, 6) - S['alone'], .42), 'card': (word(4, 3) - S['card'], .42)}   # {shot: (second in the edit, share of T in the art)}: a moment in the art that has to fall on a word
 def shot(name, t, T):
     if name in WARP: s, q = WARP[name]; q *= T; t = t / s * q if t < s else q + (t - s) / (T - s) * (T - q)
     return getattr(__import__(MOD[name]), name)(min(t, T - .5 / FPS), T)
 def frame(i):
     name, a, b = next(c for c in cut if c[1] <= i < c[2]); t = (i - a) / FPS; now = i / FPS
-    if name == 'black': return np.zeros((H, W, 3), np.uint8)
     img = shot(name, t, (b - a) / FPS).copy()
     if now >= S['box']: img = hud(img, 'NIGHT 42', 'TIME: 3:13', now - S['box'], name == 'clock' and t < 1)   # it never changes
-    y = 368 if name in WIDE else 300; return caption(mark(img, y + 22), now, CAP, y)
+    y = 360 if name in WIDE else 300; return caption(mark(img, y + 22), now, CAP, y)
 def mix():
     N = round(NF / FPS * SR); bed, fx = np.zeros((N, 2), np.float32), np.zeros((N, 2), np.float32); A = lambda n: f'{D}/../01_never_wait_alone/sfx/{n}.mp3'; B = lambda n: f'{D}/../02_now_there_are_two/sfx/{n}.mp3'; O = lambda n: f'{D}/../../horror_long/02_the_operator/sfx/{n}.mp3'; Q = f'{D}/../../../skills/fine-family-studio/assets/sfx/p1'
     END = NF / FPS; beat = load(f'{Q}/heartbeat.mp3'); heart = lambda a, b, db: put(fx, beat[:round((b - a) * SR)], a, db, .3, .1); at = lambda n, q: S[n] + q * LEN[n]
     ring = lambda t, db: put(fx, load(O('bell'), 0, 2.2, af='highpass=f=300,lowpass=f=1500,aecho=0.8:0.6:120|260|430:0.4|0.28|0.18'), t, db, .02, .8, .2)
     # beds: wind outside; the open line, close when we are at the receiver, thin when we are out in the fog; dread that stops when he turns round
-    put(bed, load(A('wind'), 10, END), 0, -40, .02, .5); put(bed, load(A('drone'), 4, LOOK + .2), 0, -33, .02, .5); wire = np.concatenate([load(O('crackle'), 0, 10.4, af='highpass=f=400,lowpass=f=3200')] * 5)
+    put(bed, load(A('wind'), 10, END), 0, -40, .02, .3); put(bed, load(A('drone'), 4, LOOK + .2), 0, -33, .02, .5); wire = np.concatenate([load(O('crackle'), 0, 10.4, af='highpass=f=400,lowpass=f=3200')] * 5)
     for n, a, b in cut: put(bed, wire[:round((b - a) / FPS * SR) + 2400], a / FPS, -46 if n in ('box', 'alone') else -36 if n in ('ear', 'cup', 'did', 'behind') else -41, .02, .05, -.15)
     put(bed, load(B('strings'), 0, LOOK - S['coin']), S['coin'], -36, 1.5, .25)
     # he has just picked it up; the bell of every other night

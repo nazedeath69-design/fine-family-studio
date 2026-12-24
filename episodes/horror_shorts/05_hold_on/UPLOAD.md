@@ -1,0 +1,25 @@
+# Upload text: Never Hang Up First, Part 2: Hold On (not uploaded: goes up after Part 1, on the director's word)
+
+**Title:** Two Voices on the Phone. Both Are Mine. #shorts
+
+**Description:**
+One of them says hold on. One of them says hang up. One of them is wrong.
+The rule on the wall: never hang up first. What would you do?
+
+An original pixel horror story by LifeOfTravelerOG.
+
+Sounds: real recordings from Freesound.
+"Coathanger Clothes Hanger" by dersuperanton (https://freesound.org/s/435556) and "WOODFric_Wood Creak 01_KVV AUDIO_FREE" by KVV_Audio (https://freesound.org/s/796507), both CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), trimmed.
+CC0, with thanks to Ligidium and zembacraftworks (the hand on the glass), Groschi (the open line), Sheyvan, Kinoton, waveplaySFX, Infinita08, seth-m, rightaway, szegvari and patobottos.
+
+#shorts #horror #pixelart #scarystories #horrorstory
+
+**Pinned comment:** HANG UP or HOLD ON? The top answer decides Part 3.
+
+**Related video (YouTube Studio, on the Short):** Part 1, "I Picked Up the Phone. The Voice Was Mine."
+
+**Tags:** pixel horror, horror shorts, scary story, phone booth horror, two voices, what would you do, pixel art animation, creepy story
+
+**Thumbnail:** `thumb.png` (made by `brand/thumbs.py`). YouTube Studio on a computer: Content > Shorts > open the Short > Upload file.
+
+**Next:** the long film (`../../horror_long/02_the_operator/`), then Part 3: count the comments first, then write it (`SHORTS_OUTLINE.md`). Don't promise or link the film here: it isn't out.
