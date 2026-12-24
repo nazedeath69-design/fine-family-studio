@@ -37,7 +37,7 @@ def frame(i):
         clock = '3:00 AM' if now < OFF else '3:01 AM' if now < S['arrive'] else '3:13 AM'; hot = any(0 <= now - x < .9 for x in (ON, S['leave']))
         img = hud(img, clock, f"WAITING: {2 if ON <= now < S['leave'] else 1}", now - S['dark'] + .6, hot)   # half typed at the cut, so it can be read before the lamp dies
         if name == 'dark' and now > ON + .75: img = tag(img, 206, 232, 188, 250, '?', now - ON - .75)
-    y = 368 if name in ('dark', 'arrive', 'leave') else 282 if name == 'counting' else 300; return caption(mark(img, y + 22), now, CAP, y)
+    y = 360 if name in ('dark', 'arrive', 'leave') else 282 if name == 'counting' else 300; return caption(mark(img, y + 22), now, CAP, y)
 def mix():
     N = round(NF / FPS * SR); bed, fx = np.zeros((N, 2), np.float32), np.zeros((N, 2), np.float32); X = lambda n: f'{D}/../sfx/{n}.mp3'; heart = f'{D}/../../../../skills/fine-family-studio/assets/sfx/p1/heartbeat.mp3'
     END = NF / FPS; one = S['one']; tail = .3; at = lambda n, q: S[n] + q * LEN[n]   # everything stops dead at "one"
