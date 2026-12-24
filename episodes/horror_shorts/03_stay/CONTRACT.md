@@ -10,7 +10,7 @@ Continuity: night 41, snow on roof and ground, few flakes. The newcomer sits LEF
 ## Shots: file, function, about how long, what we see
 | file | function | s | line spoken | picture |
 |---|---|---|---|---|
-| door.py | hook | 3.4 | You told me to stay. / So I let the doors close. | FRAME 1 STOPS THE THUMB. Wren chest up, facing us, his back to the open door of Bus 13; behind him sick golden light, rows of dark men in wide hats staring ahead, one empty lit seat with a hat on it. The door leaves are ALREADY folding shut behind him at frame 1 and go on slowly. His eyes: afraid, decided; he glances back once |
+| door.py | hook | 3.4 | You told me to stay. / So I didn't get on. | FRAME 1 STOPS THE THUMB. Wren chest up, facing us, his back to the open door of Bus 13; behind him sick golden light, rows of dark men in wide hats staring ahead, one empty lit seat with a hat on it. The door leaves are ALREADY folding shut behind him at frame 1 and go on slowly. His eyes: afraid, decided; he glances back once |
 | counter3.py | rise | 2.5 | Then the thing on the bench stood up. | the snowy stop, wide, seen from the bus. The newcomer left, on her phone. The Counter unfolds from its seat until its antlers press against the roof; snow dust falls |
 | counter3.py | count | 6 | COUNTER: Ninety-eight. Ninety-nine. / WREN: It wasn't hunting me. It was counting to a hundred. | its plate, close. Two ember strokes; then every old tally mark wakes, one group after another, warm. A slow bird-like tilt |
 | past.py | left | 3.6 | Sixty-eight years ago, a driver left a little girl here. | the same stop then: warm lamp, heavy rain, green roof, no rule sign (`stop.py` shelter 'then'). Elsie in yellow, suitcase, one hand up to stop the bus; headlights sweep over her |

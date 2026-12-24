@@ -3,7 +3,7 @@
 **Title:** This Bus Stop Has One Rule... (Part 3) #shorts
 
 **Description:**
-You told me to stay. So I let the doors of Bus 13 close, and the last seat with them.
+You told me to stay. So I didn't get on Bus 13. I left the last seat empty.
 Then the thing on the bench stood up, and I found out what it had been counting.
 
 The whole story of the stranger, his notebook and the little girl in the yellow raincoat: https://www.youtube.com/watch?v=x9_th5q4ECc
