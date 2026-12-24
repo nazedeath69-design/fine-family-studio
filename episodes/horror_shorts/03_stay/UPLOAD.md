@@ -1,4 +1,4 @@
-# Upload text: Stay, Part 3 (not uploaded; the director says when, who can watch, and the AI-label answer)
+# Upload text: Stay, Part 3 (Public on LifeOfTravelerOG since 24 Dec 2026: https://www.youtube.com/watch?v=CFge7mPUnoA)
 
 **Title:** This Bus Stop Has One Rule... (Part 3) #shorts
 
