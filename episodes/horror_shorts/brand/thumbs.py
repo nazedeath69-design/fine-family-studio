@@ -1,6 +1,6 @@
 # Thumbnails of the Shorts, 2160x3840 (the size YouTube asks for), painted with the videos' own sprites.   python3 thumbs.py -> thumb.png in each episode folder
-import sys, os; D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(D, p) for p in ('..', '../cast', '../01_never_wait_alone', '../02_now_there_are_two')]
-import counter, wren, passenger, counter_close, wide
+import sys, os; D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(D, p) for p in ('..', '../cast', '../01_never_wait_alone', '../02_now_there_are_two', '../03_stay')]
+import counter, wren, passenger, counter_close, wide, door
 from engine.px import *
 from engine.short import mark
 
@@ -19,6 +19,7 @@ def part1():   # staged like part 2: the rule on the left, and the man who said 
             if c != '.': img[158 + dy + j, 110 + dx + k] = RAMP[MATS['eye'], min(6, int(c))]
     return words(bloom(img, 112 + dx, 159 + dy, 14, (220, 70, 20), .5, 3), 298, 'ONE RULE', 'PART 1')
 def part2(): return words(counter_close.shot_behind(4.3, 5.03), 298, 'I BROKE IT', 'PART 2')
+def part3(): return words(door.hook(.4, 3.9), 298, 'I STAYED', 'PART 3')
 
 if __name__ == '__main__':
-    for f, ep in ((part1, '01_never_wait_alone'), (part2, '02_now_there_are_two')): i = f(); assert i.shape == (H, W, 3); save(i, f'{D}/../{ep}/thumb.png', 8)
+    for f, ep in ((part1, '01_never_wait_alone'), (part2, '02_now_there_are_two'), (part3, '03_stay')): i = f(); assert i.shape == (H, W, 3); save(i, f'{D}/../{ep}/thumb.png', 8)

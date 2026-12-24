@@ -45,7 +45,7 @@ def arrow(img, x, y, c=(92, 214, 200)):
     for i in range(4): img[y + i:y + 7 - i, x + i] = c
     return img
 def hud(img, top, line, t, hot=False):   # clock and counter, typed on, on a darker patch; hot = the counter just changed
-    img = img.copy(); img[12:36, 10:78] = (img[12:36, 10:78] * .45).astype(np.uint8)
+    x = max(78, 25 + round(ImageDraw.Draw(Image.new('L', (4, 4))).textlength(top, fnt(8)))); img = img.copy(); img[12:36, 10:x] = (img[12:36, 10:x] * .45).astype(np.uint8)
     img = label(arrow(img, 14, 17), 21, 14, top, n=t * 14); return label(img, 14, 25, line, (255, 168, 84) if hot else (206, 222, 220), n=(t - .3) * 16)
 def tag(img, x, y, tx, ty, text, t):   # typed label with a thin leader line to a ringed dot
     if t < 0: return img

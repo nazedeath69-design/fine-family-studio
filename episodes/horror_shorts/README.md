@@ -5,7 +5,8 @@ One insane rule per Short, a hook in frame 1, a cliffhanger at the end. Vertical
 - `cast/`: Wren, the main character of every Short (`WREN.md`, `wren_sheet.png`). `python3 cast/lock.py <episode>` fails if he drifted or is missing.
 - `brand/`: `pfp.png`, `banner.png` (2560x1440, text inside the phone-safe middle), made by `brand.py`.
 - `01_never_wait_alone/`: `wide.py` (bus stop), `passenger.py`, `bus.py`, `counter.py` (shots), `CONTRACT.md` (cast, rules, shot list), `cast_sheet.py`, `UPLOAD.md` (title and description; the director uploads by hand).
-- `02_now_there_are_two/`: Part 2 (`make.py` timeline and mix, `counter_close.py`, `counter_wide.py`, `marks.py`, `newcomer.py`, `seat.py`, `CONTRACT.md`, `UPLOAD.md`). Part 3 follows the most popular comment, GET ON or STAY.
+- `02_now_there_are_two/`: Part 2 (`make.py` timeline and mix, `counter_close.py`, `counter_wide.py`, `marks.py`, `newcomer.py`, `seat.py`, `CONTRACT.md`, `UPLOAD.md`).
+- `03_stay/`: Part 3, Wren STAYS (the director's decision): `make.py`, `door.py`, `counter3.py`, `past.py`, `hats.py`, `reunion.py`, `leaving.py`, `CONTRACT.md`, `UPLOAD.md`. `film_art.py` brings characters of the long films (Elsie, Tobias) onto the tall canvas. Ends with the telephone that starts Never Hang Up First.
 - `engine/short.py`: the shared builder (cuts, captions, HUD, watermark `MARK`, mix, render) for Part 2 onwards. The director wants `LifeOfTravelerOG` on every video.
 - `brand/thumbs.py`: the thumbnails, one per part (Wren left, the threat right, a short line, a red PART plate). Add one for every new part.
 - Voices: `skills/fine-family-studio/tools/vo.py prep lines.json voice/prep.json` (characters `hor`, `str`; local Chatterbox), then `/opt/cbx/bin/python align.py` for word times.

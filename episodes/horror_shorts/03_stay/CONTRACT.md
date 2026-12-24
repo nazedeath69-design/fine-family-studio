@@ -1,0 +1,39 @@
+# Stay (Never Wait Alone, Part 3): story and build contract
+Pixel horror Short, 1080x1920, 30 fps, 45 to 60 s. The director's decision (24 Dec 2026): the answer is STAY. Look, cast and engine of Parts 1 and 2 (their `CONTRACT.md`, `../cast/WREN.md`). Canon: `../../horror_long/01_the_passenger/SCRIPT.md` and, for The Operator, its `lines.json` and `HUNT.md` (they win over its SCRIPT.md). Openings and endings: `../brand/CHANNEL.md`, section 4.
+
+## Story
+Wren turns down the last seat. The thing on the bench stands up: "Ninety-eight. Ninety-nine." It was never hunting: it is what is left of Elsie, 9, left here by a driver 68 years ago with a lie, "count to a hundred, somebody will come". Nobody on that bus rang the bell. Wren rings it. Every hat turns; the stranger of Part 1, bareheaded at the back, lifts his hat off the empty seat, gets off, and says "Sorry I'm late, Elsie." She reaches a hundred. He sits down beside her: two of them. The newcomer rides home without ever looking up. Wren walks on, because that road only goes one way, and ahead a phone rings (the next story, Never Hang Up First). No vote, no end card: it stops when the story stops.
+Must stay true for The Operator: she still sits there and still counts; the road goes one way; nobody says how Wren left. Show nothing of the phone box but one small red light in fog.
+Tone: dread, one brave small thing, warmth, a last chill. No gore, no shake, no jump scare, no flicker (under 3 big brightness changes a second), no camera moves but slow whole-pixel drifts.
+Continuity: night 41, snow on roof and ground, few flakes. The newcomer sits LEFT (as in `counter_wide.wide_alone`), always reading her phone. The Counter's place is RIGHT. The hats face forward and ignore Wren until the bell: only in `hats` do they turn. The Passenger wears no hat before he takes it from the seat, holds it to his chest in `late`, wears it in `two`.
+
+## Shots: file, function, about how long, what we see
+| file | function | s | line spoken | picture |
+|---|---|---|---|---|
+| door.py | hook | 3.4 | You told me to stay. / So I let the doors close. | FRAME 1 STOPS THE THUMB. Wren chest up, facing us, his back to the open door of Bus 13; behind him sick golden light, rows of dark men in wide hats staring ahead, one empty lit seat with a hat on it. The door leaves are ALREADY folding shut behind him at frame 1 and go on slowly. His eyes: afraid, decided; he glances back once |
+| counter3.py | rise | 2.5 | Then the thing on the bench stood up. | the snowy stop, wide, seen from the bus. The newcomer left, on her phone. The Counter unfolds from its seat until its antlers press against the roof; snow dust falls |
+| counter3.py | count | 6 | COUNTER: Ninety-eight. Ninety-nine. / WREN: It wasn't hunting me. It was counting to a hundred. | its plate, close. Two ember strokes; then every old tally mark wakes, one group after another, warm. A slow bird-like tilt |
+| past.py | left | 3.6 | Sixty-eight years ago, a driver left a little girl here. | the same stop then: warm lamp, heavy rain, green roof, no rule sign (`stop.py` shelter 'then'). Elsie in yellow, suitcase, one hand up to stop the bus; headlights sweep over her |
+| past.py | full | 4.6 | He said the bus was full. There was one seat left. | first her face in the bus door, looking up, hopeful, rain; on "one seat" (`t >= .5 * T`) the empty lit purple seat of 68 years ago between men in hats who look away |
+| past.py | away | 3.4 | He said, count to a hundred, and somebody will come. | out of the rear window: she waves, small, smaller; two hats in front of us do not turn |
+| door.py | bell | 2.4 | Nobody on that bus rang the bell. | close: a brass bell push with BELL / STOP on a chrome pole, dusty, cobweb, never touched; behind it, out of light, hats in rows |
+| door.py | ring | 1.8 | So I did. | same framing; Wren's hand (red sleeve, fur cuff, his skin) comes through the closing door gap and presses it at `.45 * T`; dust jumps, a STOPPING sign lights warm red |
+| hats.py | hats | 3.8 | Every hat turned. And one man picked his up. | down the aisle: all hats turn to us, row after row (no faces, only pale chins or dark); then a long pale hand lifts the hat with the ticket off the lit seat |
+| hats.py | driver | 2.8 | The stranger. He was the driver. | the Passenger's face, warm light, bareheaded; he puts the hat on; ashamed and brave. On "driver" his cap badge/uniform of 68 years ago shows for a moment as a dissolve over him |
+| reunion.py | late | 2.6 | PASSENGER: Sorry I'm late, Elsie. | in the snow: he stands small, hat held to his chest, her brown suitcase in his other hand, looking up at the huge thin thing that stands over him |
+| counter3.py | hundred | 3 | ELSIE: A hundred. | the plate glows warm all over, one soft swell; for the last half the girl in the yellow raincoat stands there instead, looking up, small smile, snow falling round her |
+| reunion.py | two | 4 | She still counts. But now there are two of them. | the bench, closer than the wide: the Counter and the Passenger side by side, hands on knees, the suitcase between them, warm lamp. At the left edge only the newcomer's elbow and glowing phone. Its long hand comes to rest on his |
+| leaving.py | home | 2.8 | The girl with the phone never even looked up. | she gets on an ordinary blue bus, warm light, thumb on her phone; the door shuts, it leaves; she sits in its window, still reading |
+| leaving.py | road | 6 | And me? That road only goes one way. | Wren from behind with his green backpack, walking away from us up the road between black trees into fog, smaller and smaller. After the words (`t >= .55 * T`) a tiny red light comes on in the fog ahead. He stops |
+
+## Rules for art
+- `name(t, T)` returns a 480x270x3 uint8 picture, without captions, HUD or watermark. It must work for any T near the one given: time everything in shares of T.
+- First line of a module: `import sys, os; _d = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [_d] + [os.path.join(_d, p) for p in ('..', '../cast', '../01_never_wait_alone', '../02_now_there_are_two')]` then `from engine.px import *`.
+- Vertical composition made for this frame: never a crop of a finished film shot. The main thing fills the frame and is lighter than what is behind it. Same finish as Parts 1 and 2: clusters, contours, rim light, hard dithered steps. No soft blur, no noise, no photo look.
+- The captions stand at y 296 to 338 in close shots, y 364 to 402 in wide ones (rise, left, late, home, road): keep the middle 200 px calm there, no face, hand or key object under them. HUD top left, y 12 to 36, x 10 to 78.
+- Reuse first: Parts 1 and 2 (`wide.parts()`, `counter_wide`, `counter_close`, `seat`, `bus`, `passenger`, `newcomer`, `marks`), Wren only from `../cast/wren.py`, and the long films through `from film_art import art` (see its head; `python3 film_art.py out.png` shows examples). Never import a horror_long module directly. If a painter in a long film returns a picture instead of a Layer, copy its idea, not its frame.
+- Shared layers are never painted on: copy first. `wide.parts()` is a shared dict: put back what you changed.
+- Every shot has something that moves for its whole length (snow, breath, blink, light), eased, with a small anticipation and a settle.
+- Under 0.15 s per frame after the first. One process at a time: four others share four cores.
+- Write only your own file. Only door.py's and leaving.py's owners may add NEW functions at the end of `../cast/wren.py` (small Edit, existing code untouched, `python3 ../cast/lock.py 03_stay` still passes for the old poses). No git, no edits of px.py, short.py, make.py, other people's files.
+- Look and fix at least three times: contact sheet with t = 0, .25T, .5T, .75T, T - 1/30, looked at at full size. Self-check at the end of the file under `if __name__ == '__main__'`: every function returns the right shape and type at t = 0, T/2, T - 1/30.
