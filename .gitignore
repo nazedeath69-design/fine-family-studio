@@ -41,3 +41,7 @@ episodes/horror_long/01_the_passenger/the_passenger_subtitled.mp4
 episodes/horror_long/02_the_operator/the_operator.mp4
 episodes/horror_long/02_the_operator/the_operator_clean.mp4
 episodes/horror_long/02_the_operator/thumb.png
+
+# second cuts, not published yet
+episodes/horror_shorts/*/v2/*.mp4
+episodes/horror_shorts/*/v2/*.png
