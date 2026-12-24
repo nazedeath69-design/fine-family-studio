@@ -1,4 +1,6 @@
-# Upload text: The Passenger (planned by the director on 23 Dec 2026, posted through vidIQ: Unlisted at 1 AM Philippine time on 24 Dec, Public at 3 AM)
+# Upload text: The Passenger (posted Unlisted on 24 Dec 2026, 8:36 AM Philippine time; Public about two hours later)
+
+**Link:** https://www.youtube.com/watch?v=x9_th5q4ECc
 
 **Title:** Never Wait Alone: I Found the Stranger's Notebook
 
