@@ -8,7 +8,7 @@ TMP = os.environ.get('HS_TMP', '/tmp/hs01v2'); OUT = f'{D}/never_wait_alone_v2.m
 L, VO, T0, T1 = timeline(D, [.02, .08, .45, .60, .30, .30, .41, .12, 1.65, .37, 1.60, .90])
 OFF, ON = T0[2] + .97, T0[3] - .05          # lamp dies on "went out" / comes back with somebody in the seat
 cut = cuts([('hook', 0), ('dark', T0[2] - .15), ('glance', T0[4] - .15), ('talk', T0[5] - .22), ('ask', T0[6] - .2), ('point', T0[7] - .1), ('trees', T1[7] - .15), ('arrive', T0[8] - .3),
-            ('doors', T0[9] - .1), ('leave', T1[9] + .08), ('counting', T0[10] - .2), ('one', T0[11] - .45)], T0[11] - .45 + 1.35)   # talk: the mouth is timed to .22 s before the take
+            ('doors', T0[9] - .1), ('leave', T1[9] + .08), ('counting', T0[10] - .2), ('one', T0[11] - .45)], T0[11] - .45 + 1.85)   # one: the finished mark is held for a second; talk: the mouth is timed to .22 s before the take
 S = {n: a / FPS for n, a, b in cut}; LEN = {n: (b - a) / FPS for n, a, b in cut}; NF = cut[-1][2]; CAP = [(a, min([b] + [s for s in S.values() if s > a and s > T1[L.index(l)] - .03]), l, ws) for a, b, l, ws in captions(L, VO, T0, T1)]   # a line that is over does not hang on past a cut
 v1.OFF, v1.ON, v1.S = OFF, ON, S
 word = lambda i, n: T0[i] + VO[i]['words'][n][1]   # when word n of line i starts
@@ -17,6 +17,16 @@ GRAB = word(1, 2) - .12; HOOK = [(0, .685), (.75, .875), (T0[1] - .75, .88), (T0
 def hookp(t):
     for (a, p), (b, q) in zip(HOOK, HOOK[1:]):
         if t < b: return p + (q - p) * ((t - a) / (b - a) if a == 0 else counter.ease(t, a, b))
+# one: the fingertip writes the mark, instead of pointing beside it while it burns
+_finger = counter.finger; TIP = {}
+def finger(L, p):
+    if not TIP: q = counter.Layer(); _finger(q, .5); ys, xs = np.nonzero(q.m); TIP.update(x=int(xs[ys == ys.min()].mean()), y=int(ys.min()))
+    q = counter.Layer(); _finger(q, p); go = counter.ease(p, .28, .45); down = counter.ease(p, .45, .60)
+    dy = round((100 + 130 * down - TIP['y']) * go); m = wren.merge((q, round((counter.SX + 4 + 12 * down - TIP['x']) * go), dy))
+    for a, b in ((L.m, m.m), (L.s, m.s), (L.e, m.e)):
+        a[:] = b
+        if dy < 0: a[dy:] = b[2 * dy:dy][::-1]   # raised past its drawn end: the wrist goes on to the edge of the frame
+counter.finger = finger
 def shot(name, t, now):
     P = wide.parts()
     if 'swapped' not in P: P.update(me=wren.seated('calm'), look=wren.seated('look'), scared=wren.seated('scared'), bag=wren.bag(), him=passenger.seated('still'), swapped=1); P['calm'] = P['me']
@@ -36,7 +46,6 @@ def frame(i):
     if name not in ('hook', 'one'):
         clock = '3:00 AM' if now < OFF else '3:01 AM' if now < S['arrive'] else '3:13 AM'; hot = any(0 <= now - x < .9 for x in (ON, S['leave']))
         img = hud(img, clock, f"WAITING: {2 if ON <= now < S['leave'] else 1}", now - S['dark'] + .6, hot)   # half typed at the cut, so it can be read before the lamp dies
-        if name == 'dark' and now > ON + .75: img = tag(img, 206, 232, 188, 250, '?', now - ON - .75)
     y = 360 if name in ('dark', 'arrive', 'leave') else 282 if name == 'counting' else 300; return caption(mark(img, y + 22), now, CAP, y)
 def mix():
     N = round(NF / FPS * SR); bed, fx = np.zeros((N, 2), np.float32), np.zeros((N, 2), np.float32); X = lambda n: f'{D}/../sfx/{n}.mp3'; heart = f'{D}/../../../../skills/fine-family-studio/assets/sfx/p1/heartbeat.mp3'
