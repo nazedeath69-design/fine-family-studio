@@ -1,0 +1,11 @@
+[
+{"who": "hor", "emo": "scared", "text": "Don't hang up.", "fx": "phone"},
+{"who": "hor", "emo": "quiet", "text": "You pick up a ringing phone, and the voice on it is yours."},
+{"who": "hor", "emo": "quiet", "text": "It rings every night."},
+{"who": "hor", "emo": "cold", "text": "It's been thirteen minutes past three for an hour."},
+{"who": "hor", "emo": "quiet", "text": "There's one rule. Never hang up first."},
+{"who": "hor", "emo": "quiet", "text": "I did.", "fx": "phone"},
+{"who": "hor", "emo": "cold", "text": "Somebody already paid for this call. The coin says nineteen fifty-eight."},
+{"who": "hor", "emo": "scared", "text": "I said, who is this? I'm alone out here."},
+{"who": "hor", "emo": "quiet", "text": "Then who's that behind you?", "fx": "phone"}
+]

@@ -1114,6 +1114,21 @@ def back_walk(s=1., left=(0, 0, 0), right=(0, 0, 0), swing=0., fy=0., bob=0, det
     -> a SMALL Layer; the ground point under him is (BX, BY) = (45, 142): stamp it there. Keep the planted foot on one row of the screen and he does not slide. detail = how much is drawn (default s); fade between two of them, a switch shows."""
     return _back_walk(s, left, right, swing, fy, bob, detail or s).copy()
 
+# ---- Never Hang Up First: his thumb on a coin
+THUMB = (130, 170)   # hand_thumb: where the tip of the thumb touches
+@cached
+def _hand_thumb(press, turn):
+    L = Layer(420, 480); a, s = 182 + 3.5 * turn, .90; c, z = np.cos(np.radians(a)), np.sin(np.radians(a)); u, v = 91, 27 + 2.5 * press; o = (THUMB[0] + 14 - s * (u * c + v * z), THUMB[1] + s * (u * z - v * c))
+    _hand(L, o, a, s, 1, dict(t=[(-4, 2, 15), (30, 26, 14.6), (62, 31 - 1.5 * press, 12.2), (u - 3, v, 13.2)], i=[(48, 15, 11), (70, 12, 11), (86, 6, 10.4), (90, -2, 9.4)], m=[(50, 2, 11), (72, -4, 11), (85, -11, 10.4), (86, -17, 9)], r=[(47, -11, 10.6), (67, -19, 10.6), (77, -26, 9.8), (76, -31, 8.6)], p=[(41, -22, 9.6), (57, -33, 9.4), (64, -39, 8.8), (62, -43, 7.6)]),
+          [(o[0] + 30, o[1] - 2 * turn + 2, 24), (o[0] + 62, o[1] + 5 - 3 * turn, 29), (460, o[1] + 30 - 6 * turn, 37)], CUFF, 88, 't', 't')
+    k = L.ell(THUMB[0] + 14, THUMB[1] - 1, 9, 8) & (L.m == MATS['plum'])
+    if press: L.put(k, 'skin', S(7))   # the blood is pressed out of the nail
+    return L
+@lru_cache(None)
+def hand_thumb(press=0, turn=0):
+    """His free (left) hand from the right, a loose fist with the thumb stretched out to push something. press 0..2: the last joint gives way under the force and the nail turns pale; turn 0..6: the hand tips down round the thumb's tip, 3.5 degrees a step, to rub along something low. Tip of the thumb at THUMB. The layer is 420 wide, so the sleeve still reaches the picture's edge when the hand goes far to the left; cuff about 100 px right of the tip."""
+    return _hand_thumb(press, turn)
+
 if __name__ == '__main__':
     import time
     O = '/tmp/claude-0/s/087405508710/scratchpad/wren/'; os.makedirs(O, exist_ok=True)

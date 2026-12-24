@@ -34,7 +34,7 @@ def caption(img, now, CAP, y=300):
             im = Image.fromarray(img); d = ImageDraw.Draw(im); d.fontmode = '1'; assert x > 4, t
             for i, (w, n) in enumerate(zip(t, wd)):
                 hot = now >= ws[i][1] - .03 and (i == len(ws) - 1 or now < ws[i + 1][1] - .03)
-                col = ((255, 214, 120) if hot else (244, 240, 226)) if l['who'] == 'hor' else ((255, 140, 60) if hot else (196, 214, 214))
+                col = ((255, 214, 120) if hot else (244, 240, 226)) if l['who'] == 'hor' and not l.get('fx') else ((255, 140, 60) if hot else (196, 214, 214))
                 d.text((x, y), w, fill=col, font=f, stroke_width=2, stroke_fill=(5, 8, 14)); x += round(n) + sp
             return np.array(im)
     return img
@@ -62,11 +62,12 @@ def put(bus, x, at, db=None, fi=.01, fo=.05, pan=0):   # lay a recording on a bu
     N = len(bus); x = rms(x, db) if db is not None else x; n = len(x); e = np.minimum(1, np.minimum(np.arange(n) / SR / max(fi, 1e-3), np.arange(n)[::-1] / SR / max(fo, 1e-3)))[:, None]
     x = x * e * [1 - max(0, pan), 1 + min(0, pan)]; a = round(at * SR); s = max(0, -a); m = min(n, N - a); bus[max(0, a):a + m] += x[s:m]
 VOICE = 'highpass=f=75,acompressor=threshold=-24dB:ratio=3:attack=5:release=90,equalizer=f=3200:t=q:w=1.2:g=2'
+WIRE = 'highpass=f=300,highpass=f=300,acompressor=threshold=-28dB:ratio=5:attack=3:release=80:makeup=2,equalizer=f=1500:t=q:w=1:g=3,lowpass=f=3000,lowpass=f=3000'   # "fx": "phone", as in The Operator
 def voices(D, L, VO, T0, N):   # Wren dry and close, the stranger with a short echo, the Counter ("fx": "counter" in lines.json) deep and far
     vo = np.zeros((N, 2), np.float32)
     for l, v, t in zip(L, VO, T0):
-        c = l.get('fx') == 'counter'; af = VOICE + (',asetrate=48000*0.84,aresample=48000,aecho=0.8:0.4:70|130:0.25|0.12' if c else ',aecho=0.8:0.35:22:0.12' if l['who'] == 'str' else '')
-        put(vo, load(f"{D}/voice/{v['file']}", af=af), t, -14 if c else -17, .004, .02)
+        c = l.get('fx') == 'counter'; p = l.get('fx') == 'phone'; af = WIRE if p else VOICE + (',asetrate=48000*0.84,aresample=48000,aecho=0.8:0.4:70|130:0.25|0.12' if c else ',aecho=0.8:0.35:22:0.12' if l['who'] == 'str' else '')
+        put(vo, load(f"{D}/voice/{v['file']}", af=af), t, -14 if c else -17, .004, .02, -.18 if p else 0)
     return vo
 def master(bed, fx, vo, TMP):   # beds and effects step back under the voice; -14 LUFS
     k = np.convolve(np.abs(vo).max(1), np.ones(4800) / 4800, 'same'); duck = 1 - .45 * np.clip(k / .05, 0, 1); k = np.convolve(duck, np.ones(9600) / 9600, 'same')[:, None]
