@@ -30,6 +30,10 @@ From a creator's report on 16 of their own Shorts and 567 others (TikTok @decodi
 - **Read two numbers in YouTube Studio after 2 days:** Viewed vs swiped away (aim for 75% or more) and Average percentage viewed (aim for 79% or more). Under 75%: change the first second next time. Under 79%: find where the line drops, and cut that kind of moment.
 - **Long films:** the same first 15 seconds (trouble at once, no slow start), but silence and slow shots are allowed later.
 
+## Wren's voice (the director's choice, 24 Dec 2026)
+
+Wren keeps our own free local voice, in every video. ElevenLabs was compared and turned down (its free plan is not for commercial use anyway). Speechma's free site may not be used by a program, only by hand or through its paid API.
+
 ## About section (the director pastes it: YouTube Studio > Customization > Profile > Description)
 Original pixel horror, one connected world.
 
