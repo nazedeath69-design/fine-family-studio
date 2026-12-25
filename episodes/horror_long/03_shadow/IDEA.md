@@ -29,7 +29,7 @@ El Silbon, "the Whistler", is an old folk legend from the plains of Venezuela an
 
 ## Part 2: the hunter (he wins, and pays)
 1. The hunt goes on at once: she drags him through the dark while it searches by lighter flame. He fades: his hand goes see-through.
-2. Who she is: after the bus stop it found her first. No shadow = it can't see her, and neither can anybody who isn't losing theirs. She has been alone here for a long time, making maps of every lamp.
+2. Who she is: her blue bus from the stop never got her home, it let her out in this town, and he found her first. No shadow = it can't see her, and neither can anybody who isn't losing theirs. She has been alone here for a long time, making maps of every lamp.
 3. The clue: stolen shadows still move on its back. They aren't dead, they're held. Kill it, and they all go home.
 4. The power-up: his last piece is too small to live. But Elsie left something with him in those forty-one nights. In the phone's light, held low, his shadow stands up, and it has antlers and very long hands. It's his shadow with the Counter's shape, and it does what he does.
 5. He learns to use it: move the hand, the big hand moves. The lower the light, the bigger it gets. Each blow costs a piece. First try goes wrong, and a house front comes down.
@@ -65,3 +65,14 @@ The script has to pass every point:
 7. **End of Part 1 at the worst moment:** the girl steps in, black, then only the seconds YouTube's end screen needs, with Part 2 linked. Make both parts before Part 1 goes up, so that Part 2 follows within a few days.
 
 **Before the script:** ask the director for screenshots of the curves of The Passenger and The Operator (YouTube Studio, Engagement) and change this list where they disagree. The numbers stay out of this public repo.
+
+## Clear for everyone, and connected to the Shorts (director, 25 Dec 2026)
+**Someone who has seen only this film understands everything; someone who has seen the Shorts recognises more.**
+- **Pick up where the last phone Short stops:** same night, same clothes, same loss (his voice, or his voice on a phone). The first picture still is the chase; the phone box, dark now, stands small behind him on the road.
+- **Who, where, why in two short lines while he runs,** by about 0:25: "I'm Wren. This road only goes one way. Everything I've met on it was lost, and wanted help. This doesn't." Nobody needs more to follow the story.
+- **Every old thing gets one picture and at most one sentence at the moment it matters,** 3 to 5 seconds, never a recap at the start: Elsie's bench before he sits down to talk to the Whistler; Elsie's glowing finger when his shadow gets its antlers; the girl laughing at the sign when she saves him.
+- **The girl:** in the Shorts she laughed at the sign and never looked up from her phone. How she left the stop was cut from the shorter version of "Stay" (a blue bus, only in the first version), so the film shows it: one picture, the blue bus leaving with her in the window. Her first line, "Took you long enough to look down", is about both of them.
+- **New rules belong to this film and are shown here:** the whistle, the shadow, the dogs. The rules of the bus stop and the phone box are not needed and are not explained.
+- **Part 2 opens inside the action** and says what is needed in one line: "It has my shadow. All but one piece."
+- **Outside the film:** the description says "Works on its own. It follows on from the phone Shorts", with links to them in order; one playlist with everything in story order.
+- **Test before sending the script:** one reader who knows nothing, and one who knows all the Shorts. The first says who Wren is, what the danger wants and why it can catch him; the second looks for contradictions. If the first is lost anywhere, fix it there.
