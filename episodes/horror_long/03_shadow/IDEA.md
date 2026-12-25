@@ -5,15 +5,20 @@ Director, 25 Dec 2026: hunted right from the start; two parts; at the end of Par
 ## In one line
 Something eats Wren's shadow, piece by piece. When it's gone, so is he. So light, which always meant safety, is now what gives him away.
 
-## The monster: the Collector
-Not tall and slow like the Counter and Edith: low, wide, fast, on all fours, sewn together from stolen shadows. No face. Hands, hats and dogs' ears move over its back. It hunts by shadow: where a light throws yours, it can run along it, stand on it (you can't move) and bite a piece off. In full dark it can't find you, but you can't see it either.
-It is the first one that can't be freed. Wren sits down and asks its name, as he did with the others. It answers with the voices of the people it has eaten. "There's nobody in there. There never was."
+## The monster: the Whistler (director, 25 Dec 2026: like El Silbon)
+El Silbon, "the Whistler", is an old folk legend from the plains of Venezuela and Colombia: a cursed, far too tall and thin man in a wide hat, who carries a sack of bones and whistles. Whistle loud = he is far away; whistle faint = he is right beside you. Dogs scare him. We take these traits, not his name or his life story; the description says "inspired by the legend of El Silbon".
+- **Taken over:** the whistle that lies about the distance · the sack · the wide hat · too tall, too thin · afraid of dogs · he stops at a door and empties his sack.
+- **Ours:** the sack holds stolen shadows, not bones, and they move inside it. He eats Wren's shadow piece by piece (rules below).
+- **Not like the Counter or Edith (both tall and thin too):** he walks bent double under the sack, a torn straw brim hides the face, and he never hurries. When he lets go of the sack he drops onto all fours, and then he is fast. That happens only a few times.
+- **Not like the Passenger's hat:** pale torn straw, no ribbon, no ticket.
+- **The whistle:** our own slow tune of seven notes, low and soft (nothing shrill). Loud and clear = safe. Then notes go missing. One faint note = behind you. Also shown in the picture (dust and leaves stop moving as it fades), for people who watch without sound.
+- He can't be freed. Wren sits down and asks his name, as he did with the others. He answers with the voices of the people he has eaten. "There's nobody in there. There never was."
 
 ## Rules (shown, never explained at length)
-1. Light behind you = your shadow lies in front, long and easy to catch. 2. The lower the light, the longer the shadow. 3. A stolen piece hurts nobody visibly: that part of him goes cold and numb. No blood. 4. Progress sign: his real shadow on the ground, with more and more missing.
+1. Light behind you = your shadow lies in front, long and easy to catch. 2. The lower the light, the longer the shadow. 3. A stolen piece hurts nobody visibly: that part of him goes cold and numb. No blood. 4. The quieter the whistle, the closer he is. 5. A dog's bark makes him stop. 6. Progress sign: his real shadow on the ground, with more and more missing.
 
 ## Part 1: hunted (he loses)
-1. 0:00 Frame 1: Wren runs down an empty street, straight at us. Street lamps. Behind him his shadow runs, and something is biting it. By 0:12: "It's eating my shadow. When it's gone, so am I."
+1. 0:00 Frame 1: Wren runs down an empty street, straight at us. Street lamps. Behind him his shadow runs, and something is biting it (see "What the Whistler changes"). By 0:12: "It's eating my shadow. When it's gone, so am I."
 2. The town: every window painted black. A voice behind a door: "Turn it off!" People here have no shadows.
 3. He learns the rule at a petrol station: motion lamps click on one by one, towards him.
 4. He does things: unscrews bulbs, covers lamps, pulls a fuse; crosses the car park between pools of light; hides in a cold store where the light comes on when the door opens.
@@ -31,6 +36,14 @@ It is the first one that can't be freed. Wren sits down and asks its name, as he
 6. Now he hunts IT: the same street, petrol station, gym, the other way round. He turns the lights ON.
 7. The last fight: all lamps are broken. The first sunrise this road has ever had: the lowest light there is. His shadow is as long as the town. One hand comes down. No gore: it tears at the seams, and hundreds of shadows run home across the roofs.
 8. The price: everybody gets their shadow back, she too, and the sun can take her home. His doesn't come back alone. Last picture: Wren walks on up the road. He stops. His shadow takes one more step.
+
+## What the Whistler changes in the two parts
+- **Opening:** the whistle is loud. Wren runs from it. It gets quieter, he slows down, relieved. His shadow is bitten. "I thought it was leaving. It was getting closer."
+- **Town:** no dog barks here any more. Empty leads and collars hang on the doors. He empties his sack on the doorstep of the house Wren hides in, one shadow after another, looking for the one that is still missing: Wren's.
+- **End of Part 1:** all lamps on, the whistle gets fainter and fainter, then nothing at all. That is when he stands over Wren.
+- **Part 2, the clue:** one shadow in the sack still barks. He was never able to swallow it.
+- **The kill:** Wren cuts the sack open with his giant shadow, the dog's shadow gets out first and holds him at the spot, the sun comes up, the hand comes down.
+- **Last sound:** Wren walks up the road, whistling to himself. He stops. The tune goes on, very loud, so very far away. For now.
 
 ## Fits the channel
 Different from the last two in opening (mid-chase), place (a town), what the danger wants, how it moves, and the ending (he kills it). No rule on a sign, no vote, no "Never" in the title. Elsie stays free of harm; the phone box vote isn't touched. Wren's drawn design stays locked: the power is only in his shadow.
