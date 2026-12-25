@@ -54,6 +54,8 @@ Different from the last two in opening (mid-chase), place (a town), what the dan
 - **If the vote is HOLD ON** (price: another phone rings with his voice on it): the Whistler has that voice too and calls the town's doors with it.
 - Either way Edith is free, so she is not in danger here.
 
+- **Part 3 plants the whistle** (director, 25 Dec 2026): its last beat is the dark phone box and the seven-note tune, loud and clear, unexplained. HANG UP: it answers Wren's own whistle; HOLD ON: it is behind his voice on the new phone. The same recording in Part 3 and in this film, so the tune is chosen before Part 3 is finished (`../02_the_operator/SHORTS_OUTLINE.md`).
+
 ## Keeping people watching (director's yes, 25 Dec 2026; judgment, not yet checked against our long films' curves)
 The script has to pass every point:
 1. **Start inside the chase, no intro.** Second 0: Wren is running. By 0:12 his shadow is bitten. By 0:15 the big question.
