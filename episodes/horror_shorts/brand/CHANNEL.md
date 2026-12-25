@@ -33,12 +33,32 @@ From a creator's report on 16 of their own Shorts and 567 others (TikTok @decodi
 ### What our own curves and the research say (25 Dec 2026)
 **Our first two Shorts lost most viewers between second 4 and second 13, not at the end.** The falls lie on shots that only explained, went dark, or held one picture for over 4 seconds. After the halfway point nearly everybody stayed, until a black end card. Small samples; they show where people left, not why. (The numbers are private: never put them in this public repo.)
 1. **Guard seconds 4 to 13.** The first new event comes by second 5, the first turn of the story by second 8 to 10. No setup, no clock, no "I was alone" there.
-2. **One question opened in the first 2 seconds, closed only in the last shot.** People tend to go back to what was left unfinished ([meta-analysis 2025](https://doi.org/10.1057/s41599-025-05000-w)). It must be answered: a tease without an answer annoys ([five experiments](https://publikationen.bibliothek.kit.edu/1000173533/154426122)). A new question may open at the very end.
+2. **One question opened at the start (the promise, see the hook plan below), closed only in the last shot.** People tend to go back to what was left unfinished ([meta-analysis 2025](https://doi.org/10.1057/s41599-025-05000-w)). It must be answered: a tease without an answer annoys ([five experiments](https://publikationen.bibliothek.kit.edu/1000173533/154426122)). A new question may open at the very end.
 3. **The viewer sees the danger before Wren does.** Suspense narrows attention onto the story ([brain study with film clips, 2017](https://control.gatech.edu/wp-content/uploads/pubs/Bezdek-et-al-2017-Bio-Psych.pdf)).
 4. **A visible way to the end, when the story has one:** a count, the lamp going out three times, a number on a wall. People keep going longer the nearer the goal is ([Kivetz 2006](https://business.columbia.edu/sites/default/files-efs/pubfiles/1200/goalgradient.pdf); shown with reward cards and rating tasks, not with videos).
 5. **A detail that is only noticed the second time** (the figure behind him in frame 1), and a last picture that leads into frame 1. Replays add public views, but not engaged views, and nobody has shown that a loop itself lifts the ranking.
 6. **20 to 30 seconds, every Short (the director's rule, 25 Dec 2026).** Fill the time with new events, never with explaining or slower pauses. YouTube names no best length. In [a 2023 study of 5,400 Shorts](https://threadreaderapp.com/thread/1646898356419981315.html) the best ones had 70 to 90% Viewed, under 60% rarely did well, and longer ones did well when people stayed.
 Not proven, only repeated by blogs: fixed "good" percentages, best posting times, a cut every x seconds. YouTube's own help pages could not be opened from here.
+
+### The hook plan: every future Short (the director's rule, 25 Dec 2026)
+First done in `05_hold_on`, fourth cut; its `CONTRACT.md` shows it second by second. Fill this in before any art is drawn:
+
+| Second | What has to be there |
+|---|---|
+| 0 | **Something is already wrong**, seen and said |
+| by 4 | **The promise:** one plain sentence that says what will happen, and when. "When the counting hits ten, it comes inside." It also fills the first pause |
+| by 5 | **The danger is seen**, before Wren sees it |
+| 4 to the end | **A progress sign on screen**, moving within 3 seconds of the promise: a count, lamps going out, floors, doors left. Each step changes the picture and brings the danger nearer, never farther |
+| about the middle | **A second question** that makes people take a side: "One of them is wrong" |
+| every 3 seconds at most | **A new event or question** |
+| last 1 to 2 | **The promise is kept, in the picture**, clear with the sound off. Then stop: no black end card. In a series one new question stays open |
+
+- **Keep the promise.** What was announced happens, and the viewer sees it. In a series the promise is answered in the same Short; only the choice waits for the next part.
+- **Change the kind of promise and of progress sign each time** (section 2: the pattern changes). Not a count to ten again in the next one.
+- **Room for YouTube's buttons:** nothing that carries the ending in the right 15% of the width between 45% and 85% of the height.
+- **Test before sending:** someone who doesn't know the story watches it once and says what was promised, what the answer was, and which stretch over 3 seconds had nothing new. If they can't, fix it first.
+- **Long films** use the same plan with more room: the promise in the first 15 seconds, a new question in every act, the answer in the last one.
+- Still a plan, not a proven result: after 2 days compare each Short's curve with the older ones, and change this table when the numbers disagree.
 
 ## Wren's voice (the director's choice, 24 Dec 2026)
 
