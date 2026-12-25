@@ -353,7 +353,6 @@ def c6_smile(t, T, c):   # close: she holds one line and waits. All the other la
     a, z = c.on(41), c.off(41); m = c.mouth(41, t); once = c.word(41, 6); need = c.word(41, 14); fin = c.word(41, 20); out = fin + .35; mood = at(t, (0, 'warm'), (once, 'smile'), (need - .5, 'warm'), (fin + .4, 'smile')); look = at(t, (0, (0, 0)), (once + 1., (3, 1)), (once + 1.9, (0, 0)), (need + .8, (5, -2)), (fin + .9, (0, 0)))
     lid = 'happy' if once < t < once + .6 and m == 0 or z + .7 < t < z + 1.5 else blink(t, 3.6, 2.); n = int(round(12 * (1 - np.clip((t - a) / (fin - a), 0, 1)))); fig = bust(mood, m, look, lid, at(t, (0, 0), (once, 3), (need - .5, 0), (need + .8, -3), (z, 0)), (0, br(t)))
     H_ = reach(*WAITS, t, -2, -1, 1, mat='bank', pull=0 if t < out else 12 if t < out + .12 else 30, out=out + .45, press=int(out - .4 < t)); return motes(scene(t, fig, drift(t, T, 4, -4), n=n, amb=.86, hand=H_, own=((WAITS, float(np.clip((fin + .2 - t) / .3, 0, 1))),)), t)
-def _listening(mood, m, look, lid, tilt, hy): return merge(bust(mood, m, look, lid, tilt, (0, hy)), (hand_ear(), 0, hy))
 def c7_ask(t, T, c):   # her hand goes up to the earpiece: such a small voice
     q = c.word(48, 2) - .15; m = c.mouth(48, t) if t >= q else 0; hy = br(t); y = round(130 * (1 - ease((t + .1) / .6))); look = at(t, (0, (-2, 2)), (q, (-3, 0)), (c.off(48) + .2, (-3, 2)))
     fig = merge(bust(at(t, (0, 'listen'), (q, 'ask')), m, look, blink(t, 3., 1.2), at(t, (0, 0), (q, -3)), (0, hy)), E.moved(hand_ear(), 0, hy + y)); return grade(scene(t, fig, drift(t, T, 3, -3), riv=.85 + .15 * np.sin(t * 2), n=0, amb=.5), FLOOD)
@@ -378,15 +377,16 @@ def drops(img, t, pts, col=(170, 200, 220)):   # (x, y, period, offset, fall): g
 def looming(img, t, x, g):   # Mr Pell and the light of his lantern over a finished picture; x = how far he stands outside
     if g < .01: return img
     img = bloom(img, 30 + x, 196, 170, (255, 190, 90), .34 * g); y = br(t + 1, 1.3); a = compose([(_loom(), x, y, 1)]); k = sh(_loom().m, x, y)[PAD:PAD + H, PAD:PAD + W] > 0; return drops(np.where(k[..., None], a, img), t, [(66 + x, 57, 1.9, .4, 60), (40 + x, 57, 2.7, 1.5, 50)])
-def c7_busy(t, T, c):   # her hand with the plug, between two lamps: it sinks at "polite". Then somebody stands beside her, says nothing, and it goes up again
+def c7_busy(t, T, c):   # her hand with the plug, between two lamps: it sinks at "polite". Then somebody stands beside her, says nothing, and it goes up again. At the end it sinks out of the picture, plug and all: the last frame is the first one of c7_girl
     pol, bz, b = c.word(52, 12), c.word(52, 14), c.off(52); g = float(ease((t - bz + .5) / 1.1)); near = t > b + .5; w_ = 1 - float(ease((t - pol + .2) / .6)) + float(ease((t - bz - .5) / .9))
-    mood = at(t, (0, 'listen'), (pol - .2, 'warm'), (bz - .2, 'busy'), (b - .2, 'torn')); look = at(t, (0, (-4, 1)), (pol - .2, (-3, 0)), (bz, (-5, -3)), (b, (5, 0)), (b + 1., (0, 3)))
-    lid = 'half' if any(abs(t - x) < .06 for x in (pol - .25, bz - .05, b - .05)) else blink(t, 4.3, 1.); H_ = [(L, x, y + 52 - 34 * w_ - 18 * near) for L, x, y in reach(*OTH, t, -2, -1, mat='bank', pull=24 if not near else 14, press=1 + near)]
-    return looming(grade(scene(t, bust(mood, 0, look, lid, at(t, (0, 0), (pol, 3), (bz, 0), (b, -3)), (0, br(t) + (t > b + 1.))), drift(t, T, 4, -4), .9, pulse(t), 0, amb=.5, fdx=12, hand=H_), FLOOD), t, round(-124 * (1 - g)), g)
+    mood = at(t, (0, 'listen'), (pol - .2, 'warm'), (bz - .2, 'busy'), (b - .2, 'torn')); look = at(t, (0, (-4, 1)), (pol - .2, (-3, 0)), (bz, (-5, -3)), (b, (5, 0)), (b + 1., (0, 3)), (T - .45, (-5, -2)))
+    lid = 'half' if any(abs(t - x) < .06 for x in (pol - .25, bz - .05, b - .05, T - .5)) else blink(t, 4.3, 1.); H_ = [(L, x, y + 52 - 34 * w_ - 18 * near) for L, x, y in reach(*OTH, t, -2, -1, mat='bank', pull=24 if not near else 14, press=1 + near, out=T - .66)]
+    return looming(grade(scene(t, bust(mood, 0, look, lid, at(t, (0, 0), (pol, 3), (bz, 0), (b, -3), (T - .45, 0)), (0, br(t - c.on(56)) + (b + 1. < t < T - .45))), drift(t, T, 4, -4), .9, pulse(t - c.on(56)), 0, amb=.5, fdx=12, hand=H_), FLOOD), t, round(-124 * (1 - g)), g)
 def c7_girl(t, T, c):   # he still stands there. She shuts her eyes for a moment; then she says it as kindly as she can
     a = c.word(56, 2) - .15; gd = c.word(56, 6) - .2; z = c.off(56); m = c.mouth(56, t) if t >= a else 0
-    fig = _listening(at(t, (0, 'torn'), (a - .3, 'brave'), (z + .05, 'guilt')), m, at(t, (0, (-5, -2)), (.6, (0, 2)), (a - .3, (-3, 0)), (gd, (-3, 2)), (z, (-3, 3))), 'half' if .5 < t < .6 or a - .4 < t < a - .3 else 'shut' if .6 <= t <= a - .4 or z + .05 < t < z + .2 else None, at(t, (0, 0), (.6, 3), (a - .3, -3)), br(t) + (.6 < t < a - .3))
-    return looming(grade(scene(t, fig, drift(t, T, -4, 2), .9, pulse(t + .3), 0, amb=.46, fdx=12), FLOOD), t, -round(26 + 6 * ease(t / T)), 1.)
+    ear = round(176 * (1 - ease(t / .55)))   # the hand comes back up, without the plug, to the earpiece
+    bow = br(t - c.on(56)) + (.6 < t < a - .3); fig = bust(at(t, (0, 'torn'), (a - .3, 'brave'), (z + .05, 'guilt')), m, at(t, (0, (-5, -2)), (.6, (0, 2)), (a - .3, (-3, 0)), (gd, (-3, 2)), (z, (-3, 3))), 'half' if .5 < t < .6 or a - .4 < t < a - .3 else 'shut' if .6 <= t <= a - .4 or z + .05 < t < z + .2 else None, at(t, (0, 0), (.6, 3), (a - .3, -3)), (0, bow)); fig = merge(fig, E.moved(hand_ear(), 0, bow + ear))
+    return looming(grade(scene(t, fig, drift(t, T, -4, 2), .9, pulse(t - c.on(56)), 0, amb=.5, fdx=12), FLOOD), t, -round(32 * ease(t / T)), 1.)
 @lru_cache(None)
 @cached
 def _hall():   # the door of the exchange, open on the rain: frame, wall, night

@@ -64,16 +64,16 @@ def after_him(q, n):   # over her shoulder: he goes on to the left with the cord
     img = over(once(_woods, 1700, .95), [(hunt.cordline(Layer(), hx, hy, 176, 3), 0, 0, 1.), (man, 0, 0, .9)]); img = fog(img, q + 12, .5, 190); a = .34 + .22 * v
     img = halo(img, L, 292, 96, a, 100); img = over(img, [(man, 0, 0, .9)]) if X > 150 else img; b = over(img, [(L, 0, 0, .95)]); k = _on(L); e = k & ~(sh(k, 1, 0) & sh(k, 0, 1)); b[e] = img[e]; return hunt.amber(b, L, .3) if v > .75 else b
 def c10_wait(t, T, c):   # he crawls up; he sees her, from the feet to the head; he gets up and stands beside her; he goes on; her head follows; she follows, one step
-    on, off = c.on(95), c.off(95); cut1, cut2 = on + .55, off + .1; cut3 = c.on(81) - .12; cut4 = c.word(81, 4) - .05; go = cut3 - .45; rise = cut2 + .10; near = rise + .45 * (cut3 - rise)
+    on, off = c.on(95), c.off(95); cut1, cut2 = on + .55, off - .4; cut3 = c.on(81) - .12; cut4 = c.word(81, 4) - .05; go = cut3 - .45; rise = cut2 + .55; near = rise + .70 * (go - rise)
     if cut1 <= t < cut2: return near_him(t - cut1, cut2 - cut1)
     if cut3 <= t < cut4: return after_him(t - cut3, cut4 - cut3)
     deg = sink = 0; rings = []; F = Layer(); y = SOLE + 3; sag = 1.
     if t < cut1:   # two hauls up the bank, then the cord goes slack
         P = ((0, 130), (.16, 126), (.42, 102), (.72, 100), (1.0, KNEEL)); x = path(t, P); y = ptop(x) + 1 if x > 88 else SOLE + 2; pose = ('phone_fallen',); deg = 5 * damp(t - .3, 9, 3) + 4 * damp(t - .9, 9, 3); dx = round(-104 - 14 * float(ease(t / 2))); sag = float(ease((t - 1.05) / .5)); rings = [(140, 214, .2, .8), (128, 214, .8, .6), (116, 213, 1.3, .3)]
     elif t < cut3:
-        dx = round(-118 - 12 * float(ease((t - cut2) / (cut3 - cut2)))); w = KNEEL - NEXT; m = float(np.clip((t - rise - .42) / (near - rise - .42), 0, 1)) * w; x = KNEEL - m
-        if t < rise: pose = ('phone_fallen',)
-        elif t < near: pose = PW.gait('phone_stumble', m); sink = 17 * (1 - float(ease((t - rise) / .38)))
+        dx = round(-118 - 12 * float(ease((t - cut2) / (cut3 - cut2)))); w = KNEEL - NEXT; up = rise + .56 * (near - rise); m = float(np.clip((t - up) / (near - up), 0, 1)) * w; x = KNEEL - m
+        if t < rise: pose = ('phone_fallen',); sink = 0; deg = -4 * float(ease((t - rise + .2) / .2))   # he kneels and looks at her; his weight goes forward
+        elif t < near: pose = PW.gait('phone_stumble', m); q = (t - rise) / (up - rise); sink = key(q, (0, 26), (.35, 17), (.52, 16), (1., 0)); deg = -8 * (1 - float(ease(q)))   # first half up, knees bent, then he stands; only then he walks
         elif t < go: pose = ('phone_stand', 'look' if t < near + .22 else 'up')   # at arm's length. He looks up at her; she doesn't move
         else: m = 58 * (t - go); x -= m; pose = PW.gait('phone_stumble', w + m)
     else: q = t - cut4; x = -52 - 30 * q; dx = round(-138 - 20 * float(ease(q / 2))); pose = PW.gait('phone_stumble', 30 * q); sag = .1

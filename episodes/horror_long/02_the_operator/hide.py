@@ -152,13 +152,18 @@ def small(name, *a):   # a small pose of his with the headset on it: a steel ban
     q = L.line(crv([(x + 11, y + 26), (x + 13, y + 14), (x + 9, y + 3), (x, y - 1), (x - 8, y + 3)], False), 1); L.put(q, 'metal', S(6)); L.put(sh(q, 1, 0) & ~q & (L.m == 0), 'void', S(1)); q = L.ell(x + 11, y + 27, 3, 4); part(L, q, 'metal', 2); L.put(L.ell(x + 11, y + 27, 1, 1.6), 'wood', S(6)); return L
 def him(x, y, name, *a): return lift(lay(small, name, *a), x - 118, y - 363)   # middle x, soles y
 def cord(img, x, y, t=0): return xn.line_(img, [(x, y), (x - 4, y + 12), (x - 22, FB + 5), (x - 90, FB + 14), (-10, FB + 10)], (3, 5, 10), (62, 82, 96))
-def c6_dive(t, T, c):   # he sees the fingers on the door and is gone: down on one knee, on his stomach, in under the desk, small
-    v = t / T; a, b, d = .15 * T, .29 * T, .60 * T; X, Y = 219, FB - 3; light = ramp(t, 0, .8 * T); sh_ = max(0., 1.05 * ramp(t, .42 * T, 1.12 * T))
-    if t < a: p = him(122, 204, 'phone_stand', 'look'); cx, cy = 116, 128
-    elif t < b: p = him(126, 203, 'phone_crouch', 'left'); cx, cy = 129, 155
-    elif t < d: u = (t - b) / (d - b); x = 138 + (X - 146) * u; y = 202 - (202 - Y) * float(ease(u)); p = him(round(x), round(y), 'phone_crawl', int((x - 138) / 6) % 4); cx, cy = round(x) + 19, round(y) - 13
-    else: p = him(X, Y, 'phone_hide', 'left' if not d + .55 < t < d + .8 else 'look', int(t * 2.6) % 2); cx, cy = X - 7, Y - 35
-    li = .92 if t < d else .80 - .10 * ramp(t, d, d + .6); return cord(inn(t, 1, [(shadow(cx + 4, (204 if t < b else Y + 1), 30, 3), 0, 0, 1), (p, 0, 0, li)], light=light, shade=sh_), cx, cy)
+DIVE = (.12, .235, .33, .64, .67, .82)   # c6_dive, parts of T: he runs, is down on one knee, on his stomach, quite in the dark, turned round, seen again
+def _down(x, y, q): return lift(wren.tilt(small('phone_crawl', 0), (0, 6, 13, 21)[q], 48, 363), x - 118, y - 363)   # half way down from his knee to his stomach: q = 3, 2, 1
+def c6_dive(t, T, c):   # he sees the fingers on the door and is gone: two steps, down on one knee, on his stomach, in under the desk. In the dark in there he turns round
+    a, b, d, e, f, g = (T * q for q in DIVE); X, Y = 219, FB - 3; light = ramp(t, 0, .8 * T); sh_ = max(0., 1.05 * ramp(t, .42 * T, 1.12 * T)); li = .92; w = 30
+    if t < a: x, y = 88, 204; p = him(x, y, 'phone_stand', 'look'); cx, cy = x - 6, y - 76
+    elif t < b: k = min(4, int((t - a) / (b - a) * 5)); x, y = 92 + 10 * k, 204; p = him(x, y, 'phone_run', k); cx, cy = x + 3, y - 76
+    elif t < d: x, y = round(137 + 12 * float(ease((t - b) / (d - b)))), 203; p = him(x, y, 'phone_crouch', 'look'); cx, cy = x + 3, y - 48
+    elif t < e:
+        u = (t - d) / (e - d); s = 72 * (.75 * u + .25 * u * u); x, y = round(149 + s), round(202 - (202 - Y) * float(ease(u))); q = max(0, 3 - int((t - d) * 15)); w = 58; cx, cy = x + 19, y - 13 - (0, 8, 18, 28)[q]
+        p = lay(_down, x, y, q) if q else him(x, y, 'phone_crawl', int(s / 7) % 4); li = .92 * (1 - float(ease((u - .62) / .38)))
+    else: x, y = X, Y; p = him(X, Y, 'phone_hide', 'left' if not g < t < g + .25 else 'look', int(t * 2.6) % 2) if t > f else him(221, Y, 'phone_crawl', 2); cx, cy = (X - 7, Y - 35) if t > f else (240, Y - 13); li = .80 * ramp(t, f, g)
+    return cord(inn(t, 1, [(shadow(x, 204 if t < d else y + 1, w, 3), 0, 0, 1), (p, 0, 0, li)], light=light, shade=sh_), cx, cy)
 @lru_cache(None)
 def beside():   # she stands next to him, seen from the room: near, her hem over one bare foot and one shoe
     L = Layer(); g = 206

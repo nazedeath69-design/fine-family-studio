@@ -154,10 +154,11 @@ def c4_cross(t, T, c):   # out on the trunk; it turns under him; one knee; on
     s = t * 8 / T; a, b, up_, go = 2.7, 3.6, 5.6, 6.05   # the close picture from a to b; he gets up at up_, walks on at go
     if a <= s < b:   # the trunk turns: first a creak's worth, then all at once
         u = (s - a) / (b - a); ro = 5 * float(ease(u / .35)) + 52 * float(ease((u - .38) / .5)); return roll_close(s, ro, round(5 * float(ease((u - .3) / .4))), [(150, 172, a + .42, .9), (330, 176, a + .5, 1.), (cxx := 118, 176, a - .5, .4)], cxx - round(9 * float(ease((u - .45) / .5))))
-    x0 = 58; xa = x0 + STEP * a; rings = [(x0 + STEP * q - 6, 212, q, .25) for q in (.8, 1.28, 1.76, 2.24)] + [(108, 213, .55, .5)]
+    xa = 58 + STEP * a; way = lambda q: float(np.mean(np.interp(q + np.linspace(-.15, .15, 7), (-1, 0, 1, a + 1), (-104, -20, 64, 64 + (xa - 64) / (a - 1) * a))))   # he comes in from the left, where c4_poles has just shown the empty bank; slower on the wood
+    rings = [(way(q) - 6, 212, q, .25) for q in (1.3, 1.62, 1.94, 2.26)]
     if s < a:
-        x = x0 + STEP * s; k = x / 9 % 4; on = float(ease((x - 74) / 24)); dip = 2 * on * (.6 + .4 * np.sin(s * 2 * np.pi * STEP / 18)); roll = 4 * on * np.sin(s * 4.2); q = s - .10; deg = 3 * on * np.sin(q * 4.2 + 2.2); y = SOLE + 1 if x < 76 else ptop(x, dip) + 1; pose, sink = ('phone_balance', int(k * 2) / 2), 0
-        dx = key(s, (0, -44), (a, -14)); sw = -4 * on * np.sin((s - .3) * 4.2); hx, hy = x - 5, y - 78
+        x = way(s); k = x / 9 % 4; on = float(ease((x - 74) / 24)); dip = 2 * on * (.6 + .4 * np.sin(s * 2 * np.pi * STEP / 18)); roll = 4 * on * np.sin(s * 4.2); q = s - .10; deg = 3 * on * np.sin(q * 4.2 + 2.2); y = SOLE + 1 if x < 76 else ptop(x, dip) + 1; pose, sink = ('phone_balance', int(k * 2) / 2), 0
+        dx = key(s, (0, 14), (.3, 14), (a, -6)); sw = -4 * on * np.sin((s - .3) * 4.2); hx, hy = x - 5, y - 78
     else:
         q = s - b; f = s >= up_; xs = xa + 6; x = xs + 5 * float(ease(q / .5)) + STEP * 1.25 * max(0, s - go) - STEP * 1.25 * max(0, s - 7.72); roll = 30 * np.cos(5.6 * q) * np.exp(-1.5 * q) if q < 2.6 else 0; roll += 5 * np.sin((s - go) * 4) * (s > go); knee = .92
         dip = 3 + 2 * np.sin(5 * q) * np.exp(-q) + 4 * float(ease((q - knee + .08) / .1)) * np.exp(-2.2 * max(0, q - knee)) - 1.5 * float(ease((s - up_) / .4)); y = ptop(x, dip) + 1; rings += [(xs - 24, 214, b - .2, 1.), (xs + 34, 213, b - .05, .8), (xs + 4, 214, b + knee, 1.), (xs + 40, 214, b + knee + .1, .7), (xs - 6, 213, up_ + .1, .4)] + [(xs + 47 * z, 213, go + z, .25) for z in (.4, .8, 1.2)]
@@ -170,7 +171,8 @@ def c4_cross(t, T, c):   # out on the trunk; it turns under him; one knee; on
         else: pose = ('phone_balance', 1); sink = round(2 * float(ease((s - 7.74) / .15)))
         cr = pose[0] == 'phone_crouch'; lean = np.tan(np.radians(deg)); hx, hy = (x + 3, y - 48) if cr else (x - 5 - 77 * lean, y - 78 + sink); sw = 11 * np.cos(5.6 * (q - .28)) * np.exp(-1.2 * q) if q < 3 else 3 * np.sin((s - go) * 4)
     dx = round(dx); X = x - dx; L = Layer(); wx = X - 13 + sw * .5; ed = bool(x - 13 < 91); line_(L, [(hx - dx, hy), (hx - dx - 4 + sw * .35, hy + 26), (X - 13 + sw, y - 14), (wx, SOLE + 1 if ed else 219)] + [(X - 40, SOLE), (X - 70, SOLE + 1)] * ed); rings += [(x - 13, 219, int(s / .9) * .9, .15)] * (not ed)
-    return hollow(s, dx, [man(pose, X, y, deg, sink), L], (), rings, roll, dip, 1. if s < a else 1.8)
+    him = PW.him(*PW.gait('phone_walk', x + 104), x=round(X), dy=SOLE + 1 - PW.FEET) if s < a and x < 70 else man(pose, X, y, deg, sink)   # on the bank he just walks
+    return hollow(s, dx, [him, L], (), rings, roll, dip, 1. if s < a else 1.8)
 
 W0 = (374, 112)   # where the cord goes into the water, seen from above
 def _trees(): return (compose(PW.woods_parts(2450, .60, -20))[::-1] * .8).astype(np.uint8)

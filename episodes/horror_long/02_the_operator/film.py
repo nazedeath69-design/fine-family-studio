@@ -81,7 +81,7 @@ def cues():   # subtitles: (start, end, text, who)
         ws = l['text'].split(); c = []; k0 = 0
         for k, x in enumerate(ws):
             c.append(x)
-            if x[-1] in '.?' and len(' '.join(c)) > 24 or len(' '.join(c)) > 62 and len(ws) - k > 3 or k == len(ws) - 1: o.append((T0[i] + v['words'][k0][1], T0[i] + (v['words'][k + 1][1] if k + 1 < len(ws) else v['dur'] + .2) - .02, ' '.join(c), l['fx'] if l.get('fx', '').startswith('phone') else l['who'])); c = []; k0 = k + 1
+            if x[-1] in '.?' and len(' '.join(c)) > 17 or len(' '.join(c)) > 62 and len(ws) - k > 3 or k == len(ws) - 1: o.append((T0[i] + v['words'][k0][1], T0[i] + (v['words'][k + 1][1] if k + 1 < len(ws) else v['dur'] + .2) - .02, ' '.join(c), l['fx'] if l.get('fx', '').startswith('phone') else l['who'])); c = []; k0 = k + 1
     for j, (a, b, *r) in enumerate(o): o[j] = (a, next((x / FPS for _, _, x, _ in cut if b - .3 < x / FPS < b), b), *r)   # a line that ends just after a cut leaves with the picture
     return sorted(o)
 CUES = cues() if SUBS else []; INK = dict(hor=(250, 246, 232), edi=(255, 190, 170), els=(255, 206, 84), pel=(176, 190, 206), phone=(150, 222, 206), phone2=(188, 206, 255))   # one colour per voice
@@ -89,8 +89,9 @@ def subtitle(img, t):   # burned in unless HL_SUBS=0: into the picture, one or t
     q = next((x for x in CUES if x[0] <= t < x[1]), None)
     if q is None: return img
     f = fnt(16, font='PixelifySans.ttf'); im = Image.fromarray(img); d = ImageDraw.Draw(im); d.fontmode = '1'; ws = q[2].split(); L = [q[2]]
-    if d.textlength(q[2], f) > 300: L = min(([' '.join(ws[:k]), ' '.join(ws[k:])] for k in range(1, len(ws))), key=lambda p: max(d.textlength(x, f) for x in p))
-    for j, x in enumerate(L): w = d.textlength(x, f); assert w < W - 16, x; d.text((round((W - w) / 2), 246 - 17 * (len(L) - j)), x, fill=INK.get(q[3], INK['hor']), font=f, stroke_width=2, stroke_fill=(5, 8, 14))
+    NL = ['-liga']; tl = lambda x: d.textlength(x, f, features=NL)   # no joined fi and fl: 'first' looked like 'hrst'
+    if tl(q[2]) > 300: L = min(([' '.join(ws[:k]), ' '.join(ws[k:])] for k in range(1, len(ws))), key=lambda p: max(map(tl, p)))
+    for j, x in enumerate(L): w = tl(x); assert w < W - 16, x; d.text((round((W - w) / 2), 246 - 17 * (len(L) - j)), x, fill=INK.get(q[3], INK['hor']), font=f, features=NL, stroke_width=2, stroke_fill=(5, 8, 14))
     return np.array(im)
 def srt():
     f = lambda t: '%02d:%02d:%02d,%03d' % (t // 3600, t // 60 % 60, t % 60, t * 1000 % 1000)

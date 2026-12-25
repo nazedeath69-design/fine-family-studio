@@ -38,7 +38,7 @@
  {
   "who": "hor",
   "emo": "scared",
-  "text": "Don't hang up. I did.",
+  "text": "Don't hang up. I hung up first.",
   "fx": "phone"
  },
  {
@@ -375,7 +375,7 @@
  {
   "who": "hor",
   "emo": "scared",
-  "text": "Don't hang up. I did.",
+  "text": "Don't hang up. I hung up first.",
   "fx": "phone"
  },
  {

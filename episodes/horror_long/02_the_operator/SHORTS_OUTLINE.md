@@ -10,7 +10,7 @@ Wren doesn't say how he got here, so it fits both results of the first vote.
 - WREN: You pick up a ringing phone, and the voice on it is yours.
 - *Pull back: the red box, alone in the fog. A strip of card, torn along the top: NEVER HANG UP FIRST. The clock: 3:13.*
 - WREN: It rings every night. There's one rule. Never hang up first.
-- THE VOICE: I did.
+- THE VOICE: I hung up first. *(as published on 25 Dec 2026; the film says the same words)*
 - *His thumb pushes the very old coin in the slot. It doesn't move.*
 - WREN: I said, who is this? I'm alone out here.
 - THE VOICE: Then who's that behind you?
@@ -37,7 +37,7 @@ Director, 23 Dec 2026: the film shows the clues, the Shorts solve them. **The an
 ## Clues that the long video pays off
 | In the Shorts | In The Operator |
 |---|---|
-| "Don't hang up. I did." | Edith's confession |
+| "Don't hang up." / "I hung up first." | Edith's confession (the film: "Don't hang up. I hung up first.", twice) |
 | "Who's that behind you?" | She hopes Elsie is with him |
 | The stuck coin | Elsie's only coin |
 | The small handprint, inside the glass | She never left the box |

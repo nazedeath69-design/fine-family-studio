@@ -46,7 +46,7 @@ Long video 2, widescreen. Pixel horror, told by Wren. Target 10 to 15 minutes. D
 
 **WREN:** I thought it was a joke. Then it said this.
 
-**THE VOICE:** Don't hang up. I did.
+**THE VOICE:** Don't hang up. I hung up first.
 
 *In the dark glass, two reflections of Wren, one on the left, one on the right.*
 
@@ -274,7 +274,7 @@ Long video 2, widescreen. Pixel horror, told by Wren. Target 10 to 15 minutes. D
 
 *Back in the dust. Wren lowers the headset. In the receiver, very quiet:*
 
-**THE VOICE:** Don't hang up. I did.
+**THE VOICE:** Don't hang up. I hung up first.
 
 *He looks at the receiver for a long time.*
 

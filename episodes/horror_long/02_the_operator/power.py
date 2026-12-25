@@ -127,14 +127,16 @@ def c5_dark(t, T, c):
     lk = -8 if X < 120 else -4 if X < 215 else 2 if X < 300 else 6 if X < 400 else 8; hold = .42 < t / T < .50
     P = A.front(t, 'wide', lk, 0 if not hold else -1, 'up', 'press', .9, round(2 * ramp(t, .3 * T, .5 * T)), 0, x=0, li=li, br=0); img = compose([(lay(_dark), 0, 0, .55 + .25 * lit)] + P)
     k = np.zeros((H, W), bool); q = P[-1][0]; s_ = np.s_[PAD - P[-1][2]:PAD - P[-1][2] + H, PAD:PAD + W]; m = (q.m[s_] == MATS['metal']) | (q.m[s_] == MATS['near'])
-    z = 500 - 128 * ramp(t, .48 * T, .72 * T) - 20 * ramp(t, .78 * T, .90 * T); z += 3 * np.sin(t * 6) * (z > 353); d = ramp(t, .87 * T, .93 * T); img = over(img, [(lay(_wire3), -round(3 * d), 0, .40), (op.place(lay(_feel), round(z) - 201, 82), 0, 0, .74)])   # his free hand finds the last wire by itself
+    o = ramp(t, .44 * T, .70 * T); d = ramp(t, .84 * T, .90 * T); gx = -34 * (1 - o) - 8 * (1 - d) + 3 * np.sin(t * 6) * (1 - d); gy = 150 * (1 - o) + 5 * (1 - d) + 3 * np.sin(t * 4.3) * (1 - d)   # his free arm stretches out from the shoulder; the fingers feel about, and find the last wire by themselves
+    img = over(img, [(lay(_wire3), -round(3 * d), 0, .95), (op.place(lay(_feel), round(gx), round(gy)), 0, 0, .74)])
     img = (img * np.array((.72, .98, 1.2))).clip(0, 255).astype(np.uint8); M = np.zeros((H, W), bool)
     for q, a, b, _ in P: M |= q.m[PAD - b:PAD - b + H, PAD - a:PAD - a + W] > 0
     e = M & ~sh(M, 2, 1) & (YY < 200) & (YY > 1); img[e] = np.maximum(img[e], (96, 140, 158)); e = m & ~sh(m, 1, 1); img[e] = np.maximum(img[e], (np.array((150, 204, 220)) * (.75 + .25 * lit[e][:, None])).astype(np.uint8))   # the receiver's rim
     return xn.motes(img, t, .06 + .8 * lit, 60, 31)
-def _feel(): return lift(wren.hand_point(), 0, 0)
-def _wire3():   # the last loose end: only its copper catches a little light
-    L = Layer(); cable(L, [(330, 300), (340, 250), (353, 222), (351, 206)], 5, 5, 6); L.put(L.line([(351, 206), (348, 196), (349, 187)], 2), 'glow', S(6)); return L
+def _feel():   # his left arm, out to the side: sleeve from his shoulder, fur cuff, first finger stretched outward. Fingertip at about (459, 160)
+    L = Layer(); wren._hand(L, (386, 170), 17, .62, 1, dict(t=[(8, 14, 11), (28, 26, 10), (48, 30, 8.4), (64, 28, 6.4)], i=[(48, 19, 8.8), (74, 20, 7.8), (94, 19, 7), (112, 16, 5.4)], m=[(50, 6, 8.8), (76, 5, 7.8), (92, 1, 7), (104, -4, 5.6)], r=[(46, -8, 8.6), (70, -11, 7.8), (84, -16, 7), (93, -22, 5.6)], p=[(38, -21, 8), (56, -27, 7.2), (66, -32, 6.2), (73, -38, 5)]), [(362, 181, 17), (338, 206, 23), (322, 262, 29), (316, 350, 32)], wren.CUFF, 86, 'imrp', 'i'); return L
+def _wire3():   # the last loose end hangs down beside him: black rubber, then a hand's width of bare copper
+    L = Layer(); cable(L, [(430, -40), (452, 30), (470, 82), (466, 116)], 7, 5, 7); k = L.line(crv([(466, 116), (463, 130), (459, 144), (461, 157)], False, 9), 3); L.put(op.grow(k) & (L.m == 0), 'void', S(0)); L.put(k, 'glow', S(3)); L.put(k & ~sh(k, 1, 0), 'glow', S(5)); return L
 def _dark(): L = Layer(); g = streaks(L.m.shape, 42, 6, 34, 0); L.put(L.m == 0, 'near', np.clip(.24 + .06 * g, 0, 1)); return L
 
 # ---- c5_back: on his stomach, in

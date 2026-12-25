@@ -550,8 +550,9 @@ def c10_print(t, T, c):   # her hand outside, over the small one; on the inside 
 
 def c10_in(t, T, c):   # he falls in, she is one step behind; the door shuts in front of her at the last moment, and the cord goes slack
     import dialop; X0, D_ = 172, R(drift(t, T, -3, 3)); a = .40 * T; n = int(t * 10.); dx = max(0, 128 - 11 * n); in_ = dx < 12; b = .60 * T; shut = 1 - _swung(t, b, b + .28); f = 'phone_fallen' if t > a + .1 else 'phone_stumble'; L = once(_me, f, *(() if f[6] == 'f' else (n % 6,)))
-    h, e_ = 200, .76 * T; u = min(t, e_) / e_; go = 1.12 * (u + .10 * np.sin(np.pi * u) * u); go = min(go, 1.12); gx = 80 + R((1.12 - go) * .5 * h); her = (dialop.walk((go - 1.12) * 8 + 2, h, -1), gx, 1)   # she takes two steps for his twelve
+    h, e_ = 200, .76 * T; u = min(t, e_) / e_; go = 1.12 * (u + .10 * np.sin(np.pi * u) * u); go = min(go, 1.12); gx = 80 + R((1.12 - go) * .5 * h); lit = 1 - float(ease((t - .34 * T) / (.46 * T))); her = (dialop._walk(round(((go - 1.12) * 8 + 2) * 8) % 64, h, -1, 1, 0, glow=int(np.ceil(8 * lit))), gx, 1)   # she takes two steps for his twelve; the light in her dial, still on from c10_wait, goes out hole by hole as she stops
     img = roadside(t + 60, figs=[(once(_clipped, L, 20 if f[6] == 'f' else 6), 0, 0)] if in_ else [], before=[her] if in_ else [her, (L, dx, 5)], open=shut, x=X0, vx=390, drift=D_, strip=0); q = lambda x, y: (x + X0 - MID + D_, y - 30); s_ = float(ease((t - b) / .5))
+    if lit > 0: import hunt; img = hunt.amber(img, place(her[0], her[1] + X0 - MID + D_, her[2] - 30), .45 * lit)
     if not in_: img = cordline(img, [q(183 + dx, 170), q((183 + dx + 232) / 2, 174), q(232, 178)] if 183 + dx > 236 else [q(228, 176), q(230, 177)], 1)   # one straight, tight line
     out = cordline(img, [q(271, 219), q(300, 219 + 14 * s_), q(345, 218 + 25 * s_), q(400, 216 + 26 * s_), q(470, 214 + 32 * s_), q(560, 212 + 32 * s_)], 1)
     for Q, x, y in ([her] if in_ else [her, (L, dx, 5)]): k = place(Q, x + X0 - MID + D_, y - 30).m[PAD:-PAD, PAD:-PAD] > 0; out[k] = img[k]   # it runs behind them
@@ -563,6 +564,7 @@ def c11_out(t, T, c):   # him inside, her outside: she folds down slowly from th
 def c12_box(t, T, c):   # the last picture, under YouTube's end screen: the box, small and low, its panes steamed up, so nobody can see whether he is still there. Only the fog moves; left and right stay dark and calm
     z, X0, foot = .75, 240, 236; img = roadside(t * .5 + 140, x=X0, z=z, vx=380, dim=.66, fogk=1.3, strip=0, foot=foot).astype(np.float32); m, g = once(_steam, z, X0, foot)
     img[m] = img[m] * .06 + g * (1 + .015 * np.sin(t * 9) + .01 * np.sin(t * 23)) * .94; side = np.clip((np.abs(XX - X0) - 40) / 80, 0, 1)[..., None]
+    for y, l in ((19, -14), (25, -45)): q = img[foot + y:, X0 + l:X0 + (45 if y > 19 else -5)]; m_ = np.median(q, 1, keepdims=True); d = q - m_; q[:] = np.where(((d[..., 0] - d[..., 2] > 22) & (d[..., 1] > 3))[..., None], m_, q)   # no lit crumbs of the panes and the hand print in the wet road: cut off by the edge they looked like a letter
     return (img * (1 - .42 * side) * float(ease(t / 1.4))).clip(0, 255).astype(np.uint8)
 def _steam(z, x, foot):   # wet warm light on every pane of the box, a little uneven, with a few runs of water -> mask, colours
     B, F = outside_parts('now', 0, 1., z, 0); q = np.s_[PAD + FOOT - foot:PAD + FOOT - foot + H, PAD + MID - x:PAD + MID - x + W]; m = (B.m[q] > 0) & (F.m[q] == 0); v = np.clip((foot - YY) / (130 * z), 0, 1); n = blobs((H, W), 15, 7, 2)

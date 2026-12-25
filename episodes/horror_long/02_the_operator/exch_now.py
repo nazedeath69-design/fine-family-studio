@@ -321,7 +321,7 @@ def feeler(img, p0, steps, k, t, w=2):   # a thin black cable that grows: k 0..1
     m = max(2, int(n * .72)); d.line(p, fill=(2, 4, 9), width=w); d.line(p[:m], fill=(2, 4, 9), width=w + 2); d.line([(x + 1, y - 1) for x, y in p[:m]], fill=(46, 72, 98), width=1); d.line([(x, y - 1) for x, y in p[m - 1:]], fill=(38, 58, 80), width=1); x, y = p[-1]; d.point([(x, y), (x, y - 1)], fill=(196, 214, 210)); return np.array(im)
 
 # ---- c5_ivy: the little brick building in the fog
-BX0, BX1, BY0, DOOR = 118, 392, 74, (236, 276, 142)
+BX0, BX1, BY0, DOOR = 118, 392, 74, (234, 284, 121)
 def _brick():
     L = Layer(); g = streaks(L.m.shape, 51, 5, 20); n = blobs(L.m.shape, 52, 30, 3); r = np.random.default_rng(6); k = L.rect(BX0, BY0, BX1 - BX0, 236 - BY0); L.put(k, 'wood', np.clip(.31 + .06 * n, 0, 1))
     for j, y in enumerate(range(BY0, 236, 5)):   # courses of bricks
@@ -342,25 +342,26 @@ def _brick():
             for u in (0, 29): L.put(L.rect(x + u, y + b // 2 + round(a * (1 - 2 * u / 29)), 1, 1), 'void', S(1))
     a, b, y = DOOR; k = L.rect(a - 5, y - 6, b - a + 10, 242 - y); L.put(k, 'wood2', S(4)); L.rim(k, -1, -1, .2, -.2); k = L.rect(a, y, b - a, 236 - y); L.put(k, 'roof', np.clip(.40 + .08 * streaks(L.m.shape, 53, 5, 30, 0) + .05 * n, 0, 1))   # green door
     for u in range(a, b, 8): L.add(L.rect(u, y, 1, 100) & k, -.18)
-    for v in (156, 206): L.put(L.rect(a, v, 22, 3), 'near', S(3))
+    for v in (138, 206): L.put(L.rect(a, v, 26, 3), 'near', S(3))
     L.put(L.ell(b - 6, 190, 2.2, 2.2), 'metal', S(6)); L.put(L.rect(a, 231, b - a, 5), 'void', S(0)); L.put(L.rect(a - 8, 236, b - a + 16, 4), 'wood2', S(4)); L.put(L.rect(a - 8, 236, b - a + 16, 1), 'wood2', S(5))   # gap under the door, step
-    k = L.rect(165, 89, 182, 34); L.put(sh(k, 2, 2), 'void', S(1)); L.put(k, 'white', np.clip(.52 + .06 * n + .05 * g, 0, 1)); L.rim(k, 1, -1, .15, -.2); L.put(L.rect(167, 91, 178, 30) & ~L.rect(168, 92, 176, 28), 'near', S(3))   # the sign
+    k = L.rect(165, 80, 182, 34); L.put(sh(k, 2, 2), 'void', S(1)); L.put(k, 'white', np.clip(.52 + .06 * n + .05 * g, 0, 1)); L.rim(k, 1, -1, .15, -.2); L.put(L.rect(167, 82, 178, 30) & ~L.rect(168, 83, 176, 28), 'near', S(3))   # the sign
     d = ImageDraw.Draw(Image.new('L', (4, 4)))
-    for v, tx in ((90, 'COUNTY TELEPHONE'), (104, 'EXCHANGE')): L.text(round(256 - d.textlength(tx, fnt(16, font='PixelifySans.ttf')) / 2), v, tx, 'near', S(1), 16, font='PixelifySans.ttf')
+    for v, tx in ((81, 'COUNTY TELEPHONE'), (95, 'EXCHANGE')): L.text(round(256 - d.textlength(tx, fnt(16, font='PixelifySans.ttf')) / 2), v, tx, 'near', S(1), 16, font='PixelifySans.ttf')
     return L
 def _ivy():
     L = Layer(); r = np.random.default_rng(9)
-    for P, w in (([(BX0 + 4, 236), (BX0 + 14, 190), (BX0 + 2, 130), (BX0 + 24, 84), (150, 50)], 4), ([(BX1 - 6, 236), (BX1 - 20, 180), (BX1 - 4, 120), (BX1 - 34, 80), (340, 50)], 5), ([(222, 236), (230, 180), (224, 134), (190, 128)], 2), ([(284, 236), (282, 170), (290, 128), (330, 126)], 2)): L.put(L.line(crv(P, False), w), 'wood2', S(2))
-    B = [(BX0 + 4, 60, 34, 16), (BX0 - 4, 96, 24, 30), (BX0 + 2, 140, 20, 34), (BX0 - 2, 190, 26, 34), (BX0 + 4, 226, 34, 16), (BX1, 50, 38, 20), (BX1 - 4, 92, 30, 36), (BX1 + 4, 146, 24, 36), (BX1 - 2, 196, 30, 36), (BX1 - 8, 228, 40, 14), (156, 80, 44, 9), (206, 78, 32, 7), (262, 77, 50, 7), (322, 78, 50, 8), (146, 44, 30, 9), (330, 40, 34, 9), (228, 128, 12, 5), (286, 130, 13, 6), (222, 176, 8, 26), (286, 186, 8, 30), (180, 128, 24, 4), (326, 128, 30, 5), (220, 224, 12, 14), (290, 226, 14, 14)]
+    for P, w in (([(BX0 + 4, 236), (BX0 + 14, 190), (BX0 + 2, 130), (BX0 + 24, 84), (150, 50)], 4), ([(BX1 - 6, 236), (BX1 - 20, 180), (BX1 - 4, 120), (BX1 - 34, 80), (340, 50)], 5), ([(222, 236), (230, 180), (224, 134), (190, 128)], 2), ([(294, 236), (292, 170), (294, 128), (330, 126)], 2)): L.put(L.line(crv(P, False), w), 'wood2', S(2))
+    B = [(BX0 + 4, 60, 34, 16), (BX0 - 4, 96, 24, 30), (BX0 + 2, 140, 20, 34), (BX0 - 2, 190, 26, 34), (BX0 + 4, 226, 34, 16), (BX1, 50, 38, 20), (BX1 - 4, 92, 30, 36), (BX1 + 4, 146, 24, 36), (BX1 - 2, 196, 30, 36), (BX1 - 8, 228, 40, 14), (156, 80, 44, 9), (206, 78, 32, 7), (262, 77, 50, 7), (322, 78, 50, 8), (146, 44, 30, 9), (330, 40, 34, 9), (228, 128, 12, 5), (295, 130, 13, 6), (222, 176, 8, 26), (295, 186, 7, 30), (180, 128, 24, 4), (326, 128, 30, 5), (220, 224, 12, 14), (290, 226, 14, 14)]
     foliage(L, B, 'leaf', 19, (.5, -1), .32, .40, .62)
     for x in range(BX0 + 8, BX1 - 8, 9):   # runners hanging from the gutter
         n_ = int(r.integers(4, 26)) if not 158 < x < 352 else int(r.integers(2, 8))
         for i in range(0, n_, 3):
             v = .34 + .14 * r.random() - .004 * i; o = int(r.integers(-1, 2))
             for a, b in LEAF[r.integers(4)]: dab(L, x + a + o, 84 + i + b, 1, 1, 'leaf', v)
+    L.m[L.rect(165, 82, 182, 34)] = 0   # never over the letters of the sign
     return L
 def _yard():
-    L = Layer(); g = streaks(L.m.shape, 54, 5, 22); n = blobs(L.m.shape, 55, 24, 2); L.put(L.yy > 233 + 1.5 * np.sin(L.xx / 23.), 'grass', np.clip(.36 + .07 * g + .07 * n + .001 * (L.yy - 233), 0, 1)); k = L.poly([(238, 238), (274, 238), (250, 300), (120, 300)]); L.put(k, 'wood2', np.clip(.40 + .07 * g + .06 * n, 0, 1))
+    L = Layer(); g = streaks(L.m.shape, 54, 5, 22); n = blobs(L.m.shape, 55, 24, 2); L.put(L.yy > 233 + 1.5 * np.sin(L.xx / 23.), 'grass', np.clip(.36 + .07 * g + .07 * n + .001 * (L.yy - 233), 0, 1)); k = L.poly([(236, 238), (282, 238), (250, 300), (120, 300)]); L.put(k, 'wood2', np.clip(.40 + .07 * g + .06 * n, 0, 1))
     tufts(L, -20, 232, 239, 'grass', 3, 3, 9, .34); tufts(L, 280, 500, 239, 'grass', 4, 3, 10, .34); return L
 def _yard_front(): L = Layer(); tufts(L, -20, 180, 270, 'near', 5, 8, 20, .30); tufts(L, 290, 500, 272, 'near', 6, 8, 22, .30); return L
 WAY_IN = [(64, 257), (90, 262), (126, 253), (172, 256), (214, 246), (242, 241), (254, 236), (257, 232)]
@@ -370,18 +371,19 @@ def _side_trees():
     for x, w, m, v in ((16, 26, 'fog3', .30), (66, 15, 'fog2', .36), (446, 24, 'fog3', .28), (418, 13, 'fog2', .34)): trunk(L, x, -PAD, 244, w, m, int(x), v, 1, 4); branch(L, x, 70 + x % 40, 40 if x < 200 else 140, 60, w // 5, m, int(x) + 1, v - .04, 3)
     return L
 def _open():   # the door stands open: dark inside, the leaf swung inwards on the right, a little wet light on the sill
-    L = Layer(); a, b, y = DOOR; L.put(L.rect(a, y, b - a, 94), 'void', S(0)); k = L.poly([(b, y), (b - 11, y + 7), (b - 11, 229), (b, 236)]); L.put(k, 'roof', S(2)); L.rim(k, -1, 0, .2, 0); L.put(L.poly([(a, 236), (b, 236), (b - 11, 229), (a + 4, 229)]), 'wood2', S(2)); return L
+    L = Layer(); a, b, y = DOOR; L.put(L.rect(a, y, b - a, 236 - y), 'void', S(0)); k = L.poly([(b, y), (b - 11, y + 7), (b - 11, 229), (b, 236)]); L.put(k, 'roof', S(2)); L.rim(k, -1, 0, .2, 0); L.put(L.poly([(a, 236), (b, 236), (b - 11, 229), (a + 4, 229)]), 'wood2', S(2)); return L
 def _lens_trunk(): L = Layer(); trunk(L, 240, -PAD, H + PAD, 58, 'near', 77, .20, 1, 6); return L
 def c5_ivy(t, T, c):   # HUNT. He runs in from the left, pulls the door open and is gone. Far behind him somebody walks
-    import pwoods, dialop as op; F = pwoods.P.fog; cam = round(20 - 40 * float(ease(t / (.75 * T)))); far = round(cam * .5); wall = .90 * (.9 + .10 * np.sin(t * .5)) + .5 * lamp(330, 30, 260); ta = .60 * T; op_ = t > ta + .10
+    import pwoods, dialop as op; F = pwoods.P.fog; cam = round(20 - 40 * float(ease(t / (.75 * T)))); far = round(cam * .5); wall = .90 * (.9 + .10 * np.sin(t * .5)) + .5 * lamp(330, 30, 260); ta = .53 * T; op_ = t > ta + .08
     img = bloom(pwoods.woods_bg(t, 300 - far * 2, .9), 300, 26, 190, (120, 166, 190), .30, 6); img = over_(img, [(lay(_side_trees), far, 0, .9)]); q = t * 8 / 1.5   # one step of hers in 0.75 s
     img = F(img, t, .85, 120); img = over_(img, [(lay(_brick), cam, 0, wall), (lay(_ivy), cam, 0, wall + .12)] + [(lay(_open), cam, 0, .9)] * op_); img = F(img, t, .55, 150)
-    X = -34 + (DOOR[0] + 12 + 34) * min(1., t / ta) + 46 * max(0, t - ta - .12); k = int(t * 15) % 8; up_ = -round(6 * ramp(t, ta - .25, ta)); inn = ramp(t, ta + .10, ta + .34)   # his way along the ground
+    go = max(0., t - ta - .10); X = -34 + (DOOR[0] + 2 + 34) * min(1., t / ta) + min(34, 150 * go); k = int(t * 15) % 8; inn = ramp(go, 0, .23); dk = ramp(go, .23, .50)   # his way along the ground; over the sill and in behind the open door; then the dark takes him
+    up_ = round(max(-3 * ramp(t, ta - .25, ta), DOOR[2] + 1 - np.where(lay(_him_at, 120, k).m.any(1))[0][0] + PAD) * ramp(t, ta - .3, ta))   # his hat stays under the lintel
     img = over_(img, [(lay(_yard), cam, 0, .95), (lay(_cord_in), cam, 0, 1.5), (op.walk(q, 186, 1, 0, 1), round(-276 + 186 / 16 * q + cam), 5, .85)]); img = line_(img, [(a + cam, b - 1) for a, b in WAY_IN[:-1]], (98, 134, 158), (6, 10, 18))
-    if inn < 1:
-        L = lay(_him_at, round(X), k); me = over_(img, [(L, cam, up_, .95 * (1 - .8 * inn))]); door = (XX < DOOR[1] - 11 + cam) if inn > 0 else np.True_; img = np.where((door & ((XX < DOOR[0] + cam) | (YY < 236) | (inn == 0)))[..., None], me, img) if inn > 0 else me
-        x, y = X + 3 + cam, 243 - 363 + 286 + (1, 3, 0, -3)[k % 4] + up_   # the cord flies out behind him and lies down again
-        img = line_(img, [(x, y), (x - 9, y + 16), (x - 30, y + 22 + 5 * np.sin(t * 17)), (x - 52, y + 46 + 6 * np.sin(t * 17 - 1)), (x - 80, 256)], (8, 12, 22), (74, 104, 128))
+    if dk < 1:
+        me = over_(img, [(lay(_him_at, round(X), k), cam, up_, .95 * (1 - .45 * inn) * (1 - dk))]); door = np.True_ if not op_ else (XX < DOOR[1] - 11 + cam) & ((XX < DOOR[0] + cam) | (YY < 246 - 10 * inn)); img = np.where(np.broadcast_to(door, (H, W))[..., None], me, img)   # the leaf hides what is behind it
+        x, y = X + 3 + cam, 243 - 363 + 286 + (1, 3, 0, -3)[k % 4] + up_; g = ramp(go, .05, .50)   # the cord flies out behind him and lies down on the way in
+        A = np.array([(x, y), (x - 9, y + 16), (x - 30, y + 22 + 5 * np.sin(t * 17)), (x - 52, y + 46 + 6 * np.sin(t * 17 - 1)), (x - 80, 256)]); img = line_(img, [tuple(q) for q in A * (1 - g) + (np.array(WAY_IN[:2:-1]) + (cam, -1)) * g], (8, 12, 22), (74, 104, 128))
     img = over_(F(img, t + 30, .45, 170), [(lay(_yard_front), max(-24, min(24, round(cam * 1.8))), 0, .8)]); u = t / (.42 * T)
     return over_(img, [(lay(_lens_trunk), round(150 - 560 * u), 0, .8)]) if u < 1 else img   # a trunk tears past the lens
 def _him_at(x, k): return lift(wren.phone_run(k), x - 118, 243 - 363)
