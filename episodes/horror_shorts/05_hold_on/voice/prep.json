@@ -20,11 +20,23 @@
 "dur": 2.261
 },
 {
-"file": "line07.wav",
-"dur": 1.579
+"file": "line09.wav",
+"dur": 1.791
+},
+{
+"file": "line10.wav",
+"dur": 1.556
 },
 {
 "file": "line08.wav",
 "dur": 2.33
+},
+{
+"file": "line07.wav",
+"dur": 1.579
+},
+{
+"file": "line11.wav",
+"dur": 1.976
 }
 ]

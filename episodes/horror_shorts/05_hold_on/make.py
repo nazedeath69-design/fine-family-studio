@@ -6,8 +6,8 @@ TMP = os.environ.get('HS_TMP', '/tmp/hs05'); OUT = f'{D}/hold_on.mp4'
 L, VO, T0, T1 = timeline(D, [.02, .50, .65, .60, .85, .55, .40, .75, .70, .55])
 word = lambda i, n: T0[i] + VO[i]['words'][n][1]   # when word n of line i starts
 ASK = T1[8] + .30                                   # the choice comes up
-cut = cuts([('glass', 0), ('left', T0[1] - .20), ('right', T0[2] - .30), ('both', T0[3] - .20), ('one', T0[4] - .55), ('shut', word(4, 1) - .06), ('three', word(4, 2) - .06), ('beg', T0[5] - .25), ('soothe', T0[6] - .20), ('near', T0[7] - .40), ('hook', T0[8] - .25)], max(ASK + 2.3, T1[9] + .25))
-S = {n: a / FPS for n, a, b in cut}; LEN = {n: (b - a) / FPS for n, a, b in cut}; NF = cut[-1][2]; CAP = [(a, min([b] + [x for x in S.values() if a + .1 < x]), *r) for a, b, *r in captions(L, VO, T0, T1) if a < T0[9] - .01]   # her last numbers are only heard: the choice stands there
+cut = cuts([('glass', 0), ('left', T0[1] - .20), ('right', T0[2] - .30), ('both', T0[3] - .20), ('one', T0[4] - .55), ('shut', word(4, 1) - .06), ('three', word(4, 2) - .06), ('beg', T0[5] - .25), ('soothe', T0[6] - .20), ('near', T0[7] - .55), ('hook', T0[8] - .25)], max(ASK + 2.3, T1[9] + .25))
+S = {n: a / FPS for n, a, b in cut}; LEN = {n: (b - a) / FPS for n, a, b in cut}; NF = cut[-1][2]; CAP = [(a, min([b] + [x for x in S.values() if a + .1 < x]), *r) for a, b, *r in captions(L, VO, T0, T1)]
 WIDE = ('one', 'three'); MOD = dict(glass='print', one='print', shut='print', three='print', left='two', right='two', both='two', beg='plead', soothe='plead', near='near', hook='hang')
 art = lambda n: __import__('importlib').import_module(MOD[n])
 q = lambda n, *k: [(s - S[n], getattr(art(n), c)) for s, c in k]
@@ -22,7 +22,7 @@ def frame(i):
     name, a, b = next(c for c in cut if c[1] <= i < c[2]); t = (i - a) / FPS; now = i / FPS; img = shot(name, t, (b - a) / FPS).copy()
     if now >= S['left']: img = hud(img, 'NIGHT 42', 'TIME: 3:13', now - S['left'])
     y = 360 if name in WIDE else 300
-    if now >= ASK - .05: return mark(big(big(img, 306, 'HANG UP', (120, 190, 255), now - ASK), 348, 'HOLD ON', (120, 232, 170), now - ASK - .35), 384)
+    if now >= ASK - .05: return caption(mark(big(big(img, 300, 'HANG UP', (120, 190, 255), now - ASK), 338, 'HOLD ON', (120, 232, 170), now - ASK - .35), 398), now, CAP, 376)   # her last numbers small under the choice
     return caption(mark(img, y + 22), now, CAP, y)
 def mix():
     N = round(NF / FPS * SR); bed, fx = np.zeros((N, 2), np.float32), np.zeros((N, 2), np.float32); A = lambda n: f'{D}/../01_never_wait_alone/sfx/{n}.mp3'; B = lambda n: f'{D}/../02_now_there_are_two/sfx/{n}.mp3'; O = lambda n: f'{D}/../../horror_long/02_the_operator/sfx/{n}.mp3'; Q = f'{D}/../../../skills/fine-family-studio/assets/sfx/p1'
