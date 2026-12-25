@@ -50,7 +50,7 @@ CH = dict(hor=(-17, VOICE + 'equalizer=f=3200:t=q:w=1.2:g=2', 0),               
           pel=(-18, VOICE + 'lowpass=f=8000,aecho=0.9:0.5:23|37|53:0.16|0.11|0.07', .1))                            # in the doorway: a little room
 DUCK = (109, 94, 96, 79, 80, 95, 81)   # lines in and around the hunts: everything else 8.9 dB down
 CHASE, CREEP, HIGH, TAP = 6.5, 1, -2.5, -4.5   # the hunts' music. +6.5 with drums and +1 without make it 4 to 5 dB louder than in the third version, because it has less sub-bass now and a phone plays all of it; the octave above; the wooden tap on every drum
-LOUD = (96, 110, 111, 112); CLOTH = (111, 112)   # the receiver speaks into a silent room, far too loud; twice he smothers it, .4 s in
+LOUD = (96, 110, 111, 112); CLOTH = (111, 112)   # the receiver speaks into a silent room, far too loud; twice he smothers it, .55 s in: earlier, "on" was heard as "them"
 MOOD = dict(quiet=-2, tender=-2, scared=1)   # quiet lines step back, frightened ones come nearer; not the far end of the line and not the four loud ones, they have their level already
 def voices(film, N):
     vo = np.zeros((N, 2), np.float32)
@@ -58,7 +58,7 @@ def voices(film, N):
         if v['file']:
             db, af, pan = CH['headset' if i == 38 else l.get('fx') or l['who']]
             x = rms(load(f"{D}/voice/{v['file']}", af=f"aresample=48000,volume=0:enable='lt(t,{v['mute']})',{af},apad=pad_dur=0.25"), db + (5 if i in LOUD else 0 if l.get('fx') == 'line' else MOOD.get(l.get('emo'), 0)))
-            if i in CLOTH: y = np.apply_along_axis(lambda c: np.convolve(c, np.hanning(144) / np.hanning(144).sum(), 'same'), 0, x) * .5; k = np.clip((np.arange(len(x)) / SR - .4) / .1, 0, 1)[:, None]; x = (x * (1 - k) + y * k).astype(np.float32)
+            if i in CLOTH: y = np.apply_along_axis(lambda c: np.convolve(c, np.hanning(144) / np.hanning(144).sum(), 'same'), 0, x) * .5; k = np.clip((np.arange(len(x)) / SR - .55) / .1, 0, 1)[:, None]; x = (x * (1 - k) + y * k).astype(np.float32)
             put(vo, x, t, None, .004, .02, pan)
     return vo
 
