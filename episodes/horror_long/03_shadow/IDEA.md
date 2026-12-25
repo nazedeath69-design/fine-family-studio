@@ -1,4 +1,5 @@
 # Long videos 3 and 4: the shadow hunter (working title). IDEA, waits for the director's yes
+**The whole flow, minute by minute: `FLOW.md`.**
 **On hold (director, 25 Dec 2026):** no script until Part 3 of the phone Shorts (the ending of The Operator) is posted (the rule for every long film since 25 Dec 2026: `../../horror_shorts/brand/CHANNEL.md`, section 1). Then check this idea against that ending first: what it costs Wren, and whether Edith can be part of the power-up. Still open: who saves him, what winning costs, the titles.
 Director, 25 Dec 2026: hunted right from the start; two parts; at the end of Part 1 he almost dies and someone saves him; in Part 2 he gets a power-up and can kill the monster. Two long films, 10 to 15 minutes each.
 
