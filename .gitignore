@@ -28,6 +28,12 @@ __pycache__/
 # unreleased Short: the repo is public, so the video goes up on YouTube first (rebuild: make.py all)
 episodes/horror_shorts/02_now_there_are_two/now_there_are_two.mp4
 episodes/horror_shorts/02_now_there_are_two/thumb.png
+episodes/horror_shorts/03_stay/stay.mp4
+episodes/horror_shorts/03_stay/thumb.png
+episodes/horror_shorts/04_never_hang_up/never_hang_up.mp4
+episodes/horror_shorts/04_never_hang_up/thumb.png
+episodes/horror_shorts/05_hold_on/*.mp4
+episodes/horror_shorts/05_hold_on/thumb.png
 episodes/horror_shorts/01_never_wait_alone/never_wait_alone_watermark.mp4
 
 # unreleased long video: same rule (rebuild: film.py all, thumb.py)
@@ -37,3 +43,7 @@ episodes/horror_long/01_the_passenger/the_passenger_subtitled.mp4
 episodes/horror_long/02_the_operator/the_operator.mp4
 episodes/horror_long/02_the_operator/the_operator_clean.mp4
 episodes/horror_long/02_the_operator/thumb.png
+
+# second cuts, not published yet
+episodes/horror_shorts/*/v2/*.mp4
+episodes/horror_shorts/*/v2/*.png

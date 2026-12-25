@@ -1,0 +1,63 @@
+[
+ {
+  "who": "hor",
+  "emo": "cold",
+  "text": "This bus stop has one rule."
+ },
+ {
+  "who": "hor",
+  "emo": "cold",
+  "text": "Never wait alone."
+ },
+ {
+  "who": "hor",
+  "emo": "quiet",
+  "text": "Then the lamp went out."
+ },
+ {
+  "who": "hor",
+  "emo": "scared",
+  "text": "When it came back, someone was sitting next to me."
+ },
+ {
+  "who": "hor",
+  "emo": "quiet",
+  "text": "He didn't look at me. He just said,"
+ },
+ {
+  "who": "str",
+  "emo": "cold",
+  "text": "Good. Now there are two of us."
+ },
+ {
+  "who": "hor",
+  "emo": "quiet",
+  "text": "I asked what happens when there's only one."
+ },
+ {
+  "who": "hor",
+  "emo": "scared",
+  "text": "He pointed at the trees."
+ },
+ {
+  "who": "hor",
+  "emo": "quiet",
+  "text": "Then his bus came."
+ },
+ {
+  "who": "hor",
+  "emo": "scared",
+  "text": "He got on. The doors closed before I could."
+ },
+ {
+  "who": "hor",
+  "emo": "scared",
+  "text": "Now something in the trees is counting."
+ },
+ {
+  "who": "str",
+  "emo": "quiet",
+  "text": "One.",
+  "fx": "counter"
+ }
+]

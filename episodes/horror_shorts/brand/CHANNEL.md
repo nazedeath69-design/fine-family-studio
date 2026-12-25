@@ -30,6 +30,16 @@ From a creator's report on 16 of their own Shorts and 567 others (TikTok @decodi
 - **Read two numbers in YouTube Studio after 2 days:** Viewed vs swiped away (aim for 75% or more) and Average percentage viewed (aim for 79% or more). Under 75%: change the first second next time. Under 79%: find where the line drops, and cut that kind of moment.
 - **Long films:** the same first 15 seconds (trouble at once, no slow start), but silence and slow shots are allowed later.
 
+### What our own curves and the research say (25 Dec 2026)
+**Our first two Shorts lost most viewers between second 4 and second 13, not at the end.** The falls lie on shots that only explained, went dark, or held one picture for over 4 seconds. After the halfway point nearly everybody stayed, until a black end card. Small samples; they show where people left, not why. (The numbers are private: never put them in this public repo.)
+1. **Guard seconds 4 to 13.** The first new event comes by second 5, the first turn of the story by second 8 to 10. No setup, no clock, no "I was alone" there.
+2. **One question opened in the first 2 seconds, closed only in the last shot.** People tend to go back to what was left unfinished ([meta-analysis 2025](https://doi.org/10.1057/s41599-025-05000-w)). It must be answered: a tease without an answer annoys ([five experiments](https://publikationen.bibliothek.kit.edu/1000173533/154426122)). A new question may open at the very end.
+3. **The viewer sees the danger before Wren does.** Suspense narrows attention onto the story ([brain study with film clips, 2017](https://control.gatech.edu/wp-content/uploads/pubs/Bezdek-et-al-2017-Bio-Psych.pdf)).
+4. **A visible way to the end, when the story has one:** a count, the lamp going out three times, a number on a wall. People keep going longer the nearer the goal is ([Kivetz 2006](https://business.columbia.edu/sites/default/files-efs/pubfiles/1200/goalgradient.pdf); shown with reward cards and rating tasks, not with videos).
+5. **A detail that is only noticed the second time** (the figure behind him in frame 1), and a last picture that leads into frame 1. Replays add public views, but not engaged views, and nobody has shown that a loop itself lifts the ranking.
+6. **20 to 30 seconds, every Short (the director's rule, 25 Dec 2026).** Fill the time with new events, never with explaining or slower pauses. YouTube names no best length. In [a 2023 study of 5,400 Shorts](https://threadreaderapp.com/thread/1646898356419981315.html) the best ones had 70 to 90% Viewed, under 60% rarely did well, and longer ones did well when people stayed.
+Not proven, only repeated by blogs: fixed "good" percentages, best posting times, a cut every x seconds. YouTube's own help pages could not be opened from here.
+
 ## Wren's voice (the director's choice, 24 Dec 2026)
 
 Wren keeps our own free local voice, in every video. ElevenLabs was compared and turned down (its free plan is not for commercial use anyway). Speechma's free site may not be used by a program, only by hand or through its paid API.

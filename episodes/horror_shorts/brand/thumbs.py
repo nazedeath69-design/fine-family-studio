@@ -1,12 +1,12 @@
 # Thumbnails of the Shorts, 2160x3840 (the size YouTube asks for), painted with the videos' own sprites.   python3 thumbs.py -> thumb.png in each episode folder
-import sys, os; D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(D, p) for p in ('..', '../cast', '../01_never_wait_alone', '../02_now_there_are_two')]
-import counter, wren, passenger, counter_close, wide
+import sys, os; D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(D, p) for p in ('..', '../cast', '../01_never_wait_alone', '../02_now_there_are_two', '../03_stay', '../04_never_hang_up')]
+import counter, wren, passenger, counter_close, wide, door, face
 from engine.px import *
 from engine.short import mark
 
-def words(img, y, text, tag):   # big line with a thick dark edge, the part on a red plate under it; all inside rows 71-409, the part left when YouTube crops the picture to 4:5
+def words(img, y, text, tag, col=(255, 236, 184)):   # big line with a thick dark edge, the part on a red plate under it; all inside rows 71-409, the part left when YouTube crops the picture to 4:5
     im = Image.fromarray(img); d = ImageDraw.Draw(im); d.fontmode = '1'; f = next(f for s in (48, 40, 32) if d.textlength(text, f := fnt(s, True)) < W - 16)
-    x = round((W - d.textlength(text, f)) / 2); d.text((x, y), text, font=f, fill=(255, 236, 184), stroke_width=4, stroke_fill=(5, 8, 14)); g = fnt(24, True); w = round(d.textlength(tag, g)); x = (W - w) // 2; y += 50
+    x = round((W - d.textlength(text, f)) / 2); d.text((x, y), text, font=f, fill=col, stroke_width=4, stroke_fill=(5, 8, 14)); g = fnt(24, True); w = round(d.textlength(tag, g)); x = (W - w) // 2; y += 50
     d.rectangle((x - 9, y, x + w + 7, y + 27), fill=(168, 38, 30), outline=(5, 8, 14), width=2); d.text((x, y - 1), tag, font=g, fill=(255, 244, 222)); return mark(np.array(im), y + 34, .8)
 
 def part1():   # staged like part 2: the rule on the left, and the man who said "now there are two of us" smiling over his shoulder
@@ -19,6 +19,17 @@ def part1():   # staged like part 2: the rule on the left, and the man who said 
             if c != '.': img[158 + dy + j, 110 + dx + k] = RAMP[MATS['eye'], min(6, int(c))]
     return words(bloom(img, 112 + dx, 159 + dy, 14, (220, 70, 20), .5, 3), 298, 'ONE RULE', 'PART 1')
 def part2(): return words(counter_close.shot_behind(4.3, 5.03), 298, 'I BROKE IT', 'PART 2')
+def part3(): return words(door.hook(.4, 3.9), 298, 'I STAYED', 'PART 3')
+def phone1(): return words(face.ear(.5, 2.9), 298, "IT'S ME", 'PART 1')
+def phone2():   # the choice: two cold reflections of him in the panes, the left one frightened, the right one calm, and he looks at us
+    f = face; bg = f.box_(1., (-34, 33, 234, 300), (-60, 84, 214, 344, 474)); img = compose(bg)
+    for x, up_, look, mood, mouth, tint in ((-124, 14, -1, 1., 'wide', (.58, .92, .74)), (80, 9, -5, 0., 'calm', (.42, .72, .92))):   # green and blue as in the video
+        Z = 1.05, x, -40; q = [f.P_(*Z, 'f_back'), f.P_(*Z, 'f_head'), f.E_(*Z, 'f_eyes', f.lids(up_), look, 0), f.E_(*Z, 'f_brows', f.mood(mood, 'calm')), f.P_(*Z, 'f_mouth', mouth), f.P_(*Z, 'f_hat'), f.P_(*Z, 'f_body')]
+        k = np.any([L.m[PAD:PAD + H, PAD:PAD + W] > 0 for L in q], 0); g = compose([(L, 0, 0, 1) for L in q]).mean(2, keepdims=True); img[k] = np.clip(img * .25 + g * tint, 0, 255).astype(np.uint8)[k]
+    Z = 1.15, -2, -38; P = lambda n, *a: (f.P_(*Z, n, *a), 0, 0, 1); C = lambda n: (f.D_(Z, 135, 150, n), 0, 0, 1)
+    him = [C('f_back'), P('f_head'), (f.E_(*Z, 'f_eyes', f.lids(14), 0, 0, .86), 0, 0, 1), (f.E_(*Z, 'f_brows', f.mood(.75)), 0, 0, 1), P('f_mouth', 'calm'), P('f_hat'), C('f_body'), C('phone_arm')]
+    k = np.any([L.m[PAD:PAD + H, PAD:PAD + W] > 0 for L, *_ in him], 0); img[k] = compose(him)[k]; img = f.cord(img, 95, 263, 1., 76)
+    im = Image.fromarray(img); d = ImageDraw.Draw(im); d.fontmode = '1'; t = 'HANG UP'; g = fnt(40, True); d.text((round((W - d.textlength(t, g)) / 2), 252), t, font=g, fill=(150, 206, 255), stroke_width=4, stroke_fill=(5, 8, 14)); return words(np.array(im), 298, 'HOLD ON?', 'PART 2', (140, 240, 184))
 
 if __name__ == '__main__':
-    for f, ep in ((part1, '01_never_wait_alone'), (part2, '02_now_there_are_two')): i = f(); assert i.shape == (H, W, 3); save(i, f'{D}/../{ep}/thumb.png', 8)
+    for f, ep in ((part1, '01_never_wait_alone'), (part2, '02_now_there_are_two'), (part3, '03_stay'), (phone1, '04_never_hang_up'), (phone2, '05_hold_on')): i = f(); assert i.shape == (H, W, 3); save(i, f'{D}/../{ep}/thumb.png', 4 if f is phone2 else 8)

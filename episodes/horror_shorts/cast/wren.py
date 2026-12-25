@@ -1055,6 +1055,80 @@ def phone_walk_low(k=0):
     """phone_walk with his eyes on the ground. k 0..8 may be a fraction: between two drawn poses only the legs go on. Same place and cord as phone_walk."""
     return _phone_walk_low(k % 8).copy()
 
+# ---- Stay: his finger on the bell
+@lru_cache(None)
+def hand_bell():
+    """His free (left) hand from the right, first finger stretched out to press something, the others curled. Normal layer, not a wide one. Fingertip at (105, 203), cuff at x 212, the sleeve leaves the picture on the right at y 235 to 300. Shift it only to the right."""
+    L = Layer(); _hand(L, (204, 240), 167, .93, 1, dict(t=[(8, 14, 11), (28, 26, 10), (46, 24, 8.4), (58, 14, 6.4)], i=[(48, 19, 8.8), (74, 21, 7.8), (94, 19, 7), (110, 15, 5.8)], m=[(50, 6, 8.8), (72, 4, 8.4), (76, 1, 7.6)], r=[(46, -8, 8.6), (67, -10, 8), (70, -12, 7.2)], p=[(38, -21, 8), (55, -24, 7.2), (58, -25, 6.4)]), [(236, 248, 24), (268, 260, 28), (340, 292, 33)], CUFF, 87, 'it', 'i'); return L
+
+# ---- walking away from us (Part 3): a leg cycle on planted feet, drawn new for every size
+BW, BH, BX, BY = 90, 176, 45, 142   # small canvas of back_walk; the point on the ground under him is (BX, BY)
+@lru_cache(256)
+def _back_walk(s, left, right, sw, fy, bob, d):
+    L = Layer(w=BW, h=BH); big = d > .62; mid = d > .46; X = lambda a: BX + a * s; Y = lambda b: BY + fy + b * s + bob; P = lambda *q: L.poly([(X(a), Y(b)) for a, b in q]); R = lambda x, y, w, h: L.rect(round(X(x)), round(Y(y)), max(1, round(w * s)), max(1, round(h * s))); pt = lambda k, m, n: part(L, k, m, n, big)
+    def leg(sd, f):   # f = (screen y of the sole from the ground point, height in the air, how far the heel is up 0..1)
+        dy, up_, heel = f; dark = dy < 0; gx, gy = BX + sd * 6.6 * s, BY + fy + dy; ay = gy - up_ * s - 6 * s - 5 * s * heel; hx, hy = X(sd * 6.5), Y(-46); kn = min(1, up_ / 9 + heel * .6); kx, ky = (hx + gx) / 2 + sd * 1.5 * s * kn, hy + (ay - hy) * .5 + 5 * s * kn
+        k = np.zeros(L.m.shape, bool)
+        for (ax, y0, r0), (bx, y1, r1) in (((hx, hy, 6.6), (kx, ky, 5.6)), ((kx, ky, 5.6), (gx, ay, 4.6))): k |= L.poly([(ax - r0 * s, y0), (ax + r0 * s, y0), (bx + r1 * s, y1), (bx - r1 * s, y1)]) | L.ell(bx, y1, r1 * s, max(1, 2 * s))
+        n = 4 - dark; pt(k, 'jean', n); tone(L, k & (L.xx < gx - 2 * s), n - 1); tone(L, k & (L.xx > gx + 2 * s), n + 1); step(L, k & (L.yy < hy + 9 * s), -1)
+        if d > .70: [step(L, k & L.line([(kx - 4 * s, ky + o), (kx + 3 * s, ky + o + 2)], 1), -1) for o in (-2, 2)]; step(L, k & L.line([(gx - 3 * s, ay - 7 * s), (gx + 3 * s, ay - 5 * s)], 1), -1)
+        b = gy - up_ * s; q = pt(L.poly([(gx - 5 * s, b - 6 * s), (gx + 5 * s, b - 6 * s), (gx + (5.6 - heel) * s, b), (gx - (5.6 - heel) * s, b)]) if heel < .3 else L.poly([(gx - 4.6 * s, b - (7 + 6 * heel) * s), (gx + 4.6 * s, b - (7 + 6 * heel) * s), (gx + 5 * s, b - 4 * s), (gx + 4 * s, b), (gx - 4 * s, b), (gx - 5 * s, b - 4 * s)]), 'white', 5 - dark)   # heel, or the whole sole when the foot is up
+        if heel < .3: L.put(q & (L.yy > b - 2.4 * s - .5) & (L.yy <= b - 1.4 * s), 'red', S(4)); tone(L, q & (L.yy > b - 1.2 * s), 6)
+        else: tone(L, q & (L.xx < gx + 3 * s) & (L.yy > b - (5 + 6 * heel) * s), 4); mid and L.put(q & (np.abs(L.xx - gx) < 3 * s) & (L.yy.astype(int) % 2 == 0), 'red', S(3))
+        c = pt(L.poly([(gx - 5.6 * s, ay - 2 * s), (gx + 5.6 * s, ay - 2 * s), (gx + 5.6 * s, ay + 1.4 * s), (gx - 5.6 * s, ay + 1.4 * s)]), 'jean', 6 - dark); tone(L, c & (L.xx < gx - 2 * s), 5 - dark)
+    for sd, f in sorted(((-1, left), (1, right)), key=lambda q: q[1][0]): leg(sd, f)
+    def arm(sd, a):   # a = -1 swung away from us .. 1 swung back towards us
+        n = 5 if sd > 0 else 3; hx, hy = sd * (18 - .8 * (a < 0)), -49 + (3.5 if a > 0 else 6) * a
+        k = pt(P((sd * 9, -84), (sd * 14, -82), (sd * 19, -68), (hx + sd * 3.5, hy), (hx - sd * 3.5, hy), (sd * 12, -66)), 'red', n); tone(L, k & ~sh(k, -1, 1), n + 1)
+        if d > .58: [step(L, k & L.line([(X(sd * 11), Y(y + 1)), (X(sd * 20), Y(y))], 1), -2) for y in (-69, -63, -57)]
+        h = pt(L.ell(X(hx), Y(hy + 5.5), 3.3 * s, 4.4 * s), 'skin', 5 + (sd > 0)); step(L, h & (L.yy > Y(hy + 7)), -1); c = pt(L.ell(X(hx), Y(hy + .5), 4.4 * s, 2.7 * s), 'white', 5 - (sd < 0)); tone(L, c & (L.yy < Y(hy)), 6)
+    for sd, a in ((-1, sw), (1, -sw)):
+        if a < 0: arm(sd, a)
+    k = pt(P((-13, -82), (-7, -88), (7, -88), (13, -82), (14.5, -58), (16, -42), (6, -40), (-6, -40), (-16, -42), (-14.5, -58)), 'red', 4); tone(L, k & (L.xx < X(-8)), 3); tone(L, k & (L.xx > X(8)), 5); step(L, k & (L.yy > Y(-43)), -1)
+    if big: L.put(k & (np.abs(L.xx - BX) < .6) & (L.yy > Y(-49)), 'red', S(2)); [step(L, k & L.line([(X(a), Y(-49)), (X(a * 1.15), Y(-42))], 1), -1) for a in (-11, 10)]
+    for sd, a in ((-1, sw), (1, -sw)):
+        if a >= 0: arm(sd, a)
+    # the green backpack: lid, pocket with the red tag, two straps with buckles
+    k = pt(P((-11, -77), (11, -77), (13, -70), (13, -50), (11, -46), (-11, -46), (-13, -50), (-13, -70)), 'leaf', 5); tone(L, k & (L.xx < X(-7)), 4); tone(L, k & (L.xx > X(8)), 6); tone(L, k & (L.yy > Y(-49)), 3)
+    if mid: q = pt(P((-9, -61), (9, -61), (9, -49), (-9, -49)), 'leaf', 5); tone(L, q & (L.yy < Y(-59.5)), 6); tone(L, q & (L.xx < X(-6)), 4)
+    q = pt(P((-11, -78), (11, -78), (13.5, -67), (0, -64), (-13.5, -67)), 'leaf', 6); tone(L, q & (L.xx < X(-6)), 5); tone(L, q & (L.yy > Y(-68)) , 5); tone(L, q & (L.xx > X(5)) & (L.yy < Y(-73)), 7)
+    if mid:
+        for a in (-6, 5): L.put(R(a, -71, 2, 13), 'wood', S(4)); L.put(R(a, -63, 2, 2), 'metal', S(7))
+        L.put(R(-1.5, -56, 4, 4), 'red', S(5)); big and L.put(R(-.5, -55, 1, 1), 'white', S(7))
+    # the hood worn down over it, its fur, scarf, headphones
+    k = pt(P((-14, -85), (14, -85), (11, -75), (4, -70), (-4, -70), (-11, -75)), 'red', 4); tone(L, k & (L.xx > X(4)), 5); tone(L, k & (L.xx < X(-6)), 3)
+    for i in range(round(-15 * s), round(15 * s) + 1): y = Y(-85 + 4 * (i / (15 * s)) ** 2); L.put(L.rect(BX + i, round(y - 1.5 * s), 1, max(2, round((4 + (i // 2) % 2) * s))), 'white', S(5 + (i > 5 * s) - (i < -6 * s)))
+    k = pt(P((-11, -93), (11, -93), (12, -88), (0, -86.5), (-12, -88)), 'white', 6); L.put(k & (((L.xx - BX) / s + 40).astype(int) % 8 < 4), 'jean', S(5)) if mid else None
+    if mid: k = pt(P((3, -88), (9, -88), (10 + sw, -68), (4 + sw, -68)), 'white', 6); L.put(k & (((L.yy - Y(-88)) / s).astype(int) % 8 >= 4), 'jean', S(5))
+    for sd in (-1, 1): k = pt(L.ell(X(sd * 12.5), Y(-88), 2.9 * s, 4 * s), 'metal', 5 if sd > 0 else 4); mid and L.put(R(sd * 12.5 - .5, -89, 1, 3), 'red', S(5))
+    # hair to the nape, the blue knit hat
+    k = pt(P((-12, -106), (12, -106), (14, -97), (13, -89), (9, -91), (7, -87), (2, -90), (-3, -87), (-7, -91), (-11, -88), (-14, -93), (-13.5, -100)), 'coat', 4); tone(L, k & (L.xx < X(-7)), 3); tone(L, k & (L.xx > X(9)), 5)
+    if d > .66: [L.put(k & L.line([(X(a), Y(-104)), (X(a + b), Y(-91))], 1), 'coat', S(6)) for a, b in ((-9, -1), (-4, 0), (2, -1), (7, 1), (10, 1))]
+    k = pt(P((-13, -108), (-12, -115), (-8, -120), (-2, -122), (4, -121.5), (9, -118), (12, -114), (13, -108)), 'jean', 5); u = (L.xx - BX) / (13 * s); n = np.where(u > .5, 6, np.where(u > -.45, 5, 4)); L.s[k] = S(n)[k]
+    if d > .54: step(L, k & (((L.xx - BX).astype(int) + 60) % 3 == 0), -1)
+    k = pt(P((-14, -110), (0, -111), (14, -110), (14, -103), (0, -102), (-14, -103)), 'jean', 6); L.s[k] = S(n + 1)[k]
+    if mid: step(L, k & (((L.xx - BX).astype(int) + 60) % 3 == 0), -2)
+    M = L.m > 0; e = M & ~sh(M, 1, 0) & (L.yy < Y(-44)); L.put(e, 'fog1', S(6 if d > .74 else 5 if d > .64 else 4 if d > .55 else 3)) if mid else step(L, e, -1); return ink(L)   # the cold edge fades with the distance, never in one frame
+def back_walk(s=1., left=(0, 0, 0), right=(0, 0, 0), swing=0., fy=0., bob=0, detail=None):
+    """From behind, walking AWAY from us, with his backpack. s = size (1: 122 px high, as standing_wide; made for 1 .. .3, every size is drawn, never scaled). left, right = foot: (screen y of its sole from the ground point, height in the air 0..9, heel up 0..1). swing -1..1: his left arm towards us at 1. fy = fraction of a pixel of the ground point, bob = whole pixels.
+    -> a SMALL Layer; the ground point under him is (BX, BY) = (45, 142): stamp it there. Keep the planted foot on one row of the screen and he does not slide. detail = how much is drawn (default s); fade between two of them, a switch shows."""
+    return _back_walk(s, left, right, swing, fy, bob, detail or s).copy()
+
+# ---- Never Hang Up First: his thumb on a coin
+THUMB = (130, 170)   # hand_thumb: where the tip of the thumb touches
+@cached
+def _hand_thumb(press, turn):
+    L = Layer(420, 480); a, s = 182 + 3.5 * turn, .90; c, z = np.cos(np.radians(a)), np.sin(np.radians(a)); u, v = 91, 27 + 2.5 * press; o = (THUMB[0] + 14 - s * (u * c + v * z), THUMB[1] + s * (u * z - v * c))
+    _hand(L, o, a, s, 1, dict(t=[(-4, 2, 15), (30, 26, 14.6), (62, 31 - 1.5 * press, 12.2), (u - 3, v, 13.2)], i=[(48, 15, 11), (70, 12, 11), (86, 6, 10.4), (90, -2, 9.4)], m=[(50, 2, 11), (72, -4, 11), (85, -11, 10.4), (86, -17, 9)], r=[(47, -11, 10.6), (67, -19, 10.6), (77, -26, 9.8), (76, -31, 8.6)], p=[(41, -22, 9.6), (57, -33, 9.4), (64, -39, 8.8), (62, -43, 7.6)]),
+          [(o[0] + 30, o[1] - 2 * turn + 2, 24), (o[0] + 62, o[1] + 5 - 3 * turn, 29), (460, o[1] + 30 - 6 * turn, 37)], CUFF, 88, 't', 't')
+    k = L.ell(THUMB[0] + 14, THUMB[1] - 1, 9, 8) & (L.m == MATS['plum'])
+    if press: L.put(k, 'skin', S(7))   # the blood is pressed out of the nail
+    return L
+@lru_cache(None)
+def hand_thumb(press=0, turn=0):
+    """His free (left) hand from the right, a loose fist with the thumb stretched out to push something. press 0..2: the last joint gives way under the force and the nail turns pale; turn 0..6: the hand tips down round the thumb's tip, 3.5 degrees a step, to rub along something low. Tip of the thumb at THUMB. The layer is 420 wide, so the sleeve still reaches the picture's edge when the hand goes far to the left; cuff about 100 px right of the tip."""
+    return _hand_thumb(press, turn)
+
 if __name__ == '__main__':
     import time
     O = '/tmp/claude-0/s/087405508710/scratchpad/wren/'; os.makedirs(O, exist_ok=True)
