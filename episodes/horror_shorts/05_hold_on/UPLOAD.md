@@ -3,7 +3,8 @@
 **Title:** Two Voices on the Phone. Both Are Mine. #shorts
 
 **Description:**
-One of them says hold on. One of them says hang up. One of them is wrong.
+When the counting hits ten, it comes inside.
+One voice says hold on. One says hang up. One of them is wrong.
 The rule on the wall: never hang up first. What would you do?
 
 An original pixel horror story by LifeOfTravelerOG.

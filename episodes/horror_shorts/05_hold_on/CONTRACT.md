@@ -1,5 +1,13 @@
 # Never Hang Up First, Part 2: Hold On. Story and build contract
 
+**Fourth cut, 25 Dec 2026 (27.8 s; the director wants a bigger hook in the quiet third second, several hooks, and the answer by the end):** the video makes one promise and keeps it. This cut replaces the order of the third one.
+1. 0 s, `glass`: the handprint is on *his* side.
+2. 3.3 s, `listen` + `count`: "When the counting hits ten, it comes inside." From here COUNT 0/10 stands in the corner, and the figure is there, far off.
+3. 6.6 s: "One. Two. Three." It gets closer with each number.
+4. 9.3 s: two voices, both his; `torn`: "One of them is wrong." Which one? They plead.
+5. 20.4 s, `near`: "Four. Five. Six." Its hand is on the glass.
+6. 23.4 s, `hook`: "Seven. Eight. Nine." HANG UP / HOLD ON. **"Ten.": its hand is on the wall inside, next to his.** That answers the promise. It doesn't touch him and the hook isn't pressed: the choice stays with the viewers, for Part 3. The film starts later that night, so nothing more of it may be seen in here.
+
 **Third cut, 25 Dec 2026 (24.2 s; the director wants 20 to 30 s):** after "Three" come `plead.py` `beg` ("Please. Don't leave me.") and `soothe` ("It's all right. Let go."), then `near.py` `near`: "Four. Five. Six.", the tall one nearer behind him with every number, on "Six" its hand on the glass. Over the choice the child counts "Seven. Eight. Nine." and never says ten.
 
 **Second cut, 25 Dec 2026 (17.3 s):** `torn` and its line ("One of them is scared. One of them is kind.") are cut: the two faces have just shown it, and it stood where viewers leave (`../brand/CHANNEL.md`, section 4). HOLD ON is green and HANG UP is blue like their faces, the counting child is grey. The hand over the hook is his left one (the right holds the receiver).

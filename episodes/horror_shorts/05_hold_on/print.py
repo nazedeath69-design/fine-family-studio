@@ -82,10 +82,14 @@ def swapped(**k):   # Part 1's wide picture with some of its layers changed
     keep = {n: getattr(B, n) for n in k}
     try: [setattr(B, n, v) for n, v in k.items()]; yield
     finally: [setattr(B, n, v) for n, v in keep.items()]
+IT = .45   # count, share of T: it is there
 def wide(t, T, far, pic):
     back, glow = _back(far), B.glow
     def dark(img, *a): o = glow(img, *a); return np.where(pic[1][..., None], (img * .7 + o * .3).astype(np.uint8), o)   # the lamp hardly reaches its coat
     with swapped(b_back=lambda: back, b_thing=lambda: pic, b_trunk=_trunk, _bank=lambda u: (0, 0, 1, 1, 0.), glow=dark): return B.box(t, T, True)
+def count(t, T):   # the promise: nobody there, and on IT a small dark stroke far down the road, the first of its steps towards the box
+    a = go(t / T, IT, IT + .10); new = lambda: wide(t, T, True, got('dot', lambda: thing((214, 520), upright, 214, 264, 84))); old = lambda: wide(t, T, True, got('none', lambda: thing((214, 520), lambda L: np.zeros(L.m.shape, bool))))
+    return old() if a <= 0 else new() if a >= 1 else B.mix(old(), new(), np.full((H, W), a))
 def one(t, T): return wide(t, T, True, got('far', lambda: thing((207, 290), upright, 207, 292, 158)))
 @lru_cache(64)
 def _over(n): return thing((200, 346), bent, n / 24)
