@@ -3,11 +3,11 @@ import sys, os; D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [
 from engine.px import *
 from engine.short import *
 TMP = os.environ.get('HS_TMP', '/tmp/hs04'); OUT = f'{D}/never_hang_up.mp4'
-L, VO, T0, T1 = timeline(D, [.02, .45, .42, .50, .65, .45, .50])
+L, VO, T0, T1 = timeline(D, [.02, .45, .42, .50, .50, .30, .50])
 word = lambda i, n: T0[i] + VO[i]['words'][n][1]   # when word n of line i starts
 LOOK = T1[6] + .60                                   # he has turned: what he sees
-cut = cuts([('ear', 0), ('cup', word(1, 5) - .08), ('card', T0[2] - .3), ('did', T0[3] - .3), ('coin', T0[4] - .3), ('alone', T0[5] - .35), ('behind', T0[6] - .15), ('turn', LOOK)], LOOK + 3.7)   # ends on the print: the next frame is frame 1 again
-S = {n: a / FPS for n, a, b in cut}; LEN = {n: (b - a) / FPS for n, a, b in cut}; NF = cut[-1][2]; CAP = captions(L, VO, T0, T1)
+cut = cuts([('ear', 0), ('cup', word(1, 5) - .08), ('card', T0[2] - .3), ('did', T0[3] - .3), ('coin', T0[4] - .3), ('alone', T0[5] - .25), ('behind', T0[6] - .15), ('turn', LOOK)], LOOK + 3.7)   # ends on the print: the next frame is frame 1 again
+S = {n: a / FPS for n, a, b in cut}; LEN = {n: (b - a) / FPS for n, a, b in cut}; NF = cut[-1][2]; CAP = [(a, min([b] + [x for x in S.values() if a + .1 < x]), *r) for a, b, *r in captions(L, VO, T0, T1)]
 WIDE = ('alone',); MOD = dict(ear='face', cup='face', did='face', behind='face', alone='box', card='phone', coin='phone', turn='glass')
 WARP = {'coin': (word(4, 6) - S['coin'], .58), 'alone': (word(5, 6) - S['alone'], .42), 'card': (word(2, 3) - S['card'], .42)}   # {shot: (second in the edit, share of T in the art)}: a moment in the art that has to fall on a word
 def shot(name, t, T):

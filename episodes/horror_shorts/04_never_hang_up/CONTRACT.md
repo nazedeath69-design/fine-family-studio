@@ -20,7 +20,7 @@ Tone: dread, quiet, exact. No gore, no shake, no jump scare, no flicker (under 3
 | 9 | face.py | behind | VOICE: Then who's that behind you? | close, from the front. Behind him the dark glass is empty. He doesn't dare. Only the eyes go to the corner; then the head begins to turn |
 | 10 | glass.py | turn | (no words) | what he sees: the back wall of the box from inside, at head height: red bars, dark panes, fog, trees, nobody. A second of relief. Then the picture slides down, slowly, pane by pane; and low on the glass, as high as a child, a small handprint. It stands still on that. Hold about a second (the make.py then cuts to black) |
 
-**Third cut, 25 Dec 2026 (23.1 s): shots 3 `box` and 4 `clock` and their two lines are cut.** They only explained, exactly in the seconds where viewers of the first Shorts left (`../brand/CHANNEL.md`, section 4). The rule comes at 5 s, "I hung up first" at 8 s. The art stays in `box.py` and `phone.py`.
+**Third cut, 25 Dec 2026 (22.8 s): shots 3 `box` and 4 `clock` and their two lines are cut.** They only explained, exactly in the seconds where viewers of the first Shorts left (`../brand/CHANNEL.md`, section 4). The rule comes at 5 s, "I hung up first" at 8 s. The art stays in `box.py` and `phone.py`.
 
 **Second cut, 24 Dec 2026 (what the first three Shorts taught us, `../V2.md`):** the tall figure stands behind him from frame 1 (he hasn't noticed; the viewer has); "I did." became "I hung up first."; line 7 is "This call was paid for in nineteen fifty-eight, with one coin."; the creature in `alone` reads by "alone"; `turn` reaches the print sooner, brighter; no black at the end: it stops on the print and loops into frame 1. 28.6 s. The next Part: `../05_hold_on`.
 
