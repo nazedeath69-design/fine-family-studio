@@ -1,8 +1,8 @@
 # LifeOfTravelerOG: what keeps this channel original
 For every chat that makes Shorts or long videos for it. The director decided this on 23 Dec 2026, after YouTube's "inauthentic content" rule hit other animation channels.
 
-## 1. Long films come first
-At least one long film (10 to 15 minutes) for every story, and Shorts that lead to it. Never cut a long film up into Shorts.
+## 1. Three Shorts first, then the long film (the director, 25 Dec 2026; replaces "long films come first")
+The long film follows the Shorts: its script is started only when all three Shorts of the story are posted, so it can build on how they ended. Still at least one long film (10 to 15 minutes) for every story, and Shorts that lead to it. Never cut a long film up into Shorts.
 
 ## 2. No two stories on the same pattern
 "One rule, then a vote" ends with the phone box story (Never Hang Up First). It stays as planned there. From the next story on:
