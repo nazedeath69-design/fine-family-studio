@@ -1,4 +1,4 @@
-# Upload text: Never Hang Up First, Part 1 (not uploaded: waits for the director's word)
+# Upload text: Never Hang Up First, Part 1 (published 25 Dec 2026, Public: https://www.youtube.com/shorts/F_WDEDVBg-E)
 
 **Title:** I Picked Up the Phone. The Voice Was Mine. #shorts
 
