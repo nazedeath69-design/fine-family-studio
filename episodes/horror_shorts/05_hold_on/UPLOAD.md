@@ -1,4 +1,6 @@
-# Upload text: Never Hang Up First, Part 2: Hold On (uploaded 25 Dec 2026, set to go Public at 10:00 UTC the same day)
+# Upload text: Never Hang Up First, Part 2: Hold On (Public since 25 Dec 2026, 10:00 UTC)
+
+**Link:** https://www.youtube.com/shorts/B6QiClbuCKc
 
 **Title:** Two Voices on the Phone. Both Are Mine. #shorts
 
