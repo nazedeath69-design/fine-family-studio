@@ -53,3 +53,15 @@ Different from the last two in opening (mid-chase), place (a town), what the dan
 - **If the vote is HANG UP** (price: Wren's voice is gone): he can't call for help, he can only whistle, and something whistles back. The Whistler answers him, so that is how the hunt starts.
 - **If the vote is HOLD ON** (price: another phone rings with his voice on it): the Whistler has that voice too and calls the town's doors with it.
 - Either way Edith is free, so she is not in danger here.
+
+## Keeping people watching (director's yes, 25 Dec 2026; judgment, not yet checked against our long films' curves)
+The script has to pass every point:
+1. **Start inside the chase, no intro.** Second 0: Wren is running. By 0:12 his shadow is bitten. By 0:15 the big question.
+2. **Teach the whistle early:** within the first two minutes the viewer has seen AND heard once that quiet means close. From then on a fading whistle is enough to scare, without a word.
+3. **The shadow is the progress sign.** What is left of it is seen on the ground at least once in every scene, and it only ever gets smaller in Part 1. Pieces are lost at fixed turns: write down which piece goes in which scene.
+4. **Nobody explains while standing still.** Everything Wren learns, he learns while hiding, running or repairing. No told story longer than 20 seconds (The Operator had about 2 minutes 20, 5:37 to 8:00). This goes for the girl's story in Part 2 too.
+5. **A turn every 60 to 90 seconds:** a new place, a plan that fails, a clue that was wrong. Each scene ends on a problem, not on an answer.
+6. **Calm before each scare:** about 10 quiet seconds with something small moving in the picture. Never two chases in a row without one.
+7. **End of Part 1 at the worst moment:** the girl steps in, black, then only the seconds YouTube's end screen needs, with Part 2 linked. Make both parts before Part 1 goes up, so that Part 2 follows within a few days.
+
+**Before the script:** ask the director for screenshots of the curves of The Passenger and The Operator (YouTube Studio, Engagement) and change this list where they disagree. The numbers stay out of this public repo.
