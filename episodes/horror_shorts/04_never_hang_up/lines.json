@@ -1,8 +1,6 @@
 [
 {"who": "hor", "emo": "scared", "text": "Don't hang up.", "fx": "phone"},
 {"who": "hor", "emo": "quiet", "text": "You pick up a ringing phone, and the voice on it is yours."},
-{"who": "hor", "emo": "quiet", "text": "It rings every night."},
-{"who": "hor", "emo": "cold", "text": "It's been thirteen minutes past three for an hour."},
 {"who": "hor", "emo": "quiet", "text": "There's one rule. Never hang up first."},
 {"who": "hor", "emo": "quiet", "text": "I hung up first.", "fx": "phone"},
 {"who": "hor", "emo": "quiet", "text": "This call was paid for in nineteen fifty-eight, with one coin."},

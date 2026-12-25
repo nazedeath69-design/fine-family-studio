@@ -8,16 +8,17 @@ from phone import got, R, on
 STOP, STILL = .30, .46                 # the hand stands over the hook / it has stopped trembling
 ASK, DIP = .48, .62                    # from here the lower part is dark for the two lines / the hook comes up to his palm and stays
 UP, DOWN = -18, 12                     # card and hook moved apart, so the hand fits between them
-HX, HY = -138, 64                      # where hand_hook() stands in the end
+HX, HY = -72, 64                      # where hand_hook() stands in the end
 
-def hand(f):   # wren.hand_hook on a tall layer, its fingers f pixels higher: the further out, the more, the palm stays
+def hand(f):   # wren.hand_hook on a tall layer, mirrored: his right hand holds the receiver, so this is the left one, from the left; its fingers f pixels higher: the further out, the more, the palm stays
     W_ = wren.hand_hook(); L = Layer(480, H); n = W_.m.shape[0]
     for a in 'mse':
         q = getattr(W_, a); o = getattr(L, a); o[:n] = q
         for i in range(f): c = W_.xx[0] < 286 - 34 * i; o[:n, c] = sh(o[:n], 0, -1)[:, c]
+        o[:] = o[:, ::-1].copy()
     return L
 def pose(t, T):   # -> x, y of the hand, how far the fingers are drawn back 0..2
-    u = t / T; w = u / STOP; e = 1 - (1 - min(w, 1)) ** 2.4; x = HX + 122 * (1 - e)   # already on its way at t = 0
+    u = t / T; w = u / STOP; e = 1 - (1 - min(w, 1)) ** 2.4; x = HX - 122 * (1 - e)   # already on its way at t = 0
     y = HY - 6 - 12 * (1 - e) ** 4 + 8 * ease((w - .5) / .45) - 2 * ease((w - .97) / .25)   # glides in under the words, sinks a little too low, comes back
     k = (t - STOP * T) * 9; s = 0 <= k < (STILL - STOP) * T * 9 and (0, 1, 0, 0, 1, 0, 1, 0)[int(k) % 8]   # short shivers
     q = t - DIP * T - .10; f = np.interp(q, [0, .10, .75, 1.15], [0, 2, 2, 0])

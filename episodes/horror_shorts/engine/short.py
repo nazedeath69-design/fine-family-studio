@@ -34,7 +34,7 @@ def caption(img, now, CAP, y=300):
             im = Image.fromarray(img); d = ImageDraw.Draw(im); d.fontmode = '1'; assert x > 4, t
             for i, (w, n) in enumerate(zip(t, wd)):
                 hot = now >= ws[i][1] - .03 and (i == len(ws) - 1 or now < ws[i + 1][1] - .03)
-                col = ((255, 214, 120) if hot else (244, 240, 226)) if l['who'] == 'hor' and not l.get('fx') else ((120, 190, 255) if hot else (176, 204, 236)) if l.get('fx') == 'phone2' else ((206, 246, 206) if hot else (170, 196, 186)) if l.get('fx') == 'line' else ((255, 140, 60) if hot else (196, 214, 214))
+                col = ((255, 214, 120) if hot else (244, 240, 226)) if l['who'] == 'hor' and not l.get('fx') else ((120, 190, 255) if hot else (176, 204, 236)) if l.get('fx') == 'phone2' else ((250, 250, 250) if hot else (170, 176, 186)) if l.get('fx') == 'line' else ((120, 232, 170) if hot else (186, 222, 204)) if l.get('fx') == 'phone1' else ((255, 140, 60) if hot else (196, 214, 214))
                 d.text((x, y), w, fill=col, font=f, stroke_width=2, stroke_fill=(5, 8, 14)); x += round(n) + sp
             return np.array(im)
     return img
@@ -63,7 +63,7 @@ def put(bus, x, at, db=None, fi=.01, fo=.05, pan=0):   # lay a recording on a bu
     x = x * e * [1 - max(0, pan), 1 + min(0, pan)]; a = round(at * SR); s = max(0, -a); m = min(n, N - a); bus[max(0, a):a + m] += x[s:m]
 VOICE = 'highpass=f=75,acompressor=threshold=-24dB:ratio=3:attack=5:release=90,equalizer=f=3200:t=q:w=1.2:g=2'
 WIRE = 'highpass=f=300,highpass=f=300,acompressor=threshold=-28dB:ratio=5:attack=3:release=80:makeup=2,equalizer=f=1500:t=q:w=1:g=3,lowpass=f=3000,lowpass=f=3000'   # "fx": "phone", as in The Operator
-FAR = dict(phone=(WIRE, -17, -.18), phone2=(WIRE + ',lowpass=f=2400', -17.5, .4),   # voices in the receiver: (filter, level, side). phone2 = the second, softer one
+FAR = dict(phone=(WIRE, -17, -.18), phone1=(WIRE, -17, -.35), phone2=(WIRE + ',lowpass=f=2400', -17.5, .4),   # voices in the receiver: (filter, level, side). phone2 = the second, softer one
            line=('highpass=f=350,highpass=f=350,lowpass=f=2800,lowpass=f=2800,equalizer=f=2200:t=q:w=1:g=3,aecho=0.9:0.5:61|97:0.14|0.08', -19, -.05))   # line = somebody far down the wire, every word clear
 def voices(D, L, VO, T0, N):   # Wren dry and close, the stranger with a short echo, the Counter ("fx": "counter" in lines.json) deep and far
     vo = np.zeros((N, 2), np.float32)
@@ -76,7 +76,7 @@ def master(bed, fx, vo, TMP):   # beds and effects step back under the voice; -1
     m = (bed + fx) * k + vo; m[-round(.03 * SR):] *= np.linspace(1, 0, round(.03 * SR))[:, None]; os.makedirs(TMP, exist_ok=True); m.astype(np.float32).tofile(f'{TMP}/mix.f32')
     src = ['-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', f'{TMP}/mix.f32']
     j = subprocess.run(['ffmpeg', '-nostdin', '-hide_banner', *src, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; j = json.loads(j[j.rindex('{'):])
-    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', *src, '-af', f"volume={-14 - float(j['input_i'])}dB,alimiter=limit=0.8:level=0:attack=3:release=60", '-ar', str(SR), f'{TMP}/mix.wav'], check=True)
+    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', *src, '-af', f"volume={-14 - float(j['input_i'])}dB,alimiter=limit=0.74:level=0:attack=3:release=60", '-ar', str(SR), f'{TMP}/mix.wav'], check=True)
 
 # ---- command line of an episode: plan | still <sec> out.png | strip out.png <sec,sec,...> | frames | mix | all
 def main(file, frame, cut, mix, TMP, OUT, n=4):

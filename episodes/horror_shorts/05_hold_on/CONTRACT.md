@@ -1,4 +1,6 @@
 # Never Hang Up First, Part 2: Hold On. Story and build contract
+
+**Second cut, 25 Dec 2026 (17.3 s):** `torn` and its line ("One of them is scared. One of them is kind.") are cut: the two faces have just shown it, and it stood where viewers leave (`../brand/CHANNEL.md`, section 4). HOLD ON is green and HANG UP is blue like their faces, the counting child is grey. The hand over the hook is his left one (the right holds the receiver).
 Pixel horror Short, 1080x1920, 30 fps, 24 to 32 s. Same night, same box as `../04_never_hang_up` (its CONTRACT.md: rules for art and "Must stay secret" hold here too, except that a child may be HEARD; nobody names her or explains her). Canon: `../../horror_long/02_the_operator/SHORTS_OUTLINE.md`. Ends on a choice: the top comment decides Part 3.
 
 ## What the first three Shorts taught us (`../V2.md`, `../brand/CHANNEL.md` 4)
