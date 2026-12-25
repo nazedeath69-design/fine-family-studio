@@ -47,3 +47,9 @@ El Silbon, "the Whistler", is an old folk legend from the plains of Venezuela an
 
 ## Fits the channel
 Different from the last two in opening (mid-chase), place (a town), what the danger wants, how it moves, and the ending (he kills it). No rule on a sign, no vote, no "Never" in the title. Elsie stays free of harm; the phone box vote isn't touched. Wren's drawn design stays locked: the power is only in his shadow.
+
+## In step with the Shorts (checked 25 Dec 2026, against SHORTS_OUTLINE.md and CHANNEL.md; Part 3 isn't made yet)
+- **The big question** (new hook plan: asked in the first 15 seconds, answered only at the end). Part 1: "Why does it want my shadow?" Part 2: "How do you kill something that has no body?" Every act opens a new, smaller question.
+- **If the vote is HANG UP** (price: Wren's voice is gone): he can't call for help, he can only whistle, and something whistles back. The Whistler answers him, so that is how the hunt starts.
+- **If the vote is HOLD ON** (price: another phone rings with his voice on it): the Whistler has that voice too and calls the town's doors with it.
+- Either way Edith is free, so she is not in danger here.
