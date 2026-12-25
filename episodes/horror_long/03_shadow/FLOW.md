@@ -1,4 +1,4 @@
-# The whole flow, both parts (for the director's review, 25 Dec 2026)
+# The whole flow, both parts (approved by the director, 25 Dec 2026)
 About 12 minutes each. The times are a plan. Details and rules: `IDEA.md`; where the two differ, this file is newer.
 New here: the answer to the big question of Part 1. **He wants Wren's shadow because it isn't only Wren's:** something of Elsie is in it.
 
