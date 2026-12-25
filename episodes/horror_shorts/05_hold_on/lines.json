@@ -4,6 +4,9 @@
 {"who": "hor", "emo": "tender", "text": "Hang up.", "fx": "phone2"},
 {"who": "hor", "emo": "quiet", "text": "Two voices. Both mine."},
 {"who": "els", "emo": "neutral", "text": "One. Two. Three.", "fx": "line"},
+{"who": "hor", "emo": "scared", "text": "Please. Don't leave me.", "fx": "phone1"},
+{"who": "hor", "emo": "tender", "text": "It's all right. Let go.", "fx": "phone2"},
+{"who": "els", "emo": "neutral", "text": "Four. Five. Six.", "fx": "line"},
 {"who": "hor", "emo": "cold", "text": "One of them is wrong."},
-{"who": "els", "emo": "neutral", "text": "Four. Five. Six.", "fx": "line"}
+{"who": "els", "emo": "neutral", "text": "Seven. Eight. Nine.", "fx": "line"}
 ]

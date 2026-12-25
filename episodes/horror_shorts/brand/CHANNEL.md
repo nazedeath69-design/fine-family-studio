@@ -37,7 +37,7 @@ From a creator's report on 16 of their own Shorts and 567 others (TikTok @decodi
 3. **The viewer sees the danger before Wren does.** Suspense narrows attention onto the story ([brain study with film clips, 2017](https://control.gatech.edu/wp-content/uploads/pubs/Bezdek-et-al-2017-Bio-Psych.pdf)).
 4. **A visible way to the end, when the story has one:** a count, the lamp going out three times, a number on a wall. People keep going longer the nearer the goal is ([Kivetz 2006](https://business.columbia.edu/sites/default/files-efs/pubfiles/1200/goalgradient.pdf); shown with reward cards and rating tasks, not with videos).
 5. **A detail that is only noticed the second time** (the figure behind him in frame 1), and a last picture that leads into frame 1. Replays add public views, but not engaged views, and nobody has shown that a loop itself lifts the ranking.
-6. **As short as the story allows, not shorter.** YouTube names no best length. In [a 2023 study of 5,400 Shorts](https://threadreaderapp.com/thread/1646898356419981315.html) the best ones had 70 to 90% Viewed, under 60% rarely did well, and longer ones did well when people stayed.
+6. **20 to 30 seconds, every Short (the director's rule, 25 Dec 2026).** Fill the time with new events, never with explaining or slower pauses. YouTube names no best length. In [a 2023 study of 5,400 Shorts](https://threadreaderapp.com/thread/1646898356419981315.html) the best ones had 70 to 90% Viewed, under 60% rarely did well, and longer ones did well when people stayed.
 Not proven, only repeated by blogs: fixed "good" percentages, best posting times, a cut every x seconds. YouTube's own help pages could not be opened from here.
 
 ## Wren's voice (the director's choice, 24 Dec 2026)
