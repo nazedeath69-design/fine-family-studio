@@ -56,7 +56,7 @@ Different from the last two in opening (mid-chase), place (a town), what the dan
 
 ## Keeping people watching (director's yes, 25 Dec 2026; judgment, not yet checked against our long films' curves)
 The script has to pass every point:
-1. **Start inside the chase, no intro.** Second 0: Wren is running. By 0:12 his shadow is bitten. By 0:15 the big question.
+1. **The end first, then rewind, then straight into the chase** (see "The end first, then rewind"). No intro. The big question by 0:04, Wren runs by 0:07, his shadow is bitten by 0:18.
 2. **Teach the whistle early:** within the first two minutes the viewer has seen AND heard once that quiet means close. From then on a fading whistle is enough to scare, without a word.
 3. **The shadow is the progress sign.** What is left of it is seen on the ground at least once in every scene, and it only ever gets smaller in Part 1. Pieces are lost at fixed turns: write down which piece goes in which scene.
 4. **Nobody explains while standing still.** Everything Wren learns, he learns while hiding, running or repairing. No told story longer than 20 seconds (The Operator had about 2 minutes 20, 5:37 to 8:00). This goes for the girl's story in Part 2 too.
@@ -68,11 +68,29 @@ The script has to pass every point:
 
 ## Clear for everyone, and connected to the Shorts (director, 25 Dec 2026)
 **Someone who has seen only this film understands everything; someone who has seen the Shorts recognises more.**
-- **Pick up where the last phone Short stops:** same night, same clothes, same loss (his voice, or his voice on a phone). The first picture still is the chase; the phone box, dark now, stands small behind him on the road.
-- **Who, where, why in two short lines while he runs,** by about 0:25: "I'm Wren. This road only goes one way. Everything I've met on it was lost, and wanted help. This doesn't." Nobody needs more to follow the story.
+- **Pick up where the last phone Short stops:** same night, same clothes, same loss (his voice, or his voice on a phone). The first picture after the rewind is the chase; the phone box, dark now, stands small behind him on the road.
+- **Who, where, why in two short lines while he runs,** by about 0:30: "I'm Wren. This road only goes one way. Everything I've met on it was lost, and wanted help. This doesn't." Nobody needs more to follow the story.
 - **Every old thing gets one picture and at most one sentence at the moment it matters,** 3 to 5 seconds, never a recap at the start: Elsie's bench before he sits down to talk to the Whistler; Elsie's glowing finger when his shadow gets its antlers; the girl laughing at the sign when she saves him.
 - **The girl:** in the Shorts she laughed at the sign and never looked up from her phone. How she left the stop was cut from the shorter version of "Stay" (a blue bus, only in the first version), so the film shows it: one picture, the blue bus leaving with her in the window. Her first line, "Took you long enough to look down", is about both of them.
 - **New rules belong to this film and are shown here:** the whistle, the shadow, the dogs. The rules of the bus stop and the phone box are not needed and are not explained.
 - **Part 2 opens inside the action** and says what is needed in one line: "It has my shadow. All but one piece."
 - **Outside the film:** the description says "Works on its own. It follows on from the phone Shorts", with links to them in order; one playlist with everything in story order.
 - **Test before sending the script:** one reader who knows nothing, and one who knows all the Shorts. The first says who Wren is, what the danger wants and why it can catch him; the second looks for contradictions. If the first is lost anywhere, fix it there.
+
+## The end first, then rewind (director, 25 Dec 2026)
+**Part 1**
+| Time | Picture | Sound |
+|---|---|---|
+| 0:00 | Wren flat on the ground under one hard white lamp. Of his shadow only the head is left. A straw brim's shadow slides over it | nothing at all, no whistle |
+| 0:02 | Long fingers close round the last piece. WREN: "This is the last of my shadow. When it's gone, so am I." On screen: WHY DOES IT WANT MY SHADOW? | his voice only |
+| 0:05 | Stop. Everything runs backwards, faster and faster: the pieces fly back onto his shadow one by one, lamps go out down the street, he is pulled up onto his feet | the whistle backwards, getting LOUDER: a first clue to the rule |
+| 0:07 | Snap to normal speed: he runs, whole shadow. Small text: ONE HOUR EARLIER | the whistle, loud and clear |
+
+- **Never show the rescue.** The flash stops before the girl steps in, so the end still has a surprise.
+- **Pay it back exactly.** Near the end the same shot returns, from the other side and a little longer. Now we know what the silence means, and the shot does not stop. The viewer should think: this is it.
+- **Rewinding shows what will be lost,** but only for a blink: petrol station, house, gym. No faces, no answer.
+- **Built once:** the opening uses the finished frames of the end scene played backwards, so there is little extra drawing.
+
+**Part 2** opens the same way, but shorter (4 seconds) and turned round: this time something enormous with antlers stands over the town and the Whistler is the one who runs. WREN: "That's my shadow." Rewind to the black in which Part 1 stopped. The kill itself is not shown.
+
+Use it for these two films only; the next story opens in another way (CHANNEL.md, section 2).
