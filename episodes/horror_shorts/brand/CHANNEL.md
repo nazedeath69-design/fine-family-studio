@@ -4,6 +4,13 @@ For every chat that makes Shorts or long videos for it. The director decided thi
 ## 1. Three Shorts first, then the long film (the director, 25 Dec 2026; replaces "long films come first")
 The long film follows the Shorts: its script is started only when all three Shorts of the story are posted, so it can build on how they ended. **It continues the Shorts and must be clear without them** (director, 25 Dec 2026): it starts where the last Short stopped, everything old gets one picture and one sentence when it matters, and nothing in it contradicts a Short. Still at least one long film (10 to 15 minutes) for every story, and Shorts that lead to it. Never cut a long film up into Shorts.
 
+### The path from the Shorts to the film (the director, 25 Dec 2026)
+- **One job each:** Part 1 shows the danger, Part 2 leaves a clue, Part 3 answers the question and opens the film. Nobody needs the film to understand a Short.
+- **Every Short of a series leaves one small question that only the film answers.** Not the Short's own big question: that one is answered in the Short.
+- **The Related video (YouTube Studio, on the Short) always points forward,** never back: to the next part, and from the last part to the film. Links in the description and comments of a Short can't be tapped ([YouTube Help](https://support.google.com/youtube/answer/13748639?hl=en)). Change it when the next video is out, then tap it once on a phone.
+- **A vote asked in two videos is counted in both.**
+- **What a Short plants for the film (a sound, an object, a loss) is the same recording or drawing in both.** Agree on it before the Short is finished.
+
 ## 2. No two stories on the same pattern
 "One rule, then a vote" ends with the phone box story (Never Hang Up First). It stays as planned there. From the next story on:
 - A new story must differ from the last two in at least THREE of these: how it opens, the place, what the danger wants, how it is told (narrator, letters, one night in real time, backwards, no words at all...), how it ends.
@@ -51,7 +58,7 @@ First done in `05_hold_on`, fourth cut (28 s, still with a promise in place of t
 | 4 to the end | **A progress sign on screen**, moving within 3 seconds of the question: a count, lamps going out, floors, doors left. Each step changes the picture and brings the danger nearer, never farther |
 | about 8, 20, 32 and 42 | **A new hook each time, before the last one has gone cold:** a clue that seems to answer the big question and turns out wrong, a choice that makes people take a side ("One of them is wrong"), a turn that makes it worse. A small question may be answered on the way, but only while a newer one is open. The big one never |
 | every 3 seconds at most | **A new event or question** |
-| last 3 to 5 | **The big question is answered, in the picture**, clear with the sound off. Then stop: no black end card. In a series one new question stays open. **The last shot leads back into the first one**, where a second look finds something that was there all along |
+| last 3 to 5 | **The big question is answered, in the picture**, clear with the sound off. Then stop: no black end card. In a series one new question stays open. **The last shot leads back into the first one**, where a second look finds something that was there all along. Exception: a last part that opens a film may end on the film's first sign instead |
 
 - **More story, not more words.** 50 seconds is about 20 shots of 2 to 3 seconds. A line or shot that brings neither an event, a clue nor a hook goes out, even if the video gets close to 50.
 - **Every part works on its own.** A stranger who never saw Part 1 understands it from the first line; no "last time". One-off stories between the series are welcome.

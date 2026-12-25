@@ -19,10 +19,10 @@ CC0, with thanks to oldbunny (the bell), Groschi (the open line), Sheyvan, Kinot
 
 **Pinned comment:** When did you first see it behind him?
 
-**Related video (YouTube Studio, on the Short):** This Bus Stop Has One Rule... (Part 3): it ends with this phone ringing.
+**Related video (YouTube Studio, on the Short):** Part 2, "Two Voices on the Phone. Both Are Mine."
 
 **Tags:** pixel horror, horror shorts, scary story, one rule horror, phone booth horror, pixel art animation, creepy story, never hang up
 
 **Thumbnail:** `thumb.png` (made by `brand/thumbs.py`). YouTube Studio on a computer: Content > Shorts > open the Short > Upload file.
 
-**Next:** Part 2 (`../05_hold_on/`, HANG UP / HOLD ON), then the long film, then Part 3: `../../horror_long/02_the_operator/SHORTS_OUTLINE.md`. Don't promise or link the film here: it isn't out.
+**Next:** Part 2 (`../05_hold_on/`, HANG UP / HOLD ON), then the long film, then Part 3: `../../horror_long/02_the_operator/SHORTS_OUTLINE.md`. The film is out since 25 Dec 2026: https://www.youtube.com/watch?v=E0QPMo_RBo0
