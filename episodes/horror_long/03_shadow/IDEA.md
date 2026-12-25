@@ -75,7 +75,7 @@ The script has to pass every point:
 - **Every old thing gets one picture and at most one sentence at the moment it matters,** 3 to 5 seconds, never a recap at the start: Elsie's bench before he sits down to talk to the Whistler; Elsie's glowing finger when his shadow gets its antlers; the girl laughing at the sign when she saves him.
 - **The girl:** in the Shorts she laughed at the sign and never looked up from her phone. How she left the stop was cut from the shorter version of "Stay" (a blue bus, only in the first version), so the film shows it: one picture, the blue bus leaving with her in the window. Her first line, "Took you long enough to look down", is about both of them.
 - **New rules belong to this film and are shown here:** the whistle, the shadow, the dogs. The rules of the bus stop and the phone box are not needed and are not explained.
-- **Part 2 opens inside the action** and says what is needed in one line: "It has my shadow. All but one piece."
+- **Part 2 opens with a rewind of about 9 seconds through Part 1** and then goes on at the exact moment it stopped (table under "The end first, then rewind").
 - **Outside the film:** the description says "Works on its own. It follows on from the phone Shorts", with links to them in order; one playlist with everything in story order.
 - **Test before sending the script:** one reader who knows nothing, and one who knows all the Shorts. The first says who Wren is, what the danger wants and why it can catch him; the second looks for contradictions. If the first is lost anywhere, fix it there.
 
@@ -93,6 +93,15 @@ The script has to pass every point:
 - **Rewinding shows what will be lost,** but only for a blink: petrol station, house, gym. No faces, no answer.
 - **Built once:** the opening uses the finished frames of the end scene played backwards, so there is little extra drawing.
 
-**Part 2** opens the same way, but shorter (4 seconds) and turned round: this time something enormous with antlers stands over the town and the Whistler is the one who runs. WREN: "That's my shadow." Rewind to the black in which Part 1 stopped. The kill itself is not shown.
+**Part 2: a short rewind through Part 1, then on from where it stopped** (director, 25 Dec 2026; replaces the flash of the giant shadow, which would have given the power-up away)
+| Time | Picture | Sound |
+|---|---|---|
+| 0:00 | The last picture of Part 1: the fingers on the last piece, the girl between him and the lamp. It freezes. On screen: HOW DO YOU KILL A SHADOW? | silence |
+| 0:02 | Rewind, about 9 seconds, five pictures that stop for a blink each: the lamps all on / the trap in the gym / the sack emptied on the doorstep / the first bite / Wren running with his whole shadow | the whistle backwards, louder each time. WREN: "It whistles. When it gets quiet, it's close. It ate my shadow, piece by piece. This is the last one." |
+| 0:11 | Everything shoots forward again to the frozen picture | the whistle dies away to nothing |
+| 0:13 | It moves. She turns off her phone light. Black, as in Part 1, and this time it goes on: her hand grabs his sleeve. "Run." | their steps in the dark |
+
+- By 0:15 the story is moving again. The recap is all a new viewer gets, so it must tell the whistle, the shadow and the last piece; the two test readers check that.
+- Only finished pictures of Part 1, so nearly nothing new to draw.
 
 Use it for these two films only; the next story opens in another way (CHANNEL.md, section 2).
