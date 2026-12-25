@@ -1,5 +1,5 @@
 # Pixel horror Shorts
-One insane rule per Short, planned with the hook plan (`brand/CHANNEL.md`, section 4), 20 to 30 seconds. Vertical 1080x1920, 30 fps, 270x480 art pixels shown x4.
+One insane rule per Short, planned with the hook plan (`brand/CHANNEL.md`, section 4), 50 seconds or longer and fast. Vertical 1080x1920, 30 fps, 270x480 art pixels shown x4.
 - **Before planning a new story read `brand/CHANNEL.md`** (director, 23 Dec 2026): long films first, no two stories on the same pattern, the About text.
 - `engine/px.py`: the pixel engine (materials with 8-step colour ramps, texture clusters, lamps, wet-road mirror, text).
 - `cast/`: Wren, the main character of every Short (`WREN.md`, `wren_sheet.png`). `python3 cast/lock.py <episode>` fails if he drifted or is missing.
