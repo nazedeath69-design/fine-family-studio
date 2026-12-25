@@ -6,7 +6,7 @@ from face import P_, E_, D_, got, lids, blink, bump, go, breath, flick, box_, co
 from wren import S, strand
 # all times are shares of T
 MOUTH_L = [(0, 'uneasy'), (.12, 'half'), (.16, 'open'), (.27, 'half'), (.32, 'uneasy'), (.37, 'half'), (.41, 'open'), (.49, 'half'), (.55, 'uneasy')]   # Hold on
-MOUTH_R = [(0, 'smile'), (.12, 'half'), (.16, 'open'), (.26, 'half'), (.32, 'smile'), (.37, 'half'), (.41, 'open'), (.47, 'half'), (.51, 'smile')]     # Hang up
+MOUTH_R = [(0, 'smile'), (.18, 'half'), (.21, 'open'), (.33, 'half'), (.39, 'smile'), (.44, 'half'), (.47, 'open'), (.57, 'half'), (.62, 'smile')]     # Hang up
 BOTH, LOOK_L, LOOK_R, ALL = .50, .58, .69, .82                # both: the reflections' eyes go to him / his eyes left / right / all three look at us
 SCARED, KIND = .30, .78                                       # torn: his eyes go left / right, and that reflection comes up
 COLD, SOFT = ((98, 146, 136), .68, .86), ((78, 124, 200), .62, .78)   # tint, how much of it, how solid: the frightened one is clear, the kind one thinner and bluer
@@ -70,7 +70,7 @@ def torn(t, T):   # his eyes, the receiver, and half a face at the edge of the p
 
 if __name__ == '__main__':   # python3 two.py [folder]: contact sheet, time of a frame, shape and type
     import time; O = sys.argv[1] if len(sys.argv) > 1 else '/tmp/claude-0/s/087405508710/scratchpad/p5/two'; os.makedirs(O, exist_ok=True)
-    assert at(MOUTH_L, .2) == at(MOUTH_R, .2) == 'open' and at(MOUTH_L, .9) == 'uneasy' and at(MOUTH_R, .9) == 'smile'
+    assert at(MOUTH_L, .2) == at(MOUTH_R, .25) == 'open' and at(MOUTH_L, .9) == 'uneasy' and at(MOUTH_R, .9) == 'smile'
     first = left(0, 1.6)
     for f, T in ((left, 1.6), (right, 1.6), (both, 2.5), (torn, 3.2)):
         f(0, T); fr, ts = [], []

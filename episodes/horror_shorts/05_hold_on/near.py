@@ -20,7 +20,7 @@ def bowed(L):   # it has come down to him: the same long head, now huge, tipped 
 def stage(n):   # 1 a few steps away / 2 at the glass, as in ear / 3 bent down to him, a hand on the pane
     if n == 2: return F._tall(0)
     L = Layer()
-    for f in ((lambda L: upright(L, 236, 268, 236),) if n < 2 else (bowed, hand)):
+    for f in ((lambda L: upright(L, 234, 330, 306),) if n < 2 else (bowed, hand)):
         k = f(L)
         L.put(k, 'void', S(1)); L.put(k & ~(sh(k, 1, 0) & sh(k, 0, 1)), 'fog1', S(7))
     if n < 2: L.m[(L.yy - 235) / 34 > np.pad(BAYER, PAD, 'wrap')] = 0   # its feet are lost in the fog

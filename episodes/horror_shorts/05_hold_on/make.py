@@ -20,7 +20,7 @@ def big(img, y, text, col, t):   # one of the two answers, in the colour of the 
     if t < 0: return img
     im = Image.fromarray(img); d = ImageDraw.Draw(im); d.fontmode = '1'; f = fnt(24, True); d.text((round((W - d.textlength(text, f)) / 2), y + round(6 * (1 - min(1, t / .12)))), text, fill=col, font=f, stroke_width=2, stroke_fill=(5, 8, 14)); return np.array(im)
 def counter(img, now):   # how far she has counted; warm when it changes, red on ten
-    n = sum(now >= c for c in COUNT); hot = n and now - COUNT[n - 1] < .35; img = img.copy(); img[10:38, 10:104] = (img[10:38, 10:104] * .35).astype(np.uint8)
+    n = sum(now >= c for c in COUNT); hot = n and now - COUNT[n - 1] < .35; img = img.copy(); img[10:38, 10:114] = (img[10:38, 10:114] * .2).astype(np.uint8)
     im = Image.fromarray(img); d = ImageDraw.Draw(im); d.fontmode = '1'; d.text((15, 20), 'COUNT', fill=(206, 222, 220), font=fnt(8)); d.text((54, 15), f'{n}/10', fill=(255, 84, 66) if n == 10 else (255, 190, 96) if hot else (236, 240, 232), font=fnt(16)); return np.array(im)
 def frame(i):
     name, a, b = next(c for c in cut if c[1] <= i < c[2]); t = (i - a) / FPS; now = i / FPS; img = shot(name, t, (b - a) / FPS).copy()
