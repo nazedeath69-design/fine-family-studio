@@ -60,6 +60,12 @@ First done in `05_hold_on`, fourth cut (28 s, still with a promise in place of t
 | every 3 seconds at most | **A new event or question** |
 | last 3 to 5 | **The big question is answered, in the picture**, clear with the sound off. Then stop: no black end card. In a series one new question stays open. **The last shot leads back into the first one**, where a second look finds something that was there all along. Exception: a last part that opens a film may end on the film's first sign instead |
 
+- **Part 1 of a series only: show the end first, then rewind (the director, 25 Dec 2026).** Parts 2 and 3 start straight in their own trouble.
+  - **0 to 1.5 s:** a glimpse of this Short's own worst moment, near its end: the one large, bright, moving thing of frame 1, with the big question on screen. It shows THAT it goes wrong, never why, and never the answer.
+  - **1.5 to 2.5 s:** the rewind: the story's own pictures run backwards, in steps, with a real rewind sound. Steady camera, no flashes. Nobody says "let me explain how I got here". The question stays on screen.
+  - **From 2.5 s:** the story, already in trouble; Wren says the question by second 4, everything else in the table stays.
+  - **Near the end** the same picture comes back, and now means something else. The story goes one step further, and that step is the answer. So the end also leads back into frame 1.
+  - Another way to rewind each time (a clock, rain rising, footprints vanishing), because of section 2.
 - **More story, not more words.** 50 seconds is about 20 shots of 2 to 3 seconds. A line or shot that brings neither an event, a clue nor a hook goes out, even if the video gets close to 50.
 - **Every part works on its own.** A stranger who never saw Part 1 understands it from the first line; no "last time". One-off stories between the series are welcome.
 - **Answer the question.** Each Short answers its own, also in a series; only a choice or a new question waits for the next part.
