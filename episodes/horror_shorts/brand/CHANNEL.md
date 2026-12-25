@@ -32,7 +32,7 @@ From a creator's report on 16 of their own Shorts and 567 others (TikTok @decodi
 
 ### What our own curves and the research say (25 Dec 2026)
 **Our first two Shorts lost most viewers between second 4 and second 13, not at the end.** The falls lie on shots that only explained, went dark, or held one picture for over 4 seconds. After the halfway point nearly everybody stayed, until a black end card. Small samples; they show where people left, not why. (The numbers are private: never put them in this public repo.)
-1. **Guard seconds 4 to 13.** The first new event comes by second 5, the first turn of the story by second 8 to 10. No setup, no clock, no "I was alone" there.
+1. **Guard seconds 4 to 13.** The first new event comes by second 5, the first turn of the story by second 8. No setup, no clock, no "I was alone" there.
 2. **One question opened at the start (see the hook plan below), closed only in the last shot.** People tend to go back to what was left unfinished ([meta-analysis 2025](https://doi.org/10.1057/s41599-025-05000-w)). It must be answered: a tease without an answer annoys ([five experiments](https://publikationen.bibliothek.kit.edu/1000173533/154426122)). A new question may open at the very end.
 3. **The viewer sees the danger before Wren does.** Suspense narrows attention onto the story ([brain study with film clips, 2017](https://control.gatech.edu/wp-content/uploads/pubs/Bezdek-et-al-2017-Bio-Psych.pdf)).
 4. **A visible way to the end, when the story has one:** a count, the lamp going out three times, a number on a wall. People keep going longer the nearer the goal is ([Kivetz 2006](https://business.columbia.edu/sites/default/files-efs/pubfiles/1200/goalgradient.pdf); shown with reward cards and rating tasks, not with videos).
@@ -45,15 +45,16 @@ First done in `05_hold_on`, fourth cut (28 s, still with a promise in place of t
 
 | Second | What has to be there |
 |---|---|
-| 0 | **Something is already wrong**, seen and said |
-| by 4 | **The big question:** short, plain, said by Wren and written on screen, and one that only this story can answer. A deadline makes it stronger ("When the counting hits ten, it comes inside") |
+| 0 | **Something is already wrong**, seen and said: ONE large, bright thing that fills the picture and already moves (a face, a hand, an eye). No small figure in the dark |
+| by 1 | **The big question is written on screen:** short, plain, readable at a glance, and one that only this story can answer. Wren says it by second 4. A deadline makes it stronger ("When the counting hits ten, it comes inside") |
 | by 5 | **The danger is seen**, before Wren sees it |
 | 4 to the end | **A progress sign on screen**, moving within 3 seconds of the question: a count, lamps going out, floors, doors left. Each step changes the picture and brings the danger nearer, never farther |
-| about 12, 25 and 38 | **A new hook each time, before the last one has gone cold:** a clue that seems to answer the big question and turns out wrong, a choice that makes people take a side ("One of them is wrong"), a turn that makes it worse. A small question may be answered on the way, but only while a newer one is open. The big one never |
+| about 8, 20, 32 and 42 | **A new hook each time, before the last one has gone cold:** a clue that seems to answer the big question and turns out wrong, a choice that makes people take a side ("One of them is wrong"), a turn that makes it worse. A small question may be answered on the way, but only while a newer one is open. The big one never |
 | every 3 seconds at most | **A new event or question** |
-| last 3 to 5 | **The big question is answered, in the picture**, clear with the sound off. Then stop: no black end card. In a series one new question stays open |
+| last 3 to 5 | **The big question is answered, in the picture**, clear with the sound off. Then stop: no black end card. In a series one new question stays open. **The last shot leads back into the first one**, where a second look finds something that was there all along |
 
 - **More story, not more words.** 50 seconds is about 20 shots of 2 to 3 seconds. A line or shot that brings neither an event, a clue nor a hook goes out, even if the video gets close to 50.
+- **Every part works on its own.** A stranger who never saw Part 1 understands it from the first line; no "last time". One-off stories between the series are welcome.
 - **Answer the question.** Each Short answers its own, also in a series; only a choice or a new question waits for the next part.
 - **Change the kind of question and of progress sign each time** (section 2: the pattern changes). Not a count to ten again in the next one.
 - **Room for YouTube's buttons:** nothing that carries the ending in the right 15% of the width between 45% and 85% of the height.
