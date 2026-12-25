@@ -87,9 +87,9 @@ def swing(L, items, t, stops, dx=0):   # items (x, y of the cord's end, length, 
 QF = [(x, y, 9, 0, i * 1.3) for i, (x, y, *_) in enumerate(FARH)]; QM = [(x, y, 15, 0, i * 1.7) for i, (x, y, *_) in enumerate(MIDH)]
 QN = [(52, 92, 34, 1, 1.), (196, 40, 30, 14, 2.), (300, 84, 34, 3, 3.), (430, 60, 30, 12, 4.4)]
 def _veil(): return blobs((H, W * 2), 31, 46, 3)
-def veil(img, x, a):   # one thick bank of fog, its middle at x; a = 1 hides everything .. 0 gone
+def veil(img, x, a, y=178, ry=96):   # one thick bank of fog, its middle at x; a = 1 hides everything .. 0 gone
     if a <= 0: return img
-    n = once(_veil)[:, W - x:2 * W - x]; d = np.clip(1.75 - np.hypot((XX - x) / 58, (YY - 178) / 96) + .55 * n, 0, 1) * np.clip(a * 1.5, 0, 1) * np.clip(.5 + a + .5 * n, 0, 1); d = np.floor(d * 9 + BAYER * .95) / 9; return (img + (np.array((58, 100, 126)) - img) * np.minimum(d, 1)[..., None]).astype(np.uint8)
+    n = once(_veil)[:, W - x:2 * W - x]; d = np.clip(1.75 - np.hypot((XX - x) / 58, (YY - y) / ry) + .55 * n, 0, 1) * np.clip(a * 1.5, 0, 1) * np.clip(.5 + a + .5 * n, 0, 1); d = np.floor(d * 9 + BAYER * .95) / 9; return (img + (np.array((58, 100, 126)) - img) * np.minimum(d, 1)[..., None]).astype(np.uint8)
 def c4_quiet(t, T, c):
     a, e = .9, c.word(93, 4) + .25; f = lambda i, n, lo, hi: a + (e - a) * (lo + (hi - lo) * i / max(1, n - 1)); p = round(4 - 8 * float(ease(t / T))); up = 34
     far, mid, near_ = [[f(np.argsort(np.argsort(o))[i], len(q), lo, hi) for i in range(len(q))] for q, o, lo, hi in ((QF, [abs(q[0] - 330) for q in QF], 0, .34), (QM, [abs(q[0] - 330) for q in QM], .28, .66), (QN, [-q[0] for q in QN], .64, .9))]
@@ -101,8 +101,8 @@ def c4_quiet(t, T, c):
 
 # ---------------------------------------------------------------- c4_tall: over his shoulder. One of the trunks is not a trunk
 def c4_tall(t, T, c):
-    u = float(ease(t / 3.2)); cam = 860 + 12 * u; k = float(np.clip((t - c.on(110) - .5) / .75, 0, 1)); pr = woods_parts(cam, .95, 16); her = oper('back', 152, 352, 180 * (1 - float(ease(k))), 2, 2)
-    img = fog(over(compose(pr[:4]), [(her, 0, 0, 1)]), t, 1.5 - .8 * u, 40); img = over(img, pr[4:]); img = fog(img, t + 30, .6, 150); fl = -(.0 < t - c.on(110) < .45) - (.04 < (t / 3.1) % 1 < .5)
+    u = float(ease(t / 3.)); cam = 860 + 12 * u; k = float(np.clip((t - c.on(110) - .4) / .95, 0, 1)); pr = woods_parts(cam, .95, 16); her = oper('back', 166, 352, 180 * (1 - k), 2, 2)
+    img = fog(over(compose(pr[:4]), pr[4:]), t, 1.4 - .5 * u, 40); img = bloom(img, 352, 104, 96, (112, 168, 188), .42 * u, 7); img = over(img, [(her, 0, 0, 1)]); img = fog(img, t + 30, .6 - .3 * u, 190); fl = -(.0 < t - c.on(110) < .45) - (.04 < (t / 3.1) % 1 < .5)   # the light stands behind her, the fog only round her feet
     return over(img, [(place(once(_cover), round(118 * (1 - u)), 0), 0, 0, .8), (once(_wback), round(-6 * u), int(fl), .84)])
 def _wback(): return lift(wren.phone_back(), 76, -142)
 def _cover(): L = Layer(); trunk(L, 234, -PAD, H + PAD, 46, 'near', 55, .40, -1, 5); return L
@@ -205,31 +205,34 @@ def c10_woods(t, T, c):   # far behind him, close behind him, over him
     hg = hangers(Layer(), rows(MIDH, -cam * .75, 560), t, lean(t, 20)); near_ = hangers(Layer(), rows(LEANH, -cam * 1.7), t, lean(t + .4, 24)); L = leaves(Layer(), t, [(q * .158, x + 2) for q in range(int(t / .158) + 1)], -BV); big = [(q_ + (t - q) * BV * LENS_, 116, 3 + i) for i, (q, q_) in enumerate(zip(ts, x0[1:]))] + [(q + t * BV * LENS_ * 1.2, 30, 7) for q in (-300, -2300, -4300)]
     img = rush(t, cam, [((4, 4, 5, 5)[st], her), (3, hg)], behind_him([3300 - 370 * i - 50 * (i % 3) for i in range(9)], cam), [(tight(t * 2, hx, hy, 150), 0, 0, 1), (man, 0, 0, .82), (L, 0, 0, 1), (near_, 0, 0, 1)], [lensbar(*q) for q in big if -170 < q[0] < W + 170])
     return img if any(abs(q[0] - x0[st] - Vl * a) < q[1] / 2 + 20 for q in big) else amber(img, her)
-def swallow(a, b, t, u):   # picture a turns into b where wisps of fog have passed: from the ground up, u 0..1
-    n = once(_veil)[:, int(t * 34) % W:][:, :W]; m = np.clip((u * 2.5 - .75 - (H - YY) / 200 * .9 + .55 * n) * 1.6 + .5, 0, 1); k = np.floor(m * 8 + BAYER * .9) / 8; w_ = np.floor(4 * m * (1 - m) * np.clip(1 - np.abs(XX - 330) / 130, 0, 1) * 6 + BAYER * .9) / 6 * .55
-    o = a + (b.astype(np.float32) - a) * np.minimum(k, 1)[..., None]; return (o + (np.array((64, 104, 128)) - o) * w_[..., None]).astype(np.uint8)
 def cordline(L, x, y, y0, sag):   # from his hand to the left edge; sag 0 = a straight tight line
     u = np.linspace(0, 1, 24); k = L.line(list(zip(x + (-PAD - x) * u, y + (y0 - y) * u + sag * 4 * u * (1 - u))), 1); L.put(sh(k, 0, -1) & ~k, 'fog1', .8); L.put(k, 'void', .2); return L
-def c10_fall(t, T, c):   # the hollow of pole 41, from the other side. He falls at its edge; she comes up behind him, bends down and waits; when they have gone, brass
+@lru_cache(8)
+def _down(b): return _down_(b, zlib.crc32(open(dialop.__file__, 'rb').read()))
+@cached
+def _down_(b, _):   # she stands with both feet down, folded b degrees at the waist (20..), h 186, facing left. dialop turns her head at once from 20 degrees on: here it comes round little by little; and her arms stay as they were, folded
+    h = 186; keep = dialop.head, dialop.head_hair, dialop.her_face; yaw = lambda a: 90 - 32 * min(1, max(0, (b - 18) / 24)) if a == 58 else a
+    dialop.head = lambda L, x, y, R, w, *q: keep[0](L, x, y, R, yaw(w), *q); dialop.head_hair = lambda L, x, y, R, w, *q: keep[1](L, x, y, R, yaw(w), *q); dialop.her_face = lambda L, x, y, R, w, *q: keep[2](L, x, y, R, yaw(w), *q)
+    try: L = dialop._walk(0, h, 1, 1, 0, b, 0, 10).copy()
+    finally: dialop.head, dialop.head_hair, dialop.her_face = keep
+    a = np.radians(b); c, s_ = np.cos(a), np.sin(a); x, wy = 240, 236 - h * .525; B = lambda pts: [(x + (u * h + .012 * h * (1 - (v - .24) / .24)) * c - (v - .475) * h * s_, wy + (u * h + .012 * h * (1 - (v - .24) / .24)) * s_ + (v - .475) * h * c) for u, v in pts]; part, tone, mat = dialop.part, dialop.tone, dialop.ed.DRESS[0]; M = Layer()
+    k = part(M, M.line(dialop.crv(B([(-.012, .262), (-.020, .34), (-.012, .425), (.020, .475), (.048, .505)]), False), 6), mat, 3); tone(M, k & ~sh(k, 1, 1), 4); tone(M, k & ~sh(k, 0, -1), 2)
+    M.put(M.line(B([(.044, .500), (.055, .510)]), 7), 'white', dialop.S(6)); k = part(M, M.poly(B([(.055, .494), (.082, .505), (.094, .530), (.098, .562), (.090, .566), (.080, .545), (.062, .533), (.052, .525)])), dialop.SK, 4); tone(M, k & ~sh(k, 0, 1), 6); tone(M, k & M.line(B([(.066, .512), (.088, .550)]), 1), 3); dialop.ink(M)
+    L = dialop.flip(dialop.merge(L, M)); L.s *= .62; return L
+DOWN = 58   # how deep she bends
+def c10_fall(t, T, c):   # the hollow of pole 41, from the other side. He falls at its edge; she comes up behind him, stops, bends down over him; then the cord snaps tight. c10_drag goes on from here
     import gap
-    up_ = -46; a = .105 * T; b = c.on(81) - 1.5; g = c.on(81) + .15 * (c.off(81) - c.on(81)); d = g + .75; dx = round(196 + 24 * (1 - float(np.clip(t / (a + .35), 0, 1))) ** 1.6); X = 300
+    up_ = -46; f = T / 6.5; a = .105 * T; s0 = 2.55 * f; b0 = 3.05 * f; g = T - .6; dx = round(196 + 24 * (1 - float(np.clip(t / (a + .35), 0, 1))) ** 1.6); X = 300; jerk = max(0, t - g - .06); w_ = round(30 * min(jerk / .54, 1) ** 1.5)
     if t < a: pose, hand, x = gait('phone_stumble', BV * .8 * t), (70, 292), X + 4 + round(82 * (1 - t / a))
     elif t < a + .16: pose, hand, x = ('half',), (72, 308), X
-    elif t < b: pose, hand, x = ('phone_fallen',), (62, 334), X - round(5 * float(ease((t - a) / .4)))
-    elif t < b + .5: pose, hand, x = ('half',), (72, 308), X - 5
-    elif t < d: pose, hand, x = ('phone_stand', 'reach'), (67, 297), X - 5
-    else: w_ = round(185 * (t - d)); pose, hand, x = gait('phone_stumble', w_), (70, 292), X - 5 - w_
-    wx = x + dx; j = float(np.clip((412 - wx) / 74, 0, 1)); dy = up_ + round((0 if wx > 404 else gap.ptop(min(352, wx)) - 189) - 60 * j * (1 - j))   # he jumps from the bank to the end of the fallen pole
-    s0 = a + 1.1; hh = 186; X0 = 354; vk = 2.9; ly = up_ + 1; near_ = float(ease((t - s0 - .3) / 2.6)) * (1 - float(ease((t - g + .5) / 1.2))); v = d + .55; u = (t - v) / 1.15   # she takes her last step and stands; then she bends down over him, and hole by hole her dial lights up. from v on the fog takes her
-    her = oper('walk', hh, X0 + GAIT * hh * vk * max(0, s0 - t) - GAIT * hh * vk * max(0, t - d), -vk * max(0, s0 - t) + vk * max(0, t - d), 2, ly, -1, 6 + round(5 * near_), round(9 * near_) * 2)
-    sag = 46 * float(ease((t - a - .5) / 1.6)) * (1 - float(ease((t - g - .1) / .35))); L = cordline(Layer(), x + hand[0] - 118, hand[1] + FEET - 363 + dy, 118, sag if sag > 1 else int(t * 18) % 3 == 0)
-    rings = [(430 - 4, 214, a + .5, .5), (496, 216, a + 2.6, .4), (466, 220, a + 4.1, .4), (350, 212, d + .5, .8), (300, 212, d + .95, .7), (230, 212, d + 1.4, .7)]; men = [him(*pose, x=x, dy=dy)] if x > -60 else []
-    pic = lambda *p: gap.hollow(t, dx, p, rings=rings, roll=3 * np.sin(t * 9) * (d + .3 < t < d + 1.7), dip=2 * (d + .3 < t < d + 1.6), cord=False); img = amber(pic(her, L, *men), her) if u < 1 else pic(L, *men); img = swallow(img, pic(L, *men), t, u) if 0 < u < 1 else img; f = t - (T - 1.05)
-    if f > 0:   # between the roots, at the waterline: brass
-        x_, y_ = 402 - dx, 203; s_ = float(np.sin(np.pi * np.clip(f / 1.05, 0, 1)) ** .6); img = img.copy(); bk = np.zeros((5, 5), bool); bk[[0, -1]] = 1; bk[:, [0, -1]] = 1; bk[2, 2:] = 1; q = img[y_ - 2:y_ + 3, x_ - 2:x_ + 3]; q[bk] = (q[bk] * (1 - s_) + np.array((226, 160, 62)) * s_).astype(np.uint8); n = int(4 * s_)
-        if n > 2: img[y_ - 2 - n:y_ - 1 + n, x_ - 2] = img[y_ - 2, x_ - 2 - n:x_ - 1 + n] = (255, 224, 140)
-        img = bloom(img, x_, y_, 20, (226, 150, 60), .30 * s_, 4)
-    return img
+    else: pose, hand, x = ('phone_fallen',), (62, 334), X - round(5 * float(ease((t - a) / .4))) - w_
+    dy = up_; hh = 186; X0 = 352; vk = 2.9; ly = up_ + 1; bend = 6 + (DOWN - 6) * float(ease((t - b0) / (g - .35 * f - b0))); n = round(bend / 2) * 2   # one last step, she stands, and folds over him, hole by hole her dial lights up
+    her = place(_down(n), X0 - 240, ly) if n >= 20 else oper('walk', hh, X0 + GAIT * hh * vk * max(0, s0 - t), 4 - vk * max(0, s0 - t), 2, ly, -1, 11, n)
+    sag = 46 * float(ease((t - a - .5) / 1.6)) * (1 - float(np.clip((t - g) / .1, 0, 1))); hx, hy = x + hand[0] - 118, hand[1] + FEET - 363 + dy; L = cordline(Layer(), hx, hy, 118, sag if sag > 1 else (int(t * 18) % 3 == 0) * 1.); D = Layer()
+    for i in range(5): drops(D, t, g + .04 + .012 * i, 40 + 42 * i, 158 - 3 * abs(i - 2), 6, 60)   # the water flies off the cord
+    leaves(D, t, [(g + .1 + .1 * i, x + 30) for i in range(5)], -60, FEET + dy)
+    rings = [(430 - 4, 214, a + .5, .5), (496, 216, a + 2.6, .4), (466, 220, a + 4.1, .4), (300, 212, g + .25, .8)]
+    return amber(gap.hollow(t, dx, (her, L, him(*pose, x=x, dy=dy), D), rings=rings, cord=False), her)
 
 if __name__ == '__main__':   # python3 hunt.py [shot ...]: strips of 12 pictures; shot@seconds: 8 neighbouring frames
     import time, film; O = '/tmp/claude-0/s/391580751063/scratchpad/op/hunt/'; film._mod['hunt'] = sys.modules['__main__']

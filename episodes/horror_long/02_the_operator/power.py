@@ -79,16 +79,16 @@ def _glows():   # per row: how the light of its lamps falls on everything here, 
     F, B = [], []
     for y in ROWS: d = np.min([np.hypot(XX - x, YY - y) for x in COLS], 0); F.append((.42 * np.clip(1 - np.abs(YY - y) / 74, 0, 1) ** 1.5 + .8 * np.clip(1 - d / 26, 0, 1) ** 1.4).astype(np.float32)); B.append(d.astype(np.float32))
     return F, B
-def plate(t, rows, guest=(), after=None):
-    """-> the picture behind the board. rows = brightness 0..1 of each of the eight lamp rows, guest = compose parts between the trees and the window, after(img, a) = drawn on the glass"""
-    rows = np.clip(np.array(rows, float), 0, 1); a = float(1 - np.prod(1 - .62 * rows)); F, B = lay(_glows); fl = 1 + .025 * np.sin(t * 8) + .02 * np.sin(t * 21); a *= fl
+def plate(t, rows, guest=(), after=None, up=1.):
+    """-> the picture behind the board. rows = brightness 0..1 of each of the eight lamp rows, guest = compose parts between the trees and the window, after(img, a) = drawn on the glass, up = how much farther the light carries"""
+    rows = np.clip(np.array(rows, float), 0, 1); a = float(1 - np.prod(1 - .62 * rows)); F, B = lay(_glows); fl = 1 + .025 * np.sin(t * 8) + .02 * np.sin(t * 21); a *= fl * up
     pool = np.clip(1.25 - np.hypot((XX - MID) / 210, (YY - 110) / 170), .3, 1.2)   # the lamps shine out over the room and through the window
     img = compose([(lay(_out), 0, 0, .20 + .98 * a)]); img = op.fog(img, t + 20, .25 + .6 * a, 90, (112, 128, 122)) if a > .03 else img
     img = dissolve(img, over(img, [(L, dx, dy, q * (.05 + a)) for L, dx, dy, q in guest]), a * 2.6) if guest and a > .02 else img
     img = (img * (.24 + .76 * min(1, a * 1.7))).astype(np.uint8)   # without the lamps the night outside is only just there
     if after: img = after(img, a)
-    img = over(img, [(lay(_wall), 0, 0, (.24 + .74 * a) * pool)]); fg = .30 + sum(f * r for f, r in zip(F, rows)) * .95
-    k = np.clip(a * 1.15, 0, 1); img = (img * (np.array((.62, .88, 1.12)) * (1 - k) + np.array((1.20, 1.0, .74)) * k)).clip(0, 255).astype(np.uint8)
+    img = over(img, [(lay(_wall), 0, 0, (.24 + .74 * a) * pool)]); fg = .30 + sum(f * r for f, r in zip(F, rows)) * .95 * up
+    k = np.clip(a / up * 1.15, 0, 1); img = (img * (np.array((.62, .88, 1.12)) * (1 - k) + np.array((1.20, 1.0, .74)) * k)).clip(0, 255).astype(np.uint8)
     P = [(lay(_back), 0, 0, fg)] + [(lay(_wires), 0, 0, fg + .1)]
     f = over(img, P); m = lay(_front); f = np.where(m[..., None], (f * (np.array((.66, .92, 1.16)) * (1 - k) + np.array((1.14, .98, .80)) * k)).clip(0, 255), f).astype(np.uint8)
     for y, d, r in zip(ROWS, B, rows):   # the beads, seen through their sockets
@@ -104,7 +104,7 @@ def _him(k): return op.place(wren_hands(k), 0, 112)
 def keys(t, *k): return float(np.interp(t, [a for a, _ in k], [b for _, b in k]))
 def c5_one(t, T, c):   # the first row: weak, unsure. Far off between the trees somebody stands in the light. Out
     r = keys(t, (.10 * T, 0), (.13 * T, .5), (.17 * T, .5), (.21 * T, .12), (.25 * T, .12), (.32 * T, 1), (.74 * T, 1), (.77 * T, .35), (.80 * T, .35), (.83 * T, .8), (.87 * T, .8), (.92 * T, 0))
-    return plate(t, [r] + [0] * 7, [(lay(_far), 0, 0, 1.)])
+    return plate(t, [r] + [0] * 7, [(lay(_far), 0, 0, 1.)], up=1.6)
 def c5_two(t, T, c):   # three rows. Both hands lie on the glass. Then she begins to bend down, and the light goes
     z = ramp(t, .86 * T, .94 * T); R = [ramp(t, a * T, (a + .07) * T) * (1 - z) for a in (.09, .18, .27)]; dy = round(16 * ramp(t, .48 * T, .97 * T)); s_ = round(4 * ramp(t, .5 * T, .95 * T))
     return plate(t + 7, R + [0] * 5, [(lay(_body), 0, dy, .92)] + [(lay(_hand, sd), 0, s_, .84) for sd in (-1, 1)])
@@ -123,12 +123,14 @@ def c5_three(t, T, c):   # joined: row after row comes on, and stays. Nobody. On
 # ---- c5_dark: a bar of moon through the gap lies over his eyes; something goes past in front of it
 def c5_dark(t, T, c):
     st = lambda a: ramp(t, a * T, (a + .13) * T); p = .30 * st(.10) + .25 * st(.32) + .25 * st(.54) + .30 * st(.76); X = -210 + 900 * p   # she walks in slow steps: go, stand, go, stand
-    band = np.clip(1.35 - np.abs(YY - 132 - (XX - 240) * .03) / 17, 0, 1); body = np.clip((np.abs(XX - X) - 112) / 30, 0, 1); lit = band * body; li = .065 + .89 * lit
+    band = np.clip(1.35 - np.abs(YY - 132 - (XX - 240) * .03) / 26, 0, 1); body = np.clip((np.abs(XX - X) - 112) / 30, 0, 1); lit = band * body; li = .065 + .96 * lit + .55 * np.clip(1.1 - np.hypot((XX - 168) / 34, (YY - 172) / 40), 0, 1) + .62 * np.clip(1.5 - np.hypot((np.abs(XX - 241) - 35) / 19, (YY - 132) / 13), 0, 1) * (1 - lit)   # bar of moon, a little of it on the hand with the receiver, and his eyes even when the bar is gone
     lk = -8 if X < 120 else -4 if X < 215 else 2 if X < 300 else 6 if X < 400 else 8; hold = .42 < t / T < .50
     P = A.front(t, 'wide', lk, 0 if not hold else -1, 'up', 'press', .9, round(2 * ramp(t, .3 * T, .5 * T)), 0, x=0, li=li, br=0); img = compose([(lay(_dark), 0, 0, .55 + .25 * lit)] + P)
     k = np.zeros((H, W), bool); q = P[-1][0]; s_ = np.s_[PAD - P[-1][2]:PAD - P[-1][2] + H, PAD:PAD + W]; m = (q.m[s_] == MATS['metal']) | (q.m[s_] == MATS['near'])
-    z = 500 - 128 * ramp(t, .48 * T, .72 * T) - 20 * ramp(t, .78 * T, .90 * T); z += 3 * np.sin(t * 6) * (z > 353); d = ramp(t, .87 * T, .93 * T); img = over(img, [(lay(_wire3), -round(3 * d), 0, .40), (op.place(lay(_feel), round(z) - 201, 82), 0, 0, .20)])   # his free hand finds the last wire by itself
-    img = (img * np.array((.72, .98, 1.2))).clip(0, 255).astype(np.uint8); e = m & ~sh(m, 1, 1); img[e] = np.maximum(img[e], (np.array((92, 138, 158)) * (.75 + .25 * lit[e][:, None])).astype(np.uint8))   # the receiver's rim
+    z = 500 - 128 * ramp(t, .48 * T, .72 * T) - 20 * ramp(t, .78 * T, .90 * T); z += 3 * np.sin(t * 6) * (z > 353); d = ramp(t, .87 * T, .93 * T); img = over(img, [(lay(_wire3), -round(3 * d), 0, .40), (op.place(lay(_feel), round(z) - 201, 82), 0, 0, .74)])   # his free hand finds the last wire by itself
+    img = (img * np.array((.72, .98, 1.2))).clip(0, 255).astype(np.uint8); M = np.zeros((H, W), bool)
+    for q, a, b, _ in P: M |= q.m[PAD - b:PAD - b + H, PAD - a:PAD - a + W] > 0
+    e = M & ~sh(M, 2, 1) & (YY < 200) & (YY > 1); img[e] = np.maximum(img[e], (96, 140, 158)); e = m & ~sh(m, 1, 1); img[e] = np.maximum(img[e], (np.array((150, 204, 220)) * (.75 + .25 * lit[e][:, None])).astype(np.uint8))   # the receiver's rim
     return xn.motes(img, t, .06 + .8 * lit, 60, 31)
 def _feel(): return lift(wren.hand_point(), 0, 0)
 def _wire3():   # the last loose end: only its copper catches a little light
@@ -155,7 +157,7 @@ def _crawler(k): return lift(wren.phone_crawl(k), 0, 226 - 363)
 def c5_back(t, T, c):
     n = int(t * 5.5); x = 24 + 7 * n; cam = round(8 + 26 * t); L = lay(_crawler, n % 4)   # one drawn step = 7 px, so his hands do not slide
     sun = np.clip(1.15 - np.hypot((XX + cam - 20) / 330, (YY - 190) / 120), 0, 1); slit = sum(np.clip(1 - np.abs(XX + cam - a + (YY - 150) * .7) / 13, 0, 1) for a in (150, 235, 330, 420, 520)) * np.clip((YY - 146) / 12, 0, 1); li = .24 + .40 * sun + .16 * slit
-    img = compose([(lay(_tunnel), -cam, 0, li * np.where(YY < 146, .62, 1)), (L, x - cam, 0, .52 + .55 * sun + .40 * slit)]); img = xn.shine(img, slit * (.35 + .4 * sun), .20); img = over(img, [(lay(_near), -round(cam * 1.8), 0, .42 + .3 * sun)])
+    img = compose([(lay(_tunnel), -cam, 0, li * np.where(YY < 146, .62, 1)), (L, x - cam, 0, .98 + .40 * sun + .45 * slit)]); M = op.place(L, x - cam, 0).m[PAD:PAD + H, PAD:PAD + W] > 0; img = xn.shine(img, slit * (.70 + .30 * sun) * (1 - .6 * M), .74); e = M & ~sh(M, 0, 1); img[e] = np.maximum(img[e], (130, 178, 196)); img = over(img, [(lay(_near), -round(cam * 1.8), 0, .42 + .3 * sun)])   # rim light from above
     return xn.motes(xn.night(img, .8), t, .12 + .8 * np.clip(slit + .5 * sun, 0, 1) * (YY > 146), 130, 5)
 
 if __name__ == '__main__':

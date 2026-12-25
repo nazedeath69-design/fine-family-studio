@@ -57,6 +57,14 @@ From Freesound's own pages (title, author and licence read there, 23 Dec 2026). 
 | floor.mp3 | floorboards creaking | stondi | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | https://freesound.org/people/stondi/sounds/248258/ | floorboards |
 | finger.mp3 | Finger - slide - wood - tap 3.wav | ValentinPetiteau | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | https://freesound.org/people/ValentinPetiteau/sounds/567862/ | fingers on wood |
 
+## Added for the fourth version
+From Freesound's own pages (title, author and licence read there, 25 Dec 2026). The files are cut from the previews.
+
+| File | Title | Author | Licence | Link | Used for |
+|---|---|---|---|---|---|
+| log_roll.mp3 | Wood_Log_Scrape_Roll_Concrete_02 | LamaMakesMusic | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | https://freesound.org/people/LamaMakesMusic/sounds/828614/ | the pole rolls under him |
+| bark.mp3 | Tree Bark – Close Rustling Sound | NikoletB | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | https://freesound.org/people/NikoletB/sounds/846406/ | knees and hands on bark |
+
 ## Made here
 - `small_*.mp3`: the small voices in the hanging receivers, Kokoro TTS (Apache-2.0), run on our own computer. No real person's voice.
 - "I know where she sits" (chapter 9) and the tiny "Hello?" (chapter 10) are cut from the film's own voice recordings.

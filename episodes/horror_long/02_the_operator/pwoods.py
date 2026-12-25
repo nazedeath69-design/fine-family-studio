@@ -137,6 +137,15 @@ def cord_end(L, x, y, a, big=1):   # the empty end: black sheath cut open, four 
     for i in sorted(range(4), key=lambda i: np.cos(a + i * np.pi / 2)):
         f = a + i * np.pi / 2; o = np.sin(f) * 3.4 * big; d = np.cos(f); k = L.line(wren.crv([(x + o * .2, y - 1), (x + o * .5, y + 3 * big), (x + o * 1.15, y + (5 + (i * 3) % 3) * big + d)], False), 1); L.put(k, ('red', 'glow', 'pale', 'grass')[i], .62 + .14 * d); X, Y = round(x + o * 1.15), round(y + (5 + (i * 3) % 3) * big + d); L.put(L.rect(X, Y, 1, 1 + big), 'glow', .55 + .2 * d)
 
+def _bigcord(k):   # the same end right at the lens: thick black sheath, two wires, two bare copper ends. k = its turn in 16ths; the tips end at (240, 200)
+    L = Layer(); f = 2 * np.pi * k / 16; g = streaks(L.m.shape, 44, 3, 9, axis=0); q = L.rect(229, -PAD, 22, 118 + PAD) | L.poly([(229, 117), (251, 117), (249, 124), (243, 120), (237, 126), (231, 121)])
+    for sd in sorted((-1, 1), key=lambda n: n * np.cos(f)):
+        o = sd * np.sin(f); d = sd * np.cos(f); c = wren.crv([(240 + 4 * o, 114), (240 + 7 * o, 130), (240 + 13 * o, 148)], False); w_ = L.line(c, 9); L.put(wren.grow(w_) & ~w_, 'void', .1); L.put(w_, 'red' if sd > 0 else 'paper', np.clip((.42 if sd > 0 else .36) + .10 * d + .05 * g, 0, 1)); L.rim(w_, 1, 0, .2, -.14); L.rim(w_, 0, -1, 0, -.12)
+        c = wren.crv([(240 + 13 * o, 147), (240 + 16 * o, 166), (240 + 18 * o + 3 * d, 192)], False); w_ = L.line(c, 7); L.put(wren.grow(w_) & ~w_, 'void', .1); L.put(w_, 'wood', .72 + .06 * d); L.put(w_ & ((L.yy + (L.xx - 240) * 1.1).astype(int) % 6 < 2), 'wood', .95); L.put(w_ & ((L.yy + (L.xx - 240) * 1.1).astype(int) % 6 == 4), 'wood', .58); L.put(w_ & ~sh(w_, -1, 0), 'wood', .50)
+        for i, u in enumerate((-3, -1, 1, 3)): X = 240 + 18 * o + 3 * d; h = L.line([(X + u, 190), (X + u * 1.8, 196 + (3, 1, 4, 0)[i] - (sd > 0))], 1); L.put(h, 'wood', (.98, .86, .92, .74)[i])   # its strands, a little frayed
+    L.put(wren.grow(q) & ~q, 'void', .05); L.put(q, 'metal', np.clip(.15 + .04 * g, 0, 1)); L.put(q & (np.abs(L.xx - 233.5) < 1.6), 'metal', .46); L.put(q & (np.abs(L.xx - 236) < 1), 'metal', .28); L.put(q & (np.abs(L.xx - 230) < 1), 'metal', .05); L.put(q & (np.abs(L.xx - 250) < 1), 'fog1', .5); L.put(q & ~sh(q, 0, -2), 'metal', .56); return L
+def bigcord(x, y, a): return place(once(_bigcord, int(round(a * 8 / np.pi)) % 16), round(x) - 240, round(y) - 200)   # x, y = where its copper tips hang (y < 200)
+
 # ---------------------------------------------------------------- Wren, small. x = his middle on the screen
 def him(fn, *a, x=240, dy=0): return place(once(_him, fn, *a), x - 240, dy)
 def gait(fn, px):   # the pose after px pixels of way: drawn every 2 px, so the shoe on the ground stays where it is. Walk: 52 px for two steps, stumble 60
@@ -245,9 +254,13 @@ def wet(img, k, o, lvl, t, seed=0):   # water rises in a print: lvl 0..1. It sta
     img = img.copy(); img[q[c]] = col[c][q[c]]; img[e[c]] = RAMP[MATS['fog1']][7]; return img
 
 # ---------------------------------------------------------------- the shots
-def c2_road(t, T, c):   # out of the black: fog, then the road, then the box; on "here" its light is clear and steady. Where the road goes over the hill somebody stood, until the fog came back
-    u = float(ease(t / (.85 * c.word(5, 22)))); dx = round(-7 + 12 * float(ease(t / T))); img = road(t, .62 + .38 * u, dx, 1.7 - 1.05 * u); a, b = c.on(5) - .6, c.word(5, 13) + .3   # 13 = "The road"
-    return seen(img, tallone(32, 0, 14, 'fog3', .16), VX - 240 + round(dx * .55) - 14, VY + 13 - FEET + 8, .96 * float(ease((t - a) / 1.6) * (1 - ease((t - b) / 1.8))))
+TITLE = 3.4   # so long film.py lays the title over the road
+def c2_road(t, T, c):   # the camera moves from the first frame; the title; and when it has gone, somebody very tall stands on the road behind the box, until the fog comes back. On "here" the light of the box is steady
+    u = float(ease(t / (.85 * c.word(5, 20)))); dx = round(-20 + 36 * t / T); img = road(t, .62 + .38 * u, dx, 1.35 - .70 * u); s_ = float(ease((t - TITLE + .7) / .8)); g = float(ease((t - TITLE - 1.6) / 1.5)); x = VX - 5 + round(dx * .55)
+    if s_ and g < 1: img = over(img, [(place(once(_faraway), x - 240, VY + 32 - FEET), 0, 0, 1.)]) if s_ == 1 and not g else seen(img, once(_faraway), x - 240, VY + 32 - FEET, s_ * (1 - g))
+    if 0 < g < 1: import hunt; img = hunt.veil(img, x + round(46 * (1 - g)), float(np.sin(np.pi * g)) * .55, VY + 10, 40)
+    return over(img, [(strip_view(once(_near), int(505 + 13 * t), 1500, 0), 0, 0, .7)])   # ferns at the lens, one trunk that slides out of the picture
+def _faraway(): L = tallone(66, 10, 14, 'near', .10); k = L.m > 0; L.s[k & ~sh(k, 1, 0)] = .42; return L   # a head, folded hands, a long skirt
 def _trunkish(): import dialop; L = dialop.sil(118); k = L.m > 0; L.m[k] = MATS['near']; L.s[k] = .50 + .06 * streaks(L.m.shape, 3, 3, 14, axis=0)[k]; return L   # her silhouette in the colour of the trunks there
 def c4_walk(t, T, c):   # every tree moves back, except one
     cam = 40 + 40 * t; k = gait('phone_walk', cam); x = 236; far = 92 + round(3 * np.sin(t * .9))
@@ -319,16 +332,16 @@ def _kept(t, T, e):   # close: the one in the middle turns its open side to us w
     for x, y, h, k in ((104, 66, 110, 3 + .9 * t), (244, 54, 110, 11 + 5 * f), (404, 24, 110, 9 - .8 * t)): X = round(x + 1.7 * p + 1.5 * np.sin(t * .6 + x)); drop(L, x + 1.7 * p, -PAD, X, y, 'void', 3); stamp(L, once(_handset, h, int(round(k)) % 16, 0, 'metal'), X - h, y - 2)
     return over(img, [(L, 0, 0, 1.05)])
 def c4_empty(t, T, c):
-    cut_ = .40 * c.on(32)
+    cut_ = .30 * c.on(32)
     if t < cut_:   # he comes along bent low; one cord ends at the height of his face, and nothing is on it
         d = min(1, t / (.70 * cut_)); cam = 420 + 58 * d; k = gait('phone_walk', cam); x = 206; L = Layer(); hx = round(286 + 58 * (1 - d) + 1.4 * np.sin(t * .9)); hy = 141; drop(L, hx, -PAD, hx, hy, 'void', 2); cord_end(L, hx, hy, t * .8)
         man = place(once(_bent, *k) if d < 1 else once(_bent, 'phone_stand', 'right'), x - 240, 0); L2 = hangers(Layer(), [(q[0] + 58 * (1 - d), *q[1:]) for q in ((58, 62, 30, .6, 1), (400, 84, 30, -.5, 3), (452, 50, 30, .5, 5))], t)
         return over(forest(t, cam, mid=[(4, hangers(Layer(), [q for q in MIDH if q[0] != 232], t, dx=round(40 * (1 - d))), 0, 0, .85)], front=[(man, 0, 0, .82), (tail(x + 10, int(cam)), 0, 4, 1), (L, 0, 0, 1)]), [(L2, 0, 0, 1)])
-    s_ = t - cut_; e = c.on(32) - cut_; q = float(ease((s_ - .5) / .9)); z = float(ease((s_ - 1.5) / max(1., e - 2.1)))   # close: he goes down; the cord follows him, slowly, and stops
-    img = compose(woods_parts(640, .8, 40)[:3]); img = over(img, [(hangers(Layer(), MIDH, t, dx=8), 0, 0, .8)]); img = fog(img, t, .9, 20); y = round(26 * q); look = 0 if s_ < 1.3 else 3; lid = 'calm'
-    if s_ > e + 1.1: look = 0
-    if (s_ + .3) % 3.1 < .12: lid = 'shut'
-    L = Layer(); X = round(337 + 1.2 * np.sin(t * .8)); Y = 104 + round(28 * z); drop(L, 337, -PAD, X, Y, 'metal', 4); cord_end(L, X + 1, Y + 6, t * .7, 2); face = once(_face, lid, look, 'fear' if s_ > e else 'calm'); k = L.line(wren.crv([(193, 198 + y), (190, 222 + y), (194, 250 + y), (188, 292)], False), 2); L.put(sh(k, -1, 0) & ~k, 'fog1', .8); L.put(k, 'void', .4); return over(img, [(face, 0, y - 22, .86), (L, 0, 0, 1)])
+    s_ = t - cut_; e = c.on(32) - cut_; q = float(ease((s_ - .9) / 1.)); z = float(np.clip((s_ - .2) / max(1., e - .7), 0, 1)); z = z * z * (3 - 2 * z)   # close: he ducks; the big one in front of him comes down after him, slowly, and stops at his ear
+    img = compose(woods_parts(640 + round(3 * t), .8, 40)[:3]); img = over(img, [(hangers(Layer(), MIDH, t, dx=8), 0, 0, .8)]); img = fog(img, t, .9, 20); y = round(26 * q); look = 0 if s_ < .7 else 3
+    lid = 'shut' if (s_ + .3) % 3.1 < .12 else 'calm'; face = once(_face, lid, look, 'fear' if s_ > e - .6 else 'calm'); L = Layer(); k = L.line(wren.crv([(193, 198 + y), (190, 222 + y), (194, 250 + y), (188, 292)], False), 2); L.put(sh(k, -1, 0) & ~k, 'fog1', .8); L.put(k, 'void', .4)
+    return over(img, [(place(face, -44, y - 22), 0, 0, .86), (place(L, -44, 0), 0, 0, 1), (bigcord(EARX + 3 * (1 - z) * np.sin(t * 1.1), 62 + (EARY - 62) * z, TURN + .55 * (min(s_, e) - e)), 0, 0, 1.05)])
+EARX, EARY, TURN = 301, 158, 1.96   # beside his free ear; how far it is turned when it hangs still
 def _bent(fn, a, hip=190, k=.30):   # bent low: the legs stay, every row above the belt slides forward, the whole upper body sinks 4 px
     L = _him(fn, a); o = L.copy()
     for n in 'mse': getattr(o, n)[L.yy < hip] = 0
@@ -358,9 +371,9 @@ def c10_fall(t, T, c):   # he falls; she waits until he is up; then she walks on
     a, b, d = .10 * T, c.on(81) - 1.4, c.on(81) + .55 * (c.off(81) - c.on(81)); cam = STOPCAM - V * (min(t, a) + .5 * min(max(0, t - a), .4)) - V * .8 * max(0, t - d); x = 330 - round(6 * float(ease((t - a) / .3)))
     half = a <= t < a + .2 or b - 1. <= t < b; pose, hand = (gait('phone_stumble', 1400 - cam), (70, 292)) if t < a or t >= d else (('half',), (72, 308)) if half else (('phone_fallen',), (62, 334)) if t < b else (('phone_stand', 'reach'), (67, 297))
     return drag(t, cam, x, 2, 138, pose, [150 + .30 * 5.5 * V * LENS + (STOPCAM - cam) * LENS], -1 if t < a + .6 or t > d - .3 else 0 if t < a + .9 or t > d - .6 else 1, hand, 16 if t < a or t > b else 11)
-def c11_empty(t, T, c):   # it turns, and when he has said it, it hangs still
-    e = c.off(84); u = t if t < e else e + 1.2 * (1 - np.exp(-(t - e) / 1.2)); p = round(4 - 8 * float(ease(t / T))); img = compose(woods_parts(760 + p, .85, 40)[:4]); img = over(img, [(hangers(Layer(), FARH[::2], t), 0, 0, .9), (hangers(Layer(), [q for q in MIDH if abs(q[0] - 240) > 40], t, dx=p), 0, 0, .8)]); img = fog(img, t, 1., 40)
-    L = Layer(); X = round(240 + 2.2 * np.sin(u * .7)); drop(L, 240, -PAD, X, 122, 'metal', 6); cord_end(L, X + 2, 142, u * .9, 3); return over(img, [(hangers(Layer(), [(74, 40, 34, .5, 2), (404, 66, 34, -.5, 4)], t, dx=round(1.5 * p)), 0, 0, .9), (L, 0, 0, 1.1)])
+def c11_cord(t, T, c):   # the same cord, the same place, the same height. Nobody. It turns a little, and waits
+    img = compose(woods_parts(662 + round(5 * t), .8, 40)[:3]); img = over(img, [(hangers(Layer(), MIDH, t, dx=8 - round(2 * t)), 0, 0, .8)]); img = fog(img, t + 11, 1., 20)
+    return over(img, [(bigcord(240 + 3 * np.sin(t * 1.1), EARY, TURN - 1.2 + 1.2 * float(ease(t / T))), 0, 0, 1.05)])
 
 if __name__ == '__main__':
     import time, film; O = '/tmp/claude-0/s/391580751063/scratchpad/op/pwoods/'

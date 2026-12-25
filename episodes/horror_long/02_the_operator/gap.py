@@ -217,3 +217,68 @@ def c4_over(t, T, c):   # two steps, the jump, down on one knee; he looks back; 
     lag = key(s, (0, x0 - 14), (.35, x0 - 10), (1.25, 372), (1.9, 380), (3.2, 380)); L = Layer(); wy = 219; land = x > 404
     line_(L, [(hx, hy), (hx - 5, hy + 30), (X - 16, y - 8 - 6 * fly), (lag - dx, wy)] if not land else [(hx, hy), (hx - 5, hy + (24 if pose[0] == 'phone_crouch' else 46)), (X - 18, SOLE - 1), (405 - dx, SOLE + 1), (398 - dx, SOLE + 10), (lag - dx, wy)])
     return hollow(s, dx, [man(pose, X, y, 3 * damp(s - j1 - .07, 10, 4) if pose[0] == 'phone_crouch' else 0, sink), L], (), [(x0 + 4, 214, .1, .4), (xj - 2, 215, j0 - .05, .8), (380, 219, 1.2, .4)], roll, dip, .5 + 1.3 * (1 - float(ease((s - 1.) / 1.6))))
+
+# ---------------------------------------------------------------- chapter 10: how tall she is, and what lies at pole 41
+FT, SHX, BAX = 84, 468, 64   # length of her foot; where her left shoe stands on the right bank and her bare right foot comes down on the left one (ankle, world x)
+def giant(t, shoe, bare, bx):   # her legs and the end of the skirt, walking left. shoe, bare = (ankle x, sole y, pitch) on the screen; bx = her hip, far above the picture
+    import dialop; L = Layer(); an = []
+    for kind, (x, y, a) in ((0, bare), (1, shoe)):   # the bare foot is the far one
+        if not -90 < x < W + 90: an.append((x, y - 24)); continue
+        G = Layer(); q = dialop.foot_side(G, W - x, y, FT, a, bool(kind)); G = flip(G); ax, ay = W - q[0], q[1]; an.append((ax, ay)); u = (bx - ax) / (ay + 300); m = 'coat' if kind else 'pale'
+        k = G.poly([(ax - 10, ay + 3), (ax + 11, ay + 3), (ax + 14 + u * 110, ay - 110), (ax - 14 + u * 110, ay - 110)]) & (G.m == 0); G.put(k, m, .40 if kind else .46); G.put(k & ~sh(k, 4, 0), m, .60); G.put(k & ~sh(k, -4, 0), m, .28); G.put(wren.grow(k) & ~k & (G.m == 0), 'void', .2); L = merge(L, G)
+    (xl, yl), (xr, yr) = sorted(an); yl, yr = yl - 13, yr - 13; X, Y = L.xx, L.yy; e = lambda x, y, o: x + o + (bx + 2.4 * o - x - o) * np.clip((y - Y) / (y + 300), -.1, 1)
+    l, r = e(xl, yl, -24), e(xr, yr, 26); u = np.clip((X - xl) / max(40, xr - xl), 0, 1); f = (X - l) / np.maximum(1, r - l); d = xr - xl
+    hem = yl + (yr - yl) * u - min(58, .17 * d) * (4 * u * (1 - u)) ** .7 + 2.2 * np.sin(f * 31 + t * 1.6) + 1.2 * np.sin(f * 67); k = (X > l) & (X < r) & (Y < hem)
+    g = f + .012 * np.sin(Y / 46 - t * 1.5); v = (g * 13 + .30 * np.sin(g * 23)) % 1; s = .50 + .24 * np.cos(2 * np.pi * v) - .16 * (f > .72) - .10 * np.clip((Y - hem + 20) / 20, 0, 1)   # heavy box pleats, wet at the hem
+    L.put(wren.grow(k) & ~k, 'void', .15); L.put(k, 'near', np.clip(s, .08, .9)); L.put(k & (v < .06), 'void', .3); L.put(k & (Y > hem - 2), 'fog3', .62); L.put(k & (X < l + 2), 'fog3', .66); return L, (xl, xr)
+def c10_stride(t, T, c):   # low over the water: one step from bank to bank, and he is small under it
+    import hunt; s = t * 3.6 / T; dn, off = 2.2, 2.62; dx = round(key(s, (0, 40), (3.0, -8), (3.6, -10)))   # dn = the bare foot is down, off = the shoe leaves the right bank
+    q = np.clip((s + .15) / (dn + .1), 0, 1); w = q + .5 * q * (1 - q) * (2 * q - 1) * -1; bx_ = 660 + (BAX - 660) * float(ease(w)); lift_ = 104 * np.sin(np.pi * np.clip(q, 0, 1) ** 1.45) ** .8 if s < dn - .05 else 0
+    bare = (bx_ - dx, 189 - lift_, key(s, (0, 28), (1.15, 14), (1.9, -13), (dn - .05, -11), (dn + .22, 0)))
+    z = max(0., s - off); shoe = (SHX - 210 * float(ease(z / 1.5)) - dx, 193 - 62 * float(ease(z / 1.05)), key(s, (0, 0), (1.0, 0), (off, 30), (3.6, 20)))
+    L, (xl, xr) = giant(s, shoe, bare, key(s, (-1.2, 640), (dn + .3, 262), (4.6, 40)) - dx); hit = max(0., s - dn)
+    x = 212 - 72 * s / 3.6 - 4 * np.sin(s * 5); dip = 2 + 3 * float(ease(hit / .1)) * np.exp(-2.4 * hit) * np.cos(8 * hit); y = ptop(x, dip) + 1; C = hunt.cordline(Layer(), x - dx - 56, y - 29, 150, 0)
+    F = Layer(); rings = [(98, 214, dn + .02, 1.), (150, 232, dn + .10, 1.), (150, 232, dn + .55, .9), (270, 238, dn + .22, 1.), (386, 226, dn + .30, .8), (x - 30, 214, 0, .4)] + [(212 - 72 * a / 3.6 - 30, 214, a, .45) for a in (.7, 1.45, 2.9)]
+    for i, a in enumerate((.05, .16, .30, .46, .64)):   # water runs off the shoe and drops
+        b = off + a; x0, y0 = SHX - 210 * float(ease(a / 1.5)) - 30 + 9 * (i % 3), 196 - 62 * float(ease(a / 1.05)); g = s - b; yy = y0 + 210 * g * g; hx = x0 - dx
+        if g > 0 and yy < 222: F.put(F.rect(round(hx), round(yy) - 3, 1, 4), 'fog1', .95)
+        if x0 < 400: rings.append((x0, 222, b + ((222 - y0) / 210) ** .5, .35))
+    img = hollow(s, dx, [L, man(('phone_fallen',), x - dx, y), C], [F], rings, 4 * np.sin(s * 5) + 8 * damp(hit, 7, 1.6), dip, 1.1 + 1.2 * np.exp(-1.5 * hit) * (hit > 0), cord=False)
+    a = .34 * np.clip((XX - xl + 40) / 60, 0, 1) * np.clip((xr + 40 - XX) / 60, 0, 1) * np.clip((YY - SHORE) / 8, 0, 1); return (img * (1 - a)[..., None]).astype(np.uint8)   # her shadow goes over the water
+
+@cached
+def _stump():   # close: what is left of pole 41 on the bank, its roots go down into the water
+    L = Layer(); r = np.random.default_rng(4); f = blobs(L.m.shape, 9, 14, 2); g = streaks(L.m.shape, 61, 4, 17); X, Y = L.xx, L.yy
+    k = (Y + .62 * X < 128 + 8 * np.sin(X / 17) + 3 * np.sin(X / 5)); L.put(k, 'near', np.clip(.40 + .10 * f + .06 * g, 0, 1)); L.rim(k, 0, 1, .22, 0); L.put(k & (Y + .62 * X < 84 + 9 * f), 'grass', np.clip(.40 + .08 * g, 0, 1))
+    def root(p, r0, r1):   # round, thinner and thinner, light from above left
+        q = np.array(wren.crv(p, False)); n = 160; q = np.stack([np.interp(np.linspace(0, len(q) - 1, n), np.arange(len(q)), z) for z in q.T], 1); D, V = np.full(X.shape, 9., np.float32), np.zeros(X.shape, np.float32)
+        for i, (a, b) in enumerate(q): w = r0 + (r1 - r0) * (i / n) ** .7 + .9 * np.sin(i * .11); d = np.hypot(X - a, Y - b) / w; c = d < D; D[c] = d[c]; V[c] = ((Y - b) * .8 + (X - a) * .6)[c] / w
+        k = D < 1; L.put(wren.grow(k) & ~k, 'void', .2); L.put(k, 'near', np.clip(.52 - .26 * V + .10 * g + .05 * f, .1, .95)); L.put(k & (V < -.72), 'fog3', .66)
+    for p, a, b in (([(100, 84), (190, 30), (300, 26), (392, 78)], 8, 2), ([(96, 92), (180, 60), (262, 70), (312, 130)], 10, 2), ([(60, 104), (50, 160), (80, 214), (70, 292)], 13, 5), ([(96, 100), (150, 92), (190, 116), (204, 190)], 11, 2), ([(84, 106), (124, 140), (146, 180), (150, 250)], 12, 3)): root(p, a, b)
+    c = (X // 5).astype(int); j = np.random.default_rng(12).integers(0, 22, 200)[c % 200]; top = 24 + j + (X % 5) * 1.4 + .30 * np.abs(X - 76); hw = 32 + np.maximum(0, Y - 74) ** 1.5 * .09; v = (X - 84) / hw; k = (np.abs(v) < 1) & (Y > top) & (Y < 112 + 5 * np.sqrt(np.clip(1 - v * v, 0, 1)))   # it broke off: long splinters
+    L.put(wren.grow(k) & ~k, 'void', .2); L.put(k, 'wood2', np.clip(.44 - .22 * v + .12 * g, .05, .8)); L.put(k & (Y < top + 10 + 8 * f), 'wood2', np.clip(.72 - .14 * v + .12 * g, 0, 1)); L.put(k & (X % 5 < 1) & (Y < top + 26), 'void', .3); L.put(k & (f > .7) & (Y > 62), 'grass', np.clip(.40 - .1 * v, 0, 1)); return L
+def pool(t, rings, wild):   # black water from above with the wood in it -> float picture, and where each pixel looks (for what lies under it)
+    hi, lo, push = ripple(rings, t, .6); y_ = YY[:, :1]; w = np.sin(y_ * .115 - t * 1.1) + .5 * np.sin(y_ * .27 + t * 1.7); ox = np.round((.7 + 2.6 * wild) * w * .8 + .5 * np.sin(y_ * .5 - t * 2.2)).astype(int) + push * 2; oy = np.round((.5 + wild) * np.sin(y_ * .2 + t * 1.4)).astype(int)
+    xs, ys = np.clip(XX.astype(int) + ox, 0, W - 1), np.clip(YY.astype(int) + oy, 0, H - 1); q = once(_trees)[ys, xs].astype(np.float32) * np.array((.42, .52, .58)) + DEEP
+    s_ = np.sin(XX * .040 + np.sin(y_ * 1.3) * 8 + t * .6) * np.sin(XX * .017 - t * .4 + y_ * 1.7); k = (s_ > .86 - .08 * wild) & (YY.astype(int) * 7 % 5 < 2); q[k] = q[k] * .62 + np.array((20, 38, 48)); return q, xs, ys, hi, lo
+def _buckle():   # 0 nothing, 1 dark edge, 2 brass, 3 its lit side: a small square buckle with its pin, lying a little askew
+    x, y = XX - 240, YY - 134; u, v = x + .22 * y, y - .12 * x; o = np.maximum(np.abs(u) - 7, 0) ** 2 + np.maximum(np.abs(v) - 5, 0) ** 2; fr = lambda e: ((o < (6 + e) ** 2) & (o > (2.6 - e) ** 2) | (o == 0) * 0 > 0) | ((np.abs(v) < 1.2 + e) & (u > -12) & (u < 7 + e))
+    k = fr(0); return np.where(k, np.where(~sh(k, 1, 1) | ~sh(k, 0, 1), 3, 2), np.where(fr(1.3), 1, 0)).astype(np.uint8)
+def spark(img, x, y, g, r=26):   # brass catches the light: a small star and its warm bloom, g 0..1
+    if g <= .02: return img
+    img = P.bloom(img, x, y, r, (230, 156, 60), .55 * g, 4); n = round(r * .42 * g)
+    for i in range(-n, n + 1): v = (1 - abs(i) / (n + 1)); [img.__setitem__((yy, xx), (img[yy, xx] * (1 - v) + np.array((255, 226, 150)) * v).astype(np.uint8)) for yy, xx in ((y, x + i), (y + i, x))]
+    return img
+def c10_glint(t, T, c):   # the rings go to sleep between the roots; something small lies there, and once it shines
+    s = t * 2.4 / T; wild = 1.1 * np.exp(-2.2 * s); g = key(s, (.7, 0), (1.15, 1), (1.45, .75), (1.7, 1), (2.3, .12)); q, xs, ys, hi, lo = pool(s, [(420, 190, -.9, 1.), (420, 190, -.35, 1.), (300, 200, -.2, .7)], wild)
+    B = once(_buckle)[ys, xs]; v = .40 + .60 * g
+    for n, col in ((1, (30, 20, 16)), (2, (196, 126, 48)), (3, (255, 208, 112))): q[B == n] = q[B == n] * (1 - v) + np.array(col) * v
+    q[lo] *= .6; q[hi] = q[hi] * .8 + np.array((44, 72, 84))
+    img = np.clip(q, 0, 255).astype(np.uint8); img = over(img, [(once(_stump), 0, 0, .95)]); return spark(fog(img, s + 9, .25, 0), 230, 125, g, 34)
+
+@cached
+def _lens(): L = Layer(); trunk(L, 240, -PAD, H + PAD, 62, 'near', 55, .30, -1, 5); return L
+def c11_water(t, T, c):   # nobody. We come nearer: only what is close to us moves aside; for a moment, brass
+    a = float(ease(t / T)) * .55 + .45 * t / T; b = c.off(108) + .35; g = key(t, (b, 0), (b + .35, 1), (b + .65, .7), (b + .85, 1), (b + 1.35, 0)); x, y = 108, 217
+    img = spark(hollow(t, 10, calm=.35, cord=False, reeds=False), x - 10, y, g, 24); F = once(_front); L = place(F, -OX - 10 - round(4 + 30 * a), round(14 * a)); R = place(F, -OX - 10 + round(4 + 30 * a), round(14 * a)); m = PAD + W // 2; L.m[:, m:] = 0; R.m[:, :m] = 0
+    return over(img, [(L, 0, 0, .8), (R, 0, 0, .8), (place(once(_lens), round(-222 - 62 * a), 0), 0, 0, .55), (place(once(_lens), round(226 + 54 * a), 0), 0, 0, .55)])

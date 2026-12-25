@@ -41,9 +41,9 @@ def _box(z, era, open_, on, strip=1):
     B.put(k(B, -6, 111, 7, 116), 'paper' if strip else 'wood2', S(6 if then else 5)); B.put(k(B, -11, 92, -7, 93.5), 'metal', S(6))   # card, hook
     # frame: posts, side, front
     q = part(F, F.poly(pt((16, 139), (36, 134), (36, 2), (16, 0))), 'red', n - 2); tone(F, q & (F.xx >= X(34)), n - 1)
-    side = panes(F, pt((20, 125), (32, 122), (32, 9), (20, 7.5)), 8, z)
+    side = panes(F, pt((20, 125), (32, 122), (32, 9), (20, 7.5)), 8, max(z, 1))
     q = part(F, k(F, -35, 0, 17, 139), 'red', n); tone(F, q & (F.xx < X(-33)), n + 1); tone(F, q & (F.xx >= X(15)), n - 1); L = F
-    frontq = pt((-29, 126), (11, 126), (11, 8), (-29, 8)); fr = panes(F, frontq, 8, z)
+    frontq = pt((-29, 126), (11, 126), (11, 8), (-29, 8)); fr = panes(F, frontq, 8, max(z, 1))
     if open_ <= 0: tone(F, k(F, -31.5, 4, 13, 5), n - 2); F.add(k(F, -31, 5, -30, 128) | k(F, 12, 5, 13, 128), -.14)   # the gap round the door
     F.add(k(F, -35, 0, 17, 4), -.1); F.add(k(F, -35, 4, 17, 5), .16)
     _wear(F, F.m == MATS['red'], era)
@@ -57,7 +57,8 @@ def _box(z, era, open_, on, strip=1):
     q = part(F, F.poly(crv(pt((18, 141), (27, 142.5), (37, 136)), False) + pt((37, 133), (18, 138))), 'red', n - 2); F.add(q & ~sh(q, 0, 1), .14)
     q = k(F, -37, 137.4, 18, 139) ; F.put(q, 'red', S(n + 1)); F.put(sh(q, 0, w1), 'red', S(1)); F.put(k(F, -36, 127, 17, 128.4), 'red', S(n + 1 if lit else n)); F.put(k(F, -36, 126, 17, 127), 'red', S(1))
     s = k(F, -28, 128.6, 10, 136.6); F.put(grow(s) & ~s, 'void', S(3)); F.put(s, 'glow' if lit else 'paper', .70 if lit else .34); F.add(s & (F.yy < Y(135)), .12); sg = F.poly(pt((20, 134.5), (33, 131.5), (33, 125), (20, 127.5))); F.put(sg, 'glow' if lit else 'paper', .54 if lit else .26)
-    if z < 1.3: tiny(F, X(-9) - 17, Y(136.6) + 2, 'TELEPHONE', 'wood', S(1))
+    if z < 1: pass   # too small for letters: only the lit sign
+    elif z < 1.3: tiny(F, X(-9) - 17, Y(136.6) + 2, 'TELEPHONE', 'wood', S(1))
     else: F.text(X(-9) - 26, Y(136.6) - 1, 'TELEPHONE', 'wood', S(1), 8)
     for i in range(5): F.put(L.rect(X(22 + i * 2.2), Y(130.5 - i * .5), 1, max(2, R(2 * z))), 'wood', S(2))
     # plinth of old concrete, grass
@@ -125,10 +126,10 @@ def _placed(L, dx, dy): return place(L, dx, dy)
 def _bell(z):   # the outside ringer, a nickel dome under the eaves
     L = Layer(); x, y = MID + R(40 * z), FOOT - R(118 * z); part(L, L.rect(x - 4, y - 1, 4, 3), 'metal', 3); k = part(L, (L.ell(x + 1, y + 1, 4.4 * z, 4 * z)) & (L.yy <= y + 2 * z), 'metal', 5); L.rim(k, -1, -1, .25, -.2); L.put(L.rect(x - R(3 * z), y + R(2 * z) + 1, R(8 * z), 1), 'metal', S(7)); L.put(L.rect(x + 1, y + R(2 * z) + 2, 1, 2), 'metal', S(4)); return L
 def snowfall(img, t): return P.flakes(img, t, False, .15)
-def roadside(t, era='now', on=1., figs=(), before=(), open=0, weather='', x=314, bell=0, drift=0., z=1., vx=None, fogk=1., mist=0., dim=1., swing=None, strip=1):
+def roadside(t, era='now', on=1., figs=(), before=(), open=0, weather='', x=314, bell=0, drift=0., z=1., vx=None, fogk=1., mist=0., dim=1., swing=None, strip=1, foot=None):
     """-> finished picture: the box beside the wet night road, its middle at x, its foot at y 206 (z 1) or 226 (z 1.5). on = lamp 0..1, open = door 0..1, weather '' 'rain' 'snow', drift in pixels (about -6..6).
     figs = [(Layer, dx, dy[, light])] inside the box, before = the same but in front of it; both in the coordinates of outside() (middle 240, foot 236): they move with the box. swing not None: the receiver hangs off the hook, swing = its turn (0..3). strip = 0: the torn card is gone (now, after c3_card)."""
-    foot = 206 if z == 1 else 226; vx = vx if vx is not None else 150 if x > 200 else 380; fl = on * (1 + .015 * np.sin(t * 9) + .01 * np.sin(t * 23)); D_ = R(drift); bx = x - MID + D_; by = foot - FOOT; cy = foot - R(80 * z)
+    foot = foot or (206 if z == 1 else 226); vx = vx if vx is not None else 150 if x > 200 else 380; fl = on * (1 + .015 * np.sin(t * 9) + .01 * np.sin(t * 23)); D_ = R(drift); bx = x - MID + D_; by = foot - FOOT; cy = foot - R(80 * z)
     pool = lamp(x + D_, foot + 3, 128 * z, fl, 1.35, .42); air = lamp(x + D_, cy, 130 * z, fl); am = .80 * dim
     pr = [(once(_r_sky, vx), D_ * .15, 0, dim), (once(_r_trees, vx, 0), D_ * .3, 0, (.94 + .16 * air) * dim), (once(_r_trees, vx, 1), D_ * .5, 0, (.84 + .34 * air) * dim), (once(_r_poles, vx), D_ * .6, 0, .9 * dim), (once(_r_trees, vx, 2), D_ * .75, 0, (.72 + .6 * air) * dim), (once(_r_ground, vx, foot), D_, 0, .62 * dim + .80 * pool)]
     B, F = outside_parts(era, open, on, z, strip); li = .30 + .74 * fl if on > .3 else .62 * dim; put = lambda q, l: pr.append((q[0], q[1] + bx, q[2] + by, (q[3] if len(q) > 3 else 1) * l) if abs(q[1] + bx) <= PAD and abs(q[2] + by) <= PAD else (once(_placed, q[0], int(q[1] + bx), int(q[2] + by)) if q[0] is B or q[0] is F else place(q[0], int(q[1] + bx), int(q[2] + by)), 0, 0, (q[3] if len(q) > 3 else 1) * l))
@@ -473,10 +474,10 @@ def _even(pts, n=63): p = np.array(crv(pts, False, 12), float); d = np.concatena
 def _pullhand(): a, b = wren.phone_hold(1), wren.phone_hold(0); return lift(a, 40, -190, (a.m != b.m) | (np.abs(a.s - b.s) > 1e-6))
 def marks(img, pts, off, gap=26):   # drops of fog on the cord: they travel with it, so one sees it slide. off = pixels it has come in
     p = np.array(crv(pts, False, 9), float); d = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))]); u = np.arange(off % gap, d[-1], gap); x, y = np.interp(u, d, p[:, 0]), np.interp(u, d, p[:, 1]); img = img.copy(); _px(img, x, y - 1, (190, 214, 216)); _px(img, x + 1, y - 1, (120, 150, 160)); return img
-def c3_pull(t, T, c):   # he pulls, and more comes; he stops. Then the other end takes it all back, once, and his hand with it, up to the glass
-    u = t / T; pull = lambda a, b: float(ease((u - a) / (b - a))); a, b = pull(.03, .22), pull(.28, .47); r = pull(.22, .28); go = a - r + b; y0 = .655; back = float(np.clip((u - y0) / .055, 0, 1)) ** 2; tight = pull(.58, y0); n = 118 * (a + b) * (1 - back) - 40 * back; after = max(0., u - y0 - .055) * T
-    jit = (0, 1, 0, -1)[int(t * 15) % 4] * (after > 0 and after < .5); ox, oy = R(188 + 104 * go), R(160 - 84 * go + 1.5 * np.sin(t * 2.1) * (1 - tight)); ox, oy = R(ox + (141 - ox) * back - 2 * tight), R(oy + (177 - oy) * back) + jit
-    z = max(tight * .35, back); far = [(x, y + (172 - (x - 112) * .16 - y) * z + (.9 * np.sin(t * 50 + x) * np.exp(-4 * after) if after > 0 else 0)) for x, y in OUT]   # outside, the slack comes up off the road
+def c3_pull(t, T, c):   # he pulls, and more comes; he stops. Then the other end pulls back; he holds against it, about a second; then it draws his fist hard to the glass, and line 101 is said with the cord tight
+    y0 = .655; A = max(1.2, c.on(101) - 1.55); Z = c.on(101) - .25; u = y0 * min(1, t / A); pull = lambda a, b: float(ease((u - a) / (b - a))); a, b = pull(.03, .22), pull(.28, .47); r = pull(.22, .28); go = a - r + b; p1, p2 = (float(np.clip(q, 0, 1)) ** 2 for q in ((t - A) / .25, (t - Z) / .18)); hold = float(ease((t - A - .3) / .4)) * (1 - p2); back = .66 * p1 + .34 * p2 - .10 * hold; tight = pull(.58, y0); n = 118 * (a + b) * (1 - back) - 40 * back; after = max(0., t - Z - .18 if t > Z else t - A - .25)
+    jit = (0, 1, 0, -1)[int(t * 15) % 4] * (after > 0 and (after < .5 or hold > .5 or after % 1.1 < .3)); ox, oy = R(188 + 104 * go), R(160 - 84 * go + 1.5 * np.sin(t * 2.1) * (1 - tight)); ox, oy = R(ox + (135 - ox) * back - 2 * tight), R(oy + (177 - oy) * back) + jit
+    z = max(tight * .35, p1); far = [(x, y + (172 - (x - 112) * .16 - y) * z + (.9 * np.sin(t * 50 + x) * np.exp(-4 * after) if after > 0 else 0)) for x, y in OUT]   # outside, the slack comes up off the road
     img = lowglass_front(lowglass_back(t + 7, out=far), t + 7, loose=False); sw = 2 * np.sin(t * 1.4) + 9 * np.exp(-4 * after) * np.sin(after * 11) * (after > 0)
     k = max(0, n) / 62   # what has come in lies in loops on the ledge; it goes out again faster than it came
     for i in range(int(np.ceil(k))):
@@ -496,7 +497,7 @@ def _peel(n, m=8):   # the strip on the wall, its right end lifted: n of 16 step
         q = max(0., x - xf); d = R(.0011 * q * q * m / 8); c = x + PAD; o.m[d:, c], o.s[d:, c] = A.m[:A.m.shape[0] - d, c], np.clip(A.s[:A.s.shape[0] - d, c] + (.07 * np.sin(min(1, q / 60) * np.pi) if q else 0), 0, 1); e = R(q * .10); w_.m[d + 4 + e:, min(c + 3 + e // 2, w_.m.shape[1] - 1)] |= A.m[:A.m.shape[0] - d - 4 - e, c]
     k = w_.m > 0; w_.m[:] = 0; w_.put(k, 'void', S(2)); return o, w_
 def c3_card(t, T, c):   # he works the strip off its nails, and looks along the torn edge. Then it goes into his pocket, and the wall is bare
-    g0, p0, p1 = .07 * T, .10 * T, max(c.word(101, 3) - .55, .2 * T); torn, half, out = c.word(101, 3), c.word(101, 9), c.off(101) + .55; z = np.clip((t - p0) / (p1 - p0), 0, 1); n = int(16 * (.45 * float(ease(z / .4)) + .55 * float(ease((z - .55) / .45)))); free = float(ease((t - p1) / .7)); away = float(ease((t - out) / .9))   # it holds at the first nail, then gives
+    g0, p0, p1 = .10 * T, .12 * T, .44 * T; torn, half, out = .46 * T, .60 * T, .74 * T; z = np.clip((t - p0) / (p1 - p0), 0, 1); n = int(16 * (.45 * float(ease(z / .4)) + .55 * float(ease((z - .55) / .45)))); free = float(ease((t - p1) / .5)); away = float(ease((t - out) / (.24 * T)))   # it holds at the first nail, then gives
     fl = 1 + .015 * np.sin(t * 9) + .01 * np.sin(t * 23); sway = 20 * np.sin(t * .6 + 1); li = .34 + .22 * fl + lamp(220 + sway, -20, 330, .74 * fl); m = R(8 * (1 - free)); O_, W_ = _peel(n, m)
     img = compose([(once(_board), 0, 0, li), (once(_patch), 0, 0, li), (once(_bighook), 0, 0, li)])
     x, y = R(26 * away * 9 - 6 * free), R(-56 + 40 * free + 6 * float(ease((t - half + .3) / 1.2)) * (1 - away) + 1.5 * np.sin(t * 1.7) * free + 190 * away ** 1.5); d = R(.0011 * (200 * n / 16) ** 2 * m / 8); come = R(150 * (1 - float(ease(t / g0 / .95))))
@@ -523,10 +524,10 @@ def c3_door(t, T, c):   # out with the shoulder, the receiver at his ear; the co
 def dawn(img, k):   # grey morning creeps in: one grade, the lamp pales
     g = img.mean(2, keepdims=True); y = np.clip(1.1 - YY / 330, .5, 1)[..., None]; return np.clip(img + ((g * .45 + img * .62) + np.array((58, 66, 72)) * y - img) * k, 0, 255).astype(np.uint8)
 def c8_rings(t, T, c):   # it rings with its receiver off the hook, all night, for nobody
-    m = .50 * T; k = float(np.floor(ease((t - m + .6) / 3.4) * 24) / 24); img = roadside(t, 'then', open=1, weather='rain', z=1.5, x=292 , drift=drift(t, T, -4, 5), bell=ring(t), swing=1.2 * np.sin(t * .55) + .9, on=1 - .25 * k)
+    k = float(np.floor(ease((t / T - .2) / .72) * 24) / 24); img = roadside(t, 'then', open=1, weather='rain', z=1.5, x=292 , drift=drift(t, T, -4, 5), bell=ring(t), swing=1.2 * np.sin(t * .55) + .9, on=1 - .25 * k)
     return dawn(img, .72 * k) if k > 0 else img
 def c9_ends(t, T, c):   # the same box: the night of the flood, winters, autumns, now. The receiver was never put back
-    a = c.off(76) + .5; e = c.on(77) + .55 * (c.off(77) - c.on(77)); st = (e - a) / 3; i = int(np.clip(np.floor((t - a) / st) + 1, 0, 3)); D_ = drift(t, T, -5, 5); sw = .9 + .7 * np.sin(t * .45) * (1 - .6 * t / T)
+    a = c.off(76) - .3; e = c.on(77) + .7 * (c.off(77) - c.on(77)); st = (e - a) / 3; ds = min(.9, .4 * st); i = int(np.clip(np.floor((t - a) / st) + 1, 0, 3)); D_ = drift(t, T, -5, 5); sw = .9 + .7 * np.sin(t * .45) * (1 - .6 * t / T)
     def year(i):
         img = roadside(t, 'then' if i < 3 else 'now', open=1, weather=('rain', 'snow', '', '')[i], z=1.5, x=292, drift=D_, swing=sw if i < 3 else None, strip=int(i < 3), fogk=(1, .8, .7, 1.25)[i])
         if i == 1: img = np.clip(img * np.array((.96, 1.02, 1.08)) + np.array((8, 12, 18)) * np.clip((YY - 120) / 60, 0, 1)[..., None], 0, 255).astype(np.uint8)
@@ -534,7 +535,7 @@ def c9_ends(t, T, c):   # the same box: the night of the flood, winters, autumns
         if i == 3: q = lambda x, y: (292 + R(D_) + x, y); img = cordline(cordline(img, [q(46, 201), q(58, 213), q(88, 222), q(140, 220), q(200, 224)], 1), [q(-16, 218), q(-14, 226), q(20, 233), q(90, 230), q(200, 233)], 1)   # now Wren has the receiver: only the cord goes away along the road
         return img
     img = year(i); q = (t - a) % st if i else 9.
-    return dissolve(year(i - 1), img, q / .9) if i and q < .9 and t < a + i * st else img
+    return dissolve(year(i - 1), img, q / ds) if i and q < ds and t < a + i * st else img
 def breath(t, per=3.4): q = (t % per) / per; return float(ease(q / .36) if q < .36 else 1 - ease((q - .42) / .52))   # comes fast, goes slowly
 def c9_mist(t, T, c):   # somebody small is breathing on the glass
     a = .5; k = breath(t - a) * float(ease((t - a) / 2.)) if t > a else 0; img = lowglass_front(lowglass_back(t), t, .85 * k); return dust(img, t, 10, 9)
@@ -559,5 +560,12 @@ def c11_out(t, T, c):   # him inside, her outside: she folds down slowly from th
     import dialop; D_ = drift(t, T, -4, 5); fl = 1 - .16 * (np.sin(t * 1.7) > .97); X0 = 196; h = 188; b = R(26 + 38 * float(ease((t / T - .04) / .84))); her = dialop._walk(16, h, -1, 1, 0, b); gx = 280 - _reach(h, 64)
     img = roadside(t + 80, figs=[me('ear')], before=[(her, gx, 1, 1.08)], x=X0, vx=390, drift=D_, on=fl, strip=0); q = lambda x, y: (x + X0 - MID + R(D_), y - 30)
     out = cordline(img, [q(271, 219), q(300, 233), q(345, 243), q(400, 242), q(470, 246), q(560, 244)], 1); k = place(her, gx + X0 - MID + R(D_), 1 - 30).m[PAD:-PAD, PAD:-PAD] > 0; out[k] = img[k]; return out   # the slack cord of c10_in, behind her
+def c12_box(t, T, c):   # the last picture, under YouTube's end screen: the box, small and low, its panes steamed up, so nobody can see whether he is still there. Only the fog moves; left and right stay dark and calm
+    z, X0, foot = .75, 240, 236; img = roadside(t * .5 + 140, x=X0, z=z, vx=380, dim=.66, fogk=1.3, strip=0, foot=foot).astype(np.float32); m, g = once(_steam, z, X0, foot)
+    img[m] = img[m] * .06 + g * (1 + .015 * np.sin(t * 9) + .01 * np.sin(t * 23)) * .94; side = np.clip((np.abs(XX - X0) - 40) / 80, 0, 1)[..., None]
+    return (img * (1 - .42 * side) * float(ease(t / 1.4))).clip(0, 255).astype(np.uint8)
+def _steam(z, x, foot):   # wet warm light on every pane of the box, a little uneven, with a few runs of water -> mask, colours
+    B, F = outside_parts('now', 0, 1., z, 0); q = np.s_[PAD + FOOT - foot:PAD + FOOT - foot + H, PAD + MID - x:PAD + MID - x + W]; m = (B.m[q] > 0) & (F.m[q] == 0); v = np.clip((foot - YY) / (130 * z), 0, 1); n = blobs((H, W), 15, 7, 2)
+    k = np.floor((.42 + .46 * v + .10 * n) * 9 + BAYER * .7) / 9; k = k - .16 * ((XX * 7 + (XX // 5) * 3) % 23 < 2) * (n > -.3); return m, (np.array((70, 34, 24)) + np.array((176, 142, 84)) * k[..., None])[m]
 @cached
 def _reach(h, b): import dialop; return int(np.where((dialop._walk(16, h, -1, 1, 0, b).m > 0).any(0))[0][0]) - PAD   # how far left her face comes, bent b degrees

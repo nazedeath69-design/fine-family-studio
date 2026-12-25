@@ -164,9 +164,23 @@ def beside():   # she stands next to him, seen from the room: near, her hem over
     L = Layer(); g = 206
     for x, y, shoe, n in ((262, g - 7, True, 1), (228, g, False, 0)): an = op.foot_side(L, x, y, 72, 0, shoe, n); k = part(L, L.poly([(an[0] - 8, 110), (an[0] + 9, 110), (an[0] + 6, an[1] + 2), (an[0] - 6, an[1] + 2)]), 'coat' if shoe else op.SK, 4 if shoe else 3); tone(L, k & (L.xx > an[0] + 2), 5 if shoe else 4)
     ys = np.linspace(-40, 158, 50); u = np.linspace(0, 1, 50); return op._skirt(L, ys, 240 - 50 - 24 * u, 240 + 48 + 18 * u, .1, 2.5)
-def c6_under(t, T, c):   # nobody moves. The kind voice begins in his ear, and the thing that listens stands next to him
-    a, b = c.on(113), c.off(113); X, Y = 219, FB - 3; face = 'left' if t < b + .7 or t > b + 1.9 else 'look'; e = 1 + .22 * ramp(t, b + .4, b + 1.4)
-    img = inn(t, e, [(shadow(X, Y + 1, 26, 3), 0, 0, 1), (him(X, Y, 'phone_hide', face, int(t * 1.6) % 2), 0, 0, .84)]); img = cord(img, X - 7, Y - 35)
-    m = np.hypot((XX - 100 - 26 * t / T) / (34 + 40 * t / T), (YY - 206 + 3 * t / T) / (3 + 3 * t / T)) + .12 * np.sin(XX * .3) < 1; img = xn.wet_(img, m, t)   # the water from her hem goes on running, towards him
-    u = (t - .5) % 2.6; img = xn.over_(img, [(shadow(84, 207, 82, 6), 0, 0, 1), (mv(beside(), 84 - 240, 0), 0, 0, .74)]); one(img, 30 + 31 * (int((t - .5) // 2.6) % 3), 160 + 190 * u * u, .9 * (t > .5 and 160 + 190 * u * u < 205), (150, 190, 204))
-    u = t - (b + .5); return one(img, 236 + 2 * np.sin(u * 2), TOP + 4 + 26 * u, .9 if 0 < u < 3.4 else 0, (250, 214, 160))
+def _wide(t, T, face, e, breath, x, hand=()):   # he in the kneehole, she next to him; x = her middle
+    X, Y = 219, FB - 3; img = inn(t, e, [(shadow(X, Y + 1, 26, 3), 0, 0, 1), (him(X, Y, 'phone_hide', face, breath), 0, 0, .98)]); img = cord(img, X - 7, Y - 35)
+    m = np.hypot((XX - x - 16 - 26 * t / T) / (34 + 40 * t / T), (YY - 206 + 3 * t / T) / (3 + 3 * t / T)) + .12 * np.sin(XX * .3) < 1; img = xn.wet_(img, m, t)   # the water from her hem goes on running, towards him
+    return xn.over_(img, [(shadow(x, 207, 82, 6), 0, 0, 1), (mv(beside(), x - 240, 0), 0, 0, .74), *hand])
+def c6_under(t, T, c):   # she stands next to him. He takes the receiver from his ear and shuts it in with both arms. No sound: so her feet turn away
+    k1 = c.word(113, 5) - .30; z = c.off(113) + .15; k2 = z + .60
+    if t < k1: return _wide(t, T, 'left', 1, int(t * 1.6) % 2, 84)
+    if t < k2:
+        f = passing(164); lid = 'shut' if t > z + .1 else 'half' if t > z else 'wide'; img = xn.warm(compose([(lay(_hole), 0, 0, .34 + .42 * f)] + smothering(t, k1 + .12, z, dict(lid=lid, dx=-7, dy=1, brow='sad'), ear=2, fy=-78, li=.50 + .44 * f)), .40 * f)
+        return one(img, 336 + 2 * np.sin(2.4 * t), 24 + 30 * (t - k1), .9, (250, 214, 160))
+    u = (t - k2) / (T - k2); k = 20 + int(8 * 4 * float(ease((u - TURN[2]) / (.97 - TURN[2])))) / 8; x = XE   # his view again: toes to him, one foot turns, the other one follows, then one slow step
+    if u < TURN[1]: G = mv(gown(round(3 * np.sin(np.pi * np.clip((u - TURN[0] + .04) / .16, 0, 1))), int(u < TURN[0])), x - 240, 0)
+    else: x, G = walker(k, X0)
+    return xn.low(t, lamps=1, wet=trail(k, X0, -99), parts=[(shadow(x, GY - 1, 66, 6), 0, 0, 1), (G, 0, 0, .68)])
+TURN = (.22, .40, .56)   # c6_under, parts of its last picture: one foot turns, the other one follows, she goes
+def c7_under(t, T, c):   # now, in the middle of the kind story: a long hand comes down next to him, feels the floor, and stops a finger from his shoe
+    d2 = .46 * T; q = sum(t > d2 + a for a in (-.05, .26, .58)); y = -232 * (1 - float(ease((t - .04 * T) / (d2 - .04 * T)))); s = float(ease((t - d2 - .75) / .50)) + float(ease((t - d2 - 1.35) / .45)); x = round(-168 + 14 * s)   # tips, fingers, palm; then it feels its way nearer, twice
+    P = [(shadow(238 + x + 14 * q, 205, max(9, 50 + 12 * q + y * .4), 3), 0, 0, 1)] * (y > -60) + [(mv(lay(_left, q), x, round(y) + 2), 0, 0, .92)]
+    return _wide(t, T, 'left' if t > d2 + .22 else 'look', .74, int(t * 1.6) % 2 if t < d2 else 0, 40, P)   # from the touch on he doesn't move any more
+def _left(q): return flip(op.hand_floor(q))   # her hand from the left, the fingers point right, to him

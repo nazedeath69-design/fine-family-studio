@@ -379,9 +379,9 @@ def looming(img, t, x, g):   # Mr Pell and the light of his lantern over a finis
     if g < .01: return img
     img = bloom(img, 30 + x, 196, 170, (255, 190, 90), .34 * g); y = br(t + 1, 1.3); a = compose([(_loom(), x, y, 1)]); k = sh(_loom().m, x, y)[PAD:PAD + H, PAD:PAD + W] > 0; return drops(np.where(k[..., None], a, img), t, [(66 + x, 57, 1.9, .4, 60), (40 + x, 57, 2.7, 1.5, 50)])
 def c7_busy(t, T, c):   # her hand with the plug, between two lamps: it sinks at "polite". Then somebody stands beside her, says nothing, and it goes up again
-    pol, bz, b = c.word(52, 11), c.word(52, 13), c.off(52); g = float(ease((t - bz + .5) / 1.1)); near = t > b + .5; w_ = 1 - float(ease((t - pol + .2) / .6)) + float(ease((t - bz - .5) / .9))
-    mood = at(t, (0, 'listen'), (pol - .2, 'warm'), (bz - .2, 'busy'), (b - .2, 'torn')); look = at(t, (0, (-4, 1)), (1.6, (5, 0)), (3., (-4, 1)), (pol - .2, (-3, 0)), (bz, (-5, -3)), (b, (5, 0)), (b + 1., (0, 3)))
-    lid = 'half' if any(abs(t - x) < .06 for x in (1.55, 2.95, pol - .25, bz - .05, b - .05)) else blink(t, 4.3, 1.); H_ = [(L, x, y + 52 - 34 * w_ - 18 * near) for L, x, y in reach(*OTH, t, -2, -1, mat='bank', pull=24 if not near else 14, press=1 + near)]
+    pol, bz, b = c.word(52, 12), c.word(52, 14), c.off(52); g = float(ease((t - bz + .5) / 1.1)); near = t > b + .5; w_ = 1 - float(ease((t - pol + .2) / .6)) + float(ease((t - bz - .5) / .9))
+    mood = at(t, (0, 'listen'), (pol - .2, 'warm'), (bz - .2, 'busy'), (b - .2, 'torn')); look = at(t, (0, (-4, 1)), (pol - .2, (-3, 0)), (bz, (-5, -3)), (b, (5, 0)), (b + 1., (0, 3)))
+    lid = 'half' if any(abs(t - x) < .06 for x in (pol - .25, bz - .05, b - .05)) else blink(t, 4.3, 1.); H_ = [(L, x, y + 52 - 34 * w_ - 18 * near) for L, x, y in reach(*OTH, t, -2, -1, mat='bank', pull=24 if not near else 14, press=1 + near)]
     return looming(grade(scene(t, bust(mood, 0, look, lid, at(t, (0, 0), (pol, 3), (bz, 0), (b, -3)), (0, br(t) + (t > b + 1.))), drift(t, T, 4, -4), .9, pulse(t), 0, amb=.5, fdx=12, hand=H_), FLOOD), t, round(-124 * (1 - g)), g)
 def c7_girl(t, T, c):   # he still stands there. She shuts her eyes for a moment; then she says it as kindly as she can
     a = c.word(56, 2) - .15; gd = c.word(56, 6) - .2; z = c.off(56); m = c.mouth(56, t) if t >= a else 0

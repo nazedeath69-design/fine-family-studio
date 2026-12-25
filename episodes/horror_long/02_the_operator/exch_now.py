@@ -198,16 +198,18 @@ def steam(img, x, y, t, h=30, w=5, a=.6, col=(206, 224, 226), k=1.):   # two twi
 def amber(img, x, y, on=1., big=1.):   # the living lamp, small in the wide room
     if on <= 0: return img
     img = bloom(img, x + 1, y + 1, 34 * big, (232, 132, 40), .34 * on, 5); img = bloom(img, x + 1, y + 1, 9 * big, (255, 190, 90), .6 * on, 3); q = .35 + .65 * on; img[y:y + 2, x:x + 2] = np.array((255, 206, 110)) * q; img[y, x + 1] = np.array((255, 240, 190)) * q; return img
+def _passing(x, d):   # her outline against the night: narrow head, neck, sloping shoulders, and on down. d = how far from the vanishing point: the nearer window shows her bigger
+    s_ = d / 184; v = 110 + (YY - 110) / s_; u = np.abs(XX - x) / s_; return (np.hypot(u / 4.6, (v - 72) / 8.) < 1) | (u < 2.2) & (v > 72) | (u < np.interp(v, (84, 87, 91, 97, 139), (0, 4, 8.4, 9.8, 9.2))) & (v > 84)
 def room(t, light=1., parts=(), chair_=0, cables=2, on=1., dx=0, tea=1., lamps=0, stripes=(1, 1, 1, 1), passer=None):
     """-> finished picture (H, W, 3): the dusty room now. light = how much moon 0..1, parts = compose parts standing in the room behind the chair (light them about .8),
     chair_ = turn of the chair 0..3 or None for no chair, on = the amber lamp, dx = slow drift in whole pixels (-12..12),
-    lamps = the board's lamps (0..1, or eight numbers, one for each row), stripes = brightness of the four moonbeams, passer = x of something tall outside the windows (430..477; None = nobody)."""
+    lamps = the board's lamps (0..1, or eight numbers, one for each row), stripes = brightness of the four moonbeams, passer = x of her head and shoulders outside the windows (about 415..500; None = nobody)."""
     far, near = round(dx), round(dx * 1.35); b = beam(far, stripes) * light; R = rows(lamps); w = R.mean() * lay(_shine_room) if R.any() else 0; li = .58 + .16 * light + .5 * b + .34 * w; P = [(lay(_room), far, 0, li)] + [(lay(_beads, i), far, 0, k) for i, k in enumerate(R) if k > .05] + [(lay(_floor_cables), far, 0, li + .25)]
     if chair_ is not None: P.append((lay(_roots), far, 0, li + .2))
     P += list(parts)
     if chair_ is not None: P.append((chair(chair_, cables), near, 0, .80 + .2 * light + .55 * b))
     img = compose(P); img = shine(night(img) if not R.any() else warm(night(img, 1 - .6 * R.mean()), w), b, .30 - .12 * R.mean()); x, y = ROOM['amber']
-    if passer is not None: k = lay(_panes)[PAD:PAD + H, PAD - far:PAD - far + W] & (np.abs(XX - far - passer) < 9 + (passer - 430) * .12); img[k] = img[k] // 7
+    if passer is not None: g = lay(_panes)[PAD:PAD + H, PAD - far:PAD - far + W]; img[g] = (img[g] + (np.array((104, 160, 186)) - img[g]) * .62 * light).astype(np.uint8); k = g & _passing(passer + far, passer - 240); img[k] = (6, 10, 18)
     img = amber(img, x + far, y, on * (.92 + .08 * np.sin(t * 1.7)))
     if tea: x, y = ROOM['cup']; img = steam(img, x + far, y - 9, t, 34, 5, .62 * tea)
     return motes(img, t, b)
@@ -386,8 +388,8 @@ def _him_at(x, k): return lift(wren.phone_run(k), x - 118, 243 - 363)
 
 # ---- c5_room: the moon walks over the board to the chair; then something passes outside, and one stripe after the other goes out
 def c5_room(t, T, c):
-    a, b, z = .34 * T, .60 * T, .80 * T; x = 424 + 41 * ramp(t, a, b) + 34 * ramp(t, z, z + .13 * T); st = tuple(1 - .94 * ramp(t, a + (b - a) * (.18 + .22 * i), a + (b - a) * (.34 + .22 * i)) * (1 - ramp(t, z + .035 * T * i, z + .035 * T * i + .06 * T)) for i in range(4))   # it stops at the near window and listens
-    return room(t, .30 + .70 * ramp(t, .4, .30 * T), chair_=0, dx=drift(t, T, 6, -6), stripes=st, passer=x if t > a - .3 else None)
+    a, b, z = .34 * T, .60 * T, .80 * T; x = 414 + 51 * ramp(t, a, b) + 34 * ramp(t, z, z + .13 * T); st = tuple(1 - .94 * ramp(t, a + (b - a) * (.18 + .22 * i), a + (b - a) * (.34 + .22 * i)) * (1 - ramp(t, z + .035 * T * i, z + .035 * T * i + .06 * T)) for i in range(4))   # it stops at the near window and listens
+    return room(t, .30 + .70 * ramp(t, .4, .30 * T), chair_=0, dx=drift(t, T, 6, -6), stripes=st, passer=x)
 
 # ---- c5_tea: a cup nobody could have put there
 CUP = (240, 128)   # middle of the rim
@@ -458,9 +460,9 @@ def _book(kind):   # 'old' and 'old2' = earlier pages, 'last' = the one she is s
     if kind != 'torn': c = _hand([(150, 35, 'Night desk: Edith Crane')], 3, 7.4); L.put(k & (c > .42), 'jean', S(2)); L.put(k & (c > .72), 'jean', S(1))
     for i in range(dict(old=7, old2=7, last=LASTROW).get(kind, 0)): c = _row(i, dict(old=40, old2=70).get(kind, 0)); v = kind == 'last' and i > 1; L.add(k & (c > .2), -.14); L.put(k & (c > .42), 'plum', S(4 - v)); L.put(k & (c > .78), 'plum', S(3 - v))   # every row the same; the older ones are paler
     if kind == 'torn':
-        e = 104 + 9 * np.sin(L.yy * .043 + 1) + 6 * np.sin(L.yy * .13) + 3.4 * np.sin(L.yy * .41 + 2) + 2 * np.sign(np.sin(L.yy * .9)) + 3 * f - 26 * np.clip((L.yy - 150) / 90, 0, 1) - 20 * np.clip((60 - L.yy) / 40, 0, 1); q = k & (L.xx < np.round(e)); L.put(k & (L.xx < np.round(e) + 7) & ~q & ((L.xx - e) / 7 < np.tile(BAYER[:4, :4], (L.m.shape[0] // 4 + 1, L.m.shape[1] // 4 + 1))[:L.m.shape[0], :L.m.shape[1]] * 1.6), 'paper', S(3))
+        e = 238 + 9 * np.sin(L.yy * .043 + 1) + 6 * np.sin(L.yy * .13) + 3.4 * np.sin(L.yy * .41 + 2) + 2 * np.sign(np.sin(L.yy * .9)) + 3 * f - 26 * np.clip((L.yy - 150) / 90, 0, 1) - 20 * np.clip((60 - L.yy) / 40, 0, 1); q = k & (L.xx < np.round(e)); L.put(k & (L.xx < np.round(e) + 7) & ~q & ((L.xx - e) / 7 < np.tile(BAYER[:4, :4], (L.m.shape[0] // 4 + 1, L.m.shape[1] // 4 + 1))[:L.m.shape[0], :L.m.shape[1]] * 1.6), 'paper', S(3))
         L.put(q, 'paper', np.clip(.84 + .04 * n - .20 * np.exp(-(L.xx - 24) / 12), 0, 1)); w = q & (L.xx > np.round(e) - 3.5 - 1.5 * f); L.put(w, 'white', S(7)); L.add(w & (f < 0), -.09); [L.add(q & ~w & (L.yy == LOGY + 4 + LOGS * i), -.15) for i in range(-1, 11)]; L.put(q & (L.xx == 46), 'red', S(5))   # white fibres along the tear
-        c = _hand([(50, LOGY + LOGS * 2, 'Gone')], 5, 12.5); L.add(q & (c > .2), -.10); L.put(q & (c > .40), 'near', S(4)); L.put(q & (c > .70), 'near', S(2)); z = _hand([(97, LOGY + LOGS * 2, 't')], 6, 12.5); L.put(q & (z > .4), 'near', S(3))   # pencil, not her pen; the next word is torn through
+        c = _hand([(140, LOGY + LOGS * 2, 'Gone')], 5, 21); L.add(q & (c > .2), -.10); L.put(q & (c > .40), 'near', S(4)); L.put(q & (c > .70), 'near', S(2)); z = _hand([(224, LOGY + LOGS * 2, 't')], 6, 21); L.put(q & (z > .4), 'near', S(3))   # pencil, not her pen; the next word is torn through
     return L
 def _wet(): L = Layer(); c = _row(LASTROW); L.put(c > .22, 'jean', S(1)); L.put(c > .6, 'void', S(1)); return L   # the last row: thick, dark, standing on the paper
 def _smear():   # the last row after his finger went over the end of it
@@ -470,16 +472,14 @@ def _smear():   # the last row after his finger went over the end of it
 SMEAR = (236, 318)
 def _inky():   # the same finger with ink on its tip
     L = lay(_point).copy(); k = L.ell(204, 115, 8, 6.5) & (L.m == MATS['skin']); L.put(k, 'jean', np.clip(L.s - .42, S(0), S(2))); L.put(k & L.ell(202, 112, 1.8, 1.2), 'jean', S(6)); return L
-def _reach():   # the same hand far over to the left, fingertip at (116, 112), its sleeve long enough
-    L = Layer(); wren.tube(L, [(345, 180, 28), (415, 212, 40), (540, 262, 50)], 'red', 4, 1.3); return merge(L, (lay(_inky), 116 - 201, -2))
 def _turned(A, B, back, k):   # leaf A turns over to the left and shows B under it; k 0..1. back = picture of its other side. -> picture, x of the free edge
     if k <= 0: return A, 458
     e = 458 - 868 * k; s_ = (YY - 200) * .16 * np.sin(np.pi * min(1, k * 1.15)); f = (458 + e) / 2 + s_; E = e + 2 * s_; g = B.astype(np.float32); d = XX - f; g *= (1 - .45 * np.clip(1 - d / 26, 0, 1) * (d > 0) * (1 - k))[..., None]   # its shadow runs ahead of it
     a = A.astype(np.float32) * (1 - .4 * np.clip(1 - (E - XX) / 16, 0, 1))[..., None]; g = np.where((XX < E)[..., None], a, g); u = np.clip((XX - E) / np.maximum(f - E, 1), 0, 1); q = (XX >= np.maximum(E, 20)) & (XX < f) & (YY > 11)
     g[q] = (back * (.62 + .34 * u - .50 * np.clip((u - .86) / .14, 0, 1))[..., None])[q]; g[q & (XX < E + 1)] = (224, 206, 158); g[q & (XX >= f - 1.2)] = (30, 26, 30); return g.clip(0, 255).astype(np.uint8), float(E[134, 0])
 def c5_log(t, T, c):   # he leafs on: the same line, page after page, up to the wet one; he wipes it; then the leaf after that
-    dx, dy = drift(t, T, 2, -2), drift(t, T, 3, -3); on = c.on(104); gone = c.word(104, 3); D = (.3, 1.1, gone - .9); n_ = sum(t >= a for a in D); seq = ('old', 'old2', 'last', 'torn'); y0 = LOGY + LOGS * LASTROW + dy; w0, w1 = 2.25, 3.05   # he wipes from w0 to w1
-    foc = np.maximum(np.clip(1 - np.abs(YY - y0 + 5 + (XX - 240) * .10) / 34, 0, 1) * ramp(t, 1.6, 2.3) * (1 - ramp(t, D[2] - .2, D[2] + .3)), 1.1 * lamp(80, 104, 110) * ramp(t, D[2] + .4, D[2] + 1.6)); li = .68 + .14 * lamp(240, 90, 300) + .24 * foc; W_ = ramp(t, w0, w1); tip = SMEAR[1] - (SMEAR[1] - SMEAR[0]) * W_
+    dx, dy = drift(t, T, 2, -2), drift(t, T, 3, -3); on = c.on(104); gone = c.word(104, 3); D = (.3, 1.1, gone - 1.2); n_ = sum(t >= a for a in D); seq = ('old', 'old2', 'last', 'torn'); y0 = LOGY + LOGS * LASTROW + dy; w0, w1 = 2.25, 3.05   # he wipes from w0 to w1
+    foc = np.maximum(np.clip(1 - np.abs(YY - y0 + 5 + (XX - 240) * .10) / 34, 0, 1) * ramp(t, 1.6, 2.3) * (1 - ramp(t, D[2] - .2, D[2] + .3)), 1.1 * lamp(178, 100, 130) * ramp(t, D[2] + .4, D[2] + 1.6)); li = .68 + .14 * lamp(240, 90, 300) + .24 * foc; W_ = ramp(t, w0, w1); tip = SMEAR[1] - (SMEAR[1] - SMEAR[0]) * W_
     def page(kind):
         img = night(compose([(lay(_book, kind), dx, dy, li)] + [(lay(_wet), dx, dy, 1)] * (kind == 'last')), .42)
         if kind != 'last': return img
@@ -497,7 +497,7 @@ def c5_log(t, T, c):   # he leafs on: the same line, page after page, up to the 
             if n_ and k >= 1 or n_ == 0 or E <= 150: P = [(lay(_paging, 0 if o > .5 else 1), round(165 + (120 if n_ < 2 else 230) * o), round(10 + 50 * o), .95)]
     else:   # one finger along the last row, up into the light with ink on it
         a, u = ramp(t, w0 - .5, w0), ramp(t, w1, w1 + .35); o = ramp(t, D[2] - .7, D[2] - .45); P = [(lay(_inky) if t > w0 + .25 else lay(_point), round(tip - 201 + 170 * (1 - a) + 34 * u + 200 * o), round(y0 - 3 - 114 + 40 * (1 - a) - 44 * u + 60 * o), .95 + .10 * u)]
-    if t > gone + 1.1: a = ramp(t, gone + 1.1, gone + 1.9); P = [(lay(_reach), round(260 * (1 - a) + dx), round(40 * (1 - a) + 1.4 * np.sin(t * 2.1)), .98)]   # his finger stops where the paper stops
+    if t > gone + 1.: a = ramp(t, gone + 1., gone + 1.8); P = [(lay(_inky), round(61 + 220 * (1 - a) + dx), round(42 + 40 * (1 - a) + 1.4 * np.sin(t * 2.1)), .98)]   # his finger stops where the paper stops, clear of the word
     if P: img = over_(_cast(img, P[0]), P)
     return motes(img, t, None, 40, 18)
 def _paging(k): return wren.hand_page(k)

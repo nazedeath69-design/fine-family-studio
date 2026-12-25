@@ -57,16 +57,23 @@ def _wetstep():   # what they leave: dark wet marks on the stone, and a little w
         L.put(q, 'fog3', S(3)); L.put(q & ~sh(q, 0, 1), 'sky', S(7), .82); L.put(q & sh(q, 0, -1) & ~sh(q, 0, -2) & (tex(8) > -.2), 'sky', S(6), .7)
     return L
 TRICK = [(292, 160), (290, 170), (283, 180), (286, 190), (276, 201), (270, 206)]
-def low(t, dx, foot, shake=0, wet=0., run=0.):   # foot = how far each foot is down, 0 (gone) .. 1 (stands). -> picture
+def low(t, dx, foot, shake=0, wet=0., run=0., feet=None):   # foot = how far each foot is down, 0 (gone) .. 1 (stands). -> picture. feet = instead of foot: (layer, dx, dy, middle of its shadow, half its width, how dark 0..1)
     d = np.maximum(0, YY - FLOOR); spill = np.exp(-d / 34) * (YY >= FLOOR - 2) * (1.02 + .05 * np.sin(t * .9))
-    for x, f in zip(FEET, foot): c = x + dx + (x - 240) * d * .006; spill = spill * (1 - .88 * f * np.clip((27 + .16 * d - np.abs(XX - c)) / 4, 0, 1))   # their shadows lie towards us
+    feet = feet or [(lay(fn, x), 0, round(-52 * (1 - f)), x, 27, f) for fn, x, f in zip((_bare, _strap), FEET, foot)]
+    for _, _, _, x, w_, f in feet: c = x + dx + (x - 240) * d * .006; spill = spill * (1 - .88 * f * np.clip((w_ + .16 * d - np.abs(XX - c)) / 4, 0, 1))   # their shadows lie towards us
     P = [(lay(_outside), dx, 0, 1.)] + ([(lay(_wetstep), dx, 0, 1.)] if wet else [])
-    P += [(lay(fn, x), dx, round(-52 * (1 - f)), .80) for fn, x, f in zip((_bare, _strap), FEET, foot) if f > 0]
+    P += [(merge((L, a + dx, b)), 0, 0, .80) for L, a, b, _, _, f in feet if f > 0]
     P += [(lay(_boards), dx + shake, 0, .60 + .25 * np.clip((YY - 60) / 60, 0, 1)), (lay(_near_floor), dx, 0, .42 + .70 * spill), (lay(_cordlow), dx, 0, .9 + .5 * spill), (lay(_broom_low), dx + shake, 0, .62 + .4 * spill)]
     img = night(compose(P), .4); img = shine(img, spill * .8, .30, (150, 200, 214))
     if run > 0:
         p = crv(TRICK, False, 8); p = p[:max(2, round(len(p) * run))]; im = Image.fromarray(img); q = ImageDraw.Draw(im); p = [(round(x + dx), round(y)) for x, y in p]; q.line(p, fill=(14, 28, 44), width=3); q.line([(x + 1, y) for x, y in p], fill=(150, 196, 214), width=1); q.ellipse([p[-1][0] - 2, p[-1][1] - 1, p[-1][0] + 2, p[-1][1] + 2], fill=(26, 48, 66)); q.point([p[-1]], fill=(224, 244, 244)); img = np.array(im)
     return img
+def _side(shoe, q):   # the same foot when it has turned to the right; q = 1, 2, 3: how far round
+    import dialop as d_; L = Layer(); x = FEET[shoe]; an = d_.foot_side(L, x, 155 - 2 * shoe, 128, 0, shoe); k = part(L, L.poly([(an[0] - 14, 40), (an[0] + 15, 40), (an[0] + 11, an[1] + 3), (an[0] - 11, an[1] + 3)]), 'coat' if shoe else d_.SK, 4); tone(L, k & (L.xx > an[0] + 4), 5); ink(L)
+    i = np.round(x + PAD + (np.arange(L.m.shape[1]) - x - PAD) / (.5, .76, 1.)[q - 1]).astype(int).clip(0, L.m.shape[1] - 1); L.m, L.s, L.e = L.m[:, i], L.s[:, i], L.e[:, i]; return L
+def _going(u, shoe):   # c5_away: one foot, u = part of the time under the door. It stands, turns to the far sound, goes. -> an entry for low(feet=)
+    a, g = ((.52, .72), (.40, .80))[shoe]; q = sum(u > a + .035 * i for i in range(3)); v = float(ease((u - g) / .15)); x = FEET[shoe]; w = (27, 34, 46, 60)[q]
+    return lay(_side, shoe, q) if q else lay((_bare, _strap)[shoe], x), round(150 * v), round(-56 * v) - (3 if 0 < u - a < .07 else 0), x + (0, 14, 26, 42)[q] + 150 * v, w, 1 - v
 def _cordlow(): L = Layer(); cable(L, [(120, 142), (116, 160), (98, 178), (112, 196), (80, 216), (30, 236), (-40, 250)], 4, 21, 6); return L   # the cord comes in under the door
 def _falls(img, t, t0, seed, n=16, x0=90, x1=400, y0=70):   # dust that a knock shakes loose
     if not 0 <= t - t0 < 1.2: return img
@@ -202,8 +209,13 @@ def moon2(dx):   # moonlight through the barred window, lying across hooks and f
     b = np.zeros((H, W), np.float32); u = XX - dx - YY * .5
     for a, c in ((250, 296), (304, 350)): b = np.maximum(b, np.clip(np.minimum(u - a, c - u) / 4, 0, 1))
     return b * (((YY + u * .04) % 56) >= 9)
-def rack(t, dx, tip=None, wiped=999, glow=0.):   # tip = fingertip on the screen, wiped = how far the dust is off the cards
-    b = moon2(dx); li = .62 + .24 * b + .10 * lamp(384, 110, 200) * glow; c = lay(_cards, True).copy(); d = lay(_cards, False); k = (c.xx >= wiped - dx) & (d.m > 0); c.m[k], c.s[k] = d.m[k], d.s[k]; img = compose([(lay(_rack), dx, 0, li), (c, dx, 0, li + .06)])
+def _shade(x):   # head, thin neck, narrow shoulders, and the rest of her down over the floor. 0..1, soft edge
+    y = np.clip(YY - 74, 0, None); w = np.where(YY < 62, 0, np.where(YY < 78, 8, np.minimum(8 + 2.2 * y ** .9, 35 + .06 * y))); X_ = XX - x - (YY - 100) * .10
+    return np.clip(np.maximum((w - np.abs(X_)) / 5, (1 - np.hypot(X_ / 21, (YY - 40) / 27)) * 5), 0, 1)
+def rack(t, dx, tip=None, wiped=999, glow=0., shade=None):   # tip = fingertip on the screen, wiped = how far the dust is off the cards, shade = x of her long shadow on the wall
+    b = moon2(dx); li = .62 + .24 * b + .10 * lamp(384, 110, 200) * glow
+    if shade is not None: q = _shade(shade); b = b * (1 - .9 * q); li = li * (1 - .64 * q)
+    c =  c = lay(_cards, True).copy(); d = lay(_cards, False); k = (c.xx >= wiped - dx) & (d.m > 0); c.m[k], c.s[k] = d.m[k], d.s[k]; img = compose([(lay(_rack), dx, 0, li), (c, dx, 0, li + .06)])
     if tip:
         f = lay(_finger); a, e = round(tip[0] - 201), round(tip[1] - 114); s_ = on_screen(f.m > 0, a - 5, e + 9); img[s_] = (img[s_] * .55).astype(np.uint8); img = np.where(on_screen(f.m > 0, a, e)[..., None], compose([(f, a, e, li + .28)]), img)
     img = shine(night(img, .7), b, .13); return motes(shine(img, glow * lamp(384, 188, 70, 1, 1.2, .7), .20) if glow else img, t, .2 + .7 * b, 60, 23)
@@ -290,16 +302,17 @@ def c5_shut(t, T, c):
     foot = [float(ease((u - a) / .05)) for a in (JAM + .06, JAM + .14)]; img = low(t, drift(u - JAM, 1 - JAM, 3, -3), foot, int(any(0 <= u - q < .02 for q in KNOCKS)))
     for i, q in enumerate(KNOCKS): img = _falls(img, t, q * T, 20 + i)
     return img
+FAR = .27   # c5_away: the far sound, part of the time before the cut to the wall (c.on(97) - .55)
 def c5_away(t, T, c):
     cut_ = c.on(97) - .55
-    if t < cut_: u = t / cut_; return low(t, drift(t, T, -3, 3), [1 - float(ease((u - a) / .07)) for a in (.48, .62)], 0, 1., ramp(u, .60, 1.))
+    if t < cut_: u = t / cut_; return low(t, drift(t, T, -3, 3), (), 0, 1., ramp(u, .88, 1.), [_going(u, 1), _going(u, 0)])   # they wait; far off, to the right, something sounds (u = FAR); they turn to it, and go
     v = t - cut_; dx = drift(t, T, -4, 4); d = round(30 * (1 - ramp(v, .1, 1.1))); sit = d < 12; br = int(np.sin(t * 2.4) > .3)   # he slides down the wood and stays there
     p = (lay(him, 'phone_hide', 250, 'up' if v > T - cut_ - 1.4 else 'look', br * (d == 0)), 0, 0, .95) if sit else (lay(him, *(('phone_crouch', 250) if d < 24 else ('phone_stand', 250, 'ear'))), 0, 0, .95)
     img = wall(t, dx, 0, 'jam', [p], shade=330 - 330 * (v - (T - cut_ - 2.6)) / 2.6); x, y = 243 + dx, 166 if sit else 122; return xn.line_(img, [(x, y), (x - 6, 184), (x - 22, 199), (x - 60, 204), (x - 120, 214), (x - 260, 232)], (8, 12, 22), (74, 104, 128))
 def c5_coat(t, T, c):
     u = t / T; x = -20.; dx = drift(t, T, 3, -3)
-    for a, cx in zip((.06, .20, .33, .47), CX4): x += ((cx + 40) - x) * float(ease((u - a) / (.12 if cx < 384 else .16)))   # from name to name, a short stop at each
-    out = ramp(u, .68, .84); return rack(t, dx, (x + dx + 150 * out, 47 + 1.4 * np.sin(x * .07) + 170 * out + 190 * (1 - ramp(u, 0, .07))) if out < 1 else None, x, ramp(u, .76, .95))
+    for a, cx in zip((.03, .13, .23, .33), CX4): x += ((cx + 40) - x) * float(ease((u - a) / (.09 if cx < 384 else .11)))   # from name to name, a short stop at each
+    out = ramp(u, .61, .71); return rack(t, dx, (x + dx + 150 * out, 47 + 1.4 * np.sin(x * .07) + 170 * out + 190 * (1 - ramp(u, 0, .05))) if out < 1 else None, x, ramp(u, .70, .84), -70 + 620 * (u - .36) / .32 if .36 < u < .68 else None)   # at CRANE he stops: her shadow goes over the coats, and over the empty hook. Then the hook alone
 def _twist(t, a, b, pale, dx, seed, n):   # a = the hands come, b = they let go, n = held steps a second
     if t < a: return bench(t, dx, [(lay(_ends, pale), 0, round(.8 * np.sin(t * 1.7)))], seed=seed)
     if t < a + .35: return bench(t, dx, [(lay(_ends, pale), 0, 0), (lay(_hw, 0, pale, 1), 0, round(150 * (1 - ease((t - a) / .35))))], seed=seed)
@@ -327,7 +340,7 @@ def _facing():   # her chair, turned to us, empty: buttoned leather, a worn seat
     for x in (205, 275): q = part(L, shape(L, [(x - 5, 146), (x + 5, 146), (x + 6, 192), (x - 6, 192)]), 'plum', 3); tone(L, q & ~sh(q, 0, 3), 5)
     return L
 def c11_clues(t, T, c):
-    a, b = c.word(105, 8) - .15, c.word(105, 13) - .15
+    a, b = c.word(105, 8) - .35, c.word(105, 17) - .15   # the hook from 'But' until 'wet'
     if t < a: dx = drift(t, a, 4, -4); return xn.room(t, .8, [(lay(_facing), dx, 0, .9)], None, dx=dx, lamps=.35)
     if t < b: return rack(t, drift(t - a, b - a, -3, 3), None, 999, 1.)
     dx = drift(t - b, T - b, 5, -5); s_ = np.clip(1 - np.abs(YY + XX * .5 - 250) / 40, 0, 1); img = night(compose([(lay(_planks), dx, 0, .80 + .36 * lamp(300, 60, 380))]), .75); return motes(shine(xn.wet_(img, sh(lay(_prints), dx, 0), t, 1.2), s_, .12), t, .3 + .5 * s_, 40, 41)
