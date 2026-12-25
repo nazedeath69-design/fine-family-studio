@@ -1,4 +1,6 @@
-# Upload text: The Operator (NOT uploaded; it waits for its first two Shorts and the director's word)
+# Upload text: The Operator (public since 25 Dec 2026)
+
+**Link:** https://www.youtube.com/watch?v=E0QPMo_RBo0
 
 **Title:** The Phone Rings at 3:13. The Caller Is Me.
 

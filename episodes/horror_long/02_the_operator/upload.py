@@ -22,7 +22,9 @@ An original pixel horror story by LifeOfTravelerOG. The voices are computer-made
 
 #horror #pixelart #scarystories"""
 assert len(desc) < 5000 and not any(x in desc for x in ('Elsie', 'Edith', '<'))
-open('UPLOAD.md', 'w').write(f"""# Upload text: The Operator (NOT uploaded; it waits for its first two Shorts and the director's word)
+open('UPLOAD.md', 'w').write(f"""# Upload text: The Operator (public since 25 Dec 2026)
+
+**Link:** https://www.youtube.com/watch?v=E0QPMo_RBo0
 
 **Title:** The Phone Rings at 3:13. The Caller Is Me.
 
