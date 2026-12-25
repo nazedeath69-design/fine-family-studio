@@ -1,11 +1,14 @@
-# Upload text: Never Hang Up First, Part 2: Hold On (not uploaded: goes up after Part 1, on the director's word)
+# Upload text: Never Hang Up First, Part 2: Hold On (uploaded 25 Dec 2026, set to go Public at 10:00 UTC the same day)
 
 **Title:** Two Voices on the Phone. Both Are Mine. #shorts
 
 **Description:**
 When the counting hits ten, it comes inside.
 One voice says hold on. One says hang up. One of them is wrong.
-The rule on the wall: never hang up first. What would you do?
+
+HANG UP or HOLD ON? The top answer in the comments decides Part 3.
+
+Part 1: https://www.youtube.com/shorts/F_WDEDVBg-E
 
 An original pixel horror story by LifeOfTravelerOG.
 
