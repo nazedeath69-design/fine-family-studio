@@ -59,7 +59,8 @@ def mix():
     for c, f in (('FSHOE', 'shoe'), ('FBARE', 'bare')): put(fx, load(O(f), 1.0, .9), at('feet', getattr(art('feet'), c)), -21, .01, .4)
     put(fx, load(B('cloth'), 9, .8), S['plate'], -31, .05, .3); put(fx, load(A('hit'), .25, 2.2), at('plate', art('plate').SEEN), -26, .01, 1.8)
     for i in range(8): put(fx, load(O('toggle'), 0, .3), T0[13] + .05 + i * .07, -34, .002, .15)
-    put(fx, load(O('small_hangup'), 0, 1.3), T1[15] + .18, -20, .002, .5)   # she has put it down
+    put(fx, load(O('small_hangup'), 0, 1.3), T1[15] + .34, -22, .002, .5)   # she has put it down
+    for i in (13, 15): put(fx, load(f'{D}/voice/line{i + 1:02d}.wav', 0, 1.2, af='highpass=f=250'), T0[i], -20, .005, .1, -.05)   # a clean layer under the far line, so her two short lines can be understood
     put(fx, load(O('click'), 0, .6), at('dark', art('dark').OUT), -24, .002, .3); put(fx, load(A('boom'), 0, 2.), at('dark', art('dark').OUT), -29, .02, 1.5)
     bell = load(O('bell'), 0, 1.5, af='highpass=f=400,lowpass=f=4200'); put(fx, bell, S['ring'] + .10, -22, .01, .3, -.4)
     put(fx, load(O('creak_slow'), 1, 1.8), S['other'], -34, .1, .5)
