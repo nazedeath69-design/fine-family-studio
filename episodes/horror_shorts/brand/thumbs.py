@@ -31,5 +31,8 @@ def phone2():   # the choice: two cold reflections of him in the panes, the left
     k = np.any([L.m[PAD:PAD + H, PAD:PAD + W] > 0 for L, *_ in him], 0); img[k] = compose(him)[k]; img = f.cord(img, 95, 263, 1., 76)
     im = Image.fromarray(img); d = ImageDraw.Draw(im); d.fontmode = '1'; t = 'HANG UP'; g = fnt(40, True); d.text((round((W - d.textlength(t, g)) / 2), 252), t, font=g, fill=(150, 206, 255), stroke_width=4, stroke_fill=(5, 8, 14)); return words(np.array(im), 298, 'HOLD ON?', 'PART 2', (140, 240, 184))
 
+def phone3():   # she has caught up with him: the dial beside his head, and he knows it
+    sys.path.insert(0, os.path.join(D, '../06_pole_41')); import self as me; return words(me.behind(1.45, 1.6), 298, 'BEHIND ME', 'PART 3')
+
 if __name__ == '__main__':
-    for f, ep in ((part1, '01_never_wait_alone'), (part2, '02_now_there_are_two'), (part3, '03_stay'), (phone1, '04_never_hang_up'), (phone2, '05_hold_on')): i = f(); assert i.shape == (H, W, 3); save(i, f'{D}/../{ep}/thumb.png', 4 if f is phone2 else 8)
+    for f, ep in ((part1, '01_never_wait_alone'), (part2, '02_now_there_are_two'), (part3, '03_stay'), (phone1, '04_never_hang_up'), (phone2, '05_hold_on'), (phone3, '06_pole_41')): i = f(); assert i.shape == (H, W, 3); save(i, f'{D}/../{ep}/thumb.png', 4 if f in (phone2, phone3) else 8)

@@ -1,0 +1,20 @@
+[
+{"who": "hor", "emo": "quiet", "text": "She calls me every night. So where is she now?"},
+{"who": "hor", "emo": "quiet", "text": "As long as I don't hang up, I can find her."},
+{"who": "hor", "emo": "quiet", "text": "Footprints. One shoe. One bare foot."},
+{"who": "hor", "emo": "neutral", "text": "Is she there?", "fx": "phone"},
+{"who": "hor", "emo": "quiet", "text": "She hung up on a child once. She's still looking for her."},
+{"who": "hor", "emo": "quiet", "text": "Something walked when I walked. It stopped when I stopped."},
+{"who": "hor", "emo": "quiet", "text": "Then the next pole was gone."},
+{"who": "hor", "emo": "quiet", "text": "In the mud, there was a note."},
+{"who": "edi", "emo": "tender", "text": "Gone to fetch her. Back soon."},
+{"who": "hor", "emo": "quiet", "text": "And under it, her other shoe."},
+{"who": "hor", "emo": "neutral", "text": "Is she there?", "fx": "phone"},
+{"who": "hor", "emo": "cold", "text": "It was right behind me. One shoe. One bare foot."},
+{"who": "hor", "emo": "quiet", "text": "Pole forty-one. She's been here all along. And nobody ever told her."},
+{"who": "els", "emo": "neutral", "text": "You came.", "fx": "line"},
+{"who": "edi", "emo": "tender", "text": "I'm sorry I was so long, love."},
+{"who": "els", "emo": "neutral", "text": "Bye, Edith.", "fx": "line"},
+{"who": "hor", "emo": "quiet", "text": "This time, the little girl hung up first."},
+{"who": "hor", "emo": "scared", "text": "Don't hang up.", "fx": "phone"}
+]
