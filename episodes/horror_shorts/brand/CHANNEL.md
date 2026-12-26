@@ -8,13 +8,13 @@ The long film follows the Shorts: its script is started only when all three Shor
 - **One job each:** Part 1 shows the danger, Part 2 leaves a clue, Part 3 answers the question and opens the film. Nobody needs the film to understand a Short.
 - **Every Short of a series leaves one small question that only the film answers.** Not the Short's own big question: that one is answered in the Short.
 - **The Related video (YouTube Studio, on the Short) always points forward,** never back: to the next part, and from the last part to the film. Links in the description and comments of a Short can't be tapped ([YouTube Help](https://support.google.com/youtube/answer/13748639?hl=en)). Change it when the next video is out, then tap it once on a phone.
-- **A vote asked in two videos is counted in both.**
+- **The comments no longer decide the story (the director, 26 Dec 2026).** No votes, no "what should he do?", no "top answer decides", in a video, title, description or pinned comment. We write every ending ourselves. A pinned comment may still ask for a guess ("Who is whistling?").
 - **What a Short plants for the film (a sound, an object, a loss) is the same recording or drawing in both.** Agree on it before the Short is finished.
 
 ## 2. No two stories on the same pattern
 "One rule, then a vote" ends with the phone box story (Never Hang Up First). It stays as planned there. From the next story on:
 - A new story must differ from the last two in at least THREE of these: how it opens, the place, what the danger wants, how it is told (narrator, letters, one night in real time, backwards, no words at all...), how it ends.
-- No title starting with "Never", no rule on a sign, no two-word vote, unless the last two stories had none.
+- No title starting with "Never", no rule on a sign, unless the last two stories had none. No votes at all (section 1).
 - Every video, a Short too, has a beginning, a problem and a payoff of its own.
 - What may stay the same: Wren, the pixel look, the watermark, the connected world.
 - Test before a script goes to the director: say the last five videos in one sentence each. If two sentences sound alike, change the new one.
@@ -32,7 +32,7 @@ From a creator's report on 16 of their own Shorts and 567 others (TikTok @decodi
 - **The first line is about the viewer** ("You pick up a ringing phone, and the voice on it is yours"). No names: a stranger doesn't know Wren yet.
 - **Every sentence gets its own shot, and something moves in it.** Act the line out. For us "moving" stays calm: a hand, an eye, fog, a cord. No shake, no jump scares.
 - **Cut every line that only explains.**
-- **Stop when the story stops.** No "comment below". A vote may stay only when it IS the story's last beat, 1.5 seconds on screen; the question itself goes into the pinned comment.
+- **Stop when the story stops.** No "comment below". No votes (section 1).
 - **One lane: ordinary things you meet alone at night** (a bus stop, a phone, a lift, a night light) that turn wrong. The lane stays, the pattern changes (section 2).
 - **Read two numbers in YouTube Studio after 2 days:** Viewed vs swiped away (aim for 75% or more) and Average percentage viewed (aim for 79% or more). Under 75%: change the first second next time. Under 79%: find where the line drops, and cut that kind of moment.
 - **Long films:** the same first 15 seconds (trouble at once, no slow start), but silence and slow shots are allowed later.
@@ -89,6 +89,6 @@ This channel is directed by one real person. I pick every story, approve every s
 
 How it's made: the art and animation are built for each film, pixel by pixel, in custom code, with AI tools helping me write, draw and animate. The character voices are computer-made. The sounds are real recordings, credited in the descriptions.
 
-Shorts for a quick chill. Long films for the full story. Your comments can change what happens next.
+Shorts for a quick chill. Long films for the full story.
 
 New here? Start with Never Wait Alone.

@@ -50,3 +50,5 @@ episodes/horror_shorts/*/v2/*.png
 episodes/horror_long/02_the_operator/the_operator_v3.mp4
 episodes/horror_shorts/06_pole_41/pole_41.mp4
 episodes/horror_shorts/06_pole_41/thumb.png
+episodes/horror_shorts/0[789]_*/*.mp4
+episodes/horror_shorts/0[789]_*/thumb.png
