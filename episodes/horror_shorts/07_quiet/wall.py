@@ -102,7 +102,7 @@ def fast(t, T):   # closer, and quicker now
 def _vig(): return np.clip(1.1 - np.hypot((XX - 135) / 300, (YY - 210) / 380), .3, 1)[..., None]
 def blur(img): a = np.array(Image.fromarray(img).resize((W // 6, H // 6), Image.BOX).resize((W, H), Image.BICUBIC)); a = (a // 10) * 10; return (a * .62 * _vig()).astype(np.uint8)   # the wall out of focus behind a face, in flat steps
 def losing(t, T):   # the whistle grows quieter and he feels safe; behind him, without a sound, long fingers come along the wall
-    u = t / T; way = 62 * t; k = go(u, .02, .85); return view(t, way + 20, 1., (196, Z, step_(Z, way), 'look'), [(S.whistler(1.06, 0., still=1., lean=80., head=round(10 + 14 * k), reach=(190 + round(6 * np.sin(t * 5)), 128), curl=round(.18 + .16 * np.sin(t * 6), 1), open_=1.2), -170 + 86 * k, .97)], lamp0=150 + way * .6, li=1.3)
+    u = t / T; way = 62 * t; k = .5 * u + .5 * go(u, .02, .95); return view(t, way + 20, 1., (196, Z, step_(Z, way), 'look'), [(S.whistler(1.06, 0., still=1., lean=80., head=round(10 + 14 * k), reach=(190 + round(6 * np.sin(t * 5)), 128), curl=round(.18 + .16 * np.sin(t * 6), 1), open_=1.2), -196 + 118 * k, .97)], lamp0=150 + way * .6, li=1.3)
 ONLY = lambda n: float(n == 0)                                   # the last lamp that burns
 def dash(t, T):   # he runs, and it runs after him: huge, bent forward, its hand almost on him; every lamp he has passed goes out
     v = 300.; way = v * t; x = 158; w = way + 40; g = S.whistler(1.04, round((way / 156 * 8) % 8 * 8) / 8, lean=82., head=26, reach=(196 + round(8 * np.sin(t * 13)), 132), curl=round(.12 + .12 * np.sin(t * 17), 1), sack=round(6 * np.sin(t * 11)))
@@ -142,7 +142,7 @@ def grab(t, T):   # he bolts. A hand as long as he is shoots along the wall and 
     def limbs(d): S._limb(d, [(-90, 100), h - (70, 26 - 8 * b), h], (24, 15, 11)); S._hand(d, h, -10 - 6 * np.sin(t * 9) * (1 - b), .05 - c, -1.2, 92 - 34 * b)
     img = view(t, 0, 1., None if b else (x, Z, run_(Z, way), 'alone'), extra=(m | _draw(limbs)) * 1., lamp0=128, li=1.3, on=ONLY, leaf=False); return lean_(img, .95, x, Z, .55 * b) if b else img
 def hand(t, T):   # close: the long fingers shut round the hand of his shadow and begin to draw it away; above it the hat
-    u = t / T; a = .70 + .30 * go(u, 0, .25); p = 20 * go(u, CLOSE + .1, .98) + 1.5 * np.sin(t * 31) * (u > CLOSE); c = round(go(u, CLOSE - .08, CLOSE + .12) * 12) / 12; dy = round(np.sin(t * 2)); m = np.zeros((H, W), bool); S.stamp(m, _shade(1.75, -1, 'reach'), 274 - p, BASE + 90 + dy); w = np.array((166 - p, 236 + dy)); h = np.array((-34 + 144 * a - p, 268 - 30 * a))
+    u = t / T; a = 1.; p = 20 * go(u, CLOSE + .1, .98) + 1.5 * np.sin(t * 31) * (u > CLOSE); c = .72 + round(.28 * go(u, CLOSE - .08, CLOSE + .12) * 12) / 12; dy = round(np.sin(t * 2)); m = np.zeros((H, W), bool); S.stamp(m, _shade(1.75, -1, 'reach'), 274 - p, BASE + 90 + dy); w = np.array((166 - p, 236 + dy)); h = np.array((-34 + 144 * a - p, 268 - 30 * a))
     def limbs(d):
         S._limb(d, [w + (14, -1), w], (8, 7)); S._hand(d, w, 178, .10 + .12 * c, 1.1, 20)                        # his: small, five fingers
         S._limb(d, [(-60, 330), h - (6, -5), h], (15, 9, 8)); S._hand(d, h, -8, .05 - .72 * c, -1.2, 60)
@@ -157,7 +157,7 @@ def _drawn(sprite, w):   # a shadow pulled w px to the left; its feet stay where
     return o, a - w, b
 def pull(t, T):   # the shadow is tugged, and he goes with it; he digs his heels in, and his shadow stretches: it holds on to his feet
     a = go(t, PULL * T, PULL * T + .16); c = go(t, HEEL * T, HEEL * T + .30); g = t - OFF * T; w = 40 * go(g, 0, .22) + 34 * go(g, .85, 1.05) + 26 * go(g, 1.55, 1.75) + 2 * np.sin(t * 31) * (g > 0); d = 40 * a + 14 * c + .12 * w + 3 * np.sin(t * 34) * c; x = 200 - d
-    q = S.whistler(1.0, 0., still=1., lean=round(86. - 6 * a - 5 * c), head=24, reach=(166, 148), curl=.9, sack=round(6 * bump(t, PULL * T, PULL * T + .6))); img = view(t, 0, 1., None, [(_drawn(_shade(Z, -1, 'reach'), max(0, w)), x, .97), (q, x - 246 - .5 * w, .96)], lamp0=120, li=1.35, on=ONLY, leaf=False)
+    q = S.whistler(1.0, 0., still=1., lean=round(86. - 6 * a - 5 * c), head=24, reach=(158, 126), curl=.55, sack=round(6 * bump(t, PULL * T, PULL * T + .6))); img = view(t, 0, 1., None, [(_drawn(_shade(Z, -1, 'reach'), max(0, w)), x, .97), (q, x - 246 - .5 * w, .96)], lamp0=120, li=1.35, on=ONLY, leaf=False)
     r = np.random.default_rng(2)
     for i in range(26):   # dust from his heels
         s0 = PULL * T + r.uniform(0, .16) if i < 15 else HEEL * T + r.uniform(0, .3); u = (t - s0) / r.uniform(.3, .6); px, vy = r.uniform(-4, 22), r.uniform(8, 26)
