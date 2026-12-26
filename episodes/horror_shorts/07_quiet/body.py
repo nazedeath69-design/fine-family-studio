@@ -43,6 +43,7 @@ def figure(d, *v, face='look'):
     up = g['fhy'] < -4   # an arm held up before his face
     if not up: arm('f', 9, 4)
     wren._leg(L, J['fh'], J['ff'], d, g['ffp'], 1, d > 0); wren._leg(L, J['nh'], J['nf'], d, g['nfp'], 0, d < 0)
+    if d < 0: wren.step(L, (L.m == MATS['red']) & (L.yy > hy + 4) & (L.yy < 350), -2)   # his knee patch is towards the lamp now: or it glows like one
     if fl > .05: wren.part(L, L.poly([(hx - d * 9, T + 22), (hx + d * 6, T + 34), (hx + d * 4, T + 45), (hx - d * (12 + 8 * fl), T + 45 - 5 * fl)]), 'red', 3)
     k = np.clip(g['lean'] / 16, -1, 1); wren._trunk(L, X - d * (1 + 3 * k), T + 2 - g['shrug'] * .5, (hx - d, hy + 3), d)
     if not (fl > .4 and d > 0): wren._tail(L, X - d, T + 11, -d * round(g['tail']))
