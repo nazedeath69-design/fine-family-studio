@@ -144,7 +144,7 @@ def point(t, T):   # nearer still: the arm comes up
     u = t / T; img = scene(t, C0, lamps=(4.6, 9.2, 14.6, 21.)); li = go(u, LIFT - .22, LIFT + .10); img, b = holder(img, t, -.42, 4.1, lift=.6 * li, li=1.15, a=1.); img, m = self_(img, t, 1.3, 214); return shot(img, t, b | m)
 def _face(t, T, look, fear, z=1.42, bg=None, zy=-62, wet=True):   # look = where the eyes are, -8..8
     zz = (z, round(135 - 135 * z), zy); H_ = lambda L: (L, 0, 0, .92); C = lambda n: (D_(zz, 130, 200, n), 0, breath(t), .9)
-    img = paste(bg, [C('f_back'), H_(P_(*zz, 'f_head')), H_(E_(*zz, 'f_eyes', lid(13 + 2 * fear, F.blink(t - .08 * T)), round(look * z) / z, 0, round(.94 - .16 * fear, 2))), H_(E_(*zz, 'f_brows', mood(.3 + .7 * fear))), H_(P_(*zz, 'f_mouth', 'press' if fear > .6 else 'uneasy')), H_(P_(*zz, 'f_hat')), C('f_body')]); return drops(img, t, 110, 5, None, .8)
+    img = paste(bg, [C('f_back'), H_(P_(*zz, 'f_head')), H_(E_(*zz, 'f_eyes', lid(13 + 2 * fear, F.blink(t - .08 * T)), round(look * z) / z, 0, round(.94 - .16 * fear, 2))), H_(E_(*zz, 'f_brows', mood(.3 + .7 * fear))), H_(P_(*zz, 'f_mouth', 'press' if fear > .6 else 'uneasy')), H_(P_(*zz, 'f_hat')), C('f_body')]); return drops(img, t, 110, 5, None, .8) if wet else img
 def past(t, T):   # his face: first at the hand, then at what it points to
     u = t / T; a = go(u, PAST, PAST + .10); return _face(t, T, -7 * (1 - a) + 7.5 * a, a, bg=A.blur(scene(t)))
 def note(t, T):   # he listens: and behind him, on the lit fog, the hat is already there

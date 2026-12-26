@@ -17,7 +17,7 @@
 },
 {
 "file": "line05.wav",
-"dur": 3.213
+"dur": 3.431
 },
 {
 "file": "line06.wav",
@@ -33,34 +33,30 @@
 },
 {
 "file": "line09.wav",
-"dur": 2.062
+"dur": 2.195
 },
 {
 "file": "line10.wav",
-"dur": 3.169
-},
-{
-"file": "line11.wav",
 "dur": 3.681
 },
 {
-"file": "line12.wav",
+"file": "line11.wav",
 "dur": 1.644
 },
 {
-"file": "line13.wav",
+"file": "line12.wav",
 "dur": 3.563
 },
 {
-"file": "line14.wav",
+"file": "line13.wav",
 "dur": 3.428
 },
 {
-"file": "line15.wav",
+"file": "line14.wav",
 "dur": 3.118
 },
 {
-"file": "line16.wav",
+"file": "line15.wav",
 "dur": 2.258
 }
 ]
