@@ -55,17 +55,17 @@ def mix():
     for c, f, k in (('PSHOE', 'shoe', .1), ('PBARE', 'bare', .4)): put(fx, load(O(f), 1.0, .7), at('prints', getattr(art('prints'), c)), -27, .01, .3)
     put(bed, load(B('rain'), 5, LEN['child'] + .2), S['child'], -31, .05, .1); down(at('child', art('child').ONCE), -23); put(fx, load(A('boom'), 0, 1.6), S['search'], -27, .02, 1.2)
     st = at('follow', art('follow').STOP); put(fx, load(O('shoe'), 3.5, st - S['follow'], af='lowpass=f=1400'), S['follow'], -25, .05, .05, .3); heart(st, S['gone'], -30)   # her steps, not his; then nothing
-    put(fx, load(f'{E}/03_shadow/tune/lullaby_far.wav', .22, 3.1, af='lowpass=f=2200,aecho=0.8:0.5:90|170:0.3|0.2'), FAR, -29, .1, .5, .5)
+    put(fx, load(f'{E}/03_shadow/tune/lullaby_far.wav', .22, 3.1, af='lowpass=f=2200,aecho=0.8:0.5:90|170:0.3|0.2'), FAR, -25, .1, .5, .5)
     put(fx, load(A('hit'), .25, 2.4), S['gone'], -26, .01, 2.); put(fx, load(O('swirl'), 0, 1.8), S['gone'] + .3, -33, .05, .4)
     put(fx, load(B('cloth'), 9, .7), at('note', art('note').WIPE) - .1, -30, .05, .3); put(fx, load(O('pencil'), 1., T1[8] - T0[8]), T0[8], -36, .1, .3)
     put(fx, load(f'{E}/01_the_passenger/sfx/leaves.mp3', 1, .9), S['shoe'] + .1, -28, .05, .3); put(fx, load(O('hook'), .1, .7), at('shoe', art('shoe').CLEAR) + .05, -33, .005, .4)
     put(fx, load(A('boom'), 0, 2.2), S['behind'] + .1, -23, .02, 1.6); put(fx, load(O('creak_slow'), 1, 1.4), S['behind'], -30, .05, .5, .4); heart(S['behind'], S['plate'], -28)
     for c, f in (('FSHOE', 'shoe'), ('FBARE', 'bare')): put(fx, load(O(f), 1.0, .9), at('feet', getattr(art('feet'), c)), -21, .01, .4)
     put(fx, load(B('cloth'), 9, .8), S['plate'], -31, .05, .3); put(fx, load(A('hit'), .25, 2.2), at('plate', art('plate').SEEN), -26, .01, 1.8)
-    for i in range(8): put(fx, load(O('toggle'), 0, .3), T0[13] + .05 + i * .07, -34, .002, .15)
+    for i in range(8): put(fx, load(O('toggle'), 0, .3), T0[13] + .05 + i * .07, -40, .002, .15)
     down(at('bye', art('bye').ONHOOK), -20)   # she has put it down
     put(fx, load(B('rain'), 5, LEN['bye'] + .2), S['bye'], -33, .05, .1)
-    for i in (13, 15): put(fx, load(f'{D}/voice/line{i + 1:02d}.wav', 0, 1.2, af='highpass=f=250'), T0[i], -20, .005, .1, -.05)   # a clean layer under the far line, so her two short lines can be understood
+    for i in (15,): put(fx, load(f'{D}/voice/line{i + 1:02d}.wav', 0, 1.2, af='highpass=f=250'), T0[i], -20, .005, .1, -.05)   # a clean layer under the far line, so her goodbye can be understood
     put(fx, load(O('click'), 0, .6), at('dark', art('dark').OUT), -24, .002, .3); put(fx, load(A('boom'), 0, 2.), at('dark', art('dark').OUT), -29, .02, 1.5)
     bell = load(O('bell'), 0, 1.5, af='highpass=f=400,lowpass=f=4200'); put(fx, bell, S['ring'] + .10, -22, .01, .3, -.4)
     put(fx, load(O('creak_slow'), 1, 1.8), S['other'], -34, .1, .5)
