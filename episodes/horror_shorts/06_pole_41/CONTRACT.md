@@ -34,3 +34,8 @@ Pixel horror Short, 1080x1920, 30 fps, about 57 s. The votes said HOLD ON (direc
 
 ## Rules for art
 First line of a module: `import sys, os; _d = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [_d] + [os.path.join(_d, p) for p in ('../05_hold_on', '../04_never_hang_up', '..', '../cast', '../01_never_wait_alone', '../02_now_there_are_two')]`, then `from engine.px import *`. Film pictures come through `../04_never_hang_up/film_art.py` (`art(module, painter, ...)`: read its header; the film's own LAYER painters on a 480x480 canvas, 270 columns cut out). Wrap and reuse, never edit or copy another file's functions. A shot returns (480, 270, 3) uint8, under 80 ms a frame after the first; no state between frames (frames are drawn in 4 processes, in any order). Shares (SHOE = .4 and so on) are module constants 0..1 of T: make.py moves them onto the words. Layers with random texture: fixed seeds.
+
+## Changed after a stranger watched it (final cut, 57.6 s)
+- New shot `bye`: the child in the raincoat hangs up herself on "the little girl hung up first" (it was unclear who that is).
+- The whistle is heard once far off at pole 40 (caption `[ WHISTLING ]`), so the last question is not out of nowhere. The video ends on the third note.
+- The plate holds until "all along", the far box stands on the road, the click is a real recording (`small_hangup.mp3` is a voice saying "hang up": do not use it as a sound).

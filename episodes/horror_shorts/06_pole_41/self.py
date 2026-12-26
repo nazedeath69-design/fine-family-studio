@@ -8,6 +8,7 @@ from two import paste
 from wren import S, crv, ease
 NOW = .72                 # where: "now"
 ONCE = .62                # child: the line goes dead
+ONHOOK = .70              # bye: the receiver is on its hook
 GRIP = .34                # behind: she has stopped behind him
 OFF, UP = .12, .62        # down: the receiver leaves his ear / he looks up
 OUT = .45                 # dark: the lamp in the box goes out
@@ -90,20 +91,36 @@ def child(t, T):
     img = paste(img, [(G('pbox', *q), 0, 0, li) for q in (('_in_wall', 'then', 0), ('_in_card', 'then', 1), ('_in_hook', 1), ('_in_phone', 'then'))] + [(boards(3), 0, 0, li * .8 + .5)])
     P = got('girl', lambda: wren.merge(*[(art('callers', f, dx=-84, dy=112), 0, 0) for f in ('cord_', 'e_behind', 'e_ear')]).copy()); q = got('girl2', lambda: coat(P)); img = paste(img, [(q, 0, toe, li + .18)]); return bloom(img, 150, 0, 170, (255, 196, 110), .34 * (1 - .7 * o))
 
+def raised(k):   # her arm on its way to the hook, k 0 .. 1; the sleeve goes on to the edge of the picture
+    dx, dy = round(23 * k), round(-157 * k); a = art('callers', 'e_ear', dx=-84 + dx, dy=112 + dy); L = Layer(); q = L.poly(crv([(4 + dx, 440 + dy), (2 + dx, 520), (92, 520), (66 + dx, 440 + dy)], False)); wren.part(L, q, 'glow', 3); wren.tone(L, q & (L.xx < 24 + dx), 2)
+    for y in (478, 420, 366): wren.step(L, q & wren.lock(L, [(8 + dx, y + 40 + dy // 2), (34 + dx, y + 46 + dy // 2), (70 + dx, y + 34 + dy // 2)], 6, 0, .4), -1)
+    return wren.merge(L, (a, 0, 0))
+def bye(t, T):   # the same box, the same child: she reaches up and puts the receiver on its hook
+    u = t / T; k = round(12 * ease(go(u, .16, ONHOOK))) / 12; G = lambda m, f, *a, dx=-93, dy=24: art(m, f, *a, dx=dx, dy=dy); li = .36 + .66 * (lamp(150, 0, 420, 1.25) + .30); dn = go(u, ONHOOK, ONHOOK + .06)
+    img = compose([(G('pbox', '_in_out'), 0, 0, .9)]); r = np.random.default_rng(3)
+    for a, b, c in r.random((90, 3)): x, y = int(a * W), int((b * H + t * (520 + 200 * c)) % H); img[y:y + 9, x] = np.minimum(255, img[y:y + 9, x].astype(int) + 46)
+    img = paste(img, [(G('pbox', *q), 0, 0, li) for q in (('_in_wall', 'then', 0), ('_in_card', 'then', 1), ('_in_hook', 0 if dn else 1), ('_in_phone', 'then'))] + [(boards(3), 0, 0, li * .8 + .5)])
+    q = got('girl3', lambda: coat(art('callers', 'e_behind', dx=-84, dy=112))); toe = -round(6 * k * (1 - .5 * dn))
+    img = paste(img, [(q, 0, toe, li + .18), (got(('arm', k), lambda: raised(k)), 0, round(2 * dn), li + .18)]); return bloom(img, 150, 0, 170, (255, 196, 110), .34)
+
 # ---------------------------------------------------------------- the road again
 def kiosk(on, z=B.BZ, x=B.BX, foot=B.BF):   # the box of now, nobody in it, the torn card gone
     b, f = art('pbox', 'outside_parts', 'now', 0, on, z, 0); f = B.noprint(f, z); return B.flat((b, x - 135, foot - 236, 1.04), (f, x - 135, foot - 236, 1.06))
 def back(): return F.lift_(wren.back(), 138, 68)
-FX, FY = 45, 262          # where the other box stands, up the road
-def farbox():   # another red box, lit, too far off for more than its panes
-    L = Layer(); x, y = FX - 13, FY - 62; L.put(L.rect(x, y, 27, 62), 'red', S(5)); L.put(L.rect(x + 1, y - 3, 25, 3), 'red', S(6)); L.put(L.rect(x + 3, y + 4, 21, 5), 'glow', S(7), .9)
+FX, FY = 57, 280          # where the other box stands, up the road
+def farbox():   # another red box, lit, further up the road: roof, side, plinth, the black phone behind the panes, its light on the wet road
+    L = Layer(); x, y = FX - 12, FY - 56; k = L.rect(x, y, 19, 56); L.put(k, 'red', S(3)); L.put(L.rect(x, y, 2, 56), 'red', S(4)); L.put(L.poly([(x + 19, y), (x + 25, y + 2), (x + 25, y + 54), (x + 19, y + 56)]), 'red', S(1))
+    L.put(L.poly([(x - 1, y), (x + 2, y - 4), (x + 10, y - 6), (x + 19, y - 4), (x + 26, y + 1), (x + 26, y + 3), (x - 1, y + 2)]), 'red', S(4)); L.put(L.rect(x - 1, y + 1, 21, 1), 'red', S(1)); L.put(L.rect(x + 3, y + 4, 13, 4), 'glow', S(6), .8)
     for i in range(3):
-        for j in range(5): L.put(L.rect(x + 3 + i * 7 + (i > 0), y + 12 + j * 9, 6, 7), 'glow', S(6), .92 - .08 * j)
-    return B.flat((L, 0, 0, 1.2))
+        for j in range(6): L.put(L.rect(x + 3 + i * 5, y + 11 + j * 7, 4, 6), 'glow', S(6 if j < 3 else 5), .85 - .09 * j)
+    for j in range(6): L.put(L.poly([(x + 21, y + 12 + j * 7), (x + 23, y + 12 + j * 7), (x + 23, y + 17 + j * 7), (x + 21, y + 17 + j * 7)]), 'glow', S(4), .45)
+    p = L.rect(x + 7, y + 17, 6, 14) & (L.m == MATS['glow']); L.put(p, 'coat', S(1)); L.put(L.rect(x - 2, y + 56, 29, 2), 'road', S(4)); L.put(L.rect(x - 2, y + 58, 29, 1), 'void', S(1))
+    for j in range(13): w = 8 - j // 2; L.put(L.rect(x + 9 - w + (j * 5) % 3, y + 61 + j * 3, 2 * w, 1), 'glow', S(4), .5 - .035 * j)
+    return B.flat((L, 0, 0, 1.))
 def road(t, on, far):
     img = B.b_back().copy(); img = B.drift(img, t + 5, B.MIST, .46, B.HZ - 90, B.BF - 12, 5, (14, 8)); f = 1 + .03 * np.sin(t * 2.3)
     if on < 1: img = (img * (.72 + .28 * on)).astype(np.uint8)
-    if far: img = B.glow(img, FX, FY - 32, 74 + 4 * np.sin(t * 3), .5 * far, 1.1); q = B.lay(img, got('farbox', farbox)); img = (img + (q.astype(np.float32) - img) * far).astype(np.uint8)
+    if far: img = B.glow(img, FX, FY - 32, 62 + 3 * np.sin(t * 3), .38 * far, 1.1); q = B.lay(img, got('farbox', farbox)); img = (img + (q.astype(np.float32) - img) * far).astype(np.uint8)
     lit = got('k1', lambda: kiosk(1.)); dark_ = got('k0', lambda: kiosk(0.))
     img = B.lay(img, lit if on > .5 else dark_)
     if on: img = B.glow(img, B.BX, B.BF - 100, 150, .46 * f * on, 1.1); img = B.glow(img, B.BX - 12, B.BF - 168, 34, .34 * on)
@@ -129,7 +146,7 @@ def other(t, T):
     return paste(img, [(R_, 0, 0, li + .35)])
 if __name__ == '__main__':   # python3 self.py [folder] [shots]
     import time; O = sys.argv[1] if len(sys.argv) > 1 else '/tmp/claude-0/s/087405508710/scratchpad/p9/self'; os.makedirs(O, exist_ok=True)
-    for n, T in dict(where=1.9, ear=1.7, child=2.2, behind=1.6, down=2.5, dark=1.5, ring=2.2, listen=1.6, other=2., last=3.4).items():
+    for n, T in dict(where=1.9, ear=1.7, child=2.2, behind=1.6, down=2.5, bye=2.1, dark=1.5, ring=2.2, listen=1.6, other=2., last=3.4).items():
         if len(sys.argv) > 2 and n not in sys.argv[2:]: continue
         f = globals()[n]; f(0, T); c = []; fr = []
         for i in range(round(T * FPS)): a = time.time(); fr.append(f(i / FPS, T)); c.append(time.time() - a)

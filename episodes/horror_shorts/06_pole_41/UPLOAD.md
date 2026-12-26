@@ -1,5 +1,5 @@
 # Upload text: Never Hang Up First, Part 3: Pole 41 (HOLD ON ending)
-Not uploaded yet: the director decides when. Edit in progress.
+Not uploaded yet: the director decides when.
 
 **Title:** She Calls Me Every Night. So I Went to Find Her. #shorts
 
