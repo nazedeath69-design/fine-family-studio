@@ -1,2 +1,2 @@
 "Whistle - Sustain tonal" by Vrymaa, https://freesound.org/s/797587/ (CC0, read on the page 25 Dec 2026). `whistle_src.mp3` is its preview; `tune.py` bends single breaths of it into our three tunes.
-**The director picked 1, the Lullaby (26 Dec 2026).** Part 3 of the phone Shorts uses `lullaby_far.wav` (loud and clear, far away, no notes missing); the film takes it from `tune.py`. Never use 2 or 3 in a video.
+**The director picked the Lullaby and asked for it slower, heavier and much creepier (26 Dec 2026): `4_lullaby_heavy.mp3`, waiting for the director's yes.** Part 3 of the phone Shorts uses `lullaby_far.wav` (loud and clear, far away, no notes missing; made from version 4); the film takes it from `tune.py`. Never use 1, 2 or 3 in a video.
