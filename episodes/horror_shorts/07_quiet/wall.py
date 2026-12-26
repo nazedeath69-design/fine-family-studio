@@ -77,6 +77,10 @@ def sway(arrs, foot, h, lean):   # a finished picture leaned by a few px from th
     return [np.where(k, a[y[:, None], ix], 0).astype(a.dtype) for a in arrs]
 def step_(z, way): n = 52 * z; return int(way % n / n * 64)     # which of 64 moments of his stride, after that much way
 def run_(z, way): return 100 + int(way / (11.5 * z)) % 8        # which of the 8 frames of his run
+def wren_at(img, me, near, light, dim=1., f=1., rim=1.):   # Wren in a side view. me = (screen x, zoom, body.key(...), pose), soles on row 340; near = x of the lamp, light = how much of it he gets; rim = lamp behind him: brighter edge
+    a, b, e = _spr(*me[1:]); dx = int(round(me[0])) - 135; img = V.contact(img, me[0], 341, 27 * me[1], 6)
+    a, b, e = (sh(q[:H], dx, 0) for q in (a, b, e)); k = a > 0; b0 = b; b = b * V.body(k, 5 * me[1], near, 150, .16 * light) + V.gloss(a, b, 5 * me[1], near, 60) * light * (e == 0); b = np.where(a == MATS['red'], np.minimum(b, b0 + .06), b); img[k] = RAMP[a, np.clip(np.floor(np.maximum(b * (.60 + .42 * light * f) * dim, e) * 8 + (BAYER - .5) * .2), 0, 7).astype(np.uint8)][k]
+    r = k & ~sh(k, 0, 1); img[r] = np.minimum(255, img[r] * .5 + np.array((250, 190, 104)) * (.12 + .5 * light) * rim).astype(np.uint8); return img
 def view(t, cam, z=1., me=None, him=(), li=1., dim=1., extra=None, own=True, lamp0=0., post=True, sky=True, leaf=True, on=lambda n: 1.):
     """me = (screen x, walker zoom, stride 0..63, -1 or body.key(...), pose); him = [(sprite, screen x, strength)] shadows on the wall; extra(mask) = more shadow; lamps stand at lamp0 + n * LAMP * z in the world; on(n) = how bright lamp n still burns"""
     D = LAMP * z; cam = float(cam); img = G.night(150, 300).copy() if sky else np.zeros((H, W, 3), np.uint8)
@@ -103,9 +107,7 @@ def view(t, cam, z=1., me=None, him=(), li=1., dim=1., extra=None, own=True, lam
     if leaf: img = G.leaves(img, t, 3, 5)
     img = V.mirror(img, BASE + 34, wet, 1.5, .34)   # puddles give back the wall, not him: a scrap of red coat in the water would look like something else
     if me:
-        a, b, e = _spr(*me[1:]); dx = int(round(me[0])) - 135; img = V.contact(img, me[0], 341, 27 * me[1], 6)
-        a, b, e = (sh(q[:H], dx, 0) for q in (a, b, e)); k = a > 0; near = lamp0 + n0 * D - cam; b0 = b; b = b * V.body(k, 5 * me[1], near, 150, .16 * light_me) + V.gloss(a, b, 5 * me[1], near, 60) * light_me * (e == 0); b = np.where(a == MATS['red'], np.minimum(b, b0 + .06), b); img[k] = RAMP[a, np.clip(np.floor(np.maximum(b * (.60 + .42 * light_me * f) * dim, e) * 8 + (BAYER - .5) * .2), 0, 7).astype(np.uint8)][k]
-        r = k & ~sh(k, 0, 1); img[r] = np.minimum(255, img[r] * .5 + np.array((250, 190, 104)) * (.12 + .5 * light_me)).astype(np.uint8)
+        img = wren_at(img, me, lamp0 + n0 * D - cam, light_me, dim, f)
     img = V.air(img, streak * (.035 + .30 * wet) * li * dim * f) if np.ndim(streak) else img   # the road: damp all over, water in the hollows
     if post:
         for n in (n0 - 1, n0, n0 + 1):   # the lamp posts, close to us: they slide faster than the wall
@@ -152,16 +154,18 @@ def dash(t, T):   # he runs, and it runs after him: huge, bent forward, its hand
     way = dash_way(t); x = 158; dn = go(t, 0, .11); fw = go(t, PUSH, PUSH + .10); p = B.mix(B.mix(startled(B.STAND, 9, 0), B.COIL, dn), B.run(K0 + way / (11.5 * Z), 27 - 10 * go(t, PUSH + .1, PUSH + .8)), fw); w = way + 40; g = S.whistler(1.04, round((way / 156 * 8) % 8 * 8) / 8, lean=82., head=26, reach=(196 + round(8 * np.sin(t * 13)), 132), curl=round(.12 + .12 * np.sin(t * 17), 1), sack=round(6 * np.sin(t * 11)))
     return view(t, way, 1., (x, Z, B.key(1, p), 'scared' if t < PUSH - .03 else 'alone'), [(g, -106 + 26 * go(t / T, 0, .8), .97)], lamp0=70, li=1.25, on=lambda n: 1 - go(w + 48 - 70 - n * LAMP, 150, 190), leaf=False)
 BRAKE = .34                                                      # last: seconds from the braking step to standing still
+def stopping(t, t1, v, way):   # he runs, and at t1 the heel goes down that stops him. way = px he has come, v = his speed
+    if t < t1: o = go(t, t1 - .16, t1); return B.add(B.run((v * (t - t1)) / (11.5 * Z), 15 - 9 * go(t, t1 - .15, t1)), nfx=10.5 * o, nfl=4 * np.sin(np.pi * min(1, o * .98)))   # reaches far ahead for the step that will stop him
+    ad = (way - v * t1) / Z; a, e = go(t, t1, t1 + .12), go(t, t1 + .06, t1 + BRAKE); far = (B.mix(-21, 9, e), 17 * (1 - e) + 6 * np.sin(np.pi * e), 72 * (1 - e) ** 2)   # the heel goes down far ahead of him and stays there; his body comes over it
+    return B.P(-6 + 5 * e, 4 + 7 * np.sin(np.pi * min(1, e * .7)), B.mix(6, -13, a), -2 * a, a, (23.5 - ad, 0, -18 * (1 - go(t, t1 + .05, t1 + .14))), far, (-15 + 26 * a, 16 - 6 * a), (17, 12 - 10 * a), a, flare=1 - .8 * e)
 def last(t, T):   # the last lamp: he comes into its light, out of breath; it throws two shadows
     v = 170.; te = SECOND * T - .25; t1 = te - BRAKE / 2; g = float(np.clip(t - t1, 0, BRAKE)); way = v * (min(t, t1) + g - g * g / (2 * BRAKE)); k = go(t / T, .12, SECOND + .06); pant = np.sin((t - te) * 9)
     s = S.whistler(.94, round((t * 4) % 8 * 8) / 8 if t < te else 2., lean=66., head=round(8 + 14 * go(t / T, SECOND, SECOND + .1)), reach=(150, 150), curl=.1)
-    if t < t1: p = B.run((v * (t - t1)) / (11.5 * Z), 15 - 9 * go(t, t1 - .15, t1)); o = go(t, t1 - .16, t1); p = B.add(p, nfx=10.5 * o, nfl=4 * np.sin(np.pi * min(1, o * .98)))   # reaches far ahead for the step that will stop him
-    else:
-        ad = (way - v * t1) / Z; a, e = go(t, t1, t1 + .12), go(t, t1 + .06, t1 + BRAKE); far = (B.mix(-21, 9, e), 17 * (1 - e) + 6 * np.sin(np.pi * e), 72 * (1 - e) ** 2)   # the heel goes down far ahead of him and stays there; his body comes over it
-        brk = B.P(-6 + 5 * e, 4 + 7 * np.sin(np.pi * min(1, e * .7)), B.mix(6, -13, a), -2 * a, a, (23.5 - ad, 0, -18 * (1 - go(t, t1 + .05, t1 + .14))), far, (-15 + 26 * a, 16 - 6 * a), (17, 12 - 10 * a), a, flare=1 - .8 * e)
+    p = stopping(t, t1, v, way)
+    if t >= t1:
         rest = B.knee(B.knee(B.add(B.PANT, hy=1.5 * pant, lean=2.5 * pant, shrug=1 + pant), 'n'), 'f'); rest[B.I['nfx']], rest[B.I['ffx']] = 23.5 - v * BRAKE / 2 / Z, 9
         up = B.add(B.STAND, shrug=3 + .8 * pant, hy=4 + .7 * pant, lean=-4 + pant, nod=1); up[B.I['nfx']], up[B.I['ffx']] = rest[B.I['nfx']], 9; up[B.I['nhx']:B.I['fhy'] + 1] = (10, 17, 13, 12)
-        p = B.mix(B.mix(brk, B.add(rest, lean=9 * spring(t, te + .26, 1.6, 5)), go(t, te + .02, te + .30)), up, go(t / T, SECOND + .11, SECOND + .20))
+        p = B.mix(B.mix(p, B.add(rest, lean=9 * spring(t, te + .26, 1.6, 5)), go(t, te + .02, te + .30)), up, go(t / T, SECOND + .11, SECOND + .20))
     return view(t, way, 1., (118, Z, B.key(1, p), 'alone' if t < te else 'look' if t / T < SECOND + .14 else 'left'), [(s, 118 - 300 + 122 * k, .96)], lamp0=64 + v * te, li=1.4, on=ONLY, leaf=False)
 def hat(t, T):   # close: a woollen hat, and behind it one with a brim
     u = t / T; k = go(u, .05, .7); m = np.zeros((H, W), bool); a, x, y = _shade(2.35, -1, 'look'); S.stamp(m, (a, x, y), 208, BASE + 172); S.stamp(m, S.whistler(1.95, 0., still=1., lean=34 + 5 * round(k * 8) / 8, head=round(16 * k), reach=(20, 60)), -170 + 34 * k, BASE + 408); return view(t, 0, 2., None, extra=m * 1., lamp0=120, li=1.4, leaf=False, post=False, on=ONLY)

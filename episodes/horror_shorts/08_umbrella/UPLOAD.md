@@ -2,8 +2,8 @@
 **Title:** Nobody Was Holding the Umbrella #shorts
 
 **Description:**
-There's an umbrella under that lamp. Nobody's holding it.
-But look at the rain. It runs off something.
+Nobody's holding that umbrella.
+But the rain runs off somebody.
 So I ran. Every time I looked back, it was closer.
 
 Part 1: (link when it is up)
@@ -17,7 +17,7 @@ CC0, with thanks to Vrymaa (the whistle, the leather), kyles and Simon Spiers (t
 
 #horror #scarystories
 
-**Pinned comment:** How many people did you count in the rain?
+**Pinned comment:** Somebody else is in the very first picture. Did you see him?
 
 **Related video (YouTube Studio, on the Short):** The Operator now, Part 3 as soon as it is up.
 

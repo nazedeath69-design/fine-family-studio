@@ -37,8 +37,8 @@ def phone3():   # she has caught up with him: the dial beside his head, and he k
 def whistler1():   # the hat on the wall beside him is not his
     sys.path[:0] = [os.path.join(D, p) for p in ('../07_quiet', '../06_pole_41')]; import wall; wall.V.begin(); return words(wall.V.grade(wall.open_(1.75, 2.37)), 298, 'NOT MINE', 'PART 1')
 
-def whistler2():   # a yellow umbrella over somebody made of rain, pointing at us
-    sys.path[:0] = [os.path.join(D, p) for p in ('../08_umbrella', '../07_quiet', '../06_pole_41')]; import road as R; from engine.px import np; t = 2.3; cam = R.Cam(236, 1.35, -.9); img = R.scene(t, cam, lamps=(7.5, 13., 20.), back=.5); img, b = R.holder(img, t, -.95, 2.55, cam, lift=.85, li=1.15, a=1.); return words(R.shot(img, t, b, cam), 298, 'NOBODY', 'PART 2')
+def whistler2():   # his face, a yellow umbrella over somebody made of rain, and the hat behind him
+    sys.path[:0] = [os.path.join(D, '../08_umbrella')]; import side as E; from engine import light as V; V.begin(); return words(V.grade(E.face_and_it(1.2, 1., -7, 1., 0, turn=-4)), 298, 'NOBODY', 'PART 2')
 
 def whistler3():   # an empty car, lights on, and what they make visible
     sys.path[:0] = [os.path.join(D, p) for p in ('../09_headlights', '../08_umbrella', '../07_quiet', '../06_pole_41')]; import shots as A; from engine.px import np; cam = A.Cam(150, 1.5)

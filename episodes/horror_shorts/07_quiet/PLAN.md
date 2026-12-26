@@ -17,7 +17,7 @@ Second version (director, 26 Dec: "Part 1 looks boring, add more tense into it")
 The whistle: loud with all seven, then two notes missing, two left, one, nothing.
 
 ## Part 2
-Rain. The umbrella stands one lamp nearer each time. The viewer thinks the umbrella is the danger. He runs, and at each look back it is nearer; then it stands in front of him (`run.py`). The long fingers take the UMBRELLA's shadow and it is gone; at the end they close on his. The others are only seen as shapes the rain runs off, never filled in (being able to see them belongs to film 2). No rewind.
+Remade by the rule book (26 Dec): see `../08_umbrella/PLAN.md`.
 
 ## Part 3
 Dry again. A car stands in the road, empty. Its headlights go on: his shadow lies thirty metres long in front of him, and behind it stands a second one with a hat. He runs back and turns the lights off. Ends at the town.
