@@ -1,7 +1,7 @@
 # The Whistler: three Shorts before the first long film (hunted)
 Director, 26 Dec 2026: two long films, three Shorts for each, "start with shorts of the first part". These are the three for film 1, made in order.
 Same night as "Pole 41": the phone box is dark, somebody whistles. The road after it.
-**He is only ever seen as a SHADOW in the Shorts** (torn wide brim, bent under a sack, very long fingers), never his body: the film shows him first. **Wren's shadow is whole again at the end of every Short,** because the film starts with a whole one and he loses the pieces there.
+**He is only ever seen as a SHADOW in the Shorts** (torn wide brim, bent under a sack, very long fingers), never his body: the film shows him first. **Wren's shadow is whole at the end of every Short** (at the end of Part 1 it stays behind and the Whistler holds its hand; nothing is torn off it), because the film starts with a whole one and he loses the pieces there.
 Kept for the films: why he wants Wren's shadow, dogs, the sack emptied, the girl, blocking the light, how he is beaten, "no light, no shadow".
 
 | | Title idea | Big question at 0 s | Answer at the end | Left open for the film |

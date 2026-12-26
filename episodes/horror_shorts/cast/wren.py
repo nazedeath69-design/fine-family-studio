@@ -1148,3 +1148,16 @@ if __name__ == '__main__':
     for i, p in enumerate(('reach', 'alone')): P['me'] = standing_wide(p); fr[i] = wide.wide(1., him=False)[232:372, 45:165]
     save(np.concatenate(fr[:2] + [one(standing_wide(p))[232:372, 45:165] for p in ('reach', 'alone')], 1), O + 'standing_wide.png', 4)
     save(one(standing())[225:405, 85:185], O + 'standing.png', 5)
+
+# ---- The Whistler: walking with empty hands
+@lru_cache(None)
+def _phone_walk_free(k, pose):   # _phone_walk_low with his right arm hanging and swinging instead of at the ear
+    L = Layer(); x = 118; i = int(k); bob = (1, 1, 0, 0)[i % 4]; hy = 318 + bob; far, near = _stride(k / 8 + .5, 13, 6), _stride(k / 8, 13, 6); sw = np.cos(i / 8 * 2 * np.pi)
+    _leg(L, (x + 2, hy), (x + 2 + far[0], 356 - far[1]), 1, far[2], 1, 1)
+    hx, up_ = x + 13 + round(6 * sw), bob - max(0, round(2 * sw)); _limb(L, [(x + 11, 285 + bob), (x + 15 + round(2 * sw), 298 + bob), (hx + 2, 309 + up_)], 9, 8, 'red', 4); part(L, L.ell(hx + 3, 315 + up_, 3.4, 4.4), 'skin', 5); cuff(L, hx + 2, 310 + up_, 4, 3, 5)
+    _leg(L, (x - 1, hy), (x - 1 + near[0], 356 - near[1]), 1, near[2]); o = Layer(); _trunk(o, x + 1, 278, (x, 321), 1); _tail(o, x + 1, 288, -round(sw)); _collar(o, x + 2, 277, pose)
+    hx, up_ = x - 14 - round(7 * sw), -max(0, round(-2 * sw)); q = _limb(o, [(x - 11, 285), (x - 15 - round(3 * sw), 298), (hx, 309 + up_)], 9, 8, 'red', 3); step(o, q & ~sh(q, -1, 1), 1); part(o, o.ell(hx, 316 + up_, 3.4, 4.4), 'skin', 5); cuff(o, hx, 310 + up_, 4, 3, 4)
+    return ink(merge(L, (o, 0, bob)))
+def phone_walk_free(k=0, pose='look'):
+    """phone_walk_low without the phone: both arms swing. Walks to the RIGHT, k 0..8 may be a fraction; pose as in head(). Middle x 118, soles y 363."""
+    return _phone_walk_free(k % 8, pose).copy()

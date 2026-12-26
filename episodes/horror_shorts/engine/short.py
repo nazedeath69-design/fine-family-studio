@@ -1,6 +1,6 @@
 # What every horror Short needs around its shots: timeline, captions, HUD, parallel frame render, mix and master.
 # An episode's make.py gives the lines, gaps, cuts, a frame function and a sound function (see 02_now_there_are_two/make.py).
-import sys, os, json, subprocess
+import sys, os, re, json, subprocess
 import numpy as np
 from engine.px import *
 SR = 48000
@@ -27,6 +27,9 @@ def captions(L, VO, T0, T1):   # (start, end, line, [(word, start)]) in chunks o
             if len(q) == 1 and len(p) == 3 and p[-1][0][-1] not in '.,?': q.insert(0, p.pop())   # no word left alone
         for a, b in zip(out, out[1:] + [None]): CAP.append((a[0][1] - .03, b[0][1] - .03 if b else T1[i] + .15, l, a))
     return CAP
+def bold(d, x, y, text, size, fill, sw, edge=(5, 8, 14)):   # bold letters; the font's own bold W is a blob with two ears, so W is the thin one drawn twice
+    b, n = fnt(size, True), fnt(size); at_ = lambda i: x + d.textlength(text[:i], b); W_ = [i for i, c in enumerate(text) if c == 'W']; o = [(round(at_(i) + (d.textlength('W', b) - d.textlength('W', n)) / 2) + k, 'W', n) for i in W_ for k in (0, 1)]; o += [(round(at_(m.start())), m.group(), b) for m in re.finditer('[^W ]+', text)]
+    for w in (sw, 0): [d.text((a, y), c, fill=edge if w else fill, font=f, stroke_width=w, stroke_fill=edge) for a, c, f in o]
 def caption(img, now, CAP, y=300):
     for a, b, l, ws in CAP:
         if a <= now < b:
@@ -35,7 +38,7 @@ def caption(img, now, CAP, y=300):
             for i, (w, n) in enumerate(zip(t, wd)):
                 hot = now >= ws[i][1] - .03 and (i == len(ws) - 1 or now < ws[i + 1][1] - .03)
                 col = ((255, 214, 120) if hot else (244, 240, 226)) if l['who'] == 'hor' and not l.get('fx') else ((120, 190, 255) if hot else (176, 204, 236)) if l.get('fx') == 'phone2' else ((250, 250, 250) if hot else (170, 176, 186)) if l.get('fx') == 'line' else ((120, 232, 170) if hot else (186, 222, 204)) if l.get('fx') == 'phone1' else ((255, 140, 60) if hot else (196, 214, 214))
-                d.text((x, y), w, fill=col, font=f, stroke_width=2, stroke_fill=(5, 8, 14)); x += round(n) + sp
+                bold(d, x, y, w, 16, col, 2); x += round(n) + sp
             return np.array(im)
     return img
 MARK = 'LifeOfTravelerOG'   # chosen by the director

@@ -34,5 +34,11 @@ def phone2():   # the choice: two cold reflections of him in the panes, the left
 def phone3():   # she has caught up with him: the dial beside his head, and he knows it
     sys.path.insert(0, os.path.join(D, '../06_pole_41')); import self as me; return words(me.behind(1.45, 1.6), 298, 'BEHIND ME', 'PART 3')
 
+def whistler1():   # the hat on the wall beside him is not his
+    sys.path[:0] = [os.path.join(D, p) for p in ('../07_quiet', '../06_pole_41')]; import wall; return words(wall.here(2.1, 2.17), 298, 'NOT MINE', 'PART 1')
+
+def whistler2():   # a yellow umbrella over somebody made of rain, pointing at us
+    sys.path[:0] = [os.path.join(D, p) for p in ('../08_umbrella', '../07_quiet', '../06_pole_41')]; import road as R; from engine.px import np; t = 2.3; cam = R.Cam(236, 1.35, -.9); img = R.scene(t, cam, lamps=(7.5, 13., 20.), back=.5); img, b = R.holder(img, t, -.95, 2.55, cam, lift=.85, li=1.15, a=1.); return words(R.shot(img, t, b, cam), 298, 'NOBODY', 'PART 2')
+
 if __name__ == '__main__':
-    for f, ep in ((part1, '01_never_wait_alone'), (part2, '02_now_there_are_two'), (part3, '03_stay'), (phone1, '04_never_hang_up'), (phone2, '05_hold_on'), (phone3, '06_pole_41')): i = f(); assert i.shape == (H, W, 3); save(i, f'{D}/../{ep}/thumb.png', 4 if f in (phone2, phone3) else 8)
+    for f, ep in ((part1, '01_never_wait_alone'), (part2, '02_now_there_are_two'), (part3, '03_stay'), (phone1, '04_never_hang_up'), (phone2, '05_hold_on'), (phone3, '06_pole_41'), (whistler1, '07_quiet'), (whistler2, '08_umbrella')): i = f(); assert i.shape == (H, W, 3); save(i, f'{D}/../{ep}/thumb.png', 4 if f in (phone2, phone3) else 8)
