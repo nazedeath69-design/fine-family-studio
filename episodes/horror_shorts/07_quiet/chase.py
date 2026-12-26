@@ -4,6 +4,7 @@ from engine.px import *
 import road as R, wall as A, shadow as S
 from face import flick, go
 from functools import lru_cache
+from PIL import ImageFilter
 FO, HOR = R.FO, 150; EYE = 1.6; XW, HW = 1.55, 3.0               # the wall on his left: how far to the side, how high
 OUT = .42                                                         # street: the lamp behind him goes out
 K = (.30, .56, .82)                                               # chase: a note stops, a lamp goes out
@@ -37,7 +38,7 @@ def street_(t, T):   # he stands still; behind him the farthest lamp goes out, t
     u = t / T; a = 1 - go(t, OUT * T, OUT * T + .08); b = 1 - go(t, OUT * T + .85, OUT * T + .93); return wren_(street(t, 0, [(3.2, 1.), (8., b), (13.5, a), (20, float(u < OUT * .5))]), 120, 446, 1.95, -1, 'look' if u < OUT else 'left' if t < OUT * T + .95 else 'scared', .95)
 @lru_cache(60)
 def _handmap(c):   # the shadow of his arm along the ground, 80 px a metre: fingertips at row 0, nearest to us
-    im = Image.new('L', (200, 640)); d = ImageDraw.Draw(im); w = np.array((100., 118.)); S._limb(d, [(118, 640), (112, 330), w], (17, 11, 9)); S._hand(d, w, -90, c, 1.35, 78); S._limb(d, [w, w - (0, 14)], (9, 12)); return np.array(im) > 110
+    im = Image.new('L', (200, 640)); d = ImageDraw.Draw(im); w = np.array((100., 118.)); S._limb(d, [(118, 640), (112, 330), w], (17, 11, 9)); S._hand(d, w, -90, c, 1.35, 78); S._limb(d, [w, w - (0, 14)], (9, 12)); return np.array(im.filter(ImageFilter.MaxFilter(9))) > 110
 def flee(t, T):   # running at us, everything behind him going dark
     off = 5.2 * t; L = [(2.4 + 5.5 * i + off - 5.5 * j, i, j) for j in (0, 1) for i in range(4)]; z0 = 6.2 + .8 * t; return _run(t, off, [((1.5 + 5.5 * i + off) % 33, 0) for i in range(6)], z0 + 5 * (1 - t / T))
 def _run(t, off, Z_, edge, shade=None, front=0.): return wren_(street(t, off, [(z, 1 - go(z, edge - .3, edge + .3)) for z, _ in Z_], shade, front=front), 122 + 3 * np.sin(t * 5), 446, 1.95, 200 + int(t * 11) % 6, 'scared', .95)
