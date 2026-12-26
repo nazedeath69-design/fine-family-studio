@@ -18,12 +18,23 @@ def facing(n, lx, ly, far=150., lo=.62, hi=1.4):   # how much more or less light
 def body(m, r, lx, ly, a=.16):   # a painted figure seen as round: the side towards the lamp up to a brighter, the other a darker
     q = Image.fromarray(soft(m, r)).resize((W // 6, H // 6), Image.BOX).resize((W, H), Image.BICUBIC); n = normals(np.asarray(q), 2.2 * r)   # through a small copy: 256 steps of blur would leave scratches
     return 1 + (np.clip(facing(n, lx, ly, 150., 0, 2), 1 - a, 1 + a) - 1) * (m > 0)
+# materials as in PBR: how rough (0 mirror .. 1 chalk), how much they give back at all, metal or not (metal tints its highlight with its own colour)
+MAT = dict(metal=(.34, .60, 1), road=(.60, .10, 0), wood2=(.80, .06, 0), leaf=(.42, .10, 0), grass=(.6, .05, 0), red=(.46, .13, 0), skin=(.44, .10, 0), jean=(.88, .04, 0), white=(.82, .04, 0), paper=(.7, .05, 0), glow=(.25, .3, 1), roof=(.5, .2, 0), eye=(.2, .3, 0))
+ROUGH, SPEC, METAL = np.full(len(MATS) + 1, .9, np.float32), np.full(len(MATS) + 1, .04, np.float32), np.zeros(len(MATS) + 1, np.float32)
+for _k, (_a, _b, _c) in MAT.items(): ROUGH[MATS[_k]], SPEC[MATS[_k]], METAL[MATS[_k]] = _a, _b, _c
+def shine(n, lx, ly, rough, spec, far=150.):   # GGX highlight of a lamp on a surface in front of us, 0..; n from normals()
+    x, y = (lx - XX) / far, (ly - YY) / far; q = np.sqrt(x * x + y * y + 1); hx, hy, hz = x / q, y / q, 1 / q + 1; hl = np.sqrt(hx * hx + hy * hy + hz * hz); nl = np.sqrt(1 + n[0] ** 2 + n[1] ** 2)
+    c = np.clip((n[0] * hx + n[1] * hy + hz) / (nl * hl), 0, 1); a2 = np.maximum(rough, .08) ** 4; d = a2 / (np.pi * (c * c * (a2 - 1) + 1) ** 2); f = spec + (1 - spec) * (1 - np.clip(hz / hl, 0, 1)) ** 5; return np.minimum(d * f * .25, 4.)
+def gloss(m, s, r, lx, ly):   # extra painted light on a figure: a soft shine where cloth, skin, metal and leather face the lamp; stays inside his own colours
+    q = Image.fromarray(soft(m > 0, r)).resize((W // 6, H // 6), Image.BOX).resize((W, H), Image.BICUBIC); a, b = normals(np.asarray(q), 2.6 * r); c, d = normals(s, .9); return np.clip(shine((a + c, b + d), lx, ly, ROUGH[m], SPEC[m]) * 1.6, 0, .14) * (m > 0)
 def contact(img, x, y, rx, ry, a=.62):   # the dark where soles meet the ground, in dithered steps
     d = np.clip(1.25 - np.hypot((XX - x) / rx, (YY - y) / ry), 0, 1) ** .8; d = np.floor(d * 5 + BAYER * .9) / 5; return (img * (1 - a * np.minimum(d, 1))[..., None]).astype(np.uint8)
 
 def beam(x, y, a, t=0., spread=.42, ln=210., block=None, end=350.):   # the cone of light under a lamp, down to the ground; dust drifts through it; block 0..1 = where a shadow cuts it
     d = np.maximum(YY - y, 0); w = 10 + spread * d; u = np.abs(XX - x) / w; k = (np.clip((1.08 - u) / .30, 0, 1) * .75 + .5 * np.exp(-(u * 1.6) ** 2)) * np.exp(-d / ln) * (YY >= y) * np.clip((end - YY) / 40, 0, 1)
     k = k * (.80 + .20 * np.sin(XX * .045 + YY * .02 - t * .5) * np.sin(YY * .05 + t * .35)); return k * a if block is None else k * a * (1 - .95 * block)
+def mirror(img, y0, wet, squeeze=1.7, a=.55):   # puddles: rows below y0 give back the picture above, duller and squeezed; wet 0..1
+    y = np.arange(H); src = np.clip(np.round(y0 - (y - y0) * squeeze), 0, H - 1).astype(int); k = (wet * a * (y[:, None] > y0))[..., None]; return to_srgb(to_lin(img) * (1 - .6 * k) + to_lin(img[src]) * k)
 def steps(v, n=9): return np.floor(np.sqrt(np.maximum(v, 0)) * n + BAYER * .95) ** 2 / n ** 2   # light in the air comes in dithered bands, like the rest of the picture
 HAZE = np.array((1., .74, .44), np.float32)   # the same light in cold air, or it looks brown before the blue trees
 def air(img, v, col=HAZE): return to_srgb(to_lin(img) + steps(v)[..., None] * col)       # straight onto a picture somebody will stand in front of

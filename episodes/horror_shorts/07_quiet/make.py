@@ -20,7 +20,8 @@ def big(img, y, text, col, t, size=24):   # one line of a question, coming up fr
     im = Image.fromarray(img); d = ImageDraw.Draw(im); d.fontmode = '1'; bold(d, round((W - d.textlength(text, fnt(size, True))) / 2), y + round(6 * (1 - min(1, t / .12))), text, size, col, 3); return np.array(im)
 
 # ---------------------------------------------------------------- the whistle (whistle.py): which of the seven notes are left
-ALIVE = [(S['loud'], (0, 1, 2, 3, 4, 5, 6)), (at('loud', A.DARK), (0, 2, 3, 4, 5, 6)), (S['dash'] + .45, (0, 2, 3, 5, 6)), (at('chase', C.K[0]), (0, 3, 5, 6)), (at('chase', C.K[1]), (0, 3, 6)), (at('chase', C.K[2]), (0, 3)), (S['ear'], (3,)), (word(8, 2), ())]   # one lost note = one dead lamp. Quiet = here: in the first picture he doesn't whistle either
+OFF1 = next(t for t in np.arange(0, 2, .01) if A.dash_way(t) > 138)   # he has passed the first lamp
+ALIVE = [(S['loud'], (0, 1, 2, 3, 4, 5, 6)), (at('loud', A.DARK), (0, 2, 3, 4, 5, 6)), (S['dash'] + OFF1, (0, 2, 3, 5, 6)), (at('chase', C.K[0]), (0, 3, 5, 6)), (at('chase', C.K[1]), (0, 3, 6)), (at('chase', C.K[2]), (0, 3)), (S['ear'], (3,)), (word(8, 2), ())]   # one lost note = one dead lamp. Quiet = here: in the first picture he doesn't whistle either
 LONG = Q.notes(ALIVE, S['loud'], S['ear'] - .1)
 NEAR = [(word(7, 0) - .05, 1.1, 3), (word(7, 3) + .1, min(1.7, word(8, 2) - word(7, 3) - .1), 3)]
 def frame(i):
@@ -39,7 +40,7 @@ def mix():
     def lamp_off(t, db=-22, pan=0.): put(fx, load(O('toggle'), 0, .5), t - .02, db, .003, .2, pan); put(fx, load(A1('boom'), 0, 1.2), t, db - 3, .004, .9, pan)   # a switch, and the dark that falls
     put(bed, load(P('wind_trees'), 8, END), 0, -34, .02, .1); put(bed, load(A1('drone'), 4, END), 0, -33, .02, .1); hum = f'{K_}/sfx/pw_hum.wav'; strings = lambda ss, a, b, db, fi, fo: put(bed, load(B('strings'), ss, b - a), a, db, fi, fo)
     st = at('open_', A.STOP); steps(0, st, A.Z, A.VW, -23); put(fx, load(A1('boom'), 0, 2.), st, -20, .004, 1.4); put(fx, load(O('creak_slow'), 1, 1.6), st + .15, -29, .1, .6, .3); strings(1, 0, S['loud'], -34, .05, .3)
-    put(bed, load(hum, 0, LEN['loud']), S['loud'], -38, .1, .1); lamp_off(at('loud', A.DARK), -17, -.3); steps(S['dash'], S['losing'], A.Z, 300, -22, 0, 46); lamp_off(S['dash'] + .45, -22, -.4); steps(S['losing'], S['chase'], 1, 11, -30, 0, 3); put(fx, load(O('creak_slow'), .5, 1.8), word(3, 3), -28, .3, .3, -.3)
+    put(bed, load(hum, 0, LEN['loud']), S['loud'], -38, .1, .1); lamp_off(at('loud', A.DARK), -17, -.3); steps(S['dash'], S['losing'], A.Z, 300, -22, A.PUSH + .06, 46); lamp_off(S['dash'] + OFF1, -22, -.4); steps(S['losing'], S['chase'], 1, 11, -30, 0, 3); put(fx, load(O('creak_slow'), .5, 1.8), word(3, 3), -28, .3, .3, -.3)
     steps(S['chase'], S['last'], 1, 11, -23, 0, 3); [lamp_off(at('chase', k), -20 + 1.5 * i) for i, k in enumerate(C.K)]; heart(S['dash'], S['losing'], -27); heart(S['chase'], S['last'], -25); strings(0, S['loud'], S['losing'] + .2, -33, 1.2, .3); strings(2, S['chase'], S['last'] + .3, -30, .5, .4); put(fx, load(O('rubber'), 0, .9), at('chase', C.K[2]) + .1, -26, .03, .3)
     steps(S['last'], at('last', A.SECOND) - .25, A.Z, 170, -24, 0, 46); put(bed, load(hum, 0, S['here'] - S['last']), S['last'], -38, .2, .3); put(fx, load(A1('hit'), .25, 2.2), at('last', A.SECOND), -26, .01, 1.6, -.2); put(fx, load(A1('boom'), 0, 1.8), S['hat'] + .05, -24, .01, 1.2); put(fx, load(O('twist'), 0, 1.2), S['hat'] + .2, -34, .05, .3)
     heart(S['ear'], word(8, 2), -27); strings(0, S['hat'], word(8, 2), -34, 1., .15); b = T1[8] + .12; put(fx, load(A1('boom'), 0, 2.2), b, -21, .01, 1.4); put(fx, load(O('creak_slow'), .5, 1.8), b, -25, .1, .5, .25); put(fx, load(B('bones'), 0, 1.2), b + .3, -32, .05, .4, .2)
