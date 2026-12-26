@@ -67,7 +67,7 @@ The script has to pass every point:
 6. **Calm before each scare:** about 10 quiet seconds with something small moving in the picture. Never two chases in a row without one.
 7. **End of Part 1 at the worst moment:** the girl steps in, black, then only the seconds YouTube's end screen needs, with Part 2 linked. The three Shorts of film 2 fill the time between the two films (director's order, 26 Dec 2026).
 
-**Before the script:** ask the director for screenshots of the curves of The Passenger and The Operator (YouTube Studio, Engagement) and change this list where they disagree. The numbers stay out of this public repo.
+**Before the script, in this order:** 1. title and rough thumbnail through the gate "Reach first" (`../README.md`), the director picks; 2. ask the director for screenshots of the curves of The Passenger and The Operator (YouTube Studio, Engagement) and change this list where they disagree. The numbers stay out of this public repo.
 
 ## Clear for everyone, and connected to the Shorts (director, 25 Dec 2026)
 **Someone who has seen only this film understands everything; someone who has seen the Shorts recognises more.**

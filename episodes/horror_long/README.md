@@ -17,3 +17,13 @@ Its numbers have no source; they are targets until our own curves say otherwise.
 9. **End screen at once:** no fade, no thanks. The last 15 seconds carry the cards over a picture that still moves.
 10. **Thumbnail:** one threat, at most 3 words. Each Short's Related video points to its film (or the next part, see CHANNEL.md).
 **Not taken over:** a compilation of the Shorts, or "The Complete Rules of..." titles (no story is made of cut-up Shorts, and the rule pattern has been used twice); score or time displays on screen (our signs are in the world itself: a shadow, a lamp, a pole number).
+
+## Reach first (from the diagnosis chat, 26 Dec 2026; numbers are private and stay out of this repo)
+Look for the problem in this order, and fix the first one that is true: **not shown** (topic, title words) -> **shown but not clicked** (title, thumbnail) -> **clicked, gone within a minute** (opening) -> **drifts off** (story). For our long films it is most likely the first: hardly anybody has seen them, so their curves can't tell us anything about the story yet.
+**Every long film passes this gate BEFORE its script is written:**
+1. **Title and a rough thumbnail first.** A stranger who knows nothing about Wren sees both for two seconds and says what is going wrong in it, and wants to know more. If not, change the title or the opening, not the thumbnail text.
+2. **Title = the frightening thing in plain words + what it is,** for example `It's Eating My Shadow | Animated Horror Story`. The first half within about 45 characters, no names, no part number first, nothing one can only understand after the Shorts.
+3. **First line and first picture are the title and thumbnail** (within 5 seconds).
+4. **The way in from the Shorts exists on upload day:** Related video on ALL Shorts of that story, end screen on the older film, playlist in story order, link in the descriptions.
+5. **After 7 days** the director sends impressions and click rate (Studio, Reach) and the curve. Below a few hundred impressions judge only reach, never pacing.
+**Not taken over from the diagnosis:** a spoken "full story on my channel" (against the Shorts rule book), and judging the films by a single viewer's watch time.
