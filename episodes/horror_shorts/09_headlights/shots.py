@@ -1,14 +1,22 @@
 # The shots of Whistler Part 3; light, road and cars come from car.py
 from car import *
+TWIST = .80                # switch: they turn it
+HIT = .42                  # slam: Wren's hand has it
+import chase as C, wren
 ROW = [(-1.35, 4.6, 0), (-1.35, 8.2, 1), (-1.35, 12.6, 2), (-1.35, 18., 3), (-1.35, 25., 0)]      # the line of empty cars at the side of the road
 def lights(t, T):   # an empty car; its lights come on
-    u = t / T; f = (.55, .75, .35, .6)[int(t * 30) // 2 % 4] if t < .27 else .85 + .15 * go(t, .27, .5); z = 5.; img = car(road(t, light=beams(C0, [(-.35, z, f)])), -.35, z, on=f, t=t); return back_(leaf(img, t), t, x=214, rim=f)
+    u = t / T; f = .10 + .90 * go(t, .18, .50); z = 5. - .35 * u; img = car(road(t, light=beams(C0, [(-.75, z, f)])), -.75, z, on=f, t=t); return back_(leaf(img, t), t, x=214, rim=f)
 def long(t, T):   # he has the light in his back: his shadow, all the way down the road
     u = t / T; g = go(u, .02, .92); img = road(t, back=1., shade=R.mine(C0, 0., zl=2.6 + 19 * g ** 2, t=t)); return back_(leaf(img, t), t, x=135, drop=26, dim=.62)
 def rule(t, T):   # he listens. Nothing
     u = t / T; a = go(u, .42, .52); return R._face(t, T, -6 * (1 - a) + 7 * a, .35 + .5 * a, 1.2, bg=A.blur(road(t, back=.5)), zy=-10, wet=False)
-def inside(t, T):   # through the windscreen: two seats, a wheel, and a belt that holds nobody
-    u = t / T; b = go(u, BELT, BELT + .05); br = b * (.5 + .5 * np.sin(t * 2.6)); img = np.zeros((H, W, 3), np.float32); img[:] = (10, 15, 23); v = np.clip(1.15 - np.hypot((XX - 135) / 190, (YY - 200) / 190), 0, 1); im = Image.fromarray(img.astype(np.uint8)); d = ImageDraw.Draw(im); P = lambda c, *p: d.polygon(p, fill=c); E = lambda c, x, y, a, b_: d.ellipse([x - a, y - b_, x + a, y + b_], fill=c)
+class _Z:   # draws everything k times as big, (ox, oy) in the top left corner
+    def __init__(s, im, k, ox, oy): s.d, s.k, s.o = ImageDraw.Draw(im), k, np.array((ox, oy))
+    def _p(s, P): return [tuple((np.array(p, float) - s.o) * s.k) for p in (P if np.ndim(P[0]) else [P[:2], P[2:]])]
+    def __getattr__(s, n): return lambda P, **a: getattr(s.d, n)(s._p(P), **({**a, 'width': round(a['width'] * s.k)} if 'width' in a else a))
+def belt(t, T): return inside(t, T, 2.1, 142, 118, True)   # close: it pulls tight around a chest that isn't there, and breathes
+def inside(t, T, z=1., ox=0, oy=0, tight=False):   # through the windscreen: two seats, a wheel that turns, and a fastened belt
+    u = t / T; b = go(u, BELT, BELT + .07) if tight else 0.; br = b * (.5 + .5 * np.sin(t * 2.6)); img = np.zeros((H, W, 3), np.float32); img[:] = (10, 15, 23); v = np.clip(1.15 - np.hypot((XX - 135) / 190, (YY - 200) / 190), 0, 1); im = Image.fromarray(img.astype(np.uint8)); d = _Z(im, z, ox, oy); P = lambda c, *p: d.polygon(p, fill=c); E = lambda c, x, y, a, b_: d.ellipse([x - a, y - b_, x + a, y + b_], fill=c)
     P((26, 40, 50), (0, 90), (270, 90), (270, 330), (0, 330)); P((16, 26, 34), (96, 104), (174, 104), (170, 150), (100, 150))
     for x in (76, 206):   # the seats
         P((62, 40, 36), (x - 46, 318), (x + 46, 318), (x + 40, 172), (x + 30, 160), (x - 30, 160), (x - 40, 172)); P((84, 54, 46), (x - 38, 312), (x + 38, 312), (x + 33, 176), (x + 25, 166), (x - 25, 166), (x - 33, 176))
@@ -16,10 +24,10 @@ def inside(t, T):   # through the windscreen: two seats, a wheel, and a belt tha
         P((62, 40, 36), (x - 20, 156), (x + 20, 156), (x + 17, 124), (x - 17, 124)); P((84, 54, 46), (x - 16, 152), (x + 16, 152), (x + 14, 128), (x - 14, 128)); d.line([(x - 9, 156), (x - 9, 164)], fill=(120, 126, 130), width=2); d.line([(x + 9, 156), (x + 9, 164)], fill=(120, 126, 130), width=2)
     x = 206; q = np.linspace(0, 1, 24); bulge = (4 + 20 * b + 4 * br) * np.sin(np.pi * q); p = [(x + 42 - 74 * k - .3 * e, 160 + 128 * k + e) for k, e in zip(q, -bulge * .55)]; d.line(p, fill=(18, 20, 24), width=11); d.line(p, fill=(150, 156, 152), width=7); d.line([(a, c - 2) for a, c in p], fill=(196, 200, 190), width=1)   # over the chest that isn't there
     bulge = (3 + 9 * b + 2 * br) * np.sin(np.pi * q); p = [(x - 34 + 76 * k, 290 - 2 * k - e) for k, e in zip(q, bulge)]; d.line(p, fill=(18, 20, 24), width=11); d.line(p, fill=(150, 156, 152), width=7); d.rectangle([x - 42, 280, x - 28, 298], fill=(176, 36, 30)); d.rectangle([x - 40, 282, x - 30, 286], fill=(226, 90, 70))
-    P((20, 26, 32), (0, 330), (0, 306), (60, 296), (210, 296), (270, 306), (270, 330)); w = 206; d.ellipse([w - 40, 262, w + 40, 338], outline=(12, 14, 18), width=9); d.ellipse([w - 38, 264, w + 38, 336], outline=(70, 78, 84), width=2); a = np.radians(5 + 48 * go(u, BELT + .16, BELT + .34) - 30 * go(u, .88, .97)); d.line([(w - 34 * np.cos(a), 300 - 34 * np.sin(a)), (w + 34 * np.cos(a), 300 + 34 * np.sin(a))], fill=(40, 46, 52), width=8); E((52, 60, 66), w, 300, 10, 10)
+    P((20, 26, 32), (0, 330), (0, 306), (60, 296), (210, 296), (270, 306), (270, 330)); w = 206; d.ellipse([w - 40, 262, w + 40, 338], outline=(12, 14, 18), width=9); d.ellipse([w - 38, 264, w + 38, 336], outline=(70, 78, 84), width=2); a = np.radians(5 + 48 * go(u, .06, .34) - 80 * go(u, .42, .70) + 40 * go(u, .76, .97)); d.line([(w - 34 * np.cos(a), 300 - 34 * np.sin(a)), (w + 34 * np.cos(a), 300 + 34 * np.sin(a))], fill=(40, 46, 52), width=8); E((52, 60, 66), w, 300, 10, 10)
     # the wheel turns: nobody is there
     P((40, 70, 78), (0, 480), (0, 330), (270, 330), (270, 480)); P((58, 98, 104), (0, 330), (270, 330), (270, 342), (0, 342)); [d.line([(135 + k * 30, 342), (135 + k * 46, 480)], fill=(32, 56, 64), width=2) for k in (-2, 2)]; P((40, 70, 78), (0, 90), (270, 90), (270, 0), (0, 0)); P((74, 116, 120), (0, 80), (270, 80), (270, 92), (0, 92)); P((40, 70, 78), (0, 90), (16, 90), (4, 330), (0, 330)); P((40, 70, 78), (270, 90), (254, 90), (266, 330), (270, 330))
-    img = np.array(im).astype(np.float32); L = np.floor((.52 + .95 * v) * 8 + BAYER * .8) / 8; g = (np.abs(XX - 60 - (330 - YY) * .32 - 40 * u) < 16) & (YY > 92) & (YY < 330); img = img * L[..., None]; img[g] = img[g] * .86 + np.array((150, 176, 190)) * .10; return np.clip(img, 0, 255).astype(np.uint8)   # a slow reflection over the glass
+    img = np.array(im).astype(np.float32); L = np.floor((.52 + .95 * v) * 8 + BAYER * .8) / 8; g = (np.abs(XX - 60 - (330 - YY) * .32 - 40 * u) < 16) & (YY > 92) & (YY < 330) & (not tight); img = img * L[..., None]; img[g] = img[g] * .86 + np.array((150, 176, 190)) * .10; return np.clip(img, 0, 255).astype(np.uint8)   # a slow reflection over the glass
 def row(t, T):   # one after the other, down the whole line
     u = t / T; f = [1.] + [flare(u, a, .03) for a in (.16, .34, .46, .56)]; cs = [(x, z, a) for (x, z, _), a in zip(ROW, f)]; img = road(t, light=beams(C0, cs))
     for (x, z, k), a in list(zip(ROW, f))[::-1]: img = car(img, x, z, on=a, kind=k, t=t)
@@ -42,21 +50,26 @@ def waiting(t, T):   # at the far end of it, a hat; he comes a step nearer, and 
     u = t / T; cam = Cam(120, 2.6); k = go(u, WAIT - .06, WAIT + .10); q = go(u, WAIT + .16, .97); m = R.mine(cam, 0., 1.35, 4.2, t=t); m = m | _him(cam, 6.6 - 1.2 * q, 1. + 8.5 * k, 3.6, 0., q) if k > .02 else m; return back_(leaf(road(t, cam, back=1., shade=m), t), t, x=135, drop=34, dim=.6)
 def thought(t, T):   # his face, half in the light
     u = t / T; a = go(u, .55, .66); img = R._face(t, T, 3 - 9 * a, .45 + .5 * a, 1.42, bg=A.blur(road(t, back=.7)), wet=False); s = np.clip((XX - 150 + 30 * np.sin(YY / 60.)) / 60, 0, 1); return (img * (1 - .55 * np.floor(s * 5 + BAYER * .8) / 5)[..., None]).astype(np.uint8)
-def run(t, T):   # back to the first car, into the light
-    u = t / T; z = 8.2 - 4.6 * go(u, 0, 1.); img = car(road(t, light=beams(C0, [(-.55, z, 1.)] + [(x - .3, zz + z - 4.6 + 3, .8) for x, zz, _ in ROW[1:4]])), -.55, z, on=1., t=t); return back_(img, t, x=206 + 4 * np.sin(t * 9), drop=round(4 * abs(np.sin(t * 9))), rim=1.)
+def run(t, T):   # back to the first car, straight into its light; behind him, at the end of his shadow, somebody comes along
+    off = 5.2 * t; cam = Cam(C.HOR, C.EYE); m = R.mine(cam, .12, 1.95, 6.5, t=t) | _him(cam, 8.6 - .9 * t, 13., 4.2, .1, .5 + .5 * np.sin(t * 5), .1); img = C.street(t, off, [], m, wall=False, front=1.); return C.wren_(img, 146 + 3 * np.sin(t * 5), 446, 1.95, 200 + int(t * 11) % 6, 'scared', 1.05)
 def _dash(on, grip, turn, t):   # the light switch on the dashboard, very close
-    im = Image.new('RGB', (W, H), (38, 34, 34)); d = ImageDraw.Draw(im); d.rectangle([0, 0, W, 96], fill=(20, 24, 30)); d.rectangle([0, 96, W, 112], fill=(98, 76, 58)); d.rectangle([0, 112, W, 480], fill=(70, 52, 42)); [d.line([(0, y + 6 * np.sin(y)), (W, y + 8 * np.sin(y * 1.7))], fill=(60, 44, 36)) for y in range(118, 480, 9)]; d.rectangle([34, 150, 236, 330], fill=(24, 26, 30)); d.rectangle([38, 154, 232, 326], fill=(46, 50, 56))
+    im = Image.new('RGB', (W, H), (24, 38, 44)); d = ImageDraw.Draw(im); d.rectangle([0, 0, W, 96], fill=(20, 24, 30)); d.rectangle([0, 96, W, 112], fill=(74, 116, 120)); d.rectangle([0, 112, W, 480], fill=(40, 70, 78)); [d.line([(0, y + 6 * np.sin(y)), (W, y + 8 * np.sin(y * 1.7))], fill=(36, 62, 70)) for y in range(118, 480, 9)]; d.rectangle([34, 150, 236, 330], fill=(24, 26, 30)); d.rectangle([38, 154, 232, 326], fill=(46, 50, 56))
     c, y = 135, 236; d.ellipse([c - 62, y - 62, c + 62, y + 62], fill=(20, 22, 26)); d.ellipse([c - 56, y - 56, c + 56, y + 56], fill=(112, 118, 122)); d.ellipse([c - 48, y - 48, c + 48, y + 48], fill=(74, 80, 86)); a = np.radians(-90 + turn); v = np.array((np.cos(a), np.sin(a))); n = np.array((-v[1], v[0])); d.polygon([tuple(np.array((c, y)) + p) for p in (v * 46 + n * 9, v * 46 - n * 9, -v * 40 - n * 12, -v * 40 + n * 12)], fill=(150, 156, 158)); d.line([tuple(np.array((c, y)) + v * 20), tuple(np.array((c, y)) + v * 43)], fill=(255, 226, 150) if on > .5 else (90, 60, 40), width=4)
     d.text((62, 158), 'OFF', font=fnt(16, True), fill=(150, 156, 150)); d.text((178, 158), 'ON', font=fnt(16, True), fill=(255, 220, 130) if on > .5 else (110, 100, 84)); return np.array(im)
-def switch(t, T, hand=True):   # nobody is in the car: long fingers of shadow lie on the switch
-    u = t / T; g = go(u, .05, TOUCH - .06); c = go(u, TOUCH - .06, TOUCH + .05); tw = 9 * np.sin(u * 14) * (u > TOUCH + .12) * np.exp(-max(0, u - TOUCH - .12) * 9); base = _dash(1., 0, 42 + tw, t).astype(np.float32); m = Image.new('L', (W, H)); d = ImageDraw.Draw(m); w = np.array((330 - 150 * g, 400 - 120 * g)); el = np.array((420., 520.)); S._limb(d, [el, w], (24, 13)); v = w - el
-    q = Image.new('L', (W * 2, H * 2)); S._hand(ImageDraw.Draw(q), w, np.degrees(np.arctan2(v[1], v[0])) + 6, .05 + .75 * c + .07 * c * np.sin(t * 7), 1.15, 118); k = (np.array(m) > 0) | (np.array(q)[:H, :W] > 0); lit = np.clip(1.25 - np.hypot(XX - 105, YY - 215) / 260, .25, 1.1); L = np.floor(np.where(k, .10, lit) * 9 + BAYER * .8) / 9; return np.clip(base * L[..., None] * np.array((1.05, .98, .82)), 0, 255).astype(np.uint8)
+def switch(t, T):   # nobody is in the car: long fingers of shadow lie on the switch
+    u = t / T; g = go(u, .05, TOUCH - .06); c = go(u, TOUCH - .06, TOUCH + .05); tw = 84 * go(u, TWIST, TWIST + .07); on = u < TWIST + .05; base = _dash(float(on), 0, 42 - tw, t).astype(np.float32); m = Image.new('L', (W, H)); d = ImageDraw.Draw(m); w = np.array((330 - 150 * g, 400 - 120 * g)); el = np.array((420., 520.)); S._limb(d, [el, w], (24, 13)); v = w - el
+    q = Image.new('L', (W * 2, H * 2)); S._hand(ImageDraw.Draw(q), w, np.degrees(np.arctan2(v[1], v[0])) + 6, .05 + .75 * c + .07 * c * np.sin(t * 7), 1.15, 118); k = (np.array(m) > 0) | (np.array(q)[:H, :W] > 0); lit = (1. if on else .42) * np.clip(1.25 - np.hypot(XX - 105, YY - 215) / 260, .25, 1.1); L = np.floor(np.where(k, .10, lit) * 9 + BAYER * .8) / 9; return np.clip(base * L[..., None] * np.array((1.05, .98, .82)), 0, 255).astype(np.uint8)
+@lru_cache(1)
+def _palm(): return wren.hand_hook()
+def slam(t, T):   # Wren's own hand, and the switch goes round to OFF
+    u = t / T; g = go(u, 0, HIT); q = go(u, HIT, HIT + .10); on = u < HIT + .08; img = _dash(float(on), 0, 42 - 84 * q, t).astype(np.float32) * np.array((1.05, .98, .82), np.float32) * np.clip(1.25 - np.hypot(XX - 105, YY - 215) / 260, .25, 1.1)[..., None] * (1. if on else .30); L = _palm(); dx, dy = int(-52 + 110 * (1 - g) - 16 * q), int(62 - 70 * (1 - g) + 10 * q); m, sh_, e = (np.zeros((H, W), a.dtype) for a in (L.m, L.s, L.e))
+    ys = np.arange(H) - dy + PAD; xs = np.arange(W) - dx + PAD; ok = (ys >= 0) & (ys < L.m.shape[0]); m[ok] = L.m[ys[ok]][:, np.clip(xs, 0, L.m.shape[1] - 1)]; sh_[ok] = L.s[ys[ok]][:, np.clip(xs, 0, L.m.shape[1] - 1)]; k = m > 0; img[k] = RAMP[m, np.clip(np.floor(sh_ * (.95 if on else .45) * 8 + (BAYER - .5) * .3), 0, 7).astype(np.uint8)][k]; return np.clip(img, 0, 255).astype(np.uint8)
 def needs(t, T):   # no light: nobody. Light: there he is, and the brighter it gets, the blacker he is
-    u = t / T; p = .10 + .55 * go(u, .20, .26) - .50 * go(u, .42, .47) + .85 * go(u, .60, .68); cam = Cam(120, 2.6); q = go(u, .60, .95); m = R.mine(cam, 0., 1.35, 4.2, t=t) | _him(cam, 5.4 - .9 * q, 9.5, 3.6 + .6 * q, 0., 1., .5 * q); return back_(road(t, cam, back=p, shade=m if p > .16 else None), t, x=135, drop=34, dim=.35 + .28 * p, rim=p)
-def off(t, T):   # and out: all of them, one after the other; he runs
-    u = t / T; f = [1. - go(u, OFF + .05 * i, OFF + .05 * i + .02) for i in range(5)]; cs = [(x, z, a) for (x, z, _), a in zip(ROW, f)]; img = road(t, light=beams(C0, cs))
-    for (x, z, k), a in list(zip(ROW, f))[::-1]: img = car(img, x, z, on=a, kind=k, dim=.42, t=t)
-    r = go(u, OFF + .22, 1.) * (u > OFF + .22); return back_(img, t, x=206 + 90 * r, drop=round(130 * r + 4 * abs(np.sin(t * 9)) * (r > 0)), dim=.8 - .3 * (1 - f[0]), rim=.25 + .75 * f[0])
+    u = t / T; p = .06 + .74 * go(u, .10, .15) - .74 * go(u, .43, .47) + .90 * go(u, .64, .70); cam = Cam(120, 2.6); q = go(u, .60, .95); m = R.mine(cam, 0., 1.35, 4.2, t=t) | _him(cam, 5.4 - .9 * q, 9.5, 3.6 + .6 * q, 0., 1., .5 * q); return back_(road(t, cam, back=p, shade=m if p > .16 else None), t, x=135, drop=34, dim=.35 + .28 * p, rim=p)
+def off(t, T):   # he runs; behind him all the lights go out, one car after the other
+    u = t / T; off_ = 5.2 * t; f = [1. - go(u, OFF + .07 * i, OFF + .07 * i + .03) for i in range(4)]; cam = Cam(C.HOR, C.EYE); cs = [(-1.2, 3.4 + 4. * i + off_ * .8, a) for i, a in enumerate(f)]; img = C.street(t, off_, [], None, wall=False, front=.16); b = beams(cam, cs); g = YY > C.HOR + 1; img[g] = np.clip(img[g] * (1 + 3.2 * np.floor(b * 8 + BAYER * .8)[g] / 8)[:, None], 0, 255).astype(np.uint8)
+    for i, (x, z, a) in list(enumerate(cs))[::-1]: img = car(img, x, z, cam, on=a, kind=i % 4, dim=.42, t=t)
+    return C.wren_(img, 160 + 3 * np.sin(t * 5), 446, 1.95, 200 + int(t * 11) % 6, 'scared', .55 + .35 * f[0])
 # ---------------------------------------------------------------- the town
 HOUSES = [(-52, 96, 118, 0), (52, 84, 156, 1), (142, 92, 128, 2), (240, 110, 168, 3)]                 # x, width, height, colour; the ground at y 330
 WALL = [(46, 52, 62), (58, 48, 52), (44, 56, 58), (54, 52, 60)]
@@ -84,5 +97,6 @@ def know(t, T):   # close: the last strokes. Then two lights come on in the blac
     g = flare(u, BACK, .03)
     if g > 0:
         for q in (-34, 34): lx, ly = 135 + q, 238; e = np.hypot(XX - lx, YY - ly) < 9; img[e] = (img[e] * (1 - g) + np.array((255, 250, 226)) * g).astype(np.uint8); img = bloom(img, lx, ly, 74, (255, 232, 170), .8 * g)
-        M = np.zeros((H, W), bool); S.stamp(M, S.whistler(.9, 0., still=1., lean=34., head=8, reach=(90, 120)), 30 + 60 * go(u, BACK + .10, .98), 470); r = go(u, BACK + .08, BACK + .16); img[M] = (img[M] * (1 - .86 * r)).astype(np.uint8); img = np.where(M[..., None], img, np.clip(img * (1 + .35 * g), 0, 255)).astype(np.uint8)   # and between us and the wall, him
+        k = go(u, BACK + .06, BACK + .20); M = np.zeros((H, W), bool); S.stamp(M, S.whistler(1.02, round(k * 16) / 8 % 8, still=1. - .6 * (k < 1), lean=34., head=8, reach=(96, 170 - 20 * k), curl=round(.1 + .1 * np.sin(t * 3), 1)), -190 + 226 * k, 470); img = np.clip(img * (1 + .35 * g), 0, 255).astype(np.uint8); img[M] = (13, 13, 17)   # and across the wall, him
+    img = back_(img, t, z=1.3, x=214, drop=20, dim=.62 + .15 * g, rim=.25 + .6 * g)   # Wren stands before it
     return img

@@ -121,7 +121,7 @@ def self_(img, t, z=1.3, x=196, dim=.78, drop=0):   # Wren from behind, close to
 @lru_cache(1)
 def _mine():   # his outline: wool hat, fur collar, coat, legs; row 0 = feet, top row = hat
     q = 3; im = Image.new('L', (120 * q, 300 * q)); d = ImageDraw.Draw(im); P = lambda *p, f=255: d.polygon([(x * q, (300 - y) * q) for x, y in p], fill=f); E = lambda x, y, a, b: d.ellipse([(x - a) * q, (300 - y - b) * q, (x + a) * q, (300 - y + b) * q], fill=255)
-    P((36, 0), (54, 0), (57, 100), (36, 100)); P((66, 0), (84, 0), (84, 100), (63, 100)); P((26, 84), (94, 84), (84, 196), (36, 196)); E(60, 196, 34, 17); P((38, 196), (22, 190), (12, 108), (26, 102)); P((82, 196), (98, 190), (108, 108), (94, 102)); E(19, 103, 8, 9); E(101, 103, 8, 9); E(60, 238, 27, 33); E(60, 262, 29, 32); P((30, 246), (90, 246), (90, 262), (30, 262))
+    P((36, 0), (54, 0), (57, 100), (36, 100)); P((66, 0), (84, 0), (84, 100), (63, 100)); P((26, 84), (94, 84), (84, 196), (36, 196)); E(60, 196, 34, 17); P((38, 196), (22, 190), (12, 108), (26, 102)); P((82, 196), (98, 190), (108, 108), (94, 102)); E(19, 103, 8, 9); E(101, 103, 8, 9); E(60, 236, 27, 30); E(60, 256, 26, 40)
     return np.array(im.resize((120, 300), Image.BOX))[::-1] > 110
 def mine(cam, x, z0=1.35, zl=3.7, lean=.0, t=0.):   # Wren's own shadow: from his feet, away from the lamp behind us. x, z in metres
     m = _mine(); X, Z = ground(*cam.key()); k = (Z - z0) / zl; i = np.floor(np.clip(k, 0, 2) ** 1.7 * m.shape[0]).astype(int); j = np.floor((X - x - lean * k) / .92 * m.shape[1] + m.shape[1] / 2 + .012 * m.shape[1] * np.sin(t * 1.3) * k).astype(int); q = (k >= 0) & (i < m.shape[0]) & (j >= 0) & (j < m.shape[1]) & (YY > cam.hor + 1); o = np.zeros((H, W), bool); o[q] = m[i[q], j[q]]; return o
@@ -170,8 +170,8 @@ def crowd(img, t, a, lift, cam=C0):
 def many(t, T):   # harder rain, and there are many
     u = t / T; a = go(u, HARD - .12, HARD + .30); img = scene(t, C0, mine(C0, 0., t=t), back=.95); img, b = crowd(img, t, a, .04); img, m = self_(img, t, 1.3, 135, drop=26); return shot(img, t, b | m, n=round(150 + 330 * a), a=.8 + .2 * a)
 def warn(t, T): u = t / T; a = go(u, .55, .68); return _face(t, T, 4 * np.sin(u * 3) * (1 - a) + 7.5 * a, .5 + .5 * a, 1.2, bg=A.blur(scene(t)), zy=-10)
-def still(t, T):   # all of them point past him; over the road, from behind, comes a hat; and the long fingers go to HIS shadow
-    u = t / T; k = go(u, .22, .62); g = go(u, .34, TAKEN); c = go(u, TAKEN - .04, TAKEN + .14); q = gmap(C0, _hatmap(), -3.2, -7.6 + 4.7 * k, 80) | gmap(C0, fingers(-1.7 + 1.22 * g, 1. + 2.0 * g, round(.05 + .75 * c, 2)), -4., 0., 80) | mine(C0, 0., t=t)
+def still(t, T, end=.52):   # all of them point past him; over the road, from behind, comes a hat; and the long fingers go to HIS shadow
+    u = t / T * end; k = go(u, .22, .62); g = go(u, .34, TAKEN); c = go(u, TAKEN - .04, TAKEN + .14); q = gmap(C0, _hatmap(), -3.2, -7.6 + 4.7 * k, 80) | gmap(C0, fingers(-1.7 + 1.22 * g, 1. + 2.0 * g, round(.05 + .75 * c, 2)), -4., 0., 80) | mine(C0, 0., t=t)
     img = scene(t, C0, q, back=.95); img, b = crowd(img, t, 1., .55); img, mm = self_(img, t, 1.3, 135, dim=.78 - .22 * k, drop=26); return shot(img, t, b | mm, n=430)
 @cached
 def _hatmap():   # his shadow along the road: feet behind us, hat far in front. 80 px a metre

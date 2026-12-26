@@ -1161,3 +1161,28 @@ def _phone_walk_free(k, pose):   # _phone_walk_low with his right arm hanging an
 def phone_walk_free(k=0, pose='look'):
     """phone_walk_low without the phone: both arms swing. Walks to the RIGHT, k 0..8 may be a fraction; pose as in head(). Middle x 118, soles y 363."""
     return _phone_walk_free(k % 8, pose).copy()
+@lru_cache(None)
+def _phone_run_free(k, pose):   # _phone_run without the phone: the near arm swings bent, against the far one
+    L = Layer(); x = 118; j = k % 4; bob = (1, 3, 0, -3)[j]; hy = 318 + bob; near, far = RUN[k], RUN[(k + 4) % 8]; sw = np.cos(k / 8 * 2 * np.pi); X, T = x + 11, 279 + bob
+    _wisps(L, X - 1, T - 3, (8, 6, 7, 10)[j], (-4, 1, 4, 0)[j]); _stream(L, X - 8, T + 8, (2, 0, 1, 4)[j], (6, 1, -2, 3)[j])
+    e = (X + 7 + 6 * sw, T + 25 - 2 * abs(sw)); h = (e[0] + 9 + 4 * sw, e[1] - 4 - 4 * sw); _limb(L, [(X + 7, T + 8), e, h], 9, 8, 'red', 4); part(L, L.ell(h[0] + 3, h[1] - 4, 3.6, 4.2), 'skin', 5); cuff(L, *h, 4, 3, 5)
+    _leg(L, (x + 2, hy), (x + 2 + far[0], 356 - far[1]), 1, far[2], 1, 1); _leg(L, (x - 2, hy), (x - 2 + near[0], 356 - near[1]), 1, near[2])
+    f = (0, -1, 1, 3)[j]; part(L, L.poly([(x - 9, T + 22), (x + 6, T + 34), (x + 4, T + 45), (x - 18 - f, T + 43 - f)]), 'red', 3); _trunk(L, x + 7, T + 3, (x - 1, T + 41), 1); _collar(L, X, T, pose); e = (X - 16 - 5 * sw, T + 23 - 3 * abs(sw)); h = (e[0] + 6 - 13 * sw, e[1] + 7 - 12 * max(0, -sw)); q = _limb(L, [(X - 11, T + 8), e, h], 10, 8, 'red', 4); step(L, q & ~sh(q, -1, 1), 1); part(L, L.ell(h[0] + 2, h[1] + 4, 3.8, 4.2), 'skin', 6); cuff(L, *h, 4, 3, 5); return ink(L)
+def phone_run_free(k=0, pose='alone'):
+    """phone_run without the phone. Runs to the RIGHT, frame k of 8, 11.5 px of way a frame. Middle x 118, soles y 363."""
+    return _phone_run_free(k % 8, pose).copy()
+@lru_cache(None)
+def _phone_run_front_free(k, pose):   # _phone_run_front without the phone: both arms pump
+    L = Layer(); x = 118; j = k % 3; sd = 1 if k < 3 else -1; bob = (2, 0, -3)[j]; T = 279 + bob; lean = (1, 0, -1)[j] * sd; X = x + lean; _wisps(L, X + 3, T - 1, 3 + j, (-3, 2, 0)[j])
+    def back_leg(s, lift):   # shin folded up behind the knee: only the knee, and the sole below it
+        kx = x + s * 7; lift < 10 and _limb(L, [(kx + s, 340), (kx + s, 355 - lift)], 11, 9, 'jean', 2); _shoe_front(L, kx + s * 2 * (lift > 10), 363 - lift, 2); k_ = _limb(L, [(x + s * 7, 320 + bob), (kx + s, 341 + bob - lift * .2)], 14, 13, 'jean', 3); s > 0 and _patch(L, k_, kx + 1, 339 + bob - lift * .2, 1)
+    def fore_leg(s, lift, ky):   # knee comes up towards us, foot under it
+        kx = x + s * 8; k_ = _limb(L, [(kx, ky + 3), (x + s * 6, 354 - lift)], 13, 10, 'jean', 4); part(L, L.rect(round(x + s * 6) - 5, 352 - lift, 11, 3), 'jean', 6); _shoe_front(L, x + s * 6, 363 - lift); k_ = _limb(L, [(x + s * 7, 321 + bob), (kx, ky)], 15, 15, 'jean', 4); step(L, k_ & (L.yy < 328 + bob), -1); s > 0 and _patch(L, k_, kx, ky)
+    if j == 0: back_leg(-sd, 15); fore_leg(sd, 0, 339)
+    elif j == 1: fore_leg(sd, 0, 341); fore_leg(-sd, 17, 330)
+    else: back_leg(sd, 7); fore_leg(-sd, 9, 333)
+    e = (X + 21, T + 22); h = (X + 20 - 7 * (sd < 0), T + 11 + 9 * (sd > 0)); _coat_front(L, X, T); _tail(L, X - 6, T + 10, (3, 1, -3)[j], 14 - j); _collar(L, X, T, pose)
+    q = _limb(L, [(X + 12, T + 8), e, h], 10, 9, 'red', 5); step(L, q & L.line([(e[0] - 4, e[1] - 6), (e[0] + 4, e[1] - 5)], 1), -2); cuff(L, *h, 5, 3, 5); _fist(L, h[0] - 1, h[1] - 7); e = (X - 21, T + 22); h = (X - 20 + 7 * (sd > 0), T + 11 + 9 * (sd < 0)); q = _limb(L, [(X - 12, T + 8), e, h], 10, 9, 'red', 4); cuff(L, *h, 5, 3, 5); _fist(L, h[0] - 4, h[1] - 7); return ink(L)
+def phone_run_front_free(k=0, pose='scared'):
+    """phone_run_front without the phone. Runs TOWARDS us, frame k of 6."""
+    return _phone_run_front_free(k % 6, pose).copy()

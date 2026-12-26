@@ -3,6 +3,9 @@
 {"who": "hor", "emo": "quiet", "text": "But look at the rain. It runs off something."},
 {"who": "hor", "emo": "quiet", "text": "A shoulder. An arm."},
 {"who": "hor", "emo": "scared", "text": "I blinked. It was one lamp closer."},
+{"who": "hor", "emo": "scared", "text": "So I ran."},
+{"who": "hor", "emo": "scared", "text": "Every time I looked back, it was closer."},
+{"who": "hor", "emo": "scared", "text": "Then it was in front of me."},
 {"who": "hor", "emo": "quiet", "text": "Somebody was whistling. When he goes quiet, he's close."},
 {"who": "hor", "emo": "quiet", "text": "The umbrella has a shadow. Whoever's under it doesn't."},
 {"who": "hor", "emo": "scared", "text": "Then it lifted a hand, and pointed at me."},
@@ -13,5 +16,6 @@
 {"who": "hor", "emo": "cold", "text": "He takes your shadow. Then nobody can see you."},
 {"who": "hor", "emo": "quiet", "text": "It rained harder. And I saw how many there were."},
 {"who": "hor", "emo": "quiet", "text": "They weren't following me. They were trying to warn me."},
-{"who": "hor", "emo": "scared", "text": "And they were all still pointing."}
+{"who": "hor", "emo": "scared", "text": "And they were all still pointing."},
+{"who": "hor", "emo": "scared", "text": "And his hand was already on my shadow."}
 ]

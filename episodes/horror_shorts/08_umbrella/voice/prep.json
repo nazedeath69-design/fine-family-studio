@@ -17,46 +17,62 @@
 },
 {
 "file": "line05.wav",
-"dur": 3.431
+"dur": 0.926
 },
 {
 "file": "line06.wav",
-"dur": 4.097
+"dur": 2.272
 },
 {
 "file": "line07.wav",
-"dur": 2.324
+"dur": 1.006
 },
 {
 "file": "line08.wav",
-"dur": 3.037
+"dur": 3.431
 },
 {
 "file": "line09.wav",
-"dur": 2.195
+"dur": 4.097
 },
 {
 "file": "line10.wav",
-"dur": 3.681
+"dur": 2.324
 },
 {
 "file": "line11.wav",
-"dur": 1.644
+"dur": 3.037
 },
 {
 "file": "line12.wav",
-"dur": 3.563
+"dur": 2.195
 },
 {
 "file": "line13.wav",
-"dur": 3.428
+"dur": 3.681
 },
 {
 "file": "line14.wav",
-"dur": 3.118
+"dur": 1.644
 },
 {
 "file": "line15.wav",
+"dur": 3.563
+},
+{
+"file": "line16.wav",
+"dur": 3.428
+},
+{
+"file": "line17.wav",
+"dur": 3.118
+},
+{
+"file": "line18.wav",
 "dur": 2.258
+},
+{
+"file": "line19.wav",
+"dur": 1.964
 }
 ]

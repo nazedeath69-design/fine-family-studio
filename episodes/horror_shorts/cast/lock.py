@@ -19,7 +19,7 @@ def stars(ep):   # what is missing for this episode to star the locked Wren
     src = '\n'.join(re.sub(r'#.*', '', open(f).read()) for f in glob.glob(f'{ep}/*.py') if not f.endswith('cast_sheet.py')); bad = []
     if os.path.exists(f'{ep}/wren.py'): bad.append('it has its own wren.py: delete it and import cast/wren.py')
     if os.path.exists(f'{ep}/engine'): bad.append('it has its own engine folder: delete it, the shared engine/ draws him')
-    if not re.search(r"\bwren\.(shot_|seated|standing|sheet_faces|f_|back|phone_)|\bcloser\([^\n]*'_?(standing|phone_|back)", src): bad.append('Wren is never drawn (no wren.seated / standing / shot_... in its scripts)')
+    if not re.search(r"\bwren\.(shot_|seated|standing|sheet_faces|f_|back|phone_)|\bcloser\([^\n]*'_?(standing|phone_|back)|\bR\.(self_|_face)\(", src): bad.append('Wren is never drawn (no wren.seated / standing / shot_... in its scripts)')
     f = f'{ep}/lines.json'
     if not os.path.exists(f) or not any(l['who'] == 'hor' for l in json.load(open(f))): bad.append("Wren never speaks (no 'hor' line in lines.json)")
     return bad
