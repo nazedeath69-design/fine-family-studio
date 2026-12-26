@@ -12,7 +12,6 @@ SECOND = .62               # lamps: the second shadow comes in
 NEAR = .55                 # ear: the brim slides over his face
 BEND = .45                 # stop: the big one stands still too, and bends down
 CLOSE = .52                # hand: the fingers close
-FREE = 9.                  # felt: it doesn't let go
 LAMP = 340                 # way from lamp to lamp at zoom 1
 
 # ---------------------------------------------------------------- the wall: painted once for every zoom, lit anew in every frame
@@ -91,14 +90,19 @@ def _open(t, T, stop, he=None):   # he walks under a lamp and stands still; the 
     ts = stop * T; way = VW * (min(t, ts) - ts) if t < ts + .001 else 0.; cam = way * .72 - 172; x = 108 + way * .28; me = (x, Z, step_(Z, way), 'look') if t < ts else (x, Z, -1, 'look' if t < ts + .35 else 'scared')
     hw = VW * (t - ts); return me, cam, x, hw
 HOLD = dict(reach=(24, 196))                                      # his free hand up at the strap: in the first picture nobody sees the fingers
-def open_(t, T):   # his own shadow comes out from under the big one, faint: he looks the other way
-    me, cam, x, hw = _open(t, T, STOP); return view(t, cam, 1., me, [(giant(hw, **HOLD), x + 4 + max(0, hw), .93)], own=.5 * go(t, STOP * T + .5, STOP * T + 1.), on=ONLY)
-def rewind(t, T):   # the same seconds backwards, then on back along the wall
-    a = .42 * T
-    if t < a: q = int((1 - t / a) * 12) / 12; img = open_(q * 1.25, 1.9)
-    else: b = 265 * (t - a); cam = -172 - VW * STOP * 1.9 * .72 - b; img = view(3 - t, cam, 1., (108 - VW * STOP * 1.9 * .28, Z, step_(Z, -b), 'look'), [(giant(-b - 60, **HOLD), 116 - .25 * b, .93 * max(0, 1 - (t - a) / .35))])
-    y = (t * 210) % (H + 60) - 30; k = np.abs(YY - y) < 9; img = img.copy(); img[k] = np.roll(img, 5, 1)[k]; g = img.mean(2, keepdims=True); return (img * .55 + g * np.array((.40, .46, .50))).astype(np.uint8)
-def walk(t, T): way = VW * 1.04 * t; return view(t, way + 60, 1., (112, Z, step_(Z, way), 'look' if t < T * .55 else 'left'), lamp0=250)
+def close_(t, T, stop, at_=0., pace=.36, fear=(.8, 1.), own=0.):   # the first picture, and the last: his face, and beside him on the wall a shadow in a hat. He stops; it walks on. at_ = px it is from where the first frame has it
+    ts = stop * T; way = VW * min(t, ts); d = max(0, t - ts); a = go(t, ts, ts + .28); zz = (1.0, -54, 60); k = VW * t; hx = 66 + VW * pace * d + at_; bob = 3 * np.sin(k / 26 * np.pi); m = np.zeros((H, W), bool)
+    S.stamp(m, S.whistler(1.16, round((k / 150 * 8) % 8 * 8) / 8, lean=30, head=round(4 + 3 * np.sin(k / 52 * np.pi)), reach=(96, 190 + round(4 * np.sin(k / 26 * np.pi))), curl=.25), hx, BASE + 196 + bob); e = m * 1.
+    if own: o = np.zeros((H, W), bool); S.stamp(o, _shade(2.0, -1, 'look'), 14, BASE + 128); e = np.maximum(e, own * o)
+    bg = view(t, way * .9, 2., None, extra=e, lamp0=205 + way * .9, li=1.25, leaf=False, post=False); b = round(2.4 * np.sin(way / 26 * np.pi) * (1 - a))
+    return paste(bg, [(L, x, y + b, li) for L, x, y, li in scared(t, zz, 3 + 5 * a, fear[0] + (fear[1] - fear[0]) * a, 60, 236, .97, turn=4 * a)])
+def open_(t, T): return close_(t, T, STOP)
+def again(t, T):   # it comes out from behind him, to exactly where the first frame has it: it was there all the time
+    return close_(t, T, 0., at_=round(-74 * (1 - go(t, .06 * T, .80 * T))) - VW * .36 * t, own=.6)
+CALL, DARK = .46, .84                                            # loud: it lifts its head; its lamp goes out
+def loud(t, T):   # far down the wall a small shadow in a hat steps into the light; we see it before he does
+    u = t / T; w = 62 * (1 - go(u, 0, CALL)); s = S.whistler(.44, round((-w / 66 * 8) % 8 * 8) / 8, still=float(u > CALL), head=round(26 * go(u, CALL, CALL + .10)), reach=(60, 130), sack=round(3 * np.sin(t * 3)))
+    return view(t, 0, 1., (196, Z, -1, 'look' if u < CALL + .10 else 'left' if u < DARK else 'scared'), [(s, 62 - w, .97)], lamp0=74, li=1.3, on=lambda n: (1 - go(u, DARK, DARK + .04)) if n == 0 else .9)
 def fast(t, T):   # closer, and quicker now
     z = 1.95; way = 215 * t; return view(t, way + 20, 2., (128, z, step_(z, way), 'ground'), lamp0=360, leaf=False)
 def relief(t, T):   # three quarters, walking: the whistle grows quieter and his shoulders come down
@@ -108,19 +112,16 @@ def relief(t, T):   # three quarters, walking: the whistle grows quieter and his
 @lru_cache(8)
 def _vig(): return np.clip(1.1 - np.hypot((XX - 135) / 300, (YY - 210) / 380), .3, 1)[..., None]
 def blur(img): a = np.array(Image.fromarray(img).resize((W // 6, H // 6), Image.BOX).resize((W, H), Image.BICUBIC)); a = (a // 10) * 10; return (a * .62 * _vig()).astype(np.uint8)   # the wall out of focus behind a face, in flat steps
-def losing(t, T):   # he feels safe; behind him long fingers come along the wall
-    u = t / T; way = 62 * t; k = go(u, .10, .85); return view(t, way + 20, 1., (196, Z, step_(Z, way), 'look'), [(S.whistler(1.3, 0., still=1., lean=62., reach=(112 + 10 * np.sin(t * 3).round(1), 128), curl=round(.18 + .16 * np.sin(t * 4), 1), open_=1.2), -196 + 86 * k, .95)], lamp0=190)
+def losing(t, T):   # he feels safe; behind him, without a sound, long fingers come along the wall
+    u = t / T; way = 62 * t; k = go(u, .02, .85); return view(t, way + 20, 1., (196, Z, step_(Z, way), 'look'), [(S.whistler(1.06, 0., still=1., lean=80., head=round(10 + 14 * k), reach=(190 + round(6 * np.sin(t * 5)), 128), curl=round(.18 + .16 * np.sin(t * 6), 1), open_=1.2), -170 + 86 * k, .97)], lamp0=150 + way * .6, li=1.3)
 ONLY = lambda n: float(n == 0)                                   # the last lamp that burns
-def dash(t, T):   # he runs; every lamp he has passed goes out
-    v = 300.; way = v * t; x = 128; w = way + 40; return view(t, way, 1., (x, Z, run_(Z, way), 'alone'), lamp0=70, on=lambda n: 1 - go(w + 88 - 70 - n * LAMP, 118, 150), leaf=False)
+def dash(t, T):   # he runs, and it runs after him: huge, bent forward, its hand almost on him; every lamp he has passed goes out
+    v = 300.; way = v * t; x = 158; w = way + 40; g = S.whistler(1.04, round((way / 156 * 8) % 8 * 8) / 8, lean=82., head=26, reach=(196 + round(8 * np.sin(t * 13)), 132), curl=round(.12 + .12 * np.sin(t * 17), 1), sack=round(6 * np.sin(t * 11)))
+    return view(t, way, 1., (x, Z, run_(Z, way), 'alone'), [(g, -106 + 26 * go(t / T, 0, .8), .97)], lamp0=70, li=1.25, on=lambda n: 1 - go(w + 48 - 70 - n * LAMP, 150, 190), leaf=False)
 def last(t, T):   # the last lamp: he comes into its light, out of breath; it throws two shadows
-    v = 62.; way = v * t; k = go(t / T, SECOND - .10, SECOND + .16); s = S.whistler(.86, round((way / 129 * 8) % 8 * 8) / 8, reach=(70, 150), curl=.1); return view(t, way, 1., (118, Z, step_(Z, way), 'left' if t / T < .3 else 'look' if t / T < SECOND + .1 else 'ground'), [(s, 118 - 175 + 80 * k, .96 * k)], lamp0=140 + v * T * .62, on=ONLY, leaf=False)
+    v = 62.; way = v * t; k = go(t / T, .12, SECOND + .06); s = S.whistler(.94, round((way / 141 * 8) % 8 * 8) / 8, lean=66., head=round(8 + 14 * go(t / T, SECOND, SECOND + .1)), reach=(150, 150), curl=.1); return view(t, way, 1., (118, Z, step_(Z, way), 'left' if t / T < .3 else 'look' if t / T < SECOND + .1 else 'ground'), [(s, 118 - 300 + 150 * k, .96)], lamp0=120 + v * T * .5, li=1.4, on=ONLY, leaf=False)
 def hat(t, T):   # close: a woollen hat, and behind it one with a brim
-    u = t / T; k = go(u, .05, .7); m = np.zeros((H, W), bool); a, x, y = _shade(2.35, -1, 'look'); S.stamp(m, (a, x, y), 208, BASE + 172); S.stamp(m, S.whistler(1.95, 0., still=1., lean=34 + 5 * round(k * 8) / 8, head=round(16 * k), reach=(20, 60)), -170 + 34 * k, BASE + 408); return view(t, 0, 2., None, extra=m * 1., lamp0=120, leaf=False, post=False, on=ONLY)
-def turn(t, T):   # he looks back: only the lamp, and the dark behind it
-    u = t / T; z = 1.5; img = np.zeros((H, W, 3), np.uint8); d = np.hypot((XX - 140) / 1., (YY - 150) / 1.15); g = np.clip(1 - d / 300, 0, 1) ** 2.1; q = np.floor(g * 14 + BAYER * .8) / 14; img = np.clip(np.array((8, 13, 22)) + q[..., None] * np.array((214, 150, 78)), 0, 255).astype(np.uint8)
-    img = G.fog(img, t, .22, 60, 480, 5, (14, 5)); k = np.abs(XX - 140) < 3; img[(YY > 160) & k] = (10, 14, 20); img[(np.abs(XX - 140) < 24) & (YY > 138) & (YY < 148)] = (14, 18, 24); img[(np.abs(XX - 140) < 17) & (YY >= 148) & (YY < 155)] = (255, 244, 206); img = bloom(img, 140, 152, 150 + round(5 * np.sin(t * 5)), (255, 214, 140), .85)
-    L = F.got(('bk', z), lambda: F.closer(z, 118 - 50 * z, 470 - 412 * z, 'back')); L2 = L; dx = round(-9 + 9 * go(u, 0, .35)); c = compose([(L2, dx, breath(t), .62)]); m = sh(L.m, dx, breath(t))[PAD:PAD + H, PAD:PAD + W] > 0; img[m] = c[m]; e = m & ~sh(m, 0, 2); img[e] = (238, 176, 98); return F.motes(img, t)
+    u = t / T; k = go(u, .05, .7); m = np.zeros((H, W), bool); a, x, y = _shade(2.35, -1, 'look'); S.stamp(m, (a, x, y), 208, BASE + 172); S.stamp(m, S.whistler(1.95, 0., still=1., lean=34 + 5 * round(k * 8) / 8, head=round(16 * k), reach=(20, 60)), -170 + 34 * k, BASE + 408); return view(t, 0, 2., None, extra=m * 1., lamp0=120, li=1.4, leaf=False, post=False, on=ONLY)
 def scared(t, zz, look, fear, cx=130, cy=200, li=.92, turn=0, shut=-1.):   # his face in close-ups of all three parts, only from locked pieces. look = eyes -8..8; fear 0..1: 0 uneasy, .5 lips pressed, 1 wide eyes, open mouth, trembling; turn = head, whole px; shut = second he blinks
     z = zz[0]; f = round(fear * 8) / 8; tr = f > .55; dx = round(1.2 * (f - .4) * np.sin(t * 37)) if tr else 0; dy = round(.8 * (f - .4) * np.sin(t * 29 + 1)) if tr else 0; br = round((.5 + .5 * np.sin(t * (2.5 + 6 * f))) * (1 + 1.4 * f)); C = lambda n: (D_(zz, cx, cy, n), 0, br, li * .98)
     m = 'uneasy' if f < .4 else 'press' if f < .65 else 'half' if f < .85 else 'wide'; e = (lid(13 + 4 * f, F.blink(t - shut)), round(look * z) / z, 0, round(.94 - .30 * f, 2)); bk = mood(.3 + .95 * f); turn = round(turn)
@@ -137,11 +138,10 @@ def stop(t, T):   # the first picture again: it was never his. Then it stands st
     if t < tb: g = giant(w, **HOLD)
     else: g = S.whistler(GIANT, k, still=round(min(1, (t - tb) / .3) * 6) / 6, lean=34 + 52 * q, head=round(10 * q), reach=(24 + 100 * q, 196 - 116 * q), sack=round(3 * np.sin(t * 2.4)))
     if t > tb + .16: g = S.flip(g)
-    return view(t, cam, 1., me, [(g, x + 4 + max(0, w) + 122 * go(t, tb, tb + .7), .95)], on=ONLY)
-def far(t, T):   # loud = far away: he small, and a long way back, under another lamp, the hat
-    way = 52 * t; s = S.whistler(.40, round((way / 60 * 8) % 8 * 8) / 8); return view(t, way * .6, .5, (206 + way * .15, .62, step_(.62, way), 'look'), [(s, 46 + way * .2, .95)], lamp0=36)
+    return view(t, cam, 1., me, [(g, x + 4 + max(0, w) + 122 * go(t, tb, tb + .7), .95)], on=ONLY, li=1.25)
+def bend(t, T): return stop(.58 * T / .42 + t, T / .42)            # quiet: the big shadow turns round and bends down over him
 def here(t, T):   # quiet = here: the long chin comes down beside him
-    u = t / T; k = round(go(u, 0, .75) * 24) / 24; zz = (1.0, 56, 44); m = np.zeros((H, W), bool); S.stamp(m, S.whistler(1.5, 0., still=1., lean=34 + 6 * k, head=round(14 * k), reach=(20, 60)), -132 + 26 * k, BASE + 312); bg = view(t, 0, 2., None, extra=m * 1., lamp0=110, leaf=False, post=False)
+    u = t / T; k = round(go(u, 0, .75) * 24) / 24; zz = (1.0, 56, 44); m = np.zeros((H, W), bool); S.stamp(m, S.whistler(1.5, 0., still=1., lean=34 + 6 * k, head=round(14 * k), reach=(20, 60)), -132 + 26 * k, BASE + 312); bg = view(t, 0, 2., None, extra=m * 1., lamp0=110, li=1.25, leaf=False, post=False)
     a = go(u, .22, .32); return paste(bg, scared(t, zz, -8 * a, .6 + .4 * a, 150, 230, .95, turn=5 * (1 - a) - 6 * a))
 def _draw(fn, q=2):   # limbs in screen pixels -> mask
     im = Image.new('L', (W * q, H * q)); d0 = ImageDraw.Draw(im)
@@ -149,14 +149,18 @@ def _draw(fn, q=2):   # limbs in screen pixels -> mask
         def polygon(_, P, fill): d0.polygon([(x * q, y * q) for x, y in P], fill=fill)
         def ellipse(_, b, fill): d0.ellipse([v * q for v in b], fill=fill)
     fn(D()); return np.array(im.resize((W, H), Image.BOX)) > 110
-def hand(t, T):   # on the wall: the shadow of his hand, and long fingers that close round it; above it the hat
-    u = t / T; a = go(u, .02, .42); c = round(go(u, CLOSE - .08, CLOSE + .12) * 12) / 12; dy = round(np.sin(t * 2)); m = np.zeros((H, W), bool); S.stamp(m, _shade(1.75, -1, 'reach'), 274, BASE + 90 + dy); w = np.array((166, 236 + dy)); h = np.array((-34 + 144 * a, 268 - 30 * a))
+GOT = .52                                                        # grab: the hand has him
+def grab(t, T):   # he bolts. A hand as long as he is shoots along the wall and closes on the hand of his shadow; he is stopped dead
+    tc = GOT * T; a = go(t, .10 * T, tc) ** 1.6; b = go(t, tc, tc + .12); way = 200 * min(t, tc); x = 226 - 200 * (tc - min(t, tc)) - 10 * b + 3 * np.sin(t * 34) * b; h = np.array((-70 + (x - 126 + 70) * a, 150 + 32 * a)); c = round(.8 * go(t, tc - .06, tc + .10), 1); m = np.zeros((H, W), bool)
+    if b: S.stamp(m, _shade(Z, -1, 'reach'), x - 4, BASE + 4)
+    def limbs(d): S._limb(d, [(-90, 100), h - (70, 26 - 8 * b), h], (24, 15, 11)); S._hand(d, h, -10 - 6 * np.sin(t * 9) * (1 - b), .05 - c, -1.2, 92 - 34 * b)
+    img = view(t, 0, 1., None if b else (x, Z, run_(Z, way), 'alone'), extra=(m | _draw(limbs)) * 1., lamp0=128, li=1.3, on=ONLY, leaf=False); return lean_(img, .95, x, Z, .55 * b) if b else img
+def hand(t, T):   # close: the long fingers shut round the hand of his shadow and begin to draw it away; above it the hat
+    u = t / T; a = .70 + .30 * go(u, 0, .25); p = 20 * go(u, CLOSE + .1, .98) + 1.5 * np.sin(t * 31) * (u > CLOSE); c = round(go(u, CLOSE - .08, CLOSE + .12) * 12) / 12; dy = round(np.sin(t * 2)); m = np.zeros((H, W), bool); S.stamp(m, _shade(1.75, -1, 'reach'), 274 - p, BASE + 90 + dy); w = np.array((166 - p, 236 + dy)); h = np.array((-34 + 144 * a - p, 268 - 30 * a))
     def limbs(d):
         S._limb(d, [w + (14, -1), w], (8, 7)); S._hand(d, w, 178, .10 + .12 * c, 1.1, 20)                        # his: small, five fingers
         S._limb(d, [(-60, 330), h - (6, -5), h], (15, 9, 8)); S._hand(d, h, -8, .10 + .5 * c, -1.1 + .4 * c, 66)
-    m |= _draw(limbs); S.stamp(m, S.whistler(1.35, 0., still=1., lean=40, head=round(6 + 8 * go(u, .5, .8)), reach=(-30, 40)), -122, BASE + 186); return view(t, 0, 2., None, extra=m * 1., lamp0=120, leaf=False, post=False)
-def felt(t, T):   # nobody there, and his arm is held out all the same; then it falls
-    u = t / T; f = u > FREE; x = 158; g = go(u, FREE, FREE + .2); me = (x, Z, -1, 'reach' if not f else 'left'); s = S.whistler(.98, 0., still=1., lean=62., head=10, reach=(96 - 40 * g, 148 - 10 * g), curl=.9 * (1 - g)); return view(t, 0, 1., me, [(s, x - 176 - 60 * g, .95 * (1 - g))], lamp0=x + 40)
+    m |= _draw(limbs); S.stamp(m, S.whistler(1.35, 0., still=1., lean=40, head=round(6 + 8 * go(u, .5, .8)), reach=(-30, 40)), -122 + 22 * go(u, 0, CLOSE), BASE + 186); return view(t, 0, 2., None, extra=m * 1., lamp0=120, li=1.3, leaf=False, post=False)
 PULL, HEEL, OFF = .16, .34, .52   # pull: the first tug; he digs his heels in; his shadow is stretched
 def lean_(img, bg, x, z, k):   # Wren held by the hand, leaning away from the pull: whole rows shifted, soles stay put
     m, s, e = _spr(z, -1, 'reach' if k is not None else 'scared'); d = np.round((np.clip(340 - np.arange(H), 0, 200) / 122 / z) ** 1.3 * 40 * (k or 0)).astype(int); m, s, e = (np.stack([sh(q[y:y + 1], d[y], 0)[0] for y in range(H)]) for q in (m[:H], s[:H], e[:H])); dx = int(round(x)) - 135; m, s, e = (sh(q, dx, 0) for q in (m, s, e)); q = m > 0; img = img.copy()
@@ -166,14 +170,14 @@ def _drawn(sprite, w):   # a shadow pulled w px to the left; its feet stay where
     for y, r in enumerate(m): s = w - round(w * up[y]); o[y, s:s + len(r)] = r
     return o, a - w, b
 def pull(t, T):   # the shadow is tugged, and he goes with it; he digs his heels in, and his shadow stretches: it holds on to his feet
-    a = go(t, PULL * T, PULL * T + .16); c = go(t, HEEL * T, HEEL * T + .30); g = t - OFF * T; w = 40 * go(g, 0, .22) + 34 * go(g, .85, 1.05) + 26 * go(g, 1.55, 1.75) + 2 * np.sin(t * 31) * (g > 0); d = 62 * a + 20 * c + .12 * w + 3 * np.sin(t * 34) * c; x = 200 - d
-    q = S.whistler(1.0, 0., still=1., lean=round(58. - 22 * a - 14 * c), head=10, reach=(98, 148), curl=.9, sack=round(6 * bump(t, PULL * T, PULL * T + .6))); img = view(t, 0, 1., None, [(_drawn(_shade(Z, -1, 'reach'), max(0, w)), x, .97), (q, x - 178 - .5 * w, .96)], lamp0=140, on=ONLY, leaf=False)
+    a = go(t, PULL * T, PULL * T + .16); c = go(t, HEEL * T, HEEL * T + .30); g = t - OFF * T; w = 40 * go(g, 0, .22) + 34 * go(g, .85, 1.05) + 26 * go(g, 1.55, 1.75) + 2 * np.sin(t * 31) * (g > 0); d = 40 * a + 14 * c + .12 * w + 3 * np.sin(t * 34) * c; x = 200 - d
+    q = S.whistler(1.0, 0., still=1., lean=round(86. - 6 * a - 5 * c), head=24, reach=(166, 148), curl=.9, sack=round(6 * bump(t, PULL * T, PULL * T + .6))); img = view(t, 0, 1., None, [(_drawn(_shade(Z, -1, 'reach'), max(0, w)), x, .97), (q, x - 246 - .5 * w, .96)], lamp0=120, li=1.35, on=ONLY, leaf=False)
     r = np.random.default_rng(2)
     for i in range(26):   # dust from his heels
         s0 = PULL * T + r.uniform(0, .16) if i < 15 else HEEL * T + r.uniform(0, .3); u = (t - s0) / r.uniform(.3, .6); px, vy = r.uniform(-4, 22), r.uniform(8, 26)
         if 0 < u < 1: G.dots(img, np.array([0, 1, 0, 1]) + int(200 - 62 * go(s0, PULL * T, PULL * T + .16) + px + 16 * u), np.array([0, 0, 1, 1]) + int(BASE + 17 - vy * u * (1.6 - u)), (150, 138, 120), .8 * (1 - u))
     return lean_(img, .92, x, Z, None if t < PULL * T * .0 else .25 * a + .75 * c + .003 * w)
 if __name__ == '__main__':
-    import time; O = sys.argv[1]; names = sys.argv[2].split(',') if len(sys.argv) > 2 else 'open_ rewind walk dash relief last hat turn ear stop far here hand felt pull'.split(); rows = []
+    import time; O = sys.argv[1]; names = sys.argv[2].split(',') if len(sys.argv) > 2 else 'open_ loud dash relief losing last hat ear bend here grab hand pull again'.split(); rows = []
     for n in names: a = time.time(); fr = [globals()[n](T * u, T) for T in (3.,) for u in (.02, .3, .5, .65, .8, .97)]; print(n, round((time.time() - a) / 6 * 1000), 'ms'); rows.append(np.hstack(fr))
     for i in range(0, len(rows), 4): Image.fromarray(np.vstack(rows[i:i + 4])).save(f'{O}{i // 4}.png')

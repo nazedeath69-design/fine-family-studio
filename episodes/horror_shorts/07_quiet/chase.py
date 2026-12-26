@@ -40,10 +40,10 @@ def _handmap(c):   # the shadow of his arm along the ground, 80 px a metre: fing
     im = Image.new('L', (200, 640)); d = ImageDraw.Draw(im); w = np.array((100., 118.)); S._limb(d, [(118, 640), (112, 330), w], (17, 11, 9)); S._hand(d, w, -90, c, 1.35, 78); S._limb(d, [w, w - (0, 14)], (9, 12)); return np.array(im) > 110
 def flee(t, T):   # running at us, everything behind him going dark
     off = 5.2 * t; L = [(2.4 + 5.5 * i + off - 5.5 * j, i, j) for j in (0, 1) for i in range(4)]; z0 = 6.2 + .8 * t; return _run(t, off, [((1.5 + 5.5 * i + off) % 33, 0) for i in range(6)], z0 + 5 * (1 - t / T))
-def _run(t, off, Z_, edge, shade=None): return wren_(street(t, off, [(z, 1 - go(z, edge - .3, edge + .3)) for z, _ in Z_], shade), 122 + 3 * np.sin(t * 5), 446, 1.95, 200 + int(t * 11) % 6, 'scared', .95)
+def _run(t, off, Z_, edge, shade=None, front=0.): return wren_(street(t, off, [(z, 1 - go(z, edge - .3, edge + .3)) for z, _ in Z_], shade, front=front), 122 + 3 * np.sin(t * 5), 446, 1.95, 200 + int(t * 11) % 6, 'scared', .95)
 def chase(t, T):   # with every note a lamp less, and out of the dark comes a hat
-    u = t / T; off = 5.0 * t; n = sum(u > k for k in K); q = max([k for k in K if u > k] + [0]); w = (u - q) * T; edge = (15., 10.5, 7.2, 4.2)[n]; z0 = np.interp(go(w, 0, .30), (0, 1), ((8., 5.6, 3.6)[n - 1], (5.6, 3.6, 1.05)[n - 1])) if n else 8. ; shade = R.gmap(R.Cam(HOR, EYE), _handmap(round(.10 + .10 * np.sin(t * 9), 1)), -1.40 - .62 * go(z0, 1.6, 3.4), z0 - .12 * min(w, 1.5), 80)
-    return _run(t, off, [((1.2 + 4.2 * i + off) % 25.2, 0) for i in range(6)], edge, shade)
+    u = t / T; off = 5.0 * t; n = sum(u > k for k in K); q = max([k for k in K if u > k] + [0]); w = (u - q) * T; edge = (15., 10.5, 7.2, 4.2)[n]; z0 = np.interp(go(w, 0, .30), (0, 1), ((4.6, 3.4, 2.3)[n - 1], (3.4, 2.3, 1.05)[n - 1])) if n else 6.6 - 2. * u / K[0] ; shade = R.gmap(R.Cam(HOR, EYE), _handmap(round(.10 + .10 * np.sin(t * 9), 1)), -1.40 - .62 * go(z0, 1.6, 3.4), z0 - .12 * min(w, 1.5), 80)
+    return _run(t, off, [((1.2 + 4.2 * i + off) % 25.2, 0) for i in range(6)], edge, shade, .55)   # a little light from our side, or nobody sees the hand
 if __name__ == '__main__':   # python3 chase.py out.png name,name
     import time; o = []
     for n in sys.argv[2].split(','): a = time.time(); f = globals().get(n) or getattr(A, n); o.append(np.hstack([f(q * 3, 3.) for q in (.02, .2, .38, .5, .65, .8, .97)])); print(n, round((time.time() - a) / 7 * 1000), 'ms')

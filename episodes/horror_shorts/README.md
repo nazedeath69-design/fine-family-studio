@@ -1,5 +1,5 @@
 # Pixel horror Shorts
-One strange thing per Short, made by **`RULEBOOK.md`** (the final rules for every Short), 50 seconds or longer and fast. Vertical 1080x1920, 30 fps, 270x480 art pixels shown x4.
+One strange thing per Short, made by **`RULEBOOK.md`** (the final rules for every Short), 25 to 35 seconds and fast. Vertical 1080x1920, 30 fps, 270x480 art pixels shown x4.
 - **Before planning a new story read `brand/CHANNEL.md`** (director, 23 Dec 2026): three Shorts first, then the long film (25 Dec 2026), no two stories on the same pattern, the About text.
 - `engine/px.py`: the pixel engine (materials with 8-step colour ramps, texture clusters, lamps, wet-road mirror, text).
 - `cast/`: Wren, the main character of every Short (`WREN.md`, `wren_sheet.png`). `python3 cast/lock.py <episode>` fails if he drifted or is missing.

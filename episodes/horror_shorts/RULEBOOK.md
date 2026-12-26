@@ -1,5 +1,5 @@
 # The rule book for every Short on LifeOfTravelerOG
-Final version, 26 December 2026. It replaces the hook plan, the playbook and every other list of Shorts rules. If another file disagrees, this one is right.
+Final version, 26 December 2026; length and opening changed by the director the same day. It replaces the hook plan, the playbook and every other list of Shorts rules. If another file disagrees, this one is right.
 
 **One sentence:** a stranger sees within one second that something is wrong, wants to know one thing, gets something new every few seconds, and finds out only in the last shot.
 
@@ -14,10 +14,11 @@ Final version, 26 December 2026. It replaces the hook plan, the playbook and eve
 | | Rule |
 |---|---|
 | Hero | Wren (he/him) in every video, drawn only from `cast/wren.py`; `cast/lock.py` must pass |
-| Length | **50 seconds or longer**, fast. More story, never slower pauses. Aim for 50 to 60 |
+| Length | **25 to 35 seconds**, fast (director, 26 Dec 2026; replaces 50 seconds and longer). Aim for about 30. One story step less, never faster speech |
 | Shape | One big question at the start, answered only at the end, several hooks in between |
+| Danger | **Show it, don't tell it** (director, 26 Dec 2026). The danger is on screen in nearly every shot and does something: chases, reaches, grabs, pulls. The picture carries the story, the voice only adds what can't be seen |
 | Series | Three Shorts, then the long film. Part 1 shows the danger, Part 2 leaves a clue, Part 3 answers and opens the film |
-| Part 1 only | Shows a glimpse of its own ending first, then rewinds |
+| Opening | **No rewind** (director, 26 Dec 2026). The story starts at its first wrong moment and only runs forward. **The first picture comes back** as the last one, and then means something else |
 | Each part | Makes sense to somebody who never saw the others |
 | Comments | They never decide the story. No votes anywhere |
 | Camera | Steady. No shake, whip pan, quick zoom or tilt. No flashes |
@@ -42,21 +43,27 @@ Final version, 26 December 2026. It replaces the hook plan, the playbook and eve
 | **by 4** | Wren has said what is wrong, in one sentence |
 | **by 5** | A new event. The viewer sees the danger before Wren does. The progress sign is on screen |
 | **by 8** | First turn: the story is not what it seemed |
-| **about 20, 32, 42** | A bigger turn each time: a clue that proves false, a choice with a price, something that makes it worse |
+| **about 13, 19, 25** | A bigger turn each time: a clue that proves false, a choice with a price, something that makes it worse |
 | **never over 3 s** | Without something new to see or hear |
 | **last 3 to 5 s** | The big question is answered in the picture, clear without sound. The last shot leads back into the first (exception: a last part that opens a film may end on the film's first sign). Stop at once |
 
 **Seconds 4 to 9 are where we lose most people.** No walking, no clock, no "I was alone", no dark picture there.
 
-**Part 1's rewind:** the glimpse runs from 0 to about 1.5 s, then the story's own pictures run backwards for one second at most, over by 2.5 s, with a real sound and the question still on screen. **Another way to rewind each time** (a clock, rain rising, footprints vanishing). The story after it starts in trouble, not with a stroll. The glimpse shows THAT it goes wrong, never why. When the picture returns near the end it means something else, and the story goes one step further.
+**The first picture comes back (instead of a rewind):** nothing is told twice and nobody is sent back in time in the seconds where most people leave.
+- Second 0 is the real beginning of the story: the first thing that is wrong, seen on his face and beside him.
+- What the viewer takes it for is not what it is. Don't explain it there.
+- The last shot is the same picture, now with its true meaning, and the last line answers the big question. It ends exactly where the first picture begins, so the Short runs on without a seam.
+- One small thing in the first picture fits only the true meaning (in "The Whistler": nobody is whistling).
 
 ### B2. Two kinds of "new"
 - **Small, every 3 seconds at most:** shot size, angle, light, a step of the counter, a new sound. By a cut or a slow move.
-- **Big, four times:** the turns in the clock. A small change can't replace a big one.
+- **Big, four times:** the turns in the clock (8, 13, 19, 25 s). A small change can't replace a big one.
+- Shots of about 2 seconds, none over 3. At least one shot in the second half is pure action, without a word.
+- When Wren feels safe, the viewer sees the danger right behind him.
 - No still picture, display or text for more than 1.5 seconds without a small movement in it.
 
 ### B3. Words
-- 105 to 150 spoken words for 50 to 60 seconds. No line over 13 words. (That is how our last Shorts are built, not a proven best number.)
+- 60 to 80 spoken words for 25 to 35 seconds. No line over 13 words. (The pace of our last Shorts, not a proven best number.)
 - The first sentence is about "you" or "I" and holds the wrong thing itself. No names, no greeting, no "last time".
 - Every sentence has its own picture that acts it out.
 - A sentence that only explains goes out, or into a prop or the display.
@@ -103,7 +110,7 @@ Big question (3 to 6 words):            Answer, as a picture:
 Frame 1: Wren's face + danger where?    Sound at 0:00.0:
 Hidden thing in the first 3 s:          Progress sign, and what moves it:
 Event by 5 s:                           Turn by 8 s:
-Turn at 20 s:         32 s:             42 s:
+Turn at 13 s:         19 s:             25 s:
 Last shot, and how it leads into frame 1 (or into the film):
 Small question left open (for the next part or the film):
 Title:                                  Searched word in it:
@@ -120,10 +127,10 @@ One "no" means fix it first. If it goes up all the same, by the director's choic
 **A stranger's look** (somebody, or a fresh helper, who doesn't know the story, watching once)
 1. Do they say within 1.5 seconds what is wrong?
 2. Can they name the question and the answer?
-3. Did they find no stretch over 3 seconds with nothing new?
+3. Did they find no stretch over 3 seconds with nothing new, or without the danger?
 
 **Measured**
-4. 50 seconds or longer; sound from 0:00.0; no silence at the end; no still picture over 1.5 seconds?
+4. 25 to 35 seconds; sound from 0:00.0; no silence at the end; no still picture over 1.5 seconds?
 5. Loudness and peak right, lock passes, spoken words match the captions?
 
 **Looked at, frame by frame**
@@ -156,7 +163,7 @@ Read in this order, and compare with our own Shorts. YouTube publishes no pass m
 | More length, same seconds watched | the added part | shorter, or more story in it |
 
 - Change one thing per Short, two at most.
-- Test openings by switching between "broken rule first" and "strange result first" from Short to Short: in Parts 2 and 3 and in single stories, because Part 1 always opens on its ending. Never upload two cuts of the same one.
+- Test openings by switching between "broken rule first" and "strange result first" from Short to Short. Never upload two cuts of the same one.
 - When a rule in part B keeps losing, show the director the numbers and change it here. Private numbers never go into this public repo.
 
 ---
@@ -175,15 +182,15 @@ Read in this order, and compare with our own Shorts. YouTube publishes no pass m
 - Suspense narrows attention onto the story ([2017](https://control.gatech.edu/wp-content/uploads/pubs/Bezdek-et-al-2017-Bio-Psych.pdf)). People speed up near a goal ([2006](https://business.columbia.edu/sites/default/files-efs/pubfiles/1200/goalgradient.pdf); not tested with videos).
 
 **Open questions**
-- **Length.** Two newer studies favour Shorts under 30 seconds ([16,537 videos](https://www.overseeros.com/blog/best-youtube-shorts-length), [10,827 Shorts](https://virlo.ai/data/how-long-should-a-youtube-short-be)); an older one favours 50 to 60 ([5,400 Shorts](https://threadreaderapp.com/thread/1646898356419981315.html)). We follow the director's rule and watch the seconds.
-- Whether the rewind, the loop or the hidden detail help at all.
+- **Length.** Two newer studies favour Shorts under 30 seconds ([16,537 videos](https://www.overseeros.com/blog/best-youtube-shorts-length), [10,827 Shorts](https://virlo.ai/data/how-long-should-a-youtube-short-be)); an older one favours 50 to 60 ([5,400 Shorts](https://threadreaderapp.com/thread/1646898356419981315.html)). The director chose 25 to 35; we watch the seconds.
+- Whether the returning picture, the loop or the hidden detail help at all.
 
 ## What was in conflict, and what we decided
 
 | Conflict | Decision |
 |---|---|
-| 20 to 30 s (playbook) or 50 s and longer (director) | 50 s and longer, until the director says otherwise |
-| Rewind in Part 1, but people leave at 4 to 9 s | Keep it, one second at most, then straight into trouble |
+| 20 to 30 s (playbook) or 50 s and longer (old rule) | 25 to 35 s (director) |
+| Rewind in Part 1, but people leave at 4 to 9 s | No rewind; the first picture comes back at the end |
 | Something new every 3 s, or four big hooks | Both: small ones and big ones, B2 |
 | The counter must keep moving, or only with the story | Only with the story; so the story has to move |
 | First line about "you", or Wren's "I" | Either, if the wrong thing is in it |

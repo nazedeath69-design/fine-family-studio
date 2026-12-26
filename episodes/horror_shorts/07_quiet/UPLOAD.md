@@ -1,9 +1,11 @@
 # Upload text: The Whistler, Part 1
-**Title:** I Stopped Walking. My Shadow Didn't. #shorts
+**Title:** The Whistle Went Quiet. My Shadow Kept Walking. #shorts
+
+**This one tests:** his face and the hatted shadow in the first picture; about 30 seconds, no rewind.
 
 **Description:**
-Somebody was whistling behind me. Then the lamp behind me went out.
-So I ran. And every time a note stopped, another lamp went out.
+I stopped walking. My shadow didn't.
+Then somebody whistled. So I ran, and every lost note killed a lamp.
 
 An original pixel horror story by LifeOfTravelerOG, inspired by the legend of El Silbón, the Whistler.
 
@@ -11,9 +13,9 @@ How it began, The Operator: https://www.youtube.com/watch?v=E0QPMo_RBo0
 
 Sounds: real recordings from Freesound.
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), trimmed: "WOODFric_Wood Creak 01_KVV AUDIO_FREE" by KVV_Audio (https://freesound.org/s/796507).
-CC0, with thanks to Vrymaa (the whistle, the leather), albertomarun (the tape), sturmankin (the steps), hintringer (the lamps), abbahoot (the dragging), UnderlinedDesigns, waveplaySFX, Infinita08, Kinoton, szegvari, rightaway, SoundCollectah, Plexant, soundofsong and patobottos.
+CC0, with thanks to Vrymaa (the whistle, the leather), sturmankin (the steps), hintringer (the lamps), abbahoot (the dragging), UnderlinedDesigns, waveplaySFX, Infinita08, Kinoton, szegvari, rightaway, SoundCollectah, Plexant, soundofsong and patobottos.
 
-#horror #scarystories
+#horror #elsilbon
 
 **Pinned comment:** When did you see him first?
 

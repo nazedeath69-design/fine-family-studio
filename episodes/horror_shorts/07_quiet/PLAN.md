@@ -12,7 +12,7 @@ Kept for the films: why he wants Wren's shadow, dogs, the sack emptied, the girl
 
 ## Part 1
 Place: a long old wall beside the road, a street lamp now and then on the other side of the road, so every walker's shadow stands big on the wall and overtakes him after each lamp. Dry. Progress sign: the seven notes of the tune, small, top of the picture; each lights up when it is HEARD, missing ones stay dark.
-Opens with the end, then rewind (Part 1 rule; not the film's opening: there he lies on the ground). The viewer takes the big shadow for Wren's own; when the picture returns we know that it isn't.
+The viewer takes the big shadow for Wren's own; when the picture returns we know that it isn't.
 Second version (director, 26 Dec: "Part 1 looks boring, add more tense into it"): the stroll in the middle is a chase now. The lamp behind him goes out, he runs, the whistle gets quieter and he is relieved; then every note that stops takes a lamp with it, and a long shadow hand runs after his heels (`chase.py`, the street from the front). Under the last lamp: two shadows, one with a hat.
 The whistle: loud with all seven, then two notes missing, two left, one, nothing.
 
@@ -26,3 +26,21 @@ Dry again. A car stands in the road, empty. Its headlights go on: his shadow lie
 After Part 1 Wren knows that quiet means close, so the beat at 0:07 of film 1 ("the whistle fades, he slows down, relieved") needs a change, for example: he knows the rule, and this time it goes wrong all the same. The silhouette of the Whistler is in `07_quiet/shadow.py`, for both.
 
 Third round, all three parts (director, 26 Dec): Wren is really frightened in the close-ups (`scared` in `wall.py`: wide eyes, open mouth, trembling, his head turns; locked pieces only). Beds and effects sink to near silence before the big scare of each part (`hush` in `engine/short.py`). Part 2 is 55.6 s instead of 61.2; the people of rain have a bright line and appear one after another; the umbrella turns to look at him in the opening. Part 3: the empty car rolls by itself, and a shadow crosses its empty seats.
+
+## Part 1, fourth version: the rule book (director, 26 Dec: 25 to 35 seconds, no rewind; Part 1 first as a test, Parts 2 and 3 after the director's yes)
+Told straight on, so the older notes above about the rewind, the tape and "felt" no longer hold.
+```
+Story in one sentence: the shadow beside Wren isn't his; its owner whistles far away and is silent when he is close.
+Big question: WHOSE SHADOW IS THAT?     Answer, as a picture: the first picture again, "That was never my shadow."
+Frame 1: his frightened face, big, the shadow with the hat beside him.   Sound at 0:00.0: his step and the wind
+Hidden in the first 3 s: nobody is whistling (quiet = here)
+Progress sign: seven notes; a lost note kills a lamp
+Event by 5 s: a small shadow in a hat steps into the light behind him, its lamp goes out
+Turn by 8 s: the whistle gets quieter, he thinks he is safe
+Turns after that: two shadows, "That's not my hat" / silence, it bends down over him / it holds his shadow's hand and pulls
+Last shot: it comes out from behind him to exactly where frame 1 has it
+More danger, less telling (director, same day): it chases him along the wall; fingers behind him while he feels safe; a shot without words where the hand catches his shadow; the pull is a tug-of-war. "When he's loud, he's far away" is shown (second shot), not said
+Left open for the film: why my shadow?
+Title: The Whistle Went Quiet. My Shadow Kept Walking.   Searched word: whistle, #elsilbon
+Tests: opening with face and danger; about 30 seconds
+```
