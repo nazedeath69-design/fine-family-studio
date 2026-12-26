@@ -1,0 +1,194 @@
+# The rule book for every Short on LifeOfTravelerOG
+Final version, 26 December 2026. It replaces the hook plan, the playbook and every other list of Shorts rules. If another file disagrees, this one is right.
+
+**One sentence:** a stranger sees within one second that something is wrong, wants to know one thing, gets something new every few seconds, and finds out only in the last shot.
+
+- **Part A is fixed.** Only the director changes it.
+- **Part B is our best knowledge so far.** Our own numbers may change it.
+- Order of work: C (sheet) → make it → D (gate) → E (upload) → F (learn).
+
+---
+
+## A. Fixed rules (the director's)
+
+| | Rule |
+|---|---|
+| Hero | Wren (he/him) in every video, drawn only from `cast/wren.py`; `cast/lock.py` must pass |
+| Length | **50 seconds or longer**, fast. More story, never slower pauses. Aim for 50 to 60 |
+| Shape | One big question at the start, answered only at the end, several hooks in between |
+| Series | Three Shorts, then the long film. Part 1 shows the danger, Part 2 leaves a clue, Part 3 answers and opens the film |
+| Part 1 only | Shows a glimpse of its own ending first, then rewinds |
+| Each part | Makes sense to somebody who never saw the others |
+| Comments | They never decide the story. No votes anywhere |
+| Camera | Steady. No shake, whip pan, quick zoom or tilt. No flashes |
+| Horror | No gore, no blood, no bodies or bones, no gasps or breathing noises |
+| Voice | Our own free local voice. No ElevenLabs |
+| Sound | Real recordings only, credited in the description |
+| Originality | No copyrighted characters or styles. No two stories on the same pattern (`brand/CHANNEL.md`, section 2) |
+| Mark | `LifeOfTravelerOG` on every video, spelled exactly so |
+| Tags | At most 3 hashtags, counting `#shorts` in the title, and at most 3 YouTube tags |
+| Upload | Only when the director asks for that video, with visibility and AI label chosen by them. Published videos are never changed or deleted without asking |
+
+---
+
+## B. How we build it
+
+### B1. The clock
+
+| Second | What must be there |
+|---|---|
+| **0** | Something is already wrong. **Wren's face, big, and the danger readable beside or behind him**, both moving a little. A real sound from the scene, or his voice, at 0:00.0 |
+| **by 1** | The big question on screen, 3 to 6 words, covering nothing that matters. With the first caption it tells a viewer without sound what is at stake |
+| **by 4** | Wren has said what is wrong, in one sentence |
+| **by 5** | A new event. The viewer sees the danger before Wren does. The progress sign is on screen |
+| **by 8** | First turn: the story is not what it seemed |
+| **about 20, 32, 42** | A bigger turn each time: a clue that proves false, a choice with a price, something that makes it worse |
+| **never over 3 s** | Without something new to see or hear |
+| **last 3 to 5 s** | The big question is answered in the picture, clear without sound. The last shot leads back into the first. Stop at once |
+
+**Seconds 4 to 9 are where we lose most people.** No walking, no clock, no "I was alone", no dark picture there.
+
+**Part 1's rewind** takes one second at most, with a real sound and the question still on screen. The story after it starts in trouble, not with a stroll. The glimpse shows THAT it goes wrong, never why. When the picture returns near the end it means something else, and the story goes one step further.
+
+### B2. Two kinds of "new"
+- **Small, every 3 seconds at most:** shot size, angle, light, a step of the counter, a new sound. By a cut or a slow move.
+- **Big, four times:** the turns in the clock. A small change can't replace a big one.
+- No still picture, display or text for more than 1.5 seconds without a small movement in it.
+
+### B3. Words
+- 105 to 150 spoken words for 50 to 60 seconds. No sentence over 13 words.
+- The first sentence is about "you" or "I" and holds the wrong thing itself. No names, no greeting, no "last time".
+- Every sentence has its own picture that acts it out.
+- A sentence that only explains goes out, or into a prop or the display.
+
+### B4. The question and the answer
+- One that only this story can answer. A deadline makes it stronger.
+- Always answered. A small new question may stay open for the next part or the film.
+- Never the same kind of question twice in a row.
+
+### B5. Picture
+- One subject per shot, bright against dark. No small figure in the dark where it matters.
+- Faces and eyes in the upper middle. Captions in **one** lane in the lower third for the whole Short; they move only if they would cover the action.
+- Keep the right 15% of the width free between 45% and 85% of the height (YouTube's buttons).
+- **The progress sign** (notes, floors, lamps, a count) moves only when the story moves, and always brings the danger nearer. A different kind for every story.
+- The opening always follows the same idea, never the same picture: other place, other side, other danger. Otherwise our Shorts look copied from each other.
+
+### B6. Sound
+- Three layers: a soft bed of the place, crisp sounds for actions, a low or sharp hit only at the turns.
+- Near silence for about half a second before the biggest scare.
+- A wrong or second voice sounds different by filter first (many phones play mono), then by timing and side.
+- Loudness −14 LUFS, peak under −1.5 dB.
+
+### B7. Ending
+- No "to be continued", no black card, no trailing silence, no "comment below".
+- It ends on a sting, a contradiction or half a sentence that runs into the opening.
+- One small thing in the first 3 seconds makes sense only the second time.
+
+### B8. Topic and title
+- **Lane:** ordinary things you meet alone at night that turn wrong.
+- Before a new story, look at what people watched on YouTube in the last week, and count how many SMALL channels got through, not only the biggest hit. Early beats perfect.
+- The title holds the word people type (whistle, night bus, lift) and our own twist, and makes sense alone.
+- It doesn't begin like any of our last five titles. No "Never...", no copied formula.
+- "Part 1" goes at the end of the title or in the description. One numbering per series.
+
+---
+
+## C. The sheet: fill in before anything is drawn
+
+```
+Story in one sentence:
+What people are watching that it fits (link, date):
+Different from the last two stories in (3 of: opening, place, what the danger wants, telling, ending):
+Big question (3 to 6 words):            Answer, as a picture:
+Frame 1: Wren's face + danger where?    Sound at 0:00.0:
+Hidden thing in the first 3 s:          Progress sign, and what moves it:
+Event by 5 s:                           Turn by 8 s:
+Turn at 20 s:         32 s:             42 s:
+Last shot, and how it leads into frame 1:
+Small question left open (for the next part or the film):
+Title:                                  Searched word in it:
+This one tests (one thing, two at most):
+```
+
+A script goes to the director only when no line is empty.
+
+---
+
+## D. The gate: before it is sent or uploaded
+One "no" means fix it first. If it goes up all the same, by the director's choice, write that in `UPLOAD.md`.
+
+**A stranger's look** (somebody, or a fresh helper, who doesn't know the story, watching once)
+1. Do they say within 1.5 seconds what is wrong?
+2. Can they name the question and the answer?
+3. Did they find no stretch over 3 seconds with nothing new?
+
+**Measured**
+4. 50 seconds or longer; sound from 0:00.0; no silence at the end; no still picture over 1.5 seconds?
+5. Loudness and peak right, lock passes, spoken words match the captions?
+
+**Looked at, frame by frame**
+6. Captions, question, display, watermark and YouTube's buttons free of each other, and no face or danger hidden behind them?
+7. No shake, flash, gore or gasp?
+
+**The upload text**
+8. Title unlike the last five, with the searched word?
+9. At most 3 hashtags and 3 tags, sounds credited, no vote anywhere?
+
+---
+
+## E. Upload
+- Title, description with credits and film link, thumbnail (Wren left, danger right, few words).
+- One Short a day, so that each can show what it does. The hour hardly matters.
+- **Pinned comment:** one precise thing to spot or guess ("When did you see him first?"). Never "Thoughts?", never a decision about the story.
+- **Related video** points forward: next part, and from the last part to the film. Links in a Short's text can't be tapped.
+- One version only. Other cuts stay archived, never uploaded, never deleted.
+
+---
+
+## F. Learn: two days later
+Read in this order, and compare with our own Shorts. YouTube publishes no pass mark.
+
+| We see | Weak spot | Next Short |
+|---|---|---|
+| Few stay at the start | first second, title | another opening |
+| Many stay, steep fall in the middle | pace, explaining | cut that kind of moment |
+| They watch to the end, few likes or comments | the payoff, the question | a stronger turn |
+| More length, same seconds watched | the added part | shorter, or more story in it |
+
+- Change one thing per Short, two at most.
+- Test openings by switching between "broken rule first" and "strange result first" from Short to Short. Never upload two cuts of the same one.
+- When a rule in part B keeps losing, show the director the numbers and change it here. Private numbers never go into this public repo.
+
+---
+
+## Why these rules: how sure are we?
+
+**Seen in our own first five Shorts** (few videos, so hints, not proof)
+- The three best openings had Wren's big face with the danger beside him. A sign or a calm face alone did worse.
+- Most viewers leave at the very start, then between seconds 4 and 9. After about 20 seconds few do, until a black end card.
+- Longer Shorts were not watched for many more seconds.
+
+**Found by others**
+- "Viewed or swiped away" does in the feed what clicks do for long videos ([YouTube](https://blog.youtube/creator-and-artist-stories/renes-top-five-march-4-2024/)).
+- 43 of 46 very popular animated Shorts move in the first second ([study](https://cleancapture.co.uk/animated-shorts-hook-study)); they were all winners, so this doesn't prove it is the reason.
+- People go back to what was left unfinished ([2025](https://doi.org/10.1057/s41599-025-05000-w)), and a tease without an answer annoys them ([five experiments](https://publikationen.bibliothek.kit.edu/1000173533/154426122)).
+- Suspense narrows attention onto the story ([2017](https://control.gatech.edu/wp-content/uploads/pubs/Bezdek-et-al-2017-Bio-Psych.pdf)). People speed up near a goal ([2006](https://business.columbia.edu/sites/default/files-efs/pubfiles/1200/goalgradient.pdf); not tested with videos).
+
+**Open questions**
+- **Length.** Two newer studies favour Shorts under 30 seconds ([16,537 videos](https://www.overseeros.com/blog/best-youtube-shorts-length), [10,827 Shorts](https://virlo.ai/data/how-long-should-a-youtube-short-be)); an older one favours 50 to 60 ([5,400 Shorts](https://threadreaderapp.com/thread/1646898356419981315.html)). We follow the director's rule and watch the seconds.
+- Whether the rewind, the loop or the hidden detail help at all.
+
+## What was in conflict, and what we decided
+
+| Conflict | Decision |
+|---|---|
+| 20 to 30 s (playbook) or 50 s and longer (director) | 50 s and longer, until the director says otherwise |
+| Rewind in Part 1, but people leave at 4 to 9 s | Keep it, one second at most, then straight into trouble |
+| Something new every 3 s, or four big hooks | Both: small ones and big ones, B2 |
+| The counter must keep moving, or only with the story | Only with the story; so the story has to move |
+| First line about "you", or Wren's "I" | Either, if the wrong thing is in it |
+| A question of 3 words, or a line of 5 to 9 | Short question plus first caption, read together |
+| Same strong opening each time, or always different | Same idea, different picture |
+| Searched words, or titles unlike each other | The word anywhere in the title, not always first |
+| Two versions of a Short to test, or no duplicates | One version; test from Short to Short |
+| Debate questions, or no votes | Something to spot or guess, pinned only |
