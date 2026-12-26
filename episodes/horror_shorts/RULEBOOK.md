@@ -44,11 +44,11 @@ Final version, 26 December 2026. It replaces the hook plan, the playbook and eve
 | **by 8** | First turn: the story is not what it seemed |
 | **about 20, 32, 42** | A bigger turn each time: a clue that proves false, a choice with a price, something that makes it worse |
 | **never over 3 s** | Without something new to see or hear |
-| **last 3 to 5 s** | The big question is answered in the picture, clear without sound. The last shot leads back into the first. Stop at once |
+| **last 3 to 5 s** | The big question is answered in the picture, clear without sound. The last shot leads back into the first (exception: a last part that opens a film may end on the film's first sign). Stop at once |
 
 **Seconds 4 to 9 are where we lose most people.** No walking, no clock, no "I was alone", no dark picture there.
 
-**Part 1's rewind** takes one second at most, with a real sound and the question still on screen. The story after it starts in trouble, not with a stroll. The glimpse shows THAT it goes wrong, never why. When the picture returns near the end it means something else, and the story goes one step further.
+**Part 1's rewind:** the glimpse runs from 0 to about 1.5 s, then the story's own pictures run backwards for one second at most, over by 2.5 s, with a real sound and the question still on screen. **Another way to rewind each time** (a clock, rain rising, footprints vanishing). The story after it starts in trouble, not with a stroll. The glimpse shows THAT it goes wrong, never why. When the picture returns near the end it means something else, and the story goes one step further.
 
 ### B2. Two kinds of "new"
 - **Small, every 3 seconds at most:** shot size, angle, light, a step of the counter, a new sound. By a cut or a slow move.
@@ -56,7 +56,7 @@ Final version, 26 December 2026. It replaces the hook plan, the playbook and eve
 - No still picture, display or text for more than 1.5 seconds without a small movement in it.
 
 ### B3. Words
-- 105 to 150 spoken words for 50 to 60 seconds. No sentence over 13 words.
+- 105 to 150 spoken words for 50 to 60 seconds. No line over 13 words. (That is how our last Shorts are built, not a proven best number.)
 - The first sentence is about "you" or "I" and holds the wrong thing itself. No names, no greeting, no "last time".
 - Every sentence has its own picture that acts it out.
 - A sentence that only explains goes out, or into a prop or the display.
@@ -69,7 +69,7 @@ Final version, 26 December 2026. It replaces the hook plan, the playbook and eve
 ### B5. Picture
 - One subject per shot, bright against dark. No small figure in the dark where it matters.
 - Faces and eyes in the upper middle. Captions in **one** lane in the lower third for the whole Short; they move only if they would cover the action.
-- Keep the right 15% of the width free between 45% and 85% of the height (YouTube's buttons).
+- Keep the right 15% of the width free between 45% and 85% of the height (YouTube's buttons), and the bottom edge, where YouTube puts the channel name and the title. Check both once on a phone.
 - **The progress sign** (notes, floors, lamps, a count) moves only when the story moves, and always brings the danger nearer. A different kind for every story.
 - The opening always follows the same idea, never the same picture: other place, other side, other danger. Otherwise our Shorts look copied from each other.
 
@@ -81,7 +81,7 @@ Final version, 26 December 2026. It replaces the hook plan, the playbook and eve
 
 ### B7. Ending
 - No "to be continued", no black card, no trailing silence, no "comment below".
-- It ends on a sting, a contradiction or half a sentence that runs into the opening.
+- It ends on a sting, a contradiction or half a sentence that runs into the opening. The last part before a film may end on the film's first sign instead.
 - One small thing in the first 3 seconds makes sense only the second time.
 
 ### B8. Topic and title
@@ -104,7 +104,7 @@ Frame 1: Wren's face + danger where?    Sound at 0:00.0:
 Hidden thing in the first 3 s:          Progress sign, and what moves it:
 Event by 5 s:                           Turn by 8 s:
 Turn at 20 s:         32 s:             42 s:
-Last shot, and how it leads into frame 1:
+Last shot, and how it leads into frame 1 (or into the film):
 Small question left open (for the next part or the film):
 Title:                                  Searched word in it:
 This one tests (one thing, two at most):
@@ -156,7 +156,7 @@ Read in this order, and compare with our own Shorts. YouTube publishes no pass m
 | More length, same seconds watched | the added part | shorter, or more story in it |
 
 - Change one thing per Short, two at most.
-- Test openings by switching between "broken rule first" and "strange result first" from Short to Short. Never upload two cuts of the same one.
+- Test openings by switching between "broken rule first" and "strange result first" from Short to Short: in Parts 2 and 3 and in single stories, because Part 1 always opens on its ending. Never upload two cuts of the same one.
 - When a rule in part B keeps losing, show the director the numbers and change it here. Private numbers never go into this public repo.
 
 ---
@@ -168,7 +168,7 @@ Read in this order, and compare with our own Shorts. YouTube publishes no pass m
 - Most viewers leave at the very start, then between seconds 4 and 9. After about 20 seconds few do, until a black end card.
 - Longer Shorts were not watched for many more seconds.
 
-**Found by others**
+**Found by others** (most of the newer web studies could only be read as search summaries, not in full)
 - "Viewed or swiped away" does in the feed what clicks do for long videos ([YouTube](https://blog.youtube/creator-and-artist-stories/renes-top-five-march-4-2024/)).
 - 43 of 46 very popular animated Shorts move in the first second ([study](https://cleancapture.co.uk/animated-shorts-hook-study)); they were all winners, so this doesn't prove it is the reason.
 - People go back to what was left unfinished ([2025](https://doi.org/10.1057/s41599-025-05000-w)), and a tease without an answer annoys them ([five experiments](https://publikationen.bibliothek.kit.edu/1000173533/154426122)).
