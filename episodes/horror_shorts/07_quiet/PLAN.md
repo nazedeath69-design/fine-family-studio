@@ -46,6 +46,6 @@ Tests: opening with face and danger; about 30 seconds
 ```
 
 ## Part 1, how he moves and what things are made of (director, 26 Dec)
-Every full-body shot from the side uses his skeleton (`body.py`): pelvis, spine, shoulders, elbows, knees; feet stay where they are put. Knees and elbows cannot bend the wrong way: `python3 joints.py` checks every frame of the film.
+Every full-body shot from the side uses his skeleton (`body.py`): pelvis, spine, shoulders, elbows, knees; feet stay where they are put, except while he is dragged; the step sounds are read from the frames in which a foot lands. Knees and elbows cannot bend the wrong way: `python3 joints.py` checks every frame of the film.
 - loud: startled in order: head, shoulders and elbows, knees. - dash: sinks back over the rear foot, then pushes off, chest first. - losing: tired walk, shoulders against hips. - last: reaches for the braking step, leans back over it, swings on, hands on his knees. - bend: cowers. - grab: the arm is stopped, hips and legs run on under him, he swings round. - pull: chest jerked forward, then hips low behind his heels.
 Light and materials (`engine/light.py`): normal maps, soft shadows, darkening in corners, light in the air, ACES, glow; roughness and shine per material; cracks, chipped bricks, damp, puddles. Puddles give back the wall, never him (a scrap of red coat looks like something else).

@@ -104,7 +104,7 @@ def view(t, cam, z=1., me=None, him=(), li=1., dim=1., extra=None, own=True, lam
     img = V.mirror(img, BASE + 34, wet, 1.5, .34)   # puddles give back the wall, not him: a scrap of red coat in the water would look like something else
     if me:
         a, b, e = _spr(*me[1:]); dx = int(round(me[0])) - 135; img = V.contact(img, me[0], 341, 27 * me[1], 6)
-        a, b, e = (sh(q[:H], dx, 0) for q in (a, b, e)); k = a > 0; near = lamp0 + n0 * D - cam; b = b * V.body(k, 5 * me[1], near, 150, .16 * light_me) + V.gloss(a, b, 5 * me[1], near, 60) * light_me * (e == 0); img[k] = RAMP[a, np.clip(np.floor(np.maximum(b * (.60 + .42 * light_me * f) * dim, e) * 8 + (BAYER - .5) * .2), 0, 7).astype(np.uint8)][k]
+        a, b, e = (sh(q[:H], dx, 0) for q in (a, b, e)); k = a > 0; near = lamp0 + n0 * D - cam; b0 = b; b = b * V.body(k, 5 * me[1], near, 150, .16 * light_me) + V.gloss(a, b, 5 * me[1], near, 60) * light_me * (e == 0); b = np.where(a == MATS['red'], np.minimum(b, b0 + .06), b); img[k] = RAMP[a, np.clip(np.floor(np.maximum(b * (.60 + .42 * light_me * f) * dim, e) * 8 + (BAYER - .5) * .2), 0, 7).astype(np.uint8)][k]
         r = k & ~sh(k, 0, 1); img[r] = np.minimum(255, img[r] * .5 + np.array((250, 190, 104)) * (.12 + .5 * light_me)).astype(np.uint8)
     img = V.air(img, streak * (.035 + .30 * wet) * li * dim * f) if np.ndim(streak) else img   # the road: damp all over, water in the hollows
     if post:
@@ -219,7 +219,7 @@ def _drawn(sprite, w):   # a shadow pulled w px to the left; its feet stay where
     return o, a - w, b
 def pull(t, T):   # the shadow is tugged, and he goes with it; he digs his heels in, and his shadow stretches: it holds on to his feet
     a = go(t, PULL * T, PULL * T + .16); c = go(t, HEEL * T, HEEL * T + .30); g = t - OFF * T; w = 40 * go(g, 0, .22) + 34 * go(g, .85, 1.05) + 26 * go(g, 1.55, 1.75) + 2 * np.sin(t * 31) * (g > 0); d = 40 * a + 14 * c + .12 * w + 3 * np.sin(t * 34) * c; x = 200 - d
-    y = bump(t, PULL * T, PULL * T + .34); j = sum(bump(g, k, k + .34) for k in (0, .85, 1.55)); p = B.mix(B.mix(braced(t), B.YANK, y), B.add(B.HEELS, nod=np.sin(t * 27) * .8, lean=1.5 * np.sin(t * 34), hy=np.sin(t * 34)), c); p = B.add(B.mix(p, B.YANK, .42 * j), ffx=-1.5 * j)   # the jerk takes his chest first; he throws his hips back and down behind his heels; every tug lifts him out of it, and he sinks back
+    y = bump(t, PULL * T, PULL * T + .34); j = sum(bump(g, k, k + .34) for k in (0, .85, 1.55)); p = B.mix(B.mix(braced(t), B.YANK, y), B.add(B.HEELS, nod=np.sin(t * 27) * .8, lean=1.5 * np.sin(t * 34), hy=np.sin(t * 34)), c); p = B.add(B.mix(p, B.YANK, .42 * j), ffx=-1.5 * j, nfl=5 * np.sin(np.pi * c))   # the jerk takes his chest first; he throws his hips back and down behind his heels; every tug lifts him out of it, and he sinks back
     k = B.key(-1, p); sd = _drawn(_shade(Z, k, 'reach'), max(0, w)); hd = held(k, x); hd[0] -= max(0, w) * np.clip((BASE + 4 - hd[1]) / -sd[2], 0, 1) ** 1.3; ry = round(BASE + 4 - hd[1] - 9)
     q = S.whistler(1.0, 0., still=1., lean=round(86. - 6 * a - 5 * c), head=24, reach=(158, ry), curl=.55, sack=round(6 * bump(t, PULL * T, PULL * T + .6))); img = view(t, 0, 1., (x, Z, k, 'reach'), [(sd, x, .97), (q, hd[0] - 160, .96)], own=False, lamp0=120, li=1.35, on=ONLY, leaf=False)
     r = np.random.default_rng(2)
