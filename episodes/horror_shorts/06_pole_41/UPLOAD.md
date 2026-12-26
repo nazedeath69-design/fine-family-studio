@@ -1,5 +1,5 @@
 # Upload text: Never Hang Up First, Part 3: Pole 41 (HOLD ON ending)
-Not uploaded yet: the director decides when.
+**Public on YouTube since 26 Dec 2026:** https://www.youtube.com/shorts/D17o8Rqdlkw
 
 **Title:** She Calls Me Every Night. So I Went to Find Her. #shorts
 
