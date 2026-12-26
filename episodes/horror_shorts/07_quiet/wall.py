@@ -152,18 +152,22 @@ def hand(t, T):   # on the wall: the shadow of his hand, and long fingers that c
     m |= _draw(limbs); S.stamp(m, S.whistler(1.35, 0., still=1., lean=40, head=round(6 + 8 * go(u, .5, .8)), reach=(-30, 40)), -122, BASE + 186); return view(t, 0, 2., None, extra=m * 1., lamp0=120, leaf=False, post=False)
 def felt(t, T):   # nobody there, and his arm is held out all the same; then it falls
     u = t / T; f = u > FREE; x = 158; g = go(u, FREE, FREE + .2); me = (x, Z, -1, 'reach' if not f else 'left'); s = S.whistler(.98, 0., still=1., lean=62., head=10, reach=(96 - 40 * g, 148 - 10 * g), curl=.9 * (1 - g)); return view(t, 0, 1., me, [(s, x - 176 - 60 * g, .95 * (1 - g))], lamp0=x + 40)
-PULL, HEEL, OFF = .16, .34, .52   # pull: the first tug; he digs his heels in; his shadow is pulled off his feet
+PULL, HEEL, OFF = .16, .34, .52   # pull: the first tug; he digs his heels in; his shadow is stretched
 def lean_(img, bg, x, z, k):   # Wren held by the hand, leaning away from the pull: whole rows shifted, soles stay put
     m, s, e = _spr(z, -1, 'reach' if k is not None else 'scared'); d = np.round((np.clip(340 - np.arange(H), 0, 200) / 122 / z) ** 1.3 * 40 * (k or 0)).astype(int); m, s, e = (np.stack([sh(q[y:y + 1], d[y], 0)[0] for y in range(H)]) for q in (m[:H], s[:H], e[:H])); dx = int(round(x)) - 135; m, s, e = (sh(q, dx, 0) for q in (m, s, e)); q = m > 0; img = img.copy()
     img[q] = RAMP[m, np.clip(np.floor(np.maximum(s * bg, e) * 8 + (BAYER - .5) * .2), 0, 7).astype(np.uint8)][q]; r = q & ~sh(q, 0, 1); img[r] = np.minimum(255, img[r] * .5 + np.array((250, 190, 104)) * .55).astype(np.uint8); return img
-def pull(t, T):   # the shadow is tugged, and he goes with it; he digs his heels in, and his shadow goes without him
-    a = go(t, PULL * T, PULL * T + .16); c = go(t, HEEL * T, HEEL * T + .30); f = go(t, OFF * T, OFF * T + .25); g = max(0., t - OFF * T); d = 62 * a + 20 * c + 3 * np.sin(t * 34) * c * (1 - f); x = 200 - d; way = 20 * g + 34 * g ** 2 + 5 * np.sin(g * 7); xs = x - way
-    q = S.whistler(1.0, 0., still=1., lean=round(58. - 22 * a - 14 * c), head=10, reach=(98, 148), curl=.9, sack=round(6 * bump(t, PULL * T, PULL * T + .6))); img = view(t, 0, 1., None, [(_shade(Z, -1, 'reach'), xs, .97), (q, xs - 178, .96)], lamp0=140, on=ONLY, leaf=False)
+def _drawn(sprite, w):   # a shadow pulled w px to the left; its feet stay where they are
+    m, a, b = sprite; w = round(w); o = np.zeros((m.shape[0], m.shape[1] + w), bool); up = np.clip((-b - np.arange(len(m))) / -b, 0, 1) ** 1.3
+    for y, r in enumerate(m): s = w - round(w * up[y]); o[y, s:s + len(r)] = r
+    return o, a - w, b
+def pull(t, T):   # the shadow is tugged, and he goes with it; he digs his heels in, and his shadow stretches: it holds on to his feet
+    a = go(t, PULL * T, PULL * T + .16); c = go(t, HEEL * T, HEEL * T + .30); g = t - OFF * T; w = 40 * go(g, 0, .22) + 34 * go(g, .85, 1.05) + 26 * go(g, 1.55, 1.75) + 2 * np.sin(t * 31) * (g > 0); d = 62 * a + 20 * c + .12 * w + 3 * np.sin(t * 34) * c; x = 200 - d
+    q = S.whistler(1.0, 0., still=1., lean=round(58. - 22 * a - 14 * c), head=10, reach=(98, 148), curl=.9, sack=round(6 * bump(t, PULL * T, PULL * T + .6))); img = view(t, 0, 1., None, [(_drawn(_shade(Z, -1, 'reach'), max(0, w)), x, .97), (q, x - 178 - .5 * w, .96)], lamp0=140, on=ONLY, leaf=False)
     r = np.random.default_rng(2)
     for i in range(26):   # dust from his heels
         s0 = PULL * T + r.uniform(0, .16) if i < 15 else HEEL * T + r.uniform(0, .3); u = (t - s0) / r.uniform(.3, .6); px, vy = r.uniform(-4, 22), r.uniform(8, 26)
         if 0 < u < 1: G.dots(img, np.array([0, 1, 0, 1]) + int(200 - 62 * go(s0, PULL * T, PULL * T + .16) + px + 16 * u), np.array([0, 0, 1, 1]) + int(BASE + 17 - vy * u * (1.6 - u)), (150, 138, 120), .8 * (1 - u))
-    return lean_(img, .92, x, Z, None if t < PULL * T * .0 else .25 * a + .75 * c - .55 * f)
+    return lean_(img, .92, x, Z, None if t < PULL * T * .0 else .25 * a + .75 * c + .003 * w)
 if __name__ == '__main__':
     import time; O = sys.argv[1]; names = sys.argv[2].split(',') if len(sys.argv) > 2 else 'open_ rewind walk dash relief last hat turn ear stop far here hand felt pull'.split(); rows = []
     for n in names: a = time.time(); fr = [globals()[n](T * u, T) for T in (3.,) for u in (.02, .3, .5, .65, .8, .97)]; print(n, round((time.time() - a) / 6 * 1000), 'ms'); rows.append(np.hstack(fr))

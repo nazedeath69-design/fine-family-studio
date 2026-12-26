@@ -14,7 +14,7 @@ def front(t, T):   # he stops dead: it stands right before him
     if on: img, b = R.holder(img, t, -.22, 2.35 - .10 * go(u, POP, 1), li=1.12, a=1.)
     img, m = R.self_(img, t, 1.3, 206, drop=round(10 * (1 - go(u, 0, .16)) + 5 * go(u, POP, POP + .06))); return R.shot(img, t, m if b is None else b | m)
 def mine_(t, T):   # from above: his shadow on the wet road, and the long fingers close round it
-    u = t / T; g = go(u, .02, GRIP - .04); c = go(u, GRIP - .06, GRIP + .10); d = .30 * go(u, GRIP + .14, GRIP + .24) + .16 * go(u, GRIP + .27, GRIP + .33) + 1.5 * go(u, GRIP + .36, 1.02) ** 1.5; cam = R.CS
+    u = t / T; g = go(u, .02, GRIP - .04); c = go(u, GRIP - .06, GRIP + .10); d = .30 * go(u, GRIP + .14, GRIP + .24) + .16 * go(u, GRIP + .27, GRIP + .33) + .18 * go(u, GRIP + .41, GRIP + .45) + .012 * np.sin(t * 29) * (u > GRIP + .1); cam = R.CS
     k = R.mine(cam, .30 - d, z0=1.55, zl=2.5, t=t) | R.gmap(cam, R.fingers(-1.45 + 1.25 * g - d, 1.5 + 1.45 * g, round(.05 + .75 * c, 2)), -4., 0., 80); return R.shot(R.scene(t, cam, k, lamps=(6.6,), back=.85), t, None, cam)
 if __name__ == '__main__':
     import time; o = []

@@ -37,7 +37,7 @@ def mix():
     tog = lambda t, db=-20, pan=0.: put(fx, load(O('toggle'), 0, .4), t, db, .003, .1, pan)
     put(bed, load(P('wind_trees'), 4, END), 0, -30, .02, .05); put(bed, load(A1('drone'), 4, END), 0, -35, .02, .3); put(bed, load(P('leaves'), 0, 6.), S['long'], -36, .5, 1.)
     for a, b in ((0, S['rule']), (S['row'], S['thought']), (S['run'], S['switch']), (at('needs', .10), at('needs', .43)), (at('needs', .64), at('slam', A.HIT)), (S['off'], at('off', A.OFF)), (LIT, END)): put(bed, hum[:round((b - a) * SR)], a, -33, .05, .08)   # the lamps
-    tog(.20); put(fx, load(A1('boom'), 0, 1.8), .22, -24, .004, 1.3); put(fx, load(A1('hit'), .25, 2.), S['long'] + .1, -28, .01, 1.5)
+    tog(.0); put(fx, load(A1('boom'), 0, 1.8), .02, -24, .004, 1.3); put(fx, load(A1('hit'), .25, 2.), S['long'] + .1, -28, .01, 1.5)
     put(bed, load(B('strings'), 0, S['run'] - S['inside']), S['inside'], -34, 2.5, .3); put(fx, load(B('cloth'), 9, .7), at('belt', A.BELT) - .05, -26, .01, .3, .3); put(fx, load(O('rubber'), 0, .9), at('belt', A.BELT) + .15, -28, .03, .3, .3); put(fx, load(O('creak_slow'), 1, 1.6), at('inside', .06), -30, .1, .5, .3)
     for i, u in enumerate((.16, .34, .46, .56)): tog(at('row', u), -23 - 1.5 * i, -.3 + .1 * i); put(fx, load(A1('boom'), 0, 1.2), at('row', u), -29, .004, .8, -.2)
     put(fx, load(A1('boom'), 0, 2.2), at('waiting', A.WAIT), -21, .05, 1.5); heart(S['waiting'] + .3, S['run'], -28)

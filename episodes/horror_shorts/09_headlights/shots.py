@@ -5,7 +5,7 @@ HIT = .42                  # slam: Wren's hand has it
 import chase as C, wren
 ROW = [(-1.35, 4.6, 0), (-1.35, 8.2, 1), (-1.35, 12.6, 2), (-1.35, 18., 3), (-1.35, 25., 0)]      # the line of empty cars at the side of the road
 def lights(t, T):   # an empty car; its lights come on
-    u = t / T; f = .10 + .90 * go(t, .18, .50); z = 5. - .35 * u; img = car(road(t, light=beams(C0, [(-.75, z, f)])), -.75, z, on=f, t=t); return back_(leaf(img, t), t, x=214, rim=f)
+    u = t / T; f = .45 + .55 * go(t, 0, .30); z = 5. - .35 * u; img = car(road(t, light=beams(C0, [(-.75, z, f)])), -.75, z, on=f, t=t); return back_(leaf(img, t), t, x=214, rim=f)
 def long(t, T):   # he has the light in his back: his shadow, all the way down the road
     u = t / T; g = go(u, .02, .92); img = road(t, back=1., shade=R.mine(C0, 0., zl=2.6 + 19 * g ** 2, t=t)); return back_(leaf(img, t), t, x=135, drop=26, dim=.62)
 def rule(t, T):   # he listens. Nothing

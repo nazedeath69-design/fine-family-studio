@@ -13,7 +13,7 @@ An original pixel horror story by LifeOfTravelerOG, inspired by the legend of El
 
 Sounds: real recordings from Freesound.
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), trimmed: "WOODFric_Wood Creak 01_KVV AUDIO_FREE" by KVV_Audio (https://freesound.org/s/796507).
-CC0, with thanks to Vrymaa (the whistle, the leather), kyles and Simon Spiers (the rain), felix.blume (the drops), sturmankin (the steps), waveplaySFX, Infinita08, Kinoton, szegvari, rightaway, Plexant and patobottos.
+CC0, with thanks to Vrymaa (the whistle, the leather), kyles and Simon Spiers (the rain), felix.blume (the drops), sturmankin (the steps), abbahoot (the dragging), waveplaySFX, Infinita08, Kinoton, szegvari, rightaway, Plexant and patobottos.
 
 #horror #scarystories
 
