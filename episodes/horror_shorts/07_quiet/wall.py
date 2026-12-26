@@ -4,6 +4,7 @@ from engine.px import *
 import wren, face as F, woods as G, shadow as S
 from functools import lru_cache
 from PIL import ImageFilter
+from engine import light as V
 from face import P_, E_, D_, lid, mood, breath, flick, go, bump
 from two import paste
 # shares of T
@@ -29,7 +30,11 @@ def _wall(z):
     for x in range(0, P, 24): Q = Layer(); tufts(Q, 126, 144, BASE + 1, 'grass', x, 3, 9, .4) if r.random() < .6 else None; G.paste(L, Q, x - 135, P)
     return L
 @lru_cache(None)
-def _wm(z): L = _wall(z); c = np.s_[PAD:PAD + H, PAD:L.m.shape[1] - PAD]; return [np.hstack([q[c], q[c]]) for q in (L.m, L.s)], L.m.shape[1] - 2 * PAD
+def _wm(z):   # what it is, how light it is painted, which way it leans (twice), how open it lies to the night sky
+    L = _wall(z); c = np.s_[PAD:PAD + H, PAD:L.m.shape[1] - PAD]; m, s = L.m[c], L.s[c]; y = np.arange(H)[:, None]; n = V.normals(np.hstack([s, s]) + .10 * np.sin(np.arange(2 * s.shape[1]) * 2 * np.pi * 9 / s.shape[1])[None] * np.sin(y / 23.), 5.); w = y < BASE
+    ao = np.where(w, 1 - .55 * np.exp(-np.maximum(y - TOP, 0) / (9 * z)) * (y >= TOP) - .50 * np.exp(-np.maximum(BASE - y, 0) / (11 * z)), 1 - .60 * np.exp(-np.maximum(y - BASE, 0) / (5 * z)) - .55 * np.exp(-np.maximum(y - BASE - 33, 0) / 7) * (y >= BASE + 33))
+    leaf = np.array(Image.fromarray(((m == MATS['leaf']) | (m == MATS['grass'])).astype(np.uint8) * 255).filter(ImageFilter.GaussianBlur(3))) / 255.; ao = ao * (1 - .55 * sh(leaf, 1, 3) * (m != MATS['leaf']))
+    return [np.hstack([q, q]).astype(q.dtype) for q in (m, s)] + [n[0].astype(np.float32), n[1].astype(np.float32), np.hstack([ao, ao]).astype(np.float32)], m.shape[1]
 @lru_cache(None)
 def _cut(z, q, pose): return G.small(F.WREN + G.inspect.getsource(F.closer) + G.inspect.getsource(_paint) + G.inspect.getsource(_paint2) + repr(('free', z, q, pose)), lambda: _paint(z, q, pose))
 def _paint(z, q, pose):
@@ -52,34 +57,37 @@ def view(t, cam, z=1., me=None, him=(), li=1., dim=1., extra=None, own=True, lam
     """me = (screen x, walker zoom, stride 0..63 or -1, pose); him = [(sprite, screen x, strength)] shadows on the wall; extra(mask) = more shadow; lamps stand at lamp0 + n * LAMP * z in the world; on(n) = how bright lamp n still burns"""
     D = LAMP * z; cam = float(cam); img = G.night(150, 300).copy() if sky else np.zeros((H, W, 3), np.uint8)
     if sky: G.slide(img, 0, cam * .18, 1., 150); img = G.fog(img, t, .5, -20, 200, 5); G.slide(img, 1, cam * .4 + 60, .95, 150)
-    (m, s), P = _wm(z); x0 = int(cam) % P; m, s = m[:, x0:x0 + W], s[:, x0:x0 + W]; n0 = round((cam + 135 - lamp0) / D); lit = np.zeros((H, W), np.float32); light_me = 0.
+    Q_, P = _wm(z); x0 = int(cam) % P; m, s, nx, ny, ao = (q[:, x0:x0 + W] for q in Q_); cut = np.zeros((H, W), np.float32); n0 = round((cam + 135 - lamp0) / D); lit = np.zeros((H, W), np.float32); light_me = 0.
+    if extra is not None: dark = V.shadow(extra, H if z > 1.5 else BASE, 330); cut = np.maximum(cut, dark)
     for n in (n0 - 1, n0, n0 + 1):
         lx = lamp0 + n * D - cam
         if not -260 < lx < W + 260: continue
-        R = 178 * max(.62, z ** .5); pool = np.clip(1.12 - np.hypot((XX - lx) / R, (YY - 205) / (1.05 * R)), 0, 1) ** .8 * .92; gp = np.clip(1.1 - np.hypot((XX - lx) / (R * 1.05), (YY - 352) / 88.), 0, 1) ** .8 * .9; pool = np.where(YY < BASE, pool, gp) * on(n); M = np.zeros((H, W), bool)
+        R = 178 * max(.62, z ** .5); pool = np.clip(1.12 - np.hypot((XX - lx) / R, (YY - 205) / (1.05 * R)), 0, 1) ** .8 * .92; gp = np.clip(1.1 - np.hypot((XX - lx) / (R * 1.05), (YY - 352) / 88.), 0, 1) ** .8 * .9; pool = np.where(YY < BASE, pool, gp) * V.facing((nx, ny), lx, 40.) * on(n); M = np.zeros((H, W), bool)
         if me and own:
             off = me[0] - lx; q = _shade(me[1], me[2], me[3])
             if abs(off) < 230: S.stamp(M, q, me[0] + off * .42, BASE + 4)
             light_me = max(light_me, np.clip(1.15 - abs(off) / R, 0, 1) * on(n))
-        soft = 1 - .97 * M * own
-        for q, x, a in him: N = np.zeros((H, W), bool); S.stamp(N, q, x, BASE + 4); soft = np.minimum(soft, 1 - .97 * a * N)
-        if extra is not None: soft = np.minimum(soft, 1 - .97 * extra)
+        soft = 1 - .97 * V.shadow(M, BASE)
+        for q, x, a in him: N = np.zeros((H, W), bool); S.stamp(N, q, x, BASE + 4); N = V.shadow(N, BASE); cut = np.maximum(cut, N); soft = np.minimum(soft, 1 - .97 * a * N)
+        if extra is not None: soft = np.minimum(soft, 1 - .97 * dark)
         lit = np.maximum(lit, pool * np.where(YY < BASE, soft, np.where(YY < BASE + 8, .5 + .5 * soft, 1)))
-    f = flick(t) * li; v = s * (.30 + .98 * lit * f) * dim; k = m > 0; img[k] = RAMP[m, np.clip(np.floor(v * 8 + (BAYER - .5) * .3), 0, 7).astype(np.uint8)][k]
+    f = flick(t) * li; v = s * (.30 * ao + .98 * lit * (.45 + .55 * ao) * f) * dim; k = m > 0; img[k] = RAMP[m, np.clip(np.floor(v * 8 + (BAYER - .5) * .3), 0, 7).astype(np.uint8)][k]
+    if not post:   # close: the lamp is above the picture, its light falls through the air behind whoever stands in front
+        for n in (n0 - 1, n0, n0 + 1): img = V.air(img, V.beam(lamp0 + n * D - cam, -40, .15 * on(n) * li * dim, 0., .50, 240., cut)) if -200 < lamp0 + n * D - cam < W + 200 and on(n) > .01 else img
     if leaf: img = G.leaves(img, t, 3, 5)
     if me:
-        a, b, e = _spr(me[1], me[2], me[3]); dx = int(round(me[0])) - 135; g = np.clip((np.abs(XX - me[0]) / (26 * me[1])) ** 2 + ((YY - 341) / 5) ** 2, 0, 9) < 1; img[g] = (img[g] * .45).astype(np.uint8)
-        a, b, e = (sh(q[:H], dx, 0) for q in (a, b, e)); k = a > 0; img[k] = RAMP[a, np.clip(np.floor(np.maximum(b * (.60 + .42 * light_me * f) * dim, e) * 8 + (BAYER - .5) * .2), 0, 7).astype(np.uint8)][k]
+        a, b, e = _spr(me[1], me[2], me[3]); dx = int(round(me[0])) - 135; img = V.contact(img, me[0], 341, 27 * me[1], 6)
+        a, b, e = (sh(q[:H], dx, 0) for q in (a, b, e)); k = a > 0; near = lamp0 + n0 * D - cam; b = b * V.body(k, 5 * me[1], near, 150, .16 * light_me); img[k] = RAMP[a, np.clip(np.floor(np.maximum(b * (.60 + .42 * light_me * f) * dim, e) * 8 + (BAYER - .5) * .2), 0, 7).astype(np.uint8)][k]
         r = k & ~sh(k, 0, 1); img[r] = np.minimum(255, img[r] * .5 + np.array((250, 190, 104)) * (.12 + .5 * light_me)).astype(np.uint8)
     if post:
         for n in (n0 - 1, n0, n0 + 1):   # the lamp posts, close to us: they slide faster than the wall
             px = int(round(135 + (lamp0 + n * D - cam - 135) * 1.7))
-            if -60 < px < W + 60: img = lamppost(img, px, z, li * dim * flick(t) * on(n))
+            if -60 < px < W + 60: img = lamppost(img, px, z, li * dim * flick(t) * on(n), t, cut)
     return img
-def lamppost(img, px, z, on):
+def lamppost(img, px, z, on, t=0., cut=None):
     w = max(2, round(3.2 * z)); img = img.copy(); a, b = max(0, px - w), min(W, px + w)
     if b > a: img[22:, a:b] = (9, 14, 22); img[22:, min(W - 1, max(0, px - w))] = (38, 52, 62)
-    y, x = np.ogrid[:H, :W]; k = (np.abs(x - px) < 20 * z ** .5) & (y >= 14) & (y < 22); img[k] = (12, 18, 26); k = (np.abs(x - px) < 14 * z ** .5) & (y >= 22) & (y < 26); img[k] = np.array((30, 38, 48)) + np.array((225, 198, 128)) * min(1, on); return bloom(img, px, 26, 78, (255, 190, 96), .5 * min(1, on))
+    y, x = np.ogrid[:H, :W]; k = (np.abs(x - px) < 20 * z ** .5) & (y >= 14) & (y < 22); img[k] = (12, 18, 26); k = (np.abs(x - px) < 14 * z ** .5) & (y >= 22) & (y < 26); img[k] = np.array((30, 38, 48)) + np.array((225, 198, 128)) * min(1, on); return V.lamp(img, px, 24, 78, .5 * min(1, on), int(14 * z ** .5), t, cut)
 
 # ================================================================ the shots on the wall
 Z = 1.28; VW = 78.                                               # his size; his pace in px a second
@@ -116,19 +124,22 @@ def scared(t, zz, look, fear, cx=130, cy=200, li=.92, turn=0, shut=-1.):   # his
     m = 'uneasy' if f < .4 else 'press' if f < .65 else 'half' if f < .85 else 'wide'; e = (lid(13 + 4 * f, F.blink(t - shut)), round(look * z) / z, 0, round(.94 - .30 * f, 2)); bk = mood(.3 + .95 * f); turn = round(turn)
     H_ = [P_(*zz, 'f_head'), E_(*zz, 'f_eyes', *e), E_(*zz, 'f_brows', bk), E_(*zz, 'f_talk' if m == 'half' else 'f_mouth', m), P_(*zz, 'f_hat')]
     if turn: H_ = [F.got(('scared', zz, turn, e, bk, m), lambda: F.turn_(F.wren.merge(*H_), turn, 131 * z + zz[1], 80 * z))]
-    return [C('f_back'), *[(L, dx + round(turn * .2), dy + (br > 1), li) for L in H_], C('f_body')]
+    o = [C('f_back'), *[(L, dx + round(turn * .2), dy + (br > 1), li) for L in H_], C('f_body')]; on_ = lambda p: sh(p[0].m, p[1], p[2])[PAD:PAD + H, PAD:PAD + W] > 0
+    head = np.any([on_(p) for p in o[1:-1]], 0); coat = on_(o[-1]); lx = 262 if cx < 100 else 20 if cx > 140 else 60; under = .34 * V.soft(coat, 5 * z); behind = .40 * V.soft(head, 6 * z)
+    F_ = [V.body(on_(o[0]), 9 * z, lx, 10, .12) * (1 - behind), V.body(head, 16 * z, lx, 10, .12) * (1 - under), V.body(coat, 12 * z, lx, 10, .14) * (1 - .30 * V.soft(sh(head, 0, round(9 * z)), 5 * z))]
+    return [(L, x, y, l * F_[0 if i == 0 else 2 if i == len(o) - 1 else 1]) for i, (L, x, y, l) in enumerate(o)]
 def ear(t, T):   # very close. One note is left; he looks left, right; the edge of a hat slides over his face
     u = t / T; zz = (1.42, round(135 - 135 * 1.42), -62); a = go(u, NEAR, NEAR + .12); d = go(u, .04, .10) - 2 * go(u, .26, .32); bg = blur(view(t, 0, 2., lamp0=120, post=False, leaf=False)); img = paste(bg, scared(t, zz, -7 * d * (1 - a) + 7 * a, .5 + .25 * go(u, .26, .32) + .25 * a, li=1., turn=-7 * d * (1 - a)))
     x = np.arange(W); e = -70 + 276 * a + round(3 * np.sin(t * 1.7)) + 22 * np.sin((x - 40) / 270 * np.pi) - .16 * (W - x)   # the torn brim of a hat, from above
     for c, w, h in ((40, 8, 12), (118, 5, 9), (205, 12, 17)): e = e - h * np.clip(1 - np.abs(x - c) / w, 0, 1)
-    m = np.arange(H)[:, None] < e; img = img.copy(); img[m] = (img[m] * (.34, .38, .50)).astype(np.uint8); return F.motes(img, t)
+    m = V.steps(V.soft((np.arange(H)[:, None] < e) * 1., 2.4) ** 2, 6).clip(0, 1)[..., None]; return F.motes((img * (1 - m * (1 - np.array((.34, .38, .50))))).astype(np.uint8), t)
 def bend(t, T):   # quiet: it comes up behind him without a sound, and bends right down over him
     u = t / T; b = go(u, .12, .86); q = round(b * 30) / 30; return view(t, 0, 1., (186, Z, -1, 'look' if u < .3 else 'scared'), [(S.whistler(1.16, 4. - 4 * go(u, 0, .2), still=go(u, .05, .25), lean=round(34 + 52 * q, 1), head=round(10 * q), reach=(24 + 118 * q, 196 - 116 * q), sack=round(3 * np.sin(t * 2.4))), -96 + 66 * go(u, 0, .3), .97)], lamp0=104, li=1.3, on=ONLY)
 def here(t, T):   # quiet = here: the long chin comes down beside him
     u = t / T; k = round(go(u, 0, .75) * 24) / 24; zz = (1.0, 56, 44); m = np.zeros((H, W), bool); S.stamp(m, S.whistler(1.5, 0., still=1., lean=34 + 6 * k, head=round(14 * k), reach=(20, 60)), -132 + 26 * k, BASE + 312); bg = view(t, 0, 2., None, extra=m * 1., lamp0=110, li=1.25, leaf=False, post=False)
     a = go(u, .22, .32); img = paste(bg, scared(t, zz, -8 * a, .6 + .4 * a, 150, 230, .95, turn=5 * (1 - a) - 6 * a))
     f = go(u, .42, .80); h = np.array((-150 + 208 * f, 330 - 34 * f)); g = _draw(lambda d: (S._limb(d, [(-120, 400), h], (22, 13)), S._hand(d, h, -24 - 5 * np.sin(t * 7), .06 + .10 * f, -1.2, 118)))   # the shadow of its fingers slides up over him
-    g = np.array(Image.fromarray(g).convert('L').filter(ImageFilter.MaxFilter(7))) > 0; img = img.copy(); img[g] = (img[g] * (.26, .30, .42)).astype(np.uint8); return img
+    g = V.soft(np.array(Image.fromarray(g).convert('L').filter(ImageFilter.MaxFilter(7))) / 255., 1.6)[..., None]; return (img * (1 - g * (1 - np.array((.26, .30, .42))))).astype(np.uint8)
 def _draw(fn, q=2):   # limbs in screen pixels -> mask
     im = Image.new('L', (W * q, H * q)); d0 = ImageDraw.Draw(im)
     class D:

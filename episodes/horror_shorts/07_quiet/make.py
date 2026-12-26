@@ -2,6 +2,7 @@
 import sys, os; D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [D] + [os.path.join(D, p) for p in ('../06_pole_41', '../05_hold_on', '../04_never_hang_up', '..', '../cast', '../01_never_wait_alone', '../02_now_there_are_two')]
 from engine.px import *
 from engine.short import *
+from engine import light as V
 import wall as A, chase as C, whistle as Q
 TMP = os.environ.get('HS_TMP', '/tmp/hs07'); OUT = f'{D}/quiet.mp4'
 L, VO, T0, T1 = timeline(D, [.05, .30, .45, .32, .28, .32, .22, .30, .32, .90, 1.75, .55, 1.25])
@@ -23,7 +24,7 @@ ALIVE = [(S['loud'], (0, 1, 2, 3, 4, 5, 6)), (at('loud', A.DARK), (0, 2, 3, 4, 5
 LONG = Q.notes(ALIVE, S['loud'], S['ear'] - .1)
 NEAR = [(word(7, 0) - .05, 1.1, 3), (word(7, 3) + .1, min(1.7, word(8, 2) - word(7, 3) - .1), 3)]
 def frame(i):
-    name, a, b = next(c for c in cut if c[1] <= i < c[2]); t = (i - a) / FPS; now = i / FPS; img = shot(name, t, (b - a) / FPS).copy(); Y = (255, 214, 120)
+    name, a, b = next(c for c in cut if c[1] <= i < c[2]); t = (i - a) / FPS; now = i / FPS; V.begin(); img = V.grade(shot(name, t, (b - a) / FPS)); Y = (255, 214, 120)
     if name == 'open_': img = big(big(img, 30, 'WHOSE SHADOW', Y, now + .2), 58, 'IS THAT?', Y, now + .2)
     else: img = Q.hud(img, now, ALIVE, LONG + NEAR)
     return caption(mark(img, 402), now, CAP, 372)
