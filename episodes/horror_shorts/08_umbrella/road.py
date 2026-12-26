@@ -112,3 +112,5 @@ def _mine():   # his outline: wool hat, fur collar, coat, legs; row 0 = feet, to
 def mine(cam, x, z0=1.35, zl=3.7, lean=.0, t=0.):   # Wren's own shadow: from his feet, away from the lamp behind us. x, z in metres
     m = _mine(); X, Z = ground(*cam.key()); k = (Z - z0) / zl; i = np.floor(np.clip(k, 0, 2) ** 1.7 * m.shape[0]).astype(int); j = np.floor((X - x - lean * k) / .92 * m.shape[1] + m.shape[1] / 2 + .012 * m.shape[1] * np.sin(t * 1.3) * k).astype(int); q = (k >= 0) & (i < m.shape[0]) & (j >= 0) & (j < m.shape[1]) & (YY > cam.hor + 1); o = np.zeros((H, W), bool); o[q] = m[i[q], j[q]]; return o
 def shot(img, t, block=None, cam=C0, n=230, a=1.): return drops(splashes(img, t, cam, block, a=.9 * a), t, n, 3, block, a)
+def _face(t, T, look, fear, z=1.42, bg=None, zy=-62, wet=True, turn=0):   # look = where the eyes are, -8..8
+    img = paste(bg, A.scared(t, (z, round(135 - 135 * z), zy), look, fear, turn=turn)); return drops(img, t, 110, 5, None, .8) if wet else img

@@ -142,8 +142,8 @@ def face_and_it(t, a, look, fear, hatx, k=1., tilt=0., turn=4, sh_=(0, 0)):   # 
     m = np.zeros((H, W), bool); S.stamp(m, S.whistler(1.0, 0., still=1., lean=54, head=22, reach=(20, 60)), -58 + hatx, 332 + round(2 * np.sin(t * 2))); bg = view(t, 262, lamp0=5.1, rain=.7, own=False, air=m, mist=(60, 120))
     p = dict(k=B.key(-1, points(B.add(B.STAND, shrug=.6 * np.sin(t * 2)), k)), x=214, y=412, z=1.25, a=a, umb=1., r=62, tilt=tilt, seed=1); bg, b = ghost_at(bg, p, t, 150)
     return R.drops(paste(bg, A.act(A.scared(t, (1.0, -54, 60), look, fear, 60, 236, .97, turn=turn), sh_, (0, -.5 * sh_[1]))), t, 120, 5, None, .8)
-def open_(t, T):   # an umbrella, and nobody under it; it turns to him
-    u = t / T; j = go(u, .44, .56); return face_and_it(t, .20, 4 + 2 * j, .85 + .15 * j, -26 * go(u, .05, .8), 1., .16 * go(u, .30, .48) - .05 * go(u, .55, .75), sh_=(-5 * j + 2 * spring(t, .44 * T), 2 * j))
+def open_(t, T):   # somebody made of rain points at him, and before he can blink there is only the umbrella; it turns to him
+    u = t / T; j = go(u, .44, .56); return face_and_it(t, 1. - .86 * go(t, .30, .62), 4 + 2 * j, .85 + .15 * j, -26 * go(u, .05, .8), 1., .16 * go(u, .30, .48) - .05 * go(u, .55, .75), sh_=(-5 * j + 2 * spring(t, .44 * T), 2 * j))
 def somebody(t, T):   # close: the rain runs off a head, a shoulder, an arm; and the arm moves
     u = t / T; a = go(u, .02, .55); p = dict(k=B.key(-1, points(B.add(B.STAND, shrug=.6 * np.sin(t * 3)), .55 * go(u, .60, .92))), x=140, y=590, z=2.15, a=1., umb=1., r=112, tilt=.05 * np.sin(t * 1.6), kind=1, seed=2, show=YY < 150 + 340 * a, pop=.5 * (1 - a)); img, b = ghost_at(soft_bg(t), p, t, 60); return R.drops(img, t, 190, 9, b, .9)
 def run_way(t): g = max(0., t - A.PUSH); return 300. * (g - .11 * (1 - np.exp(-g / .11)))
@@ -153,7 +153,7 @@ def dash(t, T):   # he starts back, sinks over the rear foot, and is off; it com
     return view(t, w + 60, me=(178, Z, B.key(1, p), 'scared' if t < A.PUSH - .03 else 'alone'), people=[g], lamp0=1.0, fx=lambda i: spray(i, t, A.PUSH + .03, 160, side=-1, n=22))
 LOOK = (.30, .56, .80)                                            # flee: he looks back, and it is nearer
 def flee(t, T):
-    u = t / T; w = 300 * t + 200; x = -44 + sum(d * go(u, l - .07, l + .05) for l, d in zip(LOOK, (36, 34, 34))) + 3 * np.sin(t * 7); back = any(l - .05 < u < l + .09 for l in LOOK); k = w / (11.5 * Z); n = int(k // 4); f0 = (k - n * 4) * 11.5 * Z / 300
+    u = t / T; w = 300 * t + 200; x = -14 + sum(d * go(u, l - .07, l + .05) for l, d in zip(LOOK, (22, 26, 28))) + 3 * np.sin(t * 7); back = any(l - .05 < u < l + .09 for l in LOOK); k = w / (11.5 * Z); n = int(k // 4); f0 = (k - n * 4) * 11.5 * Z / 300
     return view(t, w, me=(192, Z, B.key(1, B.run(k, 17 + 3 * go(u, .8, .9))), 'look' if not back else 'scared'), people=[follow(t, x, w / 15. + 2, .95, go(u, .50, .86))], lamp0=2.0, fx=lambda i: spray(i, t, t - f0, 176, side=-1, n=14, seed=n, up=.75))
 def front(t, T):   # and it stands before him: heel down, he leans back over it, water flies
     v = 230.; t1 = .34; g = float(np.clip(t - t1, 0, A.BRAKE)); w = v * (min(t, t1) + g - g * g / (2 * A.BRAKE)); W1 = v * (t1 + A.BRAKE / 2); p = A.stopping(t, t1, v, w); te = t1 + A.BRAKE
@@ -203,4 +203,4 @@ def many(t, T):
         b |= m
     img, m = R.self_(img, t, 1.3, 135, drop=26); return R.shot(img, t, b | m, cam, 380, 1.)
 def again(t, T):   # the first picture. She was there all the time, and her finger; and so was he
-    u = t / T; j = go(u, .30, .44); return face_and_it(t, 1. - .80 * go(u, .72, .97), 7 * (1 - j) - 8 * j + 12 * go(u, .80, .94), 1. - .15 * go(u, .8, .97), -150 * (1 - go(u, .16, .72)), 1., 0., turn=4 * (1 - j) - 5 * j + 9 * go(u, .80, .94), sh_=(3 * j * (1 - go(u, .8, .95)), 0))
+    u = t / T; j = go(u, .30, .44); return face_and_it(t, 1., 7 * (1 - j) - 8 * j + 12 * go(u, .80, .94), 1. - .15 * go(u, .8, .97), -150 * (1 - go(u, .16, .72)), 1., 0., turn=4 * (1 - j) - 5 * j + 9 * go(u, .80, .94), sh_=(3 * j * (1 - go(u, .8, .95)), 0))

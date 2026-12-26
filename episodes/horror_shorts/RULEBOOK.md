@@ -39,7 +39,7 @@ Final version, 26 December 2026; length and opening changed by the director the 
 
 | Second | What must be there |
 |---|---|
-| **0** | Something is already wrong. **Wren's face, big, and the danger readable beside or behind him**, both moving a little. A real sound from the scene, or his voice, at 0:00.0 |
+| **0** | Something is already wrong. **Wren's face, big, and the danger readable beside or behind him**, both moving a little. **The most frightening picture of the Short that gives no answer away is already on screen in the very first frame**, not only hinted at. A real sound from the scene, or his voice, at 0:00.0 |
 | **by 1** | The big question on screen, 3 to 6 words, covering nothing that matters. With the first caption it tells a viewer without sound what is at stake |
 | **by 4** | Wren has said what is wrong, in one sentence |
 | **by 5** | A new event. The viewer sees the danger before Wren does. The progress sign is on screen |
@@ -48,7 +48,7 @@ Final version, 26 December 2026; length and opening changed by the director the 
 | **never over 3 s** | Without something new to see or hear |
 | **last 3 to 5 s** | The big question is answered in the picture, clear without sound. The last shot leads back into the first (exception: a last part that opens a film may end on the film's first sign). Stop at once |
 
-**Seconds 4 to 9 are where we lose most people.** No walking, no clock, no "I was alone", no dark picture there.
+**Seconds 4 to 9 are where we lose most people** (seen again in the diagnosis of 26 Dec 2026). No walking, no clock, no "I was alone", no dark picture there. **From second 4 to 8 the danger is never out of the picture for more than a quarter of a second, comes nearer, and the first turn begins there.** Check it with a strip of every 5th frame of these seconds.
 
 **The first picture comes back (instead of a rewind):** nothing is told twice and nobody is sent back in time in the seconds where most people leave.
 - Second 0 is the real beginning of the story: the first thing that is wrong, seen on his face and beside him.
@@ -91,11 +91,12 @@ Final version, 26 December 2026; length and opening changed by the director the 
 - No "to be continued", no black card, no trailing silence, no "comment below".
 - It ends on a sting, a contradiction or half a sentence that runs into the opening. The last part before a film may end on the film's first sign instead.
 - One small thing in the first 3 seconds makes sense only the second time.
+- Not more than 0.4 seconds after the last word: the very end is the second place where people leave. The last line is a cliffhanger, never an outro or "full story on my channel"; the way to the film is the Related video (E).
 
 ### B8. Topic and title
 - **Lane:** ordinary things you meet alone at night that turn wrong.
 - Before a new story, look at what people watched on YouTube in the last week, and count how many SMALL channels got through, not only the biggest hit. Early beats perfect.
-- The title holds the word people type (whistle, night bus, lift) and our own twist, and makes sense alone.
+- The title holds the word people type (whistle, night bus, lift) and our own twist, and makes sense alone. It may end on what it is ("| Animated Horror"), after the frightening part, never before it.
 - It doesn't begin like any of our last five titles. No "Never...", no copied formula.
 - "Part 1" goes at the end of the title or in the description. One numbering per series.
 
@@ -156,7 +157,7 @@ One "no" means fix it first. If it goes up all the same, by the director's choic
 3. Did they find no stretch over 3 seconds with nothing new, or without the danger?
 
 **Measured**
-4. 25 to 35 seconds; sound from 0:00.0; no silence at the end; no still picture over 1.5 seconds?
+4. 25 to 35 seconds; danger in the picture from second 4 to 8 (B1); at most 0.4 s after the last word; sound from 0:00.0; no silence at the end; no still picture over 1.5 seconds?
 5. Loudness and peak right, lock passes, spoken words match the captions?
    `python3 engine/check.py <video>` measures 4 and 5, except the sound in the first and last moment; compare the words it heard with the captions yourself.
 
@@ -175,13 +176,13 @@ One "no" means fix it first. If it goes up all the same, by the director's choic
 - Title, description with credits and film link, thumbnail (Wren left, danger right, few words).
 - One Short a day, so that each can show what it does. The hour hardly matters.
 - **Pinned comment:** one precise thing to spot or guess ("When did you see him first?"). Never "Thoughts?", never a decision about the story.
-- **Related video** points forward: next part, and from the last part to the film. Links in a Short's text can't be tapped.
+- **Related video is set on EVERY Short on upload day** (YouTube Studio, by hand), older ones too: it is the only way from a Short to a film. It points forward: next part, and from the last part to the film. Links in a Short's text can't be tapped.
 - One version only. Other cuts stay archived, never uploaded, never deleted.
 
 ---
 
 ## F. Learn: two days later
-Read in this order, and compare with our own Shorts. YouTube publishes no pass mark.
+Read in this order, and compare with our own Shorts. YouTube publishes no pass mark. Fix the first weak spot that is true, not the one that is the most fun to fix: **not shown** (topic, title) → **swiped away** (first second) → **gone by second 9** (B1) → **drifts off** (story).
 
 | We see | Weak spot | Next Short |
 |---|---|---|

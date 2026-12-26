@@ -1,5 +1,5 @@
 # Upload text: The Whistler, Part 2
-**Title:** Nobody Was Holding the Umbrella #shorts
+**Title:** Nobody Was Holding the Umbrella | Animated Horror #shorts
 
 **Description:**
 Nobody's holding that umbrella.

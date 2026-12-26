@@ -1,5 +1,5 @@
 # Upload text: The Whistler, Part 1
-**Title:** The Whistle Went Quiet. My Shadow Kept Walking. #shorts
+**Title:** The Whistle Went Quiet. My Shadow Kept Walking | Animated Horror #shorts
 
 **This one tests:** his face and the hatted shadow in the first picture; about 30 seconds, no rewind.
 

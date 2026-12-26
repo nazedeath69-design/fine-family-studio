@@ -7,7 +7,7 @@ import side as A, road as R, whistle as Q
 TMP = os.environ.get('HS_TMP', '/tmp/hs08'); OUT = f'{D}/umbrella.mp4'
 L, VO, T0, T1 = timeline(D, [.12, .30, .30, .28, .46, .40, .34, .50, 1.90, .34, .40, .42])
 word = lambda i, n: T0[i] + VO[i]['words'][n][1]   # when word n of line i starts
-cut = cuts([('open_', 0), ('somebody', T0[1] - .20), ('dash', T0[2] - .22), ('flee', T0[3] - .15), ('front', T0[4] - .40), ('point', T0[5] - .20), ('past', T0[6] - .25), ('quiet', T0[7] - .30), ('gone', T0[8] - .22), ('nobody', T0[9] - .25), ('many', T0[10] - .30), ('again', T0[11] - .30)], T1[11] + .60)
+cut = cuts([('open_', 0), ('somebody', T0[1] - .20), ('dash', T0[2] - .22), ('flee', T0[3] - .15), ('front', T0[4] - .40), ('point', T0[5] - .20), ('past', T0[6] - .25), ('quiet', T0[7] - .30), ('gone', T0[8] - .22), ('nobody', T0[9] - .25), ('many', T0[10] - .30), ('again', T0[11] - .30)], T1[11] + .35)
 S = {n: a / FPS for n, a, b in cut}; LEN = {n: (b - a) / FPS for n, a, b in cut}; NF = cut[-1][2]
 CAP = [(a, min([b] + [x for x in S.values() if a + .1 < x]), *r) for a, b, *r in captions(L, VO, T0, T1)]
 q = lambda n, *k: [(s - S[n], getattr(A, c)) for s, c in k]
