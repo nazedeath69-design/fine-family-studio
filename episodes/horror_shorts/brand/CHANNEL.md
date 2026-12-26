@@ -81,6 +81,58 @@ First done in `05_hold_on`, fourth cut (28 s, still with a promise in place of t
 - **Long films** use the same plan with more room: the big question in the first 15 seconds, a new question in every act, the answer in the last one.
 - Still a plan, not a proven result: after 2 days compare each Short's curve with the older ones, and change this table when the numbers disagree.
 
+### The director's playbook: every future Short (added 26 Dec 2026)
+Handed over by the director, for any format. It goes on top of the hook plan above. **Where the two disagree, the director's earlier rules win;** those points are marked *(ours)*.
+
+**1. Opening, 0 to 2 s**
+- Start on the anomaly, the punchline or the broken rule. No introduction, no series banner.
+- Frame 1 works with the sound off: one subject, clear contrast, and a line of 5 to 9 words that says what is at stake. *(ours: the big question on screen may be shorter; question and first caption together carry the stake)*
+- A sound that belongs to the scene at 0:00.0: a chime, a slam, a laugh, or the voice at once. *(ours: a real recording, never a gasp or breathing)*
+- Plan two openers for every idea, rule first and anomaly or result first. *(ours: only one of them is uploaded, because two near-equal cuts count as duplicates; swap the kind of opener from one Short to the next and compare how many stay)*
+
+**2. Pace**
+- Length has to be earned: past 35 to 45 s, every 4 to 6 seconds brings an escalation, a twist or a payoff. *(ours: 50 s or longer and something new every 3 s; the playbook's normal length of 20 to 30 s is not taken over unless the director says so)*
+- Backstory is seasoning. A line that doesn't change what is at stake right now goes out, or into a prop or the display.
+- Every 3 to 5 seconds at least one thing changes: shot size, angle, light, colour, the counter, or a sound layer. *(ours: by a cut or a slow move, never shake, whip pan, quick zoom, tilt or flash)*
+- No still portrait, frozen display or text card longer than 1.5 to 2 s without a small movement: slow push-in, depth, grain, a lamp that wavers softly.
+
+**3. Titles and series**
+- No two titles begin with the same words. Somebody who skipped Part 1 must not recognise Part 2 and skip it too.
+- Every title makes sense alone. The series is held together by palette, display, voice and Wren.
+- One kind of numbering per series ("Part 1"), at the END of the title or in the description, and one timeline, fixed before export.
+- Other cuts are kept out of the upload folder, so nothing nearly identical goes up twice. Keep them, never delete them (section 3).
+
+**4. Picture, display, sound**
+- A timer, count or bar on screen moves only when something in the story really changes.
+- Faces and eyes in the upper middle, captions in one fixed lane in the lower third, the watermark quiet and clear of YouTube's buttons.
+- Three layers of sound: a soft bed of the place, crisp sounds for actions, and a low or sharp hit kept for the turns. Never the voice alone.
+- Two voices, or a "wrong" copy of one: make them sound different by filter first (many phones play mono), then by timing and left or right. A split picture alone is not enough.
+
+**5. Ending**
+- No "to be continued", no black question card, no silence at the end.
+- The end is a sting, a contradiction or half a sentence that runs into the first picture and sound. The big question is still answered *(ours)*.
+- Ask something precise: a detail to spot or a guess ("When did you see him first?"), never "Thoughts?" or "Part 2?". *(ours: in the pinned comment only, and it never decides the story)*
+- Hide one small thing in the first 3 seconds that only makes sense the second time: a reflection, a number, a double meaning.
+
+**6. After posting: read the numbers in this order**
+
+| What we see | What is weak | What to change |
+|---|---|---|
+| Few stay, but those watch to the end | first 2 seconds, title | the opening |
+| Many stay, then a steep fall in the middle | pace, explaining | cut the middle, shorter |
+| Watched to the end, few comments or shares | the payoff, the question | a stronger turn, a better question |
+
+- These changes go into the NEXT Short. A published one stays as it is unless the director says otherwise.
+- Change only one or two things per upload, and write them in its `UPLOAD.md` ("This one tests: ..."). Our numbers stay out of this public repo.
+
+**Gate before every upload.** One "no" means fix it first:
+1. Do the first 1.5 seconds work for a stranger?
+2. Is every stretch longer than 3 seconds broken by something new to see or hear?
+3. Are captions, display and credits free of overlap?
+4. Does it end without a dead stop?
+5. Does the title differ from the last five uploads, above all in its first words?
+6. *(ours)* Lock passes, at most 3 tags, watermark there, no vote anywhere?
+
 ## Wren's voice (the director's choice, 24 Dec 2026)
 
 Wren keeps our own free local voice, in every video. ElevenLabs was compared and turned down (its free plan is not for commercial use anyway). Speechma's free site may not be used by a program, only by hand or through its paid API.
