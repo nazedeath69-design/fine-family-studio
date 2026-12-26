@@ -11,7 +11,7 @@ Kept for the films: why he wants Wren's shadow, dogs, the sack emptied, the girl
 | 3 `09_headlights` | An empty car turned its lights on | WHO TURNED THEM ON? | he did. He needs the light, not the dark | a town with every window painted black |
 
 ## Part 1
-Place: a long old wall beside the road, a street lamp now and then on the other side of the road, so every walker's shadow stands big on the wall and overtakes him after each lamp. Dry. Progress sign: the seven notes of the tune, small, top of the picture; each lights up when it is HEARD, missing ones stay dark.
+Place: a long old wall beside the road, a street lamp now and then on the other side of the road, so every walker's shadow stands big on the wall and overtakes him after each lamp. It has rained: puddles on the road, no rain in the air. Progress sign: the seven notes of the tune, small, top of the picture; each lights up when it is HEARD, missing ones stay dark.
 The viewer takes the big shadow for Wren's own; when the picture returns we know that it isn't.
 Second version (director, 26 Dec: "Part 1 looks boring, add more tense into it"): the stroll in the middle is a chase now. The lamp behind him goes out, he runs, the whistle gets quieter and he is relieved; then every note that stops takes a lamp with it, and a long shadow hand runs after his heels (`chase.py`, the street from the front). Under the last lamp: two shadows, one with a hat.
 The whistle: loud with all seven, then two notes missing, two left, one, nothing.
@@ -44,3 +44,8 @@ Left open for the film: why my shadow?
 Title: The Whistle Went Quiet. My Shadow Kept Walking.   Searched word: whistle, #elsilbon
 Tests: opening with face and danger; about 30 seconds
 ```
+
+## Part 1, how he moves and what things are made of (director, 26 Dec)
+Every full-body shot from the side uses his skeleton (`body.py`): pelvis, spine, shoulders, elbows, knees; feet stay where they are put. Knees and elbows cannot bend the wrong way: `python3 joints.py` checks every frame of the film.
+- loud: startled in order: head, shoulders and elbows, knees. - dash: sinks back over the rear foot, then pushes off, chest first. - losing: tired walk, shoulders against hips. - last: reaches for the braking step, leans back over it, swings on, hands on his knees. - bend: cowers. - grab: the arm is stopped, hips and legs run on under him, he swings round. - pull: chest jerked forward, then hips low behind his heels.
+Light and materials (`engine/light.py`): normal maps, soft shadows, darkening in corners, light in the air, ACES, glow; roughness and shine per material; cracks, chipped bricks, damp, puddles. Puddles give back the wall, never him (a scrap of red coat looks like something else).
