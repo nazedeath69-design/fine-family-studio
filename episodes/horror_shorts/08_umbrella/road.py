@@ -137,7 +137,7 @@ def runs(t, T):   # close: the rain runs off a shoulder, then an arm
 def blink(t, T):   # his eyes close and open, and it is one lamp nearer
     u = t / T; near = u > SHUT; img = scene(t); img, b = holder(img, t, -1.1, 4.8 if near else 9.2, li=1.1, sc=1.1 if near else 1.45, a=.7, tilt=.14); img, m = self_(img, t); img = shot(img, t, b | m); c = np.clip(1 - abs(u - SHUT) / .13, 0, 1) ** .6 * 1.12
     y = np.where(YY < 240, YY, H - YY); e = 246 * c + 22 * np.cos((XX - 135) / 135 * 1.3) * (c > 0) - 22; img = img.copy(); img[y < e] = (6, 7, 12); return img
-def hear(t, T): u = t / T; a = go(u, .10, .18); b = go(u, .55, .66); return _face(t, T, -7 * a + 14 * b, .55 + .45 * b, 1.2, bg=A.blur(scene(t)), zy=-10, turn=-6 * a + 13 * b)   # the rule of the whistle
+def hear(t, T): u = t / T; a = go(u, .10, .18); b = go(u, .55, .66); return _face(t, T, -7 * a + 14 * b, .55 + .07 * b, 1.2, bg=A.blur(scene(t)), zy=-10, turn=-6 * a + 13 * b)   # the rule of the whistle
 CS = Cam(-10, 2.6, 0.)
 def shade(t, T):   # on the road: the shadow of an umbrella, and nobody in it
     u = t / T; s = ushade(); k = gmap(CS, s, -2.02 + .05 * np.sin(t * 1.9), 1.95 + .06 * np.sin(t * 1.3), 80 * .62); img = scene(t, CS, k, lamps=(6.6,), back=.75); q = put_(person(330, 0, 1, 1, True), 126, 296 - 6 * u); b = body(img, q, t, .9, 1); a = np.clip((YY - 165) / 75, 0, 1)[..., None] * go(u, LEGS, LEGS + .12); img = (img * (1 - a) + b * a).astype(np.uint8); return shot(img, t, q & (YY > 200) if u > LEGS else None, CS)
