@@ -1,17 +1,14 @@
 [
 {"who": "hor", "emo": "scared", "text": "That car is empty. And its headlights just came on."},
-{"who": "hor", "emo": "quiet", "text": "My shadow fell all the way down the road."},
-{"who": "hor", "emo": "quiet", "text": "The whistling had stopped. When he's quiet, he's close."},
-{"who": "hor", "emo": "quiet", "text": "I looked inside. No driver. No keys."},
-{"who": "hor", "emo": "scared", "text": "But the seat belt was fastened. Around nobody."},
-{"who": "hor", "emo": "scared", "text": "Then the next car came on. And the next."},
-{"who": "hor", "emo": "quiet", "text": "Every light made my shadow longer."},
-{"who": "hor", "emo": "scared", "text": "And at the end of it, somebody was waiting."},
-{"who": "hor", "emo": "cold", "text": "I thought he was hiding in the dark."},
-{"who": "hor", "emo": "scared", "text": "I ran back to the first car, to switch it off."},
-{"who": "hor", "emo": "scared", "text": "And I saw long fingers on the switch."},
-{"who": "hor", "emo": "cold", "text": "He turned them on. He doesn't need the dark. He needs the light."},
-{"who": "hor", "emo": "scared", "text": "I hit the switch, and I ran."},
-{"who": "hor", "emo": "quiet", "text": "Then I saw a town. Every window was painted black."},
-{"who": "hor", "emo": "cold", "text": "They know about him."}
+{"who": "hor", "emo": "scared", "text": "There's nobody at the wheel."},
+{"who": "hor", "emo": "scared", "text": "Then it came after me."},
+{"who": "hor", "emo": "quiet", "text": "The closer it got, the longer my shadow grew."},
+{"who": "hor", "emo": "scared", "text": "And at the end of it, he was waiting."},
+{"who": "hor", "emo": "quiet", "text": "Long shadows are easy to catch."},
+{"who": "hor", "emo": "scared", "text": "So I ran back at the car."},
+{"who": "hor", "emo": "scared", "text": "Long fingers were on the switch."},
+{"who": "hor", "emo": "scared", "text": "He turned them on. He needs the light."},
+{"who": "hor", "emo": "quiet", "text": "No light. No shadow. Nothing to catch."},
+{"who": "hor", "emo": "scared", "text": "Every window in the town was black."},
+{"who": "hor", "emo": "scared", "text": "They know about him."}
 ]

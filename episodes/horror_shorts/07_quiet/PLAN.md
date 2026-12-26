@@ -20,7 +20,7 @@ The whistle: loud with all seven, then two notes missing, two left, one, nothing
 Remade by the rule book (26 Dec): see `../08_umbrella/PLAN.md`.
 
 ## Part 3
-Dry again. A car stands in the road, empty. Its headlights go on: his shadow lies thirty metres long in front of him, and behind it stands a second one with a hat. He runs back and turns the lights off. Ends at the town.
+`../09_headlights/PLAN.md` (second version, by the rule book).
 
 ## For the long-form chat (the director passes it on)
 After Part 1 Wren knows that quiet means close, so the beat at 0:07 of film 1 ("the whistle fades, he slows down, relieved") needs a change, for example: he knows the rule, and this time it goes wrong all the same. The silhouette of the Whistler is in `07_quiet/shadow.py`, for both.
