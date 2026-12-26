@@ -93,9 +93,9 @@ def open_(t, T): return close_(t, T, STOP)
 def again(t, T):   # it comes out from behind him, to exactly where the first frame has it: it was there all the time
     return close_(t, T, 0., at_=round(-74 * (1 - go(t, .06 * T, .80 * T))) - VW * .36 * t, own=.6)
 CALL, DARK = .46, .84                                            # loud: it lifts its head; its lamp goes out
-def loud(t, T):   # far down the wall a small shadow in a hat steps into the light; we see it before he does
-    u = t / T; w = 62 * (1 - go(u, 0, CALL)); s = S.whistler(.44, round((-w / 66 * 8) % 8 * 8) / 8, still=float(u > CALL), head=round(26 * go(u, CALL, CALL + .10)), reach=(60, 130), sack=round(3 * np.sin(t * 3)))
-    return view(t, 0, 1., (196, Z, -1, 'look' if u < CALL + .10 else 'left' if u < DARK else 'scared'), [(s, 62 - w, .97)], lamp0=74, li=1.3, on=lambda n: (1 - go(u, DARK, DARK + .04)) if n == 0 else .9)
+def loud(t, T):   # a tall shadow in a hat walks into the light and stops, as high as the wall; we see it before he does
+    u = t / T; w = 130 * (1 - go(u, 0, CALL)); s = S.whistler(.80, round((-w / 120 * 8) % 8 * 8) / 8, lean=56., still=float(u > CALL), head=round(18 * go(u, CALL, CALL + .10)), reach=(60, 130), sack=round(3 * np.sin(t * 3)))
+    return view(t, 0, 1., (196, Z, -1, 'look' if u < CALL + .10 else 'left' if u < DARK else 'scared'), [(s, 58 - w, .97)], lamp0=122, li=1.4, on=lambda n: (1 - go(u, DARK, DARK + .04)) if n == 0 else .9)
 def fast(t, T):   # closer, and quicker now
     z = 1.95; way = 215 * t; return view(t, way + 20, 2., (128, z, step_(z, way), 'ground'), lamp0=360, leaf=False)
 @lru_cache(8)

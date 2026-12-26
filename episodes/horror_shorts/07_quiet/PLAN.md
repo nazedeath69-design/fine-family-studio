@@ -35,11 +35,11 @@ Big question: WHOSE SHADOW IS THAT?     Answer, as a picture: the first picture 
 Frame 1: his frightened face, big, the shadow with the hat beside him.   Sound at 0:00.0: his step and the wind
 Hidden in the first 3 s: nobody is whistling (quiet = here)
 Progress sign: seven notes; a lost note kills a lamp
-Event by 5 s: a small shadow in a hat steps into the light behind him, its lamp goes out
+Event by 5 s: a shadow in a hat, nearly as high as the wall (director, 26 Dec), steps into the light behind him and stops, its lamp goes out
 Turn by 8 s: the whistle gets quieter, he thinks he is safe
 Turns after that: two shadows, "That's not my hat" / silence, it bends down over him / it holds his shadow's hand and pulls
 Last shot: it comes out from behind him to exactly where frame 1 has it
-More danger, less telling (director, same day): it chases him along the wall; fingers behind him while he feels safe; a shot without words where the hand catches his shadow; the pull is a tug-of-war. "When he's loud, he's far away" is shown (second shot), not said
+More danger, less telling (director, same day): it chases him along the wall; fingers behind him while he feels safe; a shot without words where the hand catches his shadow; the pull is a tug-of-war. "When he's loud, he's far away" is shown (second shot: he keeps his distance; the hand comes near only as notes go), not said
 Left open for the film: why my shadow?
 Title: The Whistle Went Quiet. My Shadow Kept Walking.   Searched word: whistle, #elsilbon
 Tests: opening with face and danger; about 30 seconds
