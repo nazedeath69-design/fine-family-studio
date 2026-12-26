@@ -1,6 +1,6 @@
 # Long videos 3 and 4: the shadow hunter (working title). IDEA, waits for the director's yes
 **The whole flow, minute by minute: `FLOW.md`.** **Flow approved by the director, 25 Dec 2026** (with Elsie's part in his shadow); second version with the rule book, both twists and the old man approved 26 Dec 2026. **The whistle is the Lullaby** (`tune/4_lullaby_heavy.mp3`, the director's pick made slower and heavier, 26 Dec 2026).
-**On hold (director, 25 Dec 2026):** no script until Part 3 of the phone Shorts (the ending of The Operator) is posted (the rule for every long film since 25 Dec 2026: `../../horror_shorts/brand/CHANNEL.md`, section 1). Then check this idea against that ending first: what it costs Wren, and whether Edith can be part of the power-up. Still open: who saves him, what winning costs, the titles.
+**On hold until the three Whistler Shorts are posted** (`../../horror_shorts/07_quiet`, `08_umbrella`, `09_headlights`; rule in CHANNEL.md, section 1). Pole 41 is public since 26 Dec 2026, the vote was HOLD ON. Order (director, 26 Dec 2026): three Shorts, film 1, three Shorts, film 2. What the Shorts change here is at the top of `FLOW.md`, which wins over this file.
 Director, 25 Dec 2026: hunted right from the start; two parts; at the end of Part 1 he almost dies and someone saves him; in Part 2 he gets a power-up and can kill the monster. Two long films, about 10 minutes each.
 
 ## In one line
@@ -65,7 +65,7 @@ The script has to pass every point:
 4. **Nobody explains while standing still.** Everything Wren learns, he learns while hiding, running or repairing. No told story longer than 20 seconds (The Operator had about 2 minutes 20, 5:37 to 8:00). This goes for the girl's story in Part 2 too.
 5. **A turn every 60 to 90 seconds:** a new place, a plan that fails, a clue that was wrong. Each scene ends on a problem, not on an answer.
 6. **Calm before each scare:** about 10 quiet seconds with something small moving in the picture. Never two chases in a row without one.
-7. **End of Part 1 at the worst moment:** the girl steps in, black, then only the seconds YouTube's end screen needs, with Part 2 linked. Make both parts before Part 1 goes up, so that Part 2 follows within a few days.
+7. **End of Part 1 at the worst moment:** the girl steps in, black, then only the seconds YouTube's end screen needs, with Part 2 linked. The three Shorts of film 2 fill the time between the two films (director's order, 26 Dec 2026).
 
 **Before the script:** ask the director for screenshots of the curves of The Passenger and The Operator (YouTube Studio, Engagement) and change this list where they disagree. The numbers stay out of this public repo.
 
