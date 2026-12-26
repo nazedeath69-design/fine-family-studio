@@ -71,6 +71,7 @@ First done in `05_hold_on`, fourth cut (28 s, still with a promise in place of t
 - **Answer the question.** Each Short answers its own, also in a series; only a choice or a new question waits for the next part.
 - **Change the kind of question and of progress sign each time** (section 2: the pattern changes). Not a count to ten again in the next one.
 - **Room for YouTube's buttons:** nothing that carries the ending in the right 15% of the width between 45% and 85% of the height.
+- **At most 3 tags per Short (the director, 26 Dec 2026):** 3 hashtags in all, counting `#shorts` in the title, and 3 entries in YouTube's tag field. Pick the ones that fit this story best. The Shorts already published stay as they are.
 - **Test before sending:** someone who doesn't know the story watches it once and says what the question was, what the answer was, and which stretch over 3 seconds had nothing new. If they can't, fix it first.
 - **Long films** use the same plan with more room: the big question in the first 15 seconds, a new question in every act, the answer in the last one.
 - Still a plan, not a proven result: after 2 days compare each Short's curve with the older ones, and change this table when the numbers disagree.
