@@ -22,7 +22,7 @@ CC0, with thanks to Ligidium and zembacraftworks (the hand on the glass), Grosch
 
 **Pinned comment:** HANG UP or HOLD ON? The top answer decides Part 3.
 
-**Related video (YouTube Studio, on the Short):** the film The Operator, "The Phone Rings at 3:13. The Caller Is Me." (https://www.youtube.com/watch?v=E0QPMo_RBo0)
+**Related video (YouTube Studio, on the Short):** Part 3, "She Calls Me Every Night. So I Went to Find Her." (https://www.youtube.com/shorts/D17o8Rqdlkw)
 
 **Tags:** pixel horror, horror shorts, scary story, phone booth horror, two voices, what would you do, pixel art animation, creepy story
 

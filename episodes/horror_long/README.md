@@ -15,7 +15,7 @@ Its numbers have no source; they are targets until our own curves say otherwise.
 7. **Three sound zones:** safe, wrong, danger. Silence before the reveal, no loud jump scare.
 8. **Voice 135 to 150 words a minute,** 0.8 to 1.5 seconds of rest after a chilling line.
 9. **End screen at once:** no fade, no thanks. The last 15 seconds carry the cards over a picture that still moves.
-10. **Thumbnail:** one threat, at most 3 words. Each Short's Related video points to its film (or the next part, see CHANNEL.md).
+10. **Thumbnail:** one threat, at most 3 words. Related videos of the Shorts: Part 1 → Part 2 → Part 3 → the film (see CHANNEL.md).
 **Not taken over:** a compilation of the Shorts, or "The Complete Rules of..." titles (no story is made of cut-up Shorts, and the rule pattern has been used twice); score or time displays on screen (our signs are in the world itself: a shadow, a lamp, a pole number).
 
 ## Reach first (from the diagnosis chat, 26 Dec 2026; numbers are private and stay out of this repo)
@@ -24,6 +24,6 @@ Look for the problem in this order, and fix the first one that is true: **not sh
 1. **Title and a rough thumbnail first.** A stranger who knows nothing about Wren sees both for two seconds and says what is going wrong in it, and wants to know more. If not, change the title or the opening, not the thumbnail text.
 2. **Title = the frightening thing in plain words + what it is,** for example `It's Eating My Shadow | Animated Horror Story`. The first half within about 45 characters, no names, no part number first, nothing one can only understand after the Shorts.
 3. **First line and first picture are the title and thumbnail** (within 5 seconds).
-4. **The way in from the Shorts exists on upload day:** Related video on ALL Shorts of that story, end screen on the older film, playlist in story order, link in the descriptions.
+4. **The way in from the Shorts exists on upload day:** Related videos in a chain (Part 1 → Part 2 → Part 3 → this film; director, 26 Dec 2026), end screen on the older film, playlist in story order, link in the descriptions.
 5. **After 7 days** the director sends impressions and click rate (Studio, Reach) and the curve. Below a few hundred impressions judge only reach, never pacing.
 **Not taken over from the diagnosis:** a spoken "full story on my channel" (against the Shorts rule book), and judging the films by a single viewer's watch time.

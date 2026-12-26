@@ -23,3 +23,5 @@ CC0, with thanks to danthaiwang, 16HPanskaZavadovsky_Igor, SoundCollectah, nyoz,
 **Part 3 (director's decision, 22 Dec 2026):** follow the most popular choice in the comments, GET ON or STAY. Count them before writing it.
 
 **Thumbnail:** `thumb.png` (made by `brand/thumbs.py`). YouTube Studio on a computer: Content > Shorts > open the Short > Upload file.
+
+**Related video (YouTube Studio, on the Short):** Part 3, "This Bus Stop Has One Rule... (Part 3)" (https://www.youtube.com/watch?v=CFge7mPUnoA)

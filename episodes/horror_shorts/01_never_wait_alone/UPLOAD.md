@@ -18,3 +18,5 @@ Sounds: real recordings from Freesound (CC0), with thanks to gladkiy, lauramelli
 **Tags:** pixel horror, horror shorts, scary story, one rule horror, bus stop horror, pixel art animation, creepy story, 3 am story
 
 **Thumbnail:** `thumb.png` (made by `brand/thumbs.py`). YouTube Studio on a computer: Content > Shorts > open the Short > Upload file.
+
+**Related video (YouTube Studio, on the Short):** Part 2, "This Bus Stop Has One Rule... (Part 2)"

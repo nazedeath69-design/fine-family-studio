@@ -7,7 +7,7 @@ The long film follows the Shorts: its script is started only when all three Shor
 ### The path from the Shorts to the film (the director, 25 Dec 2026)
 - **One job each:** Part 1 shows the danger, Part 2 leaves a clue, Part 3 answers the question and opens the film. Nobody needs the film to understand a Short.
 - **Every Short of a series leaves one small question that only the film answers.** Not the Short's own big question: that one is answered in the Short.
-- **The Related video (YouTube Studio, on the Short) always points forward,** never back: to the next part, and from the last part to the film. Links in the description and comments of a Short can't be tapped ([YouTube Help](https://support.google.com/youtube/answer/13748639?hl=en)). Change it when the next video is out, then tap it once on a phone.
+- **The Related video (YouTube Studio, on the Short) always points forward,** never back, and skips nothing (the director, 26 Dec 2026): Part 1 → Part 2 → Part 3 → the long film. Links in the description and comments of a Short can't be tapped ([YouTube Help](https://support.google.com/youtube/answer/13748639?hl=en)). Change it when the next video is out, then tap it once on a phone.
 - **The comments no longer decide the story (the director, 26 Dec 2026).** No votes, no "what should he do?", no "top answer decides", in a video, title, description or pinned comment. We write every ending ourselves. A pinned comment may still ask for a guess ("Who is whistling?").
 - **What a Short plants for the film (a sound, an object, a loss) is the same recording or drawing in both.** Agree on it before the Short is finished.
 

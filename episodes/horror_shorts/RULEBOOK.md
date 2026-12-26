@@ -176,7 +176,7 @@ One "no" means fix it first. If it goes up all the same, by the director's choic
 - Title, description with credits and film link, thumbnail (Wren left, danger right, few words).
 - One Short a day, so that each can show what it does. The hour hardly matters.
 - **Pinned comment:** one precise thing to spot or guess ("When did you see him first?"). Never "Thoughts?", never a decision about the story.
-- **Related video is set on EVERY Short on upload day** (YouTube Studio, by hand), older ones too: it is the only way from a Short to a film. It points forward: next part, and from the last part to the film. Links in a Short's text can't be tapped.
+- **Related video is set on EVERY Short on upload day** (YouTube Studio, by hand), older ones too: it is the only way from a Short to a film. **The order is fixed (director, 26 Dec 2026): Part 1 → Part 2 → Part 3 → the long film.** No part skips ahead to the film. If the next one isn't out yet, set the newest film for now and change it on the day the next one comes out. Links in a Short's text can't be tapped.
 - One version only. Other cuts stay archived, never uploaded, never deleted.
 
 ---

@@ -19,7 +19,7 @@ CC0, with thanks to Vrymaa (the whistle, the leather), hintringer (the switch), 
 
 **Pinned comment:** Would you open the door for him?
 
-**Related video (YouTube Studio, on the Short):** The Operator now, the Whistler film as soon as it is up.
+**Related video (YouTube Studio, on the Short):** the long Whistler film. Until the film is up: The Operator (https://www.youtube.com/watch?v=E0QPMo_RBo0).
 
 **Tags (3):** pixel horror, the whistler, scary story
 

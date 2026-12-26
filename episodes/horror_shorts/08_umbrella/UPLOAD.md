@@ -19,7 +19,7 @@ CC0, with thanks to Vrymaa (the whistle, the leather), kyles and Simon Spiers (t
 
 **Pinned comment:** Somebody else is in the very first picture. Did you see him?
 
-**Related video (YouTube Studio, on the Short):** The Operator now, Part 3 as soon as it is up.
+**Related video (YouTube Studio, on the Short):** Part 3. Until Part 3 is up: The Operator.
 
 **Tags (3):** pixel horror, the whistler, scary story
 

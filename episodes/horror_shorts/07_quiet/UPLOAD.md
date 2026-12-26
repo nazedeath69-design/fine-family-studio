@@ -19,7 +19,7 @@ CC0, with thanks to Vrymaa (the whistle, the leather), sturmankin (the steps), h
 
 **Pinned comment:** When did you see him first?
 
-**Related video (YouTube Studio, on the Short):** The Operator now, Part 2 as soon as it is up.
+**Related video (YouTube Studio, on the Short):** Part 2. Until Part 2 is up: The Operator.
 
 **Tags (3):** pixel horror, the whistler, scary story
 

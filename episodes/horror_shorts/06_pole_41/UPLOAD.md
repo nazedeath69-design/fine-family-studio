@@ -24,7 +24,7 @@ CC0, with thanks to Vrymaa (the whistle, the mud), oldbunny (the bell), hintring
 
 **Pinned comment:** Who is whistling? Best guess gets pinned.
 
-**Related video (YouTube Studio, on the Short):** the film The Operator (https://www.youtube.com/watch?v=E0QPMo_RBo0). Later the Whistler film.
+**Related video (YouTube Studio, on the Short):** the film The Operator (https://www.youtube.com/watch?v=E0QPMo_RBo0). It stays there: this story's own film.
 
 **Tags:** pixel horror, horror shorts, scary story, phone booth horror, haunted forest, she calls every night, pixel art animation, creepy story
 
