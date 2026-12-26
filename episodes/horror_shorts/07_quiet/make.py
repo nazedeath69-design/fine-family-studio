@@ -6,7 +6,7 @@ import wall as A, chase as C, whistle as Q
 TMP = os.environ.get('HS_TMP', '/tmp/hs07'); OUT = f'{D}/quiet.mp4'
 L, VO, T0, T1 = timeline(D, [.10, 1.75, .45, .55, 1.15, .45, .95, .55, .40, .45, .75, .80, .80, .80, .55, .55])
 word = lambda i, n: T0[i] + VO[i]['words'][n][1]   # when word n of line i starts
-cut = cuts([('open_', 0), ('rewind', T1[0] + .45), ('walk', T0[1] - .30), ('street_', T0[2] - .20), ('dash', T0[3] - .20), ('flee', T1[3] + .10), ('relief', T0[4] - .15), ('chase', T0[5] - .15), ('last', T0[6] - .20), ('hat', T0[7] - .30), ('turn', T0[8] - .25), ('ear', T0[9] - .25), ('stop', T0[10] - .30), ('far', T0[12] - .25), ('here', word(12, 6) - .15), ('hand', T0[13] - .35), ('felt', T0[14] - .30), ('pull', T0[15] - .25)], T1[15] + 3.3)
+cut = cuts([('open_', 0), ('rewind', T1[0] + .45), ('walk', T0[1] - .30), ('street_', T0[2] - .20), ('dash', T0[3] - .20), ('flee', T1[3] + .10), ('relief', T0[4] - .15), ('chase', T0[5] - .15), ('last', T0[6] - .20), ('hat', T0[7] - .30), ('turn', T0[8] - .25), ('ear', word(9, 2) - .10), ('stop', T0[10] - .30), ('far', T0[12] - .25), ('here', word(12, 6) - .15), ('hand', T0[13] - .35), ('felt', T0[14] - .30), ('pull', T0[15] - .25)], T1[15] + 3.3)
 S = {n: a / FPS for n, a, b in cut}; LEN = {n: (b - a) / FPS for n, a, b in cut}; NF = cut[-1][2]
 CAP = [(a, min([b] + [x for x in S.values() if a + .1 < x]), *r) for a, b, *r in captions(L, VO, T0, T1)]
 q = lambda n, *k: [(s - S[n], c if isinstance(c, float) else getattr(A, c)) for s, c in k]
@@ -51,5 +51,6 @@ def mix():
     put(bed, load(B('strings'), 4, END - S['hand']), S['hand'], -31, .6, .1); put(fx, load(O('rubber'), 0, .9), at('hand', A.CLOSE) - .1, -29, .03, .3); put(fx, load(A1('hit'), .25, 2.2), at('hand', A.CLOSE), -27, .01, 1.6); heart(S['felt'], END, -27)
     p, h, o = (at('pull', k) for k in (A.PULL, A.HEEL, A.OFF)); put(fx, load(A1('hit'), .25, 1.8), p, -21, .004, 1.2); put(fx, load(O('drag'), 0, .5), p, -23, .01, .2); put(fx, load(O('drag'), .5, .8), h, -26, .02, .4); put(fx, load(O('rubber'), 0, .9), h + .1, -26, .03, .3); put(fx, load(B('cloth'), 9, 1.4), o, -25, .03, .5, -.3); put(fx, load(A1('boom'), 0, 2.2), o, -20, .01, 1.4); [(put(fx, load(O('drag'), .5, .6), o + s, -24, .02, .3), put(fx, load(O('rubber'), 0, .9), o + s, -25, .03, .3)) for s in (.85, 1.55)]
     Q.play(fx, S['walk'], LONG, NEAR, [(0, 2), (word(4, 4), 2), (word(4, 5), -4), (S['chase'], -5), (S['last'], -9), (S['turn'], -11)])
+    hush((bed, fx), at('pull', A.PULL), at('pull', A.PULL) - T1[14] - .05)
     master(bed, fx, voices(D, L, VO, T0, N), TMP)
 if __name__ == '__main__': main(__file__, frame, cut, mix, TMP, OUT)

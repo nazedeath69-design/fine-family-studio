@@ -37,7 +37,7 @@ def mix():
     tog = lambda t, db=-20, pan=0.: put(fx, load(O('toggle'), 0, .4), t, db, .003, .1, pan)
     put(bed, load(P('wind_trees'), 4, END), 0, -30, .02, .05); put(bed, load(A1('drone'), 4, END), 0, -35, .02, .3); put(bed, load(P('leaves'), 0, 6.), S['long'], -36, .5, 1.)
     for a, b in ((0, S['rule']), (S['row'], S['thought']), (S['run'], S['switch']), (at('needs', .10), at('needs', .43)), (at('needs', .64), at('slam', A.HIT)), (S['off'], at('off', A.OFF)), (LIT, END)): put(bed, hum[:round((b - a) * SR)], a, -33, .05, .08)   # the lamps
-    tog(.0); put(fx, load(A1('boom'), 0, 1.8), .02, -24, .004, 1.3); put(fx, load(A1('hit'), .25, 2.), S['long'] + .1, -28, .01, 1.5)
+    tog(.0); put(fx, load(O('creak_slow'), .5, 2.4), .5, -31, .2, .6, -.3); put(fx, load(A1('boom'), 0, 1.6), at('inside', .5), -29, .1, 1.); put(fx, load(A1('boom'), 0, 1.8), .02, -24, .004, 1.3); put(fx, load(A1('hit'), .25, 2.), S['long'] + .1, -28, .01, 1.5)
     put(bed, load(B('strings'), 0, S['run'] - S['inside']), S['inside'], -34, 2.5, .3); put(fx, load(B('cloth'), 9, .7), at('belt', A.BELT) - .05, -26, .01, .3, .3); put(fx, load(O('rubber'), 0, .9), at('belt', A.BELT) + .15, -28, .03, .3, .3); put(fx, load(O('creak_slow'), 1, 1.6), at('inside', .06), -30, .1, .5, .3)
     for i, u in enumerate((.16, .34, .46, .56)): tog(at('row', u), -23 - 1.5 * i, -.3 + .1 * i); put(fx, load(A1('boom'), 0, 1.2), at('row', u), -29, .004, .8, -.2)
     put(fx, load(A1('boom'), 0, 2.2), at('waiting', A.WAIT), -21, .05, 1.5); heart(S['waiting'] + .3, S['run'], -28)
@@ -49,5 +49,6 @@ def mix():
     for i in range(4): tog(at('off', A.OFF + .07 * i), -19 - i, -.3 + .1 * i)
     for a, b in ((at('town', A.BRUSH), at('town', .96)), (S['know'], at('know', .40))): put(fx, load(P('paint'), 0, max(.5, b - a)), a, -28, .05, .2)
     tog(LIT, -20); put(fx, load(A1('boom'), 0, 2.2), LIT + .02, -21, .01, 1.5); heart(LIT, END, -28); Q.play(fx, DARK + .1, LONG, NEAR, [(0, 2), (S['town'], 1), (END, 1)])
+    hush((bed, fx), at('switch', A.TOUCH), at('switch', A.TOUCH) - T1[9] - .05)
     master(bed, fx, voices(D, L, VO, T0, N), TMP)
 if __name__ == '__main__': main(__file__, frame, cut, mix, TMP, OUT)

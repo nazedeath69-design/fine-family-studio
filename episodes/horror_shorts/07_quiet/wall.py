@@ -102,9 +102,9 @@ def walk(t, T): way = VW * 1.04 * t; return view(t, way + 60, 1., (112, Z, step_
 def fast(t, T):   # closer, and quicker now
     z = 1.95; way = 215 * t; return view(t, way + 20, 2., (128, z, step_(z, way), 'ground'), lamp0=360, leaf=False)
 def relief(t, T):   # three quarters, walking: the whistle grows quieter and his shoulders come down
-    u = t / T; z = 1.32; r = go(u, .30, .62); bob = round(1.8 * np.sin(t * 2 * np.pi * (1.9 - .5 * u))); drop = round(5 * r); zz = (z, round(130 - 135 * z), -46); bg = blur(view(t, 60 * t + 40, 2., lamp0=330, post=False, leaf=False))
+    u = t / T; z = 1.32; r = go(u, .30, .62); bob = round((3.4 - 2.2 * r) * np.sin(t * 2 * np.pi * (2.6 - 1.1 * u))); drop = round(5 * r); zz = (z, round(130 - 135 * z), -46); bg = blur(view(t, 60 * t + 40, 2., lamp0=330, post=False, leaf=False))
     fl = .92 + .16 * np.clip(1 - abs(60 * t + 40 + 135 - 330) / 260, 0, 1); H_ = lambda L: (L, 0, bob + round(2 * r), fl); C = lambda n: (D_(zz, 130, 200, n), 0, bob + drop, fl * .96); back = round(-6 * bump(u, .02, .34) * z) / z
-    return F.motes(paste(bg, [C('q_back'), H_(P_(*zz, 'q_head')), H_(E_(*zz, 'q_eyes', lid(13 - 2 * r, F.blink(t - .55 * T)), back, 0, round(.94 + .04 * r, 2))), H_(E_(*zz, 'q_brows', round(3 - 3 * r), round(4 - 4 * r))), H_(P_(*zz, 'q_mouth', 'shut')), H_(P_(*zz, 'q_hat')), C('q_body')]), t)
+    return F.motes(paste(bg, [C('q_back'), H_(P_(*zz, 'q_head')), H_(E_(*zz, 'q_eyes', lid(16 - 5 * r, F.blink(t - .55 * T)), back, 0, round(.80 + .18 * r, 2))), H_(E_(*zz, 'q_brows', round(5 - 5 * r), round(7 - 7 * r))), H_(E_(*zz, 'q_mouth', 'shut' if u > .42 else ('mid', 'small')[int(t * 5) % 2])), H_(P_(*zz, 'q_hat')), C('q_body')]), t)
 @lru_cache(8)
 def _vig(): return np.clip(1.1 - np.hypot((XX - 135) / 300, (YY - 210) / 380), .3, 1)[..., None]
 def blur(img): a = np.array(Image.fromarray(img).resize((W // 6, H // 6), Image.BOX).resize((W, H), Image.BICUBIC)); a = (a // 10) * 10; return (a * .62 * _vig()).astype(np.uint8)   # the wall out of focus behind a face, in flat steps
@@ -121,9 +121,14 @@ def turn(t, T):   # he looks back: only the lamp, and the dark behind it
     u = t / T; z = 1.5; img = np.zeros((H, W, 3), np.uint8); d = np.hypot((XX - 140) / 1., (YY - 150) / 1.15); g = np.clip(1 - d / 300, 0, 1) ** 2.1; q = np.floor(g * 14 + BAYER * .8) / 14; img = np.clip(np.array((8, 13, 22)) + q[..., None] * np.array((214, 150, 78)), 0, 255).astype(np.uint8)
     img = G.fog(img, t, .22, 60, 480, 5, (14, 5)); k = np.abs(XX - 140) < 3; img[(YY > 160) & k] = (10, 14, 20); img[(np.abs(XX - 140) < 24) & (YY > 138) & (YY < 148)] = (14, 18, 24); img[(np.abs(XX - 140) < 17) & (YY >= 148) & (YY < 155)] = (255, 244, 206); img = bloom(img, 140, 152, 150 + round(5 * np.sin(t * 5)), (255, 214, 140), .85)
     L = F.got(('bk', z), lambda: F.closer(z, 118 - 50 * z, 470 - 412 * z, 'back')); L2 = L; dx = round(-9 + 9 * go(u, 0, .35)); c = compose([(L2, dx, breath(t), .62)]); m = sh(L.m, dx, breath(t))[PAD:PAD + H, PAD:PAD + W] > 0; img[m] = c[m]; e = m & ~sh(m, 0, 2); img[e] = (238, 176, 98); return F.motes(img, t)
-def ear(t, T):   # very close. One note is left; the edge of a hat slides over his face
-    u = t / T; zz = (1.42, round(135 - 135 * 1.42), -62); a = go(u, NEAR, NEAR + .16); d = go(u, .12, .26); nod = round(-2 * bump(u, NEAR, NEAR + .3)); H_ = lambda L: (L, 0, nod, 1.); C = lambda n: (D_(zz, 130, 200, n), 0, breath(t), 1.); bg = blur(view(t, 0, 2., lamp0=120, post=False, leaf=False))
-    img = paste(bg, [C('f_back'), H_(P_(*zz, 'f_head')), H_(E_(*zz, 'f_eyes', lid(13 + 2 * a, F.blink(t - .10 * T)), round((5 * d * (1 - a) + 8 * a) * 1.42) / 1.42, 0, round(.94 - .14 * a, 2))), H_(E_(*zz, 'f_brows', mood(.3 + .7 * a))), H_(P_(*zz, 'f_mouth', 'uneasy' if u < NEAR else 'press')), H_(P_(*zz, 'f_hat')), C('f_body')])
+def scared(t, zz, look, fear, cx=130, cy=200, li=.92, turn=0, shut=-1.):   # his face in close-ups of all three parts, only from locked pieces. look = eyes -8..8; fear 0..1: 0 uneasy, .5 lips pressed, 1 wide eyes, open mouth, trembling; turn = head, whole px; shut = second he blinks
+    z = zz[0]; f = round(fear * 8) / 8; tr = f > .55; dx = round(1.2 * (f - .4) * np.sin(t * 37)) if tr else 0; dy = round(.8 * (f - .4) * np.sin(t * 29 + 1)) if tr else 0; br = round((.5 + .5 * np.sin(t * (2.5 + 6 * f))) * (1 + 1.4 * f)); C = lambda n: (D_(zz, cx, cy, n), 0, br, li * .98)
+    m = 'uneasy' if f < .4 else 'press' if f < .65 else 'half' if f < .85 or np.sin(t * 9) > .8 else 'wide'; e = (lid(13 + 4 * f, F.blink(t - shut)), round(look * z) / z, 0, round(.94 - .30 * f, 2)); bk = mood(.3 + .95 * f); turn = round(turn)
+    H_ = [P_(*zz, 'f_head'), E_(*zz, 'f_eyes', *e), E_(*zz, 'f_brows', bk), E_(*zz, 'f_talk' if m == 'half' else 'f_mouth', m), P_(*zz, 'f_hat')]
+    if turn: H_ = [F.got(('scared', zz, turn, e, bk, m), lambda: F.turn_(F.wren.merge(*H_), turn, 131 * z + zz[1], 80 * z))]
+    return [C('f_back'), *[(L, dx + round(turn * .2), dy + (br > 1), li) for L in H_], C('f_body')]
+def ear(t, T):   # very close. One note is left; he looks left, right; the edge of a hat slides over his face
+    u = t / T; zz = (1.42, round(135 - 135 * 1.42), -62); a = go(u, NEAR, NEAR + .12); d = go(u, .04, .10) - 2 * go(u, .26, .32); bg = blur(view(t, 0, 2., lamp0=120, post=False, leaf=False)); img = paste(bg, scared(t, zz, -7 * d * (1 - a) + 7 * a, .5 + .25 * go(u, .26, .32) + .25 * a, li=1., turn=-7 * d * (1 - a)))
     x = np.arange(W); e = -70 + 276 * a + round(3 * np.sin(t * 1.7)) + 22 * np.sin((x - 40) / 270 * np.pi) - .16 * (W - x)   # the torn brim of a hat, from above
     for c, w, h in ((40, 8, 12), (118, 5, 9), (205, 12, 17)): e = e - h * np.clip(1 - np.abs(x - c) / w, 0, 1)
     m = np.arange(H)[:, None] < e; img = img.copy(); img[m] = (img[m] * (.34, .38, .50)).astype(np.uint8); return F.motes(img, t)
@@ -137,7 +142,7 @@ def far(t, T):   # loud = far away: he small, and a long way back, under another
     way = 52 * t; s = S.whistler(.40, round((way / 60 * 8) % 8 * 8) / 8); return view(t, way * .6, .5, (206 + way * .15, .62, step_(.62, way), 'look'), [(s, 46 + way * .2, .95)], lamp0=36)
 def here(t, T):   # quiet = here: the long chin comes down beside him
     u = t / T; k = round(go(u, 0, .75) * 24) / 24; zz = (1.0, 56, 44); m = np.zeros((H, W), bool); S.stamp(m, S.whistler(1.5, 0., still=1., lean=34 + 6 * k, head=round(14 * k), reach=(20, 60)), -132 + 26 * k, BASE + 312); bg = view(t, 0, 2., None, extra=m * 1., lamp0=110, leaf=False, post=False)
-    H_ = lambda L: (L, 0, 0, .96); C = lambda n: (D_(zz, 150, 230, n), 0, breath(t), .92); return paste(bg, [C('f_back'), H_(P_(*zz, 'f_head')), H_(E_(*zz, 'f_eyes', lid(14, F.blink(t - .3 * T)), round(-8 * go(u, .3, .45)), 0, .86)), H_(E_(*zz, 'f_brows', mood(.9))), H_(P_(*zz, 'f_mouth', 'press')), H_(P_(*zz, 'f_hat')), C('f_body')])
+    a = go(u, .22, .32); return paste(bg, scared(t, zz, -8 * a, .6 + .4 * a, 150, 230, .95, turn=5 * (1 - a) - 6 * a))
 def _draw(fn, q=2):   # limbs in screen pixels -> mask
     im = Image.new('L', (W * q, H * q)); d0 = ImageDraw.Draw(im)
     class D:

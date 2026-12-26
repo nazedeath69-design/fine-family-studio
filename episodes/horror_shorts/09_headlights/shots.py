@@ -4,12 +4,12 @@ TWIST = .80                # switch: they turn it
 HIT = .42                  # slam: Wren's hand has it
 import chase as C, wren
 ROW = [(-1.35, 4.6, 0), (-1.35, 8.2, 1), (-1.35, 12.6, 2), (-1.35, 18., 3), (-1.35, 25., 0)]      # the line of empty cars at the side of the road
-def lights(t, T):   # an empty car; its lights come on
-    u = t / T; f = .45 + .55 * go(t, 0, .30); z = 5. - .35 * u; img = car(road(t, light=beams(C0, [(-.75, z, f)])), -.75, z, on=f, t=t); return back_(leaf(img, t), t, x=214, rim=f)
+def lights(t, T):   # an empty car; its lights come on, and it rolls
+    u = t / T; f = .45 + .55 * go(t, 0, .30); z = 6.6 - 2.1 * go(u, .16, .98); img = car(road(t, light=beams(C0, [(-.75, z, f)])), -.75, z, on=f, t=t); return back_(leaf(img, t), t, x=214, rim=f)
 def long(t, T):   # he has the light in his back: his shadow, all the way down the road
     u = t / T; g = go(u, .02, .92); img = road(t, back=1., shade=R.mine(C0, 0., zl=2.6 + 19 * g ** 2, t=t)); return back_(leaf(img, t), t, x=135, drop=26, dim=.62)
 def rule(t, T):   # he listens. Nothing
-    u = t / T; a = go(u, .42, .52); return R._face(t, T, -6 * (1 - a) + 7 * a, .35 + .5 * a, 1.2, bg=A.blur(road(t, back=.5)), zy=-10, wet=False)
+    u = t / T; a = go(u, .42, .52); z, zy = (1.2, -10) if u < .47 else (1.42, -62); return R._face(t, T, -6 * (1 - a) + 8 * a, .45 + .5 * a, z, bg=A.blur(road(t, back=.5)), zy=zy, wet=False, turn=-5 * (1 - a) + 13 * a)
 class _Z:   # draws everything k times as big, (ox, oy) in the top left corner
     def __init__(s, im, k, ox, oy): s.d, s.k, s.o = ImageDraw.Draw(im), k, np.array((ox, oy))
     def _p(s, P): return [tuple((np.array(p, float) - s.o) * s.k) for p in (P if np.ndim(P[0]) else [P[:2], P[2:]])]
@@ -27,7 +27,9 @@ def inside(t, T, z=1., ox=0, oy=0, tight=False):   # through the windscreen: two
     P((20, 26, 32), (0, 330), (0, 306), (60, 296), (210, 296), (270, 306), (270, 330)); w = 206; d.ellipse([w - 40, 262, w + 40, 338], outline=(12, 14, 18), width=9); d.ellipse([w - 38, 264, w + 38, 336], outline=(70, 78, 84), width=2); a = np.radians(5 + 48 * go(u, .06, .34) - 80 * go(u, .42, .70) + 40 * go(u, .76, .97)); d.line([(w - 34 * np.cos(a), 300 - 34 * np.sin(a)), (w + 34 * np.cos(a), 300 + 34 * np.sin(a))], fill=(40, 46, 52), width=8); E((52, 60, 66), w, 300, 10, 10)
     # the wheel turns: nobody is there
     P((40, 70, 78), (0, 480), (0, 330), (270, 330), (270, 480)); P((58, 98, 104), (0, 330), (270, 330), (270, 342), (0, 342)); [d.line([(135 + k * 30, 342), (135 + k * 46, 480)], fill=(32, 56, 64), width=2) for k in (-2, 2)]; P((40, 70, 78), (0, 90), (270, 90), (270, 0), (0, 0)); P((74, 116, 120), (0, 80), (270, 80), (270, 92), (0, 92)); P((40, 70, 78), (0, 90), (16, 90), (4, 330), (0, 330)); P((40, 70, 78), (270, 90), (254, 90), (266, 330), (270, 330))
-    img = np.array(im).astype(np.float32); L = np.floor((.52 + .95 * v) * 8 + BAYER * .8) / 8; g = (np.abs(XX - 60 - (330 - YY) * .32 - 40 * u) < 16) & (YY > 92) & (YY < 330) & (not tight); img = img * L[..., None]; img[g] = img[g] * .86 + np.array((150, 176, 190)) * .10; return np.clip(img, 0, 255).astype(np.uint8)   # a slow reflection over the glass
+    img = np.array(im).astype(np.float32); L = np.floor((.52 + .95 * v) * 8 + BAYER * .8) / 8; g = (np.abs(XX - 60 - (330 - YY) * .32 - 40 * u) < 16) & (YY > 92) & (YY < 330) & (not tight); img = img * L[..., None]; img[g] = img[g] * .86 + np.array((150, 176, 190)) * .10   # a slow reflection over the glass
+    if not tight and u > .34: k = (u - .34) / .66; M = np.zeros((H, W), bool); S.stamp(M, S.whistler(1.02, round(k * 40) / 8 % 8, lean=34., head=8), round(-150 + 470 * k), 500); M &= (YY > 92) & (YY < 330); img[M] *= .30   # over the empty seats, for a moment: a hat
+    return np.clip(img, 0, 255).astype(np.uint8)
 def row(t, T):   # one after the other, down the whole line
     u = t / T; f = [1.] + [flare(u, a, .03) for a in (.16, .34, .46, .56)]; cs = [(x, z, a) for (x, z, _), a in zip(ROW, f)]; img = road(t, light=beams(C0, cs))
     for (x, z, k), a in list(zip(ROW, f))[::-1]: img = car(img, x, z, on=a, kind=k, t=t)
@@ -49,7 +51,7 @@ def _him(cam, z0, zl, w=3.2, x0=0., spread=0., curl=0.):   # he stands on the ro
 def waiting(t, T):   # at the far end of it, a hat; he comes a step nearer, and his arms open
     u = t / T; cam = Cam(120, 2.6); k = go(u, WAIT - .06, WAIT + .10); q = go(u, WAIT + .16, .97); m = R.mine(cam, 0., 1.35, 4.2, t=t); m = m | _him(cam, 6.6 - 1.2 * q, 1. + 8.5 * k, 3.6, 0., q) if k > .02 else m; return back_(leaf(road(t, cam, back=1., shade=m), t), t, x=135, drop=34, dim=.6)
 def thought(t, T):   # his face, half in the light
-    u = t / T; a = go(u, .55, .66); img = R._face(t, T, 3 - 9 * a, .45 + .5 * a, 1.42, bg=A.blur(road(t, back=.7)), wet=False); s = np.clip((XX - 150 + 30 * np.sin(YY / 60.)) / 60, 0, 1); return (img * (1 - .55 * np.floor(s * 5 + BAYER * .8) / 5)[..., None]).astype(np.uint8)
+    u = t / T; a = go(u, .55, .66); img = R._face(t, T, 4 - 11 * a, .6 + .4 * a, 1.42, bg=A.blur(road(t, back=.7)), wet=False, turn=5 - 13 * a); s = np.clip((XX - 150 + 30 * np.sin(YY / 60.)) / 60, 0, 1); return (img * (1 - .55 * np.floor(s * 5 + BAYER * .8) / 5)[..., None]).astype(np.uint8)
 def run(t, T):   # back to the first car, straight into its light; behind him, at the end of his shadow, somebody comes along
     off = 5.2 * t; cam = Cam(C.HOR, C.EYE); m = R.mine(cam, .12, 1.95, 6.5, t=t) | _him(cam, 8.6 - .9 * t, 13., 4.2, .1, .5 + .5 * np.sin(t * 5), .1); img = C.street(t, off, [], m, wall=False, front=1.); return C.wren_(img, 146 + 3 * np.sin(t * 5), 446, 1.95, 200 + int(t * 11) % 6, 'scared', 1.05)
 def _dash(on, grip, turn, t):   # the light switch on the dashboard, very close

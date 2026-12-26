@@ -4,9 +4,9 @@ from engine.px import *
 from engine.short import *
 import road as A, run as B_, whistle as Q
 TMP = os.environ.get('HS_TMP', '/tmp/hs08'); OUT = f'{D}/umbrella.mp4'
-L, VO, T0, T1 = timeline(D, [.12, .40, .25, .50, .60, .45, .50, .70, .45, .45, .50, .45, .70, .75, .75, .60, .50, .60, .75])
+L, VO, T0, T1 = timeline(D, [.12, .32, .22, .34, .38, .32, .38, .46, .32, .32, .34, .32, .42, .46, .46, .42, .36, .40, .55])
 word = lambda i, n: T0[i] + VO[i]['words'][n][1]
-END = T1[18] + 2.6
+END = T1[18] + 2.3
 cut = cuts([('lamp', 0), ('runs', T0[1] - .20), ('blink', T0[3] - .25), ('away', T0[4] - .30), ('front', T0[6] - .15), ('hear', word(7, 3) - .15), ('shade', T0[8] - .25), ('point', T0[9] - .25), ('past', T0[10] - .30), ('note', T0[11] - .20), ('reach', T0[12] - .30), ('gone', T0[13] - .20), ('nobody', T0[14] - .30), ('many', T0[15] - .30), ('warn', T0[16] - .25), ('still', T0[17] - .30), ('mine_', T0[18] - .35)], END)
 S = {n: a / FPS for n, a, b in cut}; LEN = {n: (b - a) / FPS for n, a, b in cut}; NF = cut[-1][2]
 CAP = [(a, min([b] + [x for x in S.values() if a + .1 < x]), *r) for a, b, *r in captions(L, VO, T0, T1)]
@@ -43,5 +43,7 @@ def mix():
     put(bed, load(B('strings'), 4, END - S['nobody']), S['nobody'], -34, 1., .1); put(fx, load(A1('boom'), 0, 2.4), hard, -23, .01, 1.8); [put(fx, load(O('creak_slow'), .5 + i * .4, 1.), S['still'] + .05 + .16 * i, -33, .05, .4, p) for i, p in enumerate((-.4, .4, -.1, .2))]
     put(fx, load(A1('boom'), 0, 2.2), at('mine_', B_.GRIP), -20, .01, 1.4); put(fx, load(O('rubber'), 0, .9), at('mine_', B_.GRIP) - .1, -27, .03, .3); heart(S['still'] + .4, END, -26); heart(S['away'], S['front'], -25); heart(S['front'] + .5, S['hear'], -29); Q.play(fx, .3, LONG, NEAR, [(0, 1), (S['blink'], 0), (word(7, 5), -4), (S['shade'], -7), (S['point'], -10), (S['past'], -13)])
     for u in (.14, .27, .41): put(fx, load(O('rubber'), 0, .9), at('mine_', B_.GRIP + u), -26, .03, .3); put(fx, load(O('drag'), .5, .5), at('mine_', B_.GRIP + u), -25, .02, .3)
+    [put(fx, load(A1('hit'), .25, .9), at('many', A.when(i)), -29 + i, .004, .6, (-.3, .3)[i % 2]) for i in range(7)]   # one hit for each of them
+    hush((bed, fx), at('front', B_.POP), at('front', B_.POP) - T1[5] - .05)
     master(bed, fx, voices(D, L, VO, T0, N), TMP)
 if __name__ == '__main__': main(__file__, frame, cut, mix, TMP, OUT)

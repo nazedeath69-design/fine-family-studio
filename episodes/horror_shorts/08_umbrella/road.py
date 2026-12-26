@@ -85,19 +85,20 @@ def splashes(img, t, cam=C0, block=None, n=170, a=1., seed=8):   # little crowns
         if not (3 <= u < W - 3 and 3 <= v < H - 2) or (block is not None and block[v, u]): continue
         c = np.array((150, 180, 204)) * a; w = 2 if q < 4 else 1; img[v, u - w:u + w + 1] = np.maximum(img[v, u - w:u + w + 1], c * .8); img[v - 1, [u - w - 1, u + w + 1]] = np.maximum(img[v - 1, [u - w - 1, u + w + 1]], c)
     return img
-def body(img, M, t, a=1., seed=0):   # nobody there: the air is a little darker and bent, water beads along the edge, drips run down and splash off head and shoulders
+def body(img, M, t, a=1., seed=0, thick=1, pop=0.):   # nobody there: the air is a little darker and bent, water beads along the edge, drips run down and splash off head and shoulders
     if a <= 0 or not M.any(): return img
     r = np.random.default_rng(seed + 50); src = np.roll(img, (2, 3), (0, 1)); o = img.copy(); o[M] = (img[M] * (1 - .8 * a) + src[M] * .72 * .8 * a).astype(np.uint8); up_ = M & ~sh(M, 0, 1); ed = M & ~(sh(M, 1, 0) & sh(M, -1, 0) & sh(M, 0, 1) & sh(M, 0, -1)); n = _hash(XX, np.floor(YY / 3) + np.floor(YY / 3 - t * 16) * 7, seed)
-    k = ed & (n > .34); al = (a * np.where(up_, .95, .30 + .55 * _hash(XX, np.floor(YY / 7 - t * 9), seed + 1)))[k][:, None]; o[k] = (o[k] * (1 - al) + np.array((206, 228, 240)) * al).astype(np.uint8)
+    if thick > 1: ed |= (sh(ed, 1, 0) | sh(ed, 0, 1)) & M; up_ |= sh(up_, 0, 1) & M; halo = (sh(M, 2, 0) | sh(M, -2, 0) | sh(M, 0, -2)) & ~M; o[halo] = (o[halo] * .62 + np.array((120, 164, 196)) * .38 * a + o[halo] * .38 * (1 - a)).astype(np.uint8)   # wet air shining round them
+    k = ed & (n > (.34 if thick == 1 else .12)); al = np.clip(a * (np.where(up_, .95, (.30 if thick == 1 else .55) + (.55 if thick == 1 else .40) * _hash(XX, np.floor(YY / 7 - t * 9), seed + 1)) + pop), 0, 1)[k][:, None]; o[k] = (o[k] * (1 - al) + np.array((206, 228, 240)) * al).astype(np.uint8)
     run = sh(M, 0, 2) & M & (_hash(XX, 3, seed) > .80) & (np.floor(YY / 5 - t * 11 - 9 * _hash(XX, 5, seed)) % 6 < 1.); o[run] = (o[run] * (1 - .55 * a) + np.array((150, 186, 210)) * .55 * a).astype(np.uint8)   # streams down the back
-    ys, xs = np.nonzero(up_); j = np.random.default_rng(seed + int(t * 15)).random(len(xs)) < .30
+    ys, xs = np.nonzero(up_); j = np.random.default_rng(seed + int(t * 15)).random(len(xs)) < .30 + .5 * pop
     for x, y in zip(xs[j], ys[j]):   # spray jumping off
-        d = int(r.integers(1, 6)); e = int(r.integers(-3, 4))
+        d = int(r.integers(1, 6 + round(10 * pop))); e = int(r.integers(-3, 4))
         if 0 <= y - d < H and 0 <= x + e < W: o[y - d, x + e] = (o[y - d, x + e] * (1 - .8 * a) + np.array((214, 234, 244)) * .8 * a).astype(np.uint8)
     return o
 def put_(sprite, x, y): return S.stamp(np.zeros((H, W), bool), sprite, x, y)
-def holder(img, t, x, z, cam=C0, lift=0., a=1., brel=1., li=1., side=1, kind=1, sc=1.):   # the umbrella at (x, z) on the road with whoever carries it -> picture, where no rain falls
-    sx, sy = cam.at(x, z); h = int(1.72 * sc * FO / z); M = put_(person(h, round(lift * 24) / 24, side, kind, True), sx, sy); r = .66 * sc * FO / z; ux, uy = sx - side * .05 * h, sy - 1.42 * h + round(1.2 * np.sin(t * 2.2)); img = body(img, M & (YY > uy + r * .5), t, a, 1); img = umbrella(img, ux, uy, r, li, .02 * np.sin(t * 1.7), a=brel) if brel > 0 else img
+def holder(img, t, x, z, cam=C0, lift=0., a=1., brel=1., li=1., side=1, kind=1, sc=1., tilt=0.):   # the umbrella at (x, z) on the road with whoever carries it -> picture, where no rain falls
+    sx, sy = cam.at(x, z); h = int(1.72 * sc * FO / z); M = put_(person(h, round(lift * 24) / 24, side, kind, True), sx, sy); r = .66 * sc * FO / z; ux, uy = sx - side * .05 * h, sy - 1.42 * h + round(1.2 * np.sin(t * 2.2)); img = body(img, M & (YY > uy + r * .5), t, a, 1, 1 + (h > 80)); img = umbrella(img, ux, uy, r, li, tilt + .02 * np.sin(t * 1.7), a=brel) if brel > 0 else img
     if brel > .5: img = curtain(img, ux, uy, r, t)
     return img, M | (dome(ux, uy, r) & (YY < sy)) if brel > .5 else M
 def curtain(img, x, y, r, t):   # water off the points of the umbrella
@@ -127,30 +128,28 @@ def mine(cam, x, z0=1.35, zl=3.7, lean=.0, t=0.):   # Wren's own shadow: from hi
     m = _mine(); X, Z = ground(*cam.key()); k = (Z - z0) / zl; i = np.floor(np.clip(k, 0, 2) ** 1.7 * m.shape[0]).astype(int); j = np.floor((X - x - lean * k) / .92 * m.shape[1] + m.shape[1] / 2 + .012 * m.shape[1] * np.sin(t * 1.3) * k).astype(int); q = (k >= 0) & (i < m.shape[0]) & (j >= 0) & (j < m.shape[1]) & (YY > cam.hor + 1); o = np.zeros((H, W), bool); o[q] = m[i[q], j[q]]; return o
 def shot(img, t, block=None, cam=C0, n=230, a=1.): return drops(splashes(img, t, cam, block, a=.9 * a), t, n, 3, block, a)
 # ================================================================ the shots
-def lamp(t, T):   # an umbrella under a lamp, and nobody holds it
-    img = scene(t); img, b = holder(img, t, -1.35, 9.2 - .3 * t / T, li=1.05, sc=1.25, a=.6 * go(t / T, .62, 1.)); img, m = self_(img, t); return shot(img, t, b | m)
+def lamp(t, T):   # an umbrella under a lamp, and nobody holds it; and it turns to look at him
+    img = scene(t); img, b = holder(img, t, -1.35 + .25 * go(t / T, .50, .72), 9.2, li=1.1, sc=1.45, a=.6 * go(t / T, .62, 1.), tilt=.30 * go(t / T, .50, .64) - .16 * go(t / T, .70, .86)); img, m = self_(img, t); return shot(img, t, b | m)
 CR = Cam(150, 1.6)
 def runs(t, T):   # close: the rain runs off a shoulder, then an arm
     u = t / T; cam = Cam(205, 1.35, -1.0); img = scene(t, cam, lamps=(7.5, 13., 20.), back=.4); a = go(u, .10, .40); z = 3.1; sx, sy = cam.at(-.85, z); h = int(1.72 * FO / z); M = put_(person(h, .06 + .05 * np.sin(t), 1, 1, True), sx, sy); r = .62 * FO / z; uy = 92 + round(1.5 * np.sin(t * 2)); k = M & (YY > uy + r * .55); show = k & ((XX - sx) * .35 + (YY - uy) < 60 + 330 * a)
-    img = body(img, show, t, 1., 1); img = curtain(umbrella(img, sx - 7, uy, r, 1.05, .02 * np.sin(t * 1.7)), sx - 7, uy, r, t); return shot(img, t, k | dome(sx - 7, uy, r), cam)
+    img = body(img, show, t, 1., 1, 2); img = curtain(umbrella(img, sx - 7, uy, r, 1.05, .02 * np.sin(t * 1.7)), sx - 7, uy, r, t); return shot(img, t, k | dome(sx - 7, uy, r), cam)
 def blink(t, T):   # his eyes close and open, and it is one lamp nearer
-    u = t / T; near = u > SHUT; img = scene(t); img, b = holder(img, t, -1.2 if near else -1.35, 5.2 if near else 9.2, li=1.1, sc=1. if near else 1.25, a=.7); img, m = self_(img, t); img = shot(img, t, b | m); c = np.clip(1 - abs(u - SHUT) / .13, 0, 1) ** .6 * 1.12
+    u = t / T; near = u > SHUT; img = scene(t); img, b = holder(img, t, -1.1, 4.8 if near else 9.2, li=1.1, sc=1.1 if near else 1.45, a=.7, tilt=.14); img, m = self_(img, t); img = shot(img, t, b | m); c = np.clip(1 - abs(u - SHUT) / .13, 0, 1) ** .6 * 1.12
     y = np.where(YY < 240, YY, H - YY); e = 246 * c + 22 * np.cos((XX - 135) / 135 * 1.3) * (c > 0) - 22; img = img.copy(); img[y < e] = (6, 7, 12); return img
-def hear(t, T): u = t / T; a = go(u, .10, .18); b = go(u, .55, .66); return _face(t, T, -7 * a + 13 * b, .25 + .6 * b, 1.2, bg=A.blur(scene(t)), zy=-10)   # the rule of the whistle
+def hear(t, T): u = t / T; a = go(u, .10, .18); b = go(u, .55, .66); return _face(t, T, -7 * a + 14 * b, .55 + .45 * b, 1.2, bg=A.blur(scene(t)), zy=-10, turn=-6 * a + 13 * b)   # the rule of the whistle
 CS = Cam(-10, 2.6, 0.)
 def shade(t, T):   # on the road: the shadow of an umbrella, and nobody in it
     u = t / T; s = ushade(); k = gmap(CS, s, -2.02 + .05 * np.sin(t * 1.9), 1.95 + .06 * np.sin(t * 1.3), 80 * .62); img = scene(t, CS, k, lamps=(6.6,), back=.75); q = put_(person(330, 0, 1, 1, True), 126, 296 - 6 * u); b = body(img, q, t, .9, 1); a = np.clip((YY - 165) / 75, 0, 1)[..., None] * go(u, LEGS, LEGS + .12); img = (img * (1 - a) + b * a).astype(np.uint8); return shot(img, t, q & (YY > 200) if u > LEGS else None, CS)
 def point(t, T):   # nearer still: the arm comes up
     u = t / T; img = scene(t, C0, lamps=(4.6, 9.2, 14.6, 21.)); li = go(u, LIFT - .22, LIFT + .10); img, b = holder(img, t, -.42, 4.1, lift=.6 * li, li=1.15, a=1.); img, m = self_(img, t, 1.3, 214); return shot(img, t, b | m)
-def _face(t, T, look, fear, z=1.42, bg=None, zy=-62, wet=True):   # look = where the eyes are, -8..8
-    zz = (z, round(135 - 135 * z), zy); H_ = lambda L: (L, 0, 0, .92); C = lambda n: (D_(zz, 130, 200, n), 0, breath(t), .9)
-    img = paste(bg, [C('f_back'), H_(P_(*zz, 'f_head')), H_(E_(*zz, 'f_eyes', lid(13 + 2 * fear, F.blink(t - .08 * T)), round(look * z) / z, 0, round(.94 - .16 * fear, 2))), H_(E_(*zz, 'f_brows', mood(.3 + .7 * fear))), H_(P_(*zz, 'f_mouth', 'press' if fear > .6 else 'uneasy')), H_(P_(*zz, 'f_hat')), C('f_body')]); return drops(img, t, 110, 5, None, .8) if wet else img
+def _face(t, T, look, fear, z=1.42, bg=None, zy=-62, wet=True, turn=0):   # look = where the eyes are, -8..8
+    img = paste(bg, A.scared(t, (z, round(135 - 135 * z), zy), look, fear, turn=turn)); return drops(img, t, 110, 5, None, .8) if wet else img
 def past(t, T):   # his face: first at the hand, then at what it points to
-    u = t / T; a = go(u, PAST, PAST + .10); return _face(t, T, -7 * (1 - a) + 7.5 * a, a, bg=A.blur(scene(t)))
+    u = t / T; a = go(u, PAST, PAST + .10); return _face(t, T, -7 * (1 - a) + 8 * a, .5 + .5 * a, bg=A.blur(scene(t)), turn=-6 * (1 - a) + 14 * a)   # and his head goes round with them
 def note(t, T):   # he listens: and behind him, on the lit fog, the hat is already there
     u = t / T; k = round(go(u, .30, .85) * 24) / 24; d = np.clip(1.1 - np.hypot((XX - 40) / 200, (YY - 190) / 260), 0, 1); fog = np.floor(d * 9 + BAYER * .8) / 9; bg = np.array((10, 17, 27)) + fog[..., None] * np.array((70, 84, 92)); m = np.zeros((H, W), bool); S.stamp(m, S.whistler(1.5, 0., still=1., lean=34 + 6 * k, head=round(14 * k), reach=(20, 60)), -190 + 84 * k, A.BASE + 300); bg[m] = bg[m] * (1 - .82 * min(1, 3 * k)); bg = drops(G.fog(bg.astype(np.uint8), t, .3, 40, 480, 5), t, 160, 9)
-    zz = (1.0, 56, 44); H_ = lambda L: (L, 0, 0, .92); C = lambda n: (D_(zz, 150, 230, n), 0, breath(t), .9); e = round(4 * go(u, .06, .12) * (1 - go(u, .56, .60)) - 8 * go(u, .60, .68))
-    return drops(paste(bg, [C('f_back'), H_(P_(*zz, 'f_head')), H_(E_(*zz, 'f_eyes', lid(13 + k, F.blink(t - .5 * T)), e, 0, round(.94 - .1 * k, 2))), H_(E_(*zz, 'f_brows', mood(.4 + .6 * k))), H_(P_(*zz, 'f_mouth', 'press' if k > .5 else 'uneasy')), H_(P_(*zz, 'f_hat')), C('f_body')]), t, 110, 5, None, .8)
+    b = go(u, .60, .68); return drops(paste(bg, A.scared(t, (1.0, 56, 44), 5 * go(u, .06, .12) * (1 - b) - 8 * b, .5 + .5 * b, 150, 230, turn=6 * (1 - b) - 5 * b)), t, 110, 5, None, .8)
 UX, UZ = -.5, 5.
 def reach(t, T):   # a shadow arm past him along the road, to the umbrella's shadow; and it drags it away, out of the picture
     u = t / T; g = go(u, .06, GRAB - .06); c = go(u, GRAB - .06, GRAB + .04); p = go(u, GRAB + .08, .97) ** 1.4; cam = CR; hz = .9 + 2.65 * g - 4.7 * p; hx = -1.2 + .7 * g - .9 * p
@@ -161,15 +160,22 @@ def gone(t, T):   # and the umbrella isn't there any more. The rain falls on who
         r = np.random.default_rng(2); img = img.copy(); sx, sy = cam.at(UX, UZ); n = 90; x = sx - 4 + r.uniform(-38, 38, n); y = sy - 1.42 * 103 + 6 + r.uniform(0, 18, n) + 210 * d ** 2 * r.uniform(.7, 1.1, n); q = (y < sy + 4); G.dots(img, x[q].astype(int), y[q].astype(int), np.array((206, 228, 240))); G.dots(img, x[q].astype(int), y[q].astype(int) + 1, np.array((150, 184, 208)))
     img, m = self_(img, t, 1.3, 220); return shot(img, t, b | m, cam)
 def nobody(t, T):   # close to one of them; when the rain thins there is nothing at all
-    u = t / T; cam = Cam(205, 1.35, -1.0); a = 1 - .92 * go(u, .50, .88); img = scene(t, cam, lamps=(7.5, 13., 20.)); sx, sy = cam.at(-.95, 2.7); M = put_(person(int(1.72 * FO / 2.7), .06, 1, 1), sx, sy); return shot(body(img, M, t, a, 1), t, M if a > .4 else None, cam, round(60 + 200 * a), .3 + .7 * a)
+    u = t / T; cam = Cam(205, 1.35, -1.0); a = 1 - .92 * go(u, .50, .88); img = scene(t, cam, lamps=(7.5, 13., 20.)); sx, sy = cam.at(-.95, 2.7); M = put_(person(int(1.72 * FO / 2.7), .06, 1, 1), sx, sy); return shot(body(img, M, t, a, 1, 2), t, M if a > .4 else None, cam, round(60 + 200 * a), .3 + .7 * a)
 CROWD = [(-2.0, 9.6, 1, 3), (2.3, 9.2, -1, 0), (.45, 8.6, -1, 1), (-.9, 5.3, 1, 2), (1.0, 5.4, -1, 3), (-1.12, 3.3, 1, 1), (1.2, 3.3, -1, 0)]
-def crowd(img, t, a, lift, cam=C0):
+ORDER = (2, 0, 1, 3, 4, 5, 6)                                    # far to near: this is how they appear
+def crowd(img, t, a, lift, cam=C0):   # a = one number for each of them: 0 not there, 1 there; just above 0 = the rain bursts on them
     b = np.zeros((H, W), bool)
-    for i, (x, z, s, k) in enumerate(CROWD): sx, sy = cam.at(x, z); h = int((1.72 if k != 2 else 1.15) * FO / z); M = put_(person(h, round((lift + .03 * np.sin(t * 1.3 + i)) * 24) / 24, s, k), sx, sy); q = float(np.clip(a * 1.7 - .06 * (len(CROWD) - i), 0, 1)); img = body(img, M, t + i * .3, q * min(1, .55 + 3 / z), i); b |= M if q > .4 else False
+    for i, (x, z, s, k) in enumerate(CROWD):
+        q = float(a[i]) if np.ndim(a) else float(a)
+        if q <= 0: continue
+        sx, sy = cam.at(x, z); h = int((1.72 if k != 2 else 1.15) * FO / z); M = put_(person(h, round((lift + .03 * np.sin(t * 1.3 + i)) * 24) / 24, s, k), sx, sy); img = body(img, M, t + i * .3, min(1, 3 * q) * min(1, .7 + 2 / z), i, 2, max(0., 1 - q) * .9); b |= M if q > .4 else False
     return img, b
-def many(t, T):   # harder rain, and there are many
-    u = t / T; a = go(u, HARD - .12, HARD + .30); img = scene(t, C0, mine(C0, 0., t=t), back=.95); img, b = crowd(img, t, a, .04); img, m = self_(img, t, 1.3, 135, drop=26); return shot(img, t, b | m, n=round(150 + 330 * a), a=.8 + .2 * a)
-def warn(t, T): u = t / T; a = go(u, .55, .68); return _face(t, T, 4 * np.sin(u * 3) * (1 - a) + 7.5 * a, .5 + .5 * a, 1.2, bg=A.blur(scene(t)), zy=-10)
+def when(i): return HARD + .055 * i                              # many: share of T at which number i of ORDER stands there
+def many(t, T):   # harder rain, and there is one, and another, and another
+    u = t / T; a = go(u, HARD - .12, HARD + .30); n = [0.] * 7
+    for i, k in enumerate(ORDER): n[k] = float(np.clip((u - when(i)) * T / .35, 0, 1))
+    img = scene(t, C0, mine(C0, 0., t=t), back=.95); img, b = crowd(img, t, n, .04); img, m = self_(img, t, 1.3, 135, drop=26); return shot(img, t, b | m, n=round(150 + 330 * a), a=.8 + .2 * a)
+def warn(t, T): u = t / T; a = go(u, .55, .68); d = go(u, .10, .16) - 2 * go(u, .30, .36); return _face(t, T, 7 * d * (1 - a) + 0 * a, .6 + .4 * a, 1.2, bg=A.blur(scene(t)), zy=-10, turn=8 * d * (1 - a))   # left, right; then he understands, and looks at us
 def still(t, T, end=.52):   # all of them point past him; over the road, from behind, comes a hat; and the long fingers go to HIS shadow
     u = t / T * end; k = go(u, .22, .62); g = go(u, .34, TAKEN); c = go(u, TAKEN - .04, TAKEN + .14); q = gmap(C0, _hatmap(), -3.2, -7.6 + 4.7 * k, 80) | gmap(C0, fingers(-1.7 + 1.22 * g, 1. + 2.0 * g, round(.05 + .75 * c, 2)), -4., 0., 80) | mine(C0, 0., t=t)
     img = scene(t, C0, q, back=.95); img, b = crowd(img, t, 1., .55); img, mm = self_(img, t, 1.3, 135, dim=.78 - .22 * k, drop=26); return shot(img, t, b | mm, n=430)

@@ -64,6 +64,9 @@ def rms(x, db): e = np.sqrt(np.mean(x[np.abs(x).max(1) > .02 * np.abs(x).max()] 
 def put(bus, x, at, db=None, fi=.01, fo=.05, pan=0):   # lay a recording on a bus at a second, at an RMS level in dB, with fades
     N = len(bus); x = rms(x, db) if db is not None else x; n = len(x); e = np.minimum(1, np.minimum(np.arange(n) / SR / max(fi, 1e-3), np.arange(n)[::-1] / SR / max(fo, 1e-3)))[:, None]
     x = x * e * [1 - max(0, pan), 1 + min(0, pan)]; a = round(at * SR); s = max(0, -a); m = min(n, N - a); bus[max(0, a):a + m] += x[s:m]
+def hush(buses, t, d=.55, lo=.03):   # the world holds its breath: beds and effects sink almost to nothing and come back at once at second t; the voice stays
+    a, b, c = round((t - d) * SR), round((t - d + .18) * SR), round((t - .025) * SR)
+    for x in buses: x[a:b] *= np.linspace(1, lo, b - a, dtype=np.float32)[:, None]; x[b:c] *= lo; n = min(240, len(x) - c); x[c:c + n] *= np.linspace(lo, 1, n, dtype=np.float32)[:, None]
 VOICE = 'highpass=f=75,acompressor=threshold=-24dB:ratio=3:attack=5:release=90,equalizer=f=3200:t=q:w=1.2:g=2'
 WIRE = 'highpass=f=300,highpass=f=300,acompressor=threshold=-28dB:ratio=5:attack=3:release=80:makeup=2,equalizer=f=1500:t=q:w=1:g=3,lowpass=f=3000,lowpass=f=3000'   # "fx": "phone", as in The Operator
 FAR = dict(phone=(WIRE, -17, -.18), phone1=(WIRE, -17, -.35), phone2=(WIRE + ',lowpass=f=2400', -17.5, .4),   # voices in the receiver: (filter, level, side). phone2 = the second, softer one

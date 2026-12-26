@@ -24,3 +24,5 @@ Dry again. A car stands in the road, empty. Its headlights go on: his shadow lie
 
 ## For the long-form chat (the director passes it on)
 After Part 1 Wren knows that quiet means close, so the beat at 0:07 of film 1 ("the whistle fades, he slows down, relieved") needs a change, for example: he knows the rule, and this time it goes wrong all the same. The silhouette of the Whistler is in `07_quiet/shadow.py`, for both.
+
+Third round, all three parts (director, 26 Dec): Wren is really frightened in the close-ups (`scared` in `wall.py`: wide eyes, open mouth, trembling, his head turns; locked pieces only). Beds and effects sink to near silence before the big scare of each part (`hush` in `engine/short.py`). Part 2 is 55.6 s instead of 61.2; the people of rain have a bright line and appear one after another; the umbrella turns to look at him in the opening. Part 3: the empty car rolls by itself, and a shadow crosses its empty seats.
