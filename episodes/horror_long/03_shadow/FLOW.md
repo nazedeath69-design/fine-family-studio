@@ -1,6 +1,6 @@
 # The whole flow, both parts (second version, 26 Dec 2026: the approved flow of 25 Dec, tightened with the long-form rule book, `../README.md`)
 **About 10 minutes each** (was 12). The times are a plan. Details and rules: `IDEA.md`; where the two differ, this file is newer. The first version is in git (40c6661).
-**The director still has to say yes to three new things:** the twist in each part, and the old man (marked NEW).
+**Approved by the director, 26 Dec 2026,** with both twists and the old man (marked NEW).
 
 The big answer of Part 1: he wants Wren's shadow because it isn't only Wren's. Something of Elsie is in it.
 **Before it:** the last phone Short. The box goes dark, somebody whistles, loud and clear. The film's rewind lands on exactly that picture.
