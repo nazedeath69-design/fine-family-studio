@@ -34,7 +34,7 @@ From a creator's report on 16 of their own Shorts and 567 others (TikTok @decodi
 - **Cut every line that only explains.**
 - **Stop when the story stops.** No "comment below". No votes (section 1).
 - **One lane: ordinary things you meet alone at night** (a bus stop, a phone, a lift, a night light) that turn wrong. The lane stays, the pattern changes (section 2).
-- **Read two numbers in YouTube Studio after 2 days:** Viewed vs swiped away (aim for 75% or more) and Average percentage viewed (aim for 79% or more). Under 75%: change the first second next time. Under 79%: find where the line drops, and cut that kind of moment.
+- **Read two numbers in YouTube Studio after 2 days:** Viewed vs swiped away (first aim: beat our own best Short; YouTube publishes no pass mark, 75% is one creator's number) and Average percentage viewed (aim for 79% or more). Lower than our last ones: change the first second next time. Under 79%: find where the line drops, and cut that kind of moment.
 - **Long films:** the same first 15 seconds (trouble at once, no slow start), but silence and slow shots are allowed later.
 
 ### What our own curves and the research say (25 Dec 2026)
@@ -72,6 +72,11 @@ First done in `05_hold_on`, fourth cut (28 s, still with a promise in place of t
 - **Change the kind of question and of progress sign each time** (section 2: the pattern changes). Not a count to ten again in the next one.
 - **Room for YouTube's buttons:** nothing that carries the ending in the right 15% of the width between 45% and 85% of the height.
 - **At most 3 tags per Short (the director, 26 Dec 2026):** 3 hashtags in all, counting `#shorts` in the title, and 3 entries in YouTube's tag field. Pick the ones that fit this story best. The Shorts already published stay as they are.
+- **Frame 1 is Wren's big face AND the danger, readable beside or behind it** (26 Dec 2026). Our three best openings were all built like that; a sign, a calm face alone, or his back did worse or are untested. Only five videos, so a working rule. Nothing that matters hides behind the question text.
+- **The title carries the word people type** (whistle, night bus, lift) plus our own twist. Never a copied formula: "Never whistle at night" and "Grandma left me 6 rules" already have dozens of clones.
+- **Look at what is popular before a new series:** search YouTube for the topic, sort by the last week, and count how many small channels get through, not only the biggest hit. Being early matters; the hour of posting hardly does.
+- **Length is still open.** The rule stays 50 seconds or longer; newer studies ([16,537 videos](https://www.overseeros.com/blog/best-youtube-shorts-length), [10,827 Shorts](https://virlo.ai/data/how-long-should-a-youtube-short-be)) favour shorter ones. Compare seconds watched, not only the percentage.
+- **Topics that fit our lane, researched 26 Dec 2026:** the Whistler (now), the inspector on the night bus who skips Wren, a voice at the door that is his own, one person too many in the lift, the night shift at a petrol station, "one of these street lamps is not a lamp".
 - **Test before sending:** someone who doesn't know the story watches it once and says what the question was, what the answer was, and which stretch over 3 seconds had nothing new. If they can't, fix it first.
 - **Long films** use the same plan with more room: the big question in the first 15 seconds, a new question in every act, the answer in the last one.
 - Still a plan, not a proven result: after 2 days compare each Short's curve with the older ones, and change this table when the numbers disagree.
