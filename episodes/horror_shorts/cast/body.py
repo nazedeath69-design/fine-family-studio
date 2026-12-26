@@ -1,5 +1,5 @@
 # Wren with a skeleton, seen from the side: pelvis, spine, shoulders, elbows, knees, feet. Painted only from his locked pieces (cast/wren.py), so he stays himself in every pose.
-# Forward is always the way he faces (d = 1 to the right, -1 to the left): knees and elbows CANNOT bend the wrong way. Soles stand on y 363, his middle is x 118. python3 body.py out.png = check and sheet
+# Forward is always the way he faces (d = 1 to the right, -1 to the left): knees and elbows CANNOT bend the wrong way. Soles stand on y 363, his middle is x 118. A step too long for his legs stops the render (check()). python3 cast/body.py out.png = sheet
 import sys, os; _d = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(_d, '..'), os.path.join(_d, '../cast')]
 import numpy as np, wren
 from engine.px import *
@@ -34,7 +34,7 @@ def _hand(L, w, e, wide, n):   # wrist, elbow -> a fist, or a spread hand
     else: part_(L, L.ell(*c, 3.8, 4.2), n)
 part_ = lambda L, k, n: wren.part(L, k, 'skin', n); tone_ = lambda L, k, n: wren.tone(L, k, n)
 def figure(d, *v, face='look'):
-    g = dict(zip(N, v)); J = joints(d, *v); L = wren.Layer(); (hx, hy), (X, T), (cx, cy) = J['hip'], J['neck'], J['chin']; fl = g['flare']
+    check(d, np.array(v)); g = dict(zip(N, v)); J = joints(d, *v); L = wren.Layer(); (hx, hy), (X, T), (cx, cy) = J['hip'], J['neck'], J['chin']; fl = g['flare']
     if fl > .4 and d > 0: j = int(round(g['tail'])) % 4; wren._wisps(L, cx - 1, cy - 3, (8, 6, 7, 10)[j], (-4, 1, 4, 0)[j]); wren._stream(L, X - 8, T + 8, (2, 0, 1, 4)[j], (6, 1, -2, 3)[j])
     def arm(s, w0, n, light=0):
         q = wren._limb(L, [J[s + 's'], tuple(J[s + 'e']), tuple(J[s + 'w'])], w0, 8, 'red', n)
@@ -81,6 +81,6 @@ if __name__ == '__main__':
     R = [[(1, q) for q in (STAND, COIL, COWER, knee(knee(PANT, 'n'), 'f'), SNAP)] + [(-1, q) for q in (BRACE, YANK, HEELS)], [(1, run(k)) for k in range(8)], [(1, walk(k)) for k in range(8)]]; o = []
     for r in R:
         w = []
-        for d, p in r: k = key(d, p); check(d, np.array(k[1:])); L = figure(*k, face='alone' if d > 0 else 'reach'); i = np.full((*L.m.shape, 3), 150, np.uint8); q = L.m > 0; i[q] = RAMP[L.m, np.clip((L.s * 8).astype(int), 0, 7)][q]; w.append(i[PAD + 225:PAD + 370, PAD + 58:PAD + 178])
+        for d, p in r: k = key(d, p); L = figure(*k, face='alone' if d > 0 else 'reach'); i = np.full((*L.m.shape, 3), 150, np.uint8); q = L.m > 0; i[q] = RAMP[L.m, np.clip((L.s * 8).astype(int), 0, 7)][q]; w.append(i[PAD + 225:PAD + 370, PAD + 58:PAD + 178])
         o.append(np.hstack(w))
     a = np.vstack(o); Image.fromarray(a).resize((a.shape[1] * 2, a.shape[0] * 2), 0).save(sys.argv[1]); print('knees, elbows and soles: ok')

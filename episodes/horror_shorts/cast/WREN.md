@@ -5,6 +5,6 @@ He/him, about 19, the main character and the voice of every horror Short. Pictur
 
 **Voice:** `hor` in `skills/fine-family-studio/tools/vo.py` (am_michael 70 / am_liam 30, speed 0.95, pitch -0.5). He tells every story in the first person: dry, tired, trying not to sound scared.
 
-**May change:** pose, expression, light, wetness or dirt that the story explains. A new pose goes INTO `wren.py`, built from the same pieces, never into an episode folder.
+**May change:** pose, expression, light, wetness or dirt that the story explains. A new pose goes INTO `wren.py`, built from the same pieces, never into an episode folder. Seen from the side with his whole body he moves on his skeleton, `body.py`, painted from the same pieces.
 
 **Every episode:** he is on screen in the first 10 seconds, he narrates, and `python3 cast/lock.py <episode>` passes. The Passenger, the Counter and Bus 13 belong to story 1 and come back only when a story needs them.

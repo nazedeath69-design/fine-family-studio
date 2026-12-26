@@ -3,6 +3,7 @@ One strange thing per Short, made by **`RULEBOOK.md`** (the final rules for ever
 - **Before planning a new story read `brand/CHANNEL.md`** (director, 23 Dec 2026): three Shorts first, then the long film (25 Dec 2026), no two stories on the same pattern, the About text.
 - `engine/px.py`: the pixel engine (materials with 8-step colour ramps, texture clusters, lamps, wet-road mirror, text).
 - `cast/`: Wren, the main character of every Short (`WREN.md`, `wren_sheet.png`). `python3 cast/lock.py <episode>` fails if he drifted or is missing.
+- `cast/body.py`: his skeleton for every full-body shot from the side (`import body as B`: `run`, `walk`, the poses, `mix`, `two`); `engine/light.py`: light and materials; `engine/check.py <video>`: the measured gate; `engine/motion.py`: a shot frame by frame. How to use them: `RULEBOOK.md` B9.
 - `brand/`: `pfp.png`, `banner.png` (2560x1440, text inside the phone-safe middle), made by `brand.py`.
 - `01_never_wait_alone/`: `wide.py` (bus stop), `passenger.py`, `bus.py`, `counter.py` (shots), `CONTRACT.md` (cast, rules, shot list), `cast_sheet.py`, `UPLOAD.md` (title and description; the director uploads by hand).
 - `02_now_there_are_two/`: Part 2 (`make.py` timeline and mix, `counter_close.py`, `counter_wide.py`, `marks.py`, `newcomer.py`, `seat.py`, `CONTRACT.md`, `UPLOAD.md`).

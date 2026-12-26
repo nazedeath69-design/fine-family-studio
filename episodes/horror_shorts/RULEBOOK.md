@@ -22,6 +22,7 @@ Final version, 26 December 2026; length and opening changed by the director the 
 | Each part | Makes sense to somebody who never saw the others |
 | Comments | They never decide the story. No votes anywhere |
 | Camera | Steady. No shake, whip pan, quick zoom or tilt. No flashes |
+| Look and movement | **As in The Whistler Part 1** (director, 26 Dec 2026): real light and materials, and a body with weight, whose knees and elbows never bend the wrong way. How: B9 |
 | Horror | No gore, no blood, no bodies or bones, no gasps or breathing noises |
 | Voice | Our own free local voice. No ElevenLabs |
 | Sound | Real recordings only, credited in the description |
@@ -98,6 +99,31 @@ Final version, 26 December 2026; length and opening changed by the director the 
 - It doesn't begin like any of our last five titles. No "Never...", no copied formula.
 - "Part 1" goes at the end of the title or in the description. One numbering per series.
 
+### B9. Movement, light and materials
+The example to copy from is `07_quiet/` (`wall.py` for the shots, `make.py` for `frame()` and the step sounds).
+
+**Movement: `cast/body.py`.** Every full-body shot from the side uses his skeleton. Pick the moments the story has:
+
+| Moment | What the body does |
+|---|---|
+| Startle | head first, then shoulders up and elbows bent, then the knees |
+| Starts to run | sinks down and back over the rear foot, then pushes off, chest first |
+| Runs, walks | shoulders turn against the hips; tired = lower, heavier, slower |
+| Stops | a foot planted ahead, body leaning back over it, then swings on; out of breath: hands on his knees |
+| Hides | small, low, a hand up beside his face, never over it |
+| Is grabbed | the caught part stops, the rest runs on under it, then he swings round |
+| Pulls against something | jerked forward first, then hips low and back, leaning away from it |
+
+- A foot on the ground stays where it is, except while he is dragged. When he changes his stance, he lifts the foot.
+- Step sounds are read from the frames in which a foot lands (`lands()` in `07_quiet/make.py`), never from a fixed beat.
+- Nothing gets a rubber bend: no warping of a finished figure instead of moving its joints.
+- Still missing: a skeleton for running towards the camera. Keep such shots short.
+
+**Light and materials: `engine/light.py`.** `begin()` before the shot, `grade()` after it, text on top. Normal maps, soft shadows, dark where things touch, light in the air, glow round lamps, ACES; each material with its own roughness and shine.
+- Surfaces are worn: cracks, chips, damp, dirt, puddles. No holes that look like a face.
+- Puddles show the place, never Wren: a scrap of red coat looks like blood.
+- After lighting look at the red patch on his knee and at his skin: neither may glow.
+
 ---
 
 ## C. The sheet: fill in before anything is drawn
@@ -132,10 +158,12 @@ One "no" means fix it first. If it goes up all the same, by the director's choic
 **Measured**
 4. 25 to 35 seconds; sound from 0:00.0; no silence at the end; no still picture over 1.5 seconds?
 5. Loudness and peak right, lock passes, spoken words match the captions?
+   `python3 engine/check.py <video>` measures 4 and 5, except the sound in the first and last moment; compare the words it heard with the captions yourself.
 
 **Looked at, frame by frame**
 6. Captions, question, display, watermark and YouTube's buttons free of each other, and no face or danger hidden behind them?
 7. No shake, flash, gore or gasp?
+   Every shot in which he moves: `engine/motion.py`. Knees, elbows, planted feet, weight, right?
 
 **The upload text**
 8. Title unlike the last five, with the searched word?
