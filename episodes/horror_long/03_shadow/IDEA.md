@@ -1,7 +1,7 @@
 # Long videos 3 and 4: the shadow hunter (working title). IDEA, waits for the director's yes
-**The whole flow, minute by minute: `FLOW.md`.** **Flow approved by the director, 25 Dec 2026** (with Elsie's part in his shadow). **The whistle is the Lullaby** (`tune/4_lullaby_heavy.mp3`, the director's pick made slower and heavier, 26 Dec 2026).
+**The whole flow, minute by minute: `FLOW.md`.** **Flow approved by the director, 25 Dec 2026** (with Elsie's part in his shadow); second version with the rule book, 26 Dec 2026, waits for a yes to the two twists and the old man. **The whistle is the Lullaby** (`tune/4_lullaby_heavy.mp3`, the director's pick made slower and heavier, 26 Dec 2026).
 **On hold (director, 25 Dec 2026):** no script until Part 3 of the phone Shorts (the ending of The Operator) is posted (the rule for every long film since 25 Dec 2026: `../../horror_shorts/brand/CHANNEL.md`, section 1). Then check this idea against that ending first: what it costs Wren, and whether Edith can be part of the power-up. Still open: who saves him, what winning costs, the titles.
-Director, 25 Dec 2026: hunted right from the start; two parts; at the end of Part 1 he almost dies and someone saves him; in Part 2 he gets a power-up and can kill the monster. Two long films, 10 to 15 minutes each.
+Director, 25 Dec 2026: hunted right from the start; two parts; at the end of Part 1 he almost dies and someone saves him; in Part 2 he gets a power-up and can kill the monster. Two long films, about 10 minutes each.
 
 ## In one line
 Something eats Wren's shadow, piece by piece. When it's gone, so is he. So light, which always meant safety, is now what gives him away.
