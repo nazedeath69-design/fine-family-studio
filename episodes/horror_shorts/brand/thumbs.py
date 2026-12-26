@@ -40,5 +40,9 @@ def whistler1():   # the hat on the wall beside him is not his
 def whistler2():   # a yellow umbrella over somebody made of rain, pointing at us
     sys.path[:0] = [os.path.join(D, p) for p in ('../08_umbrella', '../07_quiet', '../06_pole_41')]; import road as R; from engine.px import np; t = 2.3; cam = R.Cam(236, 1.35, -.9); img = R.scene(t, cam, lamps=(7.5, 13., 20.), back=.5); img, b = R.holder(img, t, -.95, 2.55, cam, lift=.85, li=1.15, a=1.); return words(R.shot(img, t, b, cam), 298, 'NOBODY', 'PART 2')
 
+def whistler3():   # an empty car, lights on, and what they make visible
+    sys.path[:0] = [os.path.join(D, p) for p in ('../09_headlights', '../08_umbrella', '../07_quiet', '../06_pole_41')]; import shots as A; from engine.px import np; cam = A.Cam(150, 1.5)
+    img = A.car(A.road(2., cam, light=A.beams(cam, [(0., 2.75, 1.)])), 0., 2.75, cam, on=1.); return words(img, 298, 'NO DRIVER', 'PART 3')
+
 if __name__ == '__main__':
-    for f, ep in ((part1, '01_never_wait_alone'), (part2, '02_now_there_are_two'), (part3, '03_stay'), (phone1, '04_never_hang_up'), (phone2, '05_hold_on'), (phone3, '06_pole_41'), (whistler1, '07_quiet'), (whistler2, '08_umbrella')): i = f(); assert i.shape == (H, W, 3); save(i, f'{D}/../{ep}/thumb.png', 4 if f in (phone2, phone3) else 8)
+    for f, ep in ((part1, '01_never_wait_alone'), (part2, '02_now_there_are_two'), (part3, '03_stay'), (phone1, '04_never_hang_up'), (phone2, '05_hold_on'), (phone3, '06_pole_41'), (whistler1, '07_quiet'), (whistler2, '08_umbrella'), (whistler3, '09_headlights')): i = f(); assert i.shape == (H, W, 3); save(i, f'{D}/../{ep}/thumb.png', 4 if f in (phone2, phone3) else 8)
