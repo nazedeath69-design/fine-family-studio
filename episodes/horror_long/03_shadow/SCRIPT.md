@@ -1,5 +1,5 @@
 # It's Eating My Shadow
-The Whistler, film 1. Widescreen, about 10 minutes. Pixel horror, told by Wren. Flow: `FLOW.md`. Waits for the director's yes.
+The Whistler, film 1. Widescreen, about 10 minutes. Pixel horror, told by Wren. Flow: `FLOW.md`. Approved by the director, 27 Dec 2026.
 **In three lines:** Something eats Wren's shadow, piece by piece, and a whole town helps it. He runs, hides, fights and loses. Then he finds out why it wants his shadow: it isn't only his.
 **Starts on** the last picture of the third Whistler Short: the town with the black windows, a low lamp behind him, his shadow running into the town.
 **Voices:** WREN · OLD MAN (new, warm, tired) · A WOMAN (new, unseen) · A MAN and A BOY (new, stolen) · ELSIE and THE PHONE (from the earlier films) · THE GIRL (new, dry, awake). The Whistler has no voice of his own.

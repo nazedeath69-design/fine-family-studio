@@ -45,6 +45,11 @@ BIBLE = {
  'els': dict(name='Elsie',          voice='af_sky:60,af_bella:40',   sp=0.95, st=3,  fx=''),   # synthetic child of nine: adult blend raised, not a child's recording
  'edi': dict(name='Edith Crane',    voice='bf_alice:60,bf_lily:40',   sp=0.93, st=-2.5,fx=''),   # night operator, about 30: warm, calm, precise (horror long videos)
  'pel': dict(name='Mr Pell',        voice='bm_fable',                 sp=1.05, st=.5, fx=''),   # her supervisor: dry, in a hurry
+ 'old': dict(name='The old man',    voice='bm_lewis:60,bm_daniel:40', sp=0.90, st=-1.5, fx=''),  # The Whistler, film 1: about 70, warm, tired
+ 'wom': dict(name='The unseen woman',voice='bf_emma:50,af_kore:50',   sp=1.00, st=-1, fx=''),   # The Whistler, film 1: close to his ear, urgent
+ 'man': dict(name='A man in the sack',voice='am_eric:50,am_echo:50',  sp=0.95, st=-1, fx=''),   # The Whistler, film 1: stolen voice
+ 'boy': dict(name='A boy in the sack',voice='af_sky:50,am_puck:50',   sp=0.95, st=3.5, fx=''),  # synthetic child: adult blend raised, not a child's recording
+ 'gir': dict(name='The girl with the phone',voice='af_nova:60,af_kore:40', sp=1.02, st=1.5, fx=''),  # about 16: dry, awake
  'ygr': dict(name='Young Gramps',   voice='bm_lewis:50,bm_fable:50',  sp=0.92, st=0,  fx='lowpass=f=5000,aecho=0.8:0.6:60:0.15'),  # memory-soft
 }
 BIBLE['krl'] = BIBLE['vil']
