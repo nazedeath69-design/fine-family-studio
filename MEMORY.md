@@ -17,7 +17,7 @@ Every chat on this repo loads this file at the start (`CLAUDE.md` imports it). I
 | Never Wait Alone, Parts 1 to 3, and The Passenger (film) | published |
 | Never Hang Up First, Parts 1 to 3 (Part 3 = Pole 41), and The Operator (film) | published |
 | The Whistler, Shorts 1 to 3 (`07_quiet`, `08_umbrella`, `09_headlights`) | 27 Dec: quiet ominous phonk under all three, every cut on the beat, a second question halfway; sent to the director again, not approved yet, **not posted** |
-| The Whistler, film 1 (`episodes/horror_long/03_shadow`) | director, 27 Dec: make it now, before the Shorts are posted. Script, rough thumbnail and a chase test are done and wait for the director's yes; tools: `whistler.py` (his body), `town.py` (street), `engine/wlight.py` |
+| The Whistler, film 1 (`episodes/horror_long/03_shadow`) | 27 Dec: script approved; picture (10:03) and voices done. Music and effects wait until the Shorts chat has finished its new music: the film gets the same (director). Not sent yet, **not posted** |
 | After that | three more Shorts, then Whistler film 2 |
 
 ## Waiting for the director

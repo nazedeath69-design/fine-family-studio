@@ -61,7 +61,7 @@ def c7_outline(t, T, c):   # a star goes out behind the hat. On the bank opposit
 def N_seated(): return tall('newcomer').seated('look')
 def seen_glasses(G): m = G.m[PAD:PAD + H, PAD:PAD + W]; s_ = G.s[PAD:PAD + H, PAD:PAD + W]; return (m == MATS['white']) & (s_ > .6)
 def c7_drop(t, T, c):   # something heavy and soft is put down over his head: dust falls between the stones
-    u = t / T; V.begin(); q = t - .30 * T; j = round(5 * np.exp(-q * 7) * np.sin(q * 50)) if q > 0 else 0; img = np.asarray(Image.fromarray(under(t, 120, 30 + j, .60)).filter(ImageFilter.GaussianBlur(1.6))).copy(); L = face('shut' if 0 < q < .15 else 'wide', 1, -4 if q > 0 else -2, .6, 'terrified', 'press' if q < 0 else 'wide', 0, -20, j + (5 if 0 < q < .3 else 0)); img = lay(img, L, .70); r = np.random.default_rng(5)
+    u = t / T; V.begin(); q = t - .30 * T; j = round(5 * np.exp(-q * 7) * np.sin(q * 50)) if q > 0 else 0; img = np.asarray(Image.fromarray(under(t, 120, 30 + j, .60)).filter(ImageFilter.GaussianBlur(1.6))).copy(); L = face('shut' if 0 < q < .15 else 'wide', 1 if q > 0 else round(4 * np.sin(t * 2.6)), -4 if q > 0 else -2, .6, 'terrified', 'press' if q < 0 else 'wide', 0, -20, j + (5 if 0 < q < .3 else 0)); img = lay(img, L, .70); r = np.random.default_rng(5)
     if q > 0:
         for i in range(70):
             d = r.uniform(0, .8); x = 60 + r.uniform(0, 360); v = q - d

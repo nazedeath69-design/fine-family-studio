@@ -549,7 +549,7 @@ def c6_shoulder(t, T, c):
 HITS['c6_shoulder'] = [('door opens', .02), ('fingers on wood', GR[0] + .12), ('fingers on wood', GR[0] + .16), ('cloth tears', GR[2]), ('arm falls', GR[3] + .09)]
 HA = (.36, .62)                                      # the two blows, shares of the shot
 def c6_hammer(t, T, c):   # not at the fingers: at the bulb
-    V.begin(); v = t / T; h1, h2 = HA; on = v < h2; gr = go(v, .02, .13); X_ = 330; Y_ = 186; dent = .9 * (v >= h1); a = (1. if v < h1 else .55 + .45 * (np.sin(t * 60) > -.3)) if on else 0.; wind = lambda q: ease((v - q + .16) / .09) * (v < q - .045); hit = lambda q: max(0, min(1, (v - q + .045) / .045)) if v < q else max(0., 1 - (v - q) / .09)
+    V.begin(); v = t / T; h1, h2 = HA; on = v < h2; gr = go(v, .02, .13); X_ = 330; Y_ = 186; dent = .9 * (v >= h1); a = (1. if v < h1 else .66 + .10 * np.sin(t * 7)) if on else 0.; wind = lambda q: ease((v - q + .16) / .09) * (v < q - .045); hit = lambda q: max(0, min(1, (v - q + .045) / .045)) if v < q else max(0., 1 - (v - q) / .09)
     w_ = max(wind(h1), wind(h2)); k = max(hit(h1), hit(h2)); sh_x = 1 if any(0 <= v - q < .03 for q in HA) else 0; dn = np.sin(np.pi * min(1, v / .15)) if v < .15 else 0
     if k > 0: nh = (24 - 1 * (1 - k), 6 + 6 * k); lean = 20 + 6 * k; ang = 100 - 78 * k; hy = 8 + 3 * k; hx = 6 + 5 * k
     else: nh = (14 - 22 * w_, 20 - 40 * w_); lean = 12 - 16 * w_ + 22 * dn; ang = 60 + 95 * w_; hy = 5 + 10 * dn; hx = -2 - 5 * w_

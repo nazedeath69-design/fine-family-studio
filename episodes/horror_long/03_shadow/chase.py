@@ -193,5 +193,5 @@ def c8_store(t, T, c):   # in, and shut. The lamp up there burns only while the 
             img = dust(img, t, 290, 230, (u - .235) * T, 60, 18, 4, (150, 170, 186), .5); return V.grade(motes(img, t, .4))
     import cold as C
     if t < so:   # the lamp by itself: on, then the thud of the door, off
-        on = .335 < u < .405; a = (1., .2, 1.)[min(2, int((u - .335) * T * 14))] if on else 0.; return C.lampshot(t, a, max(0, u - .405) * T if u > .405 else 9.)
+        on = .335 < u < .405; a = min(1., (u - .335) * T * 9) if on else 0.; return C.lampshot(t, a, max(0, u - .405) * T if u > .405 else 9.)
     return C.holding(t, go(t, so, so + .5), .0, 0., face_='scared')

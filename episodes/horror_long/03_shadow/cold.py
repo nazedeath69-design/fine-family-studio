@@ -99,7 +99,7 @@ def c8_hold(t, T, c):   # his shoes against the frame; his hand round the handle
     return holding(t, 1., 1.2 * np.sin(np.pi * np.clip((u - .82) / .05, 0, 1)), 0.)
 ON = ((.300, .365), (.455, .530), (.625, .690), (.790, .880))   # the lamp in c8_flash, shares of T
 HITS['c8_flash'] = [('finger', .05), ('finger', .09), ('finger', .13), ('finger', .17), ('metal', .235), ('lamp', .25), ('lamp off', .285)] + [h for a, b in ON for h in (('metal', a - .012), ('lamp', a), ('lamp off', b))]
-def flick(d): return 0. if d < 0 else (1., .25, 1.)[min(2, int(d * 16))]
+def flick(d): return float(np.clip(d * 9, 0, 1))   # on in a tenth of a second, no flicker: never more than three flashes in a second
 def c8_flash(t, T, c):   # four fingers come through the gap, without any hurry. In every flash they are nearer
     u = t / T
     if u < .295:
