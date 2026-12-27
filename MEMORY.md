@@ -30,4 +30,4 @@ Every chat on this repo loads this file at the start (`CLAUDE.md` imports it). I
 
 ## Learned the hard way
 - Memory and files outside this repo die with the chat's computer. What the next chat needs must be pushed.
-- Ruflo is installed on the Shorts chat's computer only; its memory can't be seen by other chats, so nothing is kept there.
+- Ruflo (its memory stays on one computer, so other chats cannot see it) was tried and removed on 27 Dec 2026. This file does that job.
