@@ -155,11 +155,12 @@ LOOK = (.30, .56, .80)                                            # flee: he loo
 def flee(t, T):
     u = t / T; w = 300 * t + 200; x = -14 + sum(d * go(u, l - .07, l + .05) for l, d in zip(LOOK, (22, 26, 28))) + 3 * np.sin(t * 7); back = any(l - .05 < u < l + .09 for l in LOOK); k = w / (11.5 * Z); n = int(k // 4); f0 = (k - n * 4) * 11.5 * Z / 300
     return view(t, w, me=(192, Z, B.key(1, B.run(k, 17 + 3 * go(u, .8, .9))), 'look' if not back else 'scared'), people=[follow(t, x, w / 15. + 2, .95, go(u, .50, .86))], lamp0=2.0, fx=lambda i: spray(i, t, t - f0, 176, side=-1, n=14, seed=n, up=.75))
-def front(t, T):   # and it stands before him: heel down, he leans back over it, water flies
-    v = 230.; t1 = .34; g = float(np.clip(t - t1, 0, A.BRAKE)); w = v * (min(t, t1) + g - g * g / (2 * A.BRAKE)); W1 = v * (t1 + A.BRAKE / 2); p = A.stopping(t, t1, v, w); te = t1 + A.BRAKE
+STOP = 28 / 30                                                    # front: two beats of running from nobody, then it is there
+def front(t, T):   # he looks back once more: an empty road. And then it stands before him: heel down, he leans back over it, water flies
+    v = 230.; t1 = STOP; pan = 58 * (1 - go(t, t1 - .42, t1 + .06)); g = float(np.clip(t - t1, 0, A.BRAKE)); w = v * (min(t, t1) + g - g * g / (2 * A.BRAKE)); W1 = v * (t1 + A.BRAKE / 2); p = A.stopping(t, t1, v, w); te = t1 + A.BRAKE
     if t >= t1:
         q = B.add(B.STAND, lean=-8, hx=-5, hy=5, shrug=4, nod=1); q[B.I['nfx']], q[B.I['ffx']] = 23.5 - v * A.BRAKE / 2 / Z, 9; q[B.I['nhx']:B.I['fhy'] + 1] = (6, 14, 18, 2); q[B.I['open']] = 1; p = B.mix(p, B.add(q, shrug=np.sin(t * 9)), go(t, te - .08, te + .16))
-    return view(t, w + 500, me=(84, Z, B.key(1, p), 'alone' if t < t1 - .05 else 'scared'), people=[dict(k=B.key(-1, points(B.STAND, .0)), x=206 + W1 - w, a=1., umb=1., tilt=.04 * np.sin(t * 2), pop=.4 * (1 - go(t, t1, te + .2)))], lamp0=6.9, fx=lambda i: spray(i, t, t1 + .03, 118, side=1, n=34, up=1.1))
+    return view(t, w + 500 - pan, me=(84 + pan, Z, B.key(1, p), 'alone' if t1 - .30 < t < t1 - .05 else 'scared'), people=[dict(k=B.key(-1, points(B.STAND, .0)), x=206 + pan + W1 - w, a=1., umb=1., tilt=.04 * np.sin(t * 2), pop=.4 * (1 - go(t, t1, te + .2)))], lamp0=6.9, fx=lambda i: spray(i, t, t1 + .03, 118 + pan, side=1, n=34, up=1.1))
 UP = .42                                                          # point: the arm is up
 def point(t, T):   # close, at eye level: a hand of rain comes up
     u = t / T; k = go(u, .06, UP) + .05 * spring(t, UP * T); h = go(u, UP + .1, .95); p = dict(k=B.key(-1, points(B.add(B.STAND, lean=5 * k), min(k, 1.03))), x=208, y=560 + 6 * h, z=1.95 + round(.15 * h, 2), a=1., umb=1., r=100, tilt=.05 * k, kind=1, seed=2); img, b = ghost_at(soft_bg(t, 520, 6.4), p, t, 60); return R.drops(img, t, 190, 9, b, .9)
@@ -168,11 +169,11 @@ def past(t, T):   # his face, big: at the finger, and then at what is behind him
     u = t / T; a = go(u, TURN - .06, TURN + .06); h = go(u, TURN + .08, .98); zz = (1.3, round(172 - 135 * 1.3), -30); m = np.zeros((H, W), bool); S.stamp(m, S.whistler(1.25, 0., still=1., lean=50 + 4 * round(h * 12) / 12, head=round(22 * h), reach=(30, 60)), -222 + 104 * round(h * 24) / 24, 424); bg = soft_bg(t, 520, 9., m, (70, 120))
     return R.drops(paste(bg, A.act(A.scared(t, zz, 7 * (1 - a) - 8 * a, .6 + .4 * a, 150, 230, turn=5 * (1 - a) - 8 * a), (3 * spring(t, TURN * T, 1.6, 6), 3 * a), (0, -5 * a))), t, 110, 5, None, .8)
 TAKE = .60                                                        # quiet: the long hand has the umbrella's shadow
-def quiet(t, T):   # nobody whistles. Over the wet road, from behind, the shadow of a hat; a long arm goes past him to the umbrella's shadow
-    u = t / T; tn = .16 * T; c = go(u, 0, .30); g = go(u, .34, TAKE) ** 1.5; got = go(u, TAKE - .02, TAKE + .05); pull = go(u, TAKE + .08, 1.) ** 1.5; x = 136; gx = 222
+def quiet(t, T):   # nobody whistles, and nobody is there. Then, from behind, the shadow of a hat; a long arm goes past him, stops short of the umbrella's shadow, draws back, and snatches it
+    u = t / T; tn = .16 * T; c = go(u, .13, .36); g = .74 * go(u, .33, .45) - .16 * go(u, .48, .55) + .42 * go(u, TAKE - .03, TAKE); got = go(u, TAKE - .02, TAKE + .05); pull = go(u, TAKE + .08, 1.) ** 1.5; x = 136; gx = 222
     if t < tn: k = B.key(1, B.add(B.STAND, lean=-6, hx=-3, hy=4, shrug=4)); f = 'scared'
     else: h = np.clip((t - .36 * T) / .30, 0, 1); a = np.sin(np.pi * h); p = B.mix(B.add(B.STAND, lean=-4, shrug=4, hy=4), B.COWER, go(t, tn, tn + .25)); p = B.add(p, nfl=9 * a, ffl=9 * a, hy=-9 * a + 7 * np.sin(np.pi * np.clip((t - .36 * T - .30) / .22, 0, 1)), hx=1.1 * np.sin(t * 33)); k = B.key(-1, p); x += 12 * go(h, 0, 1); f = 'scared'
-    q = dict(k=B.key(-1, points(B.STAND, 1.)), x=gx, a=1., umb=1., tilt=.05 * np.sin(t * 2) - .24 * got * (1 - .4 * pull), shade=pull < .04); m = empty(); ux, uy = 212 - 170 * pull, 178 - 14 * pull; S.stamp(m, ushape(54), ux + 200, uy); S.stamp(m, S.whistler(.84, 0., still=1., lean=round(40 + 14 * c), head=round(22 * c), reach=(20, 90)), -120 + 118 * c - 26 * pull + 200, 292)
+    q = dict(k=B.key(-1, points(B.STAND, 1.)), x=gx, a=1., umb=1., tilt=.05 * np.sin(t * 2) - .24 * got * (1 - .4 * pull), shade=pull < .04); m = empty(); ux, uy = 212 - 170 * pull, 178 - 14 * pull; S.stamp(m, ushape(54), ux + 200, uy); S.stamp(m, S.whistler(.84, 0., still=1., lean=round(40 + 14 * c), head=round(22 * c), reach=(20, 90)), -190 + 188 * c - 26 * pull + 200, 292)
     w = np.array((ux - 46, uy - 44)); e = np.array((-10. - 26 * pull, 176)); h2 = e + (w - e) * g
     if g > 0: m |= sketch(lambda d: (S._limb(d, [e - (40, 10), (e + h2) / 2 + (0, 20), h2], (10, 7, 5.5)), S._hand(d, h2, -10 - 5 * np.sin(t * 9) * (1 - got), .05 - .75 * round(got, 1), -1.1, 44)))
     return view(t, 500, me=(x, Z, k, f), people=[q], air=m[:, 200:200 + W], lamp0=6.35, li=1.15)

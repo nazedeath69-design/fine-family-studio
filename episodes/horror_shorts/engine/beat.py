@@ -9,7 +9,7 @@ LOUD = 1.55   # one knob for the music in every Short
 BOX, DRUMS = 160, 32; LAYER = {BOX: (64, .85), DRUMS: (128, .85)}   # first beat in the file of the music box alone, and of the same tune over drums: how many beats, how loud
 half = lambda t: round(t / HALF) * HALF
 on = half
-def gaps(D, GAP, LEAD, lo, hi, least=.10):   # new pauses, as near to the wished ones as the beat allows. lo, hi = how long the film may go on after the last line's file ends
+def gaps(D, GAP, LEAD, lo, hi, least=.10, bar=.4):   # bar = the price of not ending on a whole bar. new pauses, as near to the wished ones as the beat allows. lo, hi = how long the film may go on after the last line's file ends
     dur = [v['dur'] for v in json.load(open(f'{D}/voice/words.json'))]; ways = [(0., GAP[0] + dur[0], [GAP[0]])]   # (cost, end of the line, pauses)
     for g, l, d in zip(GAP[1:], LEAD[1:], dur[1:]):
         new = {}
@@ -19,7 +19,7 @@ def gaps(D, GAP, LEAD, lo, hi, least=.10):   # new pauses, as near to the wished
                     s = k * HALF - l + e
                     if s - t >= least: x = (cost + abs(s - t - g) + abs(e) / 2 + .06 * (k % 2), s + d, o + [s - t]); q = round(x[1], 3); new[q] = min(new.get(q, x), x)
         ways = sorted(new.values())[:600]
-    ends = [(c + (.4 if k % 4 else 0), o) for c, t, o in ways for k in range(80) if lo <= k * BEAT - t <= hi]; assert ends, 'no pauses fit the beat'; return min(ends)[1]
+    ends = [(c + (bar if k % 4 else 0), o) for c, t, o in ways for k in range(80) if lo <= k * BEAT - t <= hi]; assert ends, 'no pauses fit the beat'; return min(ends)[1]
 def order(WARP, pts): assert all(x < y for n in WARP for row in pts(n) for x, y in zip(row, row[1:])), {n: pts(n) for n in WARP}   # moving the reveals must not swap two of them or push one out of its shot
 def music(N, SECT, end):   # SECT = [(second, layer or None, dB)]. The tune plays on from section to section; layer = BOX (the music box alone) or DRUMS (the same tune over drums). A 4th value True: a drum hit lands on that second
     x = load(MUSIC, af=f'rubberband=tempo={60 / BEAT / 140:.5f}:pitch={2 ** (1 / 12):.5f}:pitchq=quality'); at = lambda b: round((.013 * 140 * BEAT / 60 + b * BEAT) * SR)   # 140 beats a minute played 8 % slower, one semitone up: there it clashes least with the whistle

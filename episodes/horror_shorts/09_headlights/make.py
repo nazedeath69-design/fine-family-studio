@@ -5,11 +5,11 @@ from engine.short import *
 from engine import light as V, beat as BT
 import shots as A, whistle as Q
 TMP = os.environ.get('HS_TMP', '/tmp/hs09'); OUT = f'{D}/headlights.mp4'
-LEAD = [0, -.16, -.20, 0, -.20, -.22, -.25, -.28, -.30, -.55, -.30, -.16]   # the cut comes this long before the line
-L, VO, T0, T1 = timeline(D, BT.gaps(D, [.10, .26, .34, .30, .28, .30, .34, .34, .44, 2.02, .38, .22], LEAD, .08, .36))
+LEAD = [0, -.16, -.20, 0, -.20, -.22, -.25, -.28, -1.23, -.55, -.30, -.16]   # the cut comes this long before the line
+L, VO, T0, T1 = timeline(D, BT.gaps(D, [0.1, 0.13, 0.12, 0.29, 0.29, 0.28, 0.33, 0.33, 1.25, 2.01, 0.38, 0.15], LEAD, .08, .36, bar=0))
 word = lambda i, n: T0[i] + VO[i]['words'][n][1]   # when word n of line i starts
 END_ = BT.BEAT * (1 + round((T1[11] + .22) / BT.BEAT))   # one beat more: the last line is quick, his shadow needs the time
-cut = cuts([(n, BT.half(t)) for n, t in [('open_', 0), ('driver', T0[1] - .16), ('dash', T0[2] - .20), ('flee', T1[2] - .12), ('longer', word(3, 4) - .10), ('waiting', T0[4] - .20), ('catch', T0[5] - .22), ('back', T0[6] - .25), ('switch', T0[7] - .28), ('again', T0[8] - .30), ('slam', T1[8] + .02), ('dark', T0[9] - .55), ('away', word(9, 2) - .10), ('town', T0[10] - .30), ('know', T0[11] - .16)]], END_)   # every cut on a half beat
+cut = cuts([(n, BT.half(t)) for n, t in [('open_', 0), ('driver', T0[1] - .16), ('dash', T0[2] - .20), ('flee', T1[2] - .12), ('longer', word(3, 4) - .10), ('waiting', T0[4] - .20), ('catch', T0[5] - .22), ('back', T0[6] - .25), ('switch', T0[7] - .28), ('again', T0[8] - 1.23), ('slam', T1[8] + .02), ('dark', T0[9] - .55), ('away', word(9, 2) - .10), ('town', T0[10] - .30), ('know', T0[11] - .16)]], END_)   # every cut on a half beat
 S = {n: a / FPS for n, a, b in cut}; LEN = {n: (b - a) / FPS for n, a, b in cut}; NF = cut[-1][2]
 CAP = [(a, min([b] + [x for x in S.values() if a + .1 < x]), *r) for a, b, *r in captions(L, VO, T0, T1)]
 q = lambda n, *k: [(s - S[n], c if isinstance(c, float) else getattr(A, c)) for s, c in k]; to = lambda n, u: BT.on(S[n] + u * LEN[n])   # a reveal inside a shot -> its nearest beat
@@ -58,9 +58,9 @@ def mix():
     walk('away', -23)
     b = at('town', A.BLACK); snd(P('paint'), 0, max(.5, b - S['town'] - .1), S['town'] + .1, -25, .05, .15, -.2); l = at('know', A.LAMP); tog(l, -16)
     Q.play(fx, S['driver'], LONG, [], [(0, 2), (S['dash'], 1), (S['longer'], -5), (HAT, -9)]); Q.play(fx, OUT_ + .10, HOME, [], [(0, 3), (S['town'], 4), (END, 5)]); vo = voices(D, L, VO, T0, N)
-    c = lambda *a: BT.cue(fx, *a); c('stab', .02, -22); c('swell', at('open_', A.ROLL), -24, .3); c('creak', S['driver'] + .35, -26); c('timpani', S['dash'] - .1, -25); c('stab', S['dash'], -20); c('swell', S['longer'] + .1, -25); c('stab', HAT, -17); c('creak', S['catch'] + .3, -25); c('swell', at('back', A.TURN), -24); c('stab', at('switch', A.GRIP), -21); c('riser', a - .41, -26); c('tadam', a, -15); c('timpani', w, -22); c('swell', b, -25); c('stab', l, -19)   # the director's effects, each on something you see
+    c = lambda *a: BT.cue(fx, *a); c('stab', .02, -22); c('swell', at('open_', A.ROLL), -24, .3); c('creak', S['driver'] + .35, -26); c('timpani', S['dash'] - .1, -25); c('stab', S['dash'], -20); c('swell', S['longer'] + .1, -25); c('stab', HAT, -17); c('creak', S['catch'] + .3, -25); c('swell', at('back', A.TURN), -24); c('stab', at('switch', A.GRIP), -21); c('riser', a - .71, -26); c('tadam', a, -15); c('timpani', w, -22); c('swell', b, -25); c('stab', l, -19)   # the director's effects, each on something you see
     mu = BT.music(N, [(0, BT.BOX, -26), (S['dash'], BT.DRUMS, -26, True), (S['waiting'], BT.BOX, -28), (S['back'], BT.DRUMS, -26, True), (S['switch'], BT.BOX, -28), (a, BT.DRUMS, -27, True), (S['dark'], None, 0), (S['away'], BT.BOX, -29), (S['town'], BT.BOX, -32)], END)
-    hush((bed, fx, mu), a, .40)
+    hush((bed, fx, mu), a, .70)
     master(bed + BT.under(mu, fx, vo), fx, vo, TMP)
 CHASE = 19.
 if __name__ == '__main__': main(__file__, frame, cut, mix, TMP, OUT)

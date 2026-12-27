@@ -89,11 +89,11 @@ def _dash(on, turn):   # the light switch on the dashboard, very close: cracked 
 def _arm(w, el, curl, ang, n=118): return sketch(lambda d: (S._limb(d, [el, w], (24, 13)), S._hand(d, w, np.degrees(np.arctan2(w[1] - el[1], w[0] - el[0])) + ang, curl, 1.15, n)))
 def _lit(base, gl, k): o = np.clip(base * (1 - .90 * V.soft(k, .8))[..., None], 0, 255).astype(np.uint8); return V.air(o, gl * (1 - k) * .5)
 GRIP = .40                                                        # switch: they are round the knob
-def switch(t, T):   # nobody is in the car: long fingers of shadow lie on the switch
-    u = t / T; c = go(u, GRIP - .10, GRIP + .04); g = go(u, .0, GRIP - .06); w = np.array((318. - 138 * g, 396 - 112 * g)); return _lit(*_dash(1., 42 + 3 * np.sin(t * 13) * c), _arm(w, np.array((420., 520.)), .05 + .75 * c + .07 * c * np.sin(t * 7), 6))
+def switch(t, T):   # nobody is in the car: long fingers of shadow spread over the switch, wait, draw back, and close on it
+    u = t / T; c = go(u, GRIP - .03, GRIP + .04); g = .90 * go(u, .0, .20) - .12 * go(u, .22, .32) + .22 * go(u, GRIP - .04, GRIP); w = np.array((318. - 138 * g, 396 - 112 * g)); return _lit(*_dash(1., 42 + 3 * np.sin(t * 13) * c), _arm(w, np.array((420., 520.)), .05 + .75 * c + .07 * c * np.sin(t * 7), 6))
 IN, NEED = .20, .60                                                          # again: he lifts his head behind the wheel
-def again(t, T):   # the first picture. Now somebody sits in it
-    u = t / T; k = go(u, IN - .12, IN + .04); j = go(u, IN + .02, IN + .12); n = go(u, NEED, NEED + .10); return close_(t, T, 3.0 - .15 * u - .42 * n, 7, .85 + .15 * j, 4 + 2 * j, him=max(.02, k), sh_=(-4 * j - 4 * n + 2 * spring(t, (IN + .02) * T) + 3 * spring(t, (NEED + .05) * T), 3 * j + 2 * n))
+def again(t, T):   # the first picture. The car is empty; the crown of a hat comes up behind the wheel, while he looks the other way; and now somebody sits in it
+    u = t / T; k = .42 * go(u, .07, .11) + .58 * go(u, IN - .03, IN + .02); j = go(u, IN + .02, IN + .12); n = go(u, NEED, NEED + .10); return close_(t, T, 3.0 - .15 * u - .42 * n, -5 + 12 * j, .85 + .15 * j, 4 + 2 * j, him=max(.02, k), sh_=(-4 * j - 4 * n + 2 * spring(t, (IN + .02) * T) + 3 * spring(t, (NEED + .05) * T), 3 * j + 2 * n))
 HIT, WON = .28, .86                                               # slam: his hand is on it; it goes round
 @lru_cache(1)
 def _palm(): return wren.hand_hook()
