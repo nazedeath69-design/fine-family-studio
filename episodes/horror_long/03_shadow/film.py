@@ -98,10 +98,11 @@ if __name__ == '__main__':
     elif c == 'sheet': f = [frame((a + b) // 2)[::2, ::2] for _, _, a, b in cut]; f += [f[0] * 0] * (-len(f) % 8); Image.fromarray(np.vstack([np.hstack(f[i:i + 8]) for i in range(0, len(f), 8)])).save(A[0])
     elif c == 'clip': n, m, a, b = at(A[0]); encode((frame(i) for i in range(a, b)), A[1])
     elif c == 'srt': srt()
-    elif c == 'worker': k, n = int(A[0]), int(A[1]); os.makedirs(TMP, exist_ok=True); encode((frame(i) for i in range(NF * k // n, NF * (k + 1) // n)), f'{TMP}/c{k:02d}.mp4')
     elif c == 'mix': import sound; sound.mix(TMP)
-    elif c in ('frames', 'all'):
-        n = 4; ps = [subprocess.Popen([sys.executable, __file__, 'worker', str(k), str(n)]) for k in range(n)]; assert all([p.wait() == 0 for p in ps])
+    elif c in ('frames', 'all'):   # frames [shot ...]: draws the named shots again and every shot not drawn yet, then joins them
+        from concurrent.futures import ThreadPoolExecutor; os.makedirs(TMP, exist_ok=True); f = {n: f'{TMP}/{n}_{a}_{b}.mp4' for n, _, a, b in cut}; [os.path.exists(f[n]) and os.remove(f[n]) for n in A]
+        def one(n): subprocess.run([sys.executable, __file__, 'clip', n, f[n] + '.tmp.mp4'], check=True); os.replace(f[n] + '.tmp.mp4', f[n]); print(n, flush=True)
+        with ThreadPoolExecutor(4) as p: list(p.map(one, sorted((n for n in f if not os.path.exists(f[n])), key=lambda n: -LEN[n])))
         if c == 'all': import sound; sound.mix(TMP)
-        srt(); open(f'{TMP}/l.txt', 'w').write(''.join(f"file 'c{k:02d}.mp4'\n" for k in range(n)))
+        srt(); open(f'{TMP}/l.txt', 'w').write(''.join(f"file '{x}'\n" for x in f.values()))
         subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{TMP}/l.txt', '-i', f'{TMP}/mix.wav', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', OUT], check=True); print(OUT)

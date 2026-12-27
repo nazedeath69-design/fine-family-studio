@@ -21,8 +21,8 @@ def broom(L, x0, y0, x1, y1, z=1.3):   # held like a crutch: bristles up under h
     a, b = np.array((x0, y0), float), np.array((x1, y1), float); e = (b - a) / np.hypot(*(b - a)); n = np.array((-e[1], e[0])); k = part(L, L.poly([a - n * 1.6 * z, b - n * 1.4 * z, b + n * 1.4 * z, a + n * 1.6 * z]), 'wood', 5); tone(L, k & ~sh(k, 1, 0), 6)
     q = part(L, L.poly([a - n * 11 * z, a + n * 11 * z, a + n * 13 * z - e * 11 * z, a - n * 13 * z - e * 11 * z]), 'paper', 4); step(L, q & (L.xx.astype(int) % 3 == 0), -1); part(L, L.poly([a - n * 11 * z, a + n * 11 * z, a + n * 11 * z + e * 4 * z, a - n * 11 * z + e * 4 * z]), 'red', 3)
 def limper(L, x, y, k, z=1.35, face='alone', stand=False):   # Wren on one leg and a broom, going right; the broom's foot is planted while he hops past it
-    p = limp(k) if not stand else dead(B.P(0, 3 + .8 * stand, 9, 1, 1, (-12, 0, 4), (6, 0, 0), (13, 15), (8, 14)), 1, 3, True); key = B.key(1, p); u = (k / 8) % 1; q = 13 - 30 * ((u + .55) % 1) + 16; J = B.joints(*key); hx, hy = x + (J['nw'][0] - 118 + 2) * z, y - (363 - J['nw'][1] - 2) * z; fx = x + (q if not stand else 17) * z; v = np.array((fx - hx, y - hy)); v /= np.hypot(*v); t_ = np.array((hx, hy)) - v * 24 * z
-    broom(L, *t_, fx, y - (3 * z if .30 < (u + .55) % 1 < .32 else 0), z); put_wren(L, x, y, key, face, z); return key
+    p = limp(k) if not stand else dead(B.P(0, 3 + .8 * stand, 9, 1, 1, (-12, 0, 4), (6, 0, 0), (13, 15), (8, 14)), 1, 3, True); key = B.key(1, p); u = (k / 8) % 1; q = 13 - 30 * ((u + .55) % 1) + 24; J = B.joints(*key); hx, hy = x + (J['nw'][0] - 118 + 2) * z, y - (363 - J['nw'][1] - 2) * z; fx = x + (q if not stand else 17) * z; v = np.array((fx - hx, y - hy)); v /= np.hypot(*v); t_ = np.array((hx, hy)) - v * 9 * z
+    put_wren(L, x, y, key, face, z); broom(L, *t_, fx, y - (3 * z if .30 < (u + .55) % 1 < .32 else 0), z); return key
 def c9_hall(t, T, c):   # along the lockers, through the moonlight. No lamp is on
     V.begin(); z = 1.35; sp = 30 * z / 1.15; w_ = sp * t; cam = 120 + w_ * .92; sx = 190 + w_ * .08; k = (w_ / (30 * z) * 8) % 8; img = view(hall(), [], .52, cam)
     lit = np.zeros((H, W)); 
