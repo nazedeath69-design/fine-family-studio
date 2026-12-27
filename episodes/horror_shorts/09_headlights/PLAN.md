@@ -12,7 +12,7 @@ Event by 5 s: it jerks towards him; the wheel turns by itself; it drives at him
 Turn by 8 s: it isn't running him down, it makes his shadow longer
 Turns after that: a hat stands where his shadow ends (10.6) / long fingers reach for the shadow of his head (12.2) / he turns round and runs AT the car (14.6) / fingers on the switch (17) / he sits in it (19) / two hands fight for the switch, no words (21.8) / dark, and he is gone (23.5)
 Second question, halfway (15.3 s): WHY RUN AT IT?   Answered at 23 s: to turn the light off
-Music and beat (director, 27 Dec): his music box and six suspense effects, every cut and reveal on the beat (`engine/beat.py`). The music dies with the light; the end is left to the whistle
+Music and beat (director, 27 Dec): a creepy music box ("Nyctophobia") and his six suspense effects, every cut and reveal on the beat (`engine/beat.py`). The music dies with the light; the end is left to the whistle
 Last shot: the town, every window painted black. A low lamp comes on behind him and his shadow runs into the town: the film starts on this picture
 Left open for the film: they know about him. What do they know?
 Title: This Car Is Empty. Its Lights Just Came On   Searched word: car, #horror

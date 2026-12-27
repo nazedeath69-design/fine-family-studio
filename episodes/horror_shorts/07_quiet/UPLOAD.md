@@ -14,7 +14,7 @@ How it began, The Operator: https://www.youtube.com/watch?v=E0QPMo_RBo0
 Sounds: real recordings from Freesound.
 CC0, with thanks to Vrymaa (the whistle), sturmankin (the steps), hintringer (the lamps), waveplaySFX (the dark falling), abbahoot (the dragging), rightaway, Plexant, UnderlinedDesigns and soundofsong.
 Suspense effects: @doriangrowth.
-Music: "Creepy Music Box" (**composer and permission still missing, see `../music/CREDITS.md`: fill in before posting**).
+Music: "Nyctophobia (original)" by Beetlemuse (https://freesound.org/s/588169), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), slowed down, pitched up and cut.
 
 #horror #elsilbon
 

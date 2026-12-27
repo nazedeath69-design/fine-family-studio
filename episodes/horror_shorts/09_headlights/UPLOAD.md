@@ -16,7 +16,7 @@ Sounds: real recordings from Freesound.
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), trimmed: "old red London bus (Routemaster) engine idling" by mlteenie (https://freesound.org/s/152908), "Bus engine inside 02.WAV" by luminadii (https://freesound.org/s/336755).
 CC0, with thanks to Vrymaa (the whistle), lauramellis (the engine), hintringer (the switch), Ligidium (the hand), acrober (the paint), UnderlinedDesigns (the wind), JoelMcDaniel (the leaves), sturmankin (the steps), abbahoot (the dragging), rightaway and Plexant.
 Suspense effects: @doriangrowth.
-Music: "Creepy Music Box" (**composer and permission still missing, see `../music/CREDITS.md`: fill in before posting**).
+Music: "Nyctophobia (original)" by Beetlemuse (https://freesound.org/s/588169), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), slowed down, pitched up and cut.
 
 #horror #scarystories
 

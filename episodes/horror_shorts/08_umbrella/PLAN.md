@@ -12,7 +12,7 @@ Turn by 8 s: it isn't behind him any more, it stands in front of him
 Turns after that: it points, but behind him / the huge shadow reaches over him and takes the UMBRELLA's shadow, no words / the umbrella is gone / she fades when the rain thins, and he bends over Wren / a whole crowd, all pointing
 Last shot: ends exactly on frame 1, about 0.4 seconds after the last word
 Second question, halfway (14.0 s): WHERE IS HE?   The letters go on a beat and he is there; answered at 16.3 s, when he takes the umbrella's shadow
-Music and beat (director, 27 Dec): his music box and six suspense effects, every cut and reveal on the beat (`engine/beat.py`). The music stops with the whistle and comes back on the grab
+Music and beat (director, 27 Dec): a creepy music box ("Nyctophobia") and his six suspense effects, every cut and reveal on the beat (`engine/beat.py`). The music stops with the whistle and comes back on the grab
 Left open for Part 3 and the film: he is right behind him, and Wren still has his shadow
 Title: Nobody Was Holding the Umbrella   Searched word: umbrella, #horror
 Tests: colour (one yellow thing in a blue night) as the danger in frame 1

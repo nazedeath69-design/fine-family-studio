@@ -14,7 +14,7 @@ An original pixel horror story by LifeOfTravelerOG, inspired by the legend of El
 Sounds: real recordings from Freesound.
 CC0, with thanks to Vrymaa (the whistle), kyles and Simon Spiers (the rain), felix.blume (the drops), sturmankin (the steps), abbahoot (the dragging), rightaway and Plexant.
 Suspense effects: @doriangrowth.
-Music: "Creepy Music Box" (**composer and permission still missing, see `../music/CREDITS.md`: fill in before posting**).
+Music: "Nyctophobia (original)" by Beetlemuse (https://freesound.org/s/588169), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), slowed down, pitched up and cut.
 
 #horror #scarystories
 

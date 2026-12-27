@@ -26,7 +26,7 @@ Final version, 26 December 2026; length and opening changed by the director the 
 | Horror | No gore, no blood, no bodies or bones, no gasps or breathing noises |
 | Voice | Our own free local voice. No ElevenLabs |
 | Sound | Real recordings, and the director's own effects; credited in the description |
-| Music | **The director's music box and six suspense effects, quiet, and the picture on their beat** (director, 27 Dec 2026; replaces the phonk of the same day). Never over a voice, an effect or the danger's own sound. How: B6 |
+| Music | **The creepy music box ("Nyctophobia", CC BY 4.0) and the director's six suspense effects, quiet, and the picture on their beat** (director, 27 Dec 2026). Only music whose licence we have read on its own page; its credit line goes in the description. Never over a voice, an effect or the danger's own sound. How: B6 |
 | Three loops | **Hook, intensifier, rehook in every Short** (director, 27 Dec 2026). When: B1 |
 | Originality | No copyrighted characters or styles. No two stories on the same pattern (`brand/CHANNEL.md`, section 2) |
 | Mark | `LifeOfTravelerOG` on every video, spelled exactly so |
