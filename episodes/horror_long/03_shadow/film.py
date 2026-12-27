@@ -7,7 +7,7 @@ TMP = os.environ.get('HL_TMP', '/tmp/claude-0/s/391580751063/scratchpad/wh/film'
 LINES = json.load(open(f'{D}/lines.json')); _w = f'{D}/voice/words.json'
 VO = json.load(open(_w)) if os.path.exists(_w) else [dict(file='', dur=len(l['text'].split()) / 2.4 + .3, words=[[w, k / 2.4, (k + 1) / 2.4 - .05] for k, w in enumerate(l['text'].split())]) for l in LINES]   # estimate until the voices are recorded
 # ---- silence before each line (s): this is where the film happens. A line is late rather than early
-GAP = dict(enumerate([.5, .5, 7.6, 6.2, 5.0, 4.4, .9, 1.1, 8.0, 5.0, 2.4, 9.6, 8.6, 1.0, 5.6, 25.0, 23.0, 3.4, 3.0, 4.8, 7.0, 1.3, 25.0, 11.0,
+GAP = dict(enumerate([.2, .4, 6.55, 6.2, 5.0, 4.4, .9, 1.1, 8.0, 5.0, 2.4, 9.6, 8.6, 1.0, 5.6, 25.0, 23.0, 3.4, 3.0, 4.8, 7.0, 1.3, 25.0, 11.0,
                       6.5, 3.4, 4.2, 23.0, 1.6, 6.0, 2.6, 2.8, 1.4, 1.4, 3.2, 5.4, 4.6, 29.0, 5.4, 33.0, 24.0, 19.5, 17.0, 11.0, 12.5, 7.6, 1.6, 12.0, 11.5, 4.0,
                       4.4, 11.0, 2.4, 14.0]))
 T0 = []; _t = 0
@@ -17,8 +17,8 @@ s = lambda i, o=0.: T0[i] + o                     # o seconds after line i start
 e = lambda i, o=0.: T1[i] + o                     # o seconds after line i ends
 w = lambda i, n, o=-.1: T0[i] + VO[i]['words'][n][1] + o   # when word n of line i starts
 # ---- the shots: (name, module that draws it, start)
-CUT = [('c1_last', 'road', 0), ('c1_rewind', 'road', e(1, .15)),
- ('c2_town', 'road', s(2, -5.2)), ('c2_along', 'road', e(2, .3)), ('c2_bite', 'road', e(3, .5)), ('c2_hand', 'road', s(4, -2.0)), ('c2_face', 'road', s(5, -1.6)), ('c2_run', 'road', e(7, .6)),
+CUT = [('c1_last', 'road', 0), ('c1_near', 'road', s(1, -.12)), ('c1_fade', 'road', w(1, 5)), ('c1_rewind', 'road', e(1, .15)),
+ ('c2_town', 'road', s(2, -3.6)), ('c2_along', 'road', e(2, .3)), ('c2_bite', 'road', e(3, .5)), ('c2_hand', 'road', s(4, -2.0)), ('c2_face', 'road', s(5, -1.6)), ('c2_run', 'road', e(7, .6)),
  ('c3_street', 'street3', s(8, -4.8)), ('c3_collar', 'street3', s(8, -.5)), ('c3_bulb', 'street3', e(8, 1.0)), ('c3_spin', 'street3', e(9, .3)), ('c3_unscrew', 'street3', e(10, .4)), ('c3_feel', 'street3', s(11, -5.2)), ('c3_prints', 'street3', e(11, .8)), ('c3_doors', 'street3', s(12, -2.4)),
  ('c4_keep', 'petrol', s(14, -4.0)), ('c4_chain', 'petrol', e(14, .6)), ('c4_lamps', 'petrol', e(14, 4.4)), ('c4_wall', 'petrol', s(15, -13.4)), ('c4_fuse', 'petrol', s(15, -9.0)), ('c4_dark', 'petrol', s(15, -3.6)), ('c4_machine', 'petrol', s(15, -1.3)), ('c4_reach', 'petrol', e(15, .5)), ('c4_plug', 'petrol', e(15, 4.6)), ('c4_past', 'petrol', s(16, -12.4)), ('c4_door', 'petrol', s(16, -2.4)),
  ('c5_room', 'kitchen', s(17, -2.4)), ('c5_board', 'kitchen', s(18, -1.4)), ('c5_wax', 'kitchen', s(19, -2.6)), ('c5_coats', 'kitchen', e(19, .8)), ('c5_family', 'kitchen', s(20, -1.6)), ('c5_slippers', 'kitchen', e(21, .8)), ('c5_hush', 'kitchen', e(21, 4.2)), ('c5_crack', 'kitchen', s(22, -13.0)), ('c5_sack', 'kitchen', s(22, -10.2)), ('c5_shades', 'kitchen', s(22, -.8)), ('c5_left', 'kitchen', s(23, -7.0)), ('c5_closes', 'kitchen', s(23, -2.4)),
@@ -33,11 +33,20 @@ cut = [(n, m, round(a * FPS), round(b * FPS)) for (n, m, a), b in zip(CUT, [x[2]
 assert all(b - a >= 30 for _, _, a, b in cut), [n for n, _, a, b in cut if b - a < 30]
 S = {n: a / FPS for n, _, a, b in cut}; LEN = {n: (b - a) / FPS for n, _, a, b in cut}
 
+GLIMPSE = [('c9_up', .50, .64), ('c8_roof', .80, .92), ('c8_chase', .64, .69), ('c8_run', .80, .98)]
+def calm(a):   # as in horror_shorts/engine/short.py: dots of the dithering (a pixel unlike its four alike neighbours) melt together; moving dots make YouTube's version go soft
+    a = a.astype(np.float32)
+    for _ in range(2):
+        p = np.pad(a, ((1, 1), (1, 1), (0, 0)), 'edge'); n = np.stack([p[:-2, 1:-1], p[2:, 1:-1], p[1:-1, :-2], p[1:-1, 2:]]); m = n.mean(0); far = np.abs(a - m).max(2)
+        a = np.where(((far > 1.5) & (far < 80) & ((n.max(0) - n.min(0)).max(2) < np.maximum(10, far * .8)))[..., None], (a + m) / 2, a)
+    return a.clip(0, 255).astype(np.uint8)
 class Ctx:   # what a shot may ask: everything in seconds from the start of that shot
     def __init__(s, a): s.a = a
     def on(s, i): return T0[i] - s.a          # line i starts
     def off(s, i): return T1[i] - s.a         # line i ends
     def word(s, i, n): return T0[i] + VO[i]['words'][n][1] - s.a
+    def glimpse(s, u):   # the rewind: moments of the film itself, last one first, running backwards
+        n, a, b = GLIMPSE[min(len(GLIMPSE) - 1, int(u * len(GLIMPSE)))]; k = u * len(GLIMPSE) % 1; m = next(x[1] for x in cut if x[0] == n); return shot(n, m, (b + (a - b) * k) * LEN[n], LEN[n], S[n])
     def mouth(s, i, t):   # 0 shut, 1 half, 2 open: lips for whoever says line i on screen
         t = t + s.a - T0[i]; k = next((j for j, x in enumerate(VO[i]['words']) if x[1] <= t < x[2]), None)
         return 0 if k is None else (1, 2, 1, 2, 2, 1, 0)[int((t - VO[i]['words'][k][1]) * 9 + k) % 7]
@@ -61,7 +70,7 @@ def mark(img, a=.5):   # the director wants the name on every video
     im = Image.fromarray(img); d = ImageDraw.Draw(im); d.fontmode = '1'; f = fnt(8, font='PressStart2P-Regular.ttf'); d.text((W - 8 - round(d.textlength(MARK, f)), H - 15), MARK, fill=(250, 246, 232), font=f, stroke_width=1, stroke_fill=(5, 8, 14)); return (img * (1 - a) + np.array(im) * a).astype(np.uint8)
 def frame(i):
     n, m, a, b = next(c for c in cut if c[2] <= i < c[3]); t = (i - a) / FPS; img = shot(n, m, t, (b - a) / FPS, a / FPS)
-    if n == 'c1_last': img = words(img, t - .25, (b - a) / FPS - .25, ('WHY MY SHADOW?', (255, 214, 120)))
+    if n in ('c1_last', 'c1_fade'): img = words(img, t - .15 * (n == 'c1_last'), (b - a) / FPS, ('WHY MY SHADOW?', (255, 214, 120)))
     elif n == 'c2_town': img = words(img, t - .5, 2.6, ('ONE HOUR EARLIER', (240, 226, 186)), size=16, y=30)
     img = mark(img); return subtitle(img, i / FPS) if SUBS else img
 def cues():   # subtitles: (start, end, text, who)
@@ -87,7 +96,7 @@ def srt():
     open(f'{D}/its_eating_my_shadow.srt', 'w').write('\n'.join(f'{n + 1}\n{f(a)} --> {f(b)}\n{t}\n' for n, (a, b, t, _) in enumerate(cues())))
 def encode(fr, fn, audio=None): 
     p = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', 'pipe:0', '-vf', f'scale={W * K}:{H * K}:flags=neighbor:out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-threads', '1', '-preset', 'veryfast', '-crf', '16', '-g', '60', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', fn], stdin=subprocess.PIPE)
-    for x in fr: p.stdin.write(x.tobytes())
+    for x in fr: p.stdin.write(calm(x).tobytes())
     p.stdin.close(); assert p.wait() == 0
 if __name__ == '__main__':
     c, A = sys.argv[1], sys.argv[2:]; at = lambda n: next(x for x in cut if x[0] == n)

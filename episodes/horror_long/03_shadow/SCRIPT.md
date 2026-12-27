@@ -10,12 +10,14 @@ The Whistler, film 1. Widescreen, about 10 minutes. Pixel horror, told by Wren. 
 ---
 
 ## 1. The last piece (0:00)
-**[One last faint note. Then nothing at all.]**
-*Hard white lamplight. Wren on his back on the road. The shadow beside him has no arms, no legs, no body. Only a head with a hat. The shadow of a torn, wide brim slides over it. Long fingers come down.*
-**WREN:** It's eating my shadow.
-**WREN:** This is the last piece. When it's gone, so am I.
+*Very first picture: Wren's big face, and long fingers that already hold the last piece of his shadow, the head. It comes off the stones in jerks.*
+**WREN:** It's eating my shadow!
 *On screen: WHY MY SHADOW?*
-*Everything stops. Then it runs backwards, faster and faster. Pieces fly back onto his shadow: chest, leg, arm, hand. Windows go dark, one after another. He is pulled up onto his feet.*
+*Near: the piece hangs from the fingers like wet paper. A torn, wide brim comes down over it. Under the brim only dark, and two wet points.*
+**WREN:** This is the last piece.
+*Wren again. The piece goes up, and he goes with it: the stones show through his face.*
+**WREN:** When it's gone, so am I.
+*Everything runs backwards, faster and faster, through the worst moments of the night: the eyes under the roof, the one on the wall beside his face, the hand over his hat, the thing in the street. Then the pieces fly back onto his shadow, and the windows go dark, one after another.*
 **[The whistle, backwards, louder and louder.]**
 
 ## 2. Longer than I am (0:07)

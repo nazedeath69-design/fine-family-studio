@@ -7,7 +7,7 @@ sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__f
 N = tall('newcomer')
 HITS = dict(c11_last=[('close', .62)], c11_lift=[('peel', .06), ('peel', .34)], c11_horns=[('grow', .08), ('grow', .40)], c11_found=[('close', .45)], c12_feel=[('cloth', .60), ('grip', .74)], c12_girl=[('chime', .03)], c12_drag=[('drag', .08), ('boot', .16), ('drag', .30), ('boot', .38), ('drag', .52), ('boot', .60), ('drag', .74), ('boot', .82)], c12_fuse=[('lever', .52)], c12_scrap=[('dark', .36)])
 def c11_last(t, T, c): u = t / T; return last_view(t, u, grab=1., look=7, brimx=26, tight=ease(np.clip((u - .45) / .3, 0, 1)), f=1.)
-def c11_lift(t, T, c): u = t / T; l = .75 * go(t, .04 * T, .62 * T); return last_view(t, u, grab=1., look=7 if u < .7 else 3, brimx=26, tight=1., lift_=l, clawy=-26 * l)
+def c11_lift(t, T, c): u = t / T; l = .75 * go(t, .04 * T, .62 * T); return last_view(t, u, grab=1., look=7 if u < .7 else 3, brimx=26, tight=1., lift_=l, clawy=-26 * l, fade=.6 * go(t, .45 * T, T))
 def piece(t, horn, sway=1., zoom=1., grip=1., x=250, y=250, bright=1., hatty=None, eye=0., li=1.):   # near: the head of the shadow hanging from his fingers; horns; the hat over it
     V.begin(); m = last_piece(x, y, 1.02 * zoom, .8, t * 1.6 * sway, horn, hs=1.35); img = floor(90, 60, t, li=1.15 * bright, reach=300, zoom=1.3, shade=V.soft(sh(m, 34, 10), 6.) * .55); img = darken(img, m, .985, .8); e = m & ~sh(m, 1, 1); img = np.where(e[..., None], np.minimum(255, img.astype(int) + 26), img).astype(np.uint8)
     if hatty is not None:   # the brim right over it, and under the brim only dark, and two wet points looking down

@@ -1,20 +1,26 @@
 # Scenes 1 and 2: the last piece, the rewind, the shadow that was longer than he is.
 from floor import *
 from floor import _head
-HITS = dict(c1_last=[('claw', .52)], c1_rewind=[('rewind', 0.)], c2_bite=[('bite', .52)], c2_hand=[('drop', .16)])
-def last_view(t, u, horn=0., grab=0., lift_=0., look=7, f=1., brimx=0., talk=None, bright=1., clawy=0., tight=0.):   # THE picture of the film: his face, the head of his shadow, the hat's shadow over it, the fingers. grab 0..1 = the hand comes down and closes
+HITS = dict(c1_last=[('peel', 0.), ('claw', .1)], c1_near=[('peel', .02), ('cloth', .3)], c1_fade=[('peel', .10), ('close', .35)], c1_rewind=[('rewind', 0.), ('rewind', .52)], c2_bite=[('bite', .52)], c2_hand=[('drop', .16)])
+def last_view(t, u, horn=0., grab=0., lift_=0., look=7, f=1., brimx=0., talk=None, bright=1., clawy=0., tight=0., fade=0.):   # THE picture of the film: his face, the head of his shadow, the hat's shadow over it, the fingers. grab 0..1 = the hand comes down and closes
     V.begin(); sx, sy = 356, 236 - 8 * lift_; p = last_piece(sx, sy, .92, lift_, t * 2., horn); b = V.soft(brim(sx + 40 - brimx, 64, 2.1, reach=None), 2.) * .62
-    img = floor(246, 58, t, li=1.15 * bright, reach=260, shade=np.maximum(V.soft(p, 1.), b)); img = handlamp(img, 246, 58, bright, t); L = fear(t, look, f, talk, x=-134, y=2); q = seen(L); img = darken(img, sh(q, 8, 5) & ~q, .55, 3.); img = lay(img, L, lit(250, 30, 420, .55, 1.12) * bright)
+    img = floor(246, 58, t, li=1.15 * bright, reach=260, shade=np.maximum(V.soft(p, 1.), b)); img = handlamp(img, 246, 58, bright, t); L = fear(t, look, f, talk, x=-134, y=2); q = seen(L); img = darken(img, sh(q, 8, 5) & ~q, .55, 3.); me = lay(img, L, lit(250, 30, 420, .55, 1.12) * bright)
+    if fade: e = q & ~(sh(q, 2, 0) & sh(q, -2, 0) & sh(q, 0, 2)); k = np.where(e, max(.0, fade - .35), fade)[..., None]; me = np.where(q[..., None], me * (1 - k) + img * k + e[..., None] * fade * np.array((26, 40, 52)), me).clip(0, 255).astype(np.uint8)   # without his shadow nobody can see him: he goes with it
+    img = me
     if grab > 0: g = ease(grab); C = claw(sx + 66 - 14 * g + 2 * np.sin(t * 1.7), -46 + 92 * g - 40 * lift_ + clawy, 1.9, 214 + 6 * np.sin(t * .9), .10 + .42 * np.clip(grab * 2 - 1, 0, 1) + .3 * tight, 1.1 - .3 * tight, arm=(sx + 120, -190), light=(-.7, .1)); q = seen(C); img = darken(img, sh(q, -7, 10) & ~q, .5, 2.); img = lay(img, C, 1.02 * bright)
     return V.grade(img)
-def c1_last(t, T, c):
-    u = t / T; return last_view(t, u, grab=np.clip((u - .20) / .55, 0, .93), look=7 if u < .55 or u > .72 else 0, brimx=46 * ease(u / .4) - 20)
+def pulled(t, T): return .30 + .55 * go(t, 0, .7 * T) + .07 * abs(np.sin(t * 9)) * np.exp(-((t * 1.6) % 1) * 3)   # it comes off the stones in jerks
+def c1_last(t, T, c): l = pulled(t, T); return last_view(t + .6, 0, grab=1., look=7, f=1., brimx=34, tight=1., lift_=l, clawy=-26 * l + 10)   # the very first picture: the hand has it already, and it is coming off the ground
+def c1_near(t, T, c): from last import piece; return V.grade(piece(t + 1, 0., 1.6, .72, x=226, y=292, hatty=-34 + 104 * go(t, 0, .8 * T), eye=float(np.clip((t / T - .30) / .2, 0, 1))))   # what holds it
+def c1_fade(t, T, c):   # and he goes with it
+    l = .92 + .06 * np.sin(t * 7); f = .78 * go(t, .15 * T, .85 * T) * (1 - .35 * max(0., np.sin(t * 13)) * (t < .8 * T)); return last_view(t + 2, 0, grab=1., look=0 if t > .4 * T else 7, f=1., brimx=34, tight=1., lift_=l, clawy=-26 * l - 20 * go(t, .5 * T, T), fade=f)
 def tear(img, t, k=1.):   # a tape running backwards: rows slip sideways, two bright bands
     o = img.copy(); r = np.random.default_rng(int(t * 30)); y = (t * 900) % 330 - 30; d = np.where(np.abs(YY[:, 0] - y) < 16, 26, 0) + np.where(np.abs(YY[:, 0] - (y + 150) % 330) < 7, -18, 0) + r.integers(-1, 2, H)
     for i in np.flatnonzero(d): o[i] = np.roll(o[i], int(d[i] * k), 0)
     b = (np.abs(YY - y) < 3) | (np.abs(YY - (y + 150) % 330) < 1.5); o[b & (BAYER < .6)] = (196, 206, 214); return o
 def c1_rewind(t, T, c):
-    u = t / T; V.begin()
+    if t / T < .52: return tear(c.glimpse(t / T / .52), t)   # back through the worst of the night
+    u = (t / T - .52) / .48; V.begin()
     if u < .62:   # the pieces fly back: head -> whole, faster and faster
         v = 4 - 4.2 * (u / .62) ** 1.25; st = int(np.clip(np.ceil(v), 0, 4)); bite = float(np.clip(v - (st - 1), 0, 1)) if v > 0 else 0; img = floor(250, 120, t, li=1.2, shade=V.soft(onground(front(st, 62, 58, 14, z=1.5, bite=bite), 372, 62, 180), 1.)); r = np.random.default_rng(int(t * 30))
         for i in range(12):   # scraps of shadow on their way home

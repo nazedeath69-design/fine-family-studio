@@ -76,14 +76,14 @@ def cues(film, bed, fx, mu):
     B(X('snow_night', 0, 20, lp(2500)), S['c7_elsie'], E('c7_elsie'), -40, .2, .2); B(X('snow_night', 0, 20, lp(2500)), S['c11_bench'], E('c11_bench'), -40, .3, .3)
     # ---- the whistle
     W_(.25, (0,), 'near', 1); W_(S['c1_rewind'], range(7), 'far', 3, .22, E('c1_rewind'), .5, True)
-    W_(S['c2_town'] + .3, range(7), 'far', 0); W_(at('c2_along', .34), (0, 2, 3, 5), 'mid', 0, 1.1, at('c2_along', .97)); W_(at('c2_bite', .05), (0,), 'near', 1)
+    W_(S['c2_town'] + .1, range(7), 'far', 0, 1.2); W_(at('c2_along', .34), (0, 2, 3, 5), 'mid', 0, 1.1, at('c2_along', .97)); W_(at('c2_bite', .05), (0,), 'near', 1)
     W_(S['c2_run'] + .4, range(7), 'far', 1, 1.55, at('c3_bulb', .1)); W_(at('c3_prints', .2), (0, 1, 3, 4, 6), 'mid', 1); W_(S['c4_keep'] + .4, (0, 1, 3, 5, 6), 'mid', 2, 1.4, S['c4_lamps'] + .2); W_(S['c4_lamps'] + .8, (0, 2), 'mid', -1, 1.4); W_(at('c4_wall', .3), (3,), 'near', 1); W_(at('c4_past', .45), (0,), 'near', 2)
     W_(at('c5_room', .3), range(7), 'wall', 0, 1.55, S['c5_wax']); W_(S['c5_hush'] + .3, (0, 1, 2), 'wall', 0, 1.2); W_(at('c5_hush', .56), (0, 1), 'mid', -3, 1.0); W_(at('c5_crack', .1), (0,), 'near', 0); W_(at('c7_ditch', .30), (0, 1, 3), 'mid', -2, 1.3); W_(at('c7_brim', .55), (3,), 'near', 1)
     W_(at('c8_shelf', .80), range(7), 'wall', 3, 1.4, at('c9_hall', .75)); W_(at('c9_net', .4), range(7), 'far', -2, 1.2); W_(at('c9_lamp', .35), (0, 1, 2, 4, 5), 'mid', 1, 1.0); W_(at('c9_wait', .06), (0, 1, 3), 'mid', -1, .9); W_(at('c9_wait', .74), (0,), 'near', 1); W_(at('c11_last', .05), (3,), 'near', 0); W_(at('black', .72), (0,), 'near', 1)
     # ---- music: the same music box and the same six kinds of effect as the three Whistler Shorts (horror_shorts/music/CREDITS.md). Never over his whistle, never where the story goes silent
     def tune(a, b, *sect): m = np.zeros((round((b - a + 1) * SR), 2), np.float32); put(mu, BT.music(len(m), [(x[0] - a, *x[1:]) for x in sect], b - a), a, None, .01, .6)
     box = lambda a, b, db=-27: tune(a, b, (a, BT.BOX, db - 7)); run = lambda a, b, db=-25: tune(a, b, (a, BT.DRUMS, db, True)); C = lambda *a: (BT.cue if HIS else suspense)(fx, *a)
-    box(.9, S['c1_rewind'], -29); C('stab', .02, -25); C('riser', S['c2_town'] - .05, -25); C('swell', at('c2_bite', .1), -24)
+    box(.5, S['c1_rewind'], -29); C('stab', .02, -22); C('timpani', S['c1_near'] + .1, -24); C('swell', S['c1_fade'] + .3, -24); run(S['c1_rewind'], S['c2_town'], -25); C('riser', S['c2_town'] - .05, -24); C('swell', at('c2_bite', .1), -24)
     box(S['c2_hand'] + .8, S['c2_run'], -28); C('stab', at('c3_bulb', .27), -20); box(S['c3_feel'], S['c3_prints'], -29); C('swell', S['c3_feel'] + 2, -26); box(S['c3_doors'], S['c4_keep'], -28)
     C('timpani', at('c4_lamps', .75), -25); C('stab', at('c4_wall', .5), -21); C('stab', at('c4_machine', .5), -22); C('riser', at('c4_reach', .75), -25); C('creak', at('c4_past', .35), -26, .3)
     box(S['c5_board'], S['c5_hush'], -27); C('creak', at('c5_crack', .2), -27); C('swell', at('c5_shades', .1), -26); box(S['c5_left'], S['c6_back'] + 1.5, -29); C('stab', S['c6_back'] + 1.63, -20); C('riser', S['c6_light'], -24); C('stab', S['c6_light'] + .05, -19); run(at('c6_shoulder', .3), at('c6_hammer', .62), -26)
