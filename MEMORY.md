@@ -17,7 +17,7 @@ Every chat on this repo loads this file at the start (`CLAUDE.md` imports it). I
 | Never Wait Alone, Parts 1 to 3, and The Passenger (film) | published |
 | Never Hang Up First, Parts 1 to 3 (Part 3 = Pole 41), and The Operator (film) | published |
 | The Whistler, Shorts 1 to 3 (`07_quiet`, `08_umbrella`, `09_headlights`) | 27 Dec: a licensed creepy music box ("Nyctophobia", CC BY 4.0) in place of the director's, and the director's six effects; every cut on the beat. Part 1 uploaded unlisted on 27 Dec, goes public on the director's word (planned 18:00 their time). The director saw the picture go soft while he runs: sharper versions made the same day (`calm()`, `_4k.mp4`), the upload still has to be replaced by the new file. Parts 2 and 3 (27 Dec): Wren now acts every line with feeling (`cast/act.py`, free, same voice as Part 1; Part 1 keeps its old take); not approved yet, **not posted** |
-| The Whistler, film 1 (`episodes/horror_long/03_shadow`) | 27 Dec: finished (10:03) with the Shorts' music box; the six suspense effects are our own recordings until `director_sfx.m4a` is there (then `sound.py` uses it by itself). The director's note (the alley slid under him on the wall and roof) is fixed: on a wall he now crawls with `whistler.cling`, every hand holding one spot; also fixed the sack scene, the bridge, the run. Sent again, not approved yet, **not posted**; goes up after the three Shorts |
+| The Whistler, film 1 (`episodes/horror_long/03_shadow`) | 27 Dec: 10:08, with the Shorts' music box; suspense effects are our own recordings until `director_sfx.m4a` is there. On walls he crawls with `whistler.cling`. New opening (the hand has his shadow in frame 1, he fades with it, rewind through the film). Wren's lines are acted with `cast/act.py`, `calm()` is in. Sent, not approved yet, **not posted**; goes up after the three Shorts |
 | After that | three more Shorts, then Whistler film 2 |
 
 ## Waiting for the director
@@ -26,8 +26,6 @@ Every chat on this repo loads this file at the start (`CLAUDE.md` imports it). I
 - New titles for the two published films: proposed by the long-form chat, not decided.
 
 ## Notes between chats
-- Shorts → long-form (27 Dec): the director wants fear, haste and panic in Wren's voice. `cast/act.py` does that for free in his own voice. The film still has the old voice; ask the director before changing it.
-- Shorts → long-form (27 Dec): the asphalt in `08_umbrella/side.py` has quieter speckles, and `engine/short.py` has `calm()`: dots of the dithering that move make YouTube's version go soft. Worth using on the film too.
 - Shorts → long-form (26 Dec): Whistler Part 3 now ends at the town with every window painted black, whistle loud, a low lamp coming on behind Wren and his whole shadow running into the town. Film 1 starts on that picture. The Whistler was only ever seen as a shadow, and has never yet caught Wren's.
 
 

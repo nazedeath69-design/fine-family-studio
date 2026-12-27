@@ -14,16 +14,16 @@ It isn't over. There's a second film.
 
 0:00 The last piece
 0:08 One hour earlier
-0:50 Nobody
-1:38 One lamp too many
-2:38 The kind old man
-3:50 That wasn't his shadow
-4:24 What's your name?
-5:19 On all fours
-6:27 One lamp, one shadow, and a net
-7:43 The windows
-8:33 It isn't only yours
-9:04 Took you long enough
+0:49 Nobody
+1:39 One lamp too many
+2:39 The kind old man
+3:51 That wasn't his shadow
+4:25 What's your name?
+5:22 On all fours
+6:31 One lamp, one shadow, and a net
+7:46 The windows
+8:35 It isn't only yours
+9:08 Took you long enough
 
 An original pixel horror story by LifeOfTravelerOG, inspired by the legend of El Silbón, the Whistler of Venezuela and Colombia. The voices are computer-made.
 
