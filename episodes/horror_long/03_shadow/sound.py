@@ -64,6 +64,8 @@ def cues(film, bed, fx, mu):
     for i in range(40): z = 96 * r.random(); u = .80 * (1 - (z / 100) ** (1 / 1.5)); F(cl, at('c12_out', u), -20 - .16 * z + r.uniform(-2, 2), .002, .2, r.uniform(-.7, .7))    # and out again, towards us
     F(X('gymhum', .2, 3, lp(900)), S['c10_town'] + .2, -40, 1, 1.5); F(X('cloth', .1, 1.2, slow(.45, 900)), at('c11_brim', .18), -33, .3, .6); F(X('cloth', .1, 1.2, slow(.6, 1400)), at('c5_shades', .3), -36, .2, .5); F(X('cloth', .1, 1.2, slow(.6, 1400)), at('c5_shades', .68), -36, .2, .5)
     W_ = lambda t, keep=tuple(range(7)), zone='far', db=0, stretch=1.55, end=None, fi=.05, back=False: (lambda y: put(mu, y[:None if end is None else max(1, int((end - t) * SR))], t, LEVEL[zone] + db, fi, .25 if end else .1))(whistle(tuple(keep), zone, stretch, back))
+    b = S['black']   # the end is only heard: one pair of boots, something heavy dragged after it, further and further off; then nothing; then one note, close
+    for i in range(6): F(X('shoe', 0, .35, slow(.85, 1600)), b + .35 + i * .72, -27 - 1.8 * i, .004, .2, .1 * i); F(X('drag', 3.2, .9, slow(.7, 1300)), b + .60 + i * .72, -29 - 1.8 * i, .12, .4, .1 * i)
     # ---- beds: open night, rooms, and the holes of real silence
     night = X('wind_trees', 5, 24, hp(110) + ',' + lp(1500)); low = X('wind', 0, 12, hp(90) + ',' + lp(520)); room = X('wind', 2, 10, hp(90) + ',' + lp(260)); hum = X('hum', 1, 13, hp(110) + ',' + lp(1600)); buzz = O.load(f'{P1}../pw_hum.wav', 0, None, hp(200) + ',' + lp(1800))
     def out(a, b, db=-41, fi=1.5, fo=.8): B(night, a, b, db, fi, fo); B(low, a, b, db - 1, fi, fo)
@@ -87,6 +89,6 @@ def cues(film, bed, fx, mu):
     under(S['c7_nobody'], S['c7_outline'], -39, 2, 2); put(mu, roll, at('c8_fold', .55), -30, 2.5, .2); hunt(at('c8_fold', .84), at('c8_store', .52), .62, .40, -25); under(S['c8_flash'], at('c8_leg', .45), -35, 2, .03, True); under(S['c9_wait'], at('c9_wait', .5), -44, 3, 1.5); hunt(at('c9_drop', .45), at('c9_drop', .95), .5, .42, -29); under(S['c9_only'], at('c9_up', .72), -38, 5, .02, True); put(mu, roll, at('c9_up', .72) - 4.4, -30, 3, .05)
     under(at('c10_town', .1), at('c10_pick', .9), -36, 5, 1, True); under(S['c11_horns'], S['c11_bench'], -41, 2, 1); under(S['c11_found'], S['c12_feel'], -37, 1, 2, True)
     put(mu, X('sad_piano', 0, min(12., LEN['c11_bench'] + 1), lp(3500)), S['c11_bench'] - .2, -34, .8, 1.5)
-O.cues, O.voices, O.DUCK = cues, voices, ()
+O.cues, O.voices, O.DUCK = cues, voices, (2, 3, 8, 13, 14, 17, 18, 37, 38, 39, 41)   # lines under the whistle or the hunt: everything else goes down while he speaks
 def mix(TMP, stems=False): return O.mix(TMP, stems)
 if __name__ == '__main__': mix(sys.argv[1], 'stems' in sys.argv)
