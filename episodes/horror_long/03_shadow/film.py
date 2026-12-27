@@ -114,4 +114,4 @@ if __name__ == '__main__':
         with ThreadPoolExecutor(4) as p: list(p.map(one, sorted((n for n in f if not os.path.exists(f[n])), key=lambda n: -LEN[n])))
         if c == 'all': import sound; sound.mix(TMP)
         srt(); open(f'{TMP}/l.txt', 'w').write(''.join(f"file '{x}'\n" for x in f.values()))
-        subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{TMP}/l.txt', '-i', f'{TMP}/mix.wav', '-c:v', 'copy', '-af', 'aresample=192000,alimiter=limit=.74:level=disabled:attack=2:release=60,aresample=48000', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', OUT], check=True); print(OUT)
+        subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{TMP}/l.txt', '-i', f'{TMP}/mix.wav', '-c:v', 'copy', '-af', 'aresample=192000,alimiter=limit=.74:level=disabled:attack=2:release=60,aresample=48000', '-c:a', 'aac', '-aac_coder', 'fast', '-b:a', '320k', '-movflags', '+faststart', OUT], check=True); print(OUT)

@@ -3,55 +3,55 @@
 "who": "hor",
 "emo": "scared",
 "text": "It's eating my shadow!",
-"act": "sudden panic, terrified, fast, high tense voice"
+"seed": 11, "act": "sudden panic, terrified, fast, high tense voice"
 },
 {
 "who": "hor",
 "emo": "quiet",
 "text": "This is the last piece. When it's gone, so am I.",
-"act": "scared young man, desperate, voice shaking, urgent, talking fast"
+"seed": 112, "act": "scared young man, desperate, voice shaking, urgent, talking fast"
 },
 {
 "who": "hor",
 "emo": "quiet",
 "text": "When he's loud, he's far away. So I thought I was safe.",
-"act": "scared young man, tense, uneasy, remembering a mistake"
+"seed": 113, "act": "scared young man, tense, uneasy, remembering a mistake"
 },
 {
 "who": "hor",
 "emo": "quiet",
 "text": "But my shadow was a lot longer than I am.",
-"act": "scared young man, growing dread, tense voice, stunned"
+"seed": 114, "act": "scared young man, growing dread, tense voice, stunned"
 },
 {
 "who": "hor",
 "emo": "quiet",
 "text": "It didn't hurt. It just went cold.",
-"act": "shocked, hushed but clearly voiced, trembling voice"
+"seed": 15, "act": "shocked, hushed but clearly voiced, trembling voice"
 },
 {
 "who": "hor",
 "emo": "quiet",
 "text": "I'm Wren. This road only goes one way.",
-"act": "scared young man, tense, tired, serious, clearly voiced"
+"seed": 16, "act": "scared young man, tense, tired, serious, clearly voiced"
 },
 {
 "who": "hor",
 "emo": "quiet",
 "text": "Everything I've met on it was lost, and wanted help.",
-"act": "scared young man, tense, worried, voice a little shaky"
+"seed": 17, "act": "scared young man, tense, worried, voice a little shaky"
 },
 {
 "who": "hor",
 "emo": "cold",
 "text": "Not this one.",
-"act": "cold fear, low, very serious, scared"
+"seed": 18, "act": "cold fear, low, very serious, scared"
 },
 {
 "who": "hor",
 "emo": "quiet",
 "text": "A dog's collar on every door. And no dogs.",
-"act": "scared young man, creeped out, uneasy, sudden dread at the end"
+"seed": 19, "act": "scared young man, creeped out, uneasy, sudden dread at the end"
 },
 {
 "who": "wom",
@@ -67,31 +67,31 @@
 "who": "hor",
 "emo": "quiet",
 "text": "There was nobody there. But I was holding their sleeve.",
-"act": "bewildered, scared, hushed but clearly voiced, voice shaking"
+"seed": 122, "act": "bewildered, scared, hushed but clearly voiced, voice shaking"
 },
 {
 "who": "hor",
 "emo": "quiet",
 "text": "He takes your shadow. Then nobody can see you.",
-"act": "haunted, slow, cold fear"
+"seed": 123, "act": "haunted, slow, cold fear"
 },
 {
 "who": "hor",
 "emo": "quiet",
 "text": "The town wasn't empty. He'd been here first.",
-"act": "scared young man, sudden dread, realizing the truth"
+"seed": 24, "act": "scared young man, sudden dread, realizing the truth"
 },
 {
 "who": "hor",
 "emo": "quiet",
 "text": "So I kept out of the light. Until it came to me.",
-"act": "anxious, tense, then sudden alarm"
+"seed": 25, "act": "anxious, tense, then sudden alarm"
 },
 {
 "who": "hor",
 "emo": "scared",
 "text": "I got all of them. All but one.",
-"act": "scared young man, out of breath, urgent, then horrified"
+"seed": 26, "act": "scared young man, out of breath, urgent, then horrified"
 },
 {
 "who": "old",
@@ -102,7 +102,7 @@
 "who": "hor",
 "emo": "quiet",
 "text": "His was the first face I'd seen all night. And he still had his shadow.",
-"act": "scared young man, relieved but uneasy, emotional voice"
+"seed": 28, "act": "scared young man, relieved but uneasy, emotional voice"
 },
 {
 "who": "old",
@@ -118,7 +118,7 @@
 "who": "hor",
 "emo": "neutral",
 "text": "You have a big family.",
-"act": "scared young man, careful, uneasy, suspicious, speaking to somebody"
+"seed": 31, "act": "scared young man, careful, uneasy, suspicious, speaking to somebody"
 },
 {
 "who": "old",
@@ -129,19 +129,19 @@
 "who": "hor",
 "emo": "quiet",
 "text": "One after another. As if he was looking for something.",
-"act": "scared young man, horrified, hushed but clearly voiced, creeped out"
+"seed": 33, "act": "scared young man, horrified, hushed but clearly voiced, creeped out"
 },
 {
 "who": "hor",
 "emo": "scared",
 "text": "He was looking for the rest of it.",
-"act": "horrified, realizing the truth, trembling voice, rising panic"
+"seed": 34, "act": "horrified, realizing the truth, trembling voice, rising panic"
 },
 {
 "who": "hor",
 "emo": "scared",
 "text": "That wasn't his shadow.",
-"act": "shocked, terrified, high tense voice, disbelief"
+"seed": 135, "act": "shocked, terrified, high tense voice, disbelief"
 },
 {
 "who": "old",
@@ -157,25 +157,25 @@
 "who": "hor",
 "emo": "quiet",
 "text": "I've met things like him before.",
-"act": "scared young man, exhausted, hushed but clearly voiced, trying to be brave"
+"seed": 138, "act": "scared young man, exhausted, hushed but clearly voiced, trying to be brave"
 },
 {
 "who": "hor",
 "emo": "tender",
 "text": "Elsie looked worse than him. She was only waiting for somebody.",
-"act": "sad, tender, emotional, voice a little shaky"
+"seed": 139, "act": "sad, tender, emotional, voice a little shaky"
 },
 {
 "who": "hor",
 "emo": "quiet",
 "text": "So I asked him, too.",
-"act": "scared young man, nervous, trying to be brave, hushed but clearly voiced"
+"seed": 40, "act": "scared young man, nervous, trying to be brave, hushed but clearly voiced"
 },
 {
 "who": "hor",
 "emo": "quiet",
 "text": "What's your name?",
-"act": "scared young man, nervous, asking a stranger, trembling voice"
+"seed": 141, "act": "scared young man, nervous, asking a stranger, trembling voice"
 },
 {
 "who": "man",
@@ -194,7 +194,7 @@
 "emo": "scared",
 "text": "Don't hang up.",
 "fx": "phone",
-"act": "scared young man, desperate, begging, high emotional voice"
+"seed": 144, "act": "scared young man, desperate, begging, high emotional voice"
 },
 {
 "who": "man",
@@ -206,61 +206,61 @@
 "who": "hor",
 "emo": "cold",
 "text": "The others were lost. There was nobody in him to find.",
-"act": "horrified, slow, cold fear, stunned"
+"seed": 46, "act": "horrified, slow, cold fear, stunned"
 },
 {
 "who": "hor",
 "emo": "scared",
 "text": "Then he put down the sack.",
-"act": "sudden dread, terrified, frozen, trembling voice"
+"seed": 147, "act": "sudden dread, terrified, frozen, trembling voice"
 },
 {
 "who": "hor",
 "emo": "scared",
 "text": "I'd only ever seen him walk.",
-"act": "freaking out, panic, fast, high tense voice, running"
+"seed": 48, "act": "freaking out, panic, fast, high tense voice, running"
 },
 {
 "who": "hor",
 "emo": "quiet",
 "text": "The light only came on when the door opened. So I held the door.",
-"act": "scared young man, urgent, tense, talking fast, determined"
+"seed": 49, "act": "scared young man, urgent, tense, talking fast, determined"
 },
 {
 "who": "hor",
 "emo": "quiet",
 "text": "I couldn't outrun him any more. So I stopped running.",
-"act": "exhausted, hurt, voice shaking, then determined"
+"seed": 50, "act": "exhausted, hurt, voice shaking, then determined"
 },
 {
 "who": "hor",
 "emo": "cold",
 "text": "Come on, then.",
-"act": "scared but defiant, daring him, tense low voice"
+"seed": 51, "act": "scared but defiant, daring him, tense low voice"
 },
 {
 "who": "hor",
 "emo": "quiet",
 "text": "I got him.",
-"act": "scared young man, disbelief, relieved, excited"
+"seed": 152, "act": "scared young man, disbelief, relieved, excited"
 },
 {
 "who": "hor",
 "emo": "scared",
 "text": "I got his hand.",
-"act": "horrified, sudden dread, frozen, trembling voice"
+"seed": 53, "act": "horrified, sudden dread, frozen, trembling voice"
 },
 {
 "who": "hor",
 "emo": "quiet",
 "text": "Outside it was dark. Dark was all I needed.",
-"act": "exhausted, relieved, shaky voice, scared"
+"seed": 154, "act": "exhausted, relieved, shaky voice, scared"
 },
 {
 "who": "hor",
 "emo": "quiet",
 "text": "They'd lost their shadows. Now I'd almost lost mine. So I could see them.",
-"act": "scared young man, stunned, realizing the truth, emotional"
+"seed": 55, "act": "scared young man, stunned, realizing the truth, emotional"
 },
 {
 "who": "old",
@@ -272,13 +272,13 @@
 "who": "hor",
 "emo": "scared",
 "text": "The whole town.",
-"act": "horrified, stunned, disbelief, high tense voice"
+"seed": 57, "act": "horrified, stunned, disbelief, high tense voice"
 },
 {
 "who": "hor",
 "emo": "quiet",
 "text": "This is the last piece.",
-"act": "desperate, weak, terrified, voice shaking"
+"seed": 58, "act": "desperate, weak, terrified, voice shaking"
 },
 {
 "who": "els",
@@ -290,19 +290,19 @@
 "who": "hor",
 "emo": "tender",
 "text": "Forty-one nights I sat next to her. Some of her stayed in my shadow.",
-"act": "sad, tender, emotional, voice breaking"
+"seed": 60, "act": "sad, tender, emotional, voice breaking"
 },
 {
 "who": "hor",
 "emo": "scared",
 "text": "All those people. He was only ever looking for that.",
-"act": "scared young man, realizing the truth, desperate, emotional"
+"seed": 161, "act": "scared young man, realizing the truth, desperate, emotional"
 },
 {
 "who": "hor",
 "emo": "quiet",
 "text": "I knew her. She sat at my bus stop once. Then she was gone.",
-"act": "exhausted, hopeful, emotional, voice shaking"
+"seed": 162, "act": "exhausted, hopeful, emotional, voice shaking"
 },
 {
 "who": "gir",
