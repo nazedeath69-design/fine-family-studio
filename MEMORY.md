@@ -17,7 +17,7 @@ Every chat on this repo loads this file at the start (`CLAUDE.md` imports it). I
 | Never Wait Alone, Parts 1 to 3, and The Passenger (film) | published |
 | Never Hang Up First, Parts 1 to 3 (Part 3 = Pole 41), and The Operator (film) | published |
 | The Whistler, Shorts 1 to 3 (`07_quiet`, `08_umbrella`, `09_headlights`) | 27 Dec: a licensed creepy music box ("Nyctophobia", CC BY 4.0) in place of the director's, and the director's six effects; every cut on the beat; sent to the director again, not approved yet, **not posted** |
-| The Whistler, film 1 (`episodes/horror_long/03_shadow`) | 27 Dec: finished (10:03) with the Shorts' music box; the six suspense effects are our own recordings until `director_sfx.m4a` is there (then `sound.py` uses it by itself). Sent to the director, not approved yet, **not posted**; goes up after the three Shorts |
+| The Whistler, film 1 (`episodes/horror_long/03_shadow`) | 27 Dec: finished (10:03) with the Shorts' music box; the six suspense effects are our own recordings until `director_sfx.m4a` is there (then `sound.py` uses it by itself). The director's note (the alley slid under him on the wall and roof) is fixed: on a wall he now crawls with `whistler.cling`, every hand holding one spot; also fixed the sack scene, the bridge, the run. Sent again, not approved yet, **not posted**; goes up after the three Shorts |
 | After that | three more Shorts, then Whistler film 2 |
 
 ## Waiting for the director

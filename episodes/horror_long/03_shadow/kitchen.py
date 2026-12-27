@@ -394,9 +394,15 @@ def c5_sack(t, T, c):   # through the crack: the first time anybody sees him. He
         Wh.walk(L, x1, LINE, s, 0., lean=lean, still=still, reach=(hx * 1. - 6, max(40, hy + 90 * (1 - put) - 6)), head=-16 * rest, load=False, light=LT, li=1.3, curl=.5, spread=.7)
         if put >= .55: sack(L, sx, sy, s, wob, tip, 1.25)
     outline(L); img = night_street(t, 1002, L)
-    for i, (kind, dx, dy) in enumerate((('boy', 6, -22), ('woman', 16, 10), ('dog', 128, 0))):   # what comes out: flat, dark, without a sound
+    out = seen(L); img = np.where(out[..., None], img, (img * (1 + .75 * go(t, d + .3, d + 1.3) * np.exp(-((XX - 385) / 95) ** 2 - ((YY - 130) / 75) ** 2))[..., None]).clip(0, 255)).astype(np.uint8)   # moonlight on that wall
+    for i, (kind, dx, w_) in enumerate((('boy', 48, 1), ('woman', 96, 1), ('dog', 168, 0))):   # what comes out: flat, dark, without a sound. It runs over the stones and stands up against the pale house, and one sees who it was
+        a_ = d + .55 + .5 * i; u, up_ = go(t, a_, a_ + .75), go(t, a_ + .5, a_ + 1.35)
+        if u <= 0: continue
+        X = x1 + 176 + dx; q = shade(kind, round(t * 6) % 8 if kind == 'dog' else 0); q = q[0] > 0; rows, cols = np.flatnonzero(q.any(1)), np.flatnonzero(q.any(0)); q = q[rows[0]:rows[-1] + 1, cols[0]:cols[-1] + 1]; h_, b_ = q.shape; foot = KERB + 1; hh = max(1., 1.06 * h_ * up_); m = np.zeros((H, W), bool)
+        v, x_ = (YY - (foot - hh)) / hh, (XX - X + 2 * np.sin(YY * .16 + t * 2.4)) / 1.06 + b_ / 2; k = (v >= 0) & (v < 1) & (x_ >= 0) & (x_ < b_); m[k] = q[(v[k] * h_).astype(int), x_[k].astype(int)]
+        mx, my = x1 + 176, LINE - 14; r_ = np.clip((XX - mx) / max(1., X - mx), 0, 1); tail = go(t, a_ + .6, a_ + 1.5); cy = my + (foot - my) * r_ + 3 * np.sin(XX * .09 + t * 3 + i * 2); m |= (XX > mx) & (r_ >= tail) & (XX < mx + (X - mx) * u + 5) & (np.abs(YY - cy) < 3.2 + 2.5 * np.sin(r_ * 3)) & (YY > KERB) & (tail < 1)
+        m &= ~out; img = darken(img, m, .90, .7)
         u = go(t, d + .6 + .55 * i, d + 2.0 + .7 * i)
-        if u > 0: X = x1 + 118 + 60 * s - 40 + (dx + 70) * u; q = shade(kind, round(t * 6) % 8 if kind == 'dog' else 0, .8); m = onground(q, X, LINE + dy * u, 90, .72, 1.25) if kind == 'dog' else onground(q, X, LINE + dy * u, 3, 1.2, .72); m &= (XX > x1 + 118 + 74 * s) & (YY > KERB); img = darken(img, m, .93, .6); e = sh(m, 0, -1) & ~m; img[e] = np.clip(img[e].astype(int) + (14, 26, 38), 0, 255)
     D = gapboards(20, 262); q = seen(D); img = darken(img, sh(q, 0, 7) & ~q, .7, 4.); return push(np.where(q[..., None], view(D, [], .30), img), 1.04 + .16 * go(t, d, d + 2.), 280, 240)
 HITS['c5_sack'] = [('heavy step', .10), ('heavy step', .20), ('heavy step', .29), ('sack down', .43), ('cloth slides', .67)]
 @cached

@@ -65,7 +65,7 @@ def c10_out(t, T, c):   # the school door flies open, he falls out; then from ab
         r = np.random.default_rng(3); k = v - .06
         if 0 < k < .5: d = sum(np.exp(-(((XX - 150 - r.uniform(-40, 120) * k * 2) / (12 + 60 * k)) ** 2 + ((YY - 196 + r.uniform(0, 60) * k) / (7 + 30 * k)) ** 2)) for _ in range(7)); img = (img + np.minimum(d, 1)[..., None] * np.array((60, 70, 86)) * (1 - 2 * k)).clip(0, 255).astype(np.uint8)
         return img if v > .1 or v < .05 else np.roll(img, 3, 1)
-    V.begin(); v = (u - .4) / .6; img = floor(150, -40, t, cam=(0, 0), li=.05, amb=.34, reach=500, zoom=1. + .05 * v); L = lying(240, 128 + round(1.0 * np.sin(t * 2.2))); q = seen(L); return V.grade(lay(img, L, .62))
+    V.begin(); v = (u - .4) / .6; img = floor(150, -40, t, cam=(0, 0), li=.05, amb=.34, reach=500, zoom=1. + .05 * v); img = darken(img, V.soft(np.hypot((XX - 240) / 190, (YY - 135) / 110) > 1, 26.), .55 * v, 0) if v > 0 else img; L = lying(240, 128 + round(1.0 * np.sin(t * 2.2))); q = seen(L); return V.grade(lay(img, L, .62))
 W1, W2 = (36, 40, 174, 176), (272, 40, 174, 176)
 def c10_seen(t, T, c):   # an outline, where nobody stood; a face in the second
     u = t / T; d = c.on(45) / T if False else .52; V.begin(); on = 1.; o1 = float(np.clip((u - .12) / .34, 0, 1)); on2 = float(u > d); a = someone('soldier', 118, 142 + round(np.sin(t * 1.6)), 1.35, 0, 1); b = someone('post', 354, 144 + round(np.sin(t * 1.5 + 1)), 1.35, 0, -1); img = plaster([(W1, on), (W2, on2)]); img = window(img, W1, on, a, None, t, o1)

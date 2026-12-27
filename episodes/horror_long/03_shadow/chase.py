@@ -59,9 +59,9 @@ def c8_fold(t, T, c):   # without the sack he straightens; then he folds down, h
 def _bridge_(): return _bridge()
 HITS['c8_run'] = [('step', .06 + .085 * i) for i in range(11)] + [('gallop', x) for x in (.30, .42, .54, .65, .75, .84, .92)]
 def c8_run(t, T, c):   # his face, and behind him, in the middle of the street, something long and low that gets bigger
-    V.begin(); u = t / T; cz = 30 - 6.4 * t; z = 24 * (1 - u) ** 1.1 + 4.4; w = t * 2 * np.pi * 3.2; bob = 5 * abs(np.sin(w / 2)); lp = [((m * 9.5 - cz % 9.5) + 1.2, (-2.7, 2.7)[int(m + cz // 9.5) % 2], 3.3, .95) for m in range(4)]; img, l = lane(cz, None, lp, .36, t=t, cx=-.5 + .1 * np.sin(w / 2), pitch=-round(bob * .5))
+    V.begin(); u = t / T; w = t * 2 * np.pi * 2.9; cz = 30 - 3.6 * t + .13 * np.sin(w); z = 24 * (1 - u) ** 1.1 + 4.4; bob = 7 * abs(np.sin(w / 2)); lp = [((m * 9.5 - cz % 9.5) + 1.2, (-2.7, 2.7)[int(m + cz // 9.5) % 2], 3.3, .95) for m in range(4)]; img, l = lane(cz, None, lp, .36, t=t, cx=-.5 + .1 * np.sin(w / 2), pitch=-round(bob * .5))
     x, y, _ = at(.55, z, -.5, -round(bob * .5)); B_ = frontbeast(Layer(), x, y, 2.69 / z, t * 2.1, 1.1); near_ = max(a * np.clip(1.2 - abs(z - q) / 5, 0, 1) for q, _, _, a in lp); img = V.contact(img, x, y + 1, 250 / z, 30 / z); img = near(lay(img, B_, .62 + .42 * near_), .5 + .5 * (1 - u)); lk = 8 * (go(u, .34, .38) - go(u, .54, .58)) + 8 * go(u, .78, .82)
-    L = fear(t, lk, 1., turn=lk * 1.3, x=-104 + 3 * np.sin(w / 2), y=14 - round(bob * 1.6), shut=.62 * T); f = max(a * np.clip(1.1 - abs(q - 1.) / 3.2, 0, 1) for q, _, _, a in lp + [(lp[0][0] - 9.5, 0, 0, .95)]); return V.grade(motes(lay(img, L, np.clip(.66 + .36 * f - (XX - 240) / 1500, .5, 1.05)), t, .4))
+    L = fear(t, lk, 1., turn=lk * 1.3, x=-104 + 6 * np.sin(w / 2), y=14 - round(bob * 1.6), shut=.62 * T); f = max(a * np.clip(1.1 - abs(q - 1.) / 3.2, 0, 1) for q, _, _, a in lp + [(lp[0][0] - 9.5, 0, 0, .95)]); return V.grade(motes(lay(img, L, np.clip(.66 + .36 * f - (XX - 240) / 1500, .5, 1.05)), t, .4))
 # ---------------------------------------------------------------- the street from the side, with lamps that swing
 @lru_cache(1)
 def alley(): o = lane(4., None, night=.44)[0]; o = np.roll(o, 349 - 240, 1); return o
@@ -96,8 +96,10 @@ HITS['c8_chase'] = [('gallop', round(.03 + .0385 * i, 4)) for i in range(25)] + 
 def c8_chase(t, T, c):   # over the barrels, up the wall, across it, over his head and down again
     u = t / T; cam = CAM0 + SP * u; gx, up_, a, w = path8(u); wx = 344 + 8 * np.sin(u * 14) + 30 * go(u, .84, .95); k = SP * u / 11.5 / ZW % 8; pan = np.exp(-max(0, u - .82) * 18) if u > .82 else 0; dk = go(u, .60, .68) - go(u, .78, .84)
     p = dead(B.add(B.run(k, 19 + 7 * dk), hy=5 * dk + 3 * pan, nod=2 * dk), 1, 2, True); F = put_wren(Layer(), wx, LINE + 3, B.key(1, p), 'scared' if int(t * 10) % 14 < 6 or dk > .3 else 'look'); G = Layer(); y = LINE - 5 + (-3) * w; Wh.crawl(G, gx, y, .66, SP * u / (Wh.STRIDE * .66), look=-10 - 14 * w * (u > .55), light=(-.2, -.95), li=1.06, reach=(176, 34 + 30 * np.sin(u * 60)) if u > .86 else None); outline(G)
-    if abs(a) > .5: G = affine(G, a, 1, 1, gx, y - 60)
-    if up_ > .5: G = mv(G, 0, -up_)
+    if w > .62: G = Layer(); wy = 88 + 5 * np.sin(u * 40); r_ = go(u, .635, .665) - go(u, .70, .73); hx_, hy_ = wx - 8, LINE - 92; Wh.cling(G, gx + 6, wy, .68, cam + gx, (1, .0), 1.04, look=10 + 14 * r_, reach=(hx_, wy + (hy_ - wy) * r_) if r_ > .02 else None); outline(G)   # flat on the wall: every hand holds one spot of it
+    else:
+        if abs(a) > .5: G = affine(G, a, 1, 1, gx, y - 60)
+        if up_ > .5: G = mv(G, 0, -up_)
     Q = Layer(); bx = BX - cam; g = (u - .31) * T   # the barrels: he kicks one over as he lands
     if -260 < bx < W + 60:
         [barrel(Q, bx + q * 40, LINE - 24 - 4 * (q % 2), 17, 44, q) for q in (0, 1)]; barrel(Q, bx + 20, LINE - 66, 16, 38, 3) if g < 0 else None
@@ -144,25 +146,27 @@ def _roofs():
 @lru_cache(1)
 def roofs(): return _roofs()
 CR = (.33, .64)
-HITS['c8_roof'] = [('step', .02), ('step', .055), ('step', .09), ('skid', .125), ('step', .18), ('gallop', .13), ('gallop', .165), ('wall', .215), ('wall', .245)] + [('tiles', x) for x in (.36, .42, .48, .54, .60)] + [('step', .66 + .03 * i) for i in range(11)] + [('tile falls', .78), ('smash', .86)]
+HITS['c8_roof'] = [('step', .02), ('step', .055), ('step', .09), ('skid', .125), ('step', .18), ('gallop', .13), ('gallop', .165), ('wall', .215), ('wall', .245)] + [('tiles', x) for x in (.36, .42, .48, .54, .60)] + [('tile falls', .72), ('smash', .775), ('fingers on wood', .70), ('creak', .74)] + [('fingers on wood', x) for x in (.80, .84, .88, .92)]
 def c8_roof(t, T, c):   # he takes the corner; it takes the roof
     u = t / T
     if u < CR[0]:
-        q = u / CR[0]; cam = 1500 + 60 * go(q, 0, .4); gap = 318; x = 40 + 302 * min(1, q / .36) if q < .36 else 342 + 20 * go(q, .36, .5); k = (40 + 302 * min(1, q / .36)) / 11.5 % 8; sk = go(q, .33, .37) - go(q, .48, .54); inn = go(q, .52, 1.); p = B.mix(B.run(k if q < .5 else (q * 40) % 8, 18), B.P(-14, 13, -20, 2, 2, (2, 0, -8), (14, 0, -14), (-14, 10), (20, 4), 2), sk); p = dead(p, 1, 2, True); z = 1. - .55 * inn; F = put_wren(Layer(), x - 11 * inn, LINE + 3 - 70 * inn, B.key(1, p), 'look' if q < .4 else 'scared', round(z, 2))
-        g = np.clip((q - .10) / .80, 0, 1); G = Layer(); X = min(-190 + 640 * g, 150); cl = np.clip((g - .53) / .47, 0, 1); a = 84 * go(cl, 0, .32); Wh.crawl(G, X, LINE - 5, .62, (640 * g) / (Wh.STRIDE * .62), look=-14, light=(-.2, -.95), li=1.06); outline(G); G = mv(affine(G, a, 1, 1, X - 50, LINE - 40), 96 * go(cl, 0, .32), -30 * go(cl, 0, .32) - 520 * max(0, cl - .30) ** 1.2) if cl > 0 else G
+        q = u / CR[0]; cam = 1500 + 60 * go(q, 0, .4); off = round(1560 - cam); gap = 318 + off; x = 40 + 302 * min(1, q / .36) if q < .36 else 342 + 20 * go(q, .36, .5); k = (40 + 302 * min(1, q / .36)) / 11.5 % 8; sk = go(q, .33, .37) - go(q, .48, .54); inn = go(q, .52, 1.); p = B.mix(B.run(k if q < .5 else (q * 40) % 8, 18), B.P(-14, 13, -20, 2, 2, (2, 0, -8), (14, 0, -14), (-14, 10), (20, 4), 2), sk); p = dead(p, 1, 2, True); z = 1. - .55 * inn; F = put_wren(Layer(), x - 11 * inn, LINE + 3 - 70 * inn, B.key(1, p), 'look' if q < .4 else 'scared', round(z, 2))
+        g = np.clip((q - .10) / .80, 0, 1); G = Layer(); X = min(-190 + 640 * g, 150); cl = np.clip((g - .53) / .47, 0, 1); a = 84 * go(cl, 0, .32); Wh.crawl(G, X, LINE - 5, .62, (640 * g) / (Wh.STRIDE * .62), look=-14, light=(-.2, -.95), li=1.06); outline(G); G = mv(affine(G, a, 1, 1, X - 50, LINE - 40), 96 * go(cl, 0, .32), -30 * go(cl, 0, .32)) if cl > 0 else G
+        if cl > .24: d = 560 * (cl - .24); G = Layer(); Wh.cling(G, 236, 128 - d, .66, d, (0, -1), 1.06, look=-6); outline(G)   # straight up, hand over hand
         ga = (XX >= gap - 18) & (XX < gap + 80) & (YY < KERB + 2)
-        M = np.zeros((H, W), bool); S.stamp(M, sil(B.key(1, p), 2, 1.1), x + 26, LINE - 22) if inn < .1 else None; M |= (wallshadow([(seen(G), 40, -30, 1.35)]) if cl == 0 else sh(seen(G), 14, 10)) & (XX < gap - 18); img = strada(cam, t, [(G, None)] if inn > .3 else [(G, None), (F, None)], M, sway=lambda n: 16 * np.sin((q - .7) * 24) * np.exp(-(q - .7) * 3) * (q > .7), night=.27, hole=(ga, alley(), F if inn > .3 else None)); img = dust(img, t, 336, LINE, (q - .36) * T * .33 * 1.6, 36, 12, 3, (96, 104, 116), .4); return V.grade(img)
+        M = np.zeros((H, W), bool); S.stamp(M, sil(B.key(1, p), 2, 1.1), x + 26, LINE - 22) if inn < .1 else None; M |= (wallshadow([(seen(G), 40, -30, 1.35)]) if cl == 0 else sh(seen(G), 14, 10)) & (XX < gap - 18); img = strada(cam, t, [(G, None)] if inn > .3 else [(G, None), (F, None)], M, sway=lambda n: 16 * np.sin((q - .7) * 24) * np.exp(-(q - .7) * 3) * (q > .7), night=.27, hole=(ga, np.roll(alley(), off, 1), F if inn > .3 else None)); img = dust(img, t, 336, LINE, (q - .36) * T * .33 * 1.6, 36, 12, 3, (96, 104, 116), .4); return V.grade(img)
     if u < CR[1]:   # up there, against the sky: long, low, and faster than anybody runs
         q = (u - CR[0]) / (CR[1] - CR[0]); V.begin(); cam = 60 + 420 * q; img = nightsky().copy(); gx = -150 + 620 * q ** .9; G = Layer(); R = roofs(); y = 181 - 40 * np.sin(np.pi * np.clip((q - .30) / .18, 0, 1)) - 34 * np.sin(np.pi * np.clip((q - .70) / .16, 0, 1)); w = gx + cam; Wh.crawl(G, gx, y, .72, (gx + cam) / (Wh.STRIDE * .72), look=-6, light=(.4, -.9), li=.66); outline(G); far_ = Layer(); far_.put(far_.yy > 150 + 14 * np.abs(((far_.xx + cam * .3) % 90) / 45 - 1), 'fog2', .5); img = lay(img, far_, .9); img = lay(img, G, .95); e = seen(G); r = e & ~sh(e, 0, 1); img[r] = np.clip(img[r] * .6 + np.array((90, 126, 150)) * .55, 0, 255); c_ = int(cam); RL = Layer(); [setattr(RL, n, getattr(R, n)[:, c_:c_ + RL.m.shape[1]]) for n in 'mse']; img = lay(img, RL, .86); rr = np.random.default_rng(9)
         for i in range(22):   # tiles slide off behind him
             b = rr.uniform(.05, .95); d = (q - b) * (CR[1] - CR[0]) * T
             if 0 < d < 1.3: X = -150 + 620 * b ** .9 + 60 * b + 420 * b - cam + rr.uniform(-70, 90) + rr.uniform(-50, 20) * d; Y = 182 + 26 * d + 170 * d * d; L = Layer(); a = d * rr.uniform(-7, 7); L.put(L.poly([(X + 5 * np.cos(a + j) * (1.3 if j % 2 else 1), Y + 4 * np.sin(a + j)) for j in (0, 1.2, 3.14, 4.34)]), 'plum', .7); img = lay(img, L, .9)
         return V.grade(motes(img, t, .4))
-    q = (u - CR[1]) / (1 - CR[1]); V.begin(); tt = t - CR[1] * T; w = tt * 2 * np.pi * 3.2; bob = 5 * abs(np.sin(w / 2)); cz = 40 - 6. * tt; pt = 58 - round(bob * .5); img, l = lane(cz, None, [((m * 9.5 - cz % 9.5) + 1.2, (2.7, -2.7)[int(m + cz // 9.5) % 2], 3.3, .9) for m in range(4)], .38, t=t, cx=.3, pitch=pt); img = near(img, .6)
-    z = 10.5 - 3.6 * q; ex = 240 + (HALF - .3 - .3) * LF / z; ey = LHY + pt - 2.6 * LF / z; F = Layer(); z_ = .46 + .16 * q; frontbeast(F, ex + 8, ey + 34 * z_, z_, tt * 2.0, .95, 1., low=1., tilt=-10); img = lay(img, F, .86)
-    fall = (q - .40) / .22; lk = 6 * go(q, .30, .36); L = fear(t, lk, .95 if q < .1 or q > .4 else .6, turn=8 * go(q, .32, .40), x=-92 + 3 * np.sin(w / 2), y=16 - round(bob * 1.6), shut=T * .72); img = lay(img, L, np.clip(.76 - (XX - 240) / 1500, .55, 1.))
-    if 0 < fall < 1: X, Y = 300 + 16 * fall, 60 + 260 * fall * fall; G = Layer(); a = fall * 9; G.put(G.poly([(X + 17 * np.cos(a + j) * (1.3 if j % 2 else 1), Y + 13 * np.sin(a + j)) for j in (0, 1.2, 3.14, 4.34)]), 'plum', .8); img = lay(img, outline(G), .9)
+    q = (u - CR[1]) / (1 - CR[1]); V.begin(); d = 250 * go(q, .10, .92); by = -120 + d; img = overwren().copy(); G = Layer(); Wh.cling(G, 350, by, .84, d + 40, (0, 1), 1., look=-4 + 10 * go(q, .6, .8), eye=go(q, .5, .62)); outline(G); e = seen(G)   # his back against the houses, not a step further. And down the wall, hand under hand, comes the hat
+    img = darken(img, sh(e, -12, 16) & ~e, .55, 5.); img = lay(img, G, np.clip(.98 - (YY - 60) / 700, .7, 1.)); lk = 8 * go(q, .40, .46); L = fear(t, lk, .6 if q < .42 else 1., turn=9 * go(q, .44, .56), x=-96, y=18 + round(1.2 * np.sin(t * 9)), shut=T * .70); img = lay(img, L, np.clip(.80 - (XX - 240) / 1500, .55, 1.)); fall = (q - .22) / .16
+    if 0 < fall < 1: X, Y = 268 + 14 * fall, -20 + 320 * fall * fall; G = Layer(); a = fall * 9; G.put(G.poly([(X + 15 * np.cos(a + j) * (1.3 if j % 2 else 1), Y + 11 * np.sin(a + j)) for j in (0, 1.2, 3.14, 4.34)]), 'plum', .8); img = lay(img, outline(G), .9)
     return V.grade(motes(img, t, .4))
+@lru_cache(1)
+def overwren(): V.begin(); m, s_, nx, ny = (a[14:14 + H // 2, 1180:1180 + W // 2].repeat(2, 0).repeat(2, 1) for a in houses()); l = .30 + .75 * np.clip(1.1 - np.hypot((XX - 470) / 330, (YY - 40) / 230), 0, 1); return near(RAMP[m, np.clip(np.floor(s_ * l * 1.5 * 8 + (BAYER - .5) * .4), 0, 7).astype(int)], 1.5)   # the wall right behind him, large; the lamp hangs on the right
 # ---------------------------------------------------------------- the white door
 @cached
 def _front():

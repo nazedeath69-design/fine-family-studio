@@ -98,6 +98,27 @@ def crawl(L, x, y, s=.6, k=0., still=0., low=0., head=0., look=0., d=1, light=(L
     limb4(2, .46)
     a = -8 + head; nk = S_ + (6, 4); c = nk + A(a) * 62 + (0, 5 * np.sin(w) * g); p.paint(p.limb([nk, c], (9.5, 6)), 'pale', .36, 5); hat(p, c + (6, 2), 14 + look, eye)
     limb4(1, .50); return J
+REACH = 184.                                        # units an arm or leg can stretch
+def grips(d, s, Q=215., seed=3):   # where the four hands hold the wall, for a body that has crawled d px along it. -> [(px along, units aside, lift 0..1)]. A hand that holds never moves: it only depends on which step it is
+    o = []
+    for i, (off, home, side) in enumerate(((0., 96, 1), (.5, 104, -1), (.55, -100, 1), (.05, -92, -1))):
+        v = d / (Q * s) + off; n = np.floor(v); f = v - n; at = lambda m: ((m - off + .35) * Q * s + home * s, side * (88 + 16 * np.sin((m * 7.3 + i) * seed))); a, b = at(n), at(n + 1); e = 0. if f < .70 else (lambda q: q * q * (3 - 2 * q))((f - .70) / .30); o.append((a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e, np.sin(np.pi * e)))
+    return o
+def cling(L, x, y, s, d, head=(1, 0), li=1., look=0., eye=1., reach=None, light=(LX, LY), Q=215.):
+    """flat on a wall like a spider, his back to us. (x, y) = his middle on the screen, d = px he has crawled along the wall towards head (unit vector on the screen); reach = (screen x, y) one hand stretches for"""
+    p = Pen(L, x, y, s, 1, light, li); e = np.array((head[0], -head[1]), float); n = np.array((-e[1], e[0])); w = 2 * np.pi * d / (Q * s); tr = _tex(L, 11, .05); U = lambda a, b: e * a + n * b; tip = []
+    H_, S_ = U(-66, 5 * np.sin(w)), U(62, -5 * np.sin(w)); G = [(U((a - d) / s, b), l) for a, b, l in grips(d, s, Q)]
+    if reach is not None: G[1 if n[1] > 0 else 0] = (np.array(((reach[0] - x) / s, (y - reach[1]) / s)), .6)
+    for i, (f, up) in enumerate(G):
+        fore, side = i < 2, 1 if i in (0, 2) else -1; a = (S_ if fore else H_) + n * side * 13; D = f - a; r = np.hypot(*D)
+        if r > REACH - 4: f = a + D * (REACH - 4) / r; D = f - a; r = REACH - 4
+        q = np.array((-D[1], D[0])) / r; q = q if q @ (n * side) * 1. + q @ e * (-.5 if fore else .5) > 0 else -q; h = .44 * np.sqrt(REACH ** 2 - r * r) * .8 + 8 * up; j1, j2 = a + D * .30 + q * h, a + D * .70 + q * h * .72
+        p.paint(p.limb([a, j1, j2], (13, 8.5, 5.5)), 'coat', .40, 6, .26, tr); p.paint(p.limb([j1 + (j2 - j1) * .85, j2, f], (5, 4.2, 3.6)), 'pale', .44, 3); v = f - j2; p.hand(f, np.degrees(np.arctan2(v[1], v[0])), .1 + .25 * up, 1.1, 44 if fore else 36, .54); tip.append(p.at(f))
+    u = np.linspace(0, 1, 15); M = (H_ + S_) / 2 + n * 9 * np.sin(w); c = np.array([(1 - t) ** 2 * H_ + 2 * t * (1 - t) * M + t * t * S_ for t in u]); th = 14 + 9 * np.sin(u * np.pi * .9 + .5); rag = lambda sg: [c[i] + n * sg * (th[i] + (9 if (i + (sg > 0)) % 2 else 1)) for i in range(15)]
+    K = p.mask([[*rag(1), *rag(-1)[::-1]]], [(H_, 15), (S_, 18)]); p.paint(K, 'coat', .50, 12, .34, _tex(L, 21, .08))
+    for i in range(1, 14): k_ = p.mask((), [(c[i], 2.4 + .8 * (i % 2))]); L.put(k_, 'coat', .70 * li); L.add(k_ & ~sh(k_, 1, 1), .14)
+    for i in range(4, 13): [L.add(p.limb([c[i] + n * 3 * g, c[i] + n * g * th[i] * .8 - e * 6], (1.3, .6)) & K, .12) for g in (1, -1)]
+    nk = S_ + e * 8; hc = nk + e * 44; p.paint(p.limb([nk, hc], (9.5, 6)), 'pale', .36, 5); hat(p, hc + e * 6, 8 + look, eye); return tip
 def picture(L, bg=None): return compose([(L, 0, 0, 1.)]) if bg is None else np.where((L.m[PAD:-PAD, PAD:-PAD] > 0)[..., None], compose([(L, 0, 0, 1.)]), bg)
 if __name__ == '__main__':
     bg = np.full((H, W, 3), (40, 62, 80), np.uint8); bg[232:] = (24, 34, 44); T = []
@@ -109,4 +130,6 @@ if __name__ == '__main__':
     Image.fromarray(up(np.vstack([np.hstack(T[i:i + 2]) for i in (0, 2, 4)]), 2)).save(sys.argv[1])
     for k in np.arange(0, 1, .02):   # both extra joints always stand above the wrist, and a carrying hand stays on the ground
         L = Layer(); J = crawl(L, 240, 238, .5, k); assert all(t[1] > f[1] and j[1] > f[1] - 1 for t, j, f in J), k
+    for i in range(4):   # on the wall: while a hand holds, it holds one spot
+        g = np.array([grips(d, .66)[i] for d in np.arange(0, 600, 2.)]); q = (g[1:, 2] == 0) & (g[:-1, 2] == 0); assert (np.abs(np.diff(g[:, 0]))[q] < 1e-6).all() and q.mean() > .6
     print('ok')
