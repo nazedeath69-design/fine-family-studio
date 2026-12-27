@@ -84,6 +84,13 @@ def master(bed, fx, vo, TMP):   # beds and effects step back under the voice; -1
     j = subprocess.run(['ffmpeg', '-nostdin', '-hide_banner', *src, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; j = json.loads(j[j.rindex('{'):])
     subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', *src, '-af', f"volume={-14 - float(j['input_i'])}dB,alimiter=limit=0.74:level=0:attack=3:release=60", '-ar', str(SR), f'{TMP}/mix.wav'], check=True)
 
+def calm(a):   # dots of the dithering (a pixel unlike its four alike neighbours) melt together: moving dots eat the data YouTube gives a Short, and the whole picture goes soft
+    a = a.astype(np.float32)
+    for _ in range(2):
+        p = np.pad(a, ((1, 1), (1, 1), (0, 0)), 'edge'); n = np.stack([p[:-2, 1:-1], p[2:, 1:-1], p[1:-1, :-2], p[1:-1, 2:]]); m = n.mean(0); far = np.abs(a - m).max(2)
+        a = np.where(((far > 1.5) & (far < 80) & ((n.max(0) - n.min(0)).max(2) < np.maximum(10, far * .8)))[..., None], (a + m) / 2, a)
+    return a.clip(0, 255).astype(np.uint8)
+
 # ---- command line of an episode: plan | still <sec> out.png | strip out.png <sec,sec,...> | frames | mix | all
 def main(file, frame, cut, mix, TMP, OUT, n=4):
     NF = cut[-1][2]; c = sys.argv[1] if len(sys.argv) > 1 else 'all'
@@ -98,5 +105,9 @@ def main(file, frame, cut, mix, TMP, OUT, n=4):
     else:
         if c in ('frames', 'all'): ps = [subprocess.Popen([sys.executable, file, 'worker', str(k)]) for k in range(n)]; assert all([p.wait() == 0 for p in ps])
         mix(); open(f'{TMP}/l.txt', 'w').write(''.join(f"file 'c{k}.mkv'\n" for k in range(n)))
-        subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{TMP}/l.txt', '-i', f'{TMP}/mix.wav', '-vf', f'scale={W * K}:{H * K}:flags=neighbor:out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '15',
-                        '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', OUT], check=True); print(OUT)
+        big = OUT.replace('.mp4', '_4k.mp4'); nn = lambda k: f'scale={W * k}:{H * k}:flags=neighbor:out_color_matrix=bt709:out_range=tv,format=yuv420p'
+        enc = ['-map', '0:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '15', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart']
+        r = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', f'{TMP}/l.txt', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+        p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-i', f'{TMP}/mix.wav', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', 'pipe:0', '-filter_complex', f'[1:v]split[a][b];[a]{nn(K)}[s];[b]{nn(2 * K)}[l]', '-map', '[s]', *enc, OUT, '-map', '[l]', *enc, big], stdin=subprocess.PIPE)
+        while len(q := r.stdout.read(H * W * 3)) == H * W * 3: p.stdin.write(calm(np.frombuffer(q, np.uint8).reshape(H, W, 3)).tobytes())
+        p.stdin.close(); assert p.wait() == 0 and r.wait() == 0; print(OUT, big)

@@ -15,11 +15,11 @@ row = lambda z, up=0.: HOR + (EYE - up) * R.FO / z                 # metres -> r
 def _plane(): X, Zg = R.ground(HOR, EYE, 0.); return X, Zg, YY >= round(row(ZR - .10))
 def _road(cx): X, Zg, g = _plane(); return asphalt(X + cx, Zg)
 def asphalt(X, Zg):   # metres -> colour, water 0..1, which way it leans (twice)
-    a = np.floor(X * 26); b = np.floor(Zg * 26); n = R._hash(a, b); o = np.array((66, 76, 92)) * (.78 + .30 * n)[..., None]
+    a = np.floor(X * 26); b = np.floor(Zg * 26); n = R._hash(a, b); o = np.array((66, 76, 92)) * (.84 + .17 * n)[..., None]
     q = np.sin(X * 1.7 + .6 * np.sin(Zg * 3.1)) * np.sin(Zg * 2.3 + .5 * np.sin(X * .9)) + .45 * np.sin(X * 4.3 + Zg * 5.) + .25 * np.sin(X * 9.1 - Zg * 7.); wet = np.clip((q - .42) * 2.6, 0, 1)   # water stands in the hollows
     patch = (np.sin(X * .83 + 2) > .82) & (Zg < 3.9); o[patch] *= .74; e = patch & ~(sh(patch, 1, 0) & sh(patch, 0, 1)); o[e] *= .6                                                   # tar where the road was mended
     crack = np.abs(Zg - 2.7 - .35 * np.sin(X * 1.1) - .14 * np.sin(X * 3.7) - .05 * np.sin(X * 11)) < .012 + .02 * R._hash(np.floor(X * 9), 3); crack |= (np.abs(X - np.round(X / 3.4) * 3.4 - .3 * np.sin(Zg * 3) - .1 * np.sin(Zg * 9)) < .011 * Zg / 2) & (Zg < 3.6); o[crack] *= .42
-    line = (np.abs(Zg - 4.32) < .075) & (R._hash(np.floor(X * 11), np.floor(Zg * 34), 5) > .22); o[line] = np.array((150, 146, 128)); grit = (n > .965); o[grit] *= 1.35; return o, wet, (n - .5) * 1.6 * (1 - wet), (R._hash(a, b, 9) - .5) * 1.6 * (1 - wet)
+    line = (np.abs(Zg - 4.32) < .075) & (R._hash(np.floor(X * 11), np.floor(Zg * 34), 5) > .22); o[line] = np.array((150, 146, 128)); grit = (n > .965); o[grit] *= 1.15; return o, wet, (n - .5) * .8 * (1 - wet), (R._hash(a, b, 9) - .5) * .8 * (1 - wet)   # quiet speckles: they all move when he runs
 @cached
 def _rail():   # crash barrier: a bent steel band on posts, rust from the bolts, dents. One round = 4 posts
     P = 4 * 2 * 63; L = Layer(P, 90); y = 14

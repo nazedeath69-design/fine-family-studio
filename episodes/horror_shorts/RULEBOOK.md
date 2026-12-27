@@ -195,6 +195,7 @@ One "no" means fix it first. If it goes up all the same, by the director's choic
 
 ## E. Upload
 - Title, description with credits and film link, thumbnail (Wren left, danger right, few words).
+- **Upload the `_4k.mp4` file** (2160x3840, made by `engine/short.py` beside the 1080p one, which is for the other apps). Moving dots and speckles eat the data YouTube gives a Short, and then the whole picture goes soft: `calm()` melts the dots; keep the ground quiet in every running shot (27 Dec 2026). Right after an upload YouTube shows a low version first: judge the picture when 1080p is in its quality menu.
 - One Short a day, so that each can show what it does. The hour hardly matters.
 - **Pinned comment:** one precise thing to spot or guess ("When did you see him first?"). Never "Thoughts?", never a decision about the story.
 - **Related video is set on EVERY Short on upload day** (YouTube Studio, by hand), older ones too: it is the only way from a Short to a film. **The order is fixed (director, 26 Dec 2026): Part 1 → Part 2 → Part 3 → the long film.** No part skips ahead to the film. If the next one isn't out yet, set the newest film for now and change it on the day the next one comes out. Links in a Short's text can't be tapped.
