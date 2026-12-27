@@ -1,7 +1,7 @@
-# Music of the Shorts (Freesound previews)
-| File | Title | By | License | Page |
-|---|---|---|---|---|
-| ominous.mp3 | Ominous Trap Beat | mabdog | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://freesound.org/people/mabdog/sounds/447304/ |
-| cowbell.mp3 | Dark cowbell melody loop 85BPM.wav | h3rb4 | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | https://freesound.org/people/h3rb4/sounds/684852/ |
+# Music and suspense effects of the Shorts
+Chosen and sent by the director, 27 Dec 2026. Both came as TikTok downloads with no licence in them, so the files are **not in this public repo** (`.gitignore`). To render, put them here again; the director has them.
 
-`engine/beat.py` moves both into A minor (the key of the Whistler's tune) and to 90 BPM. Line for the video description, required by CC BY: "Ominous Trap Beat" by mabdog (https://freesound.org/s/447304), CC BY 4.0, cut and re-pitched.
+| File | What | From | Licence |
+|---|---|---|---|
+| director_music.m4a | "Creepy Music Box", about 3 minutes, 130 beats a minute | a repost on TikTok by @clips06900; composer unknown | **unknown**: find the composer and get permission, or a licensed copy, before a Short goes up |
+| director_sfx.m4a | "SFX gratuits #19, suspense": riser, short stab, timpani rise, swell stinger, creaky horror, tadam horror | @doriangrowth on TikTok, offered as free | "free" according to the video, no written terms seen |

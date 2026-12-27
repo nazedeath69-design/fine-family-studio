@@ -42,24 +42,22 @@ def lands(name):   # the seconds in the film at which one of his feet comes down
 def mix():
     N = round(NF / FPS * SR); bed, fx = np.zeros((N, 2), np.float32), np.zeros((N, 2), np.float32); E = f'{D}/../../horror_long'; K_ = f'{D}/../../../skills/fine-family-studio/assets'; END = NF / FPS
     A1 = lambda n: f'{D}/../01_never_wait_alone/sfx/{n}.mp3'; B = lambda n: f'{D}/../02_now_there_are_two/sfx/{n}.mp3'; O = lambda n: f'{E}/02_the_operator/sfx/{n}.mp3'; P = lambda n: f'{E}/01_the_passenger/sfx/{n}.mp3'
-    beat = load(f'{K_}/sfx/p1/heartbeat.mp3', af='atempo=1.5'); heart = lambda a, b, db: put(fx, beat[:round((b - a) * SR)], a, db, .3, .1); hit = lambda t, db, d=1.8, pan=0.: put(fx, load(A1('hit'), .25, d), t, db, .004, d * .7, pan); boom = lambda t, db, d=2.: put(fx, load(A1('boom'), 0, d), t, db, .004, d * .7)
     foot = [load(f'{D}/../07_quiet/sfx/sneakers.mp3', s - .05, .42) for s in STEP]; wet = [load(P('drops'), .1 + .4 * i, .28) for i in range(3)]
     def walk(n, db):
         for i, a in enumerate(lands(n)): put(fx, foot[i % 8], a, db - i % 2, .005, .12); put(fx, wet[i % 3], a + .02, db - 9, .005, .15)   # a step, and the water it throws up
     thin = at('nobody', A.FADE); pour = at('many', A.HARD)
-    put(bed, load(P('rain_out'), 3, thin + .8), 0, -27, .02, .9); put(bed, load(P('rain_out'), 14, END - thin), thin, -34, .3, .05); put(bed, load(P('rain_out'), 30, END - pour + .3), pour - .3, -24, .5, .05); put(bed, load(A1('drone'), 4, END), 0, -34, .02, .1)
+    put(bed, load(P('rain_out'), 3, thin + .8), 0, -27, .02, .9); put(bed, load(P('rain_out'), 14, END - thin), thin, -34, .3, .05); put(bed, load(P('rain_out'), 30, END - pour + .3), pour - .3, -24, .5, .05)
     for n in ('open_', 'somebody', 'point'): put(bed, load(P('rain_shelter'), 5, LEN[n] + .2), max(0, S[n] - .1), -30, .05, .15)   # drops on the cloth
-    boom(0, -23); put(fx, load(B('cloth'), 9, .5), at('open_', .32), -28, .05, .2, .3); put(fx, load(O('creak_slow'), 1, 1.4), at('somebody', .55), -30, .1, .5, -.2); hit(at('somebody', .10), -27)
-    walk('dash', -21); walk('flee', -22); walk('front', -21); heart(S['dash'], S['front'], -25)
-    for i, l in enumerate(A.LOOK): a = at('flee', l); hit(a, -24 + 1.5 * i, 1.3, -.3); put(fx, load(B('cloth'), 9, .5), a - .08, -27, .05, .2, -.3)
-    p = S['front'] + .34; hit(p, -19, 2.); boom(p, -20); put(fx, load(O('drag'), .5, .4), p, -24, .01, .25); heart(S['point'], S['quiet'], -27); put(fx, load(O('creak_slow'), .5, 1.2), S['point'] + .15, -28, .1, .4, .3)
-    hit(at('past', A.TURN), -25, 1.6, -.3); boom(S['quiet'] + .1, -22); put(fx, load(O('creak_slow'), .5, 1.8), S['quiet'] + .15, -25, .1, .5, -.3); g = at('quiet', A.TAKE); put(fx, load(O('rubber'), 0, .9), g - .75, -25, .2, .2); heart(S['quiet'] + BT.BEAT, g, -25)
-    walk('quiet', -23); hit(g, -19, 1.6); boom(g, -20, 1.8); put(fx, load(B('cloth'), 9, .8), g, -23, .01, .4, .3); put(fx, load(O('twist'), .2, 1.2), g + .2, -28, .05, .4, -.3)
-    v = at('gone', A.VANISH); hit(v, -23, 1.6); put(fx, load(P('drops'), 0, 1.3), v + .1, -24, .02, .4); put(fx, load(O('rubber'), 0, .9), S['nobody'] + .4, -28, .1, .3, -.3); put(fx, load(B('cloth'), 9, .8), at('nobody', .36), -26, .05, .3, -.4); boom(at('nobody', .40), -24); heart(S['nobody'] + BT.BEAT, S['many'], -27)
-    [hit(at('many', A.when(i)), -28 + i, .7, (-.3, .3)[i % 2]) for i in range(7)]; boom(at('many', A.ALL), -22); [put(fx, load(O('creak_slow'), .5 + i * .4, 1.), at('many', A.ALL) + .10 * i, -30, .05, .4, x) for i, x in enumerate((-.4, .4, -.1, .2))]
-    boom(S['again'], -22); put(fx, load(O('creak_slow'), 1, 1.6), at('again', .28), -26, .1, .4, -.4); hit(at('again', .62), -24, 1.2, -.3); heart(S['again'], END, -25)
+    put(fx, load(B('cloth'), 9, .5), at('open_', .32), -28, .05, .2, .3)
+    walk('dash', -21); walk('flee', -22); walk('front', -21)
+    for i, l in enumerate(A.LOOK): a = at('flee', l); put(fx, load(B('cloth'), 9, .5), a - .08, -27, .05, .2, -.3)
+    p = S['front'] + .34; put(fx, load(O('drag'), .5, .4), p, -24, .01, .25)
+    g = at('quiet', A.TAKE); put(fx, load(O('rubber'), 0, .9), g - .75, -25, .2, .2)
+    walk('quiet', -23); put(fx, load(B('cloth'), 9, .8), g, -23, .01, .4, .3)
+    v = at('gone', A.VANISH); put(fx, load(P('drops'), 0, 1.3), v + .1, -24, .02, .4); put(fx, load(O('rubber'), 0, .9), S['nobody'] + .4, -28, .1, .3, -.3); put(fx, load(B('cloth'), 9, .8), at('nobody', .36), -26, .05, .3, -.4)
     Q.play(fx, S['somebody'], LONG, NEAR, [(0, 3), (S['dash'], 1), (S['flee'], -3), (S['front'], -7), (S['point'], -9)]); vo = voices(D, L, VO, T0, N)
-    mu = BT.music(N, [(0, BT.CALM, -26, None), (S['dash'], BT.DROP, -25, -33), (S['front'], None, -27, None), (S['point'], None, -28, None), (S['quiet'], 0, None, None), (g, BT.DROP, -24, -32), (S['gone'], None, -27, None), (S['nobody'], None, -28, None), (S['many'], None, -26, -33), (S['again'], None, -25, -32)], END)   # it stops with the whistle, and comes back when he takes the shadow
+    c = lambda *a: BT.cue(fx, *a); c('stab', .02, -26); c('swell', at('open_', .32), -25); c('creak', at('somebody', .55), -27, -.2); c('timpani', S['dash'], -25); [c('stab', at('flee', l), -26 + 1.5 * i, -.3) for i, l in enumerate(A.LOOK)]; c('stab', p, -19); c('creak', S['point'] + .15, -28, .3); c('swell', at('past', A.TURN), -24); c('creak', S['quiet'] + .15, -25, -.3); c('riser', g - .36, -26); c('tadam', g, -16); c('stab', v, -23); c('creak', at('nobody', .36), -26, -.3); c('timpani', at('many', A.ALL), -23); c('swell', at('again', .62), -22, -.3)   # the director's effects, each on something you see
+    mu = BT.music(N, [(0, BT.BOX, -26), (S['dash'], BT.DRUMS, -26, True), (S['front'], BT.BOX, -28), (S['quiet'], None, 0), (g, BT.DRUMS, -25, True), (S['gone'], BT.BOX, -27), (S['many'], BT.DRUMS, -27, True)], END)
     hush((bed, fx, mu), g, .35)
     master(bed + BT.under(mu, fx, vo), fx, vo, TMP)
 if __name__ == '__main__': main(__file__, frame, cut, mix, TMP, OUT)

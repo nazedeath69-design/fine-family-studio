@@ -45,23 +45,24 @@ def lands(name):   # the seconds in the film at which one of his feet comes down
 def mix():
     N = round(NF / FPS * SR); bed, fx = np.zeros((N, 2), np.float32), np.zeros((N, 2), np.float32); E = f'{D}/../../horror_long'; K_ = f'{D}/../../../skills/fine-family-studio/assets'
     A1 = lambda n: f'{D}/../01_never_wait_alone/sfx/{n}.mp3'; B = lambda n: f'{D}/../02_now_there_are_two/sfx/{n}.mp3'; O = lambda n: f'{E}/02_the_operator/sfx/{n}.mp3'; P = lambda n: f'{E}/01_the_passenger/sfx/{n}.mp3'; X = lambda n: f'{D}/sfx/{n}.mp3'
-    END = NF / FPS; beat = load(f'{K_}/sfx/p1/heartbeat.mp3', af='atempo=1.5'); heart = lambda a, b, db: put(fx, beat[:round((b - a) * SR)], a, db, .3, .1)
+    END = NF / FPS
     foot = [load(X('sneakers'), s - .05, .42) for s in STEP]
     def steps(a, b, z, v, db, t0=0., way=26):   # one step of his is way z px long
         n = way * z / v; [put(fx, foot[i % 8], a + t0 + i * n, db - (i % 2), .005, .12) for i in range(int((b - a - t0) / n) + 1) if a + t0 + i * n < b - .06]
     walk = lambda n, db, b=1e9: [put(fx, foot[i % 8], a, db - (i % 2), .005, .12) for i, a in enumerate(q for q in lands(n) if q < b)]
     def lamp_off(t, db=-22, pan=0.): put(fx, load(O('toggle'), 0, .5), t - .02, db, .003, .2, pan); put(fx, load(A1('boom'), 0, 1.2), t, db - 3, .004, .9, pan)   # a switch, and the dark that falls
-    put(bed, load(P('wind_trees'), 8, END), 0, -34, .02, .1); put(bed, load(A1('drone'), 4, END), 0, -33, .02, .1); hum = f'{K_}/sfx/pw_hum.wav'
-    st = at('open_', A.STOP); steps(0, st, A.Z, A.VW, -23); put(fx, load(A1('boom'), 0, 2.), st, -20, .004, 1.4); put(fx, load(O('creak_slow'), 1, 1.6), st + .15, -29, .1, .6, .3)
-    put(bed, load(hum, 0, LEN['loud']), S['loud'], -38, .1, .1); lamp_off(at('loud', A.DARK), -17, -.3); walk('dash', -22); lamp_off(S['dash'] + OFF1, -22, -.4); walk('losing', -29); put(fx, load(O('creak_slow'), .5, 1.8), word(3, 3), -28, .3, .3, -.3)
-    steps(S['chase'], S['last'], 1, 11, -23, 0, 3); [lamp_off(at('chase', k), -20 + 1.5 * i) for i, k in enumerate(C.K)]; heart(S['dash'], S['losing'], -27); heart(S['chase'], S['last'], -25); put(fx, load(O('rubber'), 0, .9), at('chase', C.K[2]) + .1, -26, .03, .3)
-    walk('last', -24); put(bed, load(hum, 0, S['here'] - S['last']), S['last'], -38, .2, .3); put(fx, load(O('drag'), .5, .32), lands('last')[-2], -25, .01, .2); put(fx, load(A1('hit'), .25, 2.2), at('last', A.SECOND), -26, .01, 1.6, -.2); put(fx, load(A1('boom'), 0, 1.8), S['hat'] + .05, -24, .01, 1.2); put(fx, load(O('twist'), 0, 1.2), S['hat'] + .2, -34, .05, .3)
-    heart(S['ear'], word(8, 2), -27); b = T1[8] + .12; put(fx, load(A1('boom'), 0, 2.2), b, -21, .01, 1.4); put(fx, load(O('creak_slow'), .5, 1.8), b, -25, .1, .5, .25); put(fx, load(B('bones'), 0, 1.2), b + .3, -32, .05, .4, .2)
-    heart(S['here'], S['hand'], -25); g = at('grab', A.GOT); walk('grab', -21, g); put(fx, load(O('rubber'), 0, .9), S['grab'] + .2, -24, .15, .2); put(fx, load(A1('hit'), .25, 1.6), g, -19, .003, 1.); put(fx, load(A1('boom'), 0, 1.8), g, -20, .004, 1.2); put(fx, load(B('cloth'), 9, .6), g, -23, .01, .3); put(fx, load(O('drag'), 0, .5), g, -23, .01, .2); put(fx, load(O('twist'), .2, 1.4), S['here'] + .1, -31, .05, .4, -.4)
-    put(fx, load(O('rubber'), 0, .9), at('hand', A.CLOSE) - .1, -28, .03, .3); put(fx, load(A1('hit'), .25, 1.8), at('hand', A.CLOSE), -26, .01, 1.2); heart(S['again'], END, -25)
-    p, h, o = (at('pull', k) for k in (A.PULL, A.HEEL, A.OFF)); put(fx, load(A1('hit'), .25, 1.8), p, -20, .004, 1.2); put(fx, load(O('drag'), 0, .5), p, -22, .01, .2); put(fx, load(O('drag'), .5, .8), h, -25, .02, .4); put(fx, load(O('rubber'), 0, .9), h + .1, -25, .03, .3); put(fx, load(B('cloth'), 9, 1.2), o, -25, .03, .5, -.3); put(fx, load(A1('boom'), 0, 1.8), S['again'], -21, .01, 1.2); put(fx, load(O('creak_slow'), 1, 1.6), S['again'] + .2, -28, .1, .4, .3)
+    put(bed, load(P('wind_trees'), 8, END), 0, -34, .02, .1); hum = f'{K_}/sfx/pw_hum.wav'
+    st = at('open_', A.STOP); steps(0, st, A.Z, A.VW, -23)
+    put(bed, load(hum, 0, LEN['loud']), S['loud'], -38, .1, .1); lamp_off(at('loud', A.DARK), -17, -.3); walk('dash', -22); lamp_off(S['dash'] + OFF1, -22, -.4); walk('losing', -29)
+    steps(S['chase'], S['last'], 1, 11, -23, 0, 3); [lamp_off(at('chase', k), -20 + 1.5 * i) for i, k in enumerate(C.K)]; put(fx, load(O('rubber'), 0, .9), at('chase', C.K[2]) + .1, -26, .03, .3)
+    walk('last', -24); put(bed, load(hum, 0, S['here'] - S['last']), S['last'], -38, .2, .3); put(fx, load(O('drag'), .5, .32), lands('last')[-2], -25, .01, .2)
+    b = T1[8] + .12
+    g = at('grab', A.GOT); walk('grab', -21, g); put(fx, load(O('rubber'), 0, .9), S['grab'] + .2, -24, .15, .2); put(fx, load(B('cloth'), 9, .6), g, -23, .01, .3); put(fx, load(O('drag'), 0, .5), g, -23, .01, .2)
+    put(fx, load(O('rubber'), 0, .9), at('hand', A.CLOSE) - .1, -28, .03, .3)
+    p, h, o = (at('pull', k) for k in (A.PULL, A.HEEL, A.OFF)); put(fx, load(O('drag'), 0, .5), p, -22, .01, .2); put(fx, load(O('drag'), .5, .8), h, -25, .02, .4); put(fx, load(O('rubber'), 0, .9), h + .1, -25, .03, .3); put(fx, load(B('cloth'), 9, 1.2), o, -25, .03, .5, -.3)
     Q.play(fx, S['loud'], LONG, NEAR, [(0, 4), (S['dash'], 4), (S['losing'], -2), (word(3, 5), -6), (S['chase'], -6), (S['last'], -8), (S['hat'], -10)])
-    vo = voices(D, L, VO, T0, N); mu = BT.music(N, [(0, BT.CALM, -26, None), (S['dash'], BT.DROP, -29, None), (S['losing'], None, -28, None), (S['chase'], None, -25, -32), (S['last'], None, -27, None), (S['hat'], None, -26, -34), (S['ear'], None, -29, None), (BT.half(T1[8]), 0, None, None), (S['here'], BT.CALM, -27, None), (g, BT.DROP, -27, -35), (S['hand'], None, -29, None), (p, BT.DROP, -26, -34), (S['again'], None, -28, -34)], END)   # it stops when he stops whistling, and comes back with the hand
+    vo = voices(D, L, VO, T0, N); c = lambda *a: BT.cue(fx, *a); c('stab', .02, -26); c('swell', st, -23); c('timpani', S['dash'], -25); c('creak', word(3, 3), -28, -.3); c('stab', at('last', A.SECOND), -23, -.2); c('creak', S['hat'] + .1, -28); c('creak', T1[8] + .12, -24, .25); c('riser', g - .05, -27); c('stab', g, -18); c('swell', at('hand', A.CLOSE), -25); c('tadam', p, -16); c('swell', S['again'] + .5, -23)   # the director's effects, each on something you see
+    mu = BT.music(N, [(0, BT.BOX, -26), (S['dash'], BT.DRUMS, -26, True), (S['losing'], BT.BOX, -28), (S['chase'], BT.DRUMS, -26, True), (S['last'], BT.BOX, -27), (S['ear'], BT.BOX, -30), (BT.half(T1[8]), None, 0), (S['here'], BT.BOX, -30), (g, BT.DRUMS, -26, True), (S['hand'], BT.BOX, -28), (p, BT.DRUMS, -25, True), (S['again'], BT.DRUMS, -26)], END)
     hush((bed, fx, mu), p, p - T1[10] - .05)
     master(bed + BT.under(mu, fx, vo), fx, vo, TMP)
 if __name__ == '__main__': main(__file__, frame, cut, mix, TMP, OUT)

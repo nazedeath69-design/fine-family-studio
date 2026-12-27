@@ -43,23 +43,23 @@ def lands(name):   # the seconds in the film at which one of his feet comes down
 def mix():
     N = round(NF / FPS * SR); bed, fx = np.zeros((N, 2), np.float32), np.zeros((N, 2), np.float32); E = f'{D}/../../horror_long'; K_ = f'{D}/../../../skills/fine-family-studio/assets'; END = NF / FPS
     A1 = lambda n: f'{D}/../01_never_wait_alone/sfx/{n}.mp3'; B = lambda n: f'{D}/../02_now_there_are_two/sfx/{n}.mp3'; O = lambda n: f'{E}/02_the_operator/sfx/{n}.mp3'; P = lambda n: f'{E}/01_the_passenger/sfx/{n}.mp3'
-    beat = load(f'{K_}/sfx/p1/heartbeat.mp3', af='atempo=1.5'); heart = lambda a, b, db: put(fx, beat[:round((b - a) * SR)], a, db, .3, .1); hit = lambda t, db, d=1.8, pan=0.: put(fx, load(A1('hit'), .25, d), t, db, .004, d * .7, pan); boom = lambda t, db, d=2.: put(fx, load(A1('boom'), 0, d), t, db, .004, d * .7); snd = lambda f, ss, d, t, db, fi=.05, fo=.3, pan=0.: put(fx, load(f, ss, d), t, db, fi, fo, pan); tog = lambda t, db: put(fx, load(O('toggle'), 0, .4), t, db, .003, .1)
+    snd = lambda f, ss, d, t, db, fi=.05, fo=.3, pan=0.: put(fx, load(f, ss, d), t, db, fi, fo, pan); tog = lambda t, db: put(fx, load(O('toggle'), 0, .4), t, db, .003, .1)
     foot = [load(f'{D}/../07_quiet/sfx/sneakers.mp3', s - .05, .42) for s in STEP]
     def walk(n, db): [put(fx, foot[i % 8], a, db - i % 2, .005, .12) for i, a in enumerate(lands(n))]
     engine = lambda ss, a, b, db, fi=.05, fo=.08: put(bed, load(P('bus_idle'), ss, b - a), a, db, fi, fo)   # it runs as long as its lights burn; it stops with them
-    put(bed, load(P('wind_trees'), 4, END), 0, -32, .02, .05); put(bed, load(A1('drone'), 4, END), 0, -34, .02, .1); put(bed, load(P('leaves'), 0, min(6., END - OUT_)), OUT_, -34, .4, .5)
-    boom(0, -21); tog(0., -18); hit(at('open_', A.ROLL), -23, 1.4, .3); hit(at('again', A.NEED), -21, 1.4, .3); engine(2, 0, S['driver'], -28, .02); put(bed, load(P('bus_inside'), 3, LEN['driver']), S['driver'], -27, .04, .08); snd(B('cloth'), 9, .5, S['driver'] + .08, -24, .01, .2, .2); snd(O('rubber'), 0, .9, S['driver'] + .25, -26, .05, .3); snd(O('creak_slow'), 1, 1., S['driver'] + .35, -27, .1, .4)
-    put(bed, load(A1('bus_away'), CHASE, S['waiting'] - S['dash'] + .1), S['dash'], -23, .05, .10); hit(S['dash'], -20); walk('dash', -20); walk('flee', -20); snd(O('drag'), .5, .4, S['dash'] + .28, -24, .01, .2, -.3); heart(S['dash'], S['waiting'], -25); boom(S['longer'], -24)
-    engine(9, S['waiting'], S['switch'], -33); hit(HAT, -18, 2.2); boom(HAT, -19); snd(O('creak_slow'), .5, 1.4, at('waiting', A.WAIT + .16), -25, .1, .5)
-    heart(S['catch'], S['back'], -25); snd(O('twist'), .2, 1.3, S['catch'] + .1, -25, .1, .4, .2); snd(O('creak_slow'), .8, 1.5, S['catch'] + .3, -26, .2, .4)
-    walk('back', -20); boom(at('back', A.TURN), -22); snd(O('drag'), .5, .4, at('back', A.TURN), -24, .01, .2, .2); heart(S['back'], S['switch'], -25)
-    put(bed, load(P('bus_inside'), 8, S['again'] - S['switch']), S['switch'], -29, .05, .08); snd(O('rubber'), 0, .9, S['switch'] + .1, -25, .1, .3, .2); hit(at('switch', A.GRIP), -22, 1.6); snd(O('twist'), .2, 1., at('switch', A.GRIP), -25, .03, .4)
-    engine(15, S['again'], S['slam'], -30); a = at('again', A.IN); hit(a, -17, 2.2); boom(a, -18); snd(O('creak_slow'), .5, 1.6, a, -26, .1, .5, .3)
-    put(bed, load(P('bus_inside'), 12, OUT_ - S['slam']), S['slam'], -25, .05, .05); heart(S['slam'], OUT_, -22); h = at('slam', A.HIT); snd(O('palm'), 0, .5, h, -19, .003, .2, .2); [tog(at('slam', A.HIT + .4 * k / 3), -25) for k in (1, 2)]; snd(O('twist'), 0, 1.2, h + .05, -22, .03, .3); w = at('slam', A.WON); tog(w, -14); hit(w, -20, 1.2)
-    boom(OUT_, -20, 1.6); walk('away', -23)
-    b = at('town', A.BLACK); snd(P('paint'), 0, max(.5, b - S['town'] - .1), S['town'] + .1, -25, .05, .15, -.2); boom(b, -24); l = at('know', A.LAMP); tog(l, -16); hit(l, -20, 1.4); boom(l, -20); heart(S['know'], END, -26)
+    put(bed, load(P('wind_trees'), 4, END), 0, -32, .02, .05); put(bed, load(P('leaves'), 0, min(6., END - OUT_)), OUT_, -34, .4, .5)
+    tog(0., -18); engine(2, 0, S['driver'], -28, .02); put(bed, load(P('bus_inside'), 3, LEN['driver']), S['driver'], -27, .04, .08); snd(B('cloth'), 9, .5, S['driver'] + .08, -24, .01, .2, .2); snd(O('rubber'), 0, .9, S['driver'] + .25, -26, .05, .3)
+    put(bed, load(A1('bus_away'), CHASE, S['waiting'] - S['dash'] + .1), S['dash'], -23, .05, .10); walk('dash', -20); walk('flee', -20); snd(O('drag'), .5, .4, S['dash'] + .28, -24, .01, .2, -.3)
+    engine(9, S['waiting'], S['switch'], -33)
+    walk('back', -20); snd(O('drag'), .5, .4, at('back', A.TURN), -24, .01, .2, .2)
+    put(bed, load(P('bus_inside'), 8, S['again'] - S['switch']), S['switch'], -29, .05, .08); snd(O('rubber'), 0, .9, S['switch'] + .1, -25, .1, .3, .2)
+    engine(15, S['again'], S['slam'], -30); a = at('again', A.IN)
+    put(bed, load(P('bus_inside'), 12, OUT_ - S['slam']), S['slam'], -25, .05, .05); h = at('slam', A.HIT); snd(O('palm'), 0, .5, h, -19, .003, .2, .2); [tog(at('slam', A.HIT + .4 * k / 3), -25) for k in (1, 2)]; w = at('slam', A.WON); tog(w, -14)
+    walk('away', -23)
+    b = at('town', A.BLACK); snd(P('paint'), 0, max(.5, b - S['town'] - .1), S['town'] + .1, -25, .05, .15, -.2); l = at('know', A.LAMP); tog(l, -16)
     Q.play(fx, S['driver'], LONG, [], [(0, 2), (S['dash'], 1), (S['longer'], -5), (HAT, -9)]); Q.play(fx, OUT_ + .10, HOME, [], [(0, 3), (S['town'], 4), (END, 5)]); vo = voices(D, L, VO, T0, N)
-    mu = BT.music(N, [(0, BT.CALM, -26, None), (S['dash'], BT.DROP, -25, -33), (S['longer'], None, -27, None), (S['waiting'], None, -28, None), (S['back'], None, -25, -32), (S['switch'], None, -28, None), (a, BT.DROP, -26, None), (S['slam'], None, -24, -32), (S['dark'], 0, None, None), (S['away'], BT.CALM, -28, None), (S['town'], None, -31, None)], END)   # it dies with the light; at the end it leaves the room to the whistle, which opens the film
+    c = lambda *a: BT.cue(fx, *a); c('stab', .02, -22); c('swell', at('open_', A.ROLL), -24, .3); c('creak', S['driver'] + .35, -26); c('timpani', S['dash'] - .1, -25); c('stab', S['dash'], -20); c('swell', S['longer'] + .1, -25); c('stab', HAT, -17); c('creak', S['catch'] + .3, -25); c('swell', at('back', A.TURN), -24); c('stab', at('switch', A.GRIP), -21); c('riser', a - .41, -26); c('tadam', a, -15); c('timpani', w, -22); c('swell', b, -25); c('stab', l, -19)   # the director's effects, each on something you see
+    mu = BT.music(N, [(0, BT.BOX, -26), (S['dash'], BT.DRUMS, -26, True), (S['waiting'], BT.BOX, -28), (S['back'], BT.DRUMS, -26, True), (S['switch'], BT.BOX, -28), (a, BT.DRUMS, -27, True), (S['dark'], None, 0), (S['away'], BT.BOX, -29), (S['town'], BT.BOX, -32)], END)
     hush((bed, fx, mu), a, .40)
     master(bed + BT.under(mu, fx, vo), fx, vo, TMP)
 CHASE = 19.
