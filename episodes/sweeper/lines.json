@@ -1,0 +1,44 @@
+[
+{
+"who": "nar",
+"text": "They ordered the sweeper to kneel.",
+"voice": "am_onyx",
+"speed": 0.95
+},
+{
+"who": "nar",
+"text": "They didn't know he was the Supreme Martial God.",
+"voice": "am_onyx",
+"speed": 0.95
+},
+{
+"who": "gao",
+"text": "Last chance, sweeper. Kneel!",
+"voice": "am_puck",
+"speed": 1.05
+},
+{
+"who": "nar",
+"text": "One punch. That's all he ever needed.",
+"voice": "am_onyx",
+"speed": 0.95
+},
+{
+"who": "gao",
+"text": "Who... who are you?",
+"voice": "am_puck",
+"speed": 0.9
+},
+{
+"who": "kaen",
+"text": "You're standing where I just swept.",
+"voice": "am_michael",
+"speed": 0.88
+},
+{
+"who": "nar",
+"text": "A hundred years ago, he climbed this mountain, alone. Next time: what he did up there.",
+"voice": "am_onyx",
+"speed": 0.97
+}
+]
