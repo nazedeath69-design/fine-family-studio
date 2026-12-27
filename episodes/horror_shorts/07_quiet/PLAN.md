@@ -41,7 +41,7 @@ Turns after that: two shadows, "That's not my hat" / silence, it bends down over
 Last shot: it comes out from behind him to exactly where frame 1 has it
 More danger, less telling (director, same day): it chases him along the wall; fingers behind him while he feels safe; a shot without words where the hand catches his shadow; the pull is a tug-of-war. "When he's loud, he's far away" is shown (second shot: he keeps his distance; the hand comes near only as notes go), not said
 Second question, halfway (14.0 s): WHOSE HAT IS THAT?   Answered at 20 to 26 s: his, he is here, and he holds my shadow's hand
-Music and beat (director, 27 Dec): ominous phonk, every cut and reveal on the beat (`engine/beat.py`). 32.0 s, 12 bars. The music stops when he stops whistling and comes back with the hand
+Music and beat (director, 27 Dec): his music box and six suspense effects, every cut and reveal on the beat (`engine/beat.py`). The music stops when he stops whistling and comes back with the hand
 Left open for the film: why my shadow?
 Title: The Whistle Went Quiet. My Shadow Kept Walking.   Searched word: whistle, #elsilbon
 Tests: opening with face and danger; about 30 seconds

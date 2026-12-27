@@ -25,8 +25,8 @@ Final version, 26 December 2026; length and opening changed by the director the 
 | Look and movement | **As in The Whistler Part 1** (director, 26 Dec 2026): real light and materials, and a body with weight, whose knees and elbows never bend the wrong way. How: B9 |
 | Horror | No gore, no blood, no bodies or bones, no gasps or breathing noises |
 | Voice | Our own free local voice. No ElevenLabs |
-| Sound | Real recordings only, credited in the description |
-| Music | **Quiet, ominous phonk under every Short, and the picture on its beat** (director, 27 Dec 2026). It never covers a voice, an effect or the danger's own sound. How: B6 |
+| Sound | Real recordings, and the director's own effects; credited in the description |
+| Music | **The director's music box and six suspense effects, quiet, and the picture on their beat** (director, 27 Dec 2026; replaces the phonk of the same day). Never over a voice, an effect or the danger's own sound. How: B6 |
 | Three loops | **Hook, intensifier, rehook in every Short** (director, 27 Dec 2026). When: B1 |
 | Originality | No copyrighted characters or styles. No two stories on the same pattern (`brand/CHANNEL.md`, section 2) |
 | Mark | `LifeOfTravelerOG` on every video, spelled exactly so |
@@ -95,11 +95,13 @@ Examples: "Whose hat is that?" (`07_quiet`), "Where is he?" (`08_umbrella`), "Wh
 
 ### B6. Sound
 - Three layers: a soft bed of the place, crisp sounds for actions, a low or sharp hit only at the turns.
-- **Music and beat: `engine/beat.py`** (90 beats a minute, so a beat is 20 frames; recordings and credits in `music/`).
-  - `gaps()` moves the pauses between the lines a little, so that every cut falls on a half beat and the film ends on a beat. Reveals go to the nearest half or quarter beat. Never move the voice faster.
-  - Quiet opening of the track under the hook, full beat from the first run on, less under talking and hiding, full again on the biggest scare.
-  - The music stops where the story goes silent (the Whistler close by; the light gone). It sinks with everything else before the biggest scare and comes back on it.
-  - About 18 dB under the voice, measured from 150 to 4000 Hz. No second music (strings) with it; a heartbeat runs on the beat.
+- **Music, effects and beat: `engine/beat.py`** (one beat = 14 frames; files and rights: `music/CREDITS.md`).
+  - `gaps()` moves the pauses between the lines a little, so that every cut falls on a beat or half beat and the film ends on a beat. Reveals go to the nearest half beat. Never move the voice faster.
+  - The music box alone under the hook, talking and hiding; the same tune with drums (`DRUMS`) for running, pulling and the biggest scare. The tune itself plays on.
+  - It stops where the story goes silent (the Whistler close by; the light gone). It sinks with everything else before the biggest scare and comes back on it.
+  - `cue()` for the six effects, each on something the viewer sees: stab = a shock, timpani = into a run, swell = a reveal, creak = it moves, riser = ends just before the biggest scare, tadam = the biggest scare, once a Short.
+  - Few sounds at a time: no second music, drone, heartbeat or other hits on top.
+  - Music about 18 dB under the voice, measured from 150 to 4000 Hz.
   - On the beat means cuts and actions. No zoom punches, shakes or flashes.
 - Near silence for about half a second before the biggest scare.
 - A wrong or second voice sounds different by filter first (many phones play mono), then by timing and side.
