@@ -1,4 +1,6 @@
 # The whole flow, both parts (second version, 26 Dec 2026: the approved flow of 25 Dec, tightened with the long-form rule book, `../README.md`)
+
+**27 Dec 2026: `SCRIPT.md` is the newer version and wins where the two differ.** Two test readers changed the end: Wren finds the girl's sleeve himself (what he learned in scene 3), and the woman who warned him puts the street out; before 3:50 the Whistler is only a shadow without an owner. Waits for the director's yes.
 **About 10 minutes each** (was 12). The times are a plan. Details and rules: `IDEA.md`; where the two differ, this file is newer. The first version is in git (40c6661).
 **Approved by the director, 26 Dec 2026,** with both twists and the old man (marked NEW).
 

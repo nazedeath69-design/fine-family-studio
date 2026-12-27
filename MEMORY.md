@@ -17,7 +17,7 @@ Every chat on this repo loads this file at the start (`CLAUDE.md` imports it). I
 | Never Wait Alone, Parts 1 to 3, and The Passenger (film) | published |
 | Never Hang Up First, Parts 1 to 3 (Part 3 = Pole 41), and The Operator (film) | published |
 | The Whistler, Shorts 1 to 3 (`07_quiet`, `08_umbrella`, `09_headlights`) | all three remade by the rule book, sent to the director 26 Dec; not approved yet, **not posted** |
-| The Whistler, film 1 (`episodes/horror_long/03_shadow`) | flow approved; the script waits until the three Shorts are posted |
+| The Whistler, film 1 (`episodes/horror_long/03_shadow`) | director, 27 Dec: make it now, before the Shorts are posted. Script, rough thumbnail and a chase test are done and wait for the director's yes; tools: `whistler.py` (his body), `town.py` (street), `engine/wlight.py` |
 | After that | three more Shorts, then Whistler film 2 |
 
 ## Waiting for the director
