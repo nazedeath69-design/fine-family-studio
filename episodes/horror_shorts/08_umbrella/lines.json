@@ -1,62 +1,14 @@
 [
-{
-"who": "hor",
-"emo": "scared",
-"text": "Nobody's holding that umbrella."
-},
-{
-"who": "hor",
-"emo": "quiet",
-"text": "But the rain runs off somebody."
-},
-{
-"who": "hor",
-"emo": "scared",
-"text": "So I ran."
-},
-{
-"who": "hor",
-"emo": "scared",
-"text": "Every time I looked back, it was closer."
-},
-{
-"who": "hor",
-"emo": "scared",
-"text": "Then it was in front of me."
-},
-{
-"who": "hor",
-"emo": "scared",
-"text": "Then it lifted a hand, and pointed at me."
-},
-{
-"who": "hor",
-"emo": "quiet",
-"text": "No. Behind me."
-},
-{
-"who": "hor",
-"emo": "cold",
-"text": "The whistling had stopped."
-},
-{
-"who": "hor",
-"emo": "scared",
-"text": "And the umbrella was gone."
-},
-{
-"who": "hor",
-"emo": "cold",
-"text": "He takes your shadow. Then nobody can see you."
-},
-{
-"who": "hor",
-"emo": "quiet",
-"text": "They weren't following me. They were trying to warn me."
-},
-{
-"who": "hor",
-"emo": "scared",
-"text": "And they were all still pointing."
-}
+{"who": "hor", "emo": "scared", "text": "Nobody's holding that umbrella.", "act": "scared young man, high tense voice, alarmed, disbelief", "seed": 56, "cfg": 2.0},
+{"who": "hor", "emo": "quiet", "text": "But the rain runs off somebody.", "act": "scared young man, hushed but clearly voiced, tense, creeped out", "seed": 57, "cfg": 2.0},
+{"who": "hor", "emo": "scared", "text": "So I ran.", "act": "sudden panic, fast, shouting while running", "seed": 13, "cfg": 2.0},
+{"who": "hor", "emo": "scared", "text": "Every time I looked back, it was closer.", "act": "anxious, out of control, voice shaking, talking faster and faster", "seed": 25, "cfg": 2.0},
+{"who": "hor", "emo": "scared", "text": "Then it was in front of me.", "act": "shocked, freaking out, high tense voice", "seed": 15, "cfg": 2.0},
+{"who": "hor", "emo": "scared", "text": "Then it lifted a hand, and pointed at me.", "act": "terrified, frozen, trembling voice", "seed": 27, "cfg": 2.0},
+{"who": "hor", "emo": "quiet", "text": "No. Behind me.", "act": "scared young man, sudden dread, tense voice, stunned", "seed": 51, "cfg": 2.0},
+{"who": "hor", "emo": "cold", "text": "The whistling had stopped.", "act": "quiet dread, slow, scared to speak", "seed": 29, "cfg": 2.0},
+{"who": "hor", "emo": "scared", "text": "And the umbrella was gone.", "act": "bewildered, scared, voice cracking", "seed": 30, "cfg": 2.0},
+{"who": "hor", "emo": "cold", "text": "He takes your shadow. Then nobody can see you.", "act": "haunted, slow, cold fear", "seed": 20, "cfg": 2.0},
+{"who": "hor", "emo": "quiet", "text": "They weren't following me. They were trying to warn me.", "act": "scared young man, high emotional voice, desperate, realizing the truth, urgent", "seed": 55, "cfg": 2.0},
+{"who": "hor", "emo": "scared", "text": "And they were all still pointing.", "act": "scared young man, horrified, tense shaky voice, rising panic", "seed": 67, "cfg": 2.0}
 ]

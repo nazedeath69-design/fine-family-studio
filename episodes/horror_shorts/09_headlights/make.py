@@ -8,7 +8,7 @@ TMP = os.environ.get('HS_TMP', '/tmp/hs09'); OUT = f'{D}/headlights.mp4'
 LEAD = [0, -.16, -.20, 0, -.20, -.22, -.25, -.28, -.30, -.55, -.30, -.16]   # the cut comes this long before the line
 L, VO, T0, T1 = timeline(D, BT.gaps(D, [.10, .26, .34, .30, .28, .30, .34, .34, .44, 2.02, .38, .22], LEAD, .08, .36))
 word = lambda i, n: T0[i] + VO[i]['words'][n][1]   # when word n of line i starts
-END_ = BT.BEAT * round((T1[11] + .22) / BT.BEAT)
+END_ = BT.BEAT * (1 + round((T1[11] + .22) / BT.BEAT))   # one beat more: the last line is quick, his shadow needs the time
 cut = cuts([(n, BT.half(t)) for n, t in [('open_', 0), ('driver', T0[1] - .16), ('dash', T0[2] - .20), ('flee', T1[2] - .12), ('longer', word(3, 4) - .10), ('waiting', T0[4] - .20), ('catch', T0[5] - .22), ('back', T0[6] - .25), ('switch', T0[7] - .28), ('again', T0[8] - .30), ('slam', T1[8] + .02), ('dark', T0[9] - .55), ('away', word(9, 2) - .10), ('town', T0[10] - .30), ('know', T0[11] - .16)]], END_)   # every cut on a half beat
 S = {n: a / FPS for n, a, b in cut}; LEN = {n: (b - a) / FPS for n, a, b in cut}; NF = cut[-1][2]
 CAP = [(a, min([b] + [x for x in S.values() if a + .1 < x]), *r) for a, b, *r in captions(L, VO, T0, T1)]

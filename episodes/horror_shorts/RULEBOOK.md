@@ -24,7 +24,7 @@ Final version, 26 December 2026; length and opening changed by the director the 
 | Camera | Steady. No shake, whip pan, quick zoom or tilt. No flashes |
 | Look and movement | **As in The Whistler Part 1** (director, 26 Dec 2026): real light and materials, and a body with weight, whose knees and elbows never bend the wrong way. How: B9 |
 | Horror | No gore, no blood, no bodies or bones, no gasps or breathing noises |
-| Voice | Our own free local voice. No ElevenLabs |
+| Voice | Wren's own free voice, acted: every line gets a direction (`act` in `lines.json`: panic, haste, dread, relief) and `cast/act.py` speaks it (27 Dec 2026). ElevenLabs is allowed by the director but costs a subscription |
 | Sound | Real recordings, and the director's own effects; credited in the description |
 | Music | **The creepy music box ("Nyctophobia", CC BY 4.0) and the director's six suspense effects, quiet, and the picture on their beat** (director, 27 Dec 2026). Only music whose licence we have read on its own page; its credit line goes in the description. Never over a voice, an effect or the danger's own sound. How: B6 |
 | Three loops | **Hook, intensifier, rehook in every Short** (director, 27 Dec 2026). When: B1 |

@@ -15,6 +15,6 @@ One strange thing per Short, made by **`RULEBOOK.md`** (the final rules for ever
 - `09_headlights/`: The Whistler, Part 3: `car.py` (dry road along and from the side, the car from the front and the side, its beam), `shots.py`, `make.py`, `joints.py`, `PLAN.md`, `UPLOAD.md`.
 - `engine/short.py`: the shared builder (cuts, captions, HUD, watermark `MARK`, mix, render) for Part 2 onwards. The director wants `LifeOfTravelerOG` on every video.
 - `brand/thumbs.py`: the thumbnails, one per part (Wren left, the threat right, a short line, a red PART plate). Add one for every new part.
-- Voices: `skills/fine-family-studio/tools/vo.py prep lines.json voice/prep.json` (characters `hor`, `str`; local Chatterbox), then `/opt/cbx/bin/python align.py` for word times.
+- Voices: `skills/fine-family-studio/tools/vo.py prep lines.json voice/prep.json` (characters `hor`, `str`; local Chatterbox), then `/opt/cbx/bin/python align.py` for word times. Wren since Whistler Part 2: `cast/act.py <episode>` in place of `vo.py`.
 - Build: `python3 make.py all` (about 2 min), `make.py plan` = timeline, `make.py still 12.5 out.png` = one frame. Check: `/opt/cbx/bin/python check_mix.py never_wait_alone_watermark.mp4`.
 - Channel for these Shorts: LifeOfTravelerOG (@lifeoftravelerog), not The Fine Family. Upload only when the director asks for that video, after they choose who can watch.

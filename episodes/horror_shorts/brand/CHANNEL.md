@@ -33,9 +33,9 @@ The final rule book (the director, 26 Dec 2026) replaces everything that stood h
 
 **Topics that fit our lane** (researched 26 Dec 2026): the Whistler (now), the inspector on the night bus who skips Wren, a voice at the door that is his own, one person too many in the lift, the night shift at a petrol station, "one of these street lamps is not a lamp".
 
-## Wren's voice (the director's choice, 24 Dec 2026)
+## Wren's voice (the director's choice, 24 and 27 Dec 2026)
 
-Wren keeps our own free local voice, in every video. ElevenLabs was compared and turned down (its free plan is not for commercial use anyway). Speechma's free site may not be used by a program, only by hand or through its paid API.
+Wren keeps our own free local voice, in every video. From Whistler Part 2 on he acts: `cast/act.py` (VoxCPM2, Apache-2.0) speaks in the voice of Whistler Part 1 with a feeling per line. ElevenLabs is allowed since 27 Dec, but cloning a voice there needs a subscription, which the director doesn't want. Speechma's free site may not be used by a program, only by hand or through its paid API.
 
 ## About section (the director pastes it: YouTube Studio > Customization > Profile > Description)
 Original pixel horror, one connected world.

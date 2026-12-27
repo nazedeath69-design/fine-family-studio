@@ -1,14 +1,14 @@
 [
-{"who": "hor", "emo": "scared", "text": "That car is empty. And its headlights just came on."},
-{"who": "hor", "emo": "scared", "text": "There's nobody at the wheel."},
-{"who": "hor", "emo": "scared", "text": "Then it came after me."},
-{"who": "hor", "emo": "quiet", "text": "The closer it got, the longer my shadow grew."},
-{"who": "hor", "emo": "scared", "text": "And at the end of it, he was waiting."},
-{"who": "hor", "emo": "quiet", "text": "Long shadows are easy to catch."},
-{"who": "hor", "emo": "scared", "text": "So I ran back at the car."},
-{"who": "hor", "emo": "scared", "text": "Long fingers were on the switch."},
-{"who": "hor", "emo": "scared", "text": "He turned them on. He needs the light."},
-{"who": "hor", "emo": "quiet", "text": "No light. No shadow. Nothing to catch."},
-{"who": "hor", "emo": "scared", "text": "Every window in the town was black."},
-{"who": "hor", "emo": "scared", "text": "They know about him."}
+{"who": "hor", "emo": "scared", "text": "That car is empty. And its headlights just came on.", "act": "alarmed, tense, rising fear, fast", "seed": 22, "cfg": 2.0},
+{"who": "hor", "emo": "scared", "text": "There's nobody at the wheel.", "act": "scared young man, high tense voice, panicking disbelief", "seed": 46, "cfg": 2.0},
+{"who": "hor", "emo": "scared", "text": "Then it came after me.", "act": "sudden panic, very fast, freaking out", "seed": 24, "cfg": 2.0},
+{"who": "hor", "emo": "quiet", "text": "The closer it got, the longer my shadow grew.", "act": "breathless haste, anxious, running, voice shaking", "seed": 14, "cfg": 2.0},
+{"who": "hor", "emo": "scared", "text": "And at the end of it, he was waiting.", "act": "horrified, trembling, slow", "seed": 15, "cfg": 2.0},
+{"who": "hor", "emo": "quiet", "text": "Long shadows are easy to catch.", "act": "quiet dread, whispering", "seed": 27, "cfg": 2.0},
+{"who": "hor", "emo": "scared", "text": "So I ran back at the car.", "act": "desperate courage, excited, shouting, fast", "seed": 17, "cfg": 2.0},
+{"who": "hor", "emo": "scared", "text": "Long fingers were on the switch.", "act": "scared young man, high tense voice, freaking out, fast", "seed": 63, "cfg": 2.0},
+{"who": "hor", "emo": "scared", "text": "He turned them on. He needs the light.", "act": "urgent realization, excited, talking fast", "seed": 19, "cfg": 2.0},
+{"who": "hor", "emo": "quiet", "text": "No light. No shadow. Nothing to catch.", "act": "defiant, intense, whispering with adrenaline", "seed": 20, "cfg": 2.0},
+{"who": "hor", "emo": "scared", "text": "Every window in the town was black.", "act": "scared young man, stunned, uneasy, anxious voice", "seed": 55, "cfg": 2.0},
+{"who": "hor", "emo": "scared", "text": "They know about him.", "act": "scared young man, hushed but clearly voiced, dread, shaky", "seed": 56, "cfg": 2.0}
 ]
