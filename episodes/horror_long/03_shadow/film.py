@@ -1,5 +1,6 @@
 # It's Eating My Shadow (The Whistler, film 1): timeline, shot plan, watermark, subtitles, render. Every shot hangs on a spoken line, so pictures follow the voices.
 #   python3 film.py plan | times <shot> | still <shot> <sec> out.png | strip <shot> out.png [n] | sheet out.png | clip <shot> out.mp4 | srt | mix | frames | all
+import os; os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')   # many threads on small jobs only get in each other's way
 import sys, os, json, re, subprocess, importlib; D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [D, os.path.dirname(D)]
 from engine.wpx import *
 TMP = os.environ.get('HL_TMP', '/tmp/claude-0/s/391580751063/scratchpad/wh/film'); SUBS = os.environ.get('HL_SUBS', '1') == '1'; OUT = f'{D}/its_eating_my_shadow{"" if SUBS else "_clean"}.mp4'; MARK = 'LifeOfTravelerOG'
@@ -40,10 +41,11 @@ class Ctx:   # what a shot may ask: everything in seconds from the start of that
     def mouth(s, i, t):   # 0 shut, 1 half, 2 open: lips for whoever says line i on screen
         t = t + s.a - T0[i]; k = next((j for j, x in enumerate(VO[i]['words']) if x[1] <= t < x[2]), None)
         return 0 if k is None else (1, 2, 1, 2, 2, 1, 0)[int((t - VO[i]['words'][k][1]) * 9 + k) % 7]
+def module(n): sys.path.insert(0, D); m = importlib.import_module(n); sys.path.remove(D); return m   # our folder first: the Shorts have files with the same names
 _mod = {}
 def shot(name, mod, t, T, a):
     if mod == 'film': return globals()[name](t, T)
-    if mod not in _mod: _mod[mod] = importlib.import_module(mod)
+    if mod not in _mod: _mod[mod] = module(mod)
     f = getattr(_mod[mod], name, None)
     if f is None: return label(np.full((H, W, 3), 40, np.uint8), 150, 120, f'{name}: not drawn yet', size=16)
     img = f(t, T, Ctx(a)); assert img.shape == (H, W, 3) and img.dtype == np.uint8, (name, img.shape, img.dtype); return img
