@@ -30,7 +30,7 @@ An original pixel horror story by LifeOfTravelerOG, inspired by the legend of El
 Sounds and music, cut and mixed:
 - "lightSwitchClink.wav" by nicStage, https://freesound.org/s/64457/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/)
 - "Grassy thud" by Coolshows101sound, https://freesound.org/s/412125/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/)
-- "Distant Sad Piano" by PatrickLieberkind, https://freesound.org/s/216669/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/)
+- Music: "Nyctophobia (original)" by Beetlemuse, https://freesound.org/s/588169/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/), slowed down, pitched up and cut
 - "Low cello bass note" by aarrnnoo, https://freesound.org/s/516188/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/)
 - "Symphonic_Concert_Bass_Drum_Vel02.wav" by pjcohen, https://freesound.org/s/410721/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/)
 - "WOODFric_Wood Creak 01_KVV AUDIO_FREE" by KVV_Audio, https://freesound.org/s/796507/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/)

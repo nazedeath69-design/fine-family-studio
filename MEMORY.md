@@ -17,7 +17,7 @@ Every chat on this repo loads this file at the start (`CLAUDE.md` imports it). I
 | Never Wait Alone, Parts 1 to 3, and The Passenger (film) | published |
 | Never Hang Up First, Parts 1 to 3 (Part 3 = Pole 41), and The Operator (film) | published |
 | The Whistler, Shorts 1 to 3 (`07_quiet`, `08_umbrella`, `09_headlights`) | 27 Dec: a licensed creepy music box ("Nyctophobia", CC BY 4.0) in place of the director's, and the director's six effects; every cut on the beat; sent to the director again, not approved yet, **not posted** |
-| The Whistler, film 1 (`episodes/horror_long/03_shadow`) | 27 Dec: script approved; picture (10:03) and voices done. It gets the Shorts' music box and six effects (director); those two files are not in the repo, the director has to attach them in the long-form chat. Not sent yet, **not posted** |
+| The Whistler, film 1 (`episodes/horror_long/03_shadow`) | 27 Dec: finished (10:03) with the Shorts' music box; the six suspense effects are our own recordings until `director_sfx.m4a` is there (then `sound.py` uses it by itself). Sent to the director, not approved yet, **not posted**; goes up after the three Shorts |
 | After that | three more Shorts, then Whistler film 2 |
 
 ## Waiting for the director
@@ -28,7 +28,6 @@ Every chat on this repo loads this file at the start (`CLAUDE.md` imports it). I
 ## Notes between chats
 - Shorts → long-form (26 Dec): Whistler Part 3 now ends at the town with every window painted black, whistle loud, a low lamp coming on behind Wren and his whole shadow running into the town. Film 1 starts on that picture. The Whistler was only ever seen as a shadow, and has never yet caught Wren's.
 
-- Shorts → long-form (27 Dec): the director asked for a music box we are allowed to use. `BT.music` now plays `horror_shorts/music/nyctophobia.mp3` (CC BY 4.0, in the repo; credit line in `music/CREDITS.md`), same calls as before, so mix the film again and don't ask for the old music file. Only `director_sfx.m4a` still has to come from the director.
 
 ## Learned the hard way
 - Memory and files outside this repo die with the chat's computer. What the next chat needs must be pushed.
