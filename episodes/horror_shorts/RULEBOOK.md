@@ -26,6 +26,8 @@ Final version, 26 December 2026; length and opening changed by the director the 
 | Horror | No gore, no blood, no bodies or bones, no gasps or breathing noises |
 | Voice | Our own free local voice. No ElevenLabs |
 | Sound | Real recordings only, credited in the description |
+| Music | **Quiet, ominous phonk under every Short, and the picture on its beat** (director, 27 Dec 2026). It never covers a voice, an effect or the danger's own sound. How: B6 |
+| Three loops | **Hook, intensifier, rehook in every Short** (director, 27 Dec 2026). When: B1 |
 | Originality | No copyrighted characters or styles. No two stories on the same pattern (`brand/CHANNEL.md`, section 2) |
 | Mark | `LifeOfTravelerOG` on every video, spelled exactly so |
 | Tags | At most 3 hashtags, counting `#shorts` in the title, and at most 3 YouTube tags |
@@ -47,6 +49,16 @@ Final version, 26 December 2026; length and opening changed by the director the 
 | **about 13, 19, 25** | A bigger turn each time: a clue that proves false, a choice with a price, something that makes it worse |
 | **never over 3 s** | Without something new to see or hear |
 | **last 3 to 5 s** | The big question is answered in the picture, clear without sound. The last shot leads back into the first (exception: a last part that opens a film may end on the film's first sign). Stop at once |
+
+**The three loops** (director, 27 Dec 2026, after a slide by @aictchmarketing; how much they help is their claim, not measured by us):
+
+| Loop | When | What it does |
+|---|---|---|
+| Hook | 0 to 5 s | opens the big question, in the picture and on screen |
+| Intensifier | 5 to 15 s | the same question gets worse with every shot. No side story, no explaining |
+| Rehook | the shot nearest the middle, about 14 to 16 s | **a second, new question on screen**, 2 to 4 words, in the same yellow letters as the first, for 1.3 to 2 seconds. It is answered before the big one |
+
+Examples: "Whose hat is that?" (`07_quiet`), "Where is he?" (`08_umbrella`), "Why run at it?" (`09_headlights`). It must not cover the danger, a face or the progress sign.
 
 **Seconds 4 to 9 are where we lose most people** (seen again in the diagnosis of 26 Dec 2026). No walking, no clock, no "I was alone", no dark picture there. **From second 4 to 8 the danger is never out of the picture for more than a quarter of a second, comes nearer, and the first turn begins there.** Check it with a strip of every 5th frame of these seconds.
 
@@ -83,6 +95,12 @@ Final version, 26 December 2026; length and opening changed by the director the 
 
 ### B6. Sound
 - Three layers: a soft bed of the place, crisp sounds for actions, a low or sharp hit only at the turns.
+- **Music and beat: `engine/beat.py`** (90 beats a minute, so a beat is 20 frames; recordings and credits in `music/`).
+  - `gaps()` moves the pauses between the lines a little, so that every cut falls on a half beat and the film ends on a beat. Reveals go to the nearest half or quarter beat. Never move the voice faster.
+  - Quiet opening of the track under the hook, full beat from the first run on, less under talking and hiding, full again on the biggest scare.
+  - The music stops where the story goes silent (the Whistler close by; the light gone). It sinks with everything else before the biggest scare and comes back on it.
+  - About 18 dB under the voice, measured from 150 to 4000 Hz. No second music (strings) with it; a heartbeat runs on the beat.
+  - On the beat means cuts and actions. No zoom punches, shakes or flashes.
 - Near silence for about half a second before the biggest scare.
 - A wrong or second voice sounds different by filter first (many phones play mono), then by timing and side.
 - Loudness −14 LUFS, peak under −1.5 dB.
@@ -138,6 +156,7 @@ Frame 1: Wren's face + danger where?    Sound at 0:00.0:
 Hidden thing in the first 3 s:          Progress sign, and what moves it:
 Event by 5 s:                           Turn by 8 s:
 Turn at 13 s:         19 s:             25 s:
+Second question, halfway (2 to 4 words): Its answer, at second:
 Last shot, and how it leads into frame 1 (or into the film):
 Small question left open (for the next part or the film):
 Title:                                  Searched word in it:
@@ -163,7 +182,7 @@ One "no" means fix it first. If it goes up all the same, by the director's choic
 
 **Looked at, frame by frame**
 6. Captions, question, display, watermark and YouTube's buttons free of each other, and no face or danger hidden behind them?
-7. No shake, flash, gore or gasp?
+7. No shake, flash, gore or gasp? Every cut on the beat, and the second question on screen halfway?
    Every shot in which he moves: `engine/motion.py`. Knees, elbows, planted feet, weight, right?
 
 **The upload text**

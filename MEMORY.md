@@ -16,7 +16,7 @@ Every chat on this repo loads this file at the start (`CLAUDE.md` imports it). I
 |---|---|
 | Never Wait Alone, Parts 1 to 3, and The Passenger (film) | published |
 | Never Hang Up First, Parts 1 to 3 (Part 3 = Pole 41), and The Operator (film) | published |
-| The Whistler, Shorts 1 to 3 (`07_quiet`, `08_umbrella`, `09_headlights`) | all three remade by the rule book, sent to the director 26 Dec; not approved yet, **not posted** |
+| The Whistler, Shorts 1 to 3 (`07_quiet`, `08_umbrella`, `09_headlights`) | 27 Dec: quiet ominous phonk under all three, every cut on the beat, a second question halfway; sent to the director again, not approved yet, **not posted** |
 | The Whistler, film 1 (`episodes/horror_long/03_shadow`) | director, 27 Dec: make it now, before the Shorts are posted. Script, rough thumbnail and a chase test are done and wait for the director's yes; tools: `whistler.py` (his body), `town.py` (street), `engine/wlight.py` |
 | After that | three more Shorts, then Whistler film 2 |
 
@@ -27,6 +27,8 @@ Every chat on this repo loads this file at the start (`CLAUDE.md` imports it). I
 
 ## Notes between chats
 - Shorts → long-form (26 Dec): Whistler Part 3 now ends at the town with every window painted black, whistle loud, a low lamp coming on behind Wren and his whole shadow running into the town. Film 1 starts on that picture. The Whistler was only ever seen as a shadow, and has never yet caught Wren's.
+
+- Shorts → long-form (27 Dec): the Shorts now have music, `engine/beat.py` with the recordings in `music/` ("Ominous Trap Beat", CC BY, needs its credit line, and a CC0 cowbell; 90 beats a minute, moved into the key of the Whistler's tune). Use it in the film too if it should sound like one series.
 
 ## Learned the hard way
 - Memory and files outside this repo die with the chat's computer. What the next chat needs must be pushed.
