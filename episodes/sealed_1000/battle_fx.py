@@ -32,14 +32,8 @@ def puffs(p, x, y, r, a, n=9, seed=1, dx=0., up_=.35, cols=STONE, flat=.55, size
         done.append((x_, y_, r_))
         s_ = 1 if i % 2 else -1; g = np.linspace(0, 1, 15); p.stroke([(x_ + s_ * r_ * (.90 - .74 * k) * np.cos(2.5 - 9.2 * k), y_ + r_ * (.90 - .74 * k) * np.sin(2.5 - 9.2 * k)) for k in g], max(.35, .085 * r_), cols[0], .85)
     p.c.restore()
-def chunks(p, view, x, y, t, n=16, seed=1, v=1., sz=5., cols=((52, 40, 58), (112, 98, 96), (188, 172, 150))):   # stones that fly, fall and stay lying
-    j = np.random.default_rng(seed); s = view.s
-    for a, b, c, e, f in j.uniform(0, 1, (n, 5)):
-        vx, vy, r = 420 * (a - .5) * v, (110 + 230 * b) * v, sz * (.4 + 1.2 * c * c); g = 620.; end = (vy + np.sqrt(vy * vy + 2 * g * max(1, y))) / g; k = min(t, end); q = view.at((x + vx * k, max(r * .5, y + vy * k - g / 2 * k * k)), 60 * (e - .5)); w = 360 * f + 900 * (e - .5) * k; P_ = np.array([v2(*q) + A(w + i * 60) * r * s * (.8 + .35 * ((i * 7 + int(9 * a)) % 3) / 2) for i in range(6)]); h = p.path(P_); p.stroke(h, 1.1, cols[0]); p.fill(h, cols[1]); p.fill(p.path(np.vstack([P_[[i for i in range(6) if P_[i, 1] <= np.median(P_[:, 1])]], [np.array(q)]])), cols[2])
-def cracks(p, view, x, a, r=90, seed=3, z=0., hot=0.):   # the ground breaks away from the blow
-    j = np.random.default_rng(seed)
-    for i in range(6):   # few and short: the blow is the picture, not the crack
-        w = i * 60 + j.uniform(-20, 20); q = [v2(x, z)]; [q.append(q[-1] + A(w + j.uniform(-34, 34)) * (1, .9) * r * j.uniform(.11, .22)) for _ in range(4)]; m = max(2, int(np.ceil(5 * np.clip(a * 3, 0, 1)))); P_ = [view.at((c[0], 0), c[1]) for c in q[:m]]; l = len(P_); up = [(X, Y + .1) for X, Y in P_]; w_ = [1.9 * view.s * (1 - k / l) for k in range(l)]; q_ = p.path(up + [(X, Y + b * 1.3) for (X, Y), b in zip(P_[::-1], w_[::-1])]); p.fill(q_, (52, 24, 48)); p.stroke([(X, Y + b * 1.5) for (X, Y), b in zip(P_, w_)], .5, (255, 196, 150), .9, 0); hot and plus(p, q_, (255, 120, 30), hot, 1.5)
+def chunks(*a, **k): import rubble; rubble.chunks(*a, **k)   # stones with weight (rubble.py): they fly, fall, bump, roll and stay lying
+def cracks(p, view, x, a, r=90, seed=3, z=0., hot=0., deep=.25, cols=None): import rubble; rubble.crater(p, view, x, a * .12, r, seed, z, hot, deep, cols or rubble.WARM_)   # a = seconds / .12. deep: 1 = a bowl under a fist, .25 = only the floor breaks up (somebody stands on it)
 def smear(p, out, inn, cols=STAR, a=1.):   # the path of a blade: white inside, a hard coloured edge
     if len(out) < 2: return
     n = len(out); O, I_ = np.array(out), np.array(inn); q = p.path(np.vstack([O, I_[::-1]]), 0); plus(p, q, cols[1], .7 * a, 4); p.fill(q, cols[2], a); M_ = I_ + (O - I_) * (.18 + .55 * (1 - np.linspace(0, 1, n)))[:, None]; p.fill(p.path(np.vstack([O * .985 + I_ * .015, M_[::-1]]), 0), cols[3], a)

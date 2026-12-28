@@ -1,5 +1,6 @@
 # The film sample as anime: the same story, clock and voices as opening.py, drawn with anime.py, battle_fx.py and places.py. The team battle of team.py sits between the golem rising and the song. The big faces are the director's front views from before: do not redraw them.
 #   python3 opening_anime.py still T out.png | part k out.mp4 | check | strip out.png t0 t1 n      full HD, 24 pictures a second
+import rubble as RB
 import sys, subprocess
 import opening as O
 CALLS, SAY = list(O.CALLS), list(O.SAY)
@@ -90,7 +91,7 @@ def battle(c, t, cx, cy, s, T, hide=(), frozen=False, shake_=True, mood={}):
     jolt = max([np.exp(-(t - a) * 8) * b for a, b in ((.77, 5), (1.17, 5), (2.85, 5), (3.18, 4), (5.07, 3), (6.05, 9)) if t >= a] + [0]) if shake_ else 0; shake(1.3 * jolt); V = View(cx, cy, s); gp = O.gpose(t); day(c, V, T)
     if t < 6.05: gp['lean'] += .8 * np.sin(T * 1.7)
     fear = max([b * np.clip((t - a) / .10, 0, 1) * np.exp(-max(0, t - a - .25) * 4) for a, b in O.FEAR if t > a] + [0])
-    fx(c, V, *[(t - t0, 9., lambda p, V, a, q, x=x, r=r, k=k: FX.cracks(p, V, x, q / .12, r, k, 0, .8 * np.exp(-q * 5))) for t0, x, r, k in ((.77, 24, 50, 3), (2.85, 92, 60, 4), (6.05, 250, 130, 5))], (t - .77, .45, lambda p, V, a, q: FX.ring(p, *V.at((24, 0)), 150 * V.s, a, .22)), (t - 2.85, .45, lambda p, V, a, q: FX.ring(p, *V.at((92, 0)), 160 * V.s, a, .22)), (t - 6.05, .6, lambda p, V, a, q: FX.ring(p, *V.at((250, 0)), 330 * V.s, a, .22)))
+    fx(c, V, *[(t - t0, 9., lambda p, V, a, q, x=x, r=r, k=k, d=d: FX.cracks(p, V, x, q / .12, r, k, 0, .8 * np.exp(-q * 5), d)) for t0, x, r, k, d in ((.77, 24, 60, 3, .25), (2.85, 92, 84, 4, 1.), (6.05, 250, 190, 5, 1.))], (t - .77, .45, lambda p, V, a, q: FX.ring(p, *V.at((24, 0)), 150 * V.s, a, .22)), (t - 2.85, .45, lambda p, V, a, q: FX.ring(p, *V.at((92, 0)), 160 * V.s, a, .22)), (t - 6.05, .6, lambda p, V, a, q: FX.ring(p, *V.at((250, 0)), 330 * V.s, a, .22)))
     if .765 < t < 1.75:   # the furrow his heels cut
         with big(c) as p: X, Y = V.at((-14, 0)); X2 = V.at((min(28., 42 - 14 * ease((t - .765) / .27)), 0))[0] + 26 * s; [p.fill(p.path([(X, Y + d), (X2, Y - 1.6 * s + d), (X2 + 3, Y + d), (X2, Y + 1.8 * s + d)]), (62, 26, 56)) or p.stroke([(X, Y + 1.6 * s + d), (X2, Y + 2.1 * s + d)], .7 * s, (255, 190, 150)) for d in (0, 5 * s)]
     for w, k, z in O.TEAM: x, d, p = O.pose(k, t); w == 'voss' and p.update(draw=4.28 < t < 4.755); w not in hide and man(c, V, w, x, d, alive_(kit(w, k, p, t, T), T, z, fear * (not (w == 'voss' and 4.1 < t < 5.6))), T, z)
@@ -117,7 +118,7 @@ def battle(c, t, cx, cy, s, T, hide=(), frozen=False, shake_=True, mood={}):
         if z: q_, v = z; v = AN.unit(v); pa = lambda q: V.at(q, 70 * np.clip((56 - q[0]) / 182, 0, 1)); a, b = v2(*pa(q_ - v * 60)), v2(*pa(q_)); e = AN.unit(b - a); m = v2(-e[1], e[0]) * s; q_ = p.path([a, b - e * 7 * s + m * 1.6, b + e * 6 * s, b - e * 7 * s - m * 1.6]); FX.plus(p, q_, FX.WIND[1], .9, 3); p.fill(q_, FX.WIND[3])
         if 4.45 < t < 4.76: X, Y = V.at((-130, 77), 70); FX.mcircle(p, 'aim', X, Y, 24 * s, T, ease((t - 4.45) / .1), 1., 1.2); gather(p, X, Y, T, .5, 50 * s, ((170, 250, 170), (240, 255, 220), (90, 210, 120)))
     F = [(t0, .7, lambda p, V, a, q, x=x, n=n: FX.puffs(p, *V.at((x, 2)), (24 + 2.6 * n) * V.s, a, 13 + int(n / 2), int(abs(x)) + 2, -.3, .2, size=.14, flat=.34), 0) for t0, x, n in O.PUFF[:-2] if not (x == -10 or 'kaen' in hide)]
-    F += TM.hit(.77, 36, 92, 44, FX.STAR, 2) + TM.hit(1.17, 24, 134, 58, FX.STAR, 3) + [(1.17, 2.4, lambda p, V, a, q: FX.chunks(p, V, 21, 124, q, 26, 9, 1.1, 8), 0), (1.17, .5, lambda p, V, a, q: FX.ring(p, *V.at((24, 134)), 120 * V.s, a, .9, FX.STAR, .1), 0)] + TM.hit(2.85, 92, 84, 44, FX.STONE, 5) + [(3.18, .62, lambda p, V, a, q: FX.boom(p, *V.at((124, 158)), 66 * V.s, a, 6), 0), (3.18, 2., lambda p, V, a, q: FX.chunks(p, V, 124, 150, q, 16, 6, 1., 6), 0)] + TM.hit(4.95, 56, 99, 22, FX.WIND, 7) + TM.hit(5.07, *O.EYE, 56, FX.STAR, 8) + [(5.07, 1.4, lambda p, V, a, q: FX.sparks(p, *V.at(O.EYE), 130 * V.s, a, 30, 9, 200, 60, FX.FIRE, .8), 0)] + TM.slam(6.05, 262, 150, 14, 1.0) + [(6.10, 1.5, lambda p, V, a, q: FX.puffs(p, *V.at((250, 2)), 230 * V.s, a, 40, 15, -.2, .2, size=.07, flat=.13), 0)]
+    F += TM.hit(.77, 36, 92, 44, FX.STAR, 2) + TM.hit(1.17, 24, 134, 58, FX.STAR, 3) + [(1.17, 9., lambda p, V, a, q: FX.chunks(p, V, 21, 124, q, 26, 9, 1.1, 8), 0), (1.17, .5, lambda p, V, a, q: FX.ring(p, *V.at((24, 134)), 120 * V.s, a, .9, FX.STAR, .1), 0)] + TM.hit(2.85, 92, 84, 44, FX.STONE, 5) + [(3.18, .62, lambda p, V, a, q: FX.boom(p, *V.at((124, 158)), 66 * V.s, a, 6), 0), (3.18, 9., lambda p, V, a, q: FX.chunks(p, V, 124, 150, q, 16, 6, 1., 6), 0)] + TM.hit(4.95, 56, 99, 22, FX.WIND, 7) + TM.hit(5.07, *O.EYE, 56, FX.STAR, 8) + [(5.07, 1.4, lambda p, V, a, q: FX.sparks(p, *V.at(O.EYE), 130 * V.s, a, 30, 9, 200, 60, FX.FIRE, .8), 0)] + TM.slam(6.05, 262, 150, 14, 1.0) + [(6.10, 1.5, lambda p, V, a, q: FX.puffs(p, *V.at((250, 2)), 230 * V.s, a, 40, 15, -.2, .2, size=.07, flat=.13), 0)]
     fx(c, V, *at(t, F))
     with big(c) as p: near_ = [(.775, (34, 92)), (1.17, (24, 134)), (3.18, (124, 158)), (5.07, O.EYE)]; [FX.radial(p, *V.at(z), T, 40, 96, (255, 250, 230), .55 * np.exp(-(t - a) * 9)) for a, z in near_ if a <= t < a + .16]
     [big_hit(k, t - a, *V.at(z)) for k, a, z in (('press', 1.17, (24, 134)), ('ink', 5.07, O.EYE))]; air(c, V, T, cx); return V
@@ -292,7 +293,7 @@ def yard2(c, t, cx, s, T, **k): V = View(cx, 0, s); yard(c, V, T); rock(c, V, T,
 def me(c, V, t, T, li=0.): x, d, p = F2.pose(FI.FIN, t); p.pop('prop', 0); dain(c, V, x, 1, dict(p, prop=None, cuff=1, mood='grim' if t < .45 else 'strain' if t < 1.42 else 'rage' if t < 2.7 else 'relief' if t < 3.3 else 'sad', wind=F2.wind(FI.FIN, t) + .3 * (t < 1.4), look=(.5, .7 if t < 2.7 else 0), blink=3.7 < t < 3.85), T)
 def stance(c, u, q, T):   # the foot comes down, the hips turn away from him, everything goes back into the hand
     k = ease((q - .45) / .6); shake(pulse(q, .34, 6., 6.) + 1.8 * k); V = yard2(c, q, 34 - 8 * u, 1.30 + .22 * ease(u), T); s = V.s; X, Y = V.at((6, 0)); Y += 4
-    with big(c) as p: p.glow(X, Y, 100 * s, (110, 160, 255), .45 * k); FX.mcircle(p, 'stars', X, Y, 74 * s, T, ease((q - .34) / .7), .22, .9 + .5 * k); FX.cracks(p, V, 14, (q - .34) / .15, 60, 3, 0, 0) if q > .34 else None
+    with big(c) as p: p.glow(X, Y, 100 * s, (110, 160, 255), .45 * k); FX.mcircle(p, 'stars', X, Y, 74 * s, T, ease((q - .34) / .7), .22, .9 + .5 * k); FX.cracks(p, V, 14, (q - .34) / .15, 84, 3, 0, 0, .25, RB.COLD_) if q > .34 else None
     planted(c, V, -66, T); me(c, V, q, T); fx_, fy = V.at(FI.fist_at(q))
     with big(c) as p: gather(p, fx_, fy, T, k, 130); FX.puffs(p, *V.at((34, 2)), 60 * s, (q - .34) / .6, 13, 9, 0, .25, COLD, size=.15, flat=.3); FX.ring(p, *V.at((34, 0)), 90 * s, (q - .34) / .4, .22, COLD)
     snow(c, V, T, 8., 1.6 * k)
@@ -308,7 +309,7 @@ def gaze(c, u, q, T):   # one look. He says it quietly
 def drive(c, u, q, T):   # down, and up: the ground breaks under the back foot, and the fist stays behind until the last moment
     t = 1.18 + q; up_ = ease((t - 1.42) / .45); shake(1.6 + pulse(t, 1.48, 8., 7.)); V = yard2(c, t, 28 + 66 * up_, 1.36 - .20 * up_, T); s = V.s
     with big(c) as p:
-        if t > 1.46: z = t - 1.46; X, Y = V.at((6, 0)); p.glow(X, Y, 120, (255, 226, 150), .8 * np.exp(-z * 6)); FX.mcircle(p, 'stars', X, Y + 4, 74 * s * (1 + 1.6 * z), T, 1, .22, max(0, 1.3 - 2.4 * z)); FX.cracks(p, V, 0, z / .1, 80, 4, 0, .3); FX.ring(p, *V.at((0, 0)), 170 * s, z / .45, .22, COLD)
+        if t > 1.46: z = t - 1.46; X, Y = V.at((6, 0)); p.glow(X, Y, 120, (255, 226, 150), .8 * np.exp(-z * 6)); FX.mcircle(p, 'stars', X, Y + 4, 74 * s * (1 + 1.6 * z), T, 1, .22, max(0, 1.3 - 2.4 * z)); FX.cracks(p, V, 0, z / .1, 90, 4, 0, .3, .25, RB.COLD_); FX.ring(p, *V.at((0, 0)), 170 * s, z / .45, .22, COLD)
     planted(c, V, -66, T)
     if t > 1.5:
         for b, al in ((.10, .16), (.066, .28), (.033, .42)): x, d, p_ = F2.pose(FI.FIN, max(1.46, t - b)); X, Y = V.at((x, 0)); AN.figure(c, X * 4, Y * 4, s * 4, 'dain', dict(p_, prop=None), 1, T, alpha=al, tint=(110, 160, 255))
@@ -347,7 +348,7 @@ def burst(c, u, q, T):   # it leaves through his back, and he is a thousand year
         for o, r, a in fly:   # stone, out through his back
             v = AN.unit(o - C0 + (30, 0)); z = o + v * (150 + 330 * r[0]) * a + (120 * a, 60 * a * r[1] - 420 * a * a); x, y = V.at((z[0], max(4, z[1]))); R = (4 + 8 * r[2]) * s * (1 - .5 * a); p.part(p.path([v2(x, y) + A(60 * i + 700 * a * (r[3] - .5)) * R * (.8 + .4 * r[i]) for i in range(6)]), ((18, 20, 44), (62, 74, 112), (128, 142, 176), (226, 238, 255)), R * .5, R * .18); r[4] > .55 and p.glow(x, y, R * 3, (150, 196, 255), .5 * (1 - a))
         for v, cols in ((330, FX.LIGHT), (230, FX.STAR)): 0 <= q < 1.2 and ring_side(p, X, Y, v * (1 - np.exp(-q * 3.2)), 1 - q / 1.2, cols)
-        FX.puffs(p, *V.at((210, 2)), 260 * s, (q - .06) / 1.3, 44, 7, .2, .25, COLD, size=.065, flat=.2); FX.puffs(p, *V.at((190, 2)), 200 * s, (q - .4) / 1.2, 34, 8, 0, .2, COLD, size=.065, flat=.14); FX.cracks(p, V, 110, q / .15, 130, 5, 0, .5 * w); w > .05 and p.glow(X, Y, 240, (190, 216, 255), .95 * w); FX.star(p, X, Y, 90, q / .26, FX.LIGHT, 5, 13); q < .25 and FX.radial(p, X, Y, T, 80, 80, (240, 246, 255), .9)
+        FX.puffs(p, *V.at((210, 2)), 260 * s, (q - .06) / 1.3, 44, 7, .2, .25, COLD, size=.065, flat=.2); FX.puffs(p, *V.at((190, 2)), 200 * s, (q - .4) / 1.2, 34, 8, 0, .2, COLD, size=.065, flat=.14); FX.cracks(p, V, 110, q / .15, 170, 5, 0, .5 * w, .25, RB.COLD_); w > .05 and p.glow(X, Y, 240, (190, 216, 255), .95 * w); FX.star(p, X, Y, 90, q / .26, FX.LIGHT, 5, 13); q < .25 and FX.radial(p, X, Y, T, 80, 80, (240, 246, 255), .9)
     planted(c, V, -66, T); me(c, V, t, T)
     with big(c) as p: FX.puffs(p, *V.at((86, 2)), 74 * s, (q - FI.FALL_) / .7, 16, 9, 0, .25, COLD, size=.15, flat=.3); FX.ring(p, *V.at((86, 0)), 100 * s, (q - FI.FALL_) / .4, .22, COLD); ash(p, [(V.at((40 + 270 * a, 0))[0] + 26 * np.sin(T * 2 + 9 * b), V.at((0, 30 + 200 * b))[1] - 30 * q * (1 + d), 1.2 - q * .45) for a, b, d in np.random.default_rng(8).uniform(0, 1, (90, 3)) if q > .3 * d])
     snow(c, V, T, 8 + 110 * w); POST['white'] = .9 * np.exp(-q * 12); POST['split'] = 10 * np.exp(-q * 5)

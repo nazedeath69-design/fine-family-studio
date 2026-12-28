@@ -50,7 +50,7 @@ This is sample 6, as it is: the sealing, "I could have left on the first day", t
 **2:15 Dark.** Tears first, then something else. DAIN: "ALDRIC!"
 Dain lifts the stone lid with one finger. Light. He steps up to leave. **Knock.** The whole floor jumps. Below them is a second seal, as wide as a city.
 - DEMON KING: "Go, if you like. I am not the prisoner. I am the lid."
-- DAIN (telling): "It wakes when it hears strength. And I had never been so angry."
+- DAIN (telling): "It wakes when it hears strength. And I had never been so angry. (He strikes the floor with his fist: it breaks into a crater, and right under it the eye opens.)"
 
 He looks at the sky once.
 - DAIN (telling): "Up there, they were already singing."
