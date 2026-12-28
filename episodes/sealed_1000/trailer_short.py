@@ -17,7 +17,7 @@ text = OA.text; mute = lambda *a, **k: 0
 SH = {n: (OA.DRAW[n], s[0]) for n, s in zip(OA.SHOT, OA.O.SHOTS)}; SH.update({s[0]: (s[2], s[1]) for s in P2.SHOTS2 if s[0] not in SH})
 g = lambda i, x=0.: d_(i) + x
 CUT = [('smile', 1.45, .0, .78, (960, 960), (1.02, 1.10)), ('closing', 1.7, .05, 1., (930, 960), (1., 1.)), ('m999', g(0, .35) - 3.15, 0., 1.65, (960, 960), (1., 1.)),
-       ('lid', g(1, .55), .75, 1., (1000, 1000), (1., 1.06)), ('kick0', 1.0, .85, 1., (900, 960), (1., 1.)), ('duel', 1.5, .45, 1., (800, 800), (1., 1.)), ('wrong', 1.3, 1.1, 1., (900, 1000), (1., 1.)),
+       ('lid', g(1, .55), .75, 1., (890, 900), (1., 1.04)), ('kick0', 1.0, .85, 1., (590, 660), (1., 1.)), ('duel', 1.5, .45, 1., (800, 800), (1., 1.)), ('wrong', 1.3, 1.1, 1., (740, 860), (1., 1.)),
        ('launch', 1.7, .55, 1., (900, 1050), (1., 1.)), ('cheer', g(32, .25) - 1.7, .1, .85, (1000, 1000), (1., 1.04)), ('sweep', g(33, .85), .35, 1., (640, 640), (1., 1.12)),
        ('seal', 1.0, .2, 1., (960, 960), (1., 1.)), ('turn', 1.75, .1, 1., (960, 960), (1., 1.)), ('stance', g(34, .5) - 2.75, .2, 1., (900, 900), (1.05, 1.15)),
        ('gaze', 1.0, .1, 1., (960, 960), (1., 1.08)), ('drive', .55, .18, 1., (900, 1050), (1., 1.)), ('lens', .32, 0., 1., (960, 960), (1., 1.)), ('core', .55, .03, 1., (1100, 1100), (1., 1.)), ('burst', 1.9, 0., 1., (1000, 900), (1., 1.)),
@@ -46,7 +46,7 @@ def words(o, T):
                 else: l = (l + ' ' + w).strip()
             R.append(l); [text(c, r, 'AlegreyaSans-ExtraBold.ttf', 82, 540, 1330 + 92 * k, (255, 255, 255), (8, 8, 22), 18) for k, r in enumerate(R)]; o = np.asarray(S.toarray())[..., 2::-1].copy()
     q = T - at_('gaze') - .1
-    return NA.light(o, 'FIRST STAR', q, 1.0, NA.art('FIRST STAR', q, 1.0, W, H, ['FIRST', 'STAR'], 530, 1260, 430, -8.)) if 0 <= q < 1.0 else o
+    return NA.light(o, 'FIRST STAR', q, 1.0, NA.art('FIRST STAR', q, 1.0, W, H, ['FIRST', 'STAR'], 540, 1500, 370, -8.)) if 0 <= q < 1.0 else o
 final = lambda T: words(raw(T), T)
 def check():
     bad = [(n, 'plays past the end of its shot') for n, l, q0, r, *_ in CUT if n in SH and q0 + l * r > SH[n][1] + .15] + [(n, 'too short') for n, l, *_ in CUT if l < .2] + [(a, b, 'voices overlap') for (t, a), (v, b) in zip(SAY, SAY[1:]) if t + d_(a) > v]
