@@ -44,3 +44,6 @@ Sounds: Gregor Quendel "Free Cinematic Sound Effects" (CC BY 4.0), copyc4t "Arch
 - The cloth remembers the last picture, so film frames must be drawn in order. A render that starts in the middle first calls `cloth.warm(final, start)` (`opening_anime.part` does it).
 - Whoever calls `AN.figure` directly gives `q['at'] = (x, 0)`, where the figure stands in the world. `man()` does it already. Echoes (`alpha` below 1) borrow the cloth and never move it.
 - Every shot calls `cloth.scene(name)`: nothing is carried over a cut.
+- He turns round: `cloth.py` mirrors the cape with him (`S['f']`), so it never curls up like a hook. A turn on the spot also takes a few frames with `yaw` (`mender.turn_`).
+- **Part 4 (28 Dec)**: `part4_anime.py check | still | sheet | part | mix`, "The sweeper and the mender". People and the yard in five seasons in `temple.py`; shots in `mender.py` (yard, bridge to the golem, soup, cup), `luck.py` (the bad-luck fight) and `seasons.py` (a year); the golem fight is the opening's own, as one block. Sound in `part4_score.py`, its fight sound cut from the opening's mix (`OPENING_MIX`). The broom has seven seals before the golem and six after.
+- `anime.seams_`: the gold in Dain's arm starts at the elbow; it never sticks out past a bent arm.

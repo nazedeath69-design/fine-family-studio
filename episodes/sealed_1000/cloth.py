@@ -9,9 +9,11 @@ def scene(k):
 def gust(t, k, c, air):   # the wind is never even: slow waves that run down the cloth
     a = .30 * abs(air) + 7; return a * (math.sin(2.1 * t - .8 * k + c) + .6 * math.sin(5.3 * t - 1.5 * k + 2 * c)), a * .8 * (math.sin(3.4 * t - 1.1 * k + 1.7 * c) + .5 * math.sin(7.1 * t - 1.7 * k + c))
 class Cloth:
-    def __init__(s, t, S): s.t, s.w, s.vx = t - 1.3, S['w'], 0.; s.P = [[(x - S['f'] * 1.5 * j, y - l * j) for j in range(S['n'])] for (x, y), l in zip(S['roots'], S['l'])]; s.V = [[(0., 0.)] * S['n'] for _ in S['l']]; s.root = S['roots']; s.go(t, S)
+    def __init__(s, t, S): s.t, s.w, s.vx, s.f = t - 1.3, S['w'], 0., S['f']; s.P = [[(x - S['f'] * 1.5 * j, y - l * j) for j in range(S['n'])] for (x, y), l in zip(S['roots'], S['l'])]; s.V = [[(0., 0.)] * S['n'] for _ in S['l']]; s.root = S['roots']; s.go(t, S)
     def near(s, S): return math.dist(s.root[0], S['roots'][0])
     def go(s, t, S):
+        if S['f'] != s.f:   # he turned round: his cape turns with him, still swinging
+            s.f, m = S['f'], 2 * sum(x for x, _ in s.root) / len(s.root); s.root, s.P, s.V = [(m - x, y) for x, y in s.root], [[(m - x, y) for x, y in P] for P in s.P], [[(-x, y) for x, y in V] for V in s.V]
         dt = t - s.t; r0, r1 = s.root, S['roots']; jump = [max(0., 1 - 30 / max(1e-6, math.dist(a, b))) for a, b in zip(r0, r1)]   # faster than cloth can follow: it is carried along
         s.P = [[(x + (b[0] - a[0]) * j, y + (b[1] - a[1]) * j) for x, y in P] for P, a, b, j in zip(s.P, r0, r1, jump)]; r0 = [(a[0] + (b[0] - a[0]) * j, a[1] + (b[1] - a[1]) * j) for a, b, j in zip(r0, r1, jump)]
         m = max(1, math.ceil(dt / H_ - 1e-6)); h = dt / m; s.vx += (S['f'] * (r1[0][0] - r0[0][0]) / dt - s.vx) * min(1, dt / .08)
@@ -69,6 +71,8 @@ if __name__ == '__main__':
     for i in range(1, 13): P = drape('a', i / 24, S(12 * i, w=1.))
     run = hem(P, 144); assert run < rest - 12, (rest, run)   # he runs: it streams out behind him
     Z = [hem(drape('a', (12 + i) / 24, S(144)), 144) for i in range(1, 60)]; assert max(Z) > rest - 6 and abs(Z[-1] - rest) < 9, (rest, max(Z), Z[-1])   # he stops: it swings through and comes to rest
+    for i in range(6): P = drape('b', i / 24, S(0))
+    P = drape('b', .25, S(-6, f=-1)); assert abs(hem(P, 0) + rest) < 12, (rest, hem(P, 0))   # he turns round: it hangs behind him at once
     n = len(SEEN); assert drape('a', (12 + 59) / 24, S(144)) is SEEN[0][1].P and len(SEEN) == n   # drawn twice in one picture, moved once
     for i in range(60, 100): P = drape('a', (12 + i) / 24, S(144, y=30.))
     assert min(y for q in P for _, y in q) > .99 and all(abs(math.dist(q[k], q[k - 1]) - 9) < 4.5 for q in P for k in range(1, 6)); print('ok')   # he kneels: on the ground, not through it, and no longer than it was
