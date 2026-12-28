@@ -48,7 +48,7 @@ def boulders(img, V_):   # small rocks lying about, far ones slower: they give t
 def near_rocks(img, V_, k=2.6, at=None):   # dark shapes right in front of the lens; at = world x of each, else a row of them to walk past
     im = Image.new('L', (W, H)); d = ImageDraw.Draw(im)
     for n, x in enumerate(at if at is not None else [-72 + 172 * n for n in range(-6, 9)]):
-        X = 240 + (x - V_.cx) * V_.s * k; w, h = 74 * V_.s, (34 + 13 * (n % 3)) * V_.s
+        X = 240 + (x - V_.cx) * V_.s * k; w, h = 74 * V_.s, (23 + 9 * (n % 3)) * V_.s
         if -200 < X < W + 200: d.polygon([(X - w, H + 4), (X - w * .7, H - h * .5), (X - w * .2, H - h), (X + w * .3, H - h * .8), (X + w * .8, H - h * .35), (X + w * 1.1, H + 4)], fill=255)
     a = np.asarray(im.filter(ImageFilter.GaussianBlur(3)), np.float32) / 255; img = img.copy(); img[a > .25 + .5 * BAYER] = (30, 16, 34); return img
 def motes(img, T, cam=0.):   # warm dust in the last light, not snow

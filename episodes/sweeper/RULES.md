@@ -70,3 +70,12 @@ Short rules from the research, and where each one lives in the code. ✔ = page 
 - The question is never "does he win" but "what does it cost, and what does he do with it" ([Rhyan Aneev ✔](https://rhyananeev.substack.com/p/writing-overpowered-protagonists)).
 - One person nearly finds out (in our script: the child). The danger must be real, or hiding is only a pose. Both from blogs, no strong source.
 - Each film its own shape; YouTube doesn't pay for mass-made, template stories ([YouTube Help](https://support.google.com/youtube/answer/1311392?hl=en)).
+
+## Added on 28 Dec 2026 (sample 5; code in `../sealed_1000`)
+- **Characters** are painted in the director's sheet style, but our own: soft muted tones, one lighter patch up left, thin dark lines in the colour of the piece (never black), small quiet eyes, big hands and boots, piping on every hem. Paint each piece once, large, and move it on the skeleton. Never cut a piece out of a reference picture.
+- **The Gatekeeper keeps his drawn look** and the close-up faces stay those of sample 3 (both chosen by the director).
+- **Charge before a big blow**: plant the foot, load the hips, close the fist, light runs in, one look, then go. The force starts in the back foot; the fist is the last thing to leave. Cuts on the last blow: wide, fist, eyes, leap, into the lens, contact, wide again.
+- **Named attacks**: the hero says the name, the big card comes with the first word, the last word lands on the blow. At most one name per person per fight. The quiet name is the strongest one: keep it for the hero.
+- **Camera**: one smooth path per shot with a slow start and stop; a shake is a short pulse on contact, never a constant wobble. Before something huge appears the ground speaks first: three growing pulses, stones that jump, a low rumble cut into beats (phones cannot play a steady low tone).
+- **Sound of the last blow**: the force climbs for two seconds, 80 ms of near silence, then the loudest hit of the film. The war horn is kept for that one moment.
+- **Magic circles** say whose power it is and how far it has come: they grow ring by ring and lock with a click.

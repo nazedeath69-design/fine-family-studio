@@ -1,0 +1,126 @@
+[
+ {
+  "who": "nar",
+  "text": "My best friend sealed me underground|for a thousand years.",
+  "say": "My best friend... sealed me underground. For a thousand years.",
+  "voice": "dain",
+  "act": "dry and tired, a small bitter smile, quiet, telling it to one friend",
+  "seed": 1
+ },
+ {
+  "who": "nar",
+  "text": "I could have left on the first day.",
+  "say": "I could have left on the first day.",
+  "voice": "dain",
+  "act": "soft, almost amused, admitting a secret",
+  "seed": 3
+ },
+ {
+  "who": "nar",
+  "text": "Aldric had the face.",
+  "say": "Aldric had the face.",
+  "voice": "dain",
+  "act": "fond and teasing, light, at an easy pace",
+  "seed": 3
+ },
+ {
+  "who": "nar",
+  "text": "Seris had the fire.",
+  "say": "Seris had the fire.",
+  "voice": "dain",
+  "act": "fond and warm, a little impressed, at an easy pace",
+  "seed": 2
+ },
+ {
+  "who": "nar",
+  "text": "Voss never missed.",
+  "say": "Voss never missed.",
+  "voice": "dain",
+  "act": "dry respect, matter of fact, at an easy pace",
+  "seed": 2
+ },
+ {
+  "who": "nar",
+  "text": "And I just stood in front.",
+  "say": "And I... just stood in front.",
+  "voice": "dain",
+  "act": "modest, a shrug in the voice",
+  "seed": 1
+ },
+ {
+  "who": "nar",
+  "text": "Mostly.",
+  "say": "Mostly.",
+  "voice": "dain",
+  "act": "dry joke, amused, short",
+  "seed": 1
+ },
+ {
+  "who": "aldric",
+  "text": "One cut! Did you see that?",
+  "say": "One cut! Did you see that?!",
+  "voice": "aldric",
+  "act": "thrilled, laughing, shouting to his friends",
+  "seed": 4,
+  "pause": 0.25
+ },
+ {
+  "who": "dain",
+  "text": "Beautiful.",
+  "say": "Beautiful.",
+  "voice": "dain",
+  "act": "flat, polite, hiding a smile",
+  "seed": 3
+ },
+ {
+  "who": "nar",
+  "text": "Five of us went to kill a king.",
+  "say": "Five of us... went to kill a king.",
+  "voice": "dain",
+  "act": "warm memory, a storyteller, slightly wistful",
+  "seed": 2
+ },
+ {
+  "who": "nar",
+  "text": "Dust.",
+  "say": "Dust.",
+  "voice": "dain",
+  "act": "annoyed at the housework, dry, short",
+  "seed": 3
+ },
+ {
+  "who": "aldric",
+  "text": "SUNFALL!",
+  "say": "Sun... FALL!",
+  "voice": "aldric",
+  "act": "a battle cry, shouting the name of his attack at full power",
+  "seed": 3,
+  "pause": 0.2
+ },
+ {
+  "who": "seris",
+  "text": "EMBER ROSE!",
+  "say": "Ember... ROSE!",
+  "voice": null,
+  "act": "A young woman with a rich, fiery voice, shouting the name of her fire spell at full power, fierce battle cry",
+  "seed": 3,
+  "pause": 0.2
+ },
+ {
+  "who": "voss",
+  "text": "STILLWIND",
+  "say": "Stillwind.",
+  "voice": null,
+  "act": "A calm man with a deep, dark, quiet voice, very close, concentrated, saying one word before he lets an arrow go",
+  "seed": 4
+ },
+ {
+  "who": "dain",
+  "text": "FIRST STAR",
+  "say": "First... Star.",
+  "voice": "dain",
+  "act": "low, calm and dangerous, absolutely certain, slow",
+  "seed": 3,
+  "pause": 0.35
+ }
+]

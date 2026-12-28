@@ -1,0 +1,30 @@
+# The people of this film speak: VoxCPM2 (Apache-2.0, free, local) acts every line after a direction. Setup: see ../horror_shorts/cast/act.py.
+#   VOX_MODEL=<folder> python3 speak.py design <who> <seed> out.wav | takes <folder> [line ...] | pick <folder> (the chosen seeds -> voice/, dur.json; `pause` = longest silence kept inside a line)    lines.json: who, text (| = new subtitle), say (what is really spoken), act, seed. Voices are invented, nobody real: voices/<who>.wav
+import sys, os, json, types, torch, librosa, numpy as np, soundfile as sf
+from importlib.machinery import ModuleSpec
+for m in ('torchaudio', 'modelscope', 'modelscope.pipelines', 'modelscope.utils', 'modelscope.utils.constant'): sys.modules[m] = types.ModuleType(m); sys.modules[m].__spec__ = ModuleSpec(m, None)   # only for the denoiser, not used here
+sys.modules['modelscope.pipelines'].pipeline = sys.modules['modelscope.utils.constant'].Tasks = None; torch.jit.script = getattr(torch.jit, 'script', lambda f: f)
+D = os.path.dirname(os.path.abspath(__file__))
+WHO = dict(dain=('A man of about thirty-five with a warm, low, slightly rough voice. Relaxed and dry, a little tired, telling an old story to one friend by a fire, close to the microphone, natural pauses', "So, here is the thing nobody ever asks me. You spend a thousand years in the dark, and you'd think you would come out angry. I didn't, really. I came out... hungry, mostly. And a bit worried about the garden."),
+           aldric=('An older man with a very deep bass voice, slow and heavy, chest resonance, calm and sure of himself, a smile in the voice', "Listen to me, my friends. We have walked a long road together, the five of us. Tomorrow they will write songs about this place. And I will make sure they spell my name right."))
+def trim(w): _, (a, b) = librosa.effects.trim(w, top_db=38); return w[max(0, a - 960):b + 3400]   # 48 kHz
+def pick(folder):   # word.json: where the word after the longest pause begins, so a called blow can land on it
+    L = json.load(open(f'{D}/lines.json')); du, w2 = [], []; os.makedirs(f'{D}/voice', exist_ok=True)
+    for i, l in enumerate(L):
+        w, _ = librosa.load(f"{folder}/{i:02d}_{l['seed']}.wav", sr=48000); iv = librosa.effects.split(w, top_db=26, frame_length=1440, hop_length=480); g, k = max([(b[0] - a[1], j) for j, (a, b) in enumerate(zip(iv, iv[1:]))] or [(0, -1)]); on = iv[k + 1][0]; cut = int(g - l.get('pause', 9) * 48000)
+        if cut > 0:   # silence out of the middle of the gap, with a 10 ms crossfade
+            m = (iv[k][1] + iv[k + 1][0] - cut) // 2; f = np.linspace(0, 1, 480); w = np.concatenate([w[:m - 480], w[m - 480:m] * (1 - f) + w[m + cut - 480:m + cut] * f, w[m + cut:]]); on -= cut
+        sf.write(f'{D}/voice/{i:02d}.wav', w / np.abs(w).max() * .9, 48000, subtype='PCM_16'); du.append(round(len(w) / 48000, 3)); w2.append(round(on / 48000, 3))
+    json.dump(du, open(f'{D}/voice/dur.json', 'w')); json.dump(w2, open(f'{D}/voice/word.json', 'w')); print(du, w2, sep='\n')
+if __name__ == '__main__':
+    if sys.argv[1] == 'pick': pick(sys.argv[2]); sys.exit()
+    torch.set_num_threads(4); from voxcpm import VoxCPM
+    M = VoxCPM.from_pretrained(os.environ['VOX_MODEL'], load_denoiser=False, optimize=False, device='cpu'); c, A_ = sys.argv[1], sys.argv[2:]
+    if c == 'design':
+        who, out = A_[0], A_[-1]; d, t = WHO[who]
+        for s in A_[1:-1]: torch.manual_seed(int(s)); sf.write(out.replace('.wav', f'_{s}.wav'), trim(M.generate(text=f'({d}){t}', cfg_value=2., inference_timesteps=10)), 48000, subtype='PCM_16'); print(who, s, flush=True)
+    if c == 'takes':
+        L = json.load(open(f'{D}/lines.json')); os.makedirs(A_[0], exist_ok=True)
+        for i in [int(x) for x in A_[1:]] or range(len(L)):
+            l = L[i]
+            for s in l.get('seeds', [l['seed']] if 'seed' in l else [1, 2, 3]): torch.manual_seed(s); sf.write(f'{A_[0]}/{i:02d}_{s}.wav', trim(M.generate(text=f"({l['act']}){l['say']}", **(dict(reference_wav_path=f"{D}/voices/{l['voice']}.wav") if l['voice'] else {}), cfg_value=l.get('cfg', 2.), inference_timesteps=10)), 48000, subtype='PCM_16'); print(i, s, flush=True)

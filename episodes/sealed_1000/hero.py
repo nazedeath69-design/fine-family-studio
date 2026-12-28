@@ -129,6 +129,7 @@ def cloak(n, who, T, sd, up, w, t, l, mat, b, wide=1., lining=None, ragged=0, st
     return at
 def hero(L, x, y, s, who='kaen', p=REST, d=1, li=1., light=(-.5, -.8), aura=0.):   # see cast.fig: the same joints, the same units
     if who not in WHO: return fig(L, x, y, s, who, p, d, li, light, aura)
+    if s < 4 and 'face' not in p: import puppet; return puppet.figure(L, x, y, s, who, p, d, li)   # painted pieces; the drawing below only for very big close-ups
     F = Layer(); o = _hero(F, x, y, s, who, p, d, li, light); k = F.m > 0; L.m[k], L.s[k], L.e[k] = F.m[k], F.s[k], F.e[k]; return o   # on a sheet of its own, so the dark line goes round this person only
 def _hero(L, x, y, s, who, p, d, li, light):
     s = float(s); c = WHO[who]; n = Pen(L, x, y, s, d, light, li); t = CLOCK[0] + dict(aldric=.3, seris=.8, voss=1.3, mirelle=1.9).get(who, 0); w = p['wind']; hip = np.array(p['hip'], float); up = A(90 - p['lean']); sd = np.array((up[1], -up[0])); nk = hip + up * 30; T = hip + up * 26; W_ = c['wide']; coat, trim, tb = c['coat'], c['trim'], c['tb']; ST = lambda k, m, v, g=0.: L.put(k, m, (v + .5) / 8 * li, g)
