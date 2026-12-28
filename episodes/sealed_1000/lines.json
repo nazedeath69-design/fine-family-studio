@@ -166,11 +166,7 @@
   "act": "very quiet, gently surprised, then full of pity",
   "voice": "king",
   "pause": 0.8,
-  "seeds": [
-   1,
-   2,
-   3
-  ]
+  "seed": 3
  },
  {
   "who": "dain",
@@ -231,11 +227,7 @@
   "act": "quiet, close, bitter, the old anger still under the voice",
   "voice": "dain",
   "pause": 0.6,
-  "seeds": [
-   1,
-   2,
-   3
-  ]
+  "seed": 1
  },
  {
   "who": "king",
@@ -253,11 +245,7 @@
   "act": "a patient old teacher, grave and kind, slow",
   "voice": "king",
   "pause": 0.6,
-  "seeds": [
-   1,
-   2,
-   3
-  ]
+  "seed": 3
  },
  {
   "who": "king",
@@ -328,11 +316,7 @@
   "act": "warm, friendly, a trusted friend, a hand on the shoulder, relaxed",
   "voice": "aldric",
   "pause": 0.4,
-  "seeds": [
-   1,
-   2,
-   3
-  ]
+  "seed": 2
  },
  {
   "who": "dain",
@@ -341,11 +325,7 @@
   "act": "frightened, begging two friends for help, quiet, the voice breaking",
   "voice": "dain",
   "pause": 0.6,
-  "seeds": [
-   1,
-   2,
-   3
-  ]
+  "seed": 2
  },
  {
   "who": "dain",
@@ -354,11 +334,7 @@
   "act": "deeply hurt, close to tears, anger rising, teeth together",
   "voice": "dain",
   "pause": 0.4,
-  "seeds": [
-   1,
-   2,
-   3
-  ]
+  "seed": 3
  },
  {
   "who": "aldric",
@@ -367,24 +343,16 @@
   "act": "soft, smiling, cruel, completely calm, no shame",
   "voice": "aldric",
   "pause": 0.7,
-  "seeds": [
-   1,
-   2,
-   3
-  ]
+  "seed": 2
  },
  {
   "who": "dain",
-  "text": "ALDRIC!",
-  "say": "ALDRIIIC!",
-  "act": "screaming the name of the man who betrayed him, pure rage and heartbreak, at full power, hoarse",
+  "text": "Aldric!|ALDRIC!",
+  "say": "Aldric! ... Aldric!!",
+  "act": "screaming the name of the man who betrayed him at the top of his lungs, rage and heartbreak, hoarse",
   "voice": "dain",
-  "pause": 0.2,
-  "seeds": [
-   1,
-   2,
-   3
-  ]
+  "pause": 0.5,
+  "seed": 4
  },
  {
   "who": "nar",
@@ -393,11 +361,7 @@
   "act": "low, bitter, cold, slow, holding hatred back",
   "voice": "dain",
   "pause": 0.5,
-  "seeds": [
-   1,
-   2,
-   3
-  ]
+  "seed": 2
  },
  {
   "who": "nar",
@@ -406,11 +370,7 @@
   "act": "low, cold, full of hatred kept quiet, slow",
   "voice": "dain",
   "pause": 0.5,
-  "seeds": [
-   1,
-   2,
-   3
-  ]
+  "seed": 2
  },
  {
   "who": "nar",
@@ -419,10 +379,6 @@
   "act": "quiet, ice cold, dangerous, a promise of revenge, slow",
   "voice": "dain",
   "pause": 0.4,
-  "seeds": [
-   1,
-   2,
-   3
-  ]
+  "seed": 2
  }
 ]

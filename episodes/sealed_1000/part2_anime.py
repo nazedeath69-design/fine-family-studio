@@ -138,7 +138,7 @@ thanks = dface(39, 'aldric', lambda q: dict(lid=.4, look=5, brow=.2, mouth=4) if
 def scream(c, u, q, T):   # the lid is shut. DAIN: ALDRIC!
     a = AT[40] - st2('scream'); h = q - a; on = 0 < h < d_(40); e = ease(h / .25) * (h > 0); z = 1.0 + .30 * e + .05 * u; shake(.4 + 5 * on * np.exp(-max(0, h) * .8)); c.clear(C4((4, 5, 11)))
     with big(c) as p: p.glow(240, 150, 190, (60, 80, 170), .30); on and FX.radial(p, 240, 140, T, 50, 150, (120, 150, 255), .5)
-    face(c, 'dain', 0, 2, z, DIM(.50 - .2 * e, .70 - .2 * e, (4, 5, 14)), (90, 124, 230), 1., **(dict(lid=.9, brow=1.2, mouth=7) if q < a * .55 else dict(lid=.6, brow=-.4, mouth=5) if h < 0 else dict(lid=1., brow=-1.4, mouth=6, power=.8) if on else dict(lid=.6, brow=-1.4, mouth=5, power=1.))); tear(c, 2, z, q / 1.1); tear(c, 2, z, q / 1.1 - .4, 1); POST['split'] = 7 * on * np.exp(-max(0, h) * 2)
+    face(c, 'dain', 0, 2, z, DIM(.50 - .2 * e, .70 - .2 * e, (4, 5, 14)), (90, 124, 230), 1., **(dict(lid=.9, brow=1.2, mouth=7) if q < a * .55 else dict(lid=.6, brow=-.4, mouth=5) if h < 0 else dict(lid=1., brow=-1.4, mouth=6 if lev(40, T) > .10 else 5, power=.8) if on else dict(lid=.6, brow=-1.4, mouth=5, power=1.))); tear(c, 2, z, q / 1.1); tear(c, 2, z, q / 1.1 - .4, 1); POST['split'] = 7 * on * np.exp(-max(0, h) * 2)
 def held(c, u, q, T):   # MIRELLE runs; he holds her back
     V = View(-120 + 26 * ease(q), 14, 1.75); hall(c, V, T, .8); shake(1.6 * pulse(q, .55, 1., 3.)); pull = ease((q - .5) / .2); x = lerp(-240, -128, ease(q / .55) ** 1.0) - 7 * pull * np.exp(-3 * max(0, q - .55)); X, Y = V.at((-20, 0))
     with big(c) as p: p.glow(X, Y, 220, (255, 170, 60), .6); FX.mcircle(p, 'lock', X, Y, 100 * V.s, T * .3, 1., .24, 1.5)
@@ -337,7 +337,7 @@ def friend(c, u, q, T):   # He was the best friend I ever had
     with soft(c, 9): cell(c, V, T, .9)
     e = q > .9; face(c, 'dain', 4, 8 - 4 * u, 1.02 + .05 * u, DIM(.18, .42, (8, 8, 30)), (255, 190, 110), lid=.5 if not e else .62, look=-3 if not e else 0, mouth=0 if q < n_('friend') - 1.9 else 3, brow=1.1 if q < n_('friend') - 1.7 else .8)
 def three(c, u, q, T):   # DAIN (telling): And I had three old friends
-    V = aim(-140, 80, 1.9 + .25 * ease(u), 138); cell(c, V, T, .45, 0, lamp=(340, 170), hot=.9 * ease((q - .6) / 1.2)); man(c, V, 'kaen', -88, -1, dict(P(), hip=(0, 45), nh=(lerp(12, 34, ease((q - .3) / .7)), lerp(42, 84, ease((q - .3) / .7))), fh=(-6, 42), lean=5, prop=None, cuff=1, mood='cold', look=(.8, .4), wind=.1), T, 0, WARM, .45, .4)
+    V = aim(-140, 80, 1.9 + .25 * ease(u), 138); cell(c, V, T, .45, 5200, lamp=(340, 170), hot=.9 * ease((q - .6) / 1.2)); man(c, V, 'kaen', -88, -1, dict(P(), hip=(0, 45), nh=(lerp(12, 34, ease((q - .3) / .7)), lerp(42, 84, ease((q - .3) / .7))), fh=(-6, 42), lean=5, prop=None, cuff=1, mood='cold', look=(.8, .4), wind=.1), T, 0, WARM, .45, .4)
 def cold(c, u, q, T):   # left to visit
     c.clear(C4((4, 5, 11)))
     with big(c) as p: p.glow(240, 200, 230, (255, 120, 40), .30)
