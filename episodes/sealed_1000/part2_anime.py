@@ -16,7 +16,9 @@ def seq(K, q):   # poses in time: (when, pose, snap). Hips first, the hands a li
         w = float(f(np.clip(u / .85, 0, 1) if k in ('hip', 'lean', 'nf', 'ff') else np.clip((u - .15) / .85, 0, 1))); z = a[1].get(k, REST_.get(k, 0)); o[k] = v if isinstance(v, str) or v is None else tuple(np.array(z, float) * (1 - w) + np.array(v, float) * w) if isinstance(v, tuple) else z + (v - z) * w
     return o
 REST_ = P(); KNEEL = P(hip=(0, 17), nf=(-15, 1), ff=(-11, 1), lean=4, nh=(14, 27), fh=(16, 26), prop=None); GUARD = P(hip=(0, 42), lean=6, nf=(-13, 0), ff=(15, 0), nh=(14, 50), fh=(23, 57), prop=None, twist=.2)
-LOAD = dict(hip=(-8, 38), lean=-5, nh=(-16, 52), fh=(24, 56), nf=(-16, 0), ff=(13, 0), twist=-.9); PUNCH = dict(hip=(8, 40), lean=15, nh=(41, 60), fh=(-6, 46), nf=(-20, 0), ff=(20, 0), twist=.95); CHAMB = dict(hip=(1, 47.5), lean=-9, nh=(6, 56), fh=(17, 60), nf=(9, 30), ff=(1, 0), twist=0.); KICK = dict(hip=(2, 48), lean=-32, nh=(-12, 66), fh=(-22, 46), nf=(41, 62), ff=(-2, 0), twist=-.6); LOW = dict(hip=(-3, 25), lean=22, nh=(22, 8), fh=(8, 34), nf=(38, 2), ff=(-9, 0), twist=.5); RISE_ = dict(hip=(5, 48), lean=-7, nh=(17, 95), fh=(-8, 44), nf=(12, 7), ff=(-6, 0), twist=.8)
+LOAD = dict(hip=(-6, 38), lean=-5, nh=(-14, 52), fh=(26, 56), nf=(-13, 0), ff=(15, 0), twist=-.9); PUNCH = dict(hip=(8, 40), lean=15, nh=(41, 60), fh=(-6, 46), nf=(-13, 0), ff=(15, 0), twist=.95)
+# the kicks: the front foot stays where it is in GUARD, the hips go over it
+CHAMB = dict(hip=(14, 47.5), lean=-9, nh=(18, 56), fh=(29, 60), nf=(26, 31), ff=(15, 0), twist=0.); KICK = dict(hip=(16, 48), lean=-32, nh=(2, 66), fh=(-8, 46), nf=(55, 62), ff=(15, 0), twist=-.6); LOW = dict(hip=(20, 25), lean=22, nh=(45, 8), fh=(31, 34), nf=(59, 2), ff=(15, 0), twist=.5); COIL = dict(LOW, hip=(16, 29), nf=(30, 9), twist=0.); RISE_ = dict(hip=(20, 48), lean=-7, nh=(32, 95), fh=(7, 44), nf=(27, 7), ff=(15, 0), twist=.8)
 def lev(i, T):   # how open the mouth is that says line i
     t = T - AT.get(i, 1e9)
     if not 0 <= t < d_(i) or os.environ.get('DUR'): return 0.
@@ -283,18 +285,18 @@ def stomp(ok):   # a step: dust everywhere, or none
 def kick(ok):   # the foot stops a hand's width from the flame
     def f(c, u, q, T):
         t = 3 * BT if not ok else 4 * BT; h = q - t; V = aim(14, 58, 2.5, 140); cell(c, V, T, 1. if ok or h < .05 else .3, 0); K = [(0, GUARD), (t - .3, dict(GUARD, **CHAMB)), (t, dict(GUARD, **KICK), 1), (t + (.5 if not ok else 3), dict(GUARD, **KICK)), (t + (.75 if not ok else 3.3), dict(GUARD, **CHAMB)), (t + 1.1 + 2.6 * ok, GUARD)]
-        if 0 < h + .1 < .3: [man(c, V, 'kaen', -24, 1, dict(seq(K, q - b), mood='focus'), T, 0, WARM, 0, alpha=a) for b, a in ((.09, .18), (.05, .32))]
-        man(c, V, 'kaen', -24, 1, dict(seq(K, q), mood='strain' if not ok and h < .2 else 'guilt' if not ok else 'calm', look=(.8, .3), wind=.8 * np.exp(-max(0, h) * 2) * (h > -.1) * (1 if not ok else .4), cuff=1), T, 0, WARM, .45, -.4)
+        if 0 < h + .1 < .3: [man(c, V, 'kaen', -38, 1, dict(seq(K, q - b), mood='focus'), T, 0, WARM, 0, alpha=a) for b, a in ((.09, .18), (.05, .32))]
+        man(c, V, 'kaen', -38, 1, dict(seq(K, q), mood='strain' if not ok and h < .2 else 'guilt' if not ok else 'calm', look=(.8, .3), wind=.8 * np.exp(-max(0, h) * 2) * (h > -.1) * (1 if not ok else .4), cuff=1), T, 0, WARM, .45, -.4)
         with world(c, V) as p:
             p.part(p.path([(25, 0), (45, 0), (40, 4), (37, 6), (37, 46), (33, 46), (33, 6), (30, 4)]), 'iron', 1.4, .6); p.part(p.path([(28, 46), (42, 46), (40, 49), (30, 49)]), 'iron', 1, .5); out = not ok and h > .02; candle(p, 35, 49, T if not ok else 0., 1., (9 * ease((h + .05) / .06) if not ok else 0), 0 if out else 1)
             if out: steam(p, 35, 60, T, 1.4, 34)
         if ok and 0 < h: big_hit('focus', h, *V.at((35, 62)), .6)
     return f
-DUEL = [(0, GUARD), (.7, dict(GUARD, **LOAD)), (1, dict(GUARD, **PUNCH), 1), (1.35, dict(GUARD, **PUNCH)), (1.7, dict(GUARD, **CHAMB)), (2, dict(GUARD, **KICK), 1), (2.35, dict(GUARD, **KICK)), (2.52, dict(GUARD, **CHAMB)), (2.75, dict(GUARD, **LOW, )), (3, dict(GUARD, **LOW), 1), (3.4, dict(GUARD, **LOAD)), (3.75, dict(GUARD, **LOAD)), (4, dict(GUARD, **RISE_), 1), (4.4, dict(GUARD, **RISE_)), (5, GUARD)]
+DUEL = [(0, GUARD), (.7, dict(GUARD, **LOAD)), (1, dict(GUARD, **PUNCH), 1), (1.35, dict(GUARD, **PUNCH)), (1.7, dict(GUARD, **CHAMB)), (2, dict(GUARD, **KICK), 1), (2.35, dict(GUARD, **KICK)), (2.52, dict(GUARD, **CHAMB)), (2.78, dict(GUARD, **COIL)), (3, dict(GUARD, **LOW), 1), (3.2, dict(GUARD, **LOW)), (3.4, dict(GUARD, **COIL)), (3.6, dict(GUARD, **LOAD)), (3.75, dict(GUARD, **LOAD)), (4, dict(GUARD, **RISE_), 1), (4.4, dict(GUARD, **RISE_)), (5, GUARD)]
 def duel(c, u, q, T):   # he fights an old man who never puts his cup down
-    B2 = 2 * BT; t = q / B2; V = View(-2, 9, 1.42); cell(c, V, T, 1., 1400); n = [1, 2, 3, 4]; hits = [(-20 + 41, 60), (-20 + 42, 62), (-20 + 38, 6), (-20 + 17, 95)]; h = max([pulse(t, a, 1., 5., .06) for a in n]); shake(2.4 * h); i = min(3, max(0, int(t + .35) - 1)); f = v2(*hits[i]) + (9, 3 if i != 2 else 6)
+    B2 = 2 * BT; t = q / B2; V = View(-2, 9, 1.42); cell(c, V, T, 1., 1400); n = [1, 2, 3, 4]; hits = [(-20 + 41, 60), (-20 + 55, 62), (-20 + 59, 6), (-20 + 32, 95)]; h = max([pulse(t, a, 1., 5., .06) for a in n]); shake(2.4 * h); i = min(3, max(0, int(t + .35) - 1)); f = v2(*hits[i]) + (9, 3 if i != 2 else 6)
     for b, a in ((.16, .16), (.09, .30)): man(c, V, 'kaen', -20, 1, dict(seq(DUEL, max(0, t - b)), mood='rage'), T, 0, WARM, 0, alpha=a)
-    j = min(3, i + 1); w = ease((t - (i + 1) - .3) / .35) if i < 3 else 0; f = f * (1 - w) + (v2(*hits[j]) + (9, 3 if j != 2 else 6)) * w; kg(c, V, T, near=tuple(f - (KX - 14, 0) + (3, 0)), far=(-66, 96), holdf=lambda p, h_: cup(p, h_[0] - 9, h_[1] + 1, 1.1), lid=.55, look=(-.9, -.1), brow=.4, smile=.9, tone=WARM, x=KX - 14, u=(-1, .1), grip=0)
+    j = min(3, i + 1); w = ease((t - (i + 1) - .3) / .35) if i < 3 else 0; f = f * (1 - w) + (v2(*hits[j]) + (9, 3 if j != 2 else 6)) * w; kg(c, V, T, near=tuple(f - (KX, 0) + (3, 0)), far=(-66, 96), holdf=lambda p, h_: cup(p, h_[0] - 9, h_[1] + 1, 1.1), lid=.55, look=(-.9, -.1), brow=.4, smile=.9, tone=WARM, x=KX, u=(-1, .1), grip=0)
     man(c, V, 'kaen', -20, 1, dict(seq(DUEL, t), mood='strain' if t % 1 > .8 or t % 1 < .2 else 'focus', wind=.7, look=(.8, .3), cuff=1), T, 0, WARM, .45, -.4)
     with big(c) as p: [(FX.star(p, *V.at(a), 20, (t - k_) * B2 / .16, seed=k_), FX.ring(p, *V.at(a), 46, (t - k_) * B2 / .3, 1., FX.STAR)) for a, k_ in zip(hits, n) if 0 < (t - k_) * B2 < .3]
 def forms(c, u, q, T):   # years of it. Slower and slower, until nothing moves but him
