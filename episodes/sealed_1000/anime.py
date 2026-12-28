@@ -168,9 +168,9 @@ def sky_(p, who, h, t, w):   # the five are five pieces of the sky. What each ha
         for i in (0, 1):
             o = h + (-17 - 5 * i, -5 - 23 * i + 1.6 * np.sin(t * 2 + i)); L = [o + (-24 * (1 - k), 1.8 * np.sin(k * 5 + t * 3 + i)) for k in np.linspace(0, 1, 9)]; e = L[-1]; L += [e + (0, 6) + A(-90 + 500 * k) * 6 * (1 - .78 * k) for k in np.linspace(.04, 1, 22)]
             q = p.tube(L, np.concatenate([np.linspace(.1, 1.1, 12), np.linspace(1.1, .3, len(L) - 12)])); p.stroke(q, 1., M['green'][0]); p.fill(q, (190, 250, 196)); z = L[int(4 + 3 * np.sin(t * 2 + i))]; p.part(p.path([z + (-3, 0), z + (0, 1.7), z + (3.4, .6), z + (0, -1.5)], 1), 'green', .7, .4, .6)
-def seams_(p, e, h):   # Dain, a thousand years later: every crack in him is closed with gold
-    u = unit(h - e); n = v2(-u[1], u[0]); L = [e - u * 13 + n * 1.5, e - u * 7 - n * 1.8, e - u * 2 + n * 1.2, e + u * 4 - n * 1.2, e + u * 9 + n * 1.3, h - n * .6, h + u * 2.6 + n * .6]
-    for l in (L, [L[2], L[2] + n * 2.2 + u * 3], [L[4], L[4] - n * 2.6 + u * 2.4]): q = p.path(l, 0, False); p.c.drawPath(q, skia.Paint(AntiAlias=True, Color=C4((255, 170, 50), .6), Style=skia.Paint.kStroke_Style, StrokeWidth=3., BlendMode=skia.BlendMode.kPlus, MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 1.6))); p.stroke(q, 1.5, (84, 34, 16), 1, 0); p.stroke(q, 1.05, (246, 180, 62), 1, 0); p.stroke(q, .42, (255, 246, 190), 1, 0)
+def seams_(p, e, h):   # Dain, a thousand years later: every crack in him is closed with gold. From the elbow (e) to the wrist (h)
+    u = unit(v2(*h) - e); n = v2(-u[1], u[0]); L = [e + u * .4 + n * .6, e + u * 4 - n * 1.2, e + u * 9 + n * 1.3, h - n * .6, h + u * 2.6 + n * .6]
+    for l in (L, [L[1], L[1] + n * 2.2 + u * 3], [L[2], L[2] - n * 2.6 + u * 2.4]): p.glow(*((v2(*l[0]) + l[-1]) / 2), 6, (255, 170, 50), .3); [p.stroke(l, w, k_, 1, 0) for w, k_ in ((1.5, (84, 34, 16)), (1.05, (246, 180, 62)), (.42, (255, 246, 190)))]
 def sole(u, h):   # where the toes point: u = down the shin, h = how high the ankle is over the flat foot. In front of the shin, whatever the leg does: up and pulled back in a kick (the heel leads), down behind a runner
     n = v2(-u[1], u[0]); w = float(np.clip(h / 9, 0, 1)); f = v2(1, 0) * (1 - w) + unit(n + v2(.35, 0) * max(0, n[0]) + u * .12) * w; f = unit(f) if np.hypot(*f) > .05 else n; a = np.arctan2(f @ u, f @ n)
     k = float(np.clip((-u[0] - .72) / .16, 0, 1)) * (1 - w)   # the shin lies on the floor (he kneels): the foot lies behind it on its instep, toes back

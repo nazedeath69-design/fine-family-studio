@@ -1,0 +1,60 @@
+# The sound of part4_anime.py: every cue sits on the picture's own clock (o.st4, o.AT). Same tools, library and rooms as score.py. The golem fight brings its own finished sound (score.mix of the opening).
+import os
+from score import *
+YARD_ = (.9, 2600, -17); PATH = os.environ.get('OPENING_MIX') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out/opening_mix.wav')
+def mix(wav, o):
+    n = round(o.LEN4 * R); bed, amb, m, v = (np.zeros((n, 2), np.float32) for _ in range(4)); st, AT = o.st4, o.AT; end = lambda k: st(k) + o.n4(k); X = np.arange(n) / R; rms = lambda x: x / (np.sqrt((x ** 2).mean()) + 1e-6) * .1
+    def go(t, a, db, k=1., cut=None, out=.3, lp=None, p=0., room=YARD_, peak=True):
+        a = H_(a) if isinstance(a, str) else a; a = pitch(a, k) if k != 1 else a; a = snap(a) if peak else a; a = a[:S_(cut)] if cut else a; a = fade(a, .002, min(out, len(a) / R * .8)); a = side(low(a, lp) if lp else a, p); put(m, t, a, db, peak); i = int(np.abs(a).max(1).argmax()) / R if peak else 0; room and put(m, t - i, echo(a, *room), db, False)
+    def tune(a, b, f, at, db, i=.01, q=.3, lp=None): x = load(f'{LIB}/music/{f}.mp3')[S_(at):S_(at + b - a)]; put(bed, a, fade(rms(low(x, lp) if lp else x), i, q), db, False)
+    def air(a, b, f, at, db, i=.4, q=.4, lp=None, k=1.):
+        x = load(f if '/' in f else f'{LIB}/music/{f}.mp3'); x = pitch(x, k) if k != 1 else x; x = x[S_(at):]; x = np.tile(x, (1 + S_(b - a) // len(x), 1))[:S_(b - a)]; put(amb, a, fade(rms(low(x, lp) if lp else x), i, q), db, False)
+    p1 = lambda f: load(f'{P1}{f}.mp3'); fx = lambda f: load(f'{LIB}/sfx/{f}.wav'); step = lambda t, db=-17, k=.85, p=0.: go(t, 'boot_step', db, k, lp=2600, p=p); cloth = lambda t, db=-18, k=.9, p=0.: go(t, 'leather_creak', db, k, cut=.4, p=p, room=None); clink = p1('salt_clink'); spoon = p1('spoon_bowl'); star = p1('glass_tinkle'); sweep_ = low(fx('sweep'), 3800)
+    gold = lambda t, db=-20, k=1.2, p=0.: go(t, star, db, k, cut=.7, out=.5, lp=6000, p=p); below = lambda t, db, l=.6: go(t, 'impact_deep', db, .62, cut=l, out=l * .7, lp=700, room=PIT); g0, g1 = st('golem'), end('golem')
+    # ---- air: snow swallows everything; a winter wind behind the walls
+    air(0, st('m_rise') + 1.2, 'amb_wind', 6, -25, 1., .5, 1100); air(g1 - .05, st('m_whole') if not o.seasons.SHOTS_ else st(o.seasons.SHOTS_[0][0]), 'amb_wind', 40, -25, .3, .8, 900)
+    # ---- the yard and the cup
+    a = st('m_come'); T_ = 25 / 26; [step(a + .25 + T_ * i, -18 + .5 * i, .82 + .05 * (i % 2), -.5 + .1 * i) for i in range(5)]; tune(a + 1.2, st('m_rise') + .3, 'night_calm', 5., -7, 1.5, .5, 3000)
+    a = st('m_gold'); [go(a + t, clink, d, k, cut=.35, lp=5200, room=None) for t, d, k in ((.3, -23, 1.3), (1.2, -25, 1.5))]; gold(a + 2.45, -20); gold(st('m_same') + 1.1, -23, .9, -.1)
+    b = AT[52]; cloth(b - .6, -18, .9, -.3); go(b + .1, clink, -21, .9, cut=.4, p=0, room=None); go(st('m_drank') + .1, clink, -22, 1., cut=.4, p=.2, room=None)
+    a = st('m_gift'); step(a + .2, -20, 1., .1); go(a + 1.55, load('wood2'), -12, 1.1, cut=.25, lp=4000); [go(st('m_seven') + t, p1('newspaper'), -24, 1.2 + .1 * i, cut=.4, p=.1, room=None) for i, t in enumerate((.15, .9))]
+    # ---- the ground opens
+    a = st('m_rise'); [go(a + t, sweep_, -17, 1. + .1 * i, cut=.5, out=.3, p=-.3) for i, t in enumerate((.1, .7))]; put(bed, a + .8, fade(rms(load(f'{LIB}/music/threat_drone.mp3')[S_(8):S_(8 + g0 - a - .8)]), .5, .1), -9, False); go(a + .85, 'rocks_grind', -9, .7, cut=1.6, out=.5, peak=False, p=.4, room=PIT); go(a + 1.3, 'cave_in', -8, .8, cut=1.9, out=1., peak=False, p=.4, room=PIT); below(a + 2.6, -3, 1.); [step(a + 1.85 + .13 * i, -15 + i % 3, 1. + .1 * (i % 4), .3 - .08 * i) for i in range(10)]
+    a = st('m_fall'); [step(a + t, -17, 1.5, .2) for t in (.02, .16)]; go(a + .60, p1('body_fall'), -10, 1.35, cut=.5, lp=3000, p=.1); go(a + .95, 'rocks_grind', -12, .75, cut=.9, out=.3, peak=False, p=.4, room=PIT); a = st('m_choose'); [go(a + t, p1('heartbeat'), -8, .9, cut=.5, lp=500, room=None) for t in (.15, 1.0)]
+    # ---- the golem fight, as it was mixed for the opening
+    y = load(PATH)[S_(o.G0):S_(o.G0 + g1 - g0)]; y = fade(y, .01, .25)
+    # ---- after it: nothing but a broom
+    a = st('m_dust'); s = AT[61] - 1.7 - a; [go(a + t, sweep_, -15, .95 + .08 * (i % 2), cut=.5, out=.3, p=.2) for i, t in enumerate(np.arange(.15, s, .56))]; [go(a + t, 'rock_hit', -27, 2.2 + .2 * i, cut=.15, p=.4, room=None) for i, t in enumerate((.6, 1.5))]; cloth(AT[61] - 1.45, -18, .9, .2)
+    a = st('m_soup'); tune(a - .1, end('m_tell') - .05, 'night_calm', 17.04, -8, .8, .6, 3600); go(a + .25, spoon, -20, 1., cut=.5, lp=5000, room=None); cloth(a + 1.2, -21); go(a + 2.35, spoon, -22, .9, cut=.4, lp=5000, room=None); go(AT[64] + .4, clink, -20, 1.05, cut=.4, room=None)
+    # ---- a year of music; it ends with her hand on his face
+    a = st(o.seasons.SHOTS_[0][0]) if o.seasons.SHOTS_ else st('m_whole'); L = o.LEN4 - a; tune(a, o.LEN4, 'family_theme', max(0, 82.6 - L), -7, .6, 1.6); a = st('m_whole'); gold(a + .6, -19, 1.); gold(a + 1.5, -21, 1.3); a = st('m_cheek'); cloth(a + .1, -21); gold(a + .7, -20, .85, -.1)
+    # ---- the two pieces drawn in their own files bring their own cues: (t, what, dB, more)
+    for f in CUES: f(o, st, end, go, tune, air, step, cloth, sweep_, below, gold, fx, p1)
+    # ---- voices; the music steps aside for them
+    for t, i in o.SAY4:
+        if g0 <= t < g1: continue
+        a = fade(load(f'{o.D_}/voice/{i:02d}.wav'), .005, .03); e = np.sqrt((a ** 2).mean(1)); a = a * float(np.clip(.13 / np.sqrt((e[e > .02] ** 2).mean()), .7, 1.8)); put(v, t, a, -3, False); put(m, t, echo(a, *YARD_), -12, False)
+    m = m + bed + amb; m -= .35 * low(m, 90); env = np.convolve(np.abs(v).max(1)[::480], np.ones(24) / 24, 'same'); g = np.interp(np.arange(n), np.arange(len(env)) * 480, 1 - .70 * np.clip(env / .05, 0, 1)); x = (m * g[:, None].astype(np.float32) + v)
+    i = S_(g0); x[i:i + len(y)] = x[i:i + len(y)] * .15 + y * 1.; f = np.interp(X, [o.LEN4 - .9, o.LEN4], [1, 0]); master(x * f[:, None].astype(np.float32), wav)
+def luck(o, st, end, go, tune, air, step, cloth, sweep_, below, gold, fx, p1):   # "bad luck": a light tune, dry wood, snow; it stops when she understands
+    L = o.luck; a = st('l_yard'); boot = lambda t, db, k, p=.3: step(t, db, k, p); fall = lambda t, db, k, p=.2: go(t, p1('body_fall'), db, k, cut=.6, lp=3500, p=p); w2, w1, w3 = load('wood2'), load('wood1'), load('wood3'); sw = lambda t, n, db, k, p=.1: go(t, f'swish{n}', db, k, cut=.5, lp=6000, p=p); bonk = lambda t, db, k: go(t, p1('meme_bonk'), db, k, cut=.35, lp=4500, p=.1)
+    air(a - .3, end('l_neat') + .3, 'amb_wind', 70, -28, .3, .3, 1100); tune(a, st('l_cup') + .45, 'pip_cute', 16.06, -8, .05, .06); [go(a + t, sweep_, -18, .95 + .06 * (i % 2), cut=.5, p=-.2) for i, t in enumerate((.25, 1.37, 2.49))]; [boot(a + .4 + .2 * i, -22 + .45 * i, .8 + .08 * (i % 4), .7 - .03 * i) for i in range(15)]
+    a = st('l_kick'); cloth(a + .3); go(a + L.KICK_, w1, -7, .95, cut=.4, p=.1); go(a + L.KICK_ + .06, p1('fountain_splash'), -14, 1.2, cut=.7, out=.4, peak=False, p=.1); [go(a + L.KICK_ + t, w2, d, k, cut=.25, p=-.1) for t, d, k in ((.34, -14, .9), (.6, -20, 1.))]; go(a + L.KICK_ + .85, p1('ice_crack'), -19, 1.5, cut=.6, lp=6000, p=.1); go(a + L.KICK_ + 1.1, p1('ice_chip'), -22, 1.3, cut=.4, lp=6000)
+    cloth(st('l_gao') + .1, -14); go(st('l_dust') + .28, w3, -20, 2.2, cut=.08, room=None)
+    a = st('l_swing'); cloth(a + .2, -14, .8, .2); step(a + .60, -14, .9, .2); sw(a + .68, 2, -10, .85); go(a + L.SLIP, fx('skid'), -17, 1., cut=.5, lp=4500, p=.1); fall(a + L.THUMP, -5, .85); below(a + L.THUMP, -10, .3); go(a + 1.55, p1('spoon_bowl'), -24, 1.4, cut=.5, lp=5000)
+    a = st('l_handle'); [boot(a + .05 + .16 * i, -15, .6) for i in range(4)]; go(a + L.POKE, w2, -9, 1.2, cut=.2); go(a + L.POKE + .01, load(f'{LIB}/sfx/bodyhit2.mp3'), -12, .9, cut=.3, lp=2500); [boot(a + L.POKE + .24 + .11 * i, -16, .65) for i in range(3)]; fall(a + L.POKE + .60, -7, .7); below(a + L.POKE + .6, -10, .3); [boot(a + .6 + .15 * i, -18, 1.1, .4 - .1 * i) for i in range(5)]; sw(a + 1.26, 3, -12, .8); go(a + L.SWEPT, p1('newspaper'), -13, 1.1, cut=.25, lp=5000); fall(a + L.FLAT, -6, 1., -.1); go(a + L.FLAT + .35, p1('spoon_bowl'), -25, 1.6, cut=.5, lp=5000)
+    go(st('l_sip') + 1.1, p1('salt_clink'), -23, 1., cut=.4, p=-.1, room=None)
+    a = st('l_jump'); [boot(a + .05 + .1 * i, -18, 1.4, -.5 + .1 * i) for i in range(4)]; go(a + L.JUMP, p1('cloth'), -13, 1.1, cut=.3, p=-.3); sw(a + .85, 4, -11, .8); go(a + L.CLASH, load(f'{LIB}/sfx/bodyhit1.mp3'), -6, .9, cut=.4, lp=3500, p=.2); bonk(a + L.CLASH, -13, .9); fall(a + L.CLASH + .28, -6, .75, .3); go(a + 1.4, p1('salt_clink'), -22, .8, cut=.3, p=-.2)
+    a = st('l_crash'); go(a, fx('skid'), -14, .8, cut=L.BANG, out=.05, lp=3500, peak=False); go(a + L.BANG, 'wood_smash2', -3, .8, cut=.9, out=.6, lp=5000); below(a + L.BANG, -5, .5); [go(a + L.BANG + .14 + .13 * i, w2, -17 - i, .8 + .06 * i, cut=.2) for i in range(5)]; [go(a + L.BANG + .8 + .12 * i, fx('snowhit'), -25, 1.5 + .1 * i, cut=.2, room=None) for i in range(3)]
+    a = st('l_roof'); go(a + L.TOCK, w2, -9, 1.15, cut=.2); go(a + L.TOCK + .10, p1('ice_crack'), -13, .8, cut=.5, lp=5000); go(a + L.GO, fx('gust'), -9, .8, cut=L.DOWN - L.GO + .05, out=.05, lp=1800, peak=False); go(a + L.DOWN, fx('snowhit'), -3, .5, cut=1.1, out=.8, lp=2600); below(a + L.DOWN, -4, .8); go(a + L.DOWN + .55, load(f'{HL}/02_the_operator/sfx/plop.mp3'), -14, 1.1, cut=.2); [cloth(a + L.DOWN + 1.2 + .2 * i, -20, 1., .3) for i in range(2)]
+    put_ = st('l_cup'); go(put_ + .45, p1('salt_clink'), -24, .8, cut=.3, room=None); below(put_ + .85, -13, .9); [go(st('l_neat') + t, sweep_, -16, 1., cut=.5, p=-.1) for t in (.25, 2.2, 3.1)]
+def year(o, st, end, go, tune, air, step, cloth, sweep_, below, gold, fx, p1):   # the seasons: music first, the sounds small. Nobody laughs aloud: the music opens when he laughs
+    y = st('y_sweep'); clay, chip = p1('ice_crack'), p1('salt_clink'); crack = lambda t, k, db=-12: (go(t, clay, db, k, cut=.25, lp=6000), go(t + .02, chip, db - 5, k * .8, cut=.25, room=None)); wet = lambda t, db=-19, p=0.: go(t, p1('steps_stone'), db, .9, cut=.22, lp=2600, p=p)
+    air(st('y_show') - .1, y, 'amb_wind', 20, -27, .3, .2, 1100); air(y, st('y_rain'), 'amb_birds_after_rain', 5, -24, .2, .15); air(st('y_rain') - .02, st('y_shrug'), 'amb_rain', 30, -17, .1, .1); air(st('y_shrug'), st('y_soup'), 'amb_birds_after_rain', 22, -23, .15, .15); air(st('y_soup'), st('m_whole') + .2, 'amb_wind', 60, -29, .3, .3, 900)
+    crack(st('y_show') + 2.25, 1.3); a = st('y_four'); [(crack(a + t, 1.35 + .1 * i), go(a + t + .3, chip, -21, .8 + .1 * i, cut=.3, p=.1 * i, room=None)) for i, t in enumerate((.75, 1.5, 2.25))]
+    [go(y + t, sweep_, -18, 1., cut=.5, p=-.1) for t in (.1, .85)]; go(y + 1.62, fx('gust'), -17, 1.2, cut=1.2, out=.6, lp=2600, peak=False)
+    a = st('y_crown'); [step(a + .15 + .25 * i, -25, 1.6, -.5 + .06 * i) for i in range(5)]; cloth(a + 1.55, -21, 1.2, -.2); go(a + 1.875, p1('meme_bonk'), -14, 1.25, cut=.3, lp=4000); go(a + 1.875, chip, -17, .7, cut=.3, room=None); step(a + 2.17, -22, 1.4, -.2)
+    a = st('y_rain'); [wet(a + t) for t in (.35, .8, 1.2)]; a = st('y_lift'); go(a + .55, 'rocks_grind', -19, .8, cut=.9, out=.3, peak=False, lp=1800); go(a + .6, fx('creak'), -17, .7, cut=.9, out=.3, lp=2500, peak=False); go(a + .85, fx('rustle'), -18, .8, cut=.8, peak=False, p=.3); [wet(a + 1.75 + .27 * i, -17, .05 * i) for i in range(6)]; below(a + 3.82, -8, .6); go(a + 3.82, p1('body_fall'), -10, .6, cut=.6, lp=1800, p=.3); go(a + 3.88, fx('rustle'), -19, .9, cut=.5, peak=False, p=.4); [go(a + 4.05 + .16 * i, p1('cloth'), -20, 1.4, cut=.15, p=.2) for i in range(2)]
+    a = st('y_shrug'); cloth(a + 1.25, -20); go(a + 1.3, p1('salt_clink'), -26, .8, cut=.3, room=None); go(a + 2.95, load(f'{HL}/02_the_operator/sfx/plop.mp3'), -20, 1.8, cut=.1, p=.4, room=None)
+    a = st('y_soup'); go(a + .8, p1('spoon_bowl'), -24, 1.1, cut=.4, lp=5000, p=-.4, room=None); cloth(a + 1.7, -22)
+CUES = [luck, year]
