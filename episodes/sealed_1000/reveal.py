@@ -56,7 +56,7 @@ def turn(u, q, T):   # the straw goes up in light from the hand to the tip; what
 #      t   x   hip lean rear front  near hand  far hand  angle
 KEYS = [Q(0, -30, 38, 14, -46, -14, (19, 44), (12, 42), -24, p=SEVEN), Q(.36, -26, 33, 18, -46, -8, (17, 42), (10, 40), -30, p=SEVEN), Q(CUT, 4, 42, 2, -22, 22, (16, 90), (10, 86), 104, p=SEVEN, snap=1), Q(.9, 8, 43, -2, -22, 24, (8, 96), (3, 91), 122, p=SEVEN), Q(1.5, 8, 45, 2, -10, 20, (17, 50), None, -26, p=SEVEN), Q(9, 8, 45, 2, -10, 20, (17, 50), None, -26, p=SEVEN)]
 def slash(u, q, T):
-    t = min(q, CUT) if q < CUT + HOLD else q - HOLD; af = t - CUT; hit = np.exp(-max(0, af) * 6) * (q >= CUT); s = .98 + .10 * ease(q / CUT) - .10 * ease(max(0, af) / .5); cx = 58 + 5 * hit * np.sin(T * 73) / s; img, lf = night(cx, s, T); f = np.clip(t / (CUT + .02), 0, 1) ** 2.6
+    t = min(q, CUT) if q < CUT + HOLD else q - HOLD; af = t - CUT; hit = np.exp(-max(0, af) * 6) * (q >= CUT); s = .90 + .10 * ease(q / CUT) - .10 * ease(max(0, af) / .5); cx = 58 + 5 * hit * np.sin(T * 73) / s; img, lf = night(cx, s, T); f = np.clip(t / (CUT + .02), 0, 1) ** 2.6
     if af > 0: lf = lf * .92 + .3 * hit
     fist = np.array((-66., 226.)) * (1 - f) + np.array((-146., 128.)) * f; G = Layer(); golem(G, cx, s, .95, near=tuple(fist), far=(66, 70), lean=-7 + 12 * f, eye=1. if af < .25 else 0, heart=0)
     c = np.array((240 + (GX - 146 - cx) * s, GY - 128 * s)); h_ = np.array((240 + (152 - cx) * s, GY - 150 * s)); v = (h_ - c) / np.hypot(*(h_ - c)); nrm = np.array((-v[1], v[0])); side_ = (G.xx - c[0]) * nrm[0] + (G.yy - c[1]) * nrm[1]
@@ -85,7 +85,7 @@ def knock(u, q, T):   # a broom again, six seals left. And from below ...
     j = max([np.exp(-(q - a) * 9) * b for a, b in zip(KN, (2, 2, 4)) if q >= a] + [0]); s = 1.9 + .12 * u; cx = 12 + j * np.sin(T * 80) / s; img, lf = night(cx, s, T, .8); k = np.clip((q - .12) / .32, 0, 1); p = sweeping(max(0, q - .5), T, .95); p['prop'] = SEVEN if k <= 0 else 'broom'
     if k < 1: p = dict(p, nh=(16, 49), fh=(4, 52), ang=-44)
     p.update(mood='calm' if q < .75 else 'talk' if q < 1.15 else 'calm' if q < KN[0] + .1 else 'fear', look=(.4, -.5) if q < KN[1] else (.2, -1), blink=.42 < q < .55 or 1.35 < q < 1.45); r = np.random.default_rng(3); im = Image.fromarray(img); g = ImageDraw.Draw(im)
-    for a, b, c in r.uniform(0, 1, (34, 3)): X, Y = 240 + (30 + 130 * a - cx) * s, GY + 2 + 18 * b - 5 * j * c; z = 2 + 5 * c; g.polygon([(X + z * np.cos(w), Y + z * .7 * np.sin(w)) for w in np.arange(c, 6.2 + c, 1.2)], fill=(62, 88, 100) if b < .5 else (44, 66, 80), outline=(12, 18, 28))
+    for a, b, c in r.uniform(0, 1, (34, 3)): X, Y = 240 + (30 + 130 * a - cx) * s, GY + 2 + 18 * b - 5 * j * c; z = 2 + 5 * c; g.polygon([(X + z * np.cos(w), Y + z * .7 * np.sin(w)) for w in np.arange(c, 6.2 + c, 1.2)], fill=(92, 96, 100) if b < .5 else (62, 68, 78), outline=(12, 18, 28))
     img = np.array(im)
     for i, a in enumerate(KN):
         if 0 < q - a < .7: img = F2.ring(img, (q - a) / .7, 240 + (20 - cx) * s, (255, 206, 110), 380)

@@ -32,10 +32,18 @@ Short rules from the research, and where each one lives in the code. ✔ = page 
 - Start from a real object, then change one thing that belongs to the story (28 Dec 2026): Seris = a bishop's crosier whose dragon curls round an ember ([Walters](https://art.thewalters.org/object/44.25/)) with a monk's rings ([Met](https://metmuseum.org/art/collection/search/44892)); Dain's shield = planks and iron boss like the Gokstad shields ([Hurstwic](https://hurstwic.com/history/articles/manufacturing/text/viking_shields.htm)); the sword in the broom = the seven-branched sword, long taken for an odd halberd ([Isonokami shrine](https://www.mlit.go.jp/tagengo-db/en/R6-00143.html)). Aldric has the sun, Mirelle the moon.
 - **Sevenfold**, the sword in the broom: seven branches, seven stars. One burned seal lights one star. It is a broom again right after the blow.
 
+**The look since 28 Dec 2026** (code in `../sealed_1000/`: `hero.py`, `folk.py`, `golem.py`, `monsters.py`)
+- Stocky bodies, big boots and hands, one big shape per person that is readable as a black silhouette. A dark line round every part; flat steps of shade (light, colour, shadow), no soft gradients.
+- Something always moves: cloth on its own chain, breath, embers, a flame. Nobody is a statue.
+- One thing on each figure shines, and only that. On a monster it is the place that must be hit.
+- A held weapon never covers its owner's face, except for the moment of a wind-up.
+- Every monster is one material plus one idea (a toad that lives in a bell, tea that woke up), and carries the sign of the seven branches where it fits.
+- Close-ups: the large front-view faces (`party.aldric_face`, `dain_face`), not the small sprites enlarged.
+
 **Characters**
-- Each one a shape of their own, also in black: crown and gold shoulders, wide hat, hood with feather, veil, topknot with red scarf. Not one robe in five colours. `party.DRESS`, `KIT`
+- Each one a shape of their own, also in black: crown and gold shoulders, wide hat, hood with feather, veil, topknot with red scarf. Not one robe in five colours. `hero.WHO`, `party.KIT`
 - Faces always: whites, iris, lids, brows, mouth, blinks; a mood for every moment (`cast.MOOD`, `opening.FEEL`). Nothing they hold may hide the face.
-- A monster has an age and a heart: moss on everything that points up, vines, a tree, old signs, and a core the fight is about (fire opens the ribs, the arrow goes in). `party.moss`, `party.core`
+- A monster has an age and a heart: moss on everything that points up, vines, a tree, old signs, and a core the fight is about (fire opens the ribs, the arrow goes in). `golem.tools`
 
 **Sound** (researched three times: 1 the basics, 2 the gaps, 3 looking for proof against our own rules)
 - A hit = crack (first 50 ms, high) + body + weight (under 110 Hz) + tail ([Pixflow](https://pixflow.net/blog/sound-effects-layering), [Violet Recording](https://violetrecording.com/how-to-make-impact-sounds/)). **Three or four sounds per hit, no more** ([Boom Box Post](https://boombox-post.squarespace.com/blog/layering-sound-effects-how-and-why)).

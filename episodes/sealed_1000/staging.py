@@ -3,6 +3,7 @@
 from party import *
 from cast import _bend
 from sets import FL
+from scipy.ndimage import gaussian_filter
 HOT, HAZE = np.array((255, 214, 140)), np.array((214, 132, 88)); kz = lambda z: 1 / (1 + z / 300)
 class View:   # the camera: world (x, height, z) -> screen
     def __init__(v, cx, cy, s): v.cx, v.cy, v.s = float(cx), float(cy), float(s)
@@ -18,7 +19,9 @@ def lay(img, L, li, yf=None, z=0., glow_=.62):   # a finished figure into the pi
     if yf is not None: img = cast(img, m, yf)
     img = put(img, L, li)
     if z > 0: k = min(.4, z / 420); img[m] = (img[m] * (1 - k) + HAZE * k).astype(np.uint8)
-    return rim(img, m, glow_)
+    img = rim(img, m, glow_); e = (L.e[PAD:PAD + H, PAD:PAD + W] > .78) & m
+    if e.any(): k = gaussian_filter(e.astype(np.float32), 5, truncate=3.); k = np.floor(np.clip(k * 1.5, 0, 1) * 6 + BAYER * .9) / 6 * .55; img = np.clip(img + (np.array((255, 190, 96)) - img * .35) * k[..., None], 0, 255).astype(np.uint8)   # what glows lights the air round it
+    return img
 def stand(img, V_, who, x, z, d, p, li, air=0.):
     k = kz(z); X, Y = V_.at((x, 0), z)
     if not -110 * V_.s * k < X < W + 110 * V_.s * k: return img
@@ -70,20 +73,7 @@ def fist_(n, b=.46):   # coming at you: four blocks of fingers, the thumb across
     rock, blob = rocks(n); blob((0, -1), 29, b - .14)
     for i in range(4): x = -26 + 13 * i; rock([(x, 1), (x + 1, 21 - abs(i - 1.5) * 2), (x + 12, 21 - abs(i - 1.5) * 2), (x + 13, 1)], b=b + .08, rd=6); rock([(x + 1, -18 + abs(i - 1.5)), (x, 0), (x + 13, 0), (x + 12, -18 + abs(i - 1.5))], b=b, rd=6)
     rock([(-27, -8), (-12, -13), (12, -12), (17, -19), (8, -26), (-18, -25), (-29, -17)], b=b + .04, rd=6)
-def giant_front(L, x, y, s, eye=1., lean=0., fists=((-86, 56), (86, 56)), show=(1, 1), heart=0):
-    n = Pen(L, x, y, float(s), 1, (-.5, -.8)); rock, blob = rocks(n)
-    for e in (-1, 1): rock([(e * 10, 84), (e * 48, 88), (e * 46, 44), (e * 52, 12), (e * 14, 12), (e * 16, 46)], b=.38, rd=10); rock([(e * 10, 0), (e * 12, 17), (e * 52, 17), (e * 60, 0)], b=.34, rd=8)
-    for i, e in enumerate((-1, 1)):
-        T, F = np.array((e * 70., 168.)), np.array(fists[i], float); el, F = _bend(T, F, 74, 74, e)
-        if show[i]: m = lambda a, z, u, v: (lambda c: rock([a + c * u, a - c * u, z - c * v, z + c * v], b=.38, rd=9))((lambda w: np.array((-w[1], w[0])) / max(1, np.hypot(*w)))(z - a)); m(T, el, 14, 11); m(el, F, 12, 17); blob(el, 14, .36); blob(F, 27, .46, 8)
-    rock([(-40, 76), (-70, 128), (-76, 178), (-34, 196), (34, 196), (76, 178), (70, 128), (40, 76)], b=.40, rd=26); r = np.random.default_rng(3)
-    for i in range(14): a = np.array((r.uniform(-54, 54), r.uniform(88, 184))); b = a + r.uniform(-14, 14, 2); c = b + r.uniform(-11, 11, 2); L.put(n.limb([a, b, c], (.9, .8, .4)), 'coat', .2)
-    n.paint(n.mask([[(-78, 178), (-34, 199), (34, 199), (78, 178), (60, 166), (30, 178), (4, 168), (-26, 180), (-52, 165)]]), 'leaf', .36, 5, .3); [blob((e * 72, 170), 25, .42) for e in (-1, 1)]
-    core(n, (0, 134), 16, heart); sapling(n, (58, 188)); [vine(n, a, l, 0, i) for i, (a, l) in enumerate((((-64, 128), 44), ((66, 126), 52), ((-34, 80), 30), ((30, 80), 24), ((-84, 158), 40)))]
-    h = np.array((0., 208. - lean)); blob(h, 27, .45, 8); rock([h + (-27, 8), h + (-25, 17), h + (25, 17), h + (27, 8)], b=.36, rd=4); L.put(n.limb([h + (-15, -1), h + (15, -1)], (5, 5)), 'void', .2)
-    if eye: L.put(n.limb([h + (-7 * eye, -1), h + (7 * eye, -1)], (3.4 * eye, 3.4 * eye)), 'red', .72, .85); L.put(n.limb([h + (-2.5, -1), h + (2.5, -1)], (1.8 * eye, 1.8 * eye)), 'glow', .95, .95)
-    if s > .3: outline(L)
-    return n.at(h + (0, -1))
+from golem import giant_front
 # ---- his own hands
 def reach_(L, x, y, k, spread=1., tilt=0.):   # arm from below, open hand, back of it to us
     n = Pen(L, x, y, float(k), 1, (-.2, -1.)); R = lambda a, r: A(90 + tilt + a) * r; w = np.array((0., 0.)); n.paint(n.limb([R(180, 130) + (34, 0), R(180, 60) + (14, 0), R(180, 14)], (31, 25, 19)), 'jean', .52, 14, .3); n.paint(n.limb([R(150, 19), R(180, 15), R(210, 19)], (4.5, 4.5, 4.5)), 'wood2', .60, 3)

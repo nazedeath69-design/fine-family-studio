@@ -91,7 +91,7 @@ def rubble(img, t, px, s):
     im = Image.fromarray(img); d = ImageDraw.Draw(im); q = t - 1.17
     if q > 0:
         for a, b, c, e, f, g in RUB:
-            x0, y0, vx, vy, r = 21 + 40 * (a - .5), 122 + 40 * (b - .5), 330 * (c - .55), 60 + 170 * e, 3 + 7 * f; en = (vy + np.sqrt(vy * vy + 640 * max(1, y0 - r * .6))) / 320; k = min(q, en); x, y = x0 + vx * k, max(r * .6, y0 + vy * k - 160 * k * k); w = np.radians(360 * g + (500 * (g - .5)) * k); P_ = [px((x + r * np.cos(w + z) * (1 - .25 * (j % 2)), y + r * np.sin(w + z) * (1 - .25 * (j % 2)))) for j, z in enumerate(np.arange(0, 6.2, 1.05))]; d.polygon(P_, fill=(62, 88, 92) if f < .5 else (44, 66, 74), outline=(10, 12, 20)); d.line(P_[1:4], fill=(120, 142, 136))
+            x0, y0, vx, vy, r = 21 + 40 * (a - .5), 122 + 40 * (b - .5), 330 * (c - .55), 60 + 170 * e, 3 + 7 * f; en = (vy + np.sqrt(vy * vy + 640 * max(1, y0 - r * .6))) / 320; k = min(q, en); x, y = x0 + vx * k, max(r * .6, y0 + vy * k - 160 * k * k); w = np.radians(360 * g + (500 * (g - .5)) * k); P_ = [px((x + r * np.cos(w + z) * (1 - .25 * (j % 2)), y + r * np.sin(w + z) * (1 - .25 * (j % 2)))) for j, z in enumerate(np.arange(0, 6.2, 1.05))]; d.polygon(P_, fill=(132, 126, 104) if f < .5 else (96, 92, 80), outline=(10, 12, 20)); d.line(P_[1:4], fill=(196, 188, 156))
     return np.array(im)
 PUFF = [(.42, -10, 5), (.78, 12, 14), (1.7, -6, 10), (2.86, 88, 12), (4.0, 136, 16), (4.92, 60, 3), (6.05, 240, 30), (6.05, 330, 30)]
 def smear(img, t, px):   # Aldric's one cut
@@ -164,7 +164,7 @@ LOW = View(60, 14, 2.)   # his own eyes: the ground line lies low, everybody els
 def travel(u, q, T):   # five of us, the evening before
     V_ = View(-64 + STRIDE * 1.15 * q, 2 + 3 * u, 1.18 + .06 * u); cx = V_.cx; img = boulders(field(cx, V_.cy, V_.s, T), V_); go_ = STRIDE * 1.15 * q
     for who, x, z, f in sorted((('aldric', 42, 0, 0), ('seris', -12, 60, .37), ('voss', -62, 110, .61), ('mirelle', -112, 0, .22), ('kaen', -166, -34, .8)), key=lambda a: -a[2]):
-        p = dict(walk(1.15 * q + f, who), **KIT[who]); p.update(mood=dict(aldric='smile', mirelle='smile', kaen='calm').get(who, 'calm'), blink=blink(T, x), look=(-.6, 0) if who == 'mirelle' and .9 < q < 2 else (.35, 0)); who in ('seris', 'mirelle') and p.update(nh=(24, 57)); who == 'kaen' and p.update(behind=pack, lean=9); p['wind'] = .45 + .2 * np.sin(T * 3 + x); img = stand(img, V_, who, x + go_, z, 1, p, LITE())
+        p = dict(walk(1.15 * q + f, who), **KIT[who]); p.update(mood=dict(aldric='smile', mirelle='smile', kaen='calm').get(who, 'calm'), blink=blink(T, x), look=(-.6, 0) if who == 'mirelle' and .9 < q < 2 else (.35, 0)); who in ('seris', 'mirelle') and p.update(nh=(24, 57)); who == 'voss' and p.update(nh=(28, 50)); who == 'kaen' and p.update(behind=pack, lean=9); p['wind'] = .45 + .2 * np.sin(T * 3 + x); img = stand(img, V_, who, x + go_, z, 1, p, LITE())
     return motes(near_rocks(img, V_), T, cx)
 RISE = 1.45
 def boss(u, q, T):   # and what stood in the pass; seen from where Dain stood
@@ -185,7 +185,7 @@ HIT = .60
 def povfist(u, q, T):   # the same fist, from behind the shield
     hit = q - HIT; k = np.exp(-max(0, hit) * 7) * (hit >= 0); jx, jy = 9 * k * np.sin(T * 67), 16 * k + 4 * k * np.cos(T * 83); push = 10 * ease(max(0, hit) / .3); V_ = View(60 + jx / 3, 16 + jy / 3, 2. - .012 * push); img = boulders(field(V_.cx, V_.cy, V_.s, T), V_); L = Layer(); s = .98 + .10 * ease(q / HIT); giant_front(L, 262 + jx, 240 + jy, s, 1., 10 * ease(q / HIT), ((-88, 60), (60, 60)), (1, 0)); img = lay(img, L, LITE(.95), 238)
     e = ease(q / .24) if q < .24 else 1.; z = np.clip((q - .24) / (HIT - .24), 0, 1) ** 2.6; back_f = np.array((372 + 22 * e, 88 - 34 * e)); p = back_f * (1 - z) + np.array((250., 128.)) * z + (jx, jy); fs = .92 + 4.5 * z; sh0 = np.array((262 + 70 * s + jx, 240 - 168 * s + jy))
-    A_ = Layer(); n = Pen(A_, 0, 0, 1., 1, (-.5, -.8)); a, b = (sh0[0], -sh0[1]), (p[0], -p[1]); mid = ((a[0] + b[0]) / 2 + 26 * (1 - z), (a[1] + b[1]) / 2 - 18 * (1 - z)); n.paint(n.limb([a, mid, b], (13 * s, 13 + 6 * z, 17 + 40 * z)), 'metal', .36, 12, .26); fist_(Pen(A_, *p, float(fs), 1, (-.5, -.8)), .50); outline(A_); img = lay(img, A_, LITE(1.), None)
+    A_ = Layer(); n = Pen(A_, 0, 0, 1., 1, (-.5, -.8)); a, b = (sh0[0], -sh0[1]), (p[0], -p[1]); mid = ((a[0] + b[0]) / 2 + 26 * (1 - z), (a[1] + b[1]) / 2 - 18 * (1 - z)); n.paint(n.limb([a, mid, b], (13 * s, 13 + 6 * z, 17 + 40 * z)), 'h_stone', .44, 12, .26); fist_(Pen(A_, *p, float(fs), 1, (-.5, -.8)), .50); outline(A_); img = lay(img, A_, LITE(1.), None)
     if .1 < z < 1: img = lines(img, *p, T, .5 + z, 60 + 90 * z)
     r = ease((q - .38) / .18); w = .9 * np.sin(T * 40) * (hit > 0) * (1 - push / 14); L = Layer(); shield_in(L, 236 + jx * 1.3 + w, 150 + 250 * (1 - r) + 14 * k + 3 * np.sin(T * 2), 1.16 + .10 * k)
     if r > .01:
@@ -214,7 +214,7 @@ SHOTS = [c[1:] for c in CUTS]; NAME = {c[0]: i for i, c in enumerate(CUTS)}; _t 
 LINE = json.load(open(f'{SW}/lines3.json')); DUR_ = json.load(open(f'{SW}/voice3/dur.json')); SAY = [(.35, 0), (st('eyes') + .75, 1), (st('travel') + .45, 9), (st('s0') + .35, 2), (st('s1') + .15, 3), (st('s3') + .15, 4), (st('s5') + .15, 5), (st('back') + .30, 6), (st('cheer') + .05, 7), (st('dead') + .20, 8), (st('knock') + .75, 10)]
 INKS = dict(F2.INKS, gao=(255, 226, 150), kaen=(150, 200, 255))
 def mouth(i, T): w = wave.open(f'{SW}/voice3/{i:02d}.wav'); a = np.abs(np.frombuffer(w.readframes(w.getnframes()), np.int16)).astype(float); sr = w.getframerate(); t = T - dict((b, a_) for a_, b in SAY)[i]; q = a[max(0, int((t - .03) * sr)):max(1, int((t + .05) * sr))]; return 0 if t < 0 or not len(q) else int(q.mean() > .10 * a.max()) + int(q.mean() > .24 * a.max())
-def frame(T): i = min(len(SHOTS) - 1, int(np.searchsorted(_t, T + 1e-6, 'right') - 1)); q = T - _t[i]; return SHOTS[i][1](float(np.clip(q / SHOTS[i][0], 0, 1)), q, T)
+def frame(T): CLOCK[0] = np.floor(T * 15) / 15; i = min(len(SHOTS) - 1, int(np.searchsorted(_t, T + 1e-6, 'right') - 1)); q = T - _t[i]; return SHOTS[i][1](float(np.clip(q / SHOTS[i][0], 0, 1)), q, T)
 F2.SAY, F2.LINE, F2.DUR_, F2.INKS, F2.LEN, F2.MARK = SAY, LINE, DUR_, INKS, LEN, ''
 final = lambda T: F2.words(frame(T), T, 236 if st('s0') <= T < st('back') else 246)   # inside the gold frame of the song
 def real(R, t): return next(a[0] + (b[0] - a[0]) * (t - a[1]) / max(1e-6, b[1] - a[1]) for a, b in zip(R[1], R[1][1:]) if a[1] <= t <= b[1] and b[1] > a[1])   # when in the shot a moment of the fight is seen
