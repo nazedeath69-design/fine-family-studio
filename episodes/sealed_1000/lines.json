@@ -578,5 +578,104 @@
   "voice": "runa",
   "pause": 0.6,
   "seed": 2
+ },
+ {
+  "who": "voss",
+  "text": "Nobody falls that well|by accident.",
+  "say": "Nobody falls that well... by accident.",
+  "act": "suspicious, quiet, amused, talking to himself in the dark",
+  "voice": "voss",
+  "pause": 0.5,
+  "seed": 1
+ },
+ {
+  "who": "voss",
+  "text": "It is you.|You should be dust.",
+  "say": "It IS you. ... You should be dust.",
+  "act": "shocked, afraid, trying to hide it, breath short",
+  "voice": "voss",
+  "pause": 0.5,
+  "seed": 2
+ },
+ {
+  "who": "dain",
+  "text": "I keep hearing that.",
+  "say": "I keep hearing that.",
+  "act": "dry, calm, a little bored",
+  "voice": "dain",
+  "pause": 0.5,
+  "seed": 3
+ },
+ {
+  "who": "dain",
+  "text": "Go on. You never miss.",
+  "say": "Go on. ... You never miss.",
+  "act": "very calm, quiet, cold, daring him",
+  "voice": "dain",
+  "pause": 0.5,
+  "seed": 2
+ },
+ {
+  "who": "dain",
+  "text": "Tell Aldric I said hello.",
+  "say": "Tell Aldric I said hello.",
+  "act": "quiet, polite, cold, final",
+  "voice": "dain",
+  "pause": 0.5,
+  "seed": 2
+ },
+ {
+  "who": "nar",
+  "text": "That was the first one.|All he had was that he never missed.",
+  "say": "That was the first one. ... All he had... was that he never missed.",
+  "act": "dry and tired, telling an old story, no pity and no joy",
+  "voice": "dain",
+  "pause": 0.5,
+  "seed": 1
+ },
+ {
+  "who": "runa",
+  "text": "Dain.",
+  "say": "Dain.",
+  "act": "quiet, sure of herself, calling a name for the first time",
+  "voice": "runa",
+  "pause": 0.5,
+  "seed": 3
+ },
+ {
+  "who": "runa",
+  "text": "A thousand years old,|and you think I can't read?|It's scratched inside your shield strap.",
+  "say": "A thousand years old, and you think I can't read? ... It's scratched inside your shield strap.",
+  "act": "dry, warm, teasing, half a smile",
+  "voice": "runa",
+  "pause": 0.5,
+  "seed": 3
+ },
+ {
+  "who": "dain",
+  "text": "It means coward.",
+  "say": "It means coward.",
+  "act": "quiet, ashamed, looking down",
+  "voice": "dain",
+  "pause": 0.5,
+  "seed": 2
+ },
+ {
+  "who": "runa",
+  "text": "Not in this house.",
+  "say": "Not in this house.",
+  "act": "warm, firm, simple, it is decided",
+  "voice": "runa",
+  "pause": 0.5,
+  "seed": 3
+ },
+ {
+  "who": "dain",
+  "text": "Ow.",
+  "say": "Ow.",
+  "act": "deadpan, polite, no pain at all, a very bad actor",
+  "voice": "dain",
+  "pause": 0.5,
+  "seed": 3
  }
 ]
