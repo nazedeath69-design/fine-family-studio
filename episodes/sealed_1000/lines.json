@@ -302,11 +302,11 @@
  },
  {
   "who": "nar",
-  "text": "The whole story is on my channel.|Come and see what happens when they find out.",
-  "say": "The whole story is on my channel. Come and see what happens... when they find out.",
+  "text": "Come and see what happens when they find out.|The full video is on the YouTube channel PixelLifeBits.",
+  "say": "Come and see what happens when they find out. ... The full video is on the YouTube channel, Pixel Life Bits.",
   "act": "warm, close, inviting, a small smile, talking to one person",
   "voice": "dain",
-  "pause": 0.4,
-  "seed": 1
+  "pause": 0.45,
+  "seed": 2
  }
 ]

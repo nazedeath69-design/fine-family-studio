@@ -27,7 +27,7 @@ def mix(wav, o):
     a, b, c = at('seal'), at('core'), at('knock'); tune(a, b - .10, 'fight_drums', .3947 * 25, 0, .02, .02, [(a, .35), (at('turn'), .7), (at('stance'), .9), (at('gaze'), .55), (at('drive'), 1.), (b, 1.)]); go(at('stance') + .1, 'boot_step', -6, .7); go(at('stance') + .12, 'impact_deep', -9, 1.1, cut=.6)
     t = at('drive'); go(t + .1, 'rock_hit', -5, .8, cut=.6); suck(b - .06, -5, .75); hit(b, 1); go(b, 'boom_trailer', -2, cut=1.8, out=1.2, room=PIT); go(b, crack, -7, .8, cut=.8); go(b + .06, 'rocks_long', -6, .85, cut=2., out=1.2, peak=False, room=YARD); put(bed, b, fade(H_('braam')[:S_(2.)], .004, 1.2), -5, False)
     # and he sweeps on
-    put(bed, c, fade(w[S_(9):S_(9 + o.LEN - c)], .1, .1), -21, False); [go(c + .1 + .8 * j, load(f'{LIB}/sfx/sweep.wav'), -14, 1. + .05 * j, cut=.7, peak=False, room=YARD) for j in range(2)]; tune(c, o.LEN, 'threat_drone', 30., -5, .5, .05); suck(at('card'), -9); hit(at('card'), -5); go(at('card'), ring, -13, .8, cut=1.2, room=PIT)
+    put(bed, c, fade(w[S_(9):S_(9 + o.LEN - c)], .1, .1), -21, False); [go(c + (.1 + .8 * j) * o.KN / 2, load(f'{LIB}/sfx/sweep.wav'), -14, 1. + .05 * j, cut=.7, peak=False, room=YARD) for j in range(2)]; tune(c, o.LEN, 'threat_drone', 30., -5, .5, .05); suck(at('card'), -9); hit(at('card'), -5); go(at('card'), ring, -13, .8, cut=1.2, room=PIT)
     for t, i in o.SAY: put(v, t, fade(load(f'{o.D_}/voice/{i:02d}.wav'), .005, .03), -2 if i != 14 else 0, False)
     g = np.ones(n)
     for t in (at('closing') + 1.68, b, at('card')): g = np.minimum(g, 1 - .7 * np.interp(X, [t - .13, t - .07, t + .03, t + .3], [0, 1, 1, 0]))
