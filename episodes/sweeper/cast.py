@@ -29,6 +29,7 @@ def hull(pts):   # smallest convex outline round the points
 EYES = dict(kaen=('glow', .46, .72, 0, 1, 0, ''), aldric=('jean', .66, 1., 0, 1.5, 0, ''), seris=('leaf', .72, .92, 1, 1, 1, 'lips'), voss=('wood', .55, .74, 0, 1.6, 0, 'scar'), mirelle=('wood', .66, 1.15, 0, .8, 1, 'blush'), gao=('wood', .5, .85, 1, 1.4, 0, ''))
 # mood: how open the eyes, brows (inner end up +, down -), brows raised, mouth
 MOOD = dict(calm=(1, 0, 0, 'line'), smile=(.9, .2, .6, 'smile'), angry=(.85, -1, -.3, 'grit'), fear=(1.35, 1, 1.4, 'open'), shout=(1.1, -.8, .4, 'shout'), pain=(.45, -.9, -.6, 'grit'), sad=(.75, 1, .2, 'line'), cold=(.7, -.45, -.2, 'line'), aim=(.8, -.6, -.2, 'line'), talk=(.95, .1, .5, 'open'))
+MOOD.update({k: MOOD[v] for k, v in dict(sad='sad', hurt='fear', cry='shout', shock='fear', rage='shout', strain='pain', worry='fear', guilt='sad', sneer='cold', focus='aim', joy='smile', relief='smile', grim='cold').items() if v in MOOD})   # the finer feelings of anime.py, as near as pixels get
 def features(L, n, q, s, d, who, p, c, li):   # the face, set pixel by pixel: whites, iris, glint, lids, brows, nose, mouth. p: mood, look (-1 back .. 1 ahead, -1 down .. 1 up), blink
     ir, ish, op, slant, bt, lash, mark = EYES.get(who, ('wood', .55, .95, 0, 1, 0, '')); eye = p.get('eye', 1); mood = p.get('mood') or ('fear' if eye > 1.25 and who != 'kaen' else 'calm'); mo, tilt, rise, mouth = MOOD[mood]; lx, ly = p.get('look', (.35, 0)); shut = p.get('blink') or eye < .15
     if eye < 1: op = min(op, max(.5, eye + .15))
@@ -124,7 +125,7 @@ def flame(L, x, y, h, glow_=.95):   # the ember on his brow
     k = shape(L, [(x, y - h), (x + h * .38, y - h * .1), (x + h * .26, y + h * .42), (x, y + h * .55), (x - h * .28, y + h * .4), (x - h * .34, y - .05 * h), (x - h * .1, y - h * .35)]); L.put(grow(k) & ~k, 'wood', .55); L.put(k, 'glow', .62, .62 * glow_); L.put(shape(L, [(x, y - h * .4), (x + h * .18, y + h * .1), (x, y + h * .42), (x - h * .18, y + h * .1)]), 'glow', .9, glow_)
 FACE = {}
 def face(who='kaen', lid=.45, look=0, mouth=0, power=0., brow=0., x=0, y=0):
-    """close-up, chin about (240 + x, 214 + y). lid 0 shut .. 1 wide; mouth 0 shut, 1 half, 2 open, 3 the smallest smile; power 0..1 = gold in his eyes; brow + raised (fear), - pressed (anger)"""
+    """close-up, chin about (240 + x, 214 + y). lid 0 shut .. 1 wide; mouth 0 shut, 1 half, 2 open, 3 the smallest smile, 4 corners down, 5 teeth set, 6 roar, 7 trembling; power 0..1 = gold in his eyes; brow + raised (fear), - pressed (anger)"""
     k = (who, round(lid, 1), round(look), mouth, round(power, 1), round(brow, 1))
     if k not in FACE:
         if len(FACE) > 80: FACE.clear()
@@ -144,7 +145,9 @@ def _face(who, lid, look, mouth, power, brow):
     L.put(f & (L.yy < 96 + 5 * np.sin(L.xx * .22)), 'skin', S(5)); L.put(shape(L, J((18, 156), (34, 150), (38, 160), (24, 170))) & f, 'skin', S(6) + .05)
     # nose, mouth
     L.put(shape(L, J((-3, 128), (-8, 160), (-5, 166), (0, 160))), 'skin', S(5)); L.put(strand(L, J((-8, 166), (-3, 169), (3, 168))), 'plum', S(3)); L.put(strand(L, J((2, 132), (4, 150), (5, 160))), 'skin', S(7)); L.put(L.rect(c + 2, 158, 4, 4), 'skin', S(7))
-    if mouth in (0, 3): u = 3 if mouth == 3 else 0; L.put(strand(L, J((-13, 186 - u * .3), (-4, 187.5), (5, 187), (14, 186 - u))), 'plum', S(2)); L.put(strand(L, J((-6, 193), (6, 193))), 'skin', S(4)); u and L.put(L.rect(c + 15, 182, 2, 3), 'skin', S(4))
+    if mouth in (0, 3, 4, 7): u = 3 if mouth == 3 else 0; L.put(strand(L, J(*{3: ((-13, 185), (-4, 187.5), (5, 187), (14, 183)), 0: ((-13, 187.6), (-4, 186.8), (5, 186.8), (14, 187.8)), 4: ((-13, 191), (-5, 186.6), (5, 186.2), (14, 191.4)), 7: ((-11, 188.6), (-6, 185.6), (-1, 188.2), (4, 185.6), (10, 189))}[mouth])), 'plum', S(2)); L.put(strand(L, J((-6, 193), (6, 193))), 'skin', S(4)); u and L.put(L.rect(c + 15, 182, 2, 3), 'skin', S(4))
+    elif mouth in (5, 6):   # 5 = teeth set, 6 = everything he has got
+        h = 0 if mouth == 5 else 1; k = shape(L, J(*(((-15, 179), (0, 183), (15, 178), (15, 195), (0, 206), (-14, 196)) if h else ((-13, 186), (0, 182), (14, 185.4), (15, 192.6), (0, 190), (-14, 193))))); part(L, k, 'plum', 2); q = k & sh(k, 0, 1) & sh(k, 0, -1) & sh(k, 1, 0) & sh(k, -1, 0); L.put(q & ((L.yy < 187) | (L.yy > 200) | (h == 0)), 'white', S(6)); h or L.put(strand(L, J((-13, 187), (0, 188.4), (13, 186.4))) & q, 'plum', S(3)); h and L.put(q & L.ell(c, 199, 8, 4) & (L.yy <= 200), 'red', S(4)); [L.put(strand(L, J((s_ * 19, 170), (s_ * 23, 178), (s_ * 22, 188))), 'skin', S(4)) for s_ in (-1, 1)]
     else: k = shape(L, J((-11, 184), (0, 182), (11, 184), (8, 189 + 6 * (mouth - 1)), (0, 192 + 8 * (mouth - 1)), (-8, 189 + 6 * (mouth - 1)))); part(L, k, 'plum', 2); L.put(k & (L.yy < 187), 'white', S(6)); L.put(strand(L, J((-6, 199 + 7 * (mouth - 1)), (6, 199 + 7 * (mouth - 1)))), 'skin', S(4))
     # eyes: long and narrow; gold when he stops pretending
     for sd in (-1, 1):
@@ -154,6 +157,7 @@ def _face(who, lid, look, mouth, power, brow):
         if lid > .05: k = (sh(op, 0, -1) | sh(op, 0, -2) | sh(op, sd, -2) | sh(op, sd * 2, -1)) & ~op & (L.yy < Y + 1); L.put(k, 'void', S(2)); L.put(sh(op, 0, 1) & ~op & (L.yy > Y + 2), 'skin', S(3)); L.put(sh(k, 0, -4) & ~k & ~op, 'skin', S(4))
         else: k = lock(L, U((-13, 1), (0, 5), (16, -1)), 3.4, .4, .4); L.put(k, 'void', S(2)); L.put(strand(L, U((-10, -6), (2, -8), (14, -5))), 'skin', S(4))
         b = 9 * brow; L.put(lock(L, [(X - sd * 15, Y - 17 - b), (X + sd * 2, Y - 22 - .2 * b), (X + sd * 19, Y - 18 + .4 * b)], 5.4, .15, .7), hair, S(4))
+    brow <= -.5 and [L.put(strand(L, J((s_ * 5, 122), (s_ * 3.4, 128), (s_ * 4.4, 134))), 'skin', S(3)) for s_ in (-1, 1)]; brow >= .5 and [L.put(strand(L, J((-15, y_), (0, y_ - 1.6), (15, y_))), 'skin', S(4)) for y_ in (105, 111)]   # the brow tells it first
     # hair on top: parted fringe, long side locks, topknot
     cap = shape(L, J((-52, 128), (-58, 92), (-44, 54), (-14, 38), (16, 38), (46, 55), (58, 92), (52, 128), (47, 104), (32, 80), (6, 70), (-10, 72), (-34, 84), (-47, 106))); part(L, cap, hair, 4)
     for a in range(-5, 6): st = strand(L, J((a * 2, 40), (a * 7, 54), (a * 9.6, 74 + abs(a) * 5))) & cap; L.put(st, hl, S(3 if a < 0 else 4)); 

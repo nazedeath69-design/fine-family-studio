@@ -138,9 +138,12 @@ def anime_(T):
     c.save(); c.scale(K, K); F(0); s['lines'] and s['lines'](p, V, T, t); c.restore(); im = S.makeImageSnapshot(); c.resetMatrix()
     c.drawImage(im, 0, 0, skia.SamplingOptions(), skia.Paint(Alphaf=.20, BlendMode=skia.BlendMode.kScreen, ImageFilter=skia.ImageFilters.Blur(22, 22, skia.TileMode.kClamp), ColorFilter=skia.ColorFilters.Matrix([1.5, 0, 0, 0, -.45, 0, 1.5, 0, 0, -.45, 0, 0, 1.5, 0, -.45, 0, 0, 0, 1, 0])))   # what is bright bleeds a little
     c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial((960, 540), 1180, [C_(0), C_(0), C_(.42)], [0, .62, 1.]))); o = np.asarray(S.toarray())[..., 2::-1].copy()
+    o = BR.print_(o); z_ = SEAM.get(s['n'])
     if any(a <= q < b for a, b in s['bw']): o = ink_frame(o, int(T * 24))
+    elif z_ and 0 <= q - z_[0] < .85: o = BR.seam(o, q - z_[0], *(4 * v for v in V.at(z_[1])), seed=len(s['n']))
     elif jl > 6: n = int(jl * 1.1); o[..., 0] = np.roll(o[..., 0], n, 1); o[..., 2] = np.roll(o[..., 2], -n, 1)
     return o
+SEAM = dict(slam=(.31, (18, 6)), launch=(1.09, (142, 214)), rush=(1.90, (150, 150)))   # the three blows that break the picture
 C_ = lambda a: skia.Color(24, 6, 40, int(255 * a))
 def ink_frame(o, k):   # the one drawing in black and white (and one red) that every anime blow has
     g_ = o.astype(np.float32).mean(2); h, w = g_.shape; r = np.random.default_rng(k); n = np.repeat(np.repeat(r.normal(0, 1, (h // 4, w // 30 + 1)), 4, 0), 30, 1)[:h, :w]; m = g_ + 5 * n; m = -m + 255 if k % 2 else m; out = np.where((m > 128)[..., None], (255, 250, 240), (16, 8, 26)).astype(np.uint8); out[(m > 114) & (m <= 128)] = (214, 30, 52); return out
@@ -150,6 +153,11 @@ def swipe(p, V, a, t, ht=1.):
         R = dict(aldric=(20, 66), seris=(14, 50), mirelle=(16, 54)).get(a.w, (0, 20)); O = [], []; ts = np.linspace(max(a.sm[0][0] if len(a.sm) == 1 else t - .055, t - .055), t, 9)
         for q in ts: [O[i].append(V.at(raise_(a, q, tip(a, q, r), ht), a.z)) for i, r in enumerate(R)]
         FX.smear(p, O[1], O[0], dict(aldric=FX.STAR, seris=FX.FIRE, mirelle=FX.LIGHT).get(a.w, FX.LIGHT))
+FEELS = dict(charge=dict(voss='focus', mirelle='worry', dain='grim', aldric='rage', seris='rage'), slam=dict(voss=((0, 'shock'), (.8, 'focus')), mirelle='shock', dain='strain', aldric=((0, 'shock'), (.6, 'strain')), seris=((0, 'shock'), (.7, 'grim'))), sweep=dict(voss='focus', seris=((0, 'grim'), (.6, 'rage')), dain='strain', aldric='rage', mirelle=((0, 'worry'), (.36, 'shock'), (.85, 'strain'))),
+    stomp=dict(voss='focus', mirelle=((0, 'worry'), (.33, 'shock')), aldric='strain', dain='strain', seris='rage'), volley=dict(mirelle='strain', voss='focus', dain='grim', aldric=((0, 'grim'), (.5, 'rage')), seris='rage'), launch=dict(voss=((0, 'focus'), (.9, 'shock')), mirelle='strain', seris=((0, 'grim'), (.9, 'shock')), dain=((0, 'strain'), (.9, 'grim')), aldric=((0, 'focus'), (.9, 'rage'))),
+    swat=dict(voss=((0, 'shock'), (.4, 'focus')), mirelle=((0, 'cry'), (.3, 'strain')), dain='strain', seris='rage', aldric=((0, 'shock'), (.2, 'pain'), (.72, 'rage'))), rush=dict(dain='rage', voss='focus', aldric='rage', seris='rage', mirelle='strain'), kneel=dict(voss=((0, 'grim'), (1.2, 'relief')), mirelle=((0, 'strain'), (.8, 'worry'), (1.4, 'relief')), dain=((0, 'strain'), (.9, 'grim')), aldric=((0, 'strain'), (1.0, 'sneer')), seris=((0, 'grim'), (1.1, 'sneer'))))   # what each of them feels in each shot
+for s_ in S_:
+    for a_ in s_['acts']: a_.m = FEELS[s_['n']][a_.w]
 # ---- pixels
 def pixel_(T):
     from opening import field, LITE
@@ -185,12 +193,13 @@ def final(kind, T):
         if kind == 'pixel': b = np.repeat(np.repeat(g_, 4, 0), 4, 1); k = np.repeat(np.repeat(m, 4, 0), 4, 1); img = img.copy(); img[k] = b[k]
         else: img = title_card(img, CARD[0], T - (SUN - O.WORD[11]))
     e = min(1, (LEN - T) / .25); return img if e >= 1 else (img * max(0, e)).astype(np.uint8)
-def title_card(img, s, q, l=1.0):   # brushed letters that slam in from the front, on a torn band
+import brand as BR; INK_ = BR.INK
+def title_card(img, s, q, l=1.0, cols=((255, 246, 150), (255, 176, 40), (236, 60, 30), (120, 20, 20))):   # brushed letters that slam in from the front, on a torn band
     if not 0 <= q < l: return img
     S = AN.surface(); c = S.getCanvas(); c.drawImage(skia.Image.fromarray(np.dstack([img, np.full(img.shape[:2], 255, np.uint8)]), colorType=skia.kRGBA_8888_ColorType), 0, 0); p = AN.Pen(c); f = skia.Font(skia.Typeface.MakeFromFile(FONT_), 230); f.setSkewX(-.22); f.setEmbolden(True); w = f.measureText(s); k = 1 + 2.2 * max(0, 1 - q / .10) ** 2; a = min(1, (l - q) / .14); c.translate(960, 880); c.rotate(-3.5); c.scale(k, k); j = np.random.default_rng(4); e = min(1, q / .07)
-    p.fill(p.path([(-w / 2 - 260, 34), (-w / 2 - 60, -92)] + [(-w / 2 + (w + 120) * i / 9 * e, -96 + 16 * j.uniform(-1, 1)) for i in range(10)] + [(w / 2 + 300, -30)] + [(w / 2 - (w + 60) * i / 9 * e + 40, 70 + 16 * j.uniform(-1, 1)) for i in range(10)]), (30, 6, 26), .86 * a); b = skia.TextBlob.MakeFromString(s, f)
-    for wd, col, dx in ((38, (120, 20, 20), 8), (22, (255, 250, 236), 0), (0, None, 0)): c.drawTextBlob(b, -w / 2 + dx, 72 + dx, skia.Paint(AntiAlias=True, Alphaf=a, Color=C4(col or (255, 255, 255), a), Style=skia.Paint.kStroke_Style if wd else skia.Paint.kFill_Style, StrokeWidth=wd, StrokeJoin=skia.Paint.kRound_Join, Shader=None if wd else skia.GradientShader.MakeLinear([(0, -90), (0, 80)], [C4((255, 246, 150)), C4((255, 176, 40)), C4((236, 60, 30))], [0, .5, 1.])))
-    return np.asarray(S.toarray())[..., 2::-1].copy()
+    BR.strip(p, w / 2, e, a, cols[3]); b = skia.TextBlob.MakeFromString(s, f)
+    for wd, col, dx in ((38, cols[3], 8), (20, INK_, 0), (0, None, 0)): c.drawTextBlob(b, -w / 2 + dx, 72 + dx, skia.Paint(AntiAlias=True, Alphaf=a, Color=C4(col or (255, 255, 255), a), Style=skia.Paint.kStroke_Style if wd else skia.Paint.kFill_Style, StrokeWidth=wd, StrokeJoin=skia.Paint.kRound_Join, Shader=None if wd else skia.GradientShader.MakeLinear([(0, -90), (0, 80)], [C4(z) for z in cols[:3]], [0, .5, 1.])))
+    BR.stamp(c, w / 2 + 128, -6, 62, q - .10, a); return np.asarray(S.toarray())[..., 2::-1].copy()
 from anime import C4
 import glob; FONT_ = next(iter(sorted(glob.glob(os.path.join(D, '..', '**', 'Bangers*.ttf'), recursive=True)) or sorted(glob.glob('/usr/share/fonts/**/*Bold.ttf', recursive=True))), None)
 def check():

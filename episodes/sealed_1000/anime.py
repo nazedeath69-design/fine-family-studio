@@ -13,6 +13,8 @@ M = {k: tuple(hx(c) for c in v.split()) for k, v in dict(   # line, shadow, colo
     green='10281c 25603c 3f9a58 8fdc88', moss='14260f 3a6424 6aa534 b3df62', fur='30384a 8794aa d5dee8 ffffff', sky='16305a 3568ac 62a4e4 b0dcff', wood='2c140c 6a2f1c a3522c dc8c54', iron='0e2430 24545c 3f8a86 90d2c0', ember='7a1c08 f06a1c ffc23c fffbd0', lamp='3c4870 f0c860 fff3b8 ffffff', ink='14101e 14101e 1e1a2c 3a3450').items()}
 LINE = .62
 def moved(q, dx, dy): r = skia.Path(q); r.transform(skia.Matrix.Translate(float(dx), float(dy))); return r
+DAY = (((255, 210, 150), .10), ((255, 160, 160), .02), ((70, 20, 90), .30)); TONE = [DAY]   # the air of the scene on a person: top, middle, feet
+def wash(c, tone, a, b): c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kSrcATop, Shader=skia.GradientShader.MakeLinear([a, b], [C4(*t) for t in tone], [0, .45, 1.])))
 class Pen:   # draws in units on a skia canvas; lx = where the light is (-1 = in front of or behind him, whatever is left on the picture)
     def __init__(p, c, lx=-1., line=LINE): p.c, p.lx, p.w = c, lx, line
     def path(p, P, m=0, closed=True):   # m = 1: a soft curve through the points
@@ -32,11 +34,15 @@ class Pen:   # draws in units on a skia canvas; lx = where the light is (-1 = in
     def part(p, q, m, k=2., lit=.7, w=1., dk=0, inner=()):   # one piece: line round it, colour, hard shadow on the far side, thin light on the near side; inner = fold lines
         l, s, b, h = M[m] if isinstance(m, str) else m
         if dk: b, h, s = s, b, tuple(int(v * .72) for v in s)
-        w and p.stroke(q, 2 * p.w * w, l); p.fill(q, b); p.c.save(); p.c.clipPath(q, True); g = lambda dx, dy: moved(q, dx, dy)
+        w and (p.stroke(q, 2 * p.w * w, l), p.stroke(moved(q, -p.lx * p.w * .42 * w, -p.w * .5 * w), 1.9 * p.w * w, l)); p.fill(q, b); p.c.save(); p.c.clipPath(q, True); g = lambda dx, dy: moved(q, dx, dy)
         if k: p.c.save(); p.c.clipPath(g(p.lx * k, k * .8), skia.ClipOp.kDifference, True); p.c.drawColor(C4(s)); p.c.restore()
         if k >= 1.3 and w: p.c.save(); p.c.clipPath(g(p.lx * p.w * 1.1, p.w * .8), skia.ClipOp.kDifference, True); p.c.drawColor(C4(tuple(.55 * a + .45 * c for a, c in zip(s, (190, 120, 220))))); p.c.restore()   # light thrown back by the evening
         if lit: p.c.save(); p.c.clipPath(g(-p.lx * lit, -lit * .8), skia.ClipOp.kDifference, True); p.c.drawColor(C4(h)); p.c.restore()
         for f in inner: p.stroke(f, .5 * p.w, l, .8)
+        if m in ('hair', 'orange'):   # night with stars in it; fire that gets hotter towards the ends
+            z = q.getBounds(); x0, y0, w_, h_ = z.left(), z.top(), z.width(), z.height()
+            if m == 'orange': p.c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kPlus, Shader=skia.GradientShader.MakeLinear([(0, y0), (0, y0 + h_ * .75)], [C4((255, 210, 60), .60), C4((255, 160, 40), 0)])))
+            else: [p.fill(p.path([(x0 + w_ * a + R * np.cos(np.radians(g)), y0 + h_ * b + R * np.sin(np.radians(g))) for g, R in ((g, k * (1 if g % 90 == 0 else .3)) for g in range(0, 360, 45))]), (234, 243, 255), .95) for a, b, k in ((u, v, (.55 + .75 * c) * (.6 + .4 * np.sin(GL[0] * (1.5 + 2 * c) + 9 * u))) for u, v, c in np.random.default_rng(6).uniform(.06, .94, (int(min(16, 3 + w_ * h_ / 26)), 3)))]
         p.c.restore(); return q
     def folds(p, q, F, m, w=1.4, dk=0):   # cloth: wedges of shadow that start thick at the pull and run out thin, each with a fine line of light beside it
         l, s, b, h = M[m]; p.clip(q)
@@ -44,11 +50,12 @@ class Pen:   # draws in units on a skia canvas; lx = where the light is (-1 = in
         p.c.restore()
     def hatch(p, q, P_, d, n, gap, c, w=.24): p.clip(q); [p.stroke([v2(*P_) + v2(-d[1], d[0]) * gap * i + v2(*d) * .5 * (i % 2), v2(*P_) + v2(-d[1], d[0]) * gap * i + v2(*d) * (1 - .12 * (i % 3))], w, c, .85, 0) for i in range(n)]; p.c.restore()
     def clip(p, q): p.c.save(); p.c.clipPath(q, True)
-    def glow(p, x, y, r, c, a=1.): p.c.drawCircle(float(x), float(y), float(r), skia.Paint(AntiAlias=True, BlendMode=skia.BlendMode.kPlus, Shader=skia.GradientShader.MakeRadial((float(x), float(y)), float(r), [C4(c, a), C4(c, a * .35), C4(c, 0)], [0, .35, 1])))
+    def glow(p, x, y, r, c, a=1.): a *= .6; p.c.drawCircle(float(x), float(y), float(r), skia.Paint(AntiAlias=True, BlendMode=skia.BlendMode.kPlus, Shader=skia.GradientShader.MakeRadial((float(x), float(y)), float(r), [C4(c, a), C4(c, a * .35), C4(c, 0)], [0, .35, 1])))
     def dot(p, x, y, r, c, a=1., ry=None): p.c.drawOval(skia.Rect.MakeLTRB(float(x - r), float(y - (ry or r)), float(x + r), float(y + (ry or r))), skia.Paint(AntiAlias=True, Color=C4(c, a)))
 # ---- faces.  Head frame: middle of the skull, x forward, y up
 MOOD = dict(   # how open, brow slope (+ = angry), brow height, mouth
-    calm=(.86, .1, 0, 'line'), cold=(.62, .45, -.5, 'line'), smile=(.80, -.1, .5, 'smile'), angry=(.84, 1.1, -1., 'teeth'), shout=(1.05, 1.0, -.7, 'open'), fear=(1.25, -.9, 1.1, 'small'), pain=(.0, 1., -.9, 'teeth'), aim=(.66, .7, -.8, 'line'), shut=(0, .2, 0, 'line'), talk=(.86, .1, 0, 'small'))
+    calm=(.86, .1, 0, 'line'), cold=(.58, .6, -.6, 'frown'), smile=(.80, -.1, .5, 'smile'), angry=(.84, 1.1, -1., 'teeth'), shout=(1.05, 1.0, -.7, 'open'), fear=(1.25, -.9, 1.1, 'small'), pain=(.0, 1., -.9, 'teeth'), aim=(.66, .7, -.8, 'line'), shut=(0, .2, 0, 'line'), talk=(.86, .1, 0, 'small'),
+    sad=(.60, -1.0, .5, 'frown'), hurt=(.92, -1.15, .9, 'wave', 'tear'), cry=(.80, -1.2, .8, 'roar', 'tear'), shock=(1.32, -.35, 1.8, 'o', 'gloom'), rage=(1.0, 1.5, -1.2, 'roar', 'flush'), strain=(.46, 1.3, -1.1, 'clench', 'sweat'), worry=(1.0, -.85, .7, 'wave', 'sweat'), guilt=(.48, -.8, .1, 'frown'), sneer=(.56, .75, -.6, 'smirk'), focus=(.64, .85, -.9, 'line'), joy=(.95, -.35, 1.1, 'grin', 'flush'), relief=(0, -.7, .6, 'o'), grim=(.70, .75, -.6, 'frown'))   # 5th: what the feeling leaves on the face
 IRIS = dict(dain=('16204a', '3f66c8', 'a8d8ff'), aldric=('5c2c08', 'e08c1c', 'ffe88a'), seris=('4c0c10', 'e0442c', 'ffc06a'), voss=('0c3420', '2fa060', 'b8ffb0'), mirelle=('14346a', '4a9ae8', 'd0f4ff'))
 def eye(p, x, y, w, h, op, slope, iris, lash, far=0):   # a big anime eye: heavy upper lash, tall iris, two lights
     if op <= .08: p.stroke([(x - w, y - .3), (x, y - 1.0), (x + w, y - .1)], .85, lash); return
@@ -58,7 +65,7 @@ def eye(p, x, y, w, h, op, slope, iris, lash, far=0):   # a big anime eye: heavy
     far or [p.fill(p.path([(x - w * (.95 - .18 * z), y + hh * (.12 + .13 * z)), (x - w * (1.42 - .2 * z), y + hh * (.02 + .2 * z)), (x - w * (.8 - .18 * z), y + hh * (.24 + .12 * z))]), lash) for z in (0, 1)]; far or p.stroke([(x - w * .62, top + 1.05), (x + w * .2, top + 1.45), (x + w * .8, top + .9)], .24, M['skin'][0], .7)
     p.fill(p.path([(x - w * 1.18, y - .20 * hh), (x - w * .66, top - .1), (x + w * .25, top + .38), (x + w * 1.05, y + .24 * hh), (x + w * .30, top - .45), (x - w * .58, top - .75)], 1), lash); far or p.stroke([(x - w * .45, bot - .05), (x + w * .5, bot + .15)], .28, lash, .8)
 def head(p, who, mood='calm', blink=0, look=(0, 0), t=0., wind=0., yaw=0.):
-    op, br, by, mo = MOOD.get(mood, MOOD['calm']); op = 0 if blink else op; L = M['skin'][0]; hc = dict(dain='hair', aldric='blond', seris='orange', voss='brown', mirelle='brown')[who]; H = M[hc]; lash = tuple(int(v * .7) for v in H[0]); w_ = float(np.clip(wind, -1.5, 1.8)); sw = lambda k, ph=0.: -w_ * k + .35 * k * np.sin(t * 5 + ph); fem = who in ('seris', 'mirelle')
+    op, br, by, mo, *ex = MOOD.get(mood, MOOD['calm']); ex = (ex + [''])[0]; op = 0 if blink else op; L = M['skin'][0]; hc = dict(dain='hair', aldric='blond', seris='orange', voss='brown', mirelle='brown')[who]; H = M[hc]; lash = tuple(int(v * .7) for v in H[0]); w_ = float(np.clip(wind, -1.5, 1.8)); sw = lambda k, ph=0.: -w_ * k + .35 * k * np.sin(t * 5 + ph); fem = who in ('seris', 'mirelle')
     if yaw > .5:   # seen from behind: only hair or cloth
         q = p.path([(-8.6, 3), (-8.4, -4), (-3, -8.4), (4, -8), (8.4, -3), (8.8, 3), (6, 9), (0, 11), (-6, 9)], 1); p.part(q, hc, 3)
     else:
@@ -66,7 +73,18 @@ def head(p, who, mood='calm', blink=0, look=(0, 0), t=0., wind=0., yaw=0.):
         gx, gy = (float(np.clip(v, -1, 1)) for v in look); [eye(p, x + .15 * gx, -1.35, w, h * (1.08 if fem else .96), op, br, IRIS[who], lash, f) for x, w, h, f in ((6.55, 1.45, 5.3, 1), (.75, 2.35, 5.6, 0))]
         [p.fill(p.tube([(x - l, 3.0 + by + br * (.55 if near else .1)), (x, 3.25 + by + br * .1 * (1 if near else -1)), (x + l, 2.85 + by - br * (.95 if near else -.75) * 1.0)] if near else [(x - l, 2.9 + by - br * .7), (x, 3.2 + by - br * .1), (x + l, 3.0 + by + br * .45)], (.22, .5, .32) if near else (.42, .4, .15)), lash) for x, l, near in ((.6, 2.5, 1), (6.5, 1.5, 0))]
         p.stroke([(7.0, -3.9), (7.55, -4.7), (6.9, -5.0)], .34, L); mx, my = 4.5, -7.
-        if mo == 'line': p.stroke([(mx - 1.5, my), (mx, my - .1), (mx + 1.3, my + .1)], .42, L)
+        if ex == 'gloom': p.clip(face); p.fill(p.path([(-9, 12), (10, 12), (10, 1.2), (-9, 1.2)]), (92, 110, 190), .34); [p.stroke([(x, 9), (x, l)], .22, (60, 70, 140), .8, 0) for x, l in ((2.6, 1.4), (3.7, .2), (4.8, 1.8), (5.9, .6))]; p.c.restore()
+        if ex == 'flush': p.clip(face); [p.dot(x, -4.6, r, (240, 92, 84), .34, 1.3) for x, r in ((.2, 2.6), (7.2, 1.6))]; [p.stroke([(x, -5.2), (x + .7, -3.9)], .2, (200, 60, 60), .8) for x in (-.9, .2, 1.3)]; p.c.restore()
+        if ex == 'tear': [(p.fill(p.path([(x - w, -3.9), (x + w, -3.9), (x + w * 1.1, y1), (x, y1 - 1.1), (x - w * 1.1, y1)], 1), (150, 214, 255), .95), p.fill(p.path([(x - w * .4, -4.1), (x + w * .2, -4.1), (x + w * .1, y1 + .4), (x - w * .5, y1 + .4)]), (255, 255, 255), .9)) for x, w, y1 in ((.9, .62, -7.6 + .5 * np.sin(t * 9)), (6.8, .42, -7.2 + .5 * np.sin(t * 9 + 1)))]
+        if ex == 'sweat': z = -1.2 - 3.4 * ((t * .7) % 1); q = p.path([(-2.9, z + 2.1), (-2.0, z - .2), (-2.9, z - 1.2), (-3.8, z - .2)], 1); p.fill(q, (60, 90, 160)); p.fill(p.path([(-2.9, z + 1.5), (-2.3, z - .2), (-2.9, z - .9), (-3.5, z - .2)], 1), (190, 230, 255)); p.dot(-3.1, z - .3, .24, (255, 255, 255))
+        if mo == 'frown': p.stroke([(mx - 1.9, my - .9), (mx - .1, my + .25), (mx + 1.6, my - .7)], .48, L); p.stroke([(mx - .7, my - 1.5), (mx + .6, my - 1.5)], .26, L, .7)
+        elif mo == 'smirk': p.stroke([(mx - 1.4, my - .3), (mx + .3, my - .25), (mx + 1.8, my + .95)], .46, L); p.stroke([(mx + 1.7, my + 1.3), (mx + 2.15, my + .7)], .26, L)
+        elif mo == 'wave': p.stroke([(mx - 1.9, my - .3), (mx - .9, my + .45), (mx, my - .35), (mx + .8, my + .4), (mx + 1.6, my - .4)], .44, L)
+        elif mo == 'o': p.part(p.path([(mx - .8, my + .2), (mx + .1, my + .9), (mx + 1, my + .2), (mx + .8, my - 1.3), (mx - .5, my - 1.3)], 1), ((90, 30, 34), (90, 20, 32), (120, 30, 40), (150, 50, 56)), 0, 0, .6)
+        elif mo == 'grin': q = p.path([(mx - 2.8, my + 1.3), (mx, my + .75), (mx + 2.5, my + 1.5), (mx + 1.8, my - .9), (mx, my - 1.9), (mx - 1.8, my - .9)], 1); p.part(q, ((74, 18, 26), (120, 24, 36), (140, 30, 42), (255, 170, 160)), 0, 0, .7); p.clip(q); p.fill(p.path([(mx - 3, my + 2), (mx + 3, my + 2), (mx + 3, my + .3), (mx - 3, my + .1)]), (255, 255, 255)); p.dot(mx, my - 1.9, 1.2, (240, 110, 110)); p.c.restore()
+        elif mo == 'roar': q = p.path([(mx - 2.7, my + 1.5), (mx, my + 1.9), (mx + 2.4, my + 1.7), (mx + 2.2, my - 1.3), (mx - .1, my - 2.7), (mx - 2.2, my - 1.4)], 1); p.part(q, ((74, 18, 26), (110, 22, 34), (140, 30, 42), (255, 170, 160)), 0, 0, .7); p.clip(q); p.fill(p.path([(mx - 3, my + 3), (mx + 3, my + 3), (mx + 3, my + 1.), (mx + 1.6, my + .5), (mx, my + 1.), (mx - 1.6, my + .5), (mx - 3, my + 1.)]), (255, 255, 255)); p.dot(mx + .1, my - 1.7, 1.2, (236, 96, 100)); p.fill(p.path([(mx - 2, my - 3), (mx + 2, my - 3), (mx + 1.6, my - 1.9), (mx - 1.6, my - 1.9)]), (255, 255, 255)); p.c.restore()
+        elif mo == 'clench': q = p.path([(mx - 2.7, my + .8), (mx, my + .9), (mx + 2.4, my + 1.1), (mx + 2.2, my - 1.0), (mx, my - 1.1), (mx - 2.5, my - 1.2)], 0); p.part(q, ((74, 18, 26),) + ((244, 246, 252),) * 3, 0, 0, .7); p.stroke([(mx - 2.5, my - .1), (mx + 2.2, my + .1)], .26, L); [p.stroke([(mx + e, my + .8), (mx + e, my - 1)], .16, L, .7) for e in (-1.5, -.5, .5, 1.4)]
+        elif mo == 'line': p.stroke([(mx - 1.5, my), (mx, my - .1), (mx + 1.3, my + .1)], .42, L)
         elif mo == 'smile': p.stroke([(mx - 2, my + .5), (mx - .4, my - .45), (mx + 1.6, my + .7)], .46, L)
         elif mo == 'small': p.part(p.path([(mx - 1, my), (mx + .1, my + .8), (mx + 1.1, my), (mx, my - 1.1)], 1), ((90, 30, 34), (120, 30, 40), (160, 50, 56), (255, 170, 160)), 0, 0, .5)
         elif mo == 'open': q = p.path([(mx - 2.3, my + .9), (mx, my + 1.5), (mx + 2.2, my + 1.3), (mx + 1.7, my - 1.4), (mx - .2, my - 2.2), (mx - 1.6, my - 1.2)], 1); p.part(q, ((74, 18, 26), (110, 22, 34), (140, 30, 42), (255, 170, 160)), 0, 0, .7); p.clip(q); p.fill(p.path([(mx - 3, my + 2), (mx + 3, my + 2), (mx + 3, my + .75), (mx - 3, my + .45)]), (255, 255, 255)); p.dot(mx + .1, my - 2.1, 1.3, (240, 110, 110)); p.c.restore()
@@ -97,10 +115,11 @@ def head(p, who, mood='calm', blink=0, look=(0, 0), t=0., wind=0., yaw=0.):
     if who == 'mirelle':
         yaw > .5 or p.part(p.path([(-6.4, 4), (0, 8.6), (7.6, 8), (9.2, 2.6), (8.6, -3.4), (7.4, 1.6), (4.6, 4.6), (1.6, 5.2), (-1.8, 2.2), (-3.2, -2.4), (-4.0, -9), (-6, -5)], 1), hc, 1.5, .8); yaw > .5 or strands([((-4.6, 3), (-4.8, -6), .45), ((-2, 6.6), (-3, .6), .45), ((1.4, 8), (-.6, 4), .45), ((4.4, 8), (2.4, 5.4), .4), ((6.6, 7), (7.9, 1), .4)], [((-2.4 + 2.2 * z, 6.4), (-2.6 + 2.3 * z, 5.2), .9) for z in range(4)])
         p.part(p.path([(-6.4, -12), (-11, -7), (-11.4, 2), (-9.2, 9.6), (-3, 13.8), (4, 13.4), (9.4, 9.2), (10.6, 3.6), (9.2, 4.0), (6.4, 8.2), (1, 9.4), (-4.0, 6.0), (-5.8, -1), (-4.6, -10)], 1), 'white', 3., 0, inner=[[(-9, 7), (-7.6, 0), (-7.8, -7)]]); p.folds(p.path([(-11.4, -11), (-11.4, 12), (8, 14), (8, 8), (-4.6, 6), (-5.8, -10)]), [[(-6.4, 2), (-8.4, 5), (-8.8, 9)], [(-6.4, -5), (-8.6, -1), (-10.2, 1)], [(-3, 8.8), (-4, 11), (-2.6, 13)]], 'white', .9); [p.dot(*z, .45, M['sky'][2]) for z in ((-4.9, 7.4), (-6.7, 3.4), (-7.1, -1.4), (-6.6, -6), (-1.4, 9.9), (8.4, 7.4))]; p.stroke([(9.7, 3.6), (6.5, 8.0), (1, 9.2), (-4.0, 5.8), (-5.7, -1), (-4.7, -9.6)], .95, M['sky'][2]); p.part(p.path([(3.6, 14.2), (1.9, 12.4), (2.6, 10.2), (4.8, 9.8), (6.2, 11.0), (4.3, 11.0), (3.4, 12.2)], 1), 'gold', .6, .4, .8)
+GL = [0.]
 # ---- what they hold.  Frame: the fist, x along the weapon
 def weapon(p, who, draw=None):
     if who == 'aldric':
-        p.part(p.tube([(-9, 0), (5, 0)], (1.3, 1.3)), 'wood', .8, .4); p.part(p.path([(-11.5, 0), (-9.5, 2), (-7.6, 0), (-9.5, -2)]), 'gold', .8, .5); p.part(p.path([(7, 3.6), (52, 4.2), (66, 0), (52, -4.2), (7, -3.6)]), 'steel', 0, 0); p.fill(p.path([(7, 0), (64, 0), (52, -4.2), (7, -3.6)]), M['steel'][1]); p.fill(p.path([(7, .9), (54, 1.1), (64, 0), (7, -.5)]), (255, 255, 255)); p.stroke([(9, 0), (44, 0)], 1.2, M['gold'][0]); p.stroke([(9, 0), (44, 0)], .7, M['gold'][2]); [p.stroke([(x, 1.7), (x + 1.6, 0), (x, -1.7)], .35, M['gold'][1]) for x in range(13, 44, 5)]; [p.stroke([(x, 3.9), (x + 1.6, 2.7)], .3, M['steel'][1]) for x in (17, 29, 36, 49)]; [p.stroke([(x, -1.1), (x + .8, 1.1)], .5, M['wood'][0]) for x in (-7, -5, -3, -1)]
+        p.part(p.tube([(-9, 0), (5, 0)], (1.3, 1.3)), 'wood', .8, .4); p.part(p.path([(-11.5, 0), (-9.5, 2), (-7.6, 0), (-9.5, -2)]), 'gold', .8, .5); p.part(p.path([(7, 3.6), (52, 4.2), (66, 0), (52, -4.2), (7, -3.6)]), 'steel', 0, 0); p.fill(p.path([(7, 0), (64, 0), (52, -4.2), (7, -3.6)]), M['steel'][1]); p.fill(p.path([(7, .9), (54, 1.1), (64, 0), (7, -.5)]), (255, 255, 255)); p.stroke([(9, 0), (44, 0)], 1.2, M['gold'][0]); p.stroke([(9, 0), (44, 0)], .7, M['gold'][2]); [p.stroke([(x, 1.7), (x + 1.6, 0), (x, -1.7)], .35, M['gold'][1]) for x in range(13, 44, 5)]; [p.stroke([(x, 3.9), (x + 1.6, 2.7)], .3, M['steel'][1]) for x in (17, 29, 36, 49)]; [p.stroke([(x, -1.1), (x + .8, 1.1)], .5, M['wood'][0]) for x in (-7, -5, -3, -1)]; z = (GL[0] * 46) % 150; 7 < z < 58 and p.fill(p.path([(z, -3.6), (z + 4, 3.8), (z + 7, 3.8), (z + 3, -3.6)]), (255, 255, 255), .95)
         for a in (-150, -112, -75, 75, 112, 150): q = A(a); p.part(p.path([q * 3 + (6, 0) + v2(-q[1], q[0]) * 1.3, q * 10.5 + (6, 0), q * 3 + (6, 0) - v2(-q[1], q[0]) * 1.3]), 'gold', .7, .4)
         p.part(p.tube([(6, 0), (6.01, 0)], (4., 4.)), 'gold', 1.6, .8); p.dot(6, 0, 1.8, M['red'][2]); p.dot(5.4, .7, .6, (255, 220, 200))
     if who == 'seris':
@@ -120,9 +139,24 @@ WEAR = dict(dain=dict(top='blue', skirt='blue', hem='wrap', legs='trousers', boo
 CLOAK = dict(aldric=('red', 'gold', 47, 15), seris=('plum', 'gold', 42, 13), voss=('green', 'wrap', 40, 12), mirelle=('white', 'sky', 44, 14))
 BUILD = dict(   # height, shoulders, chest, waist, hips, arms, legs, head, bust. All five are grown-ups
     dain=(1.0, 1.10, 1.06, .98, .95, 1.10, 1.04, .97, 0), aldric=(1.12, 1.42, 1.34, 1.10, 1.02, 1.48, 1.26, .92, 0), seris=(.97, .86, .84, .74, 1.12, .78, 1.00, .98, 1.), voss=(1.06, .88, .80, .74, .82, .76, .80, .92, 0), mirelle=(.86, .82, .78, .72, .98, .74, .84, 1.06, .72))
+def sky_(p, who, h, t, w):   # the five are five pieces of the sky. What each has behind the head; h = middle of the head
+    if who == 'aldric':   # the sun, already broken: seven shards that do not touch
+        p.glow(*h, 27, (255, 200, 90), .45)
+        for i in range(7): a = i * 360 / 7 + 14 * t; u = A(a); n = v2(-u[1], u[0]); r = 17.5 + .8 * np.sin(t * 2 + i * 2); p.part(p.path([h + u * r - n * 2.6, h + u * (r + 2.6), h + u * r + n * 2.6, h + u * (r + (9 if i % 2 else 6.5))][:1] + [h + u * (r - 1.4), h + u * r + n * 2.6, h + u * (r + (9.5 if i % 2 else 6.8))]), 'gold', .9, .5, .8)
+    if who == 'mirelle':   # the moon: a sickle that wanes with her fear, one star in it
+        p.glow(*h, 27, (170, 210, 255), .45); o = h + (-1.5, 2 + .8 * np.sin(t * 1.6)); p.part(p.path([o + A(a) * 19 for a in range(-60, 241, 20)] + [o + (3.4, 3.4) + A(a) * 16.6 for a in range(232, -53, -20)], 1), 'sky', 1.1, .6, .8); p.fill(p.path([o + (19, 9) + A(a) * (3 if a % 90 == 0 else .9) for a in range(0, 360, 45)]), (255, 255, 255))
+    if who == 'seris':   # the last fire of the day: her hair burns upwards
+        for i in range(9): z = (t * .8 + i / 9) % 1; x = h + (-9 + 17 * ((i * 5) % 9) / 9 - 9 * z * (1 + w) + 2 * np.sin(6 * z + i), -9 + 34 * z); r = 1.7 * (1 - z) + .2; p.glow(*x, 6 * r, (255, 130, 40), .7); p.fill(p.path([x + (0, 2.2 * r), x + (r, 0), x + (0, -r), x + (-r, 0)]), (255, 214, 110) if z < .5 else (255, 130, 60))
+    if who == 'voss':   # the wind: two curls that never leave him, a leaf in each
+        for i in (0, 1):
+            o = h + (-17 - 5 * i, -5 - 23 * i + 1.6 * np.sin(t * 2 + i)); L = [o + (-24 * (1 - k), 1.8 * np.sin(k * 5 + t * 3 + i)) for k in np.linspace(0, 1, 9)]; e = L[-1]; L += [e + (0, 6) + A(-90 + 500 * k) * 6 * (1 - .78 * k) for k in np.linspace(.04, 1, 22)]
+            q = p.tube(L, np.concatenate([np.linspace(.1, 1.1, 12), np.linspace(1.1, .3, len(L) - 12)])); p.stroke(q, 1., M['green'][0]); p.fill(q, (190, 250, 196)); z = L[int(4 + 3 * np.sin(t * 2 + i))]; p.part(p.path([z + (-3, 0), z + (0, 1.7), z + (3.4, .6), z + (0, -1.5)], 1), 'green', .7, .4, .6)
+def seams_(p, e, h):   # Dain, a thousand years later: every crack in him is closed with gold
+    u = unit(h - e); n = v2(-u[1], u[0]); L = [e - u * 13 + n * 1.5, e - u * 7 - n * 1.8, e - u * 2 + n * 1.2, e + u * 4 - n * 1.2, e + u * 9 + n * 1.3, h - n * .6, h + u * 2.6 + n * .6]
+    for l in (L, [L[2], L[2] + n * 2.2 + u * 3], [L[4], L[4] - n * 2.6 + u * 2.4]): q = p.path(l, 0, False); p.c.drawPath(q, skia.Paint(AntiAlias=True, Color=C4((255, 170, 50), .6), Style=skia.Paint.kStroke_Style, StrokeWidth=3., BlendMode=skia.BlendMode.kPlus, MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 1.6))); p.stroke(q, 1.5, (84, 34, 16), 1, 0); p.stroke(q, 1.05, (246, 180, 62), 1, 0); p.stroke(q, .42, (255, 246, 190), 1, 0)
 def figure(c, X, Y, s, who, q, d=1, t=0., lx=-1., alpha=1., tint=None):
     """soles at (X, Y) on the picture, s pixels a unit, d 1 = looks right. q = a pose as in fight2.pose, plus bend, twist, yaw, roll, mood"""
-    who = 'dain' if who == 'kaen' else who; W_ = WEAR[who]; HT, bSh, bCh, bWa, bHi, bAr, bLe, bHd, bBu = BUILD[who]; Y = Y - s * max(0, min(q['nf'][1], q['ff'][1])) * (1 - HT); s = s * HT; c.save(); layer = True   # taller people do not jump higher: the air under the feet stays as planned
+    GL[0] = t; who = 'dain' if who == 'kaen' else who; W_ = WEAR[who]; HT, bSh, bCh, bWa, bHi, bAr, bLe, bHd, bBu = BUILD[who]; Y = Y - s * max(0, min(q['nf'][1], q['ff'][1])) * (1 - HT); s = s * HT; c.save(); layer = True   # taller people do not jump higher: the air under the feet stays as planned
     
     c.translate(float(X), float(Y)); c.scale(float(s * d), float(-s)); c.saveLayer(None, skia.Paint(Alphaf=float(alpha), ColorFilter=skia.ColorFilters.Blend(C4(tint), skia.BlendMode.kSrcIn) if tint else None)); hip = v2(*q['hip']); yaw = float(q.get('yaw', 0)) % 360; ro = float(q.get('roll', 0)); cy = np.cos(np.radians(yaw)); cy = np.copysign(max(.34, abs(cy)), cy); behind = 105 < yaw < 255
     if ro or yaw: c.translate(*map(float, hip)); c.rotate(-ro); c.scale(float(cy), 1); c.translate(*map(float, -hip))
@@ -151,11 +185,16 @@ def figure(c, X, Y, s, who, q, d=1, t=0., lx=-1., alpha=1., tint=None):
         return e, h2, u
     def fist(h, u, ang=None):
         n = v2(-u[1], u[0]) * max(.86, bAr ** .5); u = u * max(.88, bAr ** .5); m = 'leather' if who == 'aldric' else 'skin'; p.part(p.path([h - u * 2.6 - n * 2.3, h + u * 1 - n * 3.1, h + u * 3 - n * 1.5, h + u * 3 + n * 1.9, h + u * .8 + n * 3., h - u * 2.6 + n * 2.3], 1), m, 1.3, .5); [p.stroke([h + u * 1.0 + n * k, h + u * 2.8 + n * k * .95], .3, M[m][0], .9) for k in (-1.4, 0, 1.4)]
+    def fall(f, dx, dy):   # f throws its own shadow on whatever of him is behind it
+        c.saveLayer(skia.Rect.MakeLTRB(-90, -12, 100, 150), skia.Paint(Alphaf=.40, BlendMode=skia.BlendMode.kSrcATop, ColorFilter=skia.ColorFilters.Blend(C4((52, 18, 74)), skia.BlendMode.kSrcIn))); c.translate(float(-p.lx * dx), float(-dy)); f(); c.restore()
+    def chain(h, u):   # the broken chain of a thousand years
+        z = h - u * 5; p.stroke([z + (0, 3.2), z - (0, 3.2)], 2.6, M['iron'][0]); p.stroke([z + (0, 3), z - (0, 3)], 1.7, M['iron'][2]); [p.stroke(p.path([z + (-.9 * w * i, -2.4 - 3.1 * i) + A(a) * (1.1, 1.8) for a in range(0, 360, 45)], 1), .75, M['iron'][3 if i % 2 else 2]) for i in range(1, 5)]
     prop = q.get('prop') is not None; far_first = not behind
+    if not tint: sky_(p, who, nk + U * 11, t, w)
     if not behind and who in CLOAK: cloak()
     def scarf_tail():
         for o, k in ((0, 1.), (2.6, .75)): g = unit(v2(-.55 - .8 * w, -.75 + .62 * abs(w))); n = v2(-g[1], g[0]); P_ = [nk - sd * 3 + g * 34 * k * a + n * 3.2 * a * np.sin(t * 8 - a * 5 + o) for a in np.linspace(0, 1, 6)]; p.part(p.tube(P_, (2.4, 3.2, 3.4, 3.2, 2.9, 2.2)), 'red', 1.7, .7)
-    if who == 'dain' and not behind: scarf_tail()
+    if who == 'dain' and not behind: q.get('pack') and q['pack'](p, hip, U, sd, w); scarf_tail()
     if not behind: arm(Sf, fh, 1, 0); fe = bend_(Sf, fh, 17., 16.6, -1); fist(fe[1], unit(fe[1] - fe[0]))
     kf, _ = leg(ff, 2.8, 1); kn, _ = leg(nf, -2.4, 0)
     def skirt():
@@ -186,14 +225,15 @@ def figure(c, X, Y, s, who, q, d=1, t=0., lx=-1., alpha=1., tint=None):
     if behind: arm(Sf, fh, 1, 0)
     # near arm, with what it holds under the fingers
     g = Sn + (nh - Sn) / max(1, np.hypot(*(nh - Sn)) / 33.4)
-    def hold_(): c.save(); c.translate(*map(float, g)); c.rotate(float(q['ang'])); weapon(Pen(c, p.lx, p.w), who, None if who != 'voss' or not q.get('draw') else (lambda z: v2(z @ A(q['ang']), z @ A(q['ang'] + 90)))(v2(*q['fh']) - g)); c.restore()
-    shield = who == 'dain' and prop
+    def hold_(): c.save(); c.translate(*map(float, g)); c.rotate(float(q['ang'])); q['hold'](Pen(c, p.lx, p.w), t, w) if q.get('hold') else weapon(Pen(c, p.lx, p.w), who, None if who != 'voss' or not q.get('draw') else (lambda z: v2(z @ A(q['ang']), z @ A(q['ang'] + 90)))(v2(*q['fh']) - g)); c.restore()
+    shield = who == 'dain' and prop and not q.get('hold')
     if shield and not q.get('back'): pass
-    elif prop: hold_()
-    e, h, u = arm(Sn, nh, 0, 1); fist(h, u)
+    elif prop: tint or behind or fall(hold_, 2.2, 2.4); hold_()
+    tint or behind or fall(lambda: arm(Sn, nh, 0, 1), 1.9, 2.6)
+    e, h, u = arm(Sn, nh, 0, 1); fist(h, u); q.get('cuff') and (chain(h, u), seams_(p, e, h))
     if who == 'aldric': [p.part(p.path([Sn + sd * a + U * b for a, b in ((-10.4, -9), (-9, -4), (5.4, -4), (7.2, -8.4), (-1, -10.4))], 1), 'steel', 2., 1.), p.part(p.path([Sn + sd * a + U * b for a, b in ((-9.8, -4.6), (-8.6, 4), (-1, 7.8), (6.8, 3.6), (7.4, -4.2), (-1, -6.6))], 1), 'steel', 2.8, 1.4), p.stroke(p.path([Sn + sd * a + U * b for a, b in ((-9.8, -4.6), (-8.6, 4), (-1, 7.8), (6.8, 3.6), (7.4, -4.2), (-1, -6.6))], 1), 1.5, M['gold'][2]), [p.fill(p.path([Sn - sd + A(i * 60 - 14) * 2., Sn - sd + A(i * 60) * 4.6, Sn - sd + A(i * 60 + 14) * 2.]), M['gold'][2]) for i in range(6)], p.dot(*(Sn + sd * -1), 2.1, M['red'][0]), p.dot(*(Sn + sd * -1), 1.6, M['red'][2]), p.dot(*(Sn - sd * 1.5 + U * .6), .5, (255, 220, 210))]
-    if shield and not q.get('back'): hold_()
-    if not tint: c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kSrcATop, Shader=skia.GradientShader.MakeLinear([(0., 100.), (0., 0.)], [C4((255, 210, 150), .10), C4((255, 160, 160), .02), C4((70, 20, 90), .30)], [0, .45, 1.])))
+    if shield and not q.get('back'): tint or fall(hold_, 2., 3.); hold_()
+    if not tint: wash(c, TONE[0], (0., 100.), (0., 0.))
     c.restore(); c.restore()
 # ---- the golem: exactly the one of golem.py (its own code builds it), only the hand that draws the stones is this one
 RAMP = {k: [hx(c) for c in v.split()] for k, v in dict(h_stone='1a1626 38304a 5a4f62 82756f a8998a cbbd9f e8dcb8 fff6dc', h_moss='0c2016 1c4024 2f6a2c 4a9434 72bc40 a2dc58 d0f080 f0ffc0', h_lava='300a14 701818 c03010 f06018 ff9020 ffc440 ffec90 ffffe8', h_coal='0c0814 16101e 221828 302434 443444 5a4858 706070 8a7a88', h_bark='180c14 2c1820 48282a 683c34 8a5642 aa7454 c89a70 e4c498', h_white='404860 7078a0 9ca4c4 c4cce0 e4e8f4 f4f6fc ffffff ffffff', h_red='30080c 601018 90181c c02c28 e84438 f87058 ffa088 ffd8c8', ink=' '.join(['120c1c'] * 8)).items()}
@@ -222,6 +262,7 @@ def _tools(n):
             for i in range(int(min(rx, ry) * .5)): z = at(j.uniform(0, 360), j.uniform(.1, .85)); g_ = j.uniform(.35, 1.1); p.dot(*n.at(z), g_ * s, dk_, .8, g_ * .7 * s); p.dot(*n.at(z + (.5 * g_, -.6 * g_)), g_ * .5 * s, hi_, .7)
             for i in range(4): a = j.uniform(0, 360); p1, p2 = at(a, .98), at(a + j.uniform(-30, 30), .5); p.stroke([n.at(z) for z in (p1, (p1 + p2) / 2 + j.uniform(-3, 3, 2), p2, p2 + j.uniform(-6, 6, 2))], max(1., .8 * s), RAMP[mat][max(0, b - 3)], 1, 0)
             g = at(j.uniform(100, 170), .55); p.fill(n.mask([[g + A(a) * min(rx, ry) * z_ for a, z_ in zip((20, 95, 160, 250, 320), j.uniform(.16, .36, 5))]]), tuple(v * min(1, n.li) for v in RAMP[mat][min(7, b + 1)])); n.c.restore()
+            if min(rx, ry) > 15 and seed % 2: a = j.uniform(150, 260); z0, z1 = at(a, .99), at(a + 180 + j.uniform(-40, 40), .35); L_ = [z0 + (z1 - z0) * u_ + v * (0 if u_ in (0, 1) else j.uniform(-.13, .13) * ry) for u_ in (0, .2, .4, .6, .8, 1)]; B_ = [L_[2], L_[2] + (at(a + 70, .9) - L_[2]) * .7]; n.clip(k); [p.stroke(p.path([n.at(z) for z in l_], 0, False), max(1., w_ * s), tuple(v_ * min(1, n.li + .15) for v_ in c_), 1, 0) for w_, c_ in ((2.9, (66, 34, 24)), (1.8, (226, 156, 48)), (.7, (255, 240, 170))) for l_ in (L_, B_)]; n.c.restore()   # somebody has mended him before, with gold
         moss_ and moss(k, c, moss_ * 10, seed); return k
     def rune(c, r, rot=0., on=1., m='h_lava', *_):
         c = np.array(c, float); u, v = A(rot), A(rot - 90); w = max(.7, .085 * r) * s; q = lambda a, e: n.at(c + v * a * r + u * e * r); L_ = [[q(0, -.72), q(0, .78)]]
@@ -240,7 +281,7 @@ def _tools(n):
             for w_, col in ((2.2, RAMP['ink'][0]), (0, RAMP['h_moss'][5 - i % 2])):
                 p.stroke([n.at(q) for q in P_], max(1., 1.3 * s) + w_ * n.line, col)
                 for z in range(1, 6): w = l * .20 * (1 - z / 7); t_ = unit(P_[z] - P_[z - 1]); q = v2(-t_[1], t_[0]); [p.stroke([n.at(P_[z] - t_ * w * .7), n.at(P_[z] + q * w * e)], max(1., 1.6 * s) + w_ * n.line, col) for e in (1, -1)]
-    def vine(a, l, sway=0., seed=1): j = np.random.default_rng(seed); a = np.array(a, float); P_ = [a + (sway * (i / 5) ** 2 + 1.6 * (i / 5) * np.sin(CLK[0] * 2 + seed + i) + j.uniform(-1., 1.), -l * i / 5) for i in range(6)]; p.stroke([n.at(q) for q in P_], 1.6 * s, RAMP['h_moss'][1]); [ST(n.limb([q, q + (e * 4, -2.4)], (1.9, .6)), 'h_moss', 4 + i % 2) for i, q in enumerate(P_[1:]) for e in (1, -1)]
+    def vine(a, l, sway=0., seed=1): j = np.random.default_rng(seed); a = np.array(a, float); P_ = [a + (sway * (i / 5) ** 2 + 1.6 * (i / 5) * np.sin(CLK[0] * 2 + seed + i) + j.uniform(-1., 1.), -l * i / 5) for i in range(6)]; p.stroke([n.at(q) for q in P_], 1.6 * s, RAMP['h_moss'][1]); [ST(n.limb([q, q + (e * 4, -2.4)], (1.9, .6)), 'h_moss', 4 + i % 2) for i, q in enumerate(P_[1:]) for e in (1, -1)]; z = P_[-1]; w_ = 1.4 * np.sin(CLK[0] * 2.6 + seed); q = p.path([n.at(z + v_) for v_ in ((-3.4, 1), (3.4, 1), (3.6 + w_, -13), (-3.2 + w_, -13.6))], 0); p.part(q, 'white', 1.2 * s, .5 * s); p.stroke([n.at(z + (0, -1)), n.at(z + (w_ * .8, -11))], 1. * s, M['red'][2]); [p.stroke([n.at(z + (-1.9 + w_ * f, -13 * f)), n.at(z + (w_ * f, -13 * f - 1.4)), n.at(z + (1.9 + w_ * f, -13 * f))], .8 * s, M['red'][2]) for f in (.2, .45, .7)]   # one of the seals of the broom, on him too
     def heart(c, r, state, glow_=1.):
         c = np.array(c, float); n.cel(n.mask([[c + A(a) * r * (1.62 + .14 * (i % 2)) for i, a in enumerate(range(0, 360, 24))]]), 'h_coal', 0, 3)
         if state < 2: p.glow(*n.at(c), r * 3.2 * s, (255, 130, 30), .8); [ST(n.mask([[c + A(a + 15) * r * k * (1 if i % 2 else .82) for i, a in enumerate(range(0, 360, 45))]]), 'h_lava', v) for k, v in ((1.24, 2), (1.02, 4), (.70, 5), (.40, 7))]
@@ -252,6 +293,7 @@ def _tools(n):
         for x, y, r in ((-8, 25, 8), (11, 22, 7.4), (2, 32, 10)): n.cel(n.mask([], [(a + (x + w * y / 30, y) + A(i * 45) * r * .5, r * .62) for i in range(8)]), 'h_moss', 4, r * .6)
         [ST(n.mask([], [(a + (q[0] + w, q[1]), 1.5)]), 'h_white', 6) for q in ((-10, 27), (-3, 23), (4, 37), (9, 29), (14, 21), (-1, 32))]
         for x, h in ((-14, 5), (-19, 3.6), (17, 4)): n.cel(n.limb([a + (x, -1), a + (x, h)], (1.4, 1.4)), 'h_white', 4, 1); n.cel(n.mask([[a + (x + 4.8 * np.cos(w_), h + 5 * np.sin(w_)) for w_ in np.linspace(0, np.pi, 9)]]), 'h_red', 4, 2)
+        h = lambda P: n.mask([[a + (25, -5) + v_ for v_ in P]]); n.cel(h([(-7, 0), (7, 0), (7, 11), (-7, 11)]), 'h_bark', 5, 2); n.cel(h([(-10, 10), (10, 10), (5.5, 18.5), (-5.5, 18.5)]), 'h_red', 4, 2.4); n.cel(h([(3, 16), (6, 16), (6, 22), (3, 22)]), 'h_stone', 5, 1); f_ = .8 + .2 * np.sin(CLK[0] * 9); p.glow(*n.at(a + (25, .5)), 17 * s, (255, 190, 90), .6 * f_); [p.fill(h([(x, 3.4), (x + 3.8, 3.4), (x + 3.8, 8), (x, 8)]), (255, 226, 130)) for x in (-5, 1.2)]; [p.dot(*n.at(a + (29.5 + 2.4 * np.sin(z_ * 5 + CLK[0]) + 5 * z_, 18 + 20 * z_)), (1.2 + 2.6 * z_) * s, (236, 226, 236), .6 * (1 - z_)) for z_ in ((CLK[0] * .4 + i / 4) % 1 for i in range(4))]   # and somebody lives on him
     return ST, stone, moss, rune, seam, fern, vine, heart, tree
 CLK = [0.]
 @lru_cache(1)

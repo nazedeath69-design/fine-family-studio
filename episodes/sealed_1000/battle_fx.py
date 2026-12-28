@@ -24,7 +24,14 @@ def puffs(p, x, y, r, a, n=9, seed=1, dx=0., up_=.35, cols=STONE, flat=.55, size
     for q, u, v in np.random.default_rng(seed).uniform(0, 1, (n, 3)): e = out3(a * (.8 + .4 * v)); Z.append((x + (2 * q - 1 + dx) * r * (.25 + .75 * e), y - (u * flat + up_ * a * (1 + v)) * r * e, r * size * (.6 + .8 * v) * (.45 + .8 * out3(a * 2)) * np.clip(1.25 * (1 - a ** 4), 0, 1)))
     Z = [z for z in Z if z[2] > .6]; C_ = lambda f, ox=0, oy=0: (lambda q: ([q.addCircle(float(x_ + ox * r_), float(y_ + oy * r_), float(r_ * f)) for x_, y_, r_ in Z], q)[1])(skia.Path()); p.c.save()
     if a > .30: h = (a - .30) / .70; p.c.clipPath(C_(1.18 * h ** .8, .55 - .3 * h, .5 - .5 * h), skia.ClipOp.kDifference, True)   # eaten away from below: what is left are sickles
-    p.fill(C_(1.08), cols[0]); p.fill(C_(1.), cols[1]); p.fill(C_(.80, -.14, -.16), cols[2]); p.fill(C_(.42, -.34, -.38), cols[3]); p.c.restore()
+    p.fill(C_(1.08), cols[0]); p.fill(C_(1.), cols[1]); p.fill(C_(.80, -.14, -.16), cols[2]); p.fill(C_(.42, -.34, -.38), cols[3])
+    done = []
+    for i, (x_, y_, r_) in enumerate(sorted(Z, key=lambda z: -z[2])[:18]):   # ours: every big ball is a curl of an old print
+        if r_ < 3.2: break
+        if any(np.hypot(x_ - a_, y_ - b_) < .85 * (r_ + c_) for a_, b_, c_ in done): continue   # curls side by side, never through each other
+        done.append((x_, y_, r_))
+        s_ = 1 if i % 2 else -1; g = np.linspace(0, 1, 15); p.stroke([(x_ + s_ * r_ * (.90 - .74 * k) * np.cos(2.5 - 9.2 * k), y_ + r_ * (.90 - .74 * k) * np.sin(2.5 - 9.2 * k)) for k in g], max(.35, .085 * r_), cols[0], .85)
+    p.c.restore()
 def chunks(p, view, x, y, t, n=16, seed=1, v=1., sz=5., cols=((52, 40, 58), (112, 98, 96), (188, 172, 150))):   # stones that fly, fall and stay lying
     j = np.random.default_rng(seed); s = view.s
     for a, b, c, e, f in j.uniform(0, 1, (n, 5)):
