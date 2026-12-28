@@ -122,5 +122,32 @@
   "act": "low, calm and dangerous, absolutely certain, slow",
   "seed": 3,
   "pause": 0.35
+ },
+ {
+  "who": "aldric",
+  "text": "Spread out!",
+  "say": "Spread out!",
+  "voice": "aldric",
+  "act": "shouting an order to his team in the middle of a battle, urgent, at full power",
+  "pause": 0.2,
+  "seed": 3
+ },
+ {
+  "who": "aldric",
+  "text": "Switch!",
+  "say": "Switch!",
+  "voice": "aldric",
+  "act": "one short shouted order in the middle of a battle, sharp",
+  "pause": 0.2,
+  "seed": 3
+ },
+ {
+  "who": "aldric",
+  "text": "All together!",
+  "say": "All together, NOW!",
+  "voice": "aldric",
+  "act": "shouting the final order to his team, at full power, triumphant",
+  "pause": 0.2,
+  "seed": 2
  }
 ]

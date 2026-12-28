@@ -40,8 +40,11 @@ def rigid(n, S, p, a, up_, k, li=1., on=1.): bone(n, S, p, (0, 0), (0, -10), a, 
 def web(n, S, p, src, dst, li=1.):   # rows of (outer, inner) points of the piece onto the same rows in units
     for (a, b), (c, d), (a_, b_), (c_, d_) in zip(src, src[1:], dst, dst[1:]): P_, Q_ = [n.at(z) for z in (a_, b_, c_, d_)], (a, b, c, d); [tri(n.L, S, p, [Q_[i] for i in t], [P_[i] for i in t], li, 1., 1) for t in ((0, 1, 2), (3, 1, 2))]
 SIZE = dict(dain=(.535, 7), aldric=(.555, 8.5), seris=(.53, 7), voss=(.535, 7), mirelle=(.525, 7)); HEM = dict(dain=(31, 60), aldric=(29, 54), seris=(32, 70), voss=(27, 46), mirelle=(30, 68)); CAPE = dict(dain=104, aldric=110, seris=108, voss=90, mirelle=106)
+def warp(p):   # the whole body turned round the hips: roll = somersault (degrees, + forwards), yaw = a turn on the spot (180 = back to front). Local point -> local point
+    h = np.array(p['hip'], float); yw, ro = p.get('yaw', 0.), np.radians(-p.get('roll', 0.)); c = np.cos(np.radians(yw)); c = np.copysign(max(.36, abs(c)), c); a, b = np.cos(ro), np.sin(ro)
+    return lambda q: h + (lambda u, v: np.array((a * u - b * v, b * u + a * v)))((q[0] - h[0]) * c, q[1] - h[1])
 def figure(L, x, y, s, who, p, d=1, li=1.):   # the same joints and units as cast.fig
-    who = 'dain' if who == 'kaen' else who; s = float(s); S = sheet(who); k, sh_ = SIZE[who]; n = Pen(L, x, y, s, d, (-.5, -.8), li); t = CLOCK[0] + dict(aldric=.3, seris=.8, voss=1.3, mirelle=1.9).get(who, 0); w = p['wind']; hip = np.array(p['hip'], float); U = A(90 - p['lean']); sd = np.array((U[1], -U[0])); br = .4 * np.sin(t * 2.2); nk = hip + U * (29.4 + br); T = hip + U * 24.6; hu = A(90 - p['lean'] - p['head']); bh = p.get('behind'); pack = getattr(bh, '__name__', '') == 'pack'
+    who = 'dain' if who == 'kaen' else who; s = float(s); S = sheet(who); k, sh_ = SIZE[who]; n = Pen(L, x, y, s, d, (-.5, -.8), li); (p.get('yaw') or p.get('roll')) and (lambda at, f: setattr(n, 'at', lambda q: at(f(q))))(n.at, warp(p)); t = CLOCK[0] + dict(aldric=.3, seris=.8, voss=1.3, mirelle=1.9).get(who, 0); w = p['wind']; hip = np.array(p['hip'], float); U = A(90 - p['lean']); sd = np.array((U[1], -U[0])); br = .4 * np.sin(t * 2.2); nk = hip + U * (29.4 + br); T = hip + U * 24.6; bend = float(p.get('bend', np.clip(.35 * p['lean'], -10, 13))); tw = float(np.clip(p.get('twist', (p['nh'][0] - p['fh'][0]) / 46), -1, 1)) * 7.5; hu = A(90 - p['lean'] - p['head'] - .6 * bend); bh = p.get('behind'); pack = getattr(bh, '__name__', '') == 'pack'
     if who != 'dain' or (bh is not None and not pack):   # the cloak: every row of it turns a little further, a little later
         o = T + U * 2.5 - sd * 1.5; src = Pt.CLOAK(CAPE[who]); dst = []
         for j, r_ in enumerate(src):
@@ -55,7 +58,7 @@ def figure(L, x, y, s, who, p, d=1, li=1.):   # the same joints and units as cas
     B = lambda q, pa, pb, a, b, z=1., l=1.: bone(n, S, q, pa, pb, a, b, k * z, li * l)
     def arm(h, o): a = T + sd * o - U * 1.2; e, h = _bend(a, h, 17, 17, -1); return a, e, h, (h - e) / max(1e-6, np.hypot(*(h - e)))
     pad = lambda a, e, l=1.: who == 'aldric' and rigid(n, S, 'pad', a + U * 1.6, (U * 1.4 - (e - a) / 17) / 2, k * .9, li * l)
-    a, e, h, v = arm(p['fh'], sh_); B('up', (0, 0), (32, 0), a, e, 1, .80); B('fore', (0, 0), (35, 0), e, h + v * 1.5, 1, .84); pad(a, e, .84)
+    a, e, h, v = arm(p['fh'], sh_ - tw); B('up', (0, 0), (32, 0), a, e, 1, .80); B('fore', (0, 0), (35, 0), e, h + v * 1.5, 1, .84); pad(a, e, .84)
     kn = []
     for f, o, l in ((p['ff'], 4.6, .82), (p['nf'], -3.8, 1.)):   # legs
         f = np.array(f, float); h_ = hip + sd * o * .8; q, g = _bend(h_, f + (0, 3.5), 23, 23, 1); kn.append((q, g)); v = (q - g) / max(1e-6, np.hypot(*(q - g))); lift_ = np.clip((g[1] - 5) / 8, 0, 1); an = np.degrees(np.arctan2(v[1], v[0])) - 90; an *= (.30 if who != 'aldric' else .12) + (.70 if who != 'aldric' else .88) * lift_; u = A(90 + an); sole = g - u * 3.5; B('leg', (0, 0), (0, 28), h_, q, 1.05, l)
@@ -64,13 +67,14 @@ def figure(L, x, y, s, who, p, d=1, li=1.):   # the same joints and units as cas
     # the coat: pinned to the belt, its hem goes where the knees go
     wd, hh = HEM[who]; low = max(1.6, hip[1] - hh * k * np.clip((hip[1] - 4) / 36, .30, 1)); mid = (p['nf'][0] + p['ff'][0]) * .30; sp = abs(p['nf'][0] - p['ff'][0]); W_ = wd * k + .10 * sp; near_ = [q for q, _ in kn if q[1] > low - 5]; fl = 1.1 * np.sin(t * 4.2); xl = min([mid - W_] + [q[0] - 9 for q in near_]) - (2.4 + 1.6 * abs(w)) * w; xr = max([mid + W_] + [q[0] + 9.5 for q in near_]) - 2.2 * w; up_ = max([0.] + [q[1] - hip[1] + 16 for q in near_ if q[0] > 6]); pt = lambda a, e: hip + sd * a * k + U * e * k
     r0 = (pt(-26, 3), pt(26, 3)); r2 = (np.array((xl - 6 * k, low - 5 * k + max(0, fl))), np.array((xr + 8 * k, low - 5 * k - min(0, fl) + min(14, up_ * .7)))); m_ = [(r0[i] + r2[i]) / 2 + ((-1.4, .6), (1.8, .6))[i] for i in (0, 1)]; near_ and m_[1].__setitem__(0, max(m_[1][0], max(q[0] for q in near_) + 8.5 + 6 * k)); web(n, S, 'skirt', [((-26, -3), (26, -3)), ((-(26 + wd + 6) / 2, hh * .5), ((26 + wd + 8) / 2, hh * .5)), ((-wd - 6, hh + 5), (wd + 8, hh + 5))], [r0, m_, r2], li)
-    bone(n, S, 'torso', (0, 0), (0, -48), hip - U * 1., hip + U * (48 * k + .6 + br), k, li)
+    tl = 48 * k + 1.6 + br; bu = np.tan(np.radians(bend)) * tl * .34; row = lambda f, y_: (lambda c, g: [c + g * e * k for e in (-27, 27)])(hip - U + U * tl * f - sd * bu * 4 * f * (1 - f), (lambda g: g / np.hypot(*g))(sd + U * bu * 4 * (1 - 2 * f) / tl)); R_ = [(-.16, 7.7), (0, 0), (.33, -16), (.66, -32), (1, -48), (1.1, -53)]   # a back that rounds and arches
+    web(n, S, 'torso', [((-27, y_), (27, y_)) for _, y_ in R_], [row(f, y_) for f, y_ in R_], li)
     if 'bag' in S.d: rigid(n, S, 'bag', hip - sd * 8.6 - U * 1.5, A(90 + 5 * np.sin(t * 5) + 10 * w), k * .98, li)
     M_ = p.get('mood', 'calm'); M_ = 'shut' if p.get('blink') and M_ not in ('shout', 'pain') else M_; M_ = f'head_{M_}' if f'head_{M_}' in S.d else 'head_calm'; hd = lambda: bone(n, S, M_, (0, 0), (0, -40), nk + sd * .6 - U * .6, nk + sd * .6 - U * .6 + hu * 40 * k, k, li)
     if who == 'dain': [n.cel(n.limb(hang(T - sd * 6.4 + U * 5, l_, w * 1.5 + .7, t, 6, ph=i * 1.3, rest=26), (2., 2.6, 3.2, 3.4, 3.2, 2.8, 1.8)), 'h_red', 2 + i, 2.5) for i, l_ in enumerate((38, 30))]
     if who == 'mirelle': 'collar' in S.d and rigid(n, S, 'collar', T + U * 1.5, U, k, li); hd()
     else: hd(); 'collar' in S.d and rigid(n, S, 'collar', T + U * (1.5 if who != 'dain' else 2.6), U, k, li)
-    a, e, h, v = arm(p['nh'], -sh_); c = A(p['ang'])
+    a, e, h, v = arm(p['nh'], -sh_ + tw); c = A(p['ang'])
     if callable(p['prop']): p['prop'](n, h, c)
     elif p['prop'] == 'broom': broom(n, h, c, p, w, t)
     B('up', (0, 0), (32, 0), a, e); B('fore', (0, 0), (35, 0), e, h + v * 1.5); pad(a, e)

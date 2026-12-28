@@ -10,6 +10,10 @@
   - `folk.py`: the old sweeper, the smith, the keyguard, the last soldier. A new person = one entry in `WHO` (colours) plus small functions for what only they wear.
   - `golem.py`: the Gatekeeper and the tools for stone, moss, ferns, vines and the sign. `monsters.py`: Bellback, the Hollow Stag, Frostmane, the Hush, the Dregs.
   - `python3 sheets.py cast|folk|monsters out.png`, `python3 sheets.py living out.mp4` (all of them moving, 18 s).
+- **The team battle (28 Dec 2026), 15 s, planned once and drawn twice: `team.py`** (nine shots: wedge, five ways out of a fist, under and over the arm, one shield for two, arrows and fire, a step on the shield, a friend's catch, all on one point, wedge again). `check`, `still|strip|part pixel|anime`, `mix out.wav` (`team_score.py`). Pixel = 60 pictures a second, anime = 24. The director chooses between the two looks.
+  - `anime.py`: the same skeleton and poses drawn with clean lines (skia: `pip install skia-python`, `apt install libegl1 libgl1 libgles2`). `BUILD` = height and body type of each person, `python3 anime.py sheet out.png`. The golem reuses the drawing of `golem.py`.
+  - `battle_fx.py`: stars, rings, dust, cracks, sword smears, speed lines, explosions, for both looks. `fonts/Bangers` (SIL OFL) = the attack names in the anime look.
+  - `puppet.py` poses now also take `bend` (back), `twist` (shoulders against hips), `yaw` (turn) and `roll` (somersault).
 - `circles.py`: six magic circles, one per power. `lens.py`: the camera: every shot has one path, shakes are pulses on top of it. `finish.py`: the last punch, step by step.
 - Voices: `lines.json` (who, what, how it is acted, chosen seed) and `speak.py design|takes|pick`; VoxCPM2 on our own computer. The two invented voices are `voices/dain.wav` and `voices/aldric.wav`. `pick` also writes `voice/word.json`, so that the last word of a called attack lands on its blow. Everything is free and local; videos and voices stay out of git.
 
