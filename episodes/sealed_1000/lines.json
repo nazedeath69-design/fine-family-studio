@@ -156,12 +156,8 @@
   "say": "Five cups. I was told... four heroes, and a shield.",
   "act": "slow, tired and polite, a host who counts his guests, dry humour",
   "voice": "king",
-  "seeds": [
-   1,
-   2,
-   3
-  ],
-  "pause": 0.6
+  "pause": 0.6,
+  "seed": 2
  },
  {
   "who": "king",
@@ -169,12 +165,8 @@
   "say": "Oh. They don't know... do they?",
   "act": "very quiet, gently surprised, then full of pity",
   "voice": "king",
-  "seeds": [
-   1,
-   2,
-   3
-  ],
-  "pause": 0.8
+  "pause": 0.8,
+  "seed": 2
  },
  {
   "who": "dain",
@@ -182,12 +174,8 @@
   "say": "Aldric? ... The circle is under me.",
   "act": "confused, still trusting his friend, a small worried laugh that dies",
   "voice": "dain",
-  "seeds": [
-   1,
-   2,
-   3
-  ],
-  "pause": 0.6
+  "pause": 0.6,
+  "seed": 1
  },
  {
   "who": "aldric",
@@ -195,12 +183,8 @@
   "say": "It needs a lock, Dain. A living one. You were always good... at standing still.",
   "act": "calm, soft and cold, almost kind, no shame",
   "voice": "aldric",
-  "seeds": [
-   1,
-   2,
-   3
-  ],
-  "pause": 0.5
+  "pause": 0.5,
+  "seed": 3
  },
  {
   "who": "dain",
@@ -208,11 +192,7 @@
   "say": "Why?",
   "act": "barely a whisper, hurt, a question to a friend",
   "voice": "dain",
-  "seeds": [
-   1,
-   2,
-   3
-  ]
+  "seed": 2
  },
  {
   "who": "aldric",
@@ -220,12 +200,8 @@
   "say": "Ten years they sang my name. And every song... was about you.",
   "act": "bitter, jealous, low, teeth together, the anger only just held",
   "voice": "aldric",
-  "seeds": [
-   1,
-   2,
-   3
-  ],
-  "pause": 0.6
+  "pause": 0.6,
+  "seed": 2
  },
  {
   "who": "mirelle",
@@ -233,11 +209,7 @@
   "say": "I'll come back for you!",
   "act": "crying out desperately across a hall, promising with everything she has",
   "voice": "mirelle",
-  "seeds": [
-   1,
-   2,
-   3
-  ]
+  "seed": 2
  },
  {
   "who": "king",
@@ -245,12 +217,8 @@
   "say": "Go, if you like. I am not the prisoner. ... I am the lid.",
   "act": "calm, tired and grave, telling a secret in the dark, slow",
   "voice": "king",
-  "seeds": [
-   1,
-   2,
-   3
-  ],
-  "pause": 0.7
+  "pause": 0.7,
+  "seed": 3
  },
  {
   "who": "nar",
@@ -258,12 +226,8 @@
   "say": "It wakes when it hears strength. And I was very, very loud.",
   "act": "quiet, close, a storyteller, dry at the end",
   "voice": "dain",
-  "seeds": [
-   1,
-   2,
-   3
-  ],
-  "pause": 0.6
+  "pause": 0.6,
+  "seed": 1
  },
  {
   "who": "king",
@@ -271,11 +235,8 @@
   "say": "Sugar?",
   "act": "friendly, light, offering sugar for the tea, warm",
   "voice": "king",
-  "seeds": [
-   1,
-   2,
-   3
-  ]
+  "seed": 4,
+  "note": "seed 1, slowed to 0.7: the king is deeper"
  },
  {
   "who": "king",
@@ -283,12 +244,8 @@
   "say": "Anyone can break a wall. Pour the tea... without a sound.",
   "act": "a patient old teacher, amused, slow",
   "voice": "king",
-  "seeds": [
-   1,
-   2,
-   3
-  ],
-  "pause": 0.6
+  "pause": 0.6,
+  "seed": 3
  },
  {
   "who": "king",
@@ -296,12 +253,8 @@
   "say": "It has gone quiet down there. You taught it to sleep.",
   "act": "very weak and old now, proud, tender, slow",
   "voice": "king",
-  "seeds": [
-   1,
-   2,
-   3
-  ],
-  "pause": 0.6
+  "pause": 0.6,
+  "seed": 3
  },
  {
   "who": "king",
@@ -309,12 +262,8 @@
   "say": "Now go and live, boy. Loudly... if you can.",
   "act": "very weak and old, smiling, saying goodbye to a son",
   "voice": "king",
-  "seeds": [
-   1,
-   2,
-   3
-  ],
-  "pause": 0.7
+  "pause": 0.7,
+  "seed": 3
  },
  {
   "who": "nar",
@@ -322,12 +271,8 @@
   "say": "They sent me down there to kill him. He was the best friend I ever had.",
   "act": "quiet, moved, holding it back, slow",
   "voice": "dain",
-  "seeds": [
-   1,
-   2,
-   3
-  ],
-  "pause": 0.7
+  "pause": 0.7,
+  "seed": 2
  },
  {
   "who": "nar",
@@ -335,12 +280,8 @@
   "say": "They got the statues. They got the songs.",
   "act": "dry, a little bitter, a storyteller, at an easy pace",
   "voice": "dain",
-  "seeds": [
-   1,
-   2,
-   3
-  ],
-  "pause": 0.35
+  "pause": 0.35,
+  "seed": 3
  },
  {
   "who": "nar",
@@ -348,11 +289,7 @@
   "say": "I got a broom.",
   "act": "deadpan, dry joke, short",
   "voice": "dain",
-  "seeds": [
-   1,
-   2,
-   3
-  ]
+  "seed": 1
  },
  {
   "who": "nar",
@@ -360,12 +297,8 @@
   "say": "And nobody knows... who is sweeping their yard.",
   "act": "low, quiet, dangerous, with a small smile",
   "voice": "dain",
-  "seeds": [
-   1,
-   2,
-   3
-  ],
-  "pause": 0.35
+  "pause": 0.35,
+  "seed": 3
  },
  {
   "who": "nar",
@@ -373,11 +306,7 @@
   "say": "The whole story is on my channel. Come and see what happens... when they find out.",
   "act": "warm, close, inviting, a small smile, talking to one person",
   "voice": "dain",
-  "seeds": [
-   1,
-   2,
-   3
-  ],
-  "pause": 0.4
+  "pause": 0.4,
+  "seed": 1
  }
 ]
