@@ -1,5 +1,5 @@
 # Film 1: sealed for 1,000 years
-`SCRIPT.md` = version 1 (approved), `SCRIPT_2.md` = version 2 (secretly overpowered, proposal). **`SCRIPT_3.md` = the 20-minute film (28 Dec, draft, asked for by the director)**. Not posted.
+`SCRIPT.md` = version 1 (approved), `SCRIPT_2.md` = version 2 (secretly overpowered, proposal). **`SCRIPT_3.md` = the 20-minute film, approved 28 Dec 2026, replaces both. Made in ten parts:** 1 = `opening_anime.py` from 0 to 56.25 s (the rest of that file, the yard and the First Star, goes to 6:55); 2 = `part2_anime.py` with `king.py` (the Demon King) and `part2_score.py`. Not posted.
 - **`opening.py`** (28 Dec 2026, fifth version: painted characters, acted voices, circles, named attacks, the last punch): a sample of version 2, 58 s: the betrayal, the lid pushed open with one finger, the road, the boss, one fight seen twice, and 1,000 years later the broom that hides a sword (`reveal.py`; in the film this comes much later). `check`, `still T out.png`, `part 0..3 out.mp4` (run the four at once, join with ffmpeg concat), `mix out.wav`. The song and the truth run on one set of keyframes; in the song the camera is never where Dain is (`check` measures that, the contacts and the leg lengths).
 - `staging.py`: depth, sunset light and shadows, the walk, dust, the giant from the front, Dain's own hands (POV). `python3 staging.py out.png` = sheet. `score.py`: the whole soundtrack.
 - **The look (28 Dec 2026, from the director's reference sheets; our own designs, the references are not in git):**
@@ -24,6 +24,8 @@
   - `puppet.py` poses now also take `bend` (back), `twist` (shoulders against hips), `yaw` (turn) and `roll` (somersault).
 - `circles.py`: six magic circles, one per power. `lens.py`: the camera: every shot has one path, shakes are pulses on top of it. `finish.py`: the last punch, step by step.
 - Voices: `lines.json` (who, what, how it is acted, chosen seed) and `speak.py design|takes|pick`; VoxCPM2 on our own computer. The two invented voices are `voices/dain.wav` and `voices/aldric.wav`. `pick` also writes `voice/word.json`, so that the last word of a called attack lands on its blow. Everything is free and local; videos and voices stay out of git.
+
+- **Part 2 (28 Dec)**: `part2_anime.py check | still T out.png | sheet out.png [shot ...] | part k out.mp4 | mix out.wav`. Every shot's length follows the voice that speaks in it; the training is cut in beats of `fight_drums` (152 a minute, `BT`). `king.py`: ash-grey skin, small round glasses, one horn mended with gold, always polite. `cell(marks=)` = strokes on the wall. `speak.py`: always keep `max_len`, a slow voice can run on for ever without it.
 
 ## Credits for the description when posted
 Voices made with VoxCPM2 (OpenBMB, Apache-2.0). They belong to nobody real.

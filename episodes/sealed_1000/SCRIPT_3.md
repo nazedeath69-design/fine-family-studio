@@ -1,5 +1,5 @@
 # I Was Betrayed by My Hero Party and Sealed for 1,000 Years
-**The 20-minute film. Draft 1, 28 Dec 2026, asked for by the director. Not approved yet.** Widescreen, told by Dain. Grows out of `SCRIPT_2.md`; if approved it replaces both older scripts.
+**The 20-minute film. Approved by the director, 28 Dec 2026.** Widescreen, told by Dain. Replaces `SCRIPT.md` and `SCRIPT_2.md`.
 
 **Changed 28 Dec (director):** Runa almost dies, and that is what lets his full power loose (part 8).
 

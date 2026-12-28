@@ -157,3 +157,10 @@ Not bundled (attribution-licensed or large): bell (CC BY 4.0), clash3 (CC BY 3.0
 - `hero/boom_trailer.mp3`: "Movie Trailer Boom" by hykenfreak, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Re-encoded, peak set. Source: https://freesound.org/people/hykenfreak/sounds/207755
 - `hero/impact_deep.mp3`: "Deep Cinematic Impact" by MeijstroAudio, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Re-encoded, peak set. Source: https://freesound.org/people/MeijstroAudio/sounds/377303
 - `hero/braam.mp3`: "Braam" by unfa, CC0 1.0. Re-encoded, peak set. Source: https://freesound.org/people/unfa/sounds/647712
+
+## Tea, chalk and stone (Freesound, CC0, 28 Dec 2026)
+
+- `hero/tea_pour.mp3`: "tea_poured_in_cup_vers3" by growlerr, https://freesound.org/people/growlerr/sounds/333050/
+- `hero/chalk.mp3`: "writing - chalk - center 01" by Anthousai, https://freesound.org/people/Anthousai/sounds/398491/
+- `hero/stone_knock.mp3`: "Stone.wav" by danielpodlovics, https://freesound.org/people/danielpodlovics/sounds/530354/
+- `hero/stone_door.mp3`: "Heavy stone door opens 2" by PostProdDog, https://freesound.org/people/PostProdDog/sounds/578491/

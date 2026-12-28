@@ -149,5 +149,184 @@
   "act": "shouting the final order to his team, at full power, triumphant",
   "pause": 0.2,
   "seed": 2
+ },
+ {
+  "who": "king",
+  "text": "Five cups.|I was told four heroes and a shield.",
+  "say": "Five cups. I was told... four heroes, and a shield.",
+  "act": "slow, tired and polite, a host who counts his guests, dry humour",
+  "voice": "king",
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "pause": 0.6
+ },
+ {
+  "who": "king",
+  "text": "Oh.|They don't know, do they?",
+  "say": "Oh. They don't know... do they?",
+  "act": "very quiet, gently surprised, then full of pity",
+  "voice": "king",
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "pause": 0.8
+ },
+ {
+  "who": "dain",
+  "text": "Aldric? The circle is under me.",
+  "say": "Aldric? ... The circle is under me.",
+  "act": "confused, still trusting his friend, a small worried laugh that dies",
+  "voice": "dain",
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "pause": 0.6
+ },
+ {
+  "who": "aldric",
+  "text": "It needs a lock, Dain. A living one.|You were always good at standing still.",
+  "say": "It needs a lock, Dain. A living one. You were always good... at standing still.",
+  "act": "calm, soft and cold, almost kind, no shame",
+  "voice": "aldric",
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "pause": 0.5
+ },
+ {
+  "who": "dain",
+  "text": "Why?",
+  "say": "Why?",
+  "act": "barely a whisper, hurt, a question to a friend",
+  "voice": "dain",
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "who": "aldric",
+  "text": "Ten years they sang my name.|And every song was about you.",
+  "say": "Ten years they sang my name. And every song... was about you.",
+  "act": "bitter, jealous, low, teeth together, the anger only just held",
+  "voice": "aldric",
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "pause": 0.6
+ },
+ {
+  "who": "mirelle",
+  "text": "I'll come back for you!",
+  "say": "I'll come back for you!",
+  "act": "crying out desperately across a hall, promising with everything she has",
+  "voice": "mirelle",
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "who": "king",
+  "text": "Go, if you like.|I am not the prisoner. I am the lid.",
+  "say": "Go, if you like. I am not the prisoner. ... I am the lid.",
+  "act": "calm, tired and grave, telling a secret in the dark, slow",
+  "voice": "king",
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "pause": 0.7
+ },
+ {
+  "who": "nar",
+  "text": "It wakes when it hears strength.|And I was very, very loud.",
+  "say": "It wakes when it hears strength. And I was very, very loud.",
+  "act": "quiet, close, a storyteller, dry at the end",
+  "voice": "dain",
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "pause": 0.6
+ },
+ {
+  "who": "king",
+  "text": "Sugar?",
+  "say": "Sugar?",
+  "act": "friendly, light, offering sugar for the tea, warm",
+  "voice": "king",
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "who": "king",
+  "text": "Anyone can break a wall.|Pour the tea without a sound.",
+  "say": "Anyone can break a wall. Pour the tea... without a sound.",
+  "act": "a patient old teacher, amused, slow",
+  "voice": "king",
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "pause": 0.6
+ },
+ {
+  "who": "king",
+  "text": "It has gone quiet down there.|You taught it to sleep.",
+  "say": "It has gone quiet down there. You taught it to sleep.",
+  "act": "very weak and old now, proud, tender, slow",
+  "voice": "king",
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "pause": 0.6
+ },
+ {
+  "who": "king",
+  "text": "Now go and live, boy.|Loudly, if you can.",
+  "say": "Now go and live, boy. Loudly... if you can.",
+  "act": "very weak and old, smiling, saying goodbye to a son",
+  "voice": "king",
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "pause": 0.7
+ },
+ {
+  "who": "nar",
+  "text": "They sent me down there to kill him.|He was the best friend I ever had.",
+  "say": "They sent me down there to kill him. He was the best friend I ever had.",
+  "act": "quiet, moved, holding it back, slow",
+  "voice": "dain",
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "pause": 0.7
  }
 ]

@@ -1,0 +1,60 @@
+# The sound of part2_anime.py: every cue sits on the picture's own clock (o.st2, o.AT, o.BT). Same tools, library and rooms as score.py.
+from score import *
+CELL = (1.0, 1900, -13)
+def mix(wav, o):
+    n = round(o.LEN2 * R); bed, amb, m, v = (np.zeros((n, 2), np.float32) for _ in range(4)); st, BT, AT = o.st2, o.BT, o.AT; end = lambda k: st(k) + o.n_(k); X = np.arange(n) / R
+    def go(t, a, db, k=1., cut=None, out=.3, lp=None, p=0., room=CELL, peak=True, run=False):
+        a = H_(a) if isinstance(a, str) else a; a = pitch(a, k) if k != 1 else a; a = a if run or not peak else snap(a); a = a[:S_(cut)] if cut else a; a = fade(a, .002, min(out, len(a) / R * .8)); a = side(low(a, lp) if lp else a, p); put(m, t, a, db, peak); i = int(np.abs(a).max(1).argmax()) / R if peak else 0; room and put(m, t - i, echo(a, *room), db, False)
+    def tune(a, b, f, at, db, i=.01, q=.08, G=None):   # its second `at` falls on time a. G = [(film time, loudness 0..1)]
+        x = load(f'{LIB}/music/{f}.mp3')[S_(at):S_(at + b - a)]; x = fade(x / np.sqrt((x ** 2).mean()) * .1, i, q)
+        if G: x = x * np.interp(a + np.arange(len(x)) / R, *zip(*G))[:, None].astype(np.float32)
+        put(bed, a, x, db, False)
+    def drone(a, b, db, at=4., i=.6, q=.3): x = load(f'{LIB}/music/threat_drone.mp3')[S_(at):S_(at + b - a)]; put(bed, a, fade(x, i, q), db, False)
+    def hum(a, b, db, k=.28): x = low(pitch(load('ring1'), k), 900); x = np.tile(x[S_(.1):S_(.1) + min(len(x) - S_(.1), S_(1.2))], (1 + int((b - a) / 1.0), 1))[:S_(b - a)]; put(m, a, fade(x / (np.sqrt((x ** 2).mean()) + 1e-6) * .1, .5, .15), db + 14, False)
+    def tea(a, l, db, room=CELL): x = H_('tea_pour'); x = x[S_(1.4):S_(1.4 + l)]; x = x / np.abs(x).max(); go(a, x, db, out=.12, peak=False, room=room)
+    cup_ = lambda t, db=-14, k=1., p=0.: go(t, load(f'{LIB}/sfx/clink.wav'), db, k, p=p); step = lambda t, db=-17, k=.9, p=0., room=HALL: go(t, 'boot_step', db, k, p=p, room=room); cloth = lambda t, db=-18, k=.9, p=0.: go(t, 'leather_creak', db, k, cut=.4, p=p, room=None)
+    slam, boom, ring, crack = load('slam'), load('boom'), load('ring1'), load('crack'); door = load(P1 + 'door_slam.mp3'); crumble = load(P1 + 'stone_crumble.mp3'); kn = H_('stone_knock'); dp = f'{HL}/02_the_operator/sfx/plop.mp3'
+    def below(t, db, l=.3): go(t, 'impact_deep', db, .62, cut=l, out=l * .7, lp=700, room=PIT); go(t, 'rock_hit', db - 5, .55, cut=.35, lp=900, room=PIT)   # it knocks from under everything
+    def knocks(t0, db, per, a, b): [below(t0 + w * per + d, db - 3 * (d < .4), .3 + .5 * (d > .4)) for w in range(20) for d in (0, .24, .5) if a <= t0 + w * per + d < b]
+    # ---- the hall
+    a = st('doors'); go(a + .45, 'stone_door', -7, .8, cut=3.4, out=1.2, peak=False, room=HALL); go(a + .5, 'boom_trailer', -12, .8, cut=1.5, out=1., room=HALL); [step(a + 1.5 + .34 * i, -16 + i * .5, .8 + .06 * (i % 3), -.2 + .1 * (i % 5)) for i in range(8)]; [go(a + 1.7 + .5 * i, 'clash_b', -34, .6, cut=.25, lp=3000, room=None) for i in range(5)]; drone(0, a + 4.4, -13, 4., .4, 1.2)
+    G = [(st('meet'), .4), (st('pour'), 1), (st('pity'), 1), (st('knows'), .8), (end('knows'), 0)]; tune(st('meet') + .2, end('knows'), 'night_calm', 1.04, -2, .8, .5, G)   # no army: a piano, and somebody pouring tea
+    wd = low(load(f'{LIB}/music/amb_wind.mp3'), 700); [put(amb, a, fade(wd[S_(4):S_(4 + b - a)], .3, .3), db, False) for a, b, db in ((0, st('pinned'), -27), (st('lift') + .5, st('wake'), -26), (st('ash'), o.LEN2, -28))]
+    a = st('meet'); [step(a + t, -19, .85 + .1 * (i % 2), -.5) for i, t in enumerate((.2, .5, .85, 1.3))]; go(a + .7, 'sword_draw', -22, .8, cut=.6, lp=5000, p=-.3, room=HALL); tea(a + 2.3, 2.3, -17, HALL)
+    a = st('pour'); tea(a, 2.6, -11, HALL); [cup_(a + .52 * i + .12, -24, 1.1 + .05 * i, -.3 + .15 * i) for i in range(1, 5)]
+    a = st('count'); cup_(a + .15, -17); cloth(a + d(o, 18) * .4, -23); a = st('party'); cloth(a + .5, -18, 1., -.1); go(a + .6, 'clash_b', -30, .7, cut=.3, lp=3000, room=None); step(a + 1.15, -22)
+    drone(st('pity') + 2., st('circle') + .2, -16, 20., 1.2, .1)
+    a = st('circle'); go(a + .35, ring, -13, .8, cut=1.2, room=HALL); go(a + .35, 'impact_deep', -9, .9, cut=1., room=HALL); go(a + .4, 'fire_short', -14, .8, cut=.9, out=.5, peak=False, room=HALL); go(a + .4, 'rocks_grind', -16, .8, cut=1.3, out=.5, peak=False, room=HALL); step(a + .8, -20, .8, .4); step(a + 1.2, -21, .9, -.5); step(a + 1.45, -23, 1., -.5)
+    hum(a + .5, st('pinned'), -27); drone(a + .3, st('pinned') + .1, -11, 30., 1.5, .05); a = st('lock'); [step(a + .3 + .72 * i, -14, .72, .3 - .1 * i) for i in range(6)]; [go(a + .35 + .72 * i, 'clash_b', -33, .5, cut=.25, lp=3000, room=None) for i in range(6)]
+    x = pitch(low(H_('fire_wind'), 700), .9); i_ = int(np.abs(x).max(1).argmax()); go(st('pinned') + .10, x[max(0, i_ - S_(.8)):i_ + S_(.02)], -8, out=.02, run=True, room=None)
+    a = st('pinned') + .13; go(a, ring, -8, cut=1., room=HALL); go(a, 'impact_deep', -2, .85, cut=1.3, out=1., room=HALL); go(a, slam, -7, .8, cut=.9, out=.6, room=HALL); go(a, 'clash_a', -13, .7, cut=.8, lp=5500, room=HALL); go(a + .03, crack, -10, .8, cut=.5); put(bed, a, fade(H_('braam')[:S_(1.6)], .004, .9), -7, False)
+    a = st('held'); [step(a + t, -13, 1.1, p) for t, p in ((.05, -.4), (.2, -.3), (.34, -.2), (.47, -.1))]; go(a + .55, 'leather_creak', -10, .85, cut=.4, room=None); step(a + .6, -11, .7, -.4); tune(a, st('shut') + 2.2, 'sky_choir', 6., -5, .3, .3)
+    a = st('shut'); go(a, 'stone_door', -6, .75, cut=1.8, out=.05, peak=False, room=PIT); go(a, 'rocks_grind', -9, .8, cut=1.8, out=.05, peak=False, room=PIT); t = a + 1.88; go(t, door, -3, cut=1.2, room=PIT); go(t, 'boom_trailer', -5, cut=1.4, out=1., room=PIT); go(t, slam, -7, .7, cut=.9, out=.6)
+    # ---- under the lid
+    a = st('lift'); go(a + .72, 'rocks_grind', -10, .62, cut=1.1, peak=False, room=PIT); go(a + .92, load(f'{HL}/01_the_passenger/sfx/wind.mp3'), -14, cut=1.7, out=.1, peak=False, room=None); t = a + o.KNOCK; below(t, 2, .9); go(t, slam, -6, .55, cut=1.1, out=.7, room=PIT); go(t, 'boom_trailer', -3, .8, cut=1.4, out=1., room=PIT); go(t + .12, crumble, -15, cut=1.0, peak=False, room=PIT); [go(t + .5 + .13 * i, 'rock_hit', -24 - i, 1.7 + .2 * i, cut=.2, p=-.5 + .2 * i) for i in range(5)]
+    a = st('deep'); drone(st('lift') + 2.7, st('sky') + .3, -7, 12., .4, 1.); go(a + .3, x[max(0, i_ - S_(2.4)):i_ + S_(1.)], -13, .6, run=True, out=.8, lp=700, room=PIT); put(bed, a + 2.6, fade(low(pitch(H_('braam'), .7), 1500)[:S_(3.)], .3, 1.6), -9, False); knocks(a + 1.0, -8, 2.2, a, st('prison')); hum(a + 2., st('prison') + .3, -24, .2); knocks(st('prison') + .6, -13, 2.6, st('prison'), st('loud'))
+    a = st('loud'); y = low(H_('fire_wind'), 1500); y = np.tile(y, (3, 1))[:S_(o.n_('loud'))]; put(m, a, fade(y / np.sqrt((y ** 2).mean()) * .1 * np.linspace(.3, 1.2, len(y))[:, None].astype(np.float32), .3, .2), -9, False); t = a + (AT[26] - a) + o.d_(26) * .55 + .35; go(t, 'roar_deep', -3, .5, cut=2., out=1.2, lp=900, room=PIT); go(t, 'impact_deep', -4, .7, cut=1.2, room=PIT); go(t, 'rocks_long', -15, .7, cut=1.6, out=.8, peak=False, room=PIT)
+    a = st('sky'); y = load(f'{LIB}/music/sky_choir.mp3')[S_(5):S_(7.3)]; put(bed, a, fade(y / np.sqrt((y ** 2).mean()) * .1, .5, 1.), -8, False); go(a + 1.7, 'stone_door', -10, .7, cut=1.1, out=.2, peak=False, room=PIT); go(a + 2.8, door, -5, .9, cut=1., room=PIT)
+    a = st('sugar'); step(a + .15, -16, .9, -.3, CELL); cloth(a + .6, -15, .8, -.3); cloth(a + 1.1, -18, 1., -.3); cup_(a + 1.55, -15, 1., .1); go(AT[27] + o.d_(27) + .5, load(P1 + 'spoon_bowl.mp3'), -20, cut=.8, p=-.1)
+    # ---- the training: one drum piece, on the beat of the cuts
+    a, b = st('wrong'), end('kick1'); L0, L1 = st('lesson'), end('lesson'); t = st('drop') + 4 * BT; tune(a, b, 'fight_drums', .3947 * 9, 1, .01, .5, [(a, .55), (L0 - .1, .6), (L0 + .1, .16), (L1 - .1, .16), (L1 + .05, .8), (st('duel'), 1), (st('m999'), 1), (st('forms'), .7), (t - .1, .8), (t, .0), (end('drop'), .05), (st('dust1') + .1, .35), (b - .6, .35), (b, 0)])
+    [(go(st('wake') + BT * i, kn, -3 if i < 4 else 0, .8, lp=5000), go(st('wake') + BT * i, load(f'{HL}/02_the_operator/sfx/wood2.mp3'), -13, .9, cut=.3)) for i in (2, 3, 4)]; cloth(st('wake') + 4 * BT + .15, -11, 1.1, -.3)
+    a = st('wrong') + 4 * BT; cloth(a - .4, -14, .8, -.3); go(a - .04, 'swish1', -6, .8, run=True, room=None); go(a, 'rock_hit', 1, .7, cut=1.3, out=.8, p=.4); go(a, 'impact_deep', -1, .85, cut=1.2, out=.9); go(a, slam, -5, .8, cut=.8, out=.5, p=.3); go(a, load(P1 + 'fountain_splash.mp3'), -13, 1.6, cut=.4, p=.1); go(a + .05, 'rocks_long', -8, .9, cut=1.4, out=.8, peak=False, p=.4); go(a + .55, 'roar_deep', -7, .5, cut=1.0, out=.6, lp=700, p=.4, room=PIT)
+    a = st('lesson'); cup_(a + .2, -20, .9, .2); t = AT[28] + o.d_(28) * .55 + .7; tea(t, end('lesson') - t, -9); [cup_(t + .13 * i, -15 - (i % 3), 1.2 + .1 * (i % 2), -.2) for i in range(1, int((end('lesson') - t) / .13))]
+    for k, l in (('m10', 4), ('m100', 4), ('m999', 8)):   # chalk on stone, faster and faster
+        c = snap(H_('chalk')); [go(st(k) + q, H_('chalk')[S_(.2 + .37 * (j % 9)):S_(.2 + .37 * (j % 9) + .16)], -12 - 2 * (k != 'm10'), 1. + .1 * (j % 3), peak=False, p=-.4 + .1 * (j % 8), out=.05) for j, q in enumerate(np.arange(0, l * BT, dict(m10=BT / 2, m100=BT / 4, m999=BT / 4)[k]))]
+    t = st('dust0') + 2 * BT; go(t, 'boot_step', -1, .7); go(t, 'impact_deep', -5, 1.2, cut=.7); go(t + .05, crumble, -14, 1.2, cut=.8, peak=False); t = st('kick0') + 3 * BT; cloth(t - .3, -13, .9); go(t, 'swish2', -4, .7, run=True, room=None); go(t + .05, 'fire_short', -17, 1.6, cut=.3); go(t + .2, load(f'{LIB}/sfx/steam.wav'), -26, cut=.6, room=None)
+    for j in range(4):   # four blows, one old finger
+        t = st('duel') + 2 * BT * (j + 1); go(t, f'swish{1 + j}', -8, .8, run=True, p=-.2, room=None); go(t, load('body1' if j % 2 else 'body2'), -4, .95, cut=.5, p=.1); go(t, kn, -8, .7); cloth(t + .25, -17, 1., -.2)
+    a = st('forms'); [go(a + t, 'swish3', -17, .5, run=True, p=p, room=PIT) for t, p in ((.7, -.2), (1.5, .2), (2.3, 0.), (3.1, .2), (3.9, -.1))]
+    t = st('drop') + 4 * BT; cloth(t - .4, -13, .8); go(t - .02, 'swish1', -6, .8, run=True, room=None); go(t + .04, load(dp), -9, 1.3, cut=.35, p=.15, room=PIT); go(t + 1.5, load(dp), -20, 1.8, cut=.3, p=.2, room=PIT)
+    t = st('dust1') + 2 * BT; go(t, 'boot_step', -30, 1.1, lp=900); t = st('kick1') + 4 * BT; go(t - .02, 'swish2', -12, .6, run=True, room=None); a = st('quiet'); tea(a + 1.1, 2.7, -27)
+    # ---- the last cup
+    tune(st('last') - .3, o.LEN2, 'sad_piano', .09, 0, .6, 1.4, [(st('last') - .3, .6), (st('ash'), .8), (st('alone'), 1.), (o.LEN2, 1)]); cup_(st('last') + 1.0, -14, .95, .1); go(st('last') + 1.05, load(f'{LIB}/sfx/sweep.wav'), -24, 1.4, cut=1., peak=False, p=.05)
+    a = st('ash'); y = pitch(low(load(f'{HL}/01_the_passenger/sfx/wind.mp3'), 1800), 1.2); go(a + 1.2, fade(y[:S_(3.6)], 1.2, 1.4), -15, peak=False, room=PIT); go(a + 1.4, load(P1 + 'glass_tinkle.mp3'), -27, .7, cut=1.6, peak=False, room=PIT); a = st('alone'); cup_(a + .3, -19, .95, -.2)
+    # ---- voices; the music steps aside for them and for the blows
+    for t, i in o.SAY2: a = fade(load(f'{o.D_}/voice/{i:02d}.wav'), .005, .03); put(v, t, a, -3 if o.LINE[i]['who'] != 'mirelle' else -4, False); o.LINE[i]['who'] != 'nar' and put(m, t, echo(a, *(HALL if t < st('lift') else CELL)), -9, False)
+    g = np.ones(n)
+    for t in (st('pinned') + .13, st('shut') + 1.88, st('lift') + o.KNOCK, st('wrong') + 4 * BT): g = np.minimum(g, 1 - .7 * np.interp(X, [t - .13, t - .07, t + .03, t + .3], [0, 1, 1, 0]))
+    m = m + (bed * g[:, None]).astype(np.float32) + amb; m -= .35 * low(m, 90); env = np.convolve(np.abs(v).max(1)[::480], np.ones(24) / 24, 'same'); g = np.interp(np.arange(n), np.arange(len(env)) * 480, 1 - .55 * np.clip(env / .06, 0, 1)); f = np.interp(X, [o.LEN2 - .8, o.LEN2], [1, 0]); master((m * g[:, None].astype(np.float32) + v) * f[:, None].astype(np.float32), wav)
+d = lambda o, i: o.d_(i)
