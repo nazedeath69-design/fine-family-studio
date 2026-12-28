@@ -388,11 +388,6 @@
   "act": "a loud cheerful street puppet player, teasing his audience, rolling the words",
   "voice": "puppet",
   "pause": 0.4,
-  "seeds": [
-   1,
-   2,
-   3
-  ],
   "seed": 1
  },
  {
@@ -402,12 +397,7 @@
   "act": "shouting with joy together, laughing, very loud",
   "voice": "boy",
   "pause": 0.2,
-  "seeds": [
-   1,
-   2,
-   3
-  ],
-  "seed": 1
+  "seed": 2
  },
  {
   "who": "brother",
@@ -416,11 +406,6 @@
   "act": "mocking his little brother, laughing, a cheeky boy",
   "voice": "boy",
   "pause": 0.3,
-  "seeds": [
-   1,
-   2,
-   3
-  ],
   "seed": 1
  },
  {
@@ -430,12 +415,7 @@
   "act": "low, dry, hurt underneath, slow, holding it in",
   "voice": "dain",
   "pause": 0.7,
-  "seeds": [
-   1,
-   2,
-   3
-  ],
-  "seed": 1
+  "seed": 2
  },
  {
   "who": "aldric",
@@ -444,12 +424,7 @@
   "act": "under his breath, frightened but hiding it, cold, giving an order",
   "voice": "aldric",
   "pause": 0.5,
-  "seeds": [
-   1,
-   2,
-   3
-  ],
-  "seed": 1
+  "seed": 3
  },
  {
   "who": "nar",
@@ -458,12 +433,7 @@
   "act": "very low, cold, full of hatred, teeth together",
   "voice": "dain",
   "pause": 0.5,
-  "seeds": [
-   1,
-   2,
-   3
-  ],
-  "seed": 1
+  "seed": 2
  },
  {
   "who": "nar",
@@ -472,11 +442,6 @@
   "act": "quiet, tired, letting the anger go, bitter",
   "voice": "dain",
   "pause": 0.5,
-  "seeds": [
-   1,
-   2,
-   3
-  ],
-  "seed": 1
+  "seed": 2
  }
 ]
