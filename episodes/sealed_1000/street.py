@@ -56,7 +56,7 @@ def body(c, V, T, who, x, z, d, do, tone=SUNNY, sh=.3, hold=None, yaw=0, i=0, **
 FRUIT = ('red', 'must', 'green', 'red', 'must'); LOAF = ('bay', 'must', 'bay', 'must', 'bay')
 def corner(c, V, T, far):   # one side street, every shot the same people: they have their own talk, and nobody looks our way
     H = fame.HAZY; W = lambda who, x, z, d, i, **k: body(c, V, T, who, x, z, d, 'carry', H if far else SUNNY, i=i, **{**{a: b for a, b in walk((x - 0) * d / STRIDE + 40, who).items() if a in ('hip', 'nf', 'ff')}, **k})
-    if far: [body(c, V, T, *a, H, i=i, **k) for i, (a, k) in enumerate(((('weaver', -52, 560, 1, 'talk'), {}), (('miller', -22, 560, -1, 'hear'), {}), (('girl', 44, 520, -1, 'clap'), {}), (('lad', 18, 500, 1, 'up'), {}), (('miller', -88, 430, 1, 'carry'), dict(hold=basket(LOAF))), (('clerk', 86, 400, -1, 'point'), {}), (('weaver', 52, 390, 1, 'hear'), {}), (('dyer', -66, 300, 1, 'hold'), {}), (('gran', -28, 296, -1, 'stick'), {}), (('miller', 84, 262, -1, 'talk'), {}), (('lass', 54, 256, 1, 'point'), {}), (('clerk', 119, 206, -1, 'lean_'), {}), (('mason', -84, 214, 1, 'talk'), {}), (('baker', -40, 212, -1, 'hear'), {})))]
+    if far: [body(c, V, T, *a, H, i=i, **k) for i, (a, k) in enumerate(((('weaver', -52, 560, 1, 'talk'), {}), (('miller', -22, 560, -1, 'hear'), {}), (('girl', 44, 520, -1, 'clap'), {}), (('lad', 18, 500, 1, 'up'), {}), (('miller', -88, 430, 1, 'carry'), dict(hold=basket(LOAF))), (('clerk', 86, 400, -1, 'point'), {}), (('weaver', 52, 390, 1, 'hear'), {}), (('dyer', -66, 300, 1, 'hold'), {}), (('gran', -28, 296, -1, 'stick'), {}), (('miller', 84, 262, -1, 'talk'), {}), (('lass', 54, 256, 1, 'point'), {}), (('mason', -84, 214, 1, 'talk'), {}), (('baker', -40, 212, -1, 'hear'), {})))]
     else: W('weaver', -190 + 26 * ((T - 33) % 22), 146, 1, 1, hold=basket(FRUIT))
 def bg(c, V, T, li=1., cam=0.):   # the street of fame.py with our own people in it
     old, done = (fame.someone, fame.stall), []
@@ -172,9 +172,9 @@ def dust(c, V, x, a):
 def motes(c, V, T, n=16):
     with big(c) as p: p.glow(110, -10, 240, (255, 232, 170), .30); fame.confetti(p, T, n)
 def dont(c, u, q, T):   # BROTHER: Don't be such a dain!
-    t = lev(46, T); V = aim(24 + 4 * u, 48, 2.02 + .08 * u, 128); bg(c, V, T); lau = q > AT[46] - st_('dont') + d_(46); h = 2.2 * abs(np.sin(T * 9)) * (lau or t > .1); on = ease((q - .25) / .25)
+    t = lev(46, T); V = aim(24 + 4 * u, 48, 2.02 + .08 * u, 128); bg(c, V, T); lau = q > AT[46] - st_('dont') + d_(46); h = 2.2 * abs(np.sin(T * 9)) * (lau or t > .1); on = ease((q - .25) / .25); F_ = (lerp(10, 29, on), lerp(42, 61, on) + h)   # one hand points at the small one, the other holds his belly
     play(c, V, T, 9, 0, .5 if q < 1 else 0, .4)
-    boys(c, V, T, 62, dict(P(), mood='worry' if q < .5 else 'sad', head=10 * ease((q - .5) / .4), look=(.5, -1), nh=(12, 47), fh=(8, 46), lean=4, nf=(-5, 0), ff=(6, 0)), 104, dict(P(), hip=(-2, 45 - .5 * h), lean=-5 - 1.5 * h + 11 * (t > .1), mood='laugh' if t > .25 or lau and int(T * 5) % 3 else 'joy', nh=(lerp(10, 32, on), lerp(42, 58, on) + h), fh=(8, 40), nf=(-10, 0), ff=(8, 0), look=(.6, -.5), head=-3 - 2 * h))
+    boys(c, V, T, 62, dict(P(), mood='worry' if q < .5 else 'sad', head=10 * ease((q - .5) / .4), look=(.5, -1), nh=(12, 47), fh=(8, 46), lean=4, nf=(-5, 0), ff=(6, 0)), 104, dict(P(), hip=(-2, 45 - .5 * h), lean=-5 - 1.5 * h + 11 * (t > .1), mood='laugh' if t > .25 or lau and int(T * 5) % 3 else 'joy', nh=(5, 46 + h), fh=F_, over=lambda p, *a: on > .3 and p.part(p.tube([v2(*F_) + (1, .4), v2(*F_) + (1 + 5.4 * on, .4 - on)], (1.15, .8)), "skin", .8, .3), nf=(-10, 0), ff=(8, 0), look=(.6, -.5), head=-3 - 2 * h))
     motes(c, V, T)
 st_ = lambda n: sys.modules['part3_anime' if 'part3_anime' in sys.modules else '__main__'].st3(n); nn = lambda n: sys.modules['part3_anime' if 'part3_anime' in sys.modules else '__main__'].n3(n)
 def hood(c, x, y, z, part, T, tint=(255, 255, 255), a=0.):   # the hood of the big face: part 0 behind it, part 1 round it
@@ -247,9 +247,9 @@ def low(c, u, q, T):   # ALDRIC (low): The gold has stopped. The smile stays on 
         rider(c, V, 'aldric', x - 8, T, .62 * q, -4, SUNNY, hl=-24, mood='mask' if t < .12 else 'mask2', lean=4 + 19 * b, bend=12 * b, head=-9 * b, look=(1., .1), nh=(20, 54), fh=(26, 46), blink=0); flowers(c, V, T, q, 6); motes(c, V, T, 26); return
     k = q - n; sunblur(c, View(x, 24, 2.2), T, 10, lambda: crowd(c, View(x, 24, 2.2), T, 40, x - 120, x + 130, 30, 9)); face(c, 'aldric', -6, 9 - 4 * k / 3, 1.10 + .03 * k, DIM(.06, .30, (50, 16, 60)), (255, 236, 170), lid=.9 if (k * .8) % 1 < .93 else .0, brow=.9, look=6 if k < 1.5 else 3, mouth=1 if t > .22 else 3); motes(c, None, T, 14)
 BLUE = ((170, 214, 255), .30), ((60, 90, 200), .22), ((14, 16, 60), .46)
-def lifted(p, T, a, n=46, seed=4, y0=276, h=210, x0=0, w=480):   # petals and pebbles leave the ground as long as he can't let go. a = how far
+def lifted(p, T, a, n=46, seed=4, y0=276, h=210, x0=0, w=480, gap=0):   # petals and pebbles leave the ground as long as he can't let go. a = how far, gap = room left free for a face
     for i, (x, b, k, f) in enumerate(np.random.default_rng(seed).uniform(0, 1, (n, 4))):
-        l = max(0, a * (1.15 + .5 * f) - .5 * f); X = x0 + w * x + 2.4 * np.sin(T * 2 + 9 * f) * l; Y = y0 - 10 * b - h * (.25 + .75 * k) * l; r = 1.6 + 3.2 * k * f; g = 60 * T * (f - .5) * l + 360 * f
+        l = max(0, a * (1.15 + .5 * f) - .5 * f); X = x0 + w * x + gap * (2 * (x > .5) - 2 * x) + 2.4 * np.sin(T * 2 + 9 * f) * l; Y = y0 - 10 * b - h * (.25 + .75 * k) * l; r = 1.6 + 3.2 * k * f; g = 60 * T * (f - .5) * l + 360 * f
         if i % 3: p.part(p.path([v2(X, Y) + A(g + w_) * r * m for w_, m in zip(range(0, 360, 60), (1, .8, 1.1, .85, 1, .9))]), ((24, 20, 52), (70, 66, 116), (124, 122, 168), (190, 220, 255)), r * .5, r * .3, .9)
         else: p.fill(p.tube([v2(X, Y) - A(g) * r * 1.5, v2(X, Y), v2(X, Y) + A(g) * r * 1.5], (.1, r * .8, .1)), ((240, 110, 130), (255, 214, 120), (250, 240, 246))[i % 9 // 3])
 def blaze(p, X, Y, T, a, k=1.):   # his strength round the whole fist and up the wrist: flat tongues of blue, one shape inside the other, always rising. (X, Y) = the middle of the fist
@@ -281,8 +281,8 @@ def one(c, u, q, T):   # DAIN (telling): I could have ended it right there. Nobo
     else:
         v = (q - b) / (L - b); V = View(-20, 0, 2.2); sunblur(c, V, T, 10, lambda: crowd(c, V, T, 44, -140, 120, 27, 12, 60, 1)); c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kMultiply, Color=C4((104, 106, 184))))
         with big(c) as p: p.glow(240, 170, 260, (60, 110, 255), .6 + .3 * v); lifted(p, T, .9 + .1 * v, 30, 6)
-        under(c, 0, 8 - 5 * v, 1.12 + .08 * v, T, DIM(.34, .30, (8, 8, 40)), None, (20, 24, 90), .36, lid=.62 if v < .3 else .5, brow=-1.2, look=0, mouth=0 if v < .62 else 5, power=round(.3 + .7 * v, 1))
-        with big(c) as p: beam(p, [(120, 290), (360, 290), (420, 60), (60, 60)], (80, 140, 255), .20, 26); lifted(p, T, .9 + .1 * v, 18, 9, 300, 300)
+        under(c, 0, 8 - 5 * v, 1.12 + .08 * v, T, DIM(.34, .30, (8, 8, 40)), None, (20, 24, 90), .36, lid=.62 if v < .3 else .5, brow=-1.2, look=0, mouth=0 if v < .62 else 4, power=round(.3 + .7 * v, 1))
+        with big(c) as p: beam(p, [(120, 290), (360, 290), (420, 60), (60, 60)], (80, 140, 255), .20, 26); lifted(p, T, .9 + .1 * v, 18, 9, 300, 300, gap=88)
 KN = (.22, .46, .72)   # short, short, long
 def knock(c, u, q, T):   # from under the street, very soft. And the hand opens
     if q < 1.32:
@@ -327,13 +327,13 @@ def _city():   # half a million, on one round plate. Houses and people, painted 
     return r.finishRecordingAsPicture()
 def tiny(p, x, y, col, hair, k=1.): p.dot(x + .4, y + .1, 1. * k, (60, 30, 70), .4, .35 * k); p.fill(p.tube([(x, y - .5 * k), (x, y - 1.9 * k)], (.72 * k, .5 * k)), col); p.dot(x, y - 2.9 * k, .62 * k, (244, 200, 166)); p.dot(x, y - 3.15 * k, .62 * k, hair, 1, .42 * k)
 def lid(c, u, q, T):   # DAIN (telling): But half a million people were standing on the lid. He is the one who walks away
-    e = ease((q - .5) / 3.2); s = 4.8 * (1.0 / 4.8) ** e; g = ease((q - 1.0) / 2.0); hx_, hy = 240 + .4 * np.sin(q), 150 + 212 * .36 * (.585 + .020 * q); fx, fy = lerp(hx_, 240, e), lerp(hy - 4, 156, e); b = beat3(q, 1.2, 2.2) * (q > 1.2); shake(.4 * b * g); c.clear(C4((6, 5, 16)))
+    e = ease((q - .5) / 3.2); s = 4.8 * (1.0 / 4.8) ** e; g = ease((q - 1.0) / 2.0); hx_ = 229 + 1.1 * STRIDE * .058 * q; hy = 150 + 64.1 * (1 - ((hx_ - 240) / 178) ** 2) ** .5; fx, fy = lerp(hx_, 240, e), lerp(hy - 16, 156, e); b = beat3(q, 1.2, 2.2) * (q > 1.2); shake(.4 * b * g); c.clear(C4((6, 5, 16)))   # he follows the ring road, one stride of ground for one stride of his
     with big(c) as p:
         grad(c, (-60, -60, 540, 340), ('0a0c22', '0a0818', '1c0814', '4a1016'), [0, .45, .75, 1.]); p.glow(240, 290, 300, (230, 50, 26), .8 + .4 * b); [p.dot(480 * a, 300 - (300 * d + 24 * T * (1 + k)) % 300, .5 + 1.1 * k, (255, 150, 70), .8 * g) for a, d, k in np.random.default_rng(2).uniform(0, 1, (70, 3))]
         p.c.save(); p.c.translate(240, 135); p.c.scale(s, s); p.c.translate(-fx, -fy); E = lambda r, dy=0.: (lambda z: (z.addOval(skia.Rect.MakeLTRB(240 - r, 150 + dy - r * .36, 240 + r, 150 + dy + r * .36)), z)[1])(skia.Path())
         p.glow(240, 176, 290, (255, 110, 40), (.7 + .5 * b) * g); [p.fill(E(216, dy), col) for dy, col in ((15, (24, 12, 26)), (11, (58, 26, 38)), (6, (104, 50, 48)))]; p.fill(E(216), (30, 12, 26)); FX.mcircle(p, 'lock', 240, 150, 214, T * .06, 1., .36, (1.1 + 1.1 * b) * g)
         p.fill(E(214), (222, 170, 146), 1 - .80 * g); [p.fill(p.path([(240 + 26 * np.cos(np.radians(a - 9)), 150 + 9.4 * np.sin(np.radians(a - 9))), (240 + 213 * np.cos(np.radians(a - 2.6)), 150 + 76.6 * np.sin(np.radians(a - 2.6))), (240 + 213 * np.cos(np.radians(a + 2.6)), 150 + 76.6 * np.sin(np.radians(a + 2.6))), (240 + 26 * np.cos(np.radians(a + 9)), 150 + 9.4 * np.sin(np.radians(a + 9)))]), (250, 214, 176), .9 - .72 * g) for a in ST_]
-        c.drawPicture(_city()); w = .25 * abs(np.sin(q * 7)); p.glow(hx_, hy - 1.5, 5 + 5 * e, (150, 200, 255), .6 + .6 * e); p.dot(hx_ + .5, hy + .1, 1.2, (50, 26, 60), .5, .4); s < 2.3 and p.fill(p.path([(hx_ - 1.62, hy - w), (hx_ + 1.62, hy - .25 + w), (hx_ + .8, hy - 4.), (hx_, hy - 5.6), (hx_ - .8, hy - 4.)], 1), M['rag'][0]); s < 2.3 and p.fill(p.path([(hx_ - 1.31, hy - w - .2), (hx_ + 1.31, hy - .4 + w), (hx_ + .6, hy - 3.9), (hx_, hy - 5.3), (hx_ - .6, hy - 3.9)], 1), M['rag'][2])
+        z = E(188); z.addPath(E(170)); z.setFillType(skia.PathFillType.kEvenOdd); p.fill(z, (250, 214, 176), .9 - .72 * g); c.drawPicture(_city()); p.glow(hx_, hy - 1.5, 5 + 5 * e, (150, 200, 255), .6 + .6 * e); p.dot(hx_ + .5, hy + .1, 1.2, (50, 26, 60), .5, .4)
         p.c.restore()
-    if s >= 2.3: k = .058 * s; X, Y = 240 + (hx_ - fx) * s, 135 + (hy - fy) * s; rag(c, View((240 - X) / k, (Y - GY) / k, k), 0, 1, dict(walk(q * 1.1, 'kaen'), nh=(9, 40), fh=(-3, 40), mood='sad', head=8, look=(.3, -.8)), T, 0, SUNNY)   # near enough to see who it is
+    k = .058 * s; X, Y = 240 + (hx_ - fx) * s, 135 + (hy - fy) * s; rag(c, View((240 - X) / k, (Y - GY) / k, k), 0, 1, dict(walk(1.1 * q, 'kaen'), nh=(9, 40), fh=(-3, 40), mood='sad', head=8, look=(.3, -.8)), T, 0, SUNNY)   # near enough to see who it is
     with big(c) as p: c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kMultiply, Color=C4(tuple(lerp(255, v, g) for v in (236, 206, 214))))); bokeh(p, T, 0, (255, 190, 110), 26, .5)

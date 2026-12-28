@@ -13,7 +13,7 @@ def mix(wav, o):
     # ---- air: a thousand years without it, then a town that never stops talking
     air(amb, 0, st('coins') + .1, wind, 6, -23, 1.2); air(amb, .8, st('coins') + .1, birds, 3, -25, 1.5); air(amb, st('arrows') - .1, st('word'), market, 4, -20, .15); air(amb, st('word'), st('parade') + .1, market, 30, -29, .1, lp=900); air(amb, st('parade'), end('wave') + 1.9, market, 40, -22)
     # ---- the sky
-    a = st('sky'); go(a + .5, 'rocks_grind', -21, 1.3, cut=.8, peak=False, p=-.2); [cloth(a + t, d, 1., -.1) for t, d in ((.3, -17), (.9, -15), (1.4, -17))]; step(a + 1.3, -13); step(a + 2.6, -16); tune(a + .6, st('city') + 1.55, 'sky_choir', 4.2, -7, 1.6, .15)
+    a = st('sky'); go(a + .5, 'rocks_grind', -21, 1.3, cut=.8, peak=False, p=-.2); [cloth(a + t, d, 1., -.1) for t, d in ((.3, -17), (.9, -15), (1.4, -17))]; step(a + 1.3, -13); step(a + 2.65, -16); tune(a + .6, st('city') + 1.55, 'sky_choir', 4.2, -7, 1.6, .15)
     # ---- the statue: their music, much too big. It runs through everything he is printed on
     a = st('city'); go(a + 1.5, 'fire_wind', -13, .8, cut=1.4, out=.5, run=True); tune(a + 1.5, end('arrows') - .12, 'royal_fanfare', .3, -3, .01, .1); go(a + 1.52, 'impact_deep', -8, .9, cut=1.2, out=.9); go(a + 3.55, 'sword_draw', -13, .9, cut=.9, lp=6000, p=.3)
     a = st('coins'); [go(a + .12 * i, 'coin_bag', -15 - 3 * (i % 3), 1.1 + .09 * (i % 5), cut=.35, p=-.5 + .25 * (i % 5), room=None) for i in range(17)]; go(a + .42, 'coin_bag', -8, .7, cut=.9, lp=6000, room=ROOM); go(a + .42, load('ring1'), -20, 1.3, cut=.8, lp=5000, room=ROOM); go(a + 1.45, star, -23, 1.2, cut=.5)
@@ -24,7 +24,7 @@ def mix(wav, o):
     a, b = st('puppets'), end('shout'); tune(a, b - .5, 'fair_theme', .06, -13, .01, .12); [go(a + t, load('wood2'), -9, 1.5 + .1 * i, cut=.2, p=-.2) for i, t in enumerate((.2, .45, .7, .95))]; go(a + 1.2, load('wood1'), -10, 1.1, cut=.4, p=-.1)
     air(m, a + .1, st('shout') + .1, 'kids_cheer', 8, -21, .2); air(m, st('shout') - .75, b, 'kids_cheer', 14, -15, .25, .35)
     # ---- the bun: all of it goes quiet round him
-    a = st('bun'); go(a + 2.46, load(P1 + 'bread_break.mp3'), -9, 1.1, cut=.45, room=None); [go(a + t, load(P1 + 'bread_break.mp3'), -20, .8, cut=.2, lp=2200, room=None) for t in (2.95, 3.4, 3.85, 4.3)]
+    a = st('bun'); go(a + 2.46, load(P1 + 'bread_break.mp3'), -9, 1.1, cut=.45, room=None); [go(a + t, load(P1 + 'bread_break.mp3'), -20, .8, cut=.2, lp=2200, room=None) for t in (3.4, 3.8, 4.2, 4.55)]; go(a + 2.92, load(P1 + 'bread_break.mp3'), -11, .95, cut=.4, room=None)
     a = st('ball'); go(a + .02, low(H_('rocks_grind'), 900), -25, 1.8, cut=1.9, peak=False, p=.3, room=None); [go(a + t, load(f'{LIB}/sfx/bounce.wav'), d, 1., cut=.3, p=p) for t, d, p in ((.35, -17, .4), (.7, -20, .3))]; go(a + 1.6, load(f'{LIB}/sfx/skid.wav'), -24, 1.1, cut=.35, p=.4); [step(a + t, -22, 1.5, .4) for t in (.9, 1.1, 1.3, 1.5)]; go(a + 3.0, 'dog_yawn', -15, .72, p=-.2)
     # ---- his name
     a = st('word'); tune(a, st('parade') - .02, 'sad_piano', .09, -8, .1, .25); go(a + .15 + o.WORD[47] + 1.8, load(f'{LIB}/sfx/bounce.wav'), -26, 1., cut=.2, room=None)
