@@ -111,11 +111,11 @@ LINE = json.load(open(f'{D}/lines2.json')); DUR_ = json.load(open(f'{D}/voice2/d
 SAY = [(.25, 0), (2.75, 1), (when(2.5) + .02, 2), (start('seal') + .1, 3), (start('straw') + .1, 4), (when(7.75) + .1, 5), (start('stub') + .55, 6), (start('seal', 1) + .35, 7), (KNOCK[-1] + .35, 8)]
 def mouth(i, T):   # 0 shut, 1, 2: follows the recording
     w = wave.open(f'{D}/voice2/{i:02d}.wav'); a = np.abs(np.frombuffer(w.readframes(w.getnframes()), np.int16)).astype(float); sr = w.getframerate(); t = T - dict((b, a_) for a_, b in SAY)[i]; q = a[max(0, int((t - .03) * sr)):max(1, int((t + .05) * sr))]; return 0 if t < 0 or not len(q) else int(q.mean() > .10 * a.max()) + int(q.mean() > .24 * a.max())
-def words(img, T):
+def words(img, T, y=246):
     im = Image.fromarray(img); d = ImageDraw.Draw(im); d.fontmode = '1'; f = fnt(16, font='PixelifySans.ttf'); tl = lambda x: d.textlength(x, f, features=['-liga'])
     for t, i in SAY:
         if t <= T < t + DUR_[i] + .2:
-            parts = LINE[i]['text'].split('|'); n = np.cumsum([len(p_) for p_ in parts]) / sum(map(len, parts)); x = parts[int(np.searchsorted(n, min(.999, (T - t) / DUR_[i])))].strip(); d.text((round((W - tl(x)) / 2), 246), x, fill=INKS[LINE[i]['who']], font=f, features=['-liga'], stroke_width=2, stroke_fill=(5, 8, 14))
+            parts = LINE[i]['text'].split('|'); n = np.cumsum([len(p_) for p_ in parts]) / sum(map(len, parts)); x = parts[int(np.searchsorted(n, min(.999, (T - t) / DUR_[i])))].strip(); d.text((round((W - tl(x)) / 2), y), x, fill=INKS[LINE[i]['who']], font=f, features=['-liga'], stroke_width=2, stroke_fill=(5, 8, 14))
     f = fnt(8, font='PressStart2P-Regular.ttf'); d.text((W - 8 - round(d.textlength(MARK, f)), 8), MARK, fill=(210, 208, 194), font=f, stroke_width=1, stroke_fill=(5, 8, 14)); img = np.array(im); k = np.clip((LEN - T) / .4, 0, 1); return img if k == 1 else (img * k).astype(np.uint8)
 def frame(T):
     i = min(len(SEG) - 1, int(np.searchsorted(_t, T, 'right') - 1)); g = SEG[i]; u = float(np.clip((T - _t[i]) / g[0], 0, 1))

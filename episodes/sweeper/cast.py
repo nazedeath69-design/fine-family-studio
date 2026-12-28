@@ -36,13 +36,14 @@ def fig(L, x, y, s, who='kaen', p=REST, d=1, li=1., light=(-.5, -.8), aura=0.):
         n.paint(n.limb([T + sd * o, e, e + v * 12], (5.4, 5.2, 5.6)), c['robe'], b + .02 - dk, 4); drop = e + v * 12; hang = np.array((-.25 * w, -1.)) * (9 + 1.5 * abs(w))
         n.paint(n.mask([[drop + m * 4.6, drop - m * 4.6, drop - m * 3 + hang, e + v * 3 + hang * .75, e]]), c['robe'], b - .04 - dk, 4); n.paint(n.limb([drop + v * 1.5 + m * 4.6, drop + v * 1.5 - m * 4.6], (1.2, 1.2)), c['trim'], .62 - dk, 1)
         n.paint(n.limb([h - v * 4, h], (2.4, 2.8)), 'skin', .68 - dk, 2.4); return h
+    if p.get('behind'): p['behind'](n, hip, up, sd, w)   # a cape
     # behind: far arm, tail of hair, far leg
     head = nk + A(90 - p['lean'] - p['head']) * 13; hu = A(90 - p['lean'] - p['head']); hs = np.array((hu[1], -hu[0])); q = lambda a, e: head + hs * a + hu * e
     fh = arm(p['fh'], 3, .12)
-    if who != 'pupil': n.paint(n.limb([q(-6, 9), q(-11, 0) + (-2 * w, 0), q(-13, -14) + (-6 * w, 2 * abs(w)), q(-12, -27) + (-12 * w, 5 * abs(w))], (4, 4.6, 3.8, .6)), c['hair'], .60, 3, .26)
+    if c.get('tail', who != 'pupil'): n.paint(n.limb([q(-6, 9), q(-11, 0) + (-2 * w, 0), q(-13, -14) + (-6 * w, 2 * abs(w)), q(-12, -27) + (-12 * w, 5 * abs(w))], (4, 4.6, 3.8, .6)), c['hair'], .60, 3, .26)
     leg(p['ff'], 2, .10); leg(p['nf'], -2, 0)
     # robe: skirt open in front, hem swings
-    kx = (p['nf'][0] + p['ff'][0]) / 2; sp = abs(p['nf'][0] - p['ff'][0]) / 2; low = 13 * np.clip((hip[1] - 9) / 18, .12, 1); lay = lambda q_: np.array((q_[0] + max(0., 1.6 - q_[1]) * .8, max(1.6, q_[1]))); hem = lambda a: np.array((kx + a - 3 * w, low + 1.3 * np.sin(a * .9 + w * 3)))
+    kx = (p['nf'][0] + p['ff'][0]) / 2; sp = abs(p['nf'][0] - p['ff'][0]) / 2; low = 13 * np.clip((hip[1] - 9) / 18, .12, 1) + max(0., hip[1] - 52); lay = lambda q_: np.array((q_[0] + max(0., 1.6 - q_[1]) * .8, max(1.6, q_[1]))); hem = lambda a: np.array((kx + a - 3 * w, low + 1.3 * np.sin(a * .9 + w * 3)))
     kn = [(_bend(hip + sd * o_, np.array(f_, float) + (0, 3.5), 23, 23, 1), f_) for f_, o_ in ((p['nf'], -2), (p['ff'], 2)) if f_[1] < 26]; edge = [hip + sd * 8.5 + up * 3, hip - sd * 8 + up * 3, hip + sd * 9.5, hip - sd * 9] + [hem(a_) for a_ in (9 + .5 * sp, 4, -3, -10 - .5 * sp)]
     for (k_, f_), _ in kn: g_ = k_ + (f_ - k_) * np.clip((k_[1] - low) / max(4., k_[1] - f_[1]), 0, 1); edge += [k_ + (6.5, 2), k_ + (3, 6), k_ - (6, 0), (g_[0] + 7, max(low, g_[1])), (g_[0] - 7, max(low, g_[1]))]
     sk = n.mask([hull(edge)]); n.paint(sk, c['robe'], b, 7, .26)
@@ -64,11 +65,13 @@ def fig(L, x, y, s, who='kaen', p=REST, d=1, li=1., light=(-.5, -.8), aura=0.):
         if p['eye'] > 1.4 and who != 'kaen': L.put(n.limb([q(5, -6.2), q(5.6, -6.2)], (1.2, 1.3)), 'void', .3)
     n.paint(n.mask([[q(*v) for v in ((-8.6, -3), (-9.8, 5), (-7.5, 13), (0, 16.4), (7, 14), (10, 7.4), (8.8, 5), (6.6, 8.6), (3.8, 6), (2, 9), (-1, 5.6), (-3, 7), (-4.2, -2), (-6, -5))]]), c['hair'], .60, 5, .30)
     if who == 'kaen': n.paint(n.limb([q(-3, 6), q(-4.4, -3), q(-3.4 - 1.5 * w, -13)], (1.6, 1.5, .5)), c['hair'], .62, 1.5); L.put(n.limb([q(4.6, 8.4), q(4.5, 6.4)], (.4, 1.1)), 'glow', .9, .9)
-    if who != 'pupil': n.paint(n.limb([q(-2, 15.6), q(-2.4, 20.5)], (3., 3.8)), c['hair'], .62, 2.5); n.paint(n.limb([q(-4.8, 16.6), q(1., 16.6)], (1.3, 1.3)), 'glow' if who == 'gao' else 'wood', .62 if who == 'gao' else .5, 1.2)
-    else: n.paint(n.limb([q(-2, 15.8), q(-2, 17)], (2.8, 2.6)), c['hair'], .6, 2)
+    if c.get('knot', who != 'pupil'): n.paint(n.limb([q(-2, 15.6), q(-2.4, 20.5)], (3., 3.8)), c['hair'], .62, 2.5); n.paint(n.limb([q(-4.8, 16.6), q(1., 16.6)], (1.3, 1.3)), 'glow' if who == 'gao' else 'wood', .62 if who == 'gao' else .5, 1.2)
+    elif who == 'pupil': n.paint(n.limb([q(-2, 15.8), q(-2, 17)], (2.8, 2.6)), c['hair'], .6, 2)
     if who == 'gao': n.paint(n.mask([[q(-5, 18), q(-4, 24), q(-2, 20), q(0, 25), q(1.4, 18)]]), 'glow', .6, 1.5)
+    if p.get('over'): p['over'](n, hip, up, sd, w, q)   # armour, a circlet
     # near hand's thing, then the near arm over it
     e, h = _bend(T - sd * 4, p['nh'], 17, 17, -1); v = A(p['ang']); m = np.array((-v[1], v[0]))
+    if callable(p['prop']): p['prop'](n, h, v)
     if p['prop'] == 'broom':
         a, z = h - v * 26, h + v * 34; n.paint(n.limb([a, z], (1.2, 1.3)), 'wood', .58, 1); 
         for i in range(-3, 4): n.paint(n.limb([z, z + v * 9 + m * i * 1.4, z + v * 21 + m * i * 2.7 - (w * 3, 0)], (1.6, 1.4, .5)), 'grass' if False else 'paper', .50 + .05 * (i % 2), 1.2, .1)
@@ -97,9 +100,9 @@ def face(who='kaen', lid=.45, look=0, mouth=0, power=0., brow=0., x=0, y=0):
         FACE[k] = _face(*k)
     return lift(FACE[k], round(x), round(y))
 def _face(who, lid, look, mouth, power, brow):
-    L = Layer(); g = who == 'gao'; c = 240; hair = 'coat'; R = LOOK[who]; J = lambda *p: [(c + a, b) for a, b in p]; hl = 'jean'
-    part(L, shape(L, J((-50, 60), (-66, 120), (-62, 190), (-74, 262), (-40, 300), (40, 300), (72, 262), (60, 190), (66, 120), (50, 60))), hair, 3)                          # hair behind him
-    for a in ((-62, 150, -80, 250), (-54, 160, -58, 280), (58, 150, 76, 246), (52, 160, 60, 280)): L.put(strand(L, J((a[0], a[1] - 30), (a[0] - 3, (a[1] + a[3]) / 2), (a[2], a[3]))), hl, .30)
+    L = Layer(); R = LOOK[who]; g = R.get('face', who) == 'gao'; c = 240; hair = R['hair']; J = lambda *p: [(c + a, b) for a, b in p]; hl = R.get('shine', 'jean')
+    if R.get('tail', True): part(L, shape(L, J((-50, 60), (-66, 120), (-62, 190), (-74, 262), (-40, 300), (40, 300), (72, 262), (60, 190), (66, 120), (50, 60))), hair, 3)                          # hair behind him
+    for a in () if not R.get('tail', True) else ((-62, 150, -80, 250), (-54, 160, -58, 280), (58, 150, 76, 246), (52, 160, 60, 280)): L.put(strand(L, J((a[0], a[1] - 30), (a[0] - 3, (a[1] + a[3]) / 2), (a[2], a[3]))), hl, .30)
     part(L, L.poly(J((-19, 180), (19, 180), (24, 246), (-24, 246))), 'skin', 4); L.put(shape(L, J((-19, 196), (0, 220), (19, 196), (20, 212), (0, 232), (-20, 212))), 'skin', S(3))
     bd = part(L, shape(L, J((-24, 226), (-60, 238), (-112, 252), (-140, 300), (140, 300), (112, 252), (60, 238), (24, 226), (8, 268), (-6, 268))), R['robe'], 4); L.add(bd & (L.xx > c + 40), .08); L.add(bd & (L.xx < c - 60), -.10)
     for a, b in ((-88, -96), (-60, -58), (70, 84), (96, 112)): f = lock(L, J((a, 250), ((a + b) / 2, 272), (b, 296)), 5, .3) & bd; step(L, f, -1); step(L, sh(f, 2, 0) & bd & ~f, .7)
@@ -126,6 +129,7 @@ def _face(who, lid, look, mouth, power, brow):
     sh_ = cap & (np.abs(L.yy - 60 - .008 * (L.xx - c) ** 2 - 2 * np.sin(L.xx * .9)) < 3) & (np.abs(L.xx - c - 14) < 30); L.put(sh_, hl, S(5))
     LK = [((4, 66), (-10, 92), (-26, 124), 9), ((0, 66), (-22, 84), (-40, 112), 12), ((8, 66), (18, 88), (20, 108), 7), ((8, 64), (30, 82), (42, 110), 12), ((-44, 88), (-56, 132), (-50, 206), 13), ((46, 88), (57, 132), (52, 212), 13), ((-50, 100), (-66, 150), (-66, 226), 9), ((50, 100), (66, 146), (68, 220), 9)] if not g else [((-44, 84), (-54, 112), (-49, 150), 9), ((46, 84), (55, 112), (50, 150), 9), ((-6, 62), (-30, 76), (-44, 100), 13), ((6, 62), (30, 76), (45, 100), 13)]
     for *p, w in LK: k = lock(L, J(*p), w, 0, .8); part(L, k, hair, 4); L.put(strand(L, J(*[(a + 1, b) for a, b in p])) & k, hl, S(4 if p[1][0] > 0 else 3))
+    if not R.get('knot', True): return L
     t = part(L, shape(L, J((-13, 40), (-20, 22), (-10, 6), (8, 4), (20, 18), (14, 40))), hair, 4); [L.put(strand(L, J((a, 38), (a * 1.5, 22), (a, 8))) & t, hl, S(4)) for a in (-8, 0, 8)]; part(L, shape(L, J((-16, 36), (0, 40), (17, 36), (16, 44), (0, 48), (-15, 44))), 'glow' if g else 'wood', 4)
     if g: part(L, L.poly(J((-19, 36), (-22, 10), (-10, 22), (0, 0), (10, 22), (22, 10), (19, 36))), 'glow', 4); L.put(L.ell(c, 28, 4, 5), 'red', S(5))
     else: flame(L, c - 1, 104, 10, .6 + .4 * power)

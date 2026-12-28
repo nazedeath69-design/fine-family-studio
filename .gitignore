@@ -60,5 +60,7 @@ episodes/horror_long/03_shadow/thumb.png
 
 # new long-form channel: unreleased videos and generated voices
 episodes/sweeper/out/
+episodes/sealed_1000/out/
 episodes/sweeper/voice/*.wav
 episodes/sweeper/voice2/*.wav
+episodes/sweeper/voice3/*.wav
