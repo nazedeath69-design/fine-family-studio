@@ -12,13 +12,13 @@ WHO = dict(dain=('A man of about thirty-five with a warm, low, slightly rough vo
 def trim(w): _, (a, b) = librosa.effects.trim(w, top_db=38); return w[max(0, a - 960):b + 3400]   # 48 kHz
 def pick(folder, only=()):   # word.json: where the word after the longest pause begins, so a called blow can land on it
     L = json.load(open(f'{D}/lines.json')); du, w2 = [], []; os.makedirs(f'{D}/voice', exist_ok=True)
-    if only: du, w2 = (json.load(open(f'{D}/voice/{n}.json'))[:min(only)] for n in ('dur', 'word'))   # new lines go behind the old ones
+    if only: du, w2 = (json.load(open(f'{D}/voice/{n}.json')) for n in ('dur', 'word'))   # only these lines are changed or added
     for i, l in enumerate(L):
-        if i < len(du): continue
+        if only and i not in only: continue
         w, _ = librosa.load(f"{folder}/{i:02d}_{l['seed']}.wav", sr=48000); iv = librosa.effects.split(w, top_db=26, frame_length=1440, hop_length=480); g, k = max([(b[0] - a[1], j) for j, (a, b) in enumerate(zip(iv, iv[1:]))] or [(0, -1)]); on = iv[k + 1][0]; cut = int(g - l.get('pause', 9) * 48000)
         if cut > 0:   # silence out of the middle of the gap, with a 10 ms crossfade
             m = (iv[k][1] + iv[k + 1][0] - cut) // 2; f = np.linspace(0, 1, 480); w = np.concatenate([w[:m - 480], w[m - 480:m] * (1 - f) + w[m + cut - 480:m + cut] * f, w[m + cut:]]); on -= cut
-        sf.write(f'{D}/voice/{i:02d}.wav', w / np.abs(w).max() * .9, 48000, subtype='PCM_16'); du.append(round(len(w) / 48000, 3)); w2.append(round(on / 48000, 3))
+        sf.write(f'{D}/voice/{i:02d}.wav', w / np.abs(w).max() * .9, 48000, subtype='PCM_16'); du[i:i + 1], w2[i:i + 1] = [round(len(w) / 48000, 3)], [round(on / 48000, 3)]
     json.dump(du, open(f'{D}/voice/dur.json', 'w')); json.dump(w2, open(f'{D}/voice/word.json', 'w')); print(du, w2, sep='\n')
 if __name__ == '__main__':
     if sys.argv[1] == 'pick': pick(sys.argv[2], [int(x) for x in sys.argv[3:]]); sys.exit()

@@ -161,12 +161,16 @@
  },
  {
   "who": "king",
-  "text": "Oh.|They don't know, do they?",
-  "say": "Oh. They don't know... do they?",
+  "text": "Oh.|He doesn't know, does he?",
+  "say": "Oh. He doesn't know... does he?",
   "act": "very quiet, gently surprised, then full of pity",
   "voice": "king",
   "pause": 0.8,
-  "seed": 2
+  "seeds": [
+   1,
+   2,
+   3
+  ]
  },
  {
   "who": "dain",
@@ -222,12 +226,16 @@
  },
  {
   "who": "nar",
-  "text": "It wakes when it hears strength.|And I was very, very loud.",
-  "say": "It wakes when it hears strength. And I was very, very loud.",
-  "act": "quiet, close, a storyteller, dry at the end",
+  "text": "It wakes when it hears strength.|And I had never been so angry.",
+  "say": "It wakes when it hears strength. And I had never... been so angry.",
+  "act": "quiet, close, bitter, the old anger still under the voice",
   "voice": "dain",
   "pause": 0.6,
-  "seed": 1
+  "seeds": [
+   1,
+   2,
+   3
+  ]
  },
  {
   "who": "king",
@@ -240,12 +248,16 @@
  },
  {
   "who": "king",
-  "text": "Anyone can break a wall.|Pour the tea without a sound.",
-  "say": "Anyone can break a wall. Pour the tea... without a sound.",
-  "act": "a patient old teacher, amused, slow",
+  "text": "Your hate is loud, boy. Keep it.|But pour the tea without a sound.",
+  "say": "Your hate is loud, boy. Keep it. But pour the tea... without a sound.",
+  "act": "a patient old teacher, grave and kind, slow",
   "voice": "king",
   "pause": 0.6,
-  "seed": 3
+  "seeds": [
+   1,
+   2,
+   3
+  ]
  },
  {
   "who": "king",
@@ -308,5 +320,109 @@
   "voice": "dain",
   "pause": 0.45,
   "seed": 2
+ },
+ {
+  "who": "aldric",
+  "text": "Stand right here, brother.|Like always.",
+  "say": "Stand right here, brother. Like always.",
+  "act": "warm, friendly, a trusted friend, a hand on the shoulder, relaxed",
+  "voice": "aldric",
+  "pause": 0.4,
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "who": "dain",
+  "text": "Seris? Voss?",
+  "say": "Seris? ... Voss?",
+  "act": "frightened, begging two friends for help, quiet, the voice breaking",
+  "voice": "dain",
+  "pause": 0.6,
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "who": "dain",
+  "text": "I took every blow|that was meant for you.",
+  "say": "I took every blow... that was meant for you.",
+  "act": "deeply hurt, close to tears, anger rising, teeth together",
+  "voice": "dain",
+  "pause": 0.4,
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "who": "aldric",
+  "text": "I know.|Thank you for that.",
+  "say": "I know. ... Thank you for that.",
+  "act": "soft, smiling, cruel, completely calm, no shame",
+  "voice": "aldric",
+  "pause": 0.7,
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "who": "dain",
+  "text": "ALDRIC!",
+  "say": "ALDRIIIC!",
+  "act": "screaming the name of the man who betrayed him, pure rage and heartbreak, at full power, hoarse",
+  "voice": "dain",
+  "pause": 0.2,
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "who": "nar",
+  "text": "Up there,|they were already singing.",
+  "say": "Up there... they were already singing.",
+  "act": "low, bitter, cold, slow, holding hatred back",
+  "voice": "dain",
+  "pause": 0.5,
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "who": "nar",
+  "text": "I cut three names into the wall.|And I read them every morning.",
+  "say": "I cut three names into the wall. And I read them... every morning.",
+  "act": "low, cold, full of hatred kept quiet, slow",
+  "voice": "dain",
+  "pause": 0.5,
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "who": "nar",
+  "text": "And I had three old friends|left to visit.",
+  "say": "And I had three old friends... left to visit.",
+  "act": "quiet, ice cold, dangerous, a promise of revenge, slow",
+  "voice": "dain",
+  "pause": 0.4,
+  "seeds": [
+   1,
+   2,
+   3
+  ]
  }
 ]

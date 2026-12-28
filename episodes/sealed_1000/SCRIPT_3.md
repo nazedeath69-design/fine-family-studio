@@ -3,6 +3,8 @@
 
 **Changed 28 Dec (director):** Runa almost dies, and that is what lets his full power loose (part 8).
 
+**Changed 28 Dec (director):** the betrayal has to hurt, and Dain comes out of it full of hatred. He learns to keep it quiet; he never loses it until the end (part 2).
+
 **In one line:** they took his name and lived a thousand years on it. He came back as the man who sweeps their yard.
 
 **The question the viewer waits for:** when will the world find out? Answered at 16:30, by what they see, not by a speech.
@@ -30,32 +32,44 @@ This is sample 6, as it is: the sealing, "I could have left on the first day", t
 ## 2. The betrayal and the thousand years, 1:15 to 3:50
 **1:15 The Demon King's hall.** The doors open. No army. One huge old man at a small table, pouring tea. He looks past Aldric, at Dain.
 - DEMON KING: "Five cups. I was told four heroes and a shield."
-- DEMON KING: "Oh. They don't know, do they?"
+- Aldric lays a hand on Dain's shoulder and points at the floor. ALDRIC: "Stand right here, brother. Like always." He does.
+- DEMON KING: "Oh. He doesn't know, does he?"
 
 **1:35** Aldric's face. He knows. A circle of gold lights up under Dain. Seris drew it, and can't look at him. Voss studies the ceiling.
 - DAIN: "Aldric? The circle is under me."
+- DAIN: "Seris? Voss?" She turns her back. Voss takes aim at him.
 - ALDRIC: "It needs a lock, Dain. A living one. You were always good at standing still."
 - DAIN: "Why?"
 - ALDRIC: "Ten years they sang my name. And every song was about you."
+- DAIN: "I took every blow that was meant for you." (fire, arrows, the golem's fist: always he in front, Aldric behind; then his face, crying and furious)
+- ALDRIC: "I know. Thank you for that."
 
 **2:05** Mirelle runs. Aldric holds her back. The floor closes like an eye.
 - MIRELLE: "I'll come back for you!"
 
-**2:15 Dark.** Dain lifts the stone lid with one finger. Light. He steps up to leave. **Knock.** The whole floor jumps. Below them is a second seal, as wide as a city.
+**2:15 Dark.** Tears first, then something else. DAIN: "ALDRIC!"
+Dain lifts the stone lid with one finger. Light. He steps up to leave. **Knock.** The whole floor jumps. Below them is a second seal, as wide as a city.
 - DEMON KING: "Go, if you like. I am not the prisoner. I am the lid."
-- DAIN (telling): "It wakes when it hears strength. And I was very, very loud."
+- DAIN (telling): "It wakes when it hears strength. And I had never been so angry."
 
-He looks at the sky once. He lowers the lid and sits down.
+He looks at the sky once.
+- DAIN (telling): "Up there, they were already singing."
+
+His face goes hard. He lowers the lid and sits down.
 - DEMON KING: "Sugar?"
+- DAIN (telling): "I cut three names into the wall. And I read them every morning." ALDRIC. SERIS. VOSS. They stay on that wall in every scene down here.
 
 **2:45 Training, turned round, 45 s, on the beat.** He doesn't learn to hit harder. He learns to be quiet. A fist that stops against a drop of water. A step that leaves dust lying. A kick that doesn't move a candle flame. Marks on the wall: ten, a hundred, all of it. Every morning the Demon King wakes him with a knock on the stone: *short, short, long.*
-- DEMON KING: "Anyone can break a wall. Pour the tea without a sound."
+- DEMON KING: "Your hate is loud, boy. Keep it. But pour the tea without a sound."
 
 **3:30** The Demon King is thin as smoke now. Last cup. He pushes it over to Dain. It has a crack.
 - DEMON KING: "It has gone quiet down there. You taught it to sleep. Now go and live, boy. Loudly, if you can."
 
 He is ash. Dain holds the cup.
 - DAIN (telling): "They sent me down there to kill him. He was the best friend I ever had."
+
+Then he turns to the wall. The three names glow. His eyes are gold.
+- DAIN (telling): "And I had three old friends left to visit."
 
 ## 3. What they did with my name, 3:50 to 5:40
 **3:50 Sky.** Dain climbs out and just looks at it. Then the picture turns: a city, and a golden Aldric as high as a mountain.
