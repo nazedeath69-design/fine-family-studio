@@ -1,0 +1,56 @@
+[
+{
+"who": "nar",
+"text": "I could beat everyone in this yard.",
+"voice": "am_michael",
+"speed": 0.95
+},
+{
+"who": "nar",
+"text": "I'm just not allowed to.",
+"voice": "am_michael",
+"speed": 0.93
+},
+{
+"who": "gao",
+"text": "Stop sweeping and fight!",
+"voice": "am_puck",
+"speed": 1.1
+},
+{
+"who": "nar",
+"text": "Every time I use my real strength, a seal burns.|And something under this temple hears it.",
+"voice": "am_michael",
+"speed": 0.97
+},
+{
+"who": "nar",
+"text": "So I used one straw.",
+"voice": "am_michael",
+"speed": 0.88
+},
+{
+"who": "kaen",
+"text": "Ow! What a swing, sir.",
+"voice": "am_michael",
+"speed": 1.02
+},
+{
+"who": "gao",
+"text": "Of... of course it was.",
+"voice": "am_puck",
+"speed": 0.92
+},
+{
+"who": "nar",
+"text": "Five seals left.",
+"voice": "am_michael",
+"speed": 0.9
+},
+{
+"who": "nar",
+"text": "Then it knocked.",
+"voice": "am_michael",
+"speed": 0.85
+}
+]

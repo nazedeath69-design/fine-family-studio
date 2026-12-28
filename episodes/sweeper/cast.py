@@ -42,7 +42,7 @@ def fig(L, x, y, s, who='kaen', p=REST, d=1, li=1., light=(-.5, -.8), aura=0.):
     if who != 'pupil': n.paint(n.limb([q(-6, 9), q(-11, 0) + (-2 * w, 0), q(-13, -14) + (-6 * w, 2 * abs(w)), q(-12, -27) + (-12 * w, 5 * abs(w))], (4, 4.6, 3.8, .6)), c['hair'], .60, 3, .26)
     leg(p['ff'], 2, .10); leg(p['nf'], -2, 0)
     # robe: skirt open in front, hem swings
-    kx = (p['nf'][0] + p['ff'][0]) / 2; sp = abs(p['nf'][0] - p['ff'][0]) / 2; low = max(7., 13 - hip[1] * 0 + 0 * sp); hem = lambda a: np.array((kx + a - 3 * w, low + 1.3 * np.sin(a * .9 + w * 3)))
+    kx = (p['nf'][0] + p['ff'][0]) / 2; sp = abs(p['nf'][0] - p['ff'][0]) / 2; low = 13 * np.clip((hip[1] - 9) / 18, .12, 1); lay = lambda q_: np.array((q_[0] + max(0., 1.6 - q_[1]) * .8, max(1.6, q_[1]))); hem = lambda a: np.array((kx + a - 3 * w, low + 1.3 * np.sin(a * .9 + w * 3)))
     kn = [(_bend(hip + sd * o_, np.array(f_, float) + (0, 3.5), 23, 23, 1), f_) for f_, o_ in ((p['nf'], -2), (p['ff'], 2)) if f_[1] < 26]; edge = [hip + sd * 8.5 + up * 3, hip - sd * 8 + up * 3, hip + sd * 9.5, hip - sd * 9] + [hem(a_) for a_ in (9 + .5 * sp, 4, -3, -10 - .5 * sp)]
     for (k_, f_), _ in kn: g_ = k_ + (f_ - k_) * np.clip((k_[1] - low) / max(4., k_[1] - f_[1]), 0, 1); edge += [k_ + (6.5, 2), k_ + (3, 6), k_ - (6, 0), (g_[0] + 7, max(low, g_[1])), (g_[0] - 7, max(low, g_[1]))]
     sk = n.mask([hull(edge)]); n.paint(sk, c['robe'], b, 7, .26)
@@ -51,7 +51,7 @@ def fig(L, x, y, s, who='kaen', p=REST, d=1, li=1., light=(-.5, -.8), aura=0.):
     if who == 'kaen': pt = n.mask([[hip + sd * 1 - (0, 14), hip + sd * 8 - (0, 15), hip + sd * 7 - (0, 23), hip - (0, 22)]]) & sk; L.put(pt, 'wood', .46 * li)
     to = n.mask([[nk + sd * 4, T + sd * 8, hip + sd * 8.5 + up * 9, hip + sd * 8.5, hip - sd * 8.5, hip - sd * 8.5 + up * 9, T - sd * 8, nk - sd * 4.5]]); n.paint(to, c['robe'], b + .05, 7, .26)
     n.paint(n.limb([nk + sd * 4.5, T + sd * 2 - up * 6, hip - sd * 1 + up * 8], (1.7, 1.7, 1.5)) & grow(to), c['trim'], .66, 1.5); L.put(n.mask([[nk + sd * 5, nk - sd * 1, T + sd * 3 - up * 5]]) & grow(to), 'skin', .55 * li)
-    n.paint(n.limb([hip - sd * 8.4 + up * 5, hip + sd * 8.4 + up * 5], (2.6, 2.6)), c['sash'], .50, 2); n.paint(n.limb([hip + sd * 4 + up * 4, hip + sd * 5 - (1.5 * w, 9), hip + sd * 5 - (5 * w, 18)], (1.6, 1.8, 1.4)), c['sash'], .46, 1.5)
+    n.paint(n.limb([hip - sd * 8.4 + up * 5, hip + sd * 8.4 + up * 5], (2.6, 2.6)), c['sash'], .50, 2); n.paint(n.limb([lay(q_) for q_ in ((hip + sd * 4 + up * 4, hip + sd * 5 - (1.5 * w, 9), hip + sd * 5 - (5 * w, 18)) if hip[1] > 22 else (hip + sd * 4 + up * 4, hip + (10, 2), hip + (15, -3)))], (1.6, 1.8, 1.4)), c['sash'], .46, 1.5)
     # head, three quarters
     n.paint(n.limb([nk - up * 2, nk + up * 4], (3.6, 3.4)), 'skin', .50, 2); fc = n.mask([[q(*v) for v in ((-6, 6), (-5, -4), (0, -9.6), (3.5, -10.4), (6.6, -8.4), (8.6, -2), (8.8, 6), (4, 10), (-3, 10))]]); n.paint(fc, 'skin', .74, 5, .16)
     L.put(n.limb([q(-4.4, -1), q(-4.6, 1.5)], (1.5, 1.6)), 'skin', .56 * li)
@@ -73,10 +73,17 @@ def fig(L, x, y, s, who='kaen', p=REST, d=1, li=1., light=(-.5, -.8), aura=0.):
         a, z = h - v * 26, h + v * 34; n.paint(n.limb([a, z], (1.2, 1.3)), 'wood', .58, 1); 
         for i in range(-3, 4): n.paint(n.limb([z, z + v * 9 + m * i * 1.4, z + v * 21 + m * i * 2.7 - (w * 3, 0)], (1.6, 1.4, .5)), 'grass' if False else 'paper', .50 + .05 * (i % 2), 1.2, .1)
         n.paint(n.limb([z - m * 2 + v * 2, z + m * 2 + v * 2], (1.5, 1.5)), 'wood', .4, 1)
+        for i in range(p.get('seals', 0)): o = h + v * (10 + 3.4 * i); f = 7 + 1.2 * np.sin(i * 2.1); g_ = np.array((-.5 * w + .25 * np.sin(i * 1.7), -1.)); L.put(n.limb([o, o + g_ * f], (1.5, 1.5)), 'white', .86 - .1 * (i % 2)); L.put(n.limb([o + g_ * 2.5, o + g_ * (f - 2)], (.5, .5)), 'red', .5)   # the paper seals: his hidden strength, counted
+    if p['prop'] == 'straw': n.paint(n.limb([h - v * 5, h + v * 24], (.8, .6)), 'glow', .95, .5)
+    if p['prop'] in ('saber', 'stub'):   # Gao's sword: all show. Broad, flared, a sun cut out of it, gold back, red tassel
+        F_ = lambda a, b: h + v * a + m * b; z = 50 if p['prop'] == 'saber' else 17; n.paint(n.limb([F_(-9, 0), F_(3, 0)], (1.5, 1.5)), 'red', .4, 1); n.paint(n.limb([F_(-11, -1.5), F_(-13, 0), F_(-11, 1.5)], (1., 1., 1.)), 'glow', .6, 1); tl = F_(-12, 0); n.paint(n.limb([tl, tl + (-2 * w, -8), tl + (-5 * w, -15)], (1.2, 2., 1.2)), 'red', .55, 1.5)
+        n.paint(n.limb([F_(4, -5.5), F_(3.4, 0), F_(4, 5.5)], (1.6, 1.8, 1.6)), 'glow', .62, 1.5); q_ = [(5, -2.6), (20, -2.8), (34, -4.6), (44, -5.4), (50, 1), (42, 3.4), (28, 2.4), (5, 2.4)] if z == 50 else [(5, -2.6), (17, -2.8), (13, -.8), (18, .6), (12, 2.4), (5, 2.4)]; k = n.mask([[F_(*u_) for u_ in q_]]); n.paint(k, 'white', .74, 1.8); L.put(n.limb([F_(5, 2.), F_(min(z, 41) - 1, 2.6)], (.9, .9)) & k, 'glow', .62)
+        if z == 50 and s > .9: L.put(n.limb([F_(38, -.8), F_(38.2, -.8)], (1.5, 1.5)), 'void', .3)
     if p['prop'] in ('sword', 'stump'):
         z = h + v * (50 if p['prop'] == 'sword' else 15); n.paint(n.limb([h - v * 6, h + v * 3], (1.3, 1.3)), 'wood', .4, 1); n.paint(n.limb([h + v * 3.4 - m * 4, h + v * 3.4 + m * 4], (1.3, 1.3)), 'glow', .55, 1)
         k = n.limb([h + v * 5, z - v * 5, z], (1.9, 1.6, .4 if p['prop'] == 'sword' else 1.4)); n.paint(k, 'white', .74, 1.5); L.add(n.limb([h + v * 5 - m * .8, z - m * .6], (.6, .5)) & k, .2)
     arm(p['nh'], -4, 0)
+    if p.get('cuff'): c0 = h - (h - e) / max(1e-6, np.hypot(*(h - e))) * 5; n.paint(n.limb([c0 + (0, 2.6), c0 - (0, 2.6)], (1.5, 1.5)), 'metal', .7, 1); [L.put(n.limb([lay(c0 + (-.9 * w * i, -2.4 - 2.6 * i)), lay(c0 + (-.9 * w * i - .3, -3.6 - 2.6 * i))], (.9, .9)), 'metal', .75 - .18 * (i % 2)) for i in range(1, 5)]   # the broken chain of a thousand years
     if s > 1: outline(L)
     return n.at(h + v * 50), n.at(h), n.at(h + v * 8)
 def flame(L, x, y, h, glow_=.95):   # the ember on his brow
