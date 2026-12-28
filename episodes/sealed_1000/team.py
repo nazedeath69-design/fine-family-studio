@@ -138,12 +138,12 @@ def anime_(T):
     c.save(); c.scale(K, K); F(0); s['lines'] and s['lines'](p, V, T, t); c.restore(); im = S.makeImageSnapshot(); c.resetMatrix()
     c.drawImage(im, 0, 0, skia.SamplingOptions(), skia.Paint(Alphaf=.20, BlendMode=skia.BlendMode.kScreen, ImageFilter=skia.ImageFilters.Blur(22, 22, skia.TileMode.kClamp), ColorFilter=skia.ColorFilters.Matrix([1.5, 0, 0, 0, -.45, 0, 1.5, 0, 0, -.45, 0, 0, 1.5, 0, -.45, 0, 0, 0, 1, 0])))   # what is bright bleeds a little
     c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial((960, 540), 1180, [C_(0), C_(0), C_(.42)], [0, .62, 1.]))); o = np.asarray(S.toarray())[..., 2::-1].copy()
-    o = BR.print_(o); z_ = SEAM.get(s['n'])
+    o = BR.print_(o); z_ = HITS.get(s['n'])
     if any(a <= q < b for a, b in s['bw']): o = ink_frame(o, int(T * 24))
-    elif z_ and 0 <= q - z_[0] < .85: o = BR.seam(o, q - z_[0], *(4 * v for v in V.at(z_[1])), seed=len(s['n']))
+    elif z_ and 0 <= q - z_[1] < BR.LONG[z_[0]]: o = BR.hit(o, z_[0], q - z_[1], *(4 * v for v in V.at(z_[2])), seed=len(s['n']))
     elif jl > 6: n = int(jl * 1.1); o[..., 0] = np.roll(o[..., 0], n, 1); o[..., 2] = np.roll(o[..., 2], -n, 1)
     return o
-SEAM = dict(slam=(.31, (18, 6)), launch=(1.09, (142, 214)), rush=(1.90, (150, 150)))   # the three blows that break the picture
+HITS = dict(slam=('press', .31, (18, 6)), launch=('echo', 1.09, (142, 214)), rush=('cut', 1.90, (150, 150)))   # the three great blows, each its own picture (brand.hit)
 C_ = lambda a: skia.Color(24, 6, 40, int(255 * a))
 def ink_frame(o, k):   # the one drawing in black and white (and one red) that every anime blow has
     g_ = o.astype(np.float32).mean(2); h, w = g_.shape; r = np.random.default_rng(k); n = np.repeat(np.repeat(r.normal(0, 1, (h // 4, w // 30 + 1)), 4, 0), 30, 1)[:h, :w]; m = g_ + 5 * n; m = -m + 255 if k % 2 else m; out = np.where((m > 128)[..., None], (255, 250, 240), (16, 8, 26)).astype(np.uint8); out[(m > 114) & (m <= 128)] = (214, 30, 52); return out

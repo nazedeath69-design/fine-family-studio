@@ -15,7 +15,7 @@ VC = dict(kaen='dain'); LOOK_ = (.35, .6); NIGHTC = (10, 20, 60)
 tk = lambda i, T: O.mouth(i, T) > 0
 FEEL = dict(aldric=((0, 'focus'), (.45, 'rage'), (1.3, 'strain'), (2.0, 'sneer'), (2.8, 'shock'), (3.35, 'sneer'), (4.3, 'worry'), (5.07, 'shock'), (5.7, 'joy')), kaen=((0, 'grim'), (.6, 'strain'), (1.3, 'calm'), (2.4, 'focus'), (2.8, 'strain'), (3.3, 'calm'), (4.8, 'focus'), (5.1, 'calm')), seris=((0, 'worry'), (.77, 'shock'), (1.4, 'focus'), (2.2, 'strain'), (2.75, 'rage'), (3.3, 'sneer'), (3.95, 'focus'), (5.1, 'shock'), (6.3, 'relief')), voss=((0, 'grim'), (4.1, 'focus'), (4.78, 'shock'), (5.3, 'relief'), (6.2, 'calm')), mirelle=((0, 'worry'), (.77, 'shock'), (1.4, 'worry'), (2.5, 'shock'), (3.3, 'relief'), (3.9, 'worry'), (5.07, 'shock'), (6.2, 'joy')))   # what each feels at each second of the fight
 feel = lambda w, t: [m for a, m in FEEL[w] if a <= t][-1]
-def crack(age, x, y, gold=1, k=1.): 0 <= age < .85 and POST.update(seam=(age, 4 * x, 4 * y, gold, k))
+def big_hit(kind, age, x, y, k=1.): 0 <= age < BR.LONG[kind] and POST.update(hit=(kind, age, 4 * x, 4 * y, k))   # every great blow has its own picture; the broken screen comes once, for the last punch
 def sun(c, V, T): FX.pass_(c, V, T)
 def day(c, V, T):
     with big(c) as p: sun(c, V, T)
@@ -33,7 +33,7 @@ def pinned(c, u, q, T):
     down = 34 * (1 - ease((q - .02) / .11)); man(c, V, 'kaen', 46, -1, dict(P(), prop=None, hip=(0, 23 - 2 * hit), lean=26 + 5 * hit, nf=(-20, 0), ff=(13, 0), nh=(27, 5), fh=(25, 50), head=-20, mood='shock' if q < .13 else 'pain' if q < .6 else 'hurt', look=(.6, .8), wind=.2 + .5 * hit), T, 0, HALL_, .5, 0.)
     man(c, V, 'aldric', -26, 1, dict(P(), prop=1, hip=(0, 42 - 3 * hit), lean=12, nf=(-16, 0), ff=(14, 0), nh=(24, 58 + down), fh=(20, 64 + down), ang=-66, mood='rage' if q < .6 else 'grim', look=(.5, -.6), wind=w(5) + .2), T, 0, HALL_, .5, 0.)
     fx(c, V, *at(q, [(.13, .3, lambda p, V, a, s: FX.sparks(p, *V.at((8, 2)), 60 * V.s, a, 22, 3, 90, 80), 0), (.13, .2, lambda p, V, a, s: FX.star(p, *V.at((8, 3)), 26 * V.s, a), 0), (.13, .5, lambda p, V, a, s: FX.ring(p, *V.at((4, 0)), 170 * V.s, a, .24, FX.STAR), 0), (O.CLICK, .5, lambda p, V, a, s: FX.ring(p, *V.at((4, 0)), 150 * V.s, a, .24, FX.STAR, .08), 0)]))
-    crack(q - .13, X / 1, Y / 1, 0)   # the first break: nothing mends it yet
+    big_hit('focus', q - .13, X, Y)
     with big(c) as p: beam(p, [(X - 95 * V.s, Y), (X + 95 * V.s, Y), (X + 110 * V.s, Y - 120), (X - 110 * V.s, Y - 120)], (255, 170, 60), .16 * a, 14); gather(p, X, Y - 30, -T, .30 * a, 200, ((255, 200, 90), (255, 226, 150), (255, 160, 60))); bokeh(p, T, 0, (255, 200, 110), 40, .8)
 def smile(c, u, q, T):
     V = View(20, 0, 2.2)
@@ -118,7 +118,7 @@ def battle(c, t, cx, cy, s, T, hide=(), frozen=False, shake_=True, mood={}):
     F += TM.hit(.77, 36, 92, 44, FX.STAR, 2) + TM.hit(1.17, 24, 134, 58, FX.STAR, 3) + [(1.17, 2.4, lambda p, V, a, q: FX.chunks(p, V, 21, 124, q, 26, 9, 1.1, 8), 0), (1.17, .5, lambda p, V, a, q: FX.ring(p, *V.at((24, 134)), 120 * V.s, a, .9, FX.STAR, .1), 0)] + TM.hit(2.85, 92, 84, 44, FX.STONE, 5) + [(3.18, .62, lambda p, V, a, q: FX.boom(p, *V.at((124, 158)), 66 * V.s, a, 6), 0), (3.18, 2., lambda p, V, a, q: FX.chunks(p, V, 124, 150, q, 16, 6, 1., 6), 0)] + TM.hit(4.95, 56, 99, 22, FX.WIND, 7) + TM.hit(5.07, *O.EYE, 56, FX.STAR, 8) + [(5.07, 1.4, lambda p, V, a, q: FX.sparks(p, *V.at(O.EYE), 130 * V.s, a, 30, 9, 200, 60, FX.FIRE, .8), 0)] + TM.slam(6.05, 262, 150, 14, 1.0) + [(6.10, 1.5, lambda p, V, a, q: FX.puffs(p, *V.at((250, 2)), 230 * V.s, a, 40, 15, -.2, .2, size=.07, flat=.13), 0)]
     fx(c, V, *at(t, F))
     with big(c) as p: near_ = [(.775, (34, 92)), (1.17, (24, 134)), (3.18, (124, 158)), (5.07, O.EYE)]; [FX.radial(p, *V.at(z), T, 40, 96, (255, 250, 230), .55 * np.exp(-(t - a) * 9)) for a, z in near_ if a <= t < a + .16]
-    [crack(t - a, *V.at(z)) for a, z in ((1.17, (24, 134)), (5.07, O.EYE))]; air(c, V, T, cx); return V
+    [big_hit(k, t - a, *V.at(z)) for k, a, z in (('press', 1.17, (24, 134)), ('ink', 5.07, O.EYE))]; air(c, V, T, cx); return V
 BLOW = (.775, 1.165, 1.17, 2.845, 3.18, 5.07, 6.05)
 def piece(R, hide=(), song=False):
     def f(c, u, q, T):
@@ -128,13 +128,13 @@ def piece(R, hide=(), song=False):
         song and gilt(c, T)
     return f
 def gilt(c, T):   # the song: an old painting, warm, in a gold frame
-    c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kMultiply, Color=C4((255, 236, 196)))); POST['frame'] = 1; POST.pop('seam', None)
+    c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kMultiply, Color=C4((255, 236, 196)))); POST['frame'] = 1; POST.pop('hit', None)
 def frame_(c, T):   # stands still while the picture shakes
     p = AN.Pen(c, -1, 1.6); r = lambda m, rx: (lambda q: (q.addRoundRect(skia.Rect.MakeLTRB(m, m, W_ - m, H_ - m), rx, rx), q)[1])(skia.Path()); ring = lambda a, b, x, y: skia.Op(r(a, x), r(b, y), skia.PathOp.kDifference_PathOp); p.fill(ring(-20, 40, 0, 26), (36, 14, 26)); g = ring(8, 34, 8, 24); p.part(g, 'gold', 6, 3); p.stroke(r(50, 20), 3, M['gold'][2]); p.stroke(r(21, 16), 3, M['gold'][0])
     for x, y, a in ((44, 44, 0), (W_ - 44, 44, 90), (W_ - 44, H_ - 44, 180), (44, H_ - 44, 270)):
         c.save(); c.translate(x, y); c.rotate(a); [p.part(p.tube(L, w), 'gold', 5, 2) for L, w in (([(0, 0), (60, 4), (110, 30), (92, 58), (70, 40)], (13, 11, 9, 7, 3)), ([(0, 0), (4, 60), (30, 110), (58, 92), (40, 70)], (13, 11, 9, 7, 3)), ([(6, 6), (46, 46)], (12, 3)))]; p.part(p.path([A(i * 45) * (22 if i % 2 else 30) for i in range(8)]), 'gold', 5, 2); p.dot(0, 0, 10, M['red'][2]); p.dot(-3, -3, 3.4, (255, 214, 200)); c.restore()
     for i in range(9): x = 260 + 175 * i; [p.part(p.path([(x - 16, y), (x, y - 9), (x + 16, y), (x, y + 9)]), 'red', 3, 1.4, .8) for y in (21, H_ - 21)]
-def back_(c, u, q, T): t = 6.6 * (1 - ease(u)) + .4 * ease(u); battle(c, t, 20, 0, 1.0, T, shake_=False); POST['rewind'] = 1; POST.pop('seam', None)
+def back_(c, u, q, T): t = 6.6 * (1 - ease(u)) + .4 * ease(u); battle(c, t, 20, 0, 1.0, T, shake_=False); POST['rewind'] = 1; POST.pop('hit', None)
 def cheer(c, u, q, T):
     t = 6.6 + q; m = 'joy' if tk(7, T) else 'sneer'; V = View(22 - 6 * u, 0, 1.5 + .06 * u); battle(c, t, V.cx, 0, V.s, T, mood=dict(aldric=m))
 def turns(c, u, q, T):   # he saw it
@@ -180,7 +180,7 @@ def boss(c, u, q, T):   # and what stood in the pass; seen from where Dain stood
         for a, b, k, f in np.random.default_rng(31).uniform(0, 1, (11, 4)):   # and some of it flies right past us
             t = q - RI - .08 * f; x, y, r = 40 + 400 * a + (a - .5) * 700 * t, 286 - (330 + 260 * b) * t + 520 * t * t, (8 + 10 * k) * (1 + 1.2 * t)
             if 0 < t < .62 and y < 330: p.part(p.path([v2(x, y) + A(w + 400 * t) * r * m for w, m in zip(range(0, 360, 51), (1, .8, 1.1, .8, 1, .85, 1.1))]), ((20, 6, 26), (44, 20, 50), (82, 44, 76), (190, 120, 120)), r * .5, r * .12)
-    crack(q - RI, 252, gy, 1, 1.2); air(c, V, T, 0); q > RI + .25 and POST.update(name=q - RI - .25); RI <= q < RI + 1 / 24 and POST.update(ink=1); POST['split'] = 9 * np.exp(-max(0, q - RI) * 9) * (q > RI)
+    big_hit('cubes', q - RI, 252, gy); air(c, V, T, 0); q > RI + .25 and POST.update(name=q - RI - .25); RI <= q < RI + 1 / 24 and POST.update(ink=1); POST['split'] = 9 * np.exp(-max(0, q - RI) * 9) * (q > RI)
 def nameplate(c, k):   # his name
     a = ease(k / .16); b = ease((k - .15) / .4); w = 640 * a; p = AN.Pen(c, -1, 2.); q = p.path([(960 - w, 930), (960 - w + 60, 886), (960 + w - 60, 886), (960 + w, 930), (960 + w - 60, 1016), (960 - w + 60, 1016)]); p.fill(q, (18, 6, 26), .86); p.stroke(q, 5, M['gold'][0]); p.stroke(q, 2.6, M['gold'][2])
     if a > .9: text(c, 'THE GATEKEEPER', 'CinzelDecorative-Black.ttf', 66, 960, 960, lw=8, grad_=((255, 248, 214), (236, 168, 70)), a=b, track=6); r = skia.Rect.MakeLTRB; c.drawRoundRect(r(400, 978, 1520, 996), 9, 9, skia.Paint(AntiAlias=True, Color=C4((70, 14, 28)))); c.drawRoundRect(r(400, 978, 400 + 1120 * b, 996), 9, 9, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear([(0, 978), (0, 996)], [C4((255, 130, 80)), C4((200, 30, 40))])))
@@ -200,7 +200,7 @@ def povfist(c, u, q, T):   # the same fist, from behind the shield
             FX.star(p, 238, 40, 70, hit / .16, FX.STAR, 3)
             for a, b, k_ in np.random.default_rng(2).uniform(0, 1, (36, 3)): d = 140 + 330 * hit * (1 + b); x, y = 238 + d * np.cos(a * 6.283) * 1.1, 146 + d * np.sin(a * 6.283) + 160 * hit * hit; r_ = 1.5 + 5 * k_ + 9 * hit * k_; p.part(p.path([v2(x, y) + A(w_ + 600 * hit * b) * r_ * m for w_, m in zip(range(0, 360, 60), (1, .75, 1.1, .8, 1, .8))]), ((40, 18, 44), (92, 60, 84), (160, 120, 112), (250, 214, 170)), r_ * .5, r_ * .16)
             FX.puffs(p, 238, 282, 250, hit / .45, 26, 6, 0, .2, size=.07, flat=.14)
-    crack(hit - .06, 238, 146); 0 <= hit < 1.5 / 24 and POST.update(ink=1 + (hit >= 1 / 24)); POST['split'] = 9 * k; air(c, V, T, 0)
+    big_hit('echo', hit - .06, 238, 146); 0 <= hit < 1.5 / 24 and POST.update(ink=1 + (hit >= 1 / 24)); POST['split'] = 9 * k; air(c, V, T, 0)
 def arrowcam(c, u, q, T):   # behind the arrow: it goes wrong, meets a shield, and is right
     GL, EN = O.GL, O.END; a = np.clip(q / GL, 0, 1); b = np.clip((q - GL) / (EN - GL), 0, 1); k = np.exp(-max(0, q - GL) * 9) * (q >= GL); shake(5 * k); w = 1.4 * np.sin(T * 47); gs = .40 + .22 * a + 3.4 * b ** 2.2; hx_, hy = 250 * (1 - b) + 240 * b, (118 - 14 * a) * (1 - b) + 132 * b + 12 * k; gy = hy + 134 * gs; V = View(20 + 10 * a, (gy - GY) / (1 + gs) * (1 - b) + 46 * b, 1 + gs * .8); day(c, V, T); front(c, hx_, gy, gs, 1. + .25 * b, 0, ((-92, 70), (92, 70)), heart=1, T=T)
     with big(c) as p: p.glow(hx_, hy, 40 + 110 * b, (255, 110, 50), .6)
@@ -271,7 +271,7 @@ def slash(c, u, q, T):
         if af > 0: FX.chunks(p, V, GX - 146, 128, af, 30, 5, 1.1, 9); FX.puffs(p, *V.at((74, 2)), 120 * s, (af - .05) / .8, 28, 7, 0, .2, COLD, size=.075, flat=.14)
         q >= CUT and (FX.star(p, *a0, 34 * s, (q - CUT) / .22, FX.LIGHT, 3), FX.sparks(p, *a0, 130 * s, (q - CUT) / .4, 22, 4, cols=FX.LIGHT), FX.ring(p, *a0, 200 * s, (q - CUT) / .5, .9, FX.LIGHT, .08), FX.sparks(p, *h0, 130 * s, (q - CUT - .06) / .5, 40, 6, cols=FX.FIRE), FX.boom(p, *h0, 40 * s, (q - CUT - .08) / .5, 5)); CUT <= q < CUT + .16 and FX.radial(p, *a0, T, 70, 70, (230, 240, 255), .9)
         af > 0 and ash(p, [(V.at((30 + 260 * a, 0))[0] + 26 * np.sin(T * 2 + 9 * b), V.at((0, 40 + 190 * b))[1] - 34 * af * (1 + e), 1.1 - af * .8) for a, b, e in np.random.default_rng(8).uniform(0, 1, (80, 3)) if af > .3 * e])
-    crack(q - CUT - .08, *a0); snow(c, V, T, 8 + 90 * hit); CUT <= q < CUT + 2 / 24 and POST.update(ink=1 + (q >= CUT + 1 / 24)); POST['split'] = 9 * hit
+    big_hit('cut', q - CUT - .08, *a0); snow(c, V, T, 8 + 90 * hit); CUT <= q < CUT + 2 / 24 and POST.update(ink=1 + (q >= CUT + 1 / 24)); POST['split'] = 9 * hit
 def knock(c, u, q, T):   # a broom again, six seals left. And from below ...
     KN = RE.KN; j = max([np.exp(-(q - a) * 9) * b for a, b in zip(KN, (2, 2, 4)) if q >= a] + [0]); shake(1.7 * j); V = View(12, 0, 1.9 + .12 * u); s = V.s; yard(c, V, T); k = np.clip((q - .12) / .32, 0, 1); p_ = dict(P(), **RE.sweeping(max(0, q - .5), T, .95))
     if k < 1: p_.update(nh=(16, 49), fh=(4, 52), ang=-44)
@@ -331,7 +331,7 @@ def core(c, u, q, T):   # contact, as near as we can get
             for a in np.arange(0, 360, 24):   # light finds every crack
                 L = [v2(X, Y)]; [L.append(L[-1] + A(a + r.uniform(-38, 38)) * (1, -1) * (12 + 30 * g) * r.uniform(.6, 1.2)) for _ in range(5)]; m = max(2, int(1 + 5 * g)); q_ = p.tube(L[:m], np.linspace(3.2, .3, m)); FX.plus(p, q_, (110, 170, 255), .9, 5); p.fill(q_, (255, 255, 250))
             FX.star(p, X, Y, 40 + 46 * g, .06 + .25 * h, FX.LIGHT, 3 + int(T * 24) % 2, 13); FX.sparks(p, X, Y, 260, h / .5, 40, 6, cols=FX.LIGHT); FX.ring(p, X, Y, 330, h / .4, 1., FX.LIGHT, .1); FX.radial(p, X, Y, T, 80, 100, (255, 255, 255), .9)
-    crack(h - .12, X, Y, 1, 1.6)
+    big_hit('crack', h - .12, X, Y, .8)
     if 0 <= h < 3 / 24: POST['ink'] = 1 + int(h * 24) % 2
     POST['white'] = float(np.clip((h - .42) / .13, 0, 1)); POST['split'] = 12 * np.exp(-k * 5) * (h > 0)
 CELL = [(gx_ * 19 + 9 * (gy_ % 2), gy_ * 17, np.random.default_rng(gx_ * 97 + gy_ + 500).uniform(0, 1, 9)) for gx_ in range(-1, 19) for gy_ in range(-1, 16)]   # the pieces he falls into, over his whole body (world units from x = 40)
@@ -361,7 +361,7 @@ def picture(t, T):   # one shot, the camera's shake, the light that bleeds, the 
     o = np.asarray(S.toarray())[..., 2::-1].copy()
     if POST.get('rewind'): r = np.random.default_rng(int(T * 24)); [o.__setitem__(slice(y, y + h), np.roll(o[y:y + h], d_, 1)) for y, h, d_ in zip(r.integers(0, 1020, 9), r.integers(8, 60, 9), r.integers(-120, 120, 9))]; g = o.mean(2, keepdims=True); o = np.minimum(o * .55 + g * (.52, .46, .40), 255).astype(np.uint8); o[::4] = (o[::4] * .7).astype(np.uint8); POST['split'] = 9
     if POST.get('split', 0) > 1: n = int(POST['split'] * 1.1); o[..., 0] = np.roll(o[..., 0], n, 1); o[..., 2] = np.roll(o[..., 2], -n, 1)
-    o = BR.print_(o); return TM.ink_frame(o, POST['ink'] + 1) if POST.get('ink') else BR.seam(o, *POST['seam'], seed=i) if POST.get('seam') else o
+    o = BR.print_(o); return TM.ink_frame(o, POST['ink'] + 1) if POST.get('ink') else BR.hit(o, *POST['hit'], seed=i) if POST.get('hit') else o
 def lines_of(T):   # who says what now, as in fight2.words
     for t, i in [(unfold(t), i) for t, i in SAY]:
         if t <= T < t + O.DUR_[i] + .2: P_ = O.LINE[i]['text'].split('|'); n = np.cumsum([len(p) for p in P_]) / sum(map(len, P_)); return P_[int(np.searchsorted(n, min(.999, (T - t) / O.DUR_[i])))].strip(), O.INKS[O.LINE[i]['who']]
