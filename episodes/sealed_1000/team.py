@@ -125,7 +125,7 @@ def order(s): return sorted(s['acts'], key=lambda a: -a.z)
 # ---- anime
 def anime_(T):
     s, q, t, cx, ch, z, ro, jl = state(T); K = 4; S = AN.surface(); c = S.getCanvas(); V = View(cx, ch - 101 / z, z); w = lambda f, o: np.sin(T * f + o)
-    c.translate(960, 540); c.rotate(ro + jl * .12 * w(61, 1)); f = 1 + abs(ro) * .031 + jl * .004; c.scale(f, f); c.translate(-960 + jl * 3.2 * w(71, 0), -540 + jl * 3.6 * w(58, 1)); p = AN.Pen(c); F = lambda k: [f_(p, V, min(1., (t - t0) / n), t - t0) for t0, n, f_, b in s['fx'] if b == k and t0 <= t < t0 + n]
+    AN.CLOTH.scene(('team', s['n'])); c.translate(960, 540); c.rotate(ro + jl * .12 * w(61, 1)); f = 1 + abs(ro) * .031 + jl * .004; c.scale(f, f); c.translate(-960 + jl * 3.2 * w(71, 0), -540 + jl * 3.6 * w(58, 1)); p = AN.Pen(c); F = lambda k: [f_(p, V, min(1., (t - t0) / n), t - t0) for t0, n, f_, b in s['fx'] if b == k and t0 <= t < t0 + n]
     c.save(); c.scale(K, K); FX.pass_(c, V, T); NA.put(c, K); F(1); c.restore(); gone = s['gol'] is None
     for a in order(s) + [None]:
         if not gone and (a is None or a.z <= 14):
@@ -134,8 +134,8 @@ def anime_(T):
         x, d, po = a.at(t); X, Y = V.at((x, 0), a.z); k = z * kz(a.z) * K; hgt = min(1, max(0, (min(po['nf'][1], po['ff'][1])) / 90)); FX.shadow(p, X * K, Y * K, (24 - 12 * hgt) * k, .5 - .3 * hgt)
         if not -500 < X * K < 2420: continue
         for t0, t1 in a.trail:
-            if t0 < t < t1 + .06: [(lambda x_, d_, p_: AN.figure(c, *(v * K for v in V.at((x_, 0), a.z)), k, a.w, p_, d_, T, alpha=al, tint=dict(dain=(90, 150, 255), aldric=(255, 206, 90), seris=(255, 120, 70), voss=(120, 240, 150), mirelle=(190, 224, 255))[a.w]))(*a.at(t - b)) for b, al in ((.075, .20), (.050, .32), (.026, .46))]
-        c.save(); c.scale(K, K); swipe(p, V, a, t, AN.BUILD[a.w][0]); c.restore(); po['blink'] = blink(T, len(a.w)); AN.figure(c, X * K, Y * K, k, a.w, po, d, T)
+            if t0 < t < t1 + .06: [(lambda x_, d_, p_: AN.figure(c, *(v * K for v in V.at((x_, 0), a.z)), k, a.w, dict(p_, at=(x_, 0)), d_, T, alpha=al, tint=dict(dain=(90, 150, 255), aldric=(255, 206, 90), seris=(255, 120, 70), voss=(120, 240, 150), mirelle=(190, 224, 255))[a.w]))(*a.at(t - b)) for b, al in ((.075, .20), (.050, .32), (.026, .46))]
+        c.save(); c.scale(K, K); swipe(p, V, a, t, AN.BUILD[a.w][0]); c.restore(); po['blink'] = blink(T, len(a.w)); po['at'] = (x, 0); AN.figure(c, X * K, Y * K, k, a.w, po, d, T)
     c.save(); c.scale(K, K); F(0); s['lines'] and s['lines'](p, V, T, t); c.restore(); im = S.makeImageSnapshot(); c.resetMatrix()
     c.drawImage(im, 0, 0, skia.SamplingOptions(), skia.Paint(Alphaf=.20, BlendMode=skia.BlendMode.kScreen, ImageFilter=skia.ImageFilters.Blur(22, 22, skia.TileMode.kClamp), ColorFilter=skia.ColorFilters.Matrix([1.5, 0, 0, 0, -.45, 0, 1.5, 0, 0, -.45, 0, 0, 1.5, 0, -.45, 0, 0, 0, 1, 0])))   # what is bright bleeds a little
     c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial((960, 540), 1180, [C_(0), C_(0), C_(.42)], [0, .62, 1.]))); o = np.asarray(S.toarray())[..., 2::-1].copy()

@@ -38,3 +38,9 @@ Voices made with VoxCPM2 (OpenBMB, Apache-2.0). They belong to nobody real.
 Music: "Woodland Fantasy", "Dark Descent - Extended Cut", "The Fall of Arcana", "Defying Commodus" by Matthew Pablo (CC BY 3.0, opengameart.org), trimmed, one part played backwards. The new last ten seconds also use `sky_choir`, `war_braams` and `night_calm`: their credit lines are in the music library's CREDITS.md.
 Part 3 also: "Orchestral Royal Theme Fanfare" by humanoide9000 (freesound.org/s/468924), "Medieval/RPG Music" by sonically_sound (freesound.org/s/624644), "Medieval market" by Metzik (freesound.org/s/371222), all CC BY 4.0, trimmed.
 Sounds: Gregor Quendel "Free Cinematic Sound Effects" (CC BY 4.0), copyc4t "Archers shooting" (CC BY 3.0), Michel Baradari "2 High Quality Explosions" (CC BY 3.0), hykenfreak "Movie Trailer Boom" (CC BY 4.0, freesound.org/s/207755), MeijstroAudio "Deep Cinematic Impact" (CC BY 4.0, freesound.org/s/377303) | plus the first credits line of `../sweeper/README.md`. Everything else is CC0; links in the library's CREDITS files.
+
+## Capes and scarves (28 Dec, director: "fix how the capes move")
+`cloth.py`: real cloth, two weighted edges that hang from the shoulders, lag behind the body, swing through after a stop, fly up in a fall and lie down on the ground. `anime.figure` uses it for every cape and for Dain's scarf ends; `python3 cloth.py` is its check.
+- The cloth remembers the last picture, so film frames must be drawn in order. A render that starts in the middle first calls `cloth.warm(final, start)` (`opening_anime.part` does it).
+- Whoever calls `AN.figure` directly gives `q['at'] = (x, 0)`, where the figure stands in the world. `man()` does it already. Echoes (`alpha` below 1) borrow the cloth and never move it.
+- Every shot calls `cloth.scene(name)`: nothing is carried over a cut.

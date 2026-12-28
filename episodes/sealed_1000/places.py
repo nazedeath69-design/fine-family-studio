@@ -22,7 +22,7 @@ def lying(c, X, Y, k, f, a=.34, flat=.20, slope=.80, col=(46, 16, 60)):   # f dr
 def man(c, V, who, x, d, p, T, z=0., tone=AN.DAY, sh_=.36, slope=.8, scol=(46, 16, 60), alpha=1.):
     k = V.s * kz(z) * 4; X, Y = (4 * q for q in V.at((x, 0), z))
     if not -150 * k / 4 < X / 4 < 480 + 150 * k / 4: return
-    p = dict(p); p['prop'] = 1 if p.get('prop') is not None else None; p['wind'] = max(-.12, p.get('wind', .2)); who = 'dain' if who == 'kaen' else who
+    p = dict(p, at=(x, 0)); p['prop'] = 1 if p.get('prop') is not None else None; p['wind'] = max(-.12, p.get('wind', .2)); who = 'dain' if who == 'kaen' else who
     AN.TONE[0] = tone; h = min(1, max(0, min(p['nf'][1], p['ff'][1])) / 90)
     if sh_: lying(c, X, Y, k, lambda: AN.figure(c, X, Y, k, who, p, d, T, tint=scol), sh_ * (1 - .5 * h), slope=slope, col=scol); FX.shadow(AN.Pen(c), X, Y, (20 - 10 * h) * k, sh_ * .9 * (1 - .6 * h))
     AN.figure(c, X, Y, k, who, p, d, T, alpha=alpha); AN.TONE[0] = AN.DAY

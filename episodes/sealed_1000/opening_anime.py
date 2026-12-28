@@ -102,7 +102,7 @@ def battle(c, t, cx, cy, s, T, hide=(), frozen=False, shake_=True, mood={}):
         if w == 'kaen' and .765 < t < 1.1: p['nf'], p['ff'] = ((q[0], 0.) for q in (p['nf'], p['ff']))
         p = kit(w, k, p, t, T); w in mood and p.update(mood=mood[w])
         if w == 'aldric' and .9 < t < 1.2:   # his own light behind him while he falls
-            for b, al in ((.09, .20), (.06, .32), (.03, .46)): x_, d_, p_ = O.pose(k, max(.9, t - b)); X, Y = (4 * v for v in V.at((x_, 0))); p_['prop'] = 1; AN.figure(c, X, Y, 4 * s, w, p_, d_, T, alpha=al, tint=(255, 206, 90))
+            for b, al in ((.09, .20), (.06, .32), (.03, .46)): x_, d_, p_ = O.pose(k, max(.9, t - b)); X, Y = (4 * v for v in V.at((x_, 0))); p_['prop'] = 1; p_['at'] = (x_, 0); AN.figure(c, X, Y, 4 * s, w, p_, d_, T, alpha=al, tint=(255, 206, 90))
         man(c, V, w, x, d, p, T, 0)
     if 'seris' not in hide: x, d, p = O.pose(O.SER, t); man(c, V, 'seris', x, d, alive_(kit('seris', O.SER, p, t, T), T, 5, fear * (not 2.2 < t < 3.6)), T, O.NEAR)
     tip = lambda q, r: (lambda x, d, p: V.at((x + d * (F2.grip(p) + A(p['ang']) * r)[0], (F2.grip(p) + A(p['ang']) * r)[1])))(*O.pose(O.ALD, q))
@@ -312,7 +312,7 @@ def drive(c, u, q, T):   # down, and up: the ground breaks under the back foot, 
         if t > 1.46: z = t - 1.46; X, Y = V.at((6, 0)); p.glow(X, Y, 120, (255, 226, 150), .8 * np.exp(-z * 6)); FX.mcircle(p, 'stars', X, Y + 4, 74 * s * (1 + 1.6 * z), T, 1, .22, max(0, 1.3 - 2.4 * z)); FX.cracks(p, V, 0, z / .1, 90, 4, 0, .3, .25, RB.COLD_); FX.ring(p, *V.at((0, 0)), 170 * s, z / .45, .22, COLD)
     planted(c, V, -66, T)
     if t > 1.5:
-        for b, al in ((.10, .16), (.066, .28), (.033, .42)): x, d, p_ = F2.pose(FI.FIN, max(1.46, t - b)); X, Y = V.at((x, 0)); AN.figure(c, X * 4, Y * 4, s * 4, 'dain', dict(p_, prop=None), 1, T, alpha=al, tint=(110, 160, 255))
+        for b, al in ((.10, .16), (.066, .28), (.033, .42)): x, d, p_ = F2.pose(FI.FIN, max(1.46, t - b)); X, Y = V.at((x, 0)); AN.figure(c, X * 4, Y * 4, s * 4, 'dain', dict(p_, prop=None, at=(x, 0)), 1, T, alpha=al, tint=(110, 160, 255))
         with big(c) as p: trail(p, [V.at(FI.fist_at(max(1.46, t - .022 * i))) for i in range(16)], 8 * s)
     me(c, V, t, T); X, Y = V.at(FI.fist_at(t))
     with big(c) as p: gather(p, X, Y, T, .5, 50); FX.star(p, X, Y, 11 * s, .1 + .1 * (int(T * 24) % 2), FX.LIGHT, 1 + int(T * 24) % 3); FX.puffs(p, *V.at((0, 2)), 110 * s, (t - 1.46) / .6, 28, 9, 0, .25, COLD, size=.08, flat=.16); FX.chunks(p, V, 0, 4, t - 1.46, 16, 3, 1., 5, ((20, 28, 60), (70, 90, 140), (190, 214, 250))) if t > 1.46 else None; t > 1.52 and FX.streaks(p, T, 52, 26, (220, 234, 255), .7)
@@ -357,7 +357,7 @@ DRAW = dict(pinned=pinned, smile=smile, closing=closing, eyes=eyes, lid=lid, tit
 C_ = lambda a, col=(16, 6, 40): C4(col, a)
 def picture(t, T): i = min(len(SHOT) - 1, int(np.searchsorted(O._t, t + 1e-6, 'right') - 1)); return shot(DRAW[SHOT[i]], t - O._t[i], O.SHOTS[i][0], t, T, i)
 def shot(f, q, n, t, T, i):   # one shot, the camera's shake, the light that bleeds, the dark corners
-    lens.reset(); POST.clear(); HE.CLOCK[0] = T; rec = skia.PictureRecorder(); d = rec.beginRecording(skia.Rect.MakeLTRB(-60, -60, 1980, 1140)); f(d, float(np.clip(q / n, 0, 1)), q, t); pic = rec.finishRecordingAsPicture()
+    AN.CLOTH.scene((f.__name__, i)); lens.reset(); POST.clear(); HE.CLOCK[0] = T; rec = skia.PictureRecorder(); d = rec.beginRecording(skia.Rect.MakeLTRB(-60, -60, 1980, 1140)); f(d, float(np.clip(q / n, 0, 1)), q, t); pic = rec.finishRecordingAsPicture()
     S = AN.surface(); c = S.getCanvas(); c.clear(C4((4, 5, 11))); a, f = CAM['a'], CAM['float_']; w = lambda *z: sum(k * np.sin(T * v + o) for k, v, o in z); r = f * .0011 * np.sin(T * .8) + a * .0021 * w((.7, 61, 1.), (.5, 39, 0)); dx = f * .9 * np.sin(T * .9 + .5) + a * w((.62, 71, 0), (.42, 47, 2.)); dy = f * .55 * np.sin(T * 1.25) + a * w((.70, 58, 1.), (.40, 83, .5)); z = 1.012 * (1 + a * .0115); c.save(); c.translate(960 + 4 * dx, 540 + 4 * dy); c.rotate(float(np.degrees(r))); c.scale(z, z); c.translate(-960, -540); c.drawPicture(pic); c.restore(); im = S.makeImageSnapshot()
     c.drawImage(im, 0, 0, skia.SamplingOptions(), skia.Paint(Alphaf=.20, BlendMode=skia.BlendMode.kScreen, ImageFilter=skia.ImageFilters.Blur(22, 22, skia.TileMode.kClamp), ColorFilter=skia.ColorFilters.Matrix([1.5, 0, 0, 0, -.45, 0, 1.5, 0, 0, -.45, 0, 0, 1.5, 0, -.45, 0, 0, 0, 1, 0]))); c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial((960, 540), 1180, [C_(0), C_(0), C_(.42)], [0, .62, 1.])))
     if POST.get('white', 0) > .01: c.drawColor(C4((255, 255, 250), min(1, POST['white'])), skia.BlendMode.kPlus)
@@ -382,6 +382,7 @@ def final(T):
     k = np.clip((LEN - T) / .4, 0, 1); return o if k == 1 else (o * k).astype(np.uint8)
 def part(k, fn, n=4):
     N = round(LEN * FPS); p = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1920x1080', '-r', str(FPS), '-i', 'pipe:0', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-threads', '1', '-preset', 'veryfast', '-crf', '16', '-tune', 'animation', '-g', '48', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', fn], stdin=subprocess.PIPE)
+    AN.CLOTH.warm(final, N * k // n / FPS)
     for i in range(N * k // n, N * (k + 1) // n): p.stdin.write(final(i / FPS).tobytes())
     p.stdin.close(); assert p.wait() == 0
 def check():   # every shot has its anime drawing, the two clocks fit, and nobody's leg is too short is already checked by opening.py and team.py
