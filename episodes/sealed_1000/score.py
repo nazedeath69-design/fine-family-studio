@@ -15,16 +15,19 @@ def mix(wav, o):
     def tune(a, b, f, at, db, i=.01, q=.08, big=None):   # the piece's second `at` falls on time a; or its second `at` falls on `big`
         x = load(f'{LIB}/music/{f}.mp3'); s0 = at - ((big - a) if big else 0); x = x[S_(s0):S_(s0 + b - a)]; put(bed, a, fade(x / np.sqrt((x ** 2).mean()) * .1, i, q), db, False)
     shut, lift_, drop, rise, fist, cut_, foot, fire, loose, gl, eye, fall = st('closing') + 1.5, st('lid') + .72, st('lid') + 3.05, st('boss') + o.RISE, st('fist') + o.HIT, tr(1, 1.17), tr(2, 2.85), tr(2, 3.18), tr(3, 4.76), st('arrow') + o.GL, st('arrow') + o.END, tr(4, 6.05)
+    born, slash = st('turn') + .80, st('slash') + .50
     # ---- music, one mood at a time
     dr = load(f'{LIB}/music/threat_drone.mp3'); put(bed, 0, fade(dr[S_(4):S_(4 + shut)], .05, .1), -9, False); put(bed, st('eyes'), fade(dr[S_(20):S_(20 + st('title') - st('eyes'))], 1.2, .3), -18, False)
     put(bed, st('title'), fade(H_('braam')[:S_(1.45)], .004, .6), -5, False)
     tune(st('travel'), st('boss') + .05, 'adventure_woodland', 48.08, 1.5, .01, .10); tune(st('boss') + .1, st('s0'), 'boss_descent', 15.70, 3, .35, .06, big=rise)
     tune(st('s0'), st('back'), 'heroic_arcana', 85.37, 3, .01, .02); x = load(f'{LIB}/music/heroic_arcana.mp3')[S_(91.5):S_(93.2)]; put(bed, st('back'), fade(pitch(x[::-1], 1.7)[:S_(.95)], .01, .2), -9, False)
     tune(st('t0'), fall - .16, 'fight_commodus', 36.78, 3, .02, .05, big=fist); tune(st('cheer') + .1, st('dead') + .02, 'heroic_arcana', 85.37 + 5.33, -7, .1, .03); put(bed, st('turns') + .3, fade(dr[S_(30):S_(31.2)], .5, .3), -14, False)
+    nc = load(f'{LIB}/music/night_calm.mp3'); put(bed, st('sweep') + .05, fade(nc[S_(2):S_(3.7)], .25, .25), -13, False); put(bed, st('sweep') + 1.2, fade(dr[S_(12):S_(12 + st('turn') - st('sweep') - 1.2)], .6, .25), -10, False)
+    tune(st('turn') + .1, slash - .16, 'sky_choir', 1.60, 2, .05, .08, big=born); x = load(f'{LIB}/music/war_braams.mp3')[S_(40.5):S_(42.6)]; put(bed, slash, fade(x, .004, 1.1), 0, False)   # the choir when the sword is born, one war horn on the cut, then only snow
     # ---- the air of each place
-    wd = low(load(f'{LIB}/music/amb_wind.mp3'), 900); [put(amb, a, fade(wd[S_(3 + a % 7):S_(3 + a % 7 + b - a)], .06, .06), db, False) for a, b, db in ((st('travel'), st('boss'), -20), (st('boss'), st('s0'), -17), (st('t0'), st('t4'), -23), (st('t4'), o.LEN, -17))]; put(amb, st('eyes'), fade(low(wd, 260)[S_(1):S_(1 + lift_ - st('eyes'))], .4, .2), -20, False)
+    wd = low(load(f'{LIB}/music/amb_wind.mp3'), 900); [put(amb, a, fade(wd[S_(3 + a % 7):S_(3 + a % 7 + b - a)], .06, .06), db, False) for a, b, db in ((st('travel'), st('boss'), -20), (st('boss'), st('s0'), -17), (st('t0'), st('t4'), -23), (st('t4'), st('sweep'), -17), (st('sweep'), o.LEN, -21))]; put(amb, st('eyes'), fade(low(wd, 260)[S_(1):S_(1 + lift_ - st('eyes'))], .4, .2), -20, False)
     # ---- where the music steps aside
-    HITS = [(.13, .8), (shut, 1.), (drop, .8), (rise, .8), (so(0, 1.17), .7), (so(2, 3.18), .6), (so(4, 5.07), .5), (fist, 1.), (cut_, .9), (foot, .9), (fire, .7), (gl, .5), (eye, .7)]; x = np.arange(n) / R; g = np.ones(n)
+    HITS = [(born, .8), (slash, 1.), (.13, .8), (shut, 1.), (drop, .8), (rise, .8), (so(0, 1.17), .7), (so(2, 3.18), .6), (so(4, 5.07), .5), (fist, 1.), (cut_, .9), (foot, .9), (fire, .7), (gl, .5), (eye, .7)]; x = np.arange(n) / R; g = np.ones(n)
     for t, k in HITS: g = np.minimum(g, 1 - (.45 + .35 * k) * np.interp(x, [t - .13, t - .07, t + .03, t + .26], [0, 1, 1, 0]))
     m += (bed * g[:, None]).astype(np.float32) + amb; tick = load('plank'); i = int(np.abs(tick).max(1).argmax()); tick = fade(tick[i:i + S_(.05)], .0005, .04); tick /= np.abs(tick).max(); sub = fade(snap(low(load('boom'), 110))[:S_(.5)], .001, .35); sub /= np.abs(sub).max(); stone, slam, boom, ring, crack = load(P1 + 'stone_crumble.mp3'), load('slam'), load('boom'), load('ring1'), load('crack')
     for t, k in HITS + [(fall, 1.)]: put(m, t, tick, -12 + 4 * k); put(m, t + .012, sub, -22 + 11 * k)
@@ -58,6 +61,14 @@ def mix(wav, o):
     go(fall, 'boom_trailer', 2, .95, cut=2.4, out=1.6); go(fall, slam, -3, .75, cut=1.2, out=.8, p=.2); go(fall, 'wood_smash2', -7, .55, cut=1., p=.2); go(fall + .06, 'rocks_long', -6, .85, cut=2.2, out=1.4, peak=False, p=.15); go(tr(4, 6.27), 'impact_deep', -9, .8, cut=.7, p=.35); [go(fall + t, 'rock_hit', db, k, cut=.5, p=p) for t, db, k, p in ((.35, -13, 1.2, .5), (.62, -16, 1.6, -.3), (.95, -19, 1.9, .2))]
     # ---- after
     [go(st('cheer') + t, 'boot_step', -20, .95, p=p, room=None) for t, p in ((.12, -.3), (.5, .2))]; go(st('cheer') + .3, 'sword_draw', -24, .8, cut=.5, lp=5000, p=-.2); go(st('turns') + .72, 'boom_trailer', -10, .75, cut=.78, out=.4, lp=260, room=None)
+    # ---- a thousand years later: a broom in the snow
+    a = st('sweep'); br = load(f'{LIB}/sfx/sweep.wav'); [go(a + t, br, db, k, cut=.5, p=-.25, peak=False, room=HALL) for t, db, k in ((.02, -13, 1.), (.55, -15, .92), (1.10, -14, 1.05))]; go(a + .75, 'rocks_grind', -12, .6, cut=1.0, out=.4, peak=False, p=.45); go(a + 1.0, 'roar_deep', -11, .6, cut=1.2, out=.5, lp=900, p=.5, room=PIT); go(a + 1.6, 'rocks_long', -14, .8, cut=.8, out=.4, peak=False, p=.5); go(a + 1.75, 'leather_creak', -19, 1., p=-.2, room=None)
+    a = st('seal'); go(a + .28, 'fire_short', -9, 1.15, cut=.7, out=.3, peak=False, room=HALL); go(a + .8, 'fire_wind', -14, 1.2, cut=.45, out=.2, peak=False, room=None)
+    go(st('turn') + .2, 'rocks_grind', -26, 2.2, cut=.5, peak=False, room=None); go(born, 'sword_draw', -5, .72, cut=1.2, out=.6, lp=6500, room=HALL); go(born, ring, -13, .8, cut=1.2, out=.8, room=HALL); go(born, 'impact_deep', -5, 1., cut=1.2, out=.8); go(born - .02, 'fire_big', -11, 1.1, cut=.8, out=.5)
+    a = st('slash'); go(a + .05, 'leather_creak', -15, .85, cut=.3, room=None); go(slash - .16, w[max(0, i - S_(.3)):i + S_(.02)], -10, .95, out=.02, run=True, p=.3, room=None); go(slash - .05, 'swish1', -5, .8, run=True, room=None)
+    go(slash, 'clash_a', -9, .62, cut=1.4, out=.9, lp=6500, room=HALL); go(slash, 'rock_hit', 1, .7, cut=1.2, out=.7, p=.2); go(slash, slam, -1, .8, cut=1., out=.6); go(slash, 'explosion', -4, .85, cut=1.3, out=.9, p=.35); go(slash + .25, 'roar_deep', -10, .5, cut=.9, out=.5, lp=1500, p=.4, room=PIT); go(slash + .42, 'cave_in', -7, .9, cut=1.4, out=.7, peak=False, p=.35)
+    a = st('knock'); go(a + .12, 'fire_short', -20, 1.4, cut=.35, peak=False, room=None); [go(a + t, br, db, k, cut=.5, p=.1, peak=False, room=HALL) for t, db, k in ((.55, -13, 1.02), (1.05, -14, .95))]
+    from reveal import KN; [go(a + t, 'impact_deep', db, .62, cut=c, out=c * .7, lp=700, room=PIT) or go(a + t, 'rock_hit', db - 5, .55, cut=.35, lp=900, room=PIT) for t, db, c in zip(KN, (-5, -5, -1), (.22, .22, .64))]   # short, short, long
     hold = np.ones(n)   # a held breath of near silence, 80 ms, right before every blow: that is what makes it hit
     for t, k in HITS + [(fall, 1.)]: hold = np.minimum(hold, 1 - .78 * np.interp(x, [t - .115, t - .08, t - .012, t - .006], [0, 1, 1, 0]))
     m = (m * hold[:, None]).astype(np.float32); m -= .35 * low(m, 90)   # a little less rumble: phones cannot play it, it only eats the loudness

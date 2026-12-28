@@ -23,8 +23,11 @@ def stand(img, V_, who, x, z, d, p, li, air=0.):
     k = kz(z); X, Y = V_.at((x, 0), z)
     if not -110 * V_.s * k < X < W + 110 * V_.s * k: return img
     L = Layer(); fig(L, X, Y, V_.s * k, who, p, d); return lay(img, L, li, Y if air < 20 else None, z)
+blink = lambda T, seed=0: (T * .37 + seed * .317) % 1 < .045
 def alive(p, T, seed=0, fear=0.):   # nobody is ever a statue: breath, weight from foot to foot; fear 0..1 = leans away, eyes wide
-    p = dict(p); b = np.sin(T * 2.6 + seed); p['hip'] = (p['hip'][0], p['hip'][1] - .7 - .6 * b - 4 * fear); p['lean'] = p['lean'] + .9 * np.sin(T * 1.3 + seed * 2) - 13 * fear; p['nh'] = (p['nh'][0] - 2 * fear, p['nh'][1] + .8 * b); p['fh'] = (p['fh'][0] + 6 * fear, p['fh'][1] + .8 * b + 12 * fear); p['eye'] = 2 if fear > .25 else p['eye']; return p
+    p = dict(p); b = np.sin(T * 2.6 + seed); p['hip'] = (p['hip'][0], p['hip'][1] - .7 - .6 * b - 4 * fear); p['lean'] = p['lean'] + .9 * np.sin(T * 1.3 + seed * 2) - 13 * fear; p['nh'] = (p['nh'][0] - 2 * fear, p['nh'][1] + .8 * b); p['fh'] = (p['fh'][0] + 6 * fear, p['fh'][1] + .8 * b + 12 * fear); p['eye'] = 2 if fear > .25 else p['eye']; p['blink'] = blink(T, seed)
+    if fear > .3: p['mood'] = 'fear'
+    return p
 def walk(f, who, pace=1.):   # f = steps walked; the foot on the ground does not slide: 50 units of ground for one whole cycle
     def foot(q): q %= 1; return (15 - 30 * q / .6, 0.) if q < .6 else (lambda u: (-15 + 30 * u * u * (3 - 2 * u), 8 * np.sin(np.pi * u)))((q - .6) / .4)
     a, sw = foot(f), np.sin(2 * np.pi * (f + .05)); return P(hip=(0, 45.2 - 1.3 * np.cos(4 * np.pi * (f + .02))), lean=5, head=-1.5 + 1.2 * np.cos(4 * np.pi * f), nf=a, ff=foot(f + .5), nh=(15 + 1.5 * sw, 54 + np.cos(4 * np.pi * f)), fh=(-1 - 12 * sw, 41 + 3 * abs(sw)), ang=dict(aldric=66, voss=92, kaen=90).get(who, 88) + 2 * sw)
@@ -67,7 +70,7 @@ def fist_(n, b=.46):   # coming at you: four blocks of fingers, the thumb across
     rock, blob = rocks(n); blob((0, -1), 29, b - .14)
     for i in range(4): x = -26 + 13 * i; rock([(x, 1), (x + 1, 21 - abs(i - 1.5) * 2), (x + 12, 21 - abs(i - 1.5) * 2), (x + 13, 1)], b=b + .08, rd=6); rock([(x + 1, -18 + abs(i - 1.5)), (x, 0), (x + 13, 0), (x + 12, -18 + abs(i - 1.5))], b=b, rd=6)
     rock([(-27, -8), (-12, -13), (12, -12), (17, -19), (8, -26), (-18, -25), (-29, -17)], b=b + .04, rd=6)
-def giant_front(L, x, y, s, eye=1., lean=0., fists=((-86, 56), (86, 56)), show=(1, 1)):
+def giant_front(L, x, y, s, eye=1., lean=0., fists=((-86, 56), (86, 56)), show=(1, 1), heart=0):
     n = Pen(L, x, y, float(s), 1, (-.5, -.8)); rock, blob = rocks(n)
     for e in (-1, 1): rock([(e * 10, 84), (e * 48, 88), (e * 46, 44), (e * 52, 12), (e * 14, 12), (e * 16, 46)], b=.38, rd=10); rock([(e * 10, 0), (e * 12, 17), (e * 52, 17), (e * 60, 0)], b=.34, rd=8)
     for i, e in enumerate((-1, 1)):
@@ -76,6 +79,7 @@ def giant_front(L, x, y, s, eye=1., lean=0., fists=((-86, 56), (86, 56)), show=(
     rock([(-40, 76), (-70, 128), (-76, 178), (-34, 196), (34, 196), (76, 178), (70, 128), (40, 76)], b=.40, rd=26); r = np.random.default_rng(3)
     for i in range(14): a = np.array((r.uniform(-54, 54), r.uniform(88, 184))); b = a + r.uniform(-14, 14, 2); c = b + r.uniform(-11, 11, 2); L.put(n.limb([a, b, c], (.9, .8, .4)), 'coat', .2)
     n.paint(n.mask([[(-78, 178), (-34, 199), (34, 199), (78, 178), (60, 166), (30, 178), (4, 168), (-26, 180), (-52, 165)]]), 'leaf', .36, 5, .3); [blob((e * 72, 170), 25, .42) for e in (-1, 1)]
+    core(n, (0, 134), 16, heart); sapling(n, (58, 188)); [vine(n, a, l, 0, i) for i, (a, l) in enumerate((((-64, 128), 44), ((66, 126), 52), ((-34, 80), 30), ((30, 80), 24), ((-84, 158), 40)))]
     h = np.array((0., 208. - lean)); blob(h, 27, .45, 8); rock([h + (-27, 8), h + (-25, 17), h + (25, 17), h + (27, 8)], b=.36, rd=4); L.put(n.limb([h + (-15, -1), h + (15, -1)], (5, 5)), 'void', .2)
     if eye: L.put(n.limb([h + (-7 * eye, -1), h + (7 * eye, -1)], (3.4 * eye, 3.4 * eye)), 'red', .72, .85); L.put(n.limb([h + (-2.5, -1), h + (2.5, -1)], (1.8 * eye, 1.8 * eye)), 'glow', .95, .95)
     if s > .3: outline(L)

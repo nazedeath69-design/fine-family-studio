@@ -25,45 +25,75 @@ def hull(pts):   # smallest convex outline round the points
             h.append(a)
         o += h[:-1]
     return o
+# iris (colour, shade), how open, slant of the eye (+ = sharp, outer corner up), brow thickness, lashes, own mark
+EYES = dict(kaen=('glow', .46, .72, 0, 1, 0, ''), aldric=('jean', .66, 1., 0, 1.5, 0, ''), seris=('leaf', .72, .92, 1, 1, 1, 'lips'), voss=('wood', .55, .74, 0, 1.6, 0, 'scar'), mirelle=('wood', .66, 1.15, 0, .8, 1, 'blush'), gao=('wood', .5, .85, 1, 1.4, 0, ''))
+# mood: how open the eyes, brows (inner end up +, down -), brows raised, mouth
+MOOD = dict(calm=(1, 0, 0, 'line'), smile=(.9, .2, .6, 'smile'), angry=(.85, -1, -.3, 'grit'), fear=(1.35, 1, 1.4, 'open'), shout=(1.1, -.8, .4, 'shout'), pain=(.45, -.9, -.6, 'grit'), sad=(.75, 1, .2, 'line'), cold=(.7, -.45, -.2, 'line'), aim=(.8, -.6, -.2, 'line'), talk=(.95, .1, .5, 'open'))
+def features(L, n, q, s, d, who, p, c, li):   # the face, set pixel by pixel: whites, iris, glint, lids, brows, nose, mouth. p: mood, look (-1 back .. 1 ahead, -1 down .. 1 up), blink
+    ir, ish, op, slant, bt, lash, mark = EYES.get(who, ('wood', .55, .95, 0, 1, 0, '')); eye = p.get('eye', 1); mood = p.get('mood') or ('fear' if eye > 1.25 and who != 'kaen' else 'calm'); mo, tilt, rise, mouth = MOOD[mood]; lx, ly = p.get('look', (.35, 0)); shut = p.get('blink') or eye < .15
+    if eye < 1: op = min(op, max(.5, eye + .15))
+    if who == 'kaen' and eye > 1.25: op = 1.05
+    def dot(x, y, w, h, mat, v, glow_=0.):   # x runs forward from the middle of the feature
+        x0 = x if d > 0 else -x - w; a, b = int(PAD + X + x0), int(PAD + Y + y); box = (slice(max(0, b), max(0, b + int(h))), slice(max(0, a), max(0, a + int(w)))); L.m[box] = MATS[mat]; L.s[box] = np.clip(v * li, .02, .98); L.e[box] = glow_ * li
+    one = max(1, round(s * .62))
+    for ex, w_ in ((1.3, 3.5), (6.5, 2.7)):
+        X, Y = (round(float(v)) for v in n.at(q(ex, .6))); w = max(2, round(w_ * s)); h = min(round(w * 1.3) + 1, max(1 if op * mo < .6 else 2, round(3.1 * s * op * mo))); x0 = -(w // 2); y0 = -(h // 2); near = ex < 4; closed = shut or (mood == 'aim' and near)
+        if closed: dot(x0, one // 2, w, one, 'void', .4)
+        else:
+            dot(x0, y0, w, h, 'white', .90, .86); iw = max(1, round(w * .56)); ih = h; ix = round((w - iw) * (.5 + .5 * lx)); iy = round(-ly * s * .8); dot(x0 + ix, max(y0, y0 + iy), iw, ih - abs(iy) if ih > abs(iy) + 1 else ih, ir, ish, ish * .92)
+            if iw >= 3: r = max(1, round(iw * .45)); dot(x0 + ix + (iw - r) // 2, y0 + iy + max(1, (h - r) // 2), r, r, 'void', .3)
+            elif iw == 2: dot(x0 + ix + 1, y0 + max(0, h // 2), 1, max(1, h // 2), 'void', .3)
+            if h > 2: dot(x0 + ix, y0 + iy + (h > 4), one, one, 'white', .98, .98)
+            dot(x0 - (lash or not near), y0 - one, w + 1, one, 'void', .4)                                        # upper lid
+            if slant and w > 2: dot(x0 - 1 if near else x0 + w - 1, y0 - one - (s > 1), 1 + (s > 1), one, 'void', .4)
+            if s > 1.5: dot(x0 + 1, y0 + h, w - 2, 1, 'skin', .42)
+        bw = max(2, round((w_ + .9) * s)); by = min(-(h // 2) - one - max(1, round(1.3 * s)), -round(3.2 * s)) - round(rise * s * .8); inner = 1 if near else -1; t = max(1, round(bt * s * .58))
+        for a in range(bw): u = (a / max(1, bw - 1) * 2 - 1) * inner; dot(-(bw // 2) + a, by - round(tilt * u * s * .85), 1, t, c['hair'], .22 if who != 'aldric' else .34)
+    X, Y = (round(float(v)) for v in n.at(q(5.0, -2.8))); dot(0, 0, one, max(1, round(1.3 * s)), 'skin', .50); dot(-one if s > 1 else 0, max(1, round(1.2 * s)), one * 2, max(1, one // 2 + (s > 2)), 'skin', .42)
+    X, Y = (round(float(v)) for v in n.at(q(4.4, -6.2))); w = max(2, round(3.4 * s)); x0 = -(w // 2); lip = ('red', .46) if mark == 'lips' else ('plum', .34)
+    if mouth == 'line': dot(x0, 0, w, one, *lip)
+    if mouth == 'smile': dot(x0, 0, w, one, *lip); dot(x0 + w - 1, -one, one, one, *lip); dot(x0 - (one > 1), -one, one, one, *lip)
+    if mouth == 'grit': dot(x0, -one, w, one * 3, 'void', .3); dot(x0 + (w > 3), 0, w - 2 * (w > 3), one, 'white', .8, .7)
+    if mouth in ('open', 'shout'): big = mouth == 'shout'; w = max(2, round((3.4 if big else 2.3) * s)); h = max(2, round((3.1 if big else 2.1) * s)); dot(-(w // 2), -(h // 3), w, h, 'void', .3); w > 3 and dot(-(w // 2) + 1, -(h // 3), w - 2, one, 'white', .82, .7); h > 4 and dot(-(w // 2) + 1, h - h // 3 - 1 - one // 2, w - 2, one, 'red', .5)
+    if mark == 'scar' and s > .9: X, Y = (round(float(v)) for v in n.at(q(.4, -3.4))); [dot(a, a, 1, one, 'skin', .93) for a in range(max(2, round(2.6 * s)))]
+    if mark == 'blush' and s > .7: X, Y = (round(float(v)) for v in n.at(q(.6, -3.0))); dot(-round(s), 0, max(2, round(2.4 * s)), one, 'red', .72); X, Y = (round(float(v)) for v in n.at(q(7.2, -3.0))); dot(0, 0, max(1, round(1.2 * s)), one, 'red', .72)
 def fig(L, x, y, s, who='kaen', p=REST, d=1, li=1., light=(-.5, -.8), aura=0.):
     """100 units tall, s px a unit, soles at (x, y). hands (nh, fh) and feet (nf, ff) are targets in units from the ground under him, x forward; prop 'broom' | 'sword' sits in the near hand and points to ang degrees (90 = up)"""
-    s = float(s); c = LOOK[who]; n = Pen(L, x, y, s, d, light, li); hip = np.array(p['hip'], float); up = A(90 - p['lean']); sd = np.array((up[1], -up[0])); nk = hip + up * 31; T = hip + up * 27; w = p['wind']; b = c['b']
+    s = float(s); c = {**LOOK[who], **p.get('dress', {})}; n = Pen(L, x, y, s, d, light, li); hip = np.array(p['hip'], float); up = A(90 - p['lean']); sd = np.array((up[1], -up[0])); nk = hip + up * 31; T = hip + up * 27; w = p['wind']; b = c['b']; tight, up_hem, wd, legs = c.get('tight'), c.get('hem', 0), c.get('wide', 1.), c.get('legs')   # dress: tight sleeves with bracers, a tunic instead of a robe, shoulders, trousers
     def leg(f, o, dk):
-        f = np.array(f, float) + (0, 3.5); k, f = _bend(hip + sd * o, f, 23, 23, 1); n.paint(n.limb([hip + sd * o, k, f + (0, 3)], (6.5, 5.2, 3.6)), c['trim'] if who == 'kaen' else c['robe'], b - .14 - dk, 4)
+        f = np.array(f, float) + (0, 3.5); k, f = _bend(hip + sd * o, f, 23, 23, 1); n.paint(n.limb([hip + sd * o, k, f + (0, 3)], (6.2, 4.6, 3.4) if legs else (6.5, 5.2, 3.6)), legs or (c['trim'] if who == 'kaen' else c['robe']), (.44 if legs else b - .14) - dk, 4)
+        if legs: v = (k - f) / max(1e-6, np.hypot(*(k - f))); n.paint(n.limb([f + v * 2, f + v * 11, f + v * 13], (3.4, 4.2, 4.6)), c.get('greave', c['boots']), c.get('gb', .46) - dk, 2.5); n.paint(n.limb([f + v * 12.4 - (4, 0), f + v * 12.4 + (4.4, 0)], (1.3, 1.3)), c['trim'], .58 - dk, 1)
         n.paint(n.limb([f + (0, 6), f, f + (0, -.5), f + (6.5, -1.2)], (3.6, 3.4, 3., 2.)), c['boots'], .42 - dk, 2.5)
     def arm(h, o, dk):
         e, h = _bend(T + sd * o, h, 17, 17, -1); v = (h - e) / max(1e-6, np.hypot(*(h - e))); m = np.array((-v[1], v[0]))
-        n.paint(n.limb([T + sd * o, e, e + v * 12], (5.4, 5.2, 5.6)), c['robe'], b + .02 - dk, 4); drop = e + v * 12; hang = np.array((-.25 * w, -1.)) * (9 + 1.5 * abs(w))
-        n.paint(n.mask([[drop + m * 4.6, drop - m * 4.6, drop - m * 3 + hang, e + v * 3 + hang * .75, e]]), c['robe'], b - .04 - dk, 4); n.paint(n.limb([drop + v * 1.5 + m * 4.6, drop + v * 1.5 - m * 4.6], (1.2, 1.2)), c['trim'], .62 - dk, 1)
+        if tight:
+            n.paint(n.limb([T + sd * o, e, h - v * 5], (5. * wd, 4.1, 3.3)), c['robe'], b + .02 - dk, 3); n.paint(n.limb([e + v * 5.5, h - v * 3.4], (4., 3.3)), c['cuff'], c.get('cb', .5) - dk, 2); n.paint(n.limb([e + v * 5.8 + m * 3.6, e + v * 5.8 - m * 3.6], (1.1, 1.1)), c['trim'], .62 - dk, 1)
+        else:
+            n.paint(n.limb([T + sd * o, e, e + v * 12], (5.4, 5.2, 5.6)), c['robe'], b + .02 - dk, 4); drop = e + v * 12; hang = np.array((-.25 * w, -1.)) * (9 + 1.5 * abs(w))
+            n.paint(n.mask([[drop + m * 4.6, drop - m * 4.6, drop - m * 3 + hang, e + v * 3 + hang * .75, e]]), c['robe'], b - .04 - dk, 4); n.paint(n.limb([drop + v * 1.5 + m * 4.6, drop + v * 1.5 - m * 4.6], (1.2, 1.2)), c['trim'], .62 - dk, 1)
         n.paint(n.limb([h - v * 4, h], (2.4, 2.8)), 'skin', .68 - dk, 2.4); return h
     if p.get('behind'): p['behind'](n, hip, up, sd, w)   # a cape
     # behind: far arm, tail of hair, far leg
-    head = nk + A(90 - p['lean'] - p['head']) * 13; hu = A(90 - p['lean'] - p['head']); hs = np.array((hu[1], -hu[0])); q = lambda a, e: head + hs * a + hu * e
+    head = nk + A(90 - p['lean'] - p['head']) * (11.6 if p.get('dress') else 13); hu = A(90 - p['lean'] - p['head']); hs = np.array((hu[1], -hu[0])); q = lambda a, e: head + hu * 1.2 + (hs * a + hu * e) * 1.14   # heads a little larger than life: a face has to be read from far away
     fh = arm(p['fh'], 3, .12)
     if c.get('tail', who != 'pupil'): n.paint(n.limb([q(-6, 9), q(-11, 0) + (-2 * w, 0), q(-13, -14) + (-6 * w, 2 * abs(w)), q(-12, -27) + (-12 * w, 5 * abs(w))], (4, 4.6, 3.8, .6)), c['hair'], .60, 3, .26)
     leg(p['ff'], 2, .10); leg(p['nf'], -2, 0)
     # robe: skirt open in front, hem swings
-    kx = (p['nf'][0] + p['ff'][0]) / 2; sp = abs(p['nf'][0] - p['ff'][0]) / 2; low = 13 * np.clip((hip[1] - 9) / 18, .12, 1) + max(0., hip[1] - 52); lay = lambda q_: np.array((q_[0] + max(0., 1.6 - q_[1]) * .8, max(1.6, q_[1]))); hem = lambda a: np.array((kx + a - 3 * w, low + 1.3 * np.sin(a * .9 + w * 3)))
+    kx = (p['nf'][0] + p['ff'][0]) / 2; sp = abs(p['nf'][0] - p['ff'][0]) / 2; low = (13 + up_hem) * np.clip((hip[1] - 9) / 18, .12, 1) + max(0., hip[1] - 52); lay = lambda q_: np.array((q_[0] + max(0., 1.6 - q_[1]) * .8, max(1.6, q_[1]))); hem = lambda a: np.array((kx + a - 3 * w, low + 1.3 * np.sin(a * .9 + w * 3)))
     kn = [(_bend(hip + sd * o_, np.array(f_, float) + (0, 3.5), 23, 23, 1), f_) for f_, o_ in ((p['nf'], -2), (p['ff'], 2)) if f_[1] < 26]; edge = [hip + sd * 8.5 + up * 3, hip - sd * 8 + up * 3, hip + sd * 9.5, hip - sd * 9] + [hem(a_) for a_ in (9 + .5 * sp, 4, -3, -10 - .5 * sp)]
-    for (k_, f_), _ in kn: g_ = k_ + (f_ - k_) * np.clip((k_[1] - low) / max(4., k_[1] - f_[1]), 0, 1); edge += [k_ + (6.5, 2), k_ + (3, 6), k_ - (6, 0), (g_[0] + 7, max(low, g_[1])), (g_[0] - 7, max(low, g_[1]))]
+    for (k_, f_), _ in kn if not up_hem else (): g_ = k_ + (f_ - k_) * np.clip((k_[1] - low) / max(4., k_[1] - f_[1]), 0, 1); edge += [k_ + (6.5, 2), k_ + (3, 6), k_ - (6, 0), (g_[0] + 7, max(low, g_[1])), (g_[0] - 7, max(low, g_[1]))]
     sk = n.mask([hull(edge)]); n.paint(sk, c['robe'], b, 7, .26)
     for a in (-6, -1, 5): L.add(n.limb([hip + sd * a * .7 - (0, 4), hem(a * 1.3) + (0, 2)], (.5, .9)) & sk, -.13)
     e = sk & ~sh(sk, 0, -max(1, round(2 * s))); L.put(e, c['trim'], .52 * li)
     if who == 'kaen': pt = n.mask([[hip + sd * 1 - (0, 14), hip + sd * 8 - (0, 15), hip + sd * 7 - (0, 23), hip - (0, 22)]]) & sk; L.put(pt, 'wood', .46 * li)
-    to = n.mask([[nk + sd * 4, T + sd * 8, hip + sd * 8.5 + up * 9, hip + sd * 8.5, hip - sd * 8.5, hip - sd * 8.5 + up * 9, T - sd * 8, nk - sd * 4.5]]); n.paint(to, c['robe'], b + .05, 7, .26)
+    ws = 7.2 if p.get('dress') else 8.5; to = n.mask([[nk + sd * 4, T + sd * 8 * wd, hip + sd * ws + up * 9, hip + sd * 8.5, hip - sd * 8.5, hip - sd * ws + up * 9, T - sd * 8 * wd, nk - sd * 4.5]]); n.paint(to, c['robe'], b + .05, 7, .26)
     n.paint(n.limb([nk + sd * 4.5, T + sd * 2 - up * 6, hip - sd * 1 + up * 8], (1.7, 1.7, 1.5)) & grow(to), c['trim'], .66, 1.5); L.put(n.mask([[nk + sd * 5, nk - sd * 1, T + sd * 3 - up * 5]]) & grow(to), 'skin', .55 * li)
     n.paint(n.limb([hip - sd * 8.4 + up * 5, hip + sd * 8.4 + up * 5], (2.6, 2.6)), c['sash'], .50, 2); n.paint(n.limb([lay(q_) for q_ in ((hip + sd * 4 + up * 4, hip + sd * 5 - (1.5 * w, 9), hip + sd * 5 - (5 * w, 18)) if hip[1] > 22 else (hip + sd * 4 + up * 4, hip + (10, 2), hip + (15, -3)))], (1.6, 1.8, 1.4)), c['sash'], .46, 1.5)
     # head, three quarters
     n.paint(n.limb([nk - up * 2, nk + up * 4], (3.6, 3.4)), 'skin', .50, 2); fc = n.mask([[q(*v) for v in ((-6, 6), (-5, -4), (0, -9.6), (3.5, -10.4), (6.6, -8.4), (8.6, -2), (8.8, 6), (4, 10), (-3, 10))]]); n.paint(fc, 'skin', .74, 5, .16)
     L.put(n.limb([q(-4.4, -1), q(-4.6, 1.5)], (1.5, 1.6)), 'skin', .56 * li)
-    if s > .55:
-        for ex in (1.6, 6.6):
-            o = p['eye']; k = n.limb([q(ex - .7, .3), q(ex + .8, .4)], (.25 + .45 * (1 if who == 'kaen' and o > 1 else o),) * 2); L.put(k, 'void', .3)
-            if o > 1: L.put(n.limb([q(ex - .5, .5), q(ex + .7, .6)], (.35, .35)) if who == 'kaen' else n.limb([q(ex, .8), q(ex + .3, .8)], (.6, .6)), 'glow' if who == 'kaen' else 'white', .92, .95)
-            t = -1.1 if who == 'gao' else .3; L.put(n.limb([q(ex - 1.5, 4.6 + (t if ex < 4 else -t) * -.8), q(ex + 1.4, 4.6 + (t if ex < 4 else -t) * .8)], (.4, .4)), c['hair'], .3)
-        L.put(n.limb([q(4.2, -6), q(6.4, -5.9)], (.45, .45)), 'plum', .5)
-        if p['eye'] > 1.4 and who != 'kaen': L.put(n.limb([q(5, -6.2), q(5.6, -6.2)], (1.2, 1.3)), 'void', .3)
     n.paint(n.mask([[q(*v) for v in ((-8.6, -3), (-9.8, 5), (-7.5, 13), (0, 16.4), (7, 14), (10, 7.4), (8.8, 5), (6.6, 8.6), (3.8, 6), (2, 9), (-1, 5.6), (-3, 7), (-4.2, -2), (-6, -5))]]), c['hair'], .60, 5, .30)
+    if s > .45: features(L, n, q, s, d, who, p, c, li)   # after the hair, so a fringe never hides the eyes
     if who == 'kaen': n.paint(n.limb([q(-3, 6), q(-4.4, -3), q(-3.4 - 1.5 * w, -13)], (1.6, 1.5, .5)), c['hair'], .62, 1.5); L.put(n.limb([q(4.6, 8.4), q(4.5, 6.4)], (.4, 1.1)), 'glow', .9, .9)
     if c.get('knot', who != 'pupil'): n.paint(n.limb([q(-2, 15.6), q(-2.4, 20.5)], (3., 3.8)), c['hair'], .62, 2.5); n.paint(n.limb([q(-4.8, 16.6), q(1., 16.6)], (1.3, 1.3)), 'glow' if who == 'gao' else 'wood', .62 if who == 'gao' else .5, 1.2)
     elif who == 'pupil': n.paint(n.limb([q(-2, 15.8), q(-2, 17)], (2.8, 2.6)), c['hair'], .6, 2)
@@ -86,6 +116,7 @@ def fig(L, x, y, s, who='kaen', p=REST, d=1, li=1., light=(-.5, -.8), aura=0.):
         z = h + v * (50 if p['prop'] == 'sword' else 15); n.paint(n.limb([h - v * 6, h + v * 3], (1.3, 1.3)), 'wood', .4, 1); n.paint(n.limb([h + v * 3.4 - m * 4, h + v * 3.4 + m * 4], (1.3, 1.3)), 'glow', .55, 1)
         k = n.limb([h + v * 5, z - v * 5, z], (1.9, 1.6, .4 if p['prop'] == 'sword' else 1.4)); n.paint(k, 'white', .74, 1.5); L.add(n.limb([h + v * 5 - m * .8, z - m * .6], (.6, .5)) & k, .2)
     arm(p['nh'], -4, 0)
+    if p.get('top'): p['top'](n, hip, up, sd)   # a shoulder plate over the near arm
     if p.get('cuff'): c0 = h - (h - e) / max(1e-6, np.hypot(*(h - e))) * 5; n.paint(n.limb([c0 + (0, 2.6), c0 - (0, 2.6)], (1.5, 1.5)), 'metal', .7, 1); [L.put(n.limb([lay(c0 + (-.9 * w * i, -2.4 - 2.6 * i)), lay(c0 + (-.9 * w * i - .3, -3.6 - 2.6 * i))], (.9, .9)), 'metal', .75 - .18 * (i % 2)) for i in range(1, 5)]   # the broken chain of a thousand years
     if s > 1: outline(L)
     return n.at(h + v * 50), n.at(h), n.at(h + v * 8)
