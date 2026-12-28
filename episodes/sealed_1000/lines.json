@@ -450,7 +450,8 @@
   "say": "We're closed. ... Unless you broke something.",
   "act": "friendly and dry, busy with her hands, not looking up, then a small curious smile",
   "voice": "runa",
-  "pause": 0.6
+  "pause": 0.6,
+  "seed": 3
  },
  {
   "who": "dain",
@@ -458,7 +459,8 @@
   "say": "This.",
   "act": "quiet, careful, holding out something precious",
   "voice": "dain",
-  "pause": 0.3
+  "pause": 0.3,
+  "seed": 3
  },
  {
   "who": "runa",
@@ -466,7 +468,8 @@
   "say": "Who drank from this?",
   "act": "soft, curious, she notices that it matters",
   "voice": "runa",
-  "pause": 0.4
+  "pause": 0.4,
+  "seed": 1
  },
  {
   "who": "dain",
@@ -474,7 +477,8 @@
   "say": "A friend.",
   "act": "very quiet, warm and sad",
   "voice": "dain",
-  "pause": 0.3
+  "pause": 0.3,
+  "seed": 3
  },
  {
   "who": "runa",
@@ -482,7 +486,8 @@
   "say": "Then I'll do it well. ... Can you sweep?",
   "act": "kind and serious, then suddenly practical and cheerful",
   "voice": "runa",
-  "pause": 0.7
+  "pause": 0.7,
+  "seed": 3
  },
  {
   "who": "runa",
@@ -490,7 +495,8 @@
   "say": "It came with the yard. There's one rule. Seven. Make them last. ... Nobody knows what it means.",
   "act": "telling an old joke of the house, light, amused, at an easy pace",
   "voice": "runa",
-  "pause": 0.5
+  "pause": 0.5,
+  "seed": 2
  },
  {
   "who": "gao",
@@ -498,7 +504,8 @@
   "say": "Are you laughing, sweeper?!",
   "act": "a loud young show-off, offended, trying to sound dangerous",
   "voice": "gao",
-  "pause": 0.3
+  "pause": 0.3,
+  "seed": 3
  },
  {
   "who": "dain",
@@ -506,7 +513,8 @@
   "say": "No, sir. ... Dust.",
   "act": "deadpan, polite, hiding a laugh",
   "voice": "dain",
-  "pause": 0.6
+  "pause": 0.6,
+  "seed": 3
  },
  {
   "who": "dain",
@@ -514,7 +522,8 @@
   "say": "Oh. Sorry.",
   "act": "deadpan, polite, not sorry at all",
   "voice": "dain",
-  "pause": 0.3
+  "pause": 0.3,
+  "seed": 1
  },
  {
   "who": "dain",
@@ -522,7 +531,8 @@
   "say": "So sorry.",
   "act": "deadpan, very polite, a little tired",
   "voice": "dain",
-  "pause": 0.3
+  "pause": 0.3,
+  "seed": 3
  },
  {
   "who": "runa",
@@ -530,7 +540,8 @@
   "say": "That... was a lot of dust.",
   "act": "stunned, very dry, quiet, trying to stay calm",
   "voice": "runa",
-  "pause": 0.4
+  "pause": 0.4,
+  "seed": 3
  },
  {
   "who": "runa",
@@ -538,7 +549,8 @@
   "say": "You don't have to tell me who you are.",
   "act": "gentle, warm, quiet, sitting beside someone at night",
   "voice": "runa",
-  "pause": 0.4
+  "pause": 0.4,
+  "seed": 3
  },
  {
   "who": "dain",
@@ -546,7 +558,8 @@
   "say": "Good.",
   "act": "short, relieved, a little hoarse, moved",
   "voice": "dain",
-  "pause": 0.3
+  "pause": 0.3,
+  "seed": 3
  },
  {
   "who": "runa",
@@ -554,7 +567,8 @@
   "say": "But you're washing the bowl.",
   "act": "teasing, smiling, warm",
   "voice": "runa",
-  "pause": 0.3
+  "pause": 0.3,
+  "seed": 3
  },
  {
   "who": "runa",
@@ -562,6 +576,7 @@
   "say": "People hide where they were broken. ... I paint it gold. ... It's the strongest part.",
   "act": "tender, slow, quiet, close, something she truly believes",
   "voice": "runa",
-  "pause": 0.6
+  "pause": 0.6,
+  "seed": 2
  }
 ]
