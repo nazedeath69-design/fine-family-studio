@@ -5,7 +5,8 @@ import opening as O
 CALLS, SAY = list(O.CALLS), list(O.SAY)
 from places import *
 import team as TM, brand as BR, finish as FI, reveal as RE, lens, fight2 as F2
-from team import WHO5, title_card
+from team import WHO5
+import names as NA
 from lens import CAM, shake, pulse
 st, GX = O.st, 170.; W_, H_ = 1920, 1080; FPS = 24; INS = st('s0'); GAP = TM.LEN; LEN = O.LEN + GAP
 fold = lambda T: T if T < INS else None if T < INS + GAP else T - GAP   # second of the film -> second of opening.py (None = inside the team battle)
@@ -19,6 +20,7 @@ def big_hit(kind, age, x, y, k=1.): 0 <= age < BR.LONG[kind] and POST.update(hit
 def sun(c, V, T): FX.pass_(c, V, T)
 def day(c, V, T):
     with big(c) as p: sun(c, V, T)
+    NA.put(c)
 def air(c, V, T, cam=None):
     with big(c) as p: hz = V.at((0, 0), 1e6)[1]; shafts(p, 104 - V.cx * V.s * .05, hz - 46, T); bokeh(p, T, (V.cx if cam is None else cam) * V.s)
 def fx(c, V, *F):   # (start, length, picture) as in team.py: only what is alive now
@@ -302,7 +304,7 @@ def clench(c, u, q, T):   # finger by finger
 def gaze(c, u, q, T):   # one look. He says it quietly
     shake(.7 + .8 * u); rays(c, T, 240, 130, .5 + .5 * u)
     with big(c) as p: p.glow(240, 140, 200, (80, 130, 255), .5)
-    face(c, 'dain', 0, 6, 1. + .16 * ease(u) + .05 * u, DIM(.34 - .2 * u, .10, (8, 14, 56)), (150, 196, 255), mend=1., lid=.36, mouth=O.mouth(14, T) or 4, brow=-1., power=.45 + .55 * u); snow(c, View(0, 0, 1), T, 30, 1.4)
+    NA.put(c); face(c, 'dain', 0, 6, 1. + .16 * ease(u) + .05 * u, DIM(.34 - .2 * u, .10, (8, 14, 56)), (150, 196, 255), mend=1., lid=.36, mouth=O.mouth(14, T) or 4, brow=-1., power=.45 + .55 * u); snow(c, View(0, 0, 1), T, 30, 1.4)
 def drive(c, u, q, T):   # down, and up: the ground breaks under the back foot, and the fist stays behind until the last moment
     t = 1.18 + q; up_ = ease((t - 1.42) / .45); shake(1.6 + pulse(t, 1.48, 8., 7.)); V = yard2(c, t, 28 + 66 * up_, 1.36 - .20 * up_, T); s = V.s
     with big(c) as p:
@@ -366,7 +368,6 @@ def shot(f, q, n, t, T, i):   # one shot, the camera's shake, the light that ble
 def lines_of(T):   # who says what now, as in fight2.words
     for t, i in [(unfold(t), i) for t, i in SAY]:
         if t <= T < t + O.DUR_[i] + .2: P_ = O.LINE[i]['text'].split('|'); n = np.cumsum([len(p) for p in P_]) / sum(map(len, P_)); return P_[int(np.searchsorted(n, min(.999, (T - t) / O.DUR_[i])))].strip(), O.INKS[O.LINE[i]['who']]
-PAINT = {11: ((255, 246, 150), (255, 176, 40), (236, 60, 30), (120, 20, 20)), 12: ((255, 240, 170), (255, 130, 60), (214, 30, 70), (96, 10, 40)), 13: ((240, 255, 220), (120, 226, 130), (24, 130, 96), (12, 60, 44)), 14: ((255, 255, 255), (170, 210, 255), (60, 100, 230), (20, 30, 110))}
 def over(o, T):   # what stands still in front of the picture: the gold frame, his name, the words
     say = lines_of(T); fr, nm = POST.get('frame'), POST.get('name')
     if fr or nm is not None or say:
@@ -375,10 +376,8 @@ def over(o, T):   # what stands still in front of the picture: the gold frame, h
 def final(T):
     t = fold(T)
     if t is None: return TM.final('anime', T - INS)
-    o = over(picture(t, T), T)
-    for t0, i, *_ in CALLS:
-        q = t - t0; l = 1.0 if i != 14 else st('drive') - t0
-        if 0 <= q < l: o = title_card(o, O.LINE[i]['text'], q, l, PAINT[i])
+    i, q, l = next(((i, t - t0, l) for t0, i, *_ in CALLS for l in (1.1 if i != 14 else st('drive') - t0,) if 0 <= t - t0 < l), (11, -1, 1)); s = O.LINE[i]['text']; a = NA.call(s, q, l, **(NA.LOW if i == 11 else {}))   # the name stands behind the people: day() and gaze() lay it down
+    o = picture(t, T); o = over(NA.light(o, s, q, l, a) if q >= 0 else o, T); NA.NOW[0] = None
     k = np.clip((LEN - T) / .4, 0, 1); return o if k == 1 else (o * k).astype(np.uint8)
 def part(k, fn, n=4):
     N = round(LEN * FPS); p = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1920x1080', '-r', str(FPS), '-i', 'pipe:0', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-threads', '1', '-preset', 'veryfast', '-crf', '16', '-tune', 'animation', '-g', '48', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', fn], stdin=subprocess.PIPE)

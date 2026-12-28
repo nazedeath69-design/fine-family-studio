@@ -5,6 +5,7 @@
 import sys, subprocess, json
 from staging import *
 import fight2 as F2, battle_fx as FX, anime as AN, skia
+import brand as BR, names as NA
 from battle_fx import out3, sm
 from lens import CAM, TOP, reset, hold, shake, shoot
 from hero import CLOCK
@@ -125,7 +126,7 @@ def order(s): return sorted(s['acts'], key=lambda a: -a.z)
 def anime_(T):
     s, q, t, cx, ch, z, ro, jl = state(T); K = 4; S = AN.surface(); c = S.getCanvas(); V = View(cx, ch - 101 / z, z); w = lambda f, o: np.sin(T * f + o)
     c.translate(960, 540); c.rotate(ro + jl * .12 * w(61, 1)); f = 1 + abs(ro) * .031 + jl * .004; c.scale(f, f); c.translate(-960 + jl * 3.2 * w(71, 0), -540 + jl * 3.6 * w(58, 1)); p = AN.Pen(c); F = lambda k: [f_(p, V, min(1., (t - t0) / n), t - t0) for t0, n, f_, b in s['fx'] if b == k and t0 <= t < t0 + n]
-    c.save(); c.scale(K, K); FX.pass_(c, V, T); F(1); c.restore(); gone = s['gol'] is None
+    c.save(); c.scale(K, K); FX.pass_(c, V, T); NA.put(c, K); F(1); c.restore(); gone = s['gol'] is None
     for a in order(s) + [None]:
         if not gone and (a is None or a.z <= 14):
             gp, gx = gpose(s['gol'], t); X, Y = V.at((gx, 3)); FX.shadow(p, X * K, Y * K, 62 * z * K); L = c; c.save(); AN.giant(c, X * K, Y * K, z * K, t=T, **gp); c.restore(); gone = True
@@ -187,21 +188,12 @@ def spoken(): W_ = words_().WORD; return [(.36, 15), (at_('volley') + .78, 16), 
 @lru_cache(1)
 def words_(): import opening as O; O.CALLS[:] = [(SUN - O.WORD[11], 11) + CARD[1:]]; return O
 def final(kind, T):
-    img = DRAW[kind](T); O = words_(); X = np.empty((H, W, 3), np.uint8); X[:] = (255, 0, 255); g_ = O.card(X, T)
+    O = words_(); qn = T - (SUN - O.WORD[11]); an = kind == 'anime' and 0 <= qn < 1.1; NA.call(CARD[0], qn if an else -1, 1.1); img = DRAW[kind](T); img = NA.light(img, CARD[0], qn, 1.1) if an else img; NA.NOW[0] = None; X = np.empty((H, W, 3), np.uint8); X[:] = (255, 0, 255); g_ = O.card(X, T)
     if (g_ != X).any():
         m = (g_ != X).any(2)
         if kind == 'pixel': b = np.repeat(np.repeat(g_, 4, 0), 4, 1); k = np.repeat(np.repeat(m, 4, 0), 4, 1); img = img.copy(); img[k] = b[k]
-        else: img = title_card(img, CARD[0], T - (SUN - O.WORD[11]))
     e = min(1, (LEN - T) / .25); return img if e >= 1 else (img * max(0, e)).astype(np.uint8)
-import brand as BR; INK_ = BR.INK
-def title_card(img, s, q, l=1.0, cols=((255, 246, 150), (255, 176, 40), (236, 60, 30), (120, 20, 20))):   # brushed letters that slam in from the front, on a torn band
-    if not 0 <= q < l: return img
-    S = AN.surface(); c = S.getCanvas(); c.drawImage(skia.Image.fromarray(np.dstack([img, np.full(img.shape[:2], 255, np.uint8)]), colorType=skia.kRGBA_8888_ColorType), 0, 0); p = AN.Pen(c); f = skia.Font(skia.Typeface.MakeFromFile(FONT_), 230); f.setSkewX(-.22); f.setEmbolden(True); w = f.measureText(s); k = 1 + 2.2 * max(0, 1 - q / .10) ** 2; a = min(1, (l - q) / .14); c.translate(960, 880); c.rotate(-3.5); c.scale(k, k); j = np.random.default_rng(4); e = min(1, q / .07)
-    BR.strip(p, w / 2, e, a, cols[3]); b = skia.TextBlob.MakeFromString(s, f)
-    for wd, col, dx in ((38, cols[3], 8), (20, INK_, 0), (0, None, 0)): c.drawTextBlob(b, -w / 2 + dx, 72 + dx, skia.Paint(AntiAlias=True, Alphaf=a, Color=C4(col or (255, 255, 255), a), Style=skia.Paint.kStroke_Style if wd else skia.Paint.kFill_Style, StrokeWidth=wd, StrokeJoin=skia.Paint.kRound_Join, Shader=None if wd else skia.GradientShader.MakeLinear([(0, -90), (0, 80)], [C4(z) for z in cols[:3]], [0, .5, 1.])))
-    BR.stamp(c, w / 2 + 128, -6, 62, q - .10, a); return np.asarray(S.toarray())[..., 2::-1].copy()
 from anime import C4
-import glob; FONT_ = next(iter(sorted(glob.glob(os.path.join(D, '..', '**', 'Bangers*.ttf'), recursive=True)) or sorted(glob.glob('/usr/share/fonts/**/*Bold.ttf', recursive=True))), None)
 def check():
     bad = []
     for s in S_:

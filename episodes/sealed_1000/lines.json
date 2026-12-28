@@ -328,5 +328,56 @@
    3
   ],
   "pause": 0.7
+ },
+ {
+  "who": "nar",
+  "text": "They got the statues.|They got the songs.",
+  "say": "They got the statues. They got the songs.",
+  "act": "dry, a little bitter, a storyteller, at an easy pace",
+  "voice": "dain",
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "pause": 0.35
+ },
+ {
+  "who": "nar",
+  "text": "I got a broom.",
+  "say": "I got a broom.",
+  "act": "deadpan, dry joke, short",
+  "voice": "dain",
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "who": "nar",
+  "text": "And nobody knows|who is sweeping their yard.",
+  "say": "And nobody knows... who is sweeping their yard.",
+  "act": "low, quiet, dangerous, with a small smile",
+  "voice": "dain",
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "pause": 0.35
+ },
+ {
+  "who": "nar",
+  "text": "The whole story is on my channel.|Come and see what happens when they find out.",
+  "say": "The whole story is on my channel. Come and see what happens... when they find out.",
+  "act": "warm, close, inviting, a small smile, talking to one person",
+  "voice": "dain",
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "pause": 0.4
  }
 ]

@@ -20,12 +20,15 @@
   - Great blows, 28 Dec (`brand.hit`): the broken screen comes **once** per film (last punch). The others: `focus` (manga lines from the edges), `press` (a ring of air bends the picture), `ink` (brush drops), `cubes` (blocks thrown at the lens), `echo` (the picture jumps, ghosts stay), `cut` (two halves slide). Which one where: `big_hit(` in `opening_anime.py`, `HITS` in `team.py`.
   - New design of the five, 28 Dec (`anime.head`, `HAIR`, `BACK`, `FRONT`, `locks`): the director's black-hoodie sheet is the reference for the drawing only (small head on a tall body, long eyes, layered messy hair, loose clothes); the people stay ours. **No pointed chins**, also not in the close-ups. Aldric's hair is blown back like a mane: never spikes straight up, that looks like a known character.
   - Feelings: `FEEL` (battle) and `mood=` per moment. Nobody smiles without a reason.
-  - Fonts: Alegreya Sans and Cinzel Decorative, SIL OFL, licences in `fonts/`.
+  - Fonts: Alegreya Sans, Cinzel Decorative and Protest Revolution, SIL OFL, licences in `fonts/`.
   - `puppet.py` poses now also take `bend` (back), `twist` (shoulders against hips), `yaw` (turn) and `roll` (somersault).
 - `circles.py`: six magic circles, one per power. `lens.py`: the camera: every shot has one path, shakes are pulses on top of it. `finish.py`: the last punch, step by step.
 - Voices: `lines.json` (who, what, how it is acted, chosen seed) and `speak.py design|takes|pick`; VoxCPM2 on our own computer. The two invented voices are `voices/dain.wav` and `voices/aldric.wav`. `pick` also writes `voice/word.json`, so that the last word of a called attack lands on its blow. Everything is free and local; videos and voices stay out of git.
 
 - **Part 2 (28 Dec)**: `part2_anime.py check | still T out.png | sheet out.png [shot ...] | part k out.mp4 | mix out.wav`. Every shot's length follows the voice that speaks in it; the training is cut in beats of `fight_drums` (152 a minute, `BT`). `king.py`: ash-grey skin, small round glasses, one horn mended with gold, always polite. `cell(marks=)` = strokes on the wall. `speak.py`: always keep `max_len`, a slow voice can run on for ever without it.
+
+- **Names of attacks (28 Dec, `names.py`)**: no strip, no box (the director: "like a PowerPoint"). Brush letters made of the attack: sun fire, ember fire, wind, starlight. They land one by one, stand in the sky behind the fighters (`put`), or low in front when the sky is full (`front`), light the picture (`light`) and are eaten away by their own fire. Places: `PLACE`. Needs `opencv-python-headless`.
+- **Trailer Short (28 Dec)**: `trailer_short.py check | still | sheet | part | mix`, `trailer_score.py`. Upright 1080x1920, finished shots drawn again for a phone (`upright`), last line sends people to the channel (the director's wish). Goes up only when the film is up.
 
 ## Credits for the description when posted
 Voices made with VoxCPM2 (OpenBMB, Apache-2.0). They belong to nobody real.
