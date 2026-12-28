@@ -380,5 +380,103 @@
   "voice": "dain",
   "pause": 0.4,
   "seed": 2
+ },
+ {
+  "who": "puppet",
+  "text": "And who ran away,|children?",
+  "say": "And who ran away... children?",
+  "act": "a loud cheerful street puppet player, teasing his audience, rolling the words",
+  "voice": "puppet",
+  "pause": 0.4,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "seed": 1
+ },
+ {
+  "who": "kids",
+  "text": "DAIN! DAIN! DAIN!",
+  "say": "Dain! Dain! Dain!",
+  "act": "shouting with joy together, laughing, very loud",
+  "voice": "boy",
+  "pause": 0.2,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "seed": 1
+ },
+ {
+  "who": "brother",
+  "text": "Don't be such a dain!",
+  "say": "Don't be such a dain!",
+  "act": "mocking his little brother, laughing, a cheeky boy",
+  "voice": "boy",
+  "pause": 0.3,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "seed": 1
+ },
+ {
+  "who": "nar",
+  "text": "They hadn't forgotten me.|That would have been kinder.",
+  "say": "They hadn't forgotten me. ... That would have been kinder.",
+  "act": "low, dry, hurt underneath, slow, holding it in",
+  "voice": "dain",
+  "pause": 0.7,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "seed": 1
+ },
+ {
+  "who": "aldric",
+  "text": "The gold has stopped.|Something is wrong with the lock.|Find out. Quietly.",
+  "say": "The gold has stopped. Something is wrong with the lock. Find out. ... Quietly.",
+  "act": "under his breath, frightened but hiding it, cold, giving an order",
+  "voice": "aldric",
+  "pause": 0.5,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "seed": 1
+ },
+ {
+  "who": "nar",
+  "text": "I could have ended it right there.|One step, one punch.",
+  "say": "I could have ended it right there. One step... one punch.",
+  "act": "very low, cold, full of hatred, teeth together",
+  "voice": "dain",
+  "pause": 0.5,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "seed": 1
+ },
+ {
+  "who": "nar",
+  "text": "But half a million people|were standing on the lid.",
+  "say": "But half a million people... were standing on the lid.",
+  "act": "quiet, tired, letting the anger go, bitter",
+  "voice": "dain",
+  "pause": 0.5,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "seed": 1
  }
 ]

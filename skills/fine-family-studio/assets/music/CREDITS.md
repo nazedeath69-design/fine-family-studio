@@ -31,3 +31,6 @@
 - `music/fight_commodus.mp3`: "Defying Commodus" by Matthew Pablo, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Re-encoded, peak set. Source: https://opengameart.org/content/defying-commodus
 - `music/boss_descent.mp3`: "Dark Descent - Extended Cut" by Matthew Pablo, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Re-encoded, peak set. Source: https://opengameart.org/content/dark-descent-extended-cut
 - `music/boss_loop.mp3`: "Boss Battle Music" by Juhani Junkala (SubspaceAudio), CC0 1.0. Re-encoded, peak set. Source: https://opengameart.org/content/boss-battle-music
+- `music/royal_fanfare.mp3`: "Orchestral Royal Theme Fanfare" by humanoide9000 is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: https://freesound.org/people/humanoide9000/sounds/468924
+- `music/fair_theme.mp3`: "Medieval/RPG Music" by sonically_sound is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: https://freesound.org/people/sonically_sound/sounds/624644
+- `music/amb_market.mp3`: "Medieval market" by Metzik is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), 70 s cut. Source: https://freesound.org/people/Metzik/sounds/371222

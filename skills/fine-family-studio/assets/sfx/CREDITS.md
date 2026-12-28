@@ -164,3 +164,11 @@ Not bundled (attribution-licensed or large): bell (CC BY 4.0), clash3 (CC BY 3.0
 - `hero/chalk.mp3`: "writing - chalk - center 01" by Anthousai, https://freesound.org/people/Anthousai/sounds/398491/
 - `hero/stone_knock.mp3`: "Stone.wav" by danielpodlovics, https://freesound.org/people/danielpodlovics/sounds/530354/
 - `hero/stone_door.mp3`: "Heavy stone door opens 2" by PostProdDog, https://freesound.org/people/PostProdDog/sounds/578491/
+
+## Town, horses, crowd (Freesound, CC0, 28 Dec 2026)
+
+- `hero/hooves.mp3`: "G38-10-Horse Walks on Pavement" by craigsmith, https://freesound.org/people/craigsmith/sounds/437103/ (8.6 s cut, 3.2 steps a second)
+- `hero/kids_cheer.mp3`: "G29-61-Children Cheering" by craigsmith, https://freesound.org/people/craigsmith/sounds/438421/
+- `hero/crowd_cheer.mp3`: "applause cheer medium crowd ext close outdoor festival performance" by kyles, https://freesound.org/people/kyles/sounds/629852/
+- `hero/dog_yawn.mp3`: "Dog Yawn" by qubodup, https://freesound.org/people/qubodup/sounds/827660/
+- `hero/coin_bag.mp3`: "Coin Bag Pickup Drop" by ralph.whitehead, https://freesound.org/people/ralph.whitehead/sounds/565699/
