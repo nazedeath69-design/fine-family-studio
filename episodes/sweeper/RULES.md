@@ -16,6 +16,17 @@ Short rules from the research, and where each one lives in the code. ✔ = page 
 - Start at a disadvantage, use what lies around, show hit and reaction in one picture ([No Film School](https://nofilmschool.com/2014/12/jackie-chans-9-principles-action-comedy)).
 - No weapon through a body: `python3 fight2.py check` must say ok.
 
+**Wide shots (third person)** (28 Dec 2026; most pages below were read as search summaries only)
+- Nobody stands on one flat line: near ones bigger and lower, far ones smaller and hazy, rocks close to the lens at the edges. `staging.View`, `boulders`, `near_rocks`
+- One light for everything: a warm line on the sun's side and the figure's own long shadow on the ground. `staging.lay`
+- Nobody is a statue: breath, weight, a step back and wide eyes when something big lands. `staging.alive`
+- Giants start slowly and end fast, land with a small bounce and push a wave of dust ([Animation Mentor](https://www.animationmentor.com/?p=101320)).
+- Long preparation, short blow, long aftermath; shake the camera along the blow ([Demon Slayer visual grammar](https://jbsiraudin.github.io/blog/demon-slayer-visual-grammar)). A shot of 1 to 2 s is enough.
+
+**Through his own eyes (POV)**
+- Use it for the one moment that must be felt, one second at most, then cut back outside. His own hands stay in the picture and do something ([Animation Mentor](https://www.animationmentor.com/blog/tutorial-animate-first-person-pov-shots/)).
+- The blow pushes the view back and down, it does not spin it ([80.lv](https://80.lv/articles/breakdown-animating-a-first-person-battle-against-a-giant-warrior-bug)). One two-colour drawing on the contact, once per film.
+
 **Weapons**
 - It must be recognisable in solid black, and say who owns it ([Innovecs](https://www.innovecsgames.com/?p=26032)). `weapons.py`
 
@@ -28,6 +39,17 @@ Short rules from the research, and where each one lives in the code. ✔ = page 
 - Old kung fu films hit wood and whip cloth and towels ([Martial Tribes](https://martialtribes.com/?p=9298)): wood and cloth first, steel second.
 - About -14 LUFS; YouTube turns louder films down ([Production Advice](https://productionadvice.co.uk/youtube-loudness/)).
 - Real recordings, no breath, nothing shrill.
+- Everything sounds where it is: left or right as in the picture, with the echo of the place. Giants = the same recording, slower ([Sound Ideas](https://sound-ideas.com/blogs/sound-ideas/the-sound-design-power-of-single-events-composed-of-multiple-closely)). 80 ms of near silence right before every blow. `sealed_1000/score.py`
+
+**Music by scene** (`skills/fine-family-studio/assets/music`, credits beside it). Never two at once; change on a cut; put the piece's own big beat on the blow (`score.tune`)
+| Scene | Piece |
+|---|---|
+| on the road, adventure | `adventure_woodland`, `adventure_sky` |
+| a quiet evening, sad | `night_calm`, `sad_piano` |
+| mystery, something is wrong | `threat_drone`, `suspense` |
+| a normal fight | `fight_commodus`, `fight_drums` |
+| the boss appears, boss fight | `boss_descent`, `boss_loop`, `boss_battle` |
+| victory, the hero of the song | `heroic_arcana`, `climax_anthem` |
 
 **Secretly overpowered hero**
 - The question is never "does he win" but "what does it cost, and what does he do with it" ([Rhyan Aneev ✔](https://rhyananeev.substack.com/p/writing-overpowered-protagonists)).

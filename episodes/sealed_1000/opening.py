@@ -1,8 +1,8 @@
 # Film 1, version 2, the first half minute: the betrayal, the lid, and one fight seen twice.
 # The song and the truth are the SAME fight (one set of keyframes). In the songs the camera is simply never where Dain is.
 #   python3 opening.py check | still T out.png | mix out.wav | all out.mp4        (voices: ../sweeper/speak.py 3)
-from party import *
-import fight2 as F2, json, wave, mixdown as M
+from staging import *
+import fight2 as F2, json, wave
 Q, pose, wind, spark = F2.Q, F2.pose, F2.wind, F2.F1.spark; SW = os.path.join(D, '..', 'sweeper'); MARK = 'SEALED FOR 1,000 YEARS'
 hexr = lambda t: np.array([[int(c[i:i + 2], 16) for i in (0, 2, 4)] for c in t.split()], np.uint8)
 DUSK, WARM, DEEP = hexr('2a1a3a 4a2848 7a3a50 a8504c d0704a eca05a f8c878 fff0b8'), hexr('1c1430 32223f 523852 7c5262 a6766e cc9c80 e8c49a fae6c0'), hexr('05060c 0b0e18 131826 1e2536 2c3446 414a56 6a6a62 a89a70')
@@ -14,7 +14,7 @@ def field(cx, cy, s, T):   # a mountain pass at sunset
     hz = HZ + cy * s; v = .16 + .80 * np.clip(1 - (hz - YY) / 330, 0, 1) ** 1.6; sx, sy = 96 - cx * s * .06, hz - 52; d = np.hypot(XX - sx, YY - sy); v = v + .30 * np.clip(1 - d / 190, 0, 1) + .05 * np.sin(YY * .23 + 2 * np.sin(XX * .011 + YY * .05 + T * .02)); img = dith(v, DUSK); img[d < 25] = (255, 244, 206)
     for j, (sd, a, b, sh_) in enumerate(((31, 62, .10, 2), (47, 40, .2, 1))): top = hz - 12 - a * ridge(sd)[np.clip((np.arange(W) + cx * s * b + 420).astype(int), 0, 1399)]; k = YY > top[None]; img[k] = dith(np.broadcast_to((sh_ + .5 + .9 * (YY - top[None] < 3 + 6 * (j == 0))) / 7, (H, W)), DUSK)[k]
     g = snowground(cx, s); y0 = int(round(hz)); n = min(H - max(0, y0), H - HZ)
-    if n > 0: G = np.zeros((H, W)); a = max(0, y0); G[a:a + n] = g[a - y0:a - y0 + n] if a - y0 + n <= H - HZ else np.pad(g[a - y0:], ((0, n), (0, 0)), 'edge')[:n]; k = YY >= a; img[k] = dith(np.clip(G * .92 + .16 * np.clip(1 - np.abs(XX - sx) / 260, 0, 1) - .04, 0, 1), WARM, .8)[k]
+    if n > 0: G = np.zeros((H, W)); a = max(0, y0); G[a:a + n] = g[a - y0:a - y0 + n] if a - y0 + n <= H - HZ else np.pad(g[a - y0:], ((0, n), (0, 0)), 'edge')[:n]; G[a + n:] = G[a + n - 1]; k = YY >= a; img[k] = dith(np.clip(G * .92 + .16 * np.clip(1 - np.abs(XX - sx) / 260, 0, 1) - .04, 0, 1), WARM, .8)[k]
     return img
 LITE = lambda s=1.: np.clip(1.10 - .22 * (XX / W), .8, 1.1) * s
 def seal_floor(img, x, y, rx, ry, a, T, mask=None):   # the circle, alight, flat on the floor
@@ -39,6 +39,7 @@ def closing(u, q, T):   # from below: the floor closes over him like an eye
     c = 1 - ease(q / 1.55) ** 1.4; img = dith(np.clip(.55 + .4 * (1 - np.hypot((XX - 240) / 260, (YY - 120) / 150)), 0, 1), hexr('1a1020 3a2030 6a3a34 a8623e d8944e f2bc6a ffdf9a fff4d0')); L = Layer(); k = 2.15
     for who, x, lean, p in (('voss', -118, 26, dict(nh=(20, 60), head=20)), ('seris', 112, 30, dict(nh=(16, 62), ang=92)), ('aldric', -58, 26, dict(nh=(8, 50), ang=-86, head=8)), ('mirelle', 50, 40, dict(nh=(40, 26 + 10 * u), fh=(36, 34), prop=None, eye=2))): actor(L, who, x, 1 if x < 0 else -1, dict(lean=lean, **p), 0, k, T, cy=26, seed=x)
     img = put(img, L, .62); h = 118 * c; w = 236.; t = np.clip(1 - ((XX - 240) / w) ** 2, 0, 1); y1, y2 = 128 - h * t, 128 + h * .92 * t; out = (YY < y1) | (YY > y2); e = np.minimum(np.abs(YY - y1), np.abs(YY - y2)); r = blobs((H, W), 5, 6, 2); st = dith(np.clip(.17 + .06 * r + .30 * np.exp(-e / 12) * min(1, c * 2 + .1), 0, 1), DEEP); img = img.copy(); img[out] = st[out]; img[(e < 1.6) & out] = (255, 214, 120); 
+    L = Layer(); g = ease(q / 1.3); reach_(L, 268 - 14 * g + 1.6 * np.sin(T * 13), 236 - 46 * g, 1.02 + .10 * g, .55 + .45 * g, 5 - 4 * g); img = put(img, L, np.clip(.30 + .72 * min(1, c * 1.7) * np.clip(1.25 - np.abs(YY - 128) / 170, 0, 1), .2, 1.05)); img = rim(img, seen(L), .5 * min(1, c * 2))   # his own hand, one second too late
     if c < .02: f = np.clip(1 - (q - 1.5) / .3, 0, 1); img = (img * f).astype(np.uint8)
     return img
 # ---- in the dark
@@ -67,18 +68,18 @@ def title(u, q, T):
     return np.array(im)
 # ---- the fight, once. t in seconds of the fight; positions in units, the giant stands at 170
 SH, SWD, GX = SHIELD, SWORD, 170.
-DAIN = [Q(0, -34, 45, 14, -48, -20, (14, 50), (0, 48), 90, p=SH), Q(.42, -10, 42, 16, -30, 8, (12, 54), (2, 50), 90, p=SH), Q(.74, 12, 40, 2, -6, 28, (9, 74), (7, 66), 90, p=SH, snap=1), Q(.82, 12, 33, 4, -6, 28, (9, 66), (7, 58), 90, p=SH), Q(1.08, 12, 36, 2, -6, 28, (9, 71), (7, 63), 90, p=SH), Q(1.18, 14, 43, 0, -6, 28, (10, 78), (8, 70), 90, p=SH, snap=1), Q(1.7, 20, 46, 2, 10, 28, (13, 46), None, 90, p=SH), Q(2.35, 28, 45, 12, 14, 40, (13, 48), None, 90, p=SH), Q(2.82, 88, 36, -2, 72, 104, (9, 70), (6, 62), 90, p=SH), Q(2.95, 88, 32, 2, 72, 104, (9, 65), (6, 57), 90, p=SH), Q(3.16, 90, 44, 4, 72, 106, (10, 80), (8, 72), 90, p=SH, snap=1), Q(3.6, 88, 46, 0, 80, 95, (13, 46), None, 90, p=SH),
+DAIN = [Q(0, -34, 45, 14, -48, -20, (14, 50), (0, 48), 90, p=SH), Q(.42, -10, 42, 16, -30, 8, (12, 54), (2, 50), 90, p=SH), Q(.74, 26, 40, 8, 2, 42, (9, 74), (7, 66), 90, p=SH, snap=1), Q(.82, 23, 33, 14, 0, 39, (9, 66), (7, 58), 90, p=SH), Q(1.04, 12, 34, 16, -14, 28, (9, 71), (7, 63), 90, p=SH), Q(1.08, 12, 35, 14, -14, 28, (9, 71), (7, 63), 90, p=SH), Q(1.18, 14, 43, 0, -14, 28, (10, 78), (8, 70), 90, p=SH, snap=1), Q(1.7, 20, 46, 2, 10, 28, (13, 46), None, 90, p=SH), Q(2.35, 28, 45, 12, 14, 40, (13, 48), None, 90, p=SH), Q(2.82, 88, 36, -2, 72, 104, (9, 70), (6, 62), 90, p=SH), Q(2.95, 88, 32, 2, 72, 104, (9, 65), (6, 57), 90, p=SH), Q(3.16, 90, 44, 4, 72, 106, (10, 80), (8, 72), 90, p=SH, snap=1), Q(3.6, 88, 46, 0, 80, 95, (13, 46), None, 90, p=SH),
  Q(4.3, 60, 46, 2, 52, 68, (13, 46), None, 90, p=SH), Q(4.80, 60, 46, 0, 52, 68, (13, 46), None, 90, p=SH), Q(4.92, 60, 45, -3, 52, 68, (-2, 80), None, 90, p=SH, snap=1), Q(5.1, 60, 45, -3, 52, 68, (-2, 81), None, 90, p=SH), Q(5.5, 60, 46, 2, 52, 68, (13, 44), None, 90, p=SH), Q(9, 60, 46, 2, 52, 68, (13, 44), None, 90, p=SH)]
 ALD = [Q(0, -88, 45, 6, -98, -80, (14, 60), (-6, 48), 70, p=SWD), Q(.45, -66, 32, 22, -84, -52, (-6, 66), (-2, 60), 130, p=SWD), Q(.90, -40, 134, 4, (-52, 100), (-30, 112), (2, 190), (-2, 186), 125, p=SWD), Q(1.02, -34, 138, 2, (-46, 104), (-24, 114), (2, 196), (-2, 190), 128, p=SWD), Q(1.16, -28, 134, 26, (-48, 102), (-14, 104), (26, 152), (20, 154), -14, p=SWD, snap=1), Q(1.34, -22, 120, 34, (-40, 92), (-8, 86), (18, 116), (12, 120), -66, p=SWD), Q(1.72, -8, 33, 22, -26, 12, (18, 36), (-16, 52), -20, p=SWD), Q(2.1, 6, 46, -4, -6, 14, (16, 92), (-10, 46), 82, p=SWD), Q(2.6, 30, 46, -4, 38, 22, (16, 94), (-10, 46), 84, -1, p=SWD), Q(3.7, 30, 46, -5, 38, 22, (17, 95), (-10, 46), 86, -1, p=SWD), Q(4.3, 4, 46, -4, 12, -4, (15, 92), (-10, 46), 82, -1, p=SWD), Q(5.9, 4, 46, -4, 12, -4, (15, 92), (-10, 46), 82, -1, p=SWD), Q(6.3, 4, 45, -8, 14, -6, (12, 104), (16, 90), 96, -1, p=SWD), Q(9, 4, 45, -8, 14, -6, (12, 104), (16, 90), 96, -1, p=SWD)]
 SER = [Q(0, -118, 46, 2, -126, -110, (15, 56), None, 90, p=COMPASS), Q(2.2, -118, 46, 2, -126, -110, (15, 56), None, 90, p=COMPASS), Q(2.55, -118, 42, -8, -132, -104, (6, 66), (24, 72), 112, p=COMPASS), Q(2.80, -114, 40, 14, -132, -96, (30, 66), (20, 56), 62, p=COMPASS, snap=1), Q(3.5, -114, 41, 10, -132, -96, (28, 64), (18, 54), 66, p=COMPASS), Q(4.2, -118, 46, 0, -126, -110, (15, 56), None, 90, p=COMPASS), Q(6.1, -118, 46, 0, -126, -110, (15, 56), None, 90, p=COMPASS), Q(6.4, -118, 46, -6, -126, -110, (17, 88), (-8, 84), 92, p=COMPASS), Q(9, -118, 46, -6, -126, -110, (17, 88), (-8, 84), 92, p=COMPASS)]
 VOS = [Q(0, -166, 46, 2, -174, -158, (14, 48), None, 90, p=BOW), Q(4.1, -166, 46, 2, -174, -158, (14, 48), None, 90, p=BOW), Q(4.45, -168, 42, -4, -186, -152, (30, 76), (0, 76), 90, p=BOW), Q(4.70, -168, 42, -6, -186, -152, (31, 76), (-6, 77), 90, p=BOW), Q(4.76, -166, 42, 0, -186, -152, (32, 76), (-24, 74), 86, p=BOW, snap=1), Q(5.6, -166, 46, 0, -176, -156, (16, 56), None, 90, p=BOW), Q(6.1, -166, 46, 0, -176, -156, (16, 56), None, 90, p=BOW), Q(6.4, -166, 46, -6, -176, -156, (14, 92), (-6, 82), 90, p=BOW), Q(9, -166, 46, -6, -176, -156, (14, 92), (-6, 82), 90, p=BOW)]
 MIR = [Q(0, -206, 46, 2, -214, -198, (12, 52), None, 90, p=LAMP), Q(6.1, -206, 46, 2, -214, -198, (12, 52), None, 90, p=LAMP), Q(6.5, -206, 46, 6, -214, -198, (14, 56), (18, 66), 90, p=LAMP), Q(9, -206, 46, 6, -214, -198, (14, 56), (18, 66), 90, p=LAMP)]
 #      t     near fist     far fist   lean foot        tilt broken eye
-GIA = [(0, (-66, 226), (66, 66), -6, (-34, 0), 0, 0, 1), (.45, (-64, 230), (66, 66), -9, (-34, 0), 0, 0, 1), (.76, (-150, 119), (64, 74), 8, (-34, 0), 0, 0, 1), (.84, (-150, 111), (64, 74), 9, (-34, 0), 0, 0, 1), (1.08, (-150, 116), (64, 74), 9, (-34, 0), 0, 0, 1), (1.17, (-149, 123), (64, 74), 8, (-34, 0), 0, 0, 1), (1.18, (-149, 123), (64, 74), 8, (-34, 0), 0, 1, 1), (1.6, (-78, 168), (70, 60), -8, (-34, 0), 4, 1, .7), (2.1, (-84, 80), (66, 66), 0, (-34, 0), 0, 1, 1), (2.45, (-56, 150), (66, 90), -4, (-52, 118), 0, 1, 1), (2.84, (-52, 156), (70, 80), 4, (-74, 90), 0, 1, 1), (2.95, (-52, 154), (70, 80), 5, (-74, 85), 0, 1, 1), (3.1, (-54, 154), (70, 82), 4, (-74, 87), 0, 1, 1), (3.18, (-58, 160), (76, 90), -4, (-72, 104), 4, 1, 1), (3.5, (-80, 170), (84, 130), -10, (-60, 90), 17, 1, .6), (4.0, (-84, 80), (60, 80), 4, (-34, 0), 0, 1, 1), (4.7, (-86, 84), (20, 226), -4, (-34, 0), 0, 1, 1), (5.02, (-86, 84), (6, 228), 0, (-34, 0), 0, 1, 1), (5.08, (-80, 96), (20, 226), -6, (-34, 0), 4, 1, 0), (5.45, (-60, 130), (60, 190), -8, (-34, 0), 16, 1, 0), (6.05, (-60, 150), (70, 170), -4, (-34, 0), 88, 1, 0), (9, (-60, 150), (70, 170), -4, (-34, 0), 88, 1, 0)]
+GIA = [(0, (-66, 226), (66, 66), -6, (-34, 0), 0, 0, 1), (.45, (-64, 230), (66, 66), -9, (-34, 0), 0, 0, 1), (.76, (-136, 119), (64, 74), 8, (-34, 0), 0, 0, 1), (.84, (-139, 111), (64, 74), 9, (-34, 0), 0, 0, 1), (1.04, (-150, 114), (64, 74), 11, (-34, 0), 0, 0, 1), (1.08, (-150, 116), (64, 74), 9, (-34, 0), 0, 0, 1), (1.17, (-149, 123), (64, 74), 8, (-34, 0), 0, 0, 1), (1.18, (-149, 123), (64, 74), 8, (-34, 0), 0, 1, 1), (1.6, (-78, 168), (70, 60), -8, (-34, 0), 4, 1, .7), (2.1, (-84, 80), (66, 66), 0, (-34, 0), 0, 1, 1), (2.45, (-56, 150), (66, 90), -4, (-52, 118), 0, 1, 1), (2.84, (-52, 156), (70, 80), 4, (-74, 90), 0, 1, 1), (2.95, (-52, 154), (70, 80), 5, (-74, 85), 0, 1, 1), (3.1, (-54, 154), (70, 82), 4, (-74, 87), 0, 1, 1), (3.18, (-58, 160), (76, 90), -4, (-72, 104), 4, 1, 1), (3.5, (-80, 170), (84, 130), -10, (-60, 90), 17, 1, .6), (4.0, (-84, 80), (60, 80), 4, (-34, 0), 0, 1, 1), (4.7, (-86, 84), (20, 226), -4, (-34, 0), 0, 1, 1), (5.02, (-86, 84), (6, 228), 0, (-34, 0), 0, 1, 1), (5.08, (-80, 96), (20, 226), -6, (-34, 0), 4, 1, 0), (5.45, (-60, 130), (60, 190), -8, (-34, 0), 16, 1, 0), (6.05, (-60, 150), (70, 170), -4, (-34, 0), 88, 1, 0), (6.16, (-66, 158), (74, 180), -4, (-34, 0), 83, 1, 0), (6.27, (-60, 148), (70, 168), -4, (-34, 0), 88, 1, 0), (9, (-60, 150), (70, 170), -4, (-34, 0), 88, 1, 0)]
 def gpose(t):
-    i = max(0, min(len(GIA) - 2, next((j for j, k in enumerate(GIA) if k[0] > t), len(GIA)) - 1)); a, b = GIA[i], GIA[i + 1]; u = float(np.clip((t - a[0]) / (b[0] - a[0]), 0, 1)); e = u ** 2 if (b[0] in (.76, 6.05)) else ease(u); m = lambda q, w: tuple(np.array(q, float) * (1 - e) + np.array(w, float) * e) if isinstance(q, tuple) else q + (w - q) * e
+    i = max(0, min(len(GIA) - 2, next((j for j, k in enumerate(GIA) if k[0] > t), len(GIA)) - 1)); a, b = GIA[i], GIA[i + 1]; u = float(np.clip((t - a[0]) / (b[0] - a[0]), 0, 1)); e = u ** 2.4 if (b[0] in (.76, 6.05)) else ease(u); m = lambda q, w: tuple(np.array(q, float) * (1 - e) + np.array(w, float) * e) if isinstance(q, tuple) else q + (w - q) * e
     return dict(near=m(a[1], b[1]), far=m(a[2], b[2]), lean=m(a[3], b[3]), foot=m(a[4], b[4]), tilt=m(a[5], b[5]), broken=a[6], eye=m(a[7], b[7]) if b[7] else (a[7] if t < 5.08 else 0))
-TEAM = (('mirelle', MIR, 9), ('voss', VOS, 9), ('seris', SER, 6)); FRONT = (('aldric', ALD), ('kaen', DAIN)); EYE = (159., 210.)
+TEAM = (('mirelle', MIR, 130), ('voss', VOS, 70)); NEAR = -46; FEAR = ((.77, 1.), (1.17, .5), (2.85, .9), (3.18, .6), (6.05, 1.)); FRONT = (('aldric', ALD), ('kaen', DAIN)); EYE = (159., 210.)
 def arrow(t):   # low, straight, and wrong, until it meets the rim of a shield
     a, b, c = np.array((-126., 85.)), np.array((56., 99.)), np.array(EYE)
     if 4.76 < t <= 4.95: k = (t - 4.76) / .19; return a + (b - a) * k, b - a
@@ -98,46 +99,55 @@ def smear(img, t, px):   # Aldric's one cut
     O, I_ = [], []
     for i in range(9): x, d, p = pose(ALD, max(1.03, t - .010 * (8 - i))); h = F2.grip(p); v = A(p['ang']); f = lambda r: px((x + d * (h + v * r)[0], (h + v * r)[1])); O.append(f(60)); I_.append(f(60 - 30 * (i / 8) ** 1.3))
     m = Layer().poly(O + I_[::-1])[PAD:PAD + H, PAD:PAD + W]; img = img.copy(); img[m] = (img[m] * .22 + np.array((255, 246, 214)) * .78).astype(np.uint8); return img
-def battle(t, cx, cy, s, T, fg=True, hide=()):
-    jolt = max([np.exp(-(t - a) * 8) * b for a, b in ((.77, 4), (1.17, 4), (2.85, 3), (3.18, 3), (5.07, 2), (6.05, 7)) if t >= a] + [0]) if fg else 0; cx = cx + jolt * np.sin(T * 75) / s; cy = cy + .6 * jolt * np.cos(T * 61) / s; px = lambda q: (240 + (q[0] - cx) * s, GY - (q[1] - cy) * s); img = field(cx, cy, s, T); gp = gpose(t); lf = LITE()
-    B = Layer(); [fig(B, 240 + (x - cx) * s, GY + (cy - dz) * s, s * .94, w_, dict(p, **{k: v for k, v in KIT[w_].items() if k != 'prop'}, wind=wind(k_, t) + .3), d) for w_, k_, dz in TEAM for x, d, p in [pose(k_, t)] if -80 < 240 + (x - cx) * s < W + 80]
-    G = Layer(); giant(G, 240 + (GX - cx) * s, GY + (cy - 3) * s, s, **gp); lean_ = 26 * s
-    gx = GX + (0 if gp['tilt'] < 40 else 90); img = put(img, B, lf); img = put(img, G, lf, [(240 + (gx - cx) * s, GY + (cy - 2) * s, (56 + gp['tilt']) * s)])
+def battle(t, cx, cy, s, T, fg=True, hide=(), frame_=None):   # frame_ = where the shot sits: rocks close to the lens at its two edges
+    jolt = max([np.exp(-(t - a) * 8) * b for a, b in ((.77, 5), (1.17, 4), (2.85, 4), (3.18, 3), (5.07, 2), (6.05, 9)) if t >= a] + [0]) if fg else 0; cx = cx + jolt * np.sin(T * 75) / s; cy = cy + .8 * jolt * np.cos(T * 61) / s; V_ = View(cx, cy, s); px = V_.at; gp = gpose(t); lf = LITE()
+    if t < 6.05: gp['lean'] += .8 * np.sin(T * 1.7)
+    fear = max([b * np.clip((t - a) / .10, 0, 1) * np.exp(-max(0, t - a - .25) * 4) for a, b in FEAR if t > a] + [0]); img = boulders(field(cx, cy, s, T), V_)
+    kit = lambda w_, k_, p: dict(p, **{k: v for k, v in KIT[w_].items() if k != 'prop'}, wind=wind(k_, t) + .35 + .15 * np.sin(T * 3.1))
+    for w_, k_, z in TEAM: x, d, p = pose(k_, t); img = stand(img, V_, w_, x, z, d, alive(kit(w_, k_, p), T, z, fear * (not (w_ == 'voss' and 4.1 < t < 5.6))), lf)
+    G = Layer(); giant(G, *px((GX, 3)), s, **gp); gx = GX + (0 if gp['tilt'] < 40 else 90); img = lay(V.contact(img, *px((gx, 2)), (56 + gp['tilt']) * s, 5, .5), G, lf, px((0, 2))[1])
+    if .765 < t < 1.7: X, Y = px((-14, 0)); X2 = px((min(28., 42 - 14 * ease((t - .765) / .27)), 0))[0]; k = (np.abs(YY - Y - 1) < 1.6 * s) & (XX > X) & (XX < X2 + 30 * s); img[k & (BAYER < .8)] = (92, 58, 76)   # the furrow his heels cut
     for w_, k_ in FRONT:
-        x, d, p = pose(k_, t); X = 240 + (x - cx) * s
-        if w_ in hide or not -90 < X < W + 90: continue
-        L = Layer(); p.update({k: v for k, v in KIT[w_].items() if k != 'prop'}); p['wind'] = wind(k_, t) + .25; w_ == 'kaen' and p.update(behind=cape('jean', 36)); air = min(p['nf'][1], p['ff'][1]); fig(L, X, GY + cy * s, s, w_, p, d); img = put(img, L, lf, [(X, GY + cy * s + 1, 22 * s)] if air < 20 else None)
-    img = rubble(img, t, px, s); P0, F2.F1.PUFF = F2.F1.PUFF, PUFF
-    if abs(cy) < 30: img = np.roll(F2.F1.spray(np.roll(img, -int(cy * s), 0), t, cx, s), int(cy * s), 0) if cy else F2.F1.spray(img, t, cx, s)
-    F2.F1.PUFF = P0; img = smear(img, t, px)
+        x, d, p = pose(k_, t)
+        if w_ in hide: continue
+        if w_ == 'kaen' and .765 < t < 1.1: p['nf'], p['ff'] = ((q[0], 0.) for q in (p['nf'], p['ff']))
+        p = kit(w_, k_, p); w_ == 'kaen' and p.update(behind=cape('jean', 36)); L = Layer(); X, Y = px((x, 0))
+        if not -90 * s < X < W + 90 * s: continue
+        fig(L, X, Y, s, w_, p, d); img = lay(img, L, lf, Y + 1)
+    img = rubble(img, t, px, s)
+    for t0, x, n in PUFF[:-2]: img = dust(img, V_, T, x, (t - t0) / .7, int(n), n, 22 + 2 * n, 6 + n) if t0 < t < t0 + .7 else img
+    img = smear(img, t, px)
     if .78 < t < 1.17:   # the stone cracks here, before anybody cuts anything
         r = np.random.default_rng(2); c = np.array((GX + gp['near'][0], gp['near'][1])); im = Image.fromarray(img); d_ = ImageDraw.Draw(im); g = ease((t - .84) / .25)
         for a in (200, 235, 268, 300, 335): p_ = [c + (0, -24)]; [p_.append(p_[-1] + A(a - 180 + r.uniform(-45, 45)) * 11 * g) for _ in range(4)]; d_.line([px(z) for z in p_], fill=(255, 214, 120), width=max(1, round(s)))
         img = np.array(im)
-    if .765 <= t < .86: X, Y = px((20, 90)); img = spark(img, X, Y, T, 14)
+    if .765 <= t < .86: X, Y = px((34, 90)); img = spark(img, X, Y, T, 14)
     if 1.165 <= t < 1.30: X, Y = px((24, 134)); img = bloom(img, X, Y, 60 * s, (255, 236, 180), .7); img = spark(img, X, Y, T, 18)
-    if 2.55 < t < 3.1: k = ease((t - 2.55) / .2) * (1 - ease((t - 2.85) / .2)); X, Y = px((-72, 84)); d_ = np.hypot((XX - X) / .55, YY - Y) / (24 * s); an = np.arctan2(YY - Y, XX - X) + T * 5; m = ((np.abs(d_ - 1) < .07) | (np.abs(d_ - .72) < .05) | ((np.abs(d_ - .86) < .12) & (np.sin(an * 8) > .85))) & (BAYER < k * 1.2); img[m] = (255, 170, 80); img = bloom(img, X, Y, 46 * s, (255, 120, 50), .5 * k)
-    b = ball(t)
+    if 2.55 < t < 3.1: k = ease((t - 2.55) / .2) * (1 - ease((t - 2.85) / .2)); X, Y = px((-72, 84), NEAR); d_ = np.hypot((XX - X) / .55, YY - Y) / (24 * s); an = np.arctan2(YY - Y, XX - X) + T * 5; m = ((np.abs(d_ - 1) < .07) | (np.abs(d_ - .72) < .05) | ((np.abs(d_ - .86) < .12) & (np.sin(an * 8) > .85))) & (BAYER < k * 1.2); img[m] = (255, 170, 80); img = bloom(img, X, Y, 46 * s, (255, 120, 50), .5 * k)
+    b = ball(t); pb = lambda q, t_: px(q, NEAR * (1 - (t_ - 2.80) / .38)); pa = lambda q: px(q, 70 * np.clip((56 - q[0]) / 182, 0, 1))
     if b is not None:
-        for j in range(6, -1, -1): z = ball(t - .022 * j); z is None or (lambda X, Y, R: img.__setitem__((np.hypot(XX - X, YY - Y) < R * (.9 + .2 * BAYER)), ((180, 52, 38), (232, 96, 44), (255, 176, 74), (255, 244, 190))[min(3, (6 - j) // 2)]))(*px(z), (9 - j) * 1.15 * s)
-        X, Y = px(b); img = bloom(img, X, Y, 50 * s, (255, 130, 50), .6)
+        for j in range(6, -1, -1): z = ball(t - .022 * j); z is None or (lambda X, Y, R: img.__setitem__((np.hypot(XX - X, YY - Y) < R * (.9 + .2 * BAYER)), ((180, 52, 38), (232, 96, 44), (255, 176, 74), (255, 244, 190))[min(3, (6 - j) // 2)]))(*pb(z, t - .022 * j), (9 - j) * 1.15 * s)
+        X, Y = pb(b, t); img = bloom(img, X, Y, 50 * s, (255, 130, 50), .6)
     if 3.17 < t < 3.75:
         q = (t - 3.17) / .58; X, Y = px((124, 158)); r = np.random.default_rng(6); d_ = np.hypot(XX - X, YY - Y) / (s * (14 + 50 * ease(q * 1.6))); n = blobs((H, W), 12, 8, 2) * .22; m = d_ + n
         for th, c in ((1., (150, 44, 40)), (.8, (226, 88, 42)), (.58, (255, 170, 70)), (.34, (255, 240, 186))): img[(m < th * (1.15 - .9 * q)) & (BAYER < 1.5 - 1.3 * q)] = c
         img = bloom(img, X, Y, 90 * s, (255, 130, 50), .6 * (1 - q))
         for a, v, h in r.uniform(0, 1, (34, 3)): z = px((124 + 150 * (a - .5) * q * 1.6, 158 + (120 * v) * q - 90 * q * q * (h + .3))); x, y = map(int, z); 0 <= x < W - 2 and 0 <= y < H - 2 and img[y:y + 2, x:x + 2].__setitem__(slice(None), (255, 190, 90))
     z = arrow(t)
-    if z: p_, v = z; v = v / np.hypot(*v); im = Image.fromarray(img); d_ = ImageDraw.Draw(im); d_.line([px(p_ - v * 46), px(p_ - v * 20)], fill=(255, 214, 130), width=max(1, round(s))); d_.line([px(p_ - v * 24), px(p_)], fill=(255, 252, 226), width=max(2, round(2.2 * s))); img = np.array(im); X, Y = px(p_); img = bloom(img, X, Y, 22 * s, (255, 226, 150), .6)
+    if z: p_, v = z; v = v / np.hypot(*v); im = Image.fromarray(img); d_ = ImageDraw.Draw(im); d_.line([pa(p_ - v * 46), pa(p_ - v * 20)], fill=(255, 214, 130), width=max(1, round(s))); d_.line([pa(p_ - v * 24), pa(p_)], fill=(255, 252, 226), width=max(2, round(2.2 * s))); img = np.array(im); X, Y = pa(p_); img = bloom(img, X, Y, 22 * s, (255, 226, 150), .6)
     if 4.95 <= t < 5.02: X, Y = px((56, 99)); img = spark(img, X, Y, T, 12)
     if 5.065 <= t < 5.2: X, Y = px(EYE); img = bloom(img, X, Y, 44 * s, (255, 240, 200), .8); img = spark(img, X, Y, T, 16)
     if t > 6.05:   # he comes down
         q = (t - 6.05); r = np.random.default_rng(14)
         for a, b_, c in r.uniform(0, 1, (26, 3)): X, Y = px((150 + 230 * a + (a - .5) * 90 * ease(q), 2 + (10 + 46 * b_) * ease(q * 1.5))); R = (6 + 17 * c) * s * (.4 + .8 * ease(q * 2)); m = (np.hypot((XX - X) / 1.3, YY - Y) + 14 * s * DUST < R + 3) & (BAYER < .85 - .55 * q); img[m] = (216, 168, 146) if c > .5 else (172, 124, 118)
-    return snow(img, T, cx * s, wind=14)
+    if t > 6.05: img = dust(dust(img, V_, T, 250, (t - 6.05) / 1.5, 5, 30, 330, 60, left=True), V_, T, 250, (t - 6.12) / 1.6, 6, 18, 420, 30, -60, left=True)
+    if 'seris' not in hide: x, d, p = pose(SER, t); img = stand(img, V_, 'seris', x, NEAR, d, alive(kit('seris', SER, p), T, 5, fear * (not 2.2 < t < 3.6)), lf)
+    if frame_ is not None: img = near_rocks(img, V_, at=[frame_ + e * 236 / (s * 2.6) for e in (-1, 1)])
+    return motes(img, T, cx * s)
 SONG = [(2.2, [(0, .42), (.62, .80), (.95, 1.03), (1.12, 1.165), (1.24, 1.165), (2.2, 1.36)], (-14, -10), (129, 131), (1.62, 1.72)), (.95, [(0, 2.40), (.95, 2.92)], (-92, -84), (0, 0), (1.9, 2.05)), (1.05, [(0, 3.00), (.25, 3.18), (.33, 3.18), (1.05, 3.62)], (96, 100), (131, 133), (1.6, 1.66)), (.95, [(0, 4.40), (.7, 4.70), (.95, 4.86)], (-142, -132), (0, 0), (1.95, 2.1)), (1.05, [(0, 4.99), (.16, 5.07), (.28, 5.07), (1.05, 5.36)], (104, 112), (142, 142), (1.7, 1.75)), (1.65, [(0, 6.7), (1.65, 8.3)], (62, 62), (0, 0), (2.15, 2.3))]
-TRUE = [(2.55, [(0, .40), (.36, .765), (.50, .765), (1.45, 1.10), (1.62, 1.17), (1.74, 1.17), (2.55, 2.0)], (6, 12), (12, 8), (.98, 1.04)), (2.2, [(0, 2.40), (.55, 2.845), (.66, 2.845), (1.2, 3.08), (1.32, 3.18), (1.42, 3.18), (2.2, 3.85)], (30, 38), (8, 8), (.97, 1.01)), (2.5, [(0, 4.5), (.4, 4.76), (.95, 4.95), (1.05, 4.95), (1.35, 5.07), (1.45, 5.07), (1.95, 5.9), (2.05, 6.05), (2.5, 6.5)], (14, 66), (8, 8), (.99, .94))]
+TRUE = [(1.05, [(0, .02), (.35, .40), (1.05, .66)], (-22, 6), (12, 10), (.86, 1.04)), (1.95, [(0, .775), (.12, .775), (.75, 1.10), (.88, 1.17), (1.02, 1.17), (1.95, 1.95)], (14, 6), (6, 26), (1.75, 1.4)), (2.1, [(0, 2.40), (.5, 2.845), (.62, 2.845), (1.15, 3.08), (1.27, 3.18), (1.38, 3.18), (2.1, 3.75)], (78, 64), (4, 14), (1.45, 1.12)), (.6, [(0, 4.40), (.42, 4.70), (.6, 4.78)], (-176, -168), (0, 2), (2.2, 2.35)), (2.3, [(0, 5.07), (.1, 5.07), (.75, 5.9), (.92, 6.05), (2.3, 7.2)], (108, 160), (27, 27), (.86, .76))]
 def piece(R, hide=()):
-    def f(u, q, T): _, tm, cx, cy, s = R; e = ease(u); a = float(np.interp(q, *zip(*tm))); b = float(np.interp(np.floor(q * 15 + 1e-6) / 15, *zip(*tm))); return battle(b if abs(a - float(np.interp(q + .03, *zip(*tm)))) < .024 else a, *(float(k[0] + (k[1] - k[0]) * e) for k in (cx, cy, s)), T, hide=hide)
+    def f(u, q, T): _, tm, cx, cy, s = R; e = ease(u); a = float(np.interp(q, *zip(*tm))); b = float(np.interp(np.floor(q * 15 + 1e-6) / 15, *zip(*tm))); return battle(b if abs(a - float(np.interp(q + .03, *zip(*tm)))) < .024 else a, *(float(k[0] + (k[1] - k[0]) * e) for k in (cx, cy, s)), T, hide=hide, frame_=(cx[0] + cx[1]) / 2 if max(s) < 1.3 else None)
     return f
 def song_look(fn):   # an old painting: warm, framed in gold
     def f(u, q, T): img = fn(u, q, T); img = np.clip(img * np.array((1.06, .98, .80)) + (14, 8, 0), 0, 255).astype(np.uint8); b = np.minimum(np.minimum(XX, W - 1 - XX), np.minimum(YY, H - 1 - YY)); img[b < 9] = (44, 22, 26); img[(b == 8) | (b == 5)] = (226, 168, 76); img[(b < 8) & (b > 5) & ((XX + YY) % 12 < 3)] = (226, 168, 76); return img
@@ -146,16 +156,64 @@ def back_(u, q, T):   # the same minute, backwards, and the camera steps back
     t = 6.6 * (1 - ease(u)) + .4 * ease(u); img = battle(t, 20, 0, 1.0, T, False); r = np.random.default_rng(int(T * 30)); [img.__setitem__(slice(y, y + h), np.roll(img[y:y + h], d, 1)) for y, h, d in zip(r.integers(0, H - 14, 7), r.integers(2, 12, 7), r.integers(-26, 26, 7))]; img[(YY % 3) == 0] = (img[(YY % 3) == 0] * .72).astype(np.uint8); return img
 def cheer(u, q, T): return battle(6.6 + q, 22 - 6 * u, 0, 1.5 + .06 * u, T)
 def turns(u, q, T):   # he saw it
-    img = np.asarray(Image.fromarray(field(-40, 0, 2.2, T)).filter(ImageFilter.GaussianBlur(2.4))).copy(); return snow(put(img, aldric_face(lid=.6 if q < .5 else .4, look=0 if q < .45 else 7, mouth=2 if q < .3 else 3 if q < .85 else 0, brow=.3 if q < .8 else -.5, x=-10, y=2), LITE(.96)), T, wind=14)
-def deadpan(u, q, T): img = np.asarray(Image.fromarray(field(60, 0, 2.2, T)).filter(ImageFilter.GaussianBlur(2.4))).copy(); return snow(put(img, face('kaen', lid=.4, look=-6, mouth=0 if not .2 < q < 1.0 else mouth(8, T), x=8, y=2), LITE(.96)), T, wind=14)
-SHOTS = [(1.65, pinned), (1.15, smile), (1.75, closing), (1.1, eyes), (4.75, lid), (1.35, title)] + [(r[0], song_look(piece(r, ('aldric',) if i in (2, 4) else ()))) for i, r in enumerate(SONG)] + [(1.0, back_)] + [(r[0], piece(r)) for r in TRUE] + [(1.35, cheer), (1.1, deadpan), (1.5, turns)]
-_t = np.cumsum([0] + [q[0] for q in SHOTS]); LEN = float(_t[-1]); st = lambda i: float(_t[i])
-LINE = json.load(open(f'{SW}/lines3.json')); DUR_ = json.load(open(f'{SW}/voice3/dur.json')); SAY = [(.35, 0), (st(3) + .75, 1), (st(6) + .35, 2), (st(7) + .15, 3), (st(9) + .15, 4), (st(11) + .15, 5), (st(12) + .05, 6), (st(16) + .05, 7), (st(17) + .12, 8)]
+    img = np.asarray(Image.fromarray(field(-40, 0, 2.2, T)).filter(ImageFilter.GaussianBlur(2.4))).copy(); return motes(put(img, aldric_face(lid=.6 if q < .5 else .4, look=0 if q < .45 else 7, mouth=2 if q < .3 else 3 if q < .85 else 0, brow=.3 if q < .8 else -.5, x=-10, y=2), LITE(.96)), T)
+def deadpan(u, q, T): img = np.asarray(Image.fromarray(field(60, 0, 2.2, T)).filter(ImageFilter.GaussianBlur(2.4))).copy(); return motes(put(img, face('kaen', lid=.4, look=-6, mouth=0 if not .2 < q < 1.0 else mouth(8, T), x=8, y=2), LITE(.96)), T)
+LOW = View(60, 14, 2.)   # his own eyes: the ground line lies low, everybody else is tall
+def travel(u, q, T):   # five of us, the evening before
+    V_ = View(-64 + STRIDE * 1.15 * q, 2 + 3 * u, 1.18 + .06 * u); cx = V_.cx; img = boulders(field(cx, V_.cy, V_.s, T), V_); go_ = STRIDE * 1.15 * q
+    for who, x, z, f in sorted((('aldric', 42, 0, 0), ('seris', -12, 60, .37), ('voss', -62, 110, .61), ('mirelle', -112, 0, .22), ('kaen', -166, -34, .8)), key=lambda a: -a[2]):
+        p = dict(walk(1.15 * q + f, who), **KIT[who]); who == 'seris' and p.update(nh=(15, 63)); who == 'kaen' and p.update(behind=pack, lean=9); p['wind'] = .45 + .2 * np.sin(T * 3 + x); img = stand(img, V_, who, x + go_, z, 1, p, LITE())
+    return motes(near_rocks(img, V_), T, cx)
+RISE = 1.45
+def boss(u, q, T):   # and what stood in the pass; seen from where Dain stood
+    e = .16 * ease(q / .35) + .84 * ease((q - .45) / (RISE - .45)) ** 1.6; sh_ = (3.2 * (q < RISE) * min(1, q * 6) + 7 * np.exp(-max(0, q - RISE) * 6) * (q > RISE)); jx, jy = sh_ * np.sin(T * 71), .8 * sh_ * np.cos(T * 53); s = 1.0 + .07 * ease((q - RISE) / 1.1); V_ = View(60 + jx / 2, 14 + jy / 2, 2.); img = boulders(field(V_.cx, V_.cy, 2., T), V_); gy = HZ + 28 + jy + 22
+    L = Layer(); eye = 0 if q < RISE + .10 else (1.5 if q < RISE + .2 else 1.); X, Y = giant_front(L, 252 + jx, gy + 262 * s * (1 - e), .86 * s, eye, 0, ((-90, 60), (90, 60))); L.m[L.yy > gy] = 0; img = lay(img, L, LITE(.92), gy)
+    if eye: img = bloom(img, X, Y, 60, (255, 90, 50), .5)
+    r = np.random.default_rng(7)
+    for a, b, c, f in r.uniform(0, 1, (34, 4)):   # the ground breaks and falls off him
+        t0 = .1 + 1.2 * f; k = q - t0
+        if 0 < k < 1.1: x, y = 252 + 230 * (a - .5) * (1 + .6 * k), gy - (60 + 150 * b) * k + 210 * k * k; rr = 3 + 7 * c; y < gy + 6 and (lambda im: (ImageDraw.Draw(im).polygon([(x + rr * np.cos(w_ + 9 * k), y + rr * np.sin(w_ + 9 * k)) for w_ in np.arange(0, 6.2, 1.25)], fill=(74, 48, 74), outline=(30, 16, 34)), img.__setitem__(slice(None), np.array(im))))(Image.fromarray(img))
+    for i_, (a, b) in enumerate(((.05, 1.3), (.5, 1.5), (1.35, 1.2))): img = dust(img, View(0, 14, 1.), T, 12, (q - a) / b, 20 + i_, 22, 190, 34)
+    if q > RISE + .25:   # his name
+        k = ease((q - RISE - .25) / .16); im = Image.fromarray(img); g = ImageDraw.Draw(im); g.fontmode = '1'; w = 190 * k; g.rectangle([240 - w, 226, 240 + w, 264], fill=(14, 8, 18)); g.line([(240 - w, 226), (240 + w, 226)], fill=(214, 150, 60)); g.line([(240 - w, 264), (240 + w, 264)], fill=(214, 150, 60)); f_ = fnt(16, font='PressStart2P-Regular.ttf'); n_ = 'THE GATEKEEPER'
+        if k > .95: g.text((240 - round(g.textlength(n_, f_) / 2), 232), n_, fill=(246, 226, 180), font=f_); g.rectangle([80, 254, 400, 259], fill=(60, 16, 24)); g.rectangle([80, 254, 80 + 320 * ease((q - RISE - .4) / .4), 259], fill=(214, 60, 44))
+        img = np.array(im)
+    return motes(img, T, 0)
+HIT = .60
+def povfist(u, q, T):   # the same fist, from behind the shield
+    hit = q - HIT; k = np.exp(-max(0, hit) * 7) * (hit >= 0); jx, jy = 9 * k * np.sin(T * 67), 16 * k + 4 * k * np.cos(T * 83); push = 10 * ease(max(0, hit) / .3); V_ = View(60 + jx / 3, 16 + jy / 3, 2. - .012 * push); img = boulders(field(V_.cx, V_.cy, V_.s, T), V_); L = Layer(); s = .98 + .10 * ease(q / HIT); giant_front(L, 262 + jx, 240 + jy, s, 1., 10 * ease(q / HIT), ((-88, 60), (60, 60)), (1, 0)); img = lay(img, L, LITE(.95), 238)
+    e = ease(q / .24) if q < .24 else 1.; z = np.clip((q - .24) / (HIT - .24), 0, 1) ** 2.6; back_f = np.array((372 + 22 * e, 88 - 34 * e)); p = back_f * (1 - z) + np.array((250., 128.)) * z + (jx, jy); fs = .92 + 4.5 * z; sh0 = np.array((262 + 70 * s + jx, 240 - 168 * s + jy))
+    A_ = Layer(); n = Pen(A_, 0, 0, 1., 1, (-.5, -.8)); a, b = (sh0[0], -sh0[1]), (p[0], -p[1]); mid = ((a[0] + b[0]) / 2 + 26 * (1 - z), (a[1] + b[1]) / 2 - 18 * (1 - z)); n.paint(n.limb([a, mid, b], (13 * s, 13 + 6 * z, 17 + 40 * z)), 'metal', .36, 12, .26); fist_(Pen(A_, *p, float(fs), 1, (-.5, -.8)), .50); outline(A_); img = lay(img, A_, LITE(1.), None)
+    if .1 < z < 1: img = lines(img, *p, T, .5 + z, 60 + 90 * z)
+    r = ease((q - .38) / .18); w = .9 * np.sin(T * 40) * (hit > 0) * (1 - push / 14); L = Layer(); shield_in(L, 236 + jx * 1.3 + w, 150 + 250 * (1 - r) + 14 * k + 3 * np.sin(T * 2), 1.16 + .10 * k)
+    if r > .01:
+        if hit >= 0: img = bloom(img, 238, 140, 190, (255, 206, 130), .8 * k)
+        img = rim(put(img, L, np.clip(.66 + .30 * k + .10 * (XX / W), .4, 1.1)), seen(L), .7)
+    if hit >= 0:   # what gets past the rim: grit and dust, straight at us
+        for a, b, c in np.random.default_rng(2).uniform(0, 1, (30, 3)): d_ = 140 + 330 * hit * (1 + b); x, y = 238 + d_ * np.cos(a * 6.283) * 1.1, 146 + d_ * np.sin(a * 6.283) + 160 * hit * hit; rr = 1.5 + 5 * c + 9 * hit * c; im = Image.fromarray(img); ImageDraw.Draw(im).polygon([(x + rr * np.cos(w_ + 11 * hit * b) * (1 - .3 * (i_ % 2)), y + rr * np.sin(w_ + 11 * hit * b)) for i_, w_ in enumerate(np.arange(0, 6.2, 1.25))], fill=(74, 58, 82) if c < .7 else (150, 104, 104), outline=(30, 16, 34)); img = np.array(im)
+    return strike(img) if 0 <= hit < 1.5 / 30 else motes(img, T)
+GL, END = .36, .74
+def arrowcam(u, q, T):   # behind the arrow: it goes wrong, meets a shield, and is right
+    a = np.clip(q / GL, 0, 1); b = np.clip((q - GL) / (END - GL), 0, 1); k = np.exp(-max(0, q - GL) * 9) * (q >= GL); w = 1.4 * np.sin(T * 47); gs = .40 + .22 * a + 3.4 * b ** 2.2; hx, hy = 250 * (1 - b) + 240 * b + 9 * k * np.sin(T * 70), (118 - 14 * a) * (1 - b) + 132 * b + 12 * k; gy = hy + 207 * gs
+    img = field(20 + 10 * a, (gy - GY) / (1 + gs) * (1 - b) + 46 * b, 1 + gs, T); L = Layer(); giant_front(L, hx, gy, gs, 1. + .25 * b, 0, ((-92, 70), (92, 70))); img = lay(img, L, LITE(.98), gy); img = bloom(img, hx, hy, 30 + 90 * b, (255, 90, 50), .5)
+    ds = .62 + 1.75 * a ** 2 + 5 * b
+    if b < .35: L = Layer(); x, d, p = pose(DAIN, 4.92); p = dict(p, eye=1, wind=.4, behind=cape('jean', 36)); fig(L, 232 - 18 * a - 420 * b, 206 + 74 * a + 300 * b, ds, 'kaen', p, 1); img = lay(img, L, LITE(), 206 + 74 * a + 300 * b)
+    img = lines(img, hx, hy, T, .5 + .8 * b, 110)
+    ang = np.array((44 - 60 * a, 118 - 6 * a)) if q < GL else np.array((6 + 26 * np.exp(-(q - GL) * 6) * np.cos((q - GL) * 60), 104.)); tip = np.array((hx * .55 + 118 - 14 * a, hy + 30 - 16 * b + w)); tail = tip + ang * 1.25; v = tip - tail; im = Image.fromarray(img); g = ImageDraw.Draw(im)   # the arrow: light, thick at our end
+    n = np.array((-v[1], v[0])) / np.hypot(*v); P_ = lambda f_, o: tuple(tail + v * f_ + n * o); g.polygon([P_(0, -7), P_(.9, -2), P_(.9, 2), P_(0, 7)], fill=(255, 214, 130)); g.polygon([P_(0, -3), P_(.92, -1), P_(.92, 1), P_(0, 3)], fill=(255, 252, 226)); g.polygon([P_(1.06, 0), P_(.86, -7), P_(.90, 0), P_(.86, 7)], fill=(255, 252, 226))
+    for o in (-1, 1): g.polygon([P_(.05, 5 * o), P_(-.02, 30 * o), P_(.24, 26 * o), P_(.42, 4 * o)], fill=(246, 226, 180), outline=(120, 74, 60))
+    img = bloom(np.array(im), *tip, 34, (255, 226, 150), .6)
+    if 0 <= q - GL < .12: img = spark(bloom(img, *tip, 110, (255, 240, 200), .7), *tip, T, 40)
+    if q >= END: img = bloom(img, hx, hy, 260, (255, 236, 190), .9)
+    return img
+CUTS = [('pinned', 1.65, pinned), ('smile', 1.15, smile), ('closing', 1.75, closing), ('eyes', 1.1, eyes), ('lid', 4.75, lid), ('title', 1.35, title), ('travel', 2.6, travel), ('boss', 2.75, boss)] + [(f's{i}', r[0], song_look(piece(r, ('aldric',) if i in (2, 4) else ()))) for i, r in enumerate(SONG)] + [('back', 1.0, back_), ('t0', TRUE[0][0], piece(TRUE[0])), ('fist', .95, povfist), ('t1', TRUE[1][0], piece(TRUE[1])), ('t2', TRUE[2][0], piece(TRUE[2])), ('t3', TRUE[3][0], piece(TRUE[3], ('seris',))), ('arrow', .80, arrowcam), ('t4', TRUE[4][0], piece(TRUE[4])), ('cheer', 1.35, cheer), ('dead', 1.1, deadpan), ('turns', 1.5, turns)]
+SHOTS = [c[1:] for c in CUTS]; NAME = {c[0]: i for i, c in enumerate(CUTS)}; _t = np.cumsum([0] + [q[0] for q in SHOTS]); LEN = float(_t[-1]); st = lambda n: float(_t[NAME[n]])
+LINE = json.load(open(f'{SW}/lines3.json')); DUR_ = json.load(open(f'{SW}/voice3/dur.json')); SAY = [(.35, 0), (st('eyes') + .75, 1), (st('travel') + .45, 9), (st('s0') + .35, 2), (st('s1') + .15, 3), (st('s3') + .15, 4), (st('s5') + .15, 5), (st('back') + .05, 6), (st('cheer') + .05, 7), (st('dead') + .12, 8)]
 INKS = dict(F2.INKS, gao=(255, 226, 150), kaen=(150, 200, 255))
 def mouth(i, T): w = wave.open(f'{SW}/voice3/{i:02d}.wav'); a = np.abs(np.frombuffer(w.readframes(w.getnframes()), np.int16)).astype(float); sr = w.getframerate(); t = T - dict((b, a_) for a_, b in SAY)[i]; q = a[max(0, int((t - .03) * sr)):max(1, int((t + .05) * sr))]; return 0 if t < 0 or not len(q) else int(q.mean() > .10 * a.max()) + int(q.mean() > .24 * a.max())
 def frame(T): i = min(len(SHOTS) - 1, int(np.searchsorted(_t, T + 1e-6, 'right') - 1)); q = T - _t[i]; return SHOTS[i][1](float(np.clip(q / SHOTS[i][0], 0, 1)), q, T)
 F2.SAY, F2.LINE, F2.DUR_, F2.INKS, F2.LEN, F2.MARK = SAY, LINE, DUR_, INKS, LEN, ''
-final = lambda T: F2.words(frame(T), T, 236 if st(6) <= T < st(12) else 246)   # inside the gold frame of the song
+final = lambda T: F2.words(frame(T), T, 236 if st('s0') <= T < st('back') else 246)   # inside the gold frame of the song
 def real(R, t): return next(a[0] + (b[0] - a[0]) * (t - a[1]) / max(1e-6, b[1] - a[1]) for a, b in zip(R[1], R[1][1:]) if a[1] <= t <= b[1] and b[1] > a[1])   # when in the shot a moment of the fight is seen
 def check():
     bad = []; g = lambda t: gpose(t); sx = lambda t: (lambda x, d, p: np.array((x + d * F2.grip(p)[0], F2.grip(p)[1])))(*pose(DAIN, t))
@@ -170,34 +228,7 @@ def check():
     for R, n in ((SONG[0], 'fist'), (SONG[2], 'fire'), (SONG[4], 'eye')):   # Dain must not be in the song
         for q in np.arange(0, R[0], .1): t = float(np.interp(q, *zip(*R[1]))); u = ease(q / R[0]); cy, s = (k[0] + (k[1] - k[0]) * u for k in (R[3], R[4])); top = max(sx(t)[1] + 19, pose(DAIN, t)[2]['hip'][1] + 66); GY - (top - cy) * s < H - 1 and bad.append(('Dain in the song', n, round(t, 2), round(float(GY - (top - cy) * s))))
     print('ok' if not bad else 'FAULTS', round(LEN, 2), 's', *bad, sep='\n'); return bad
-def mix(wav):   # every contact gets its crack on the frame, the music steps aside just before it
-    from mixdown import load, put, fade, low, snap, pitch, master, R, LIB, HL
-    n = round(LEN * R); bed, m, v = (np.zeros((n, 2), np.float32) for _ in range(3)); s = lambda t: int(t * R); P1 = f'{LIB}/sfx/p1/'; B = lambda t, a, db: put(bed, t, a, db, False); go = lambda t, a, db, peak=True: put(m, t, a, db, peak); cut = lambda a, l, o=.3: (lambda q: fade(q, .001, min(o, len(q) / R * .8)))(snap(a)[:s(l)])
-    tick = load('plank'); i = int(np.abs(tick).max(1).argmax()); tick = fade(tick[i:i + s(.05)], .0005, .04); tick /= np.abs(tick).max(); sub = cut(low(load('boom'), 110), .5, .35); sub /= np.abs(sub).max(); stone, slam, boom, ring, crack = load(P1 + 'stone_crumble.mp3'), load('slam'), load('boom'), load('ring1'), load('crack')
-    tr = lambda j, t: st(13 + j) + real(TRUE[j], t); so = lambda j, t: st(6 + j) + real(SONG[j], t); shut, lift_, drop = st(2) + 1.5, st(4) + .72, st(4) + 3.05
-    HITS = [(.13, .8), (shut, 1.), (drop, .8), (so(0, 1.17), .8), (so(2, 3.18), .7), (so(4, 5.07), .5), (tr(0, .765), 1.), (tr(0, 1.17), .9), (tr(1, 2.85), .9), (tr(1, 3.18), .8), (tr(2, 4.95), .5), (tr(2, 5.07), .5), (tr(2, 6.05), 1.)]
-    dr = load(f'{LIB}/music/threat_drone.mp3'); B(0, fade(dr[s(4):s(4 + shut)], .05, .1), -9); B(st(3), fade(dr[s(20):s(20 + st(5) - st(3))], 1.2, .3), -18); B(st(5), fade(load('war')[:s(1.35)], .005, .5), -7)
-    an = load(f'{LIB}/music/climax_anthem.mp3'); a, b = st(6), st(12); song = an[s(9):s(9 + b - a)]; B(a, fade(song, .01, .02), -7); B(b, fade(pitch(song[::-1][:s(1.6)], 1.7)[:s(.95)], .01, .25), -8); B(st(13), fade(load('drums')[:s(tr(2, 5.9) - st(13))], .01, .5), -11); B(st(16), fade(load('night')[:n - s(st(16))], .2, .6), -16)
-    x = np.arange(n) / R; g = np.ones(n)
-    for t, k in HITS: g = np.minimum(g, 1 - (.5 + .35 * k) * np.interp(x, [t - .15, t - .08, t + .05, t + .38], [0, 1, 1, 0]))
-    m += bed * g[:, None].astype(np.float32)
-    for t, k in HITS: go(t, tick, -11 + 5 * k); go(t + .012, sub, -19 + 11 * k)
-    go(.13, cut(ring, .9), -8); go(.13, cut(crack, .5), -13); go(.2, fade(low(load('deep'), 700), .02, .3), -14, False)                                                     # the sword into the floor, the circle wakes
-    go(st(2) + .1, fade(pitch(low(stone, 1400), .6)[:s(1.4)], .2, .2), -8, False); go(shut, cut(load(P1 + 'door_slam.mp3'), 1.1, .6), -4)
-    go(lift_, fade(pitch(low(stone, 1800), .72)[:s(1.0)], .1, .4), -12, False); go(lift_ + .2, fade(load(f'{HL}/01_the_passenger/sfx/wind.mp3')[:s(drop - lift_ - .2)], .5, .06), -13, False); go(drop, cut(load(P1 + 'door_slam.mp3'), 1., .5), -5); go(drop + .1, fade(stone[:s(.9)], .02, .5), -15, False); go(st(4) + 3.80, fade(low(load('war'), 300)[:s(.9)], .05, .3), -9, False)   # one finger; and shut again; and somebody is watching
-    for f_, l in ((so, 1), (tr, 0)):   # the same three moments, first sung, then seen
-        a, b, c = (0, 2, 4) if l else (0, 1, 2); go(f_(a, 1.17) - .06, cut(pitch(load('whoosh'), 1.15), .3, .15), -13); go(f_(a, 1.17), cut(ring, .8, .5), -9 - 2 * l); go(f_(a, 1.17), cut(stone, 1.3, .8), -6 - 3 * l)
-        go(f_(1, 2.80), cut(load(P1 + 'fire_whoosh.mp3'), .5, .4), -15)
-        go(f_(b, 3.18), cut(load(P1 + 'fire_whoosh.mp3'), 1.1, .7), -8); go(f_(c, 5.07), cut(crack, .4, .3), -8)
-    go(so(3, 4.76), cut(pitch(load('whoosh'), 1.5), .3, .2), -11)
-    go(tr(0, .765), cut(load('plank'), .6, .3), -3); go(tr(0, .765), cut(slam, .8, .5), -5); go(tr(0, 1.0), cut(crack, .5, .3), -14)            # the fist on the shield: wood and stone, then the crack that nobody sang about
-    go(tr(1, 2.85), cut(load('wood2'), .6, .3), -3); go(tr(1, 2.85), cut(slam, .7, .5), -8); go(tr(1, 3.1), cut(load('whoosh'), .3, .2), -14); go(tr(1, 2.82), cut(pitch(load('whoosh'), 1.3), .25, .15), -15)
-    go(tr(2, 4.78), cut(pitch(load('whoosh'), 1.5), .25, .15), -14); go(tr(2, 4.95), cut(ring, .5, .35), -8); go(tr(2, 4.95), cut(load('wood3'), .3, .2), -9)
-    go(tr(2, 6.05), cut(boom, 1.6, .9), 1); go(tr(2, 6.05), cut(slam, 1.2, .8), -3); go(tr(2, 6.05) + .08, fade(stone[:s(2.2)], .02, 1.2), -9, False)
-    for t in (tr(0, .43), tr(0, 1.74)): go(t, load('snow'), -17)
-    go(st(18) + .72, fade(low(load('war'), 260)[:s(.78)], .04, .3), -7, False)   # his smile goes
-    for t, i in SAY: put(v, t, fade(load(f'{SW}/voice3/{i:02d}.wav'), .005, .03), -6 if i == 8 else -3, False)
-    env = np.convolve(np.abs(v).max(1)[::480], np.ones(24) / 24, 'same'); g = np.interp(np.arange(n), np.arange(len(env)) * 480, 1 - .55 * np.clip(env / .06, 0, 1)); master(m * g[:, None].astype(np.float32) + v, wav)
+def mix(wav): import score; score.mix(wav, sys.modules[__name__])
 if __name__ == '__main__':
     c, A_ = sys.argv[1], sys.argv[2:]
     if c == 'check': sys.exit(bool(check()))

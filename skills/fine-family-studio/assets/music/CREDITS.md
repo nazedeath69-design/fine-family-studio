@@ -23,3 +23,11 @@
 - `amb_playground.mp3`: "children playing" by goldkelchen is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. Source: https://freesound.org/people/goldkelchen/sounds/371377
 - `boss_battle.mp3`: "Boss Battle Loop #3" by Sirkoto51 is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/. Source: https://freesound.org/people/Sirkoto51/sounds/443128
 - `war_braams.mp3`: "Viking.wav" by Lost_Dream is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/. Trimmed 47.5-99.5 s and loudness-normalised. Source: https://freesound.org/people/Lost_Dream/sounds/576581
+
+## Music by mood (28 Dec 2026, OpenGameArt)
+- `music/adventure_woodland.mp3`: "Woodland Fantasy" by Matthew Pablo, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Re-encoded, peak set. Source: https://opengameart.org/content/woodland-fantasy
+- `music/adventure_sky.mp3`: "Beyond The Clouds" by Matthew Pablo, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Re-encoded, peak set. Source: https://opengameart.org/content/beyond-the-clouds-orchestral-theme
+- `music/heroic_arcana.mp3`: "The Fall of Arcana" by Matthew Pablo, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Re-encoded, peak set. Source: https://opengameart.org/content/the-fall-of-arcana-epic-game-theme-music
+- `music/fight_commodus.mp3`: "Defying Commodus" by Matthew Pablo, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Re-encoded, peak set. Source: https://opengameart.org/content/defying-commodus
+- `music/boss_descent.mp3`: "Dark Descent - Extended Cut" by Matthew Pablo, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Re-encoded, peak set. Source: https://opengameart.org/content/dark-descent-extended-cut
+- `music/boss_loop.mp3`: "Boss Battle Music" by Juhani Junkala (SubspaceAudio), CC0 1.0. Re-encoded, peak set. Source: https://opengameart.org/content/boss-battle-music

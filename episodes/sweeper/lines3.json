@@ -52,5 +52,11 @@
 "text": "Beautiful.",
 "voice": "am_michael",
 "speed": 0.88
+},
+{
+"who": "nar",
+"text": "Five of us went to kill a king.",
+"voice": "am_michael",
+"speed": 0.98
 }
 ]

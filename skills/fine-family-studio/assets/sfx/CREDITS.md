@@ -128,3 +128,32 @@ Not bundled (attribution-licensed or large): bell (CC BY 4.0), clash3 (CC BY 3.0
 - `p1/heartbeat.mp3`: "Heartbeats 61.wav" by patobottos is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. First 9 s, fade-out, loudness-normalised. Source: https://freesound.org/people/patobottos/sounds/369017
 - `p1/siren_distant.mp3`: "Distant siren int Aarhus loop 7 8 12.flac" by TRP is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. 24-56 s, fades, loudness-normalised (-24 LUFS). Source: https://freesound.org/people/TRP/sounds/577773
 - `p1/servo.mp3`: "Servo motor working" by D31V228 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. One whir (10.06-10.99 s), peak -3 dBFS. Source: https://freesound.org/people/D31V228/sounds/723999
+
+## Fights, giants, fire (28 Dec 2026)
+- `hero/wood_smash1.mp3`: "35 wooden cracks/hits/destructions" by Independent.nu, CC0 1.0. Re-encoded, peak set. Source: https://opengameart.org/content/35-wooden-crackshitsdestructions
+- `hero/wood_smash2.mp3`: "35 wooden cracks/hits/destructions" by Independent.nu, CC0 1.0. Re-encoded, peak set. Source: https://opengameart.org/content/35-wooden-crackshitsdestructions
+- `hero/wood_smash3.mp3`: "35 wooden cracks/hits/destructions" by Independent.nu, CC0 1.0. Re-encoded, peak set. Source: https://opengameart.org/content/35-wooden-crackshitsdestructions
+- `hero/swish1.mp3`: "Swishes Sound Pack" by artisticdude, CC0 1.0. Re-encoded, peak set. Source: https://opengameart.org/content/swishes-sound-pack
+- `hero/swish2.mp3`: "Swishes Sound Pack" by artisticdude, CC0 1.0. Re-encoded, peak set. Source: https://opengameart.org/content/swishes-sound-pack
+- `hero/swish3.mp3`: "Swishes Sound Pack" by artisticdude, CC0 1.0. Re-encoded, peak set. Source: https://opengameart.org/content/swishes-sound-pack
+- `hero/swish4.mp3`: "Swishes Sound Pack" by artisticdude, CC0 1.0. Re-encoded, peak set. Source: https://opengameart.org/content/swishes-sound-pack
+- `hero/fire_big.mp3`: "Free Cinematic Sound Effects" by Gregor Quendel, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Re-encoded, peak set. Source: https://opengameart.org/content/free-cinematic-sound-effects
+- `hero/fire_hit.mp3`: "Free Cinematic Sound Effects" by Gregor Quendel, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Re-encoded, peak set. Source: https://opengameart.org/content/free-cinematic-sound-effects
+- `hero/fire_short.mp3`: "Free Cinematic Sound Effects" by Gregor Quendel, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Re-encoded, peak set. Source: https://opengameart.org/content/free-cinematic-sound-effects
+- `hero/fire_wind.mp3`: "Free Cinematic Sound Effects" by Gregor Quendel, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Re-encoded, peak set. Source: https://opengameart.org/content/free-cinematic-sound-effects
+- `hero/rocks_long.mp3`: "Free Cinematic Sound Effects" by Gregor Quendel, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Re-encoded, peak set. Source: https://opengameart.org/content/free-cinematic-sound-effects
+- `hero/rocks_grind.mp3`: "Free Cinematic Sound Effects" by Gregor Quendel, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Re-encoded, peak set. Source: https://opengameart.org/content/free-cinematic-sound-effects
+- `hero/rock_hit.mp3`: "Free Cinematic Sound Effects" by Gregor Quendel, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Re-encoded, peak set. Source: https://opengameart.org/content/free-cinematic-sound-effects
+- `hero/sword_draw.mp3`: "20 Sword Sound Effects" by StarNinjas, CC0 1.0. Re-encoded, peak set. Source: https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes
+- `hero/clash_a.mp3`: "20 Sword Sound Effects" by StarNinjas, CC0 1.0. Re-encoded, peak set. Source: https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes
+- `hero/clash_b.mp3`: "20 Sword Sound Effects" by StarNinjas, CC0 1.0. Re-encoded, peak set. Source: https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes
+- `hero/leather_creak.mp3`: "Fantasy Weapons and Apparel SFX Library" by Vehicle, CC0 1.0. Re-encoded, peak set. Source: https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library
+- `hero/boot_step.mp3`: "Fantasy Weapons and Apparel SFX Library" by Vehicle, CC0 1.0. Re-encoded, peak set. Source: https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library
+- `hero/roar_short.mp3`: "80 CC0 creature SFX" by rubberduck, CC0 1.0. Re-encoded, peak set. Source: https://opengameart.org/content/80-cc0-creature-sfx
+- `hero/bow_shot.mp3`: "Archers shooting" by copyc4t, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Re-encoded, peak set. Source: https://opengameart.org/content/archers-shooting
+- `hero/cave_in.mp3`: "Cave In" by StarNinjas, CC0 1.0. Re-encoded, peak set. Source: https://opengameart.org/content/cave-in
+- `hero/explosion.mp3`: "2 High Quality Explosions" by Michel Baradari, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Re-encoded, peak set. Source: https://opengameart.org/content/2-high-quality-explosions
+- `hero/roar_deep.mp3`: "Sea Creature Roar" by Bikkit99, CC0 1.0. Re-encoded, peak set. Source: https://freesound.org/people/Bikkit99/sounds/837799
+- `hero/boom_trailer.mp3`: "Movie Trailer Boom" by hykenfreak, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Re-encoded, peak set. Source: https://freesound.org/people/hykenfreak/sounds/207755
+- `hero/impact_deep.mp3`: "Deep Cinematic Impact" by MeijstroAudio, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Re-encoded, peak set. Source: https://freesound.org/people/MeijstroAudio/sounds/377303
+- `hero/braam.mp3`: "Braam" by unfa, CC0 1.0. Re-encoded, peak set. Source: https://freesound.org/people/unfa/sounds/647712

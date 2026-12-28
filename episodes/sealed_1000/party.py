@@ -23,13 +23,16 @@ def aldric_face(**k):   # close-up: gold plates, circlet, red cape
     x, y = k.pop('x', 0), k.pop('y', 0); L = face('aldric', **k).copy(); J = lambda *p_: [(240 + a, b) for a, b in p_]
     for sd in (-1, 1): part(L, shape(L, J((sd * 44, 246), (sd * 84, 236), (sd * 128, 246), (sd * 150, 300), (sd * 62, 300))), 'glow', 4 if sd > 0 else 3); part(L, shape(L, J((sd * 84, 262), (sd * 122, 262), (sd * 146, 300), (sd * 76, 300))), 'glow', 3 if sd > 0 else 2)
     part(L, shape(L, J((-50, 88), (-26, 76), (0, 73), (26, 76), (50, 88), (49, 95), (26, 84), (0, 81), (-26, 84), (-49, 95))), 'glow', 5); L.put(L.ell(240, 78, 4, 6), 'red', S(5)); return lift(L, round(x), round(y))
+def rocks(n):   # rough stone, cut the same way every frame
+    def rock(P, mat='metal', b=.42, rd=14): j = np.random.default_rng(int(abs(P[0][0] * 7 + P[0][1])) + 1); k = n.mask([[np.array(q) + j.uniform(-2.5, 2.5, 2) for q in P]]); n.paint(k, mat, b, rd, .26); return k
+    def blob(c, R, b=.42, m=9, mat='metal'): return rock([np.array(c) + A(360 / m * i + 12) * R * (1 if i % 2 else .88) for i in range(m)], mat, b, R * .7)
+    return rock, blob
 def giant(L, x, y, s, near=(-70, 60), far=(60, 70), lean=0., foot=(-34, 0), eye=1., broken=0, d=1, li=1., back=(38, 0), tilt=0.):
     """250 units tall, looks left. near, far = where his fists are (from the ground under him); foot = his front foot; broken 1 = the near fist is gone; tilt = he topples backwards round his heel, degrees"""
     n = Pen(L, x, y, s, 1, (-.5, -.8), li)
     if tilt: co, si = np.cos(np.radians(-tilt)), np.sin(np.radians(-tilt)); o = np.array((40., 0.)); at = n.at; n.at = lambda q: at(o + np.array((co * (q[0] - o[0]) - si * (q[1] - o[1]), si * (q[0] - o[0]) + co * (q[1] - o[1]))))
     r = np.random.default_rng(3); hip = np.array((4., 78.)); up_ = A(90 + lean); sd = np.array((up_[1], -up_[0])); Tn = hip + up_ * 98 - sd * 46; Tf = hip + up_ * 98 + sd * 42; hd = hip + up_ * 128 - sd * 20
-    def rock(P, mat='metal', b=.42, rd=14): j = np.random.default_rng(int(abs(P[0][0] * 7 + P[0][1])) + 1); k = n.mask([[np.array(q) + j.uniform(-2.5, 2.5, 2) for q in P]]); n.paint(k, mat, b, rd, .26); return k
-    def blob(c, R, b=.42, m=9, mat='metal'): return rock([np.array(c) + A(360 / m * i + 12) * R * (1 if i % 2 else .88) for i in range(m)], mat, b, R * .7)
+    rock, blob = rocks(n)
     def arm(T, F, b, fist): F = np.array(F, float); e, F = _bend(T, F, 74, 74, 1); blob(T, 25, b); m = lambda a, z, u, v: rock([a + np.array((-(z - a)[1], (z - a)[0])) / max(1, np.hypot(*(z - a))) * q for q in (u, -u)] + [z + np.array((-(z - a)[1], (z - a)[0])) / max(1, np.hypot(*(z - a))) * q for q in (-v, v)], b=b, rd=10); m(T, e, 13, 11); blob(e, 14, b - .04); m(e, F, 12, 16); fist and blob(F, 27, b + .06, 8); return F
     def leg(H_, f, b): f = np.array(f, float); k = (H_ + f) / 2 + (-7, 6); rock([H_ + (-17, 0), H_ + (17, 0), k + (14, 0), f + (17, 14), f + (-15, 14), k + (-14, 0)], b=b); rock([f + (-26, 0), f + (-20, 17), f + (16, 18), f + (22, 0)], b=b - .04, rd=8)
     arm(Tf, far, .30, 1); leg(hip + sd * 20, back, .30); leg(hip - sd * 16, foot, .42)
