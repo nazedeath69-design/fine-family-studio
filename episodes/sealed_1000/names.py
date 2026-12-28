@@ -5,7 +5,7 @@ from functools import lru_cache
 D = os.path.dirname(os.path.abspath(__file__)); NOW = [None]
 FACE = lru_cache(None)(lambda: skia.Typeface.MakeFromFile(f'{D}/fonts/ProtestRevolution-Regular.ttf'))
 # where each name stands: rows and where each row's middle is (full HD), size, angle; front = before the people, low on the ground, when the sky is full
-PLACE = {'SUNFALL!': dict(cx=900, cy=330, size=430), 'EMBER ROSE!': dict(cy=860, size=265, ang=-4., front=1), 'STILLWIND': dict(rows=['STILL', 'WIND'], at=[(-640, 10), (590, -90)], cy=350, size=270), 'FIRST STAR': dict(rows=['FIRST', 'STAR'], at=[(-605, -70), (640, 70)], cy=560, size=285, ang=0.)}
+PLACE = {'SUNFALL!': dict(cx=950, cy=330, size=400), 'EMBER ROSE!': dict(cy=860, size=265, ang=-4., front=1), 'STILLWIND': dict(rows=['STILL', 'WIND'], at=[(-615, 10), (590, -90)], cy=350, size=270), 'FIRST STAR': dict(rows=['FIRST', 'STAR'], at=[(-600, -70), (620, 70)], cy=560, size=285, ang=0.)}
 LOW = dict(cy=840, size=330, ang=-4., front=1)
 # colours from the heart outwards: core, body, edge, deep; and how it comes in
 LOOK = dict(sun=((255, 253, 226), (255, 208, 74), (246, 118, 26), (120, 22, 26)), ember=((255, 240, 190), (255, 142, 52), (226, 34, 60), (84, 8, 46)), wind=((250, 255, 240), (170, 240, 160), (34, 158, 112), (6, 54, 52)), star=((255, 255, 255), (168, 214, 255), (58, 104, 240), (16, 20, 92)))
