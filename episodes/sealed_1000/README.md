@@ -17,6 +17,7 @@
   - `places.py`: hall, cell, snow yard, the golem from the front, hands, sword, and `face()`: the big close-up faces are the EARLIER drawing, only finer. The director wants those kept; change only the expression.
   - `brand.py`: what makes it ours. Matte block print (light in flat steps, indigo blacks, paper whites; the director dislikes gloss, swirls and lines over the picture), a great blow cracks the picture and gold mends it, names on seal paper with the red stamp of the seven branches. Curled scroll clouds are in `battle_fx.puffs`.
   - The five are five pieces of the sky (`anime.sky_`): Aldric broken sun, Seris last fire of the day, Voss wind, Mirelle moon, Dain the night with stars in his hair; after the 1,000 years his cracks are closed with gold. The golem is mended with gold too, carries seal papers and a small house with a light in it.
+  - New design of the five, 28 Dec (`anime.head`, `HAIR`, `BACK`, `FRONT`, `locks`): the director's black-hoodie sheet is the reference for the drawing only (small head on a tall body, long eyes, layered messy hair, loose clothes); the people stay ours. **No pointed chins**, also not in the close-ups. Aldric's hair is blown back like a mane: never spikes straight up, that looks like a known character.
   - Feelings: `FEEL` (battle) and `mood=` per moment. Nobody smiles without a reason.
   - Fonts: Alegreya Sans and Cinzel Decorative, SIL OFL, licences in `fonts/`.
   - `puppet.py` poses now also take `bend` (back), `twist` (shoulders against hips), `yaw` (turn) and `roll` (somersault).
