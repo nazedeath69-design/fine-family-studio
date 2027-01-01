@@ -58,3 +58,7 @@
 - `song_there.mp3`, `song_there_inst.mp3`: "Already There" by Josh Woodward, CC BY 3.0. Source: https://freemusicarchive.org/music/Josh_Woodward/Ashes/
 - `song_dreamers.mp3`, `song_dreamers_inst.mp3`: "The Dreamers" by Josh Woodward, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: https://freemusicarchive.org/music/Josh_Woodward/The_Beautiful_Machine/
 - **In the video description, word for word** (his own rule, https://joshwoodward.com/faq): Music: "This Is Everything", "Golden Sunrise", "Already There", "Overthrown" and "The Dreamers" by Josh Woodward. Free download: http://joshwoodward.com/
+
+Film 2, "I Died 999 Times" (1 Jan 2027):
+- `morning_tobin.mp3`: "Medieval: Minstrel Dance" by RandomMind, CC0 (https://creativecommons.org/publicdomain/zero/1.0/). Source: https://opengameart.org/content/medieval-minstrel-dance. Tobin's mornings.
+- `black_knight.mp3`: "Darkness March" by Alexandr Zhelanov, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cut to 2:08. Source: https://opengameart.org/content/darkness-march. The Black Knight. **For the description:** `"Darkness March" by Alexandr Zhelanov, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/`

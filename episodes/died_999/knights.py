@@ -1,4 +1,4 @@
-# Film 2, the five new people.  python3 cast.py line.png faces.png = the two character sheets. Bodies and faces: ../sealed_1000/anime.py and street.py; here is only what is new.
+# Film 2, the five new people.  python3 knights.py line.png faces.png = the two character sheets. Bodies and faces: ../sealed_1000/anime.py and street.py; here is only what is new.
 import sys, os; D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(D, '..', 'sealed_1000'), os.path.join(D, '..', 'sweeper')]
 from street import *
 import street as SR, places as PL, brand

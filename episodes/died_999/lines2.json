@@ -1,0 +1,9 @@
+[
+{"who": "elin", "text": "Up, sixty-four!", "say": "Up you get, sixty-four!", "act": "Sweet, warm, motherly, cheerful in the morning, a smile in every word", "voice": "elin", "seeds": [1, 2, 3]},
+{"who": "elin", "text": "Up, sixty\u2014", "say": "Up, sixty...", "act": "Sweet and cheerful, cut off in the middle of the word", "voice": "elin", "seeds": [1, 2, 3]},
+{"who": "elin", "text": "Up!", "say": "Up!", "act": "Sweet, short and bright, one quick call", "voice": "elin", "seeds": [1, 2, 3]},
+{"who": "tobin", "text": "Why me?", "say": "Why... me?", "act": "Goofy young man, honest for once, small, tired, really wants to know", "voice": "tobin", "seeds": [1, 2, 3]},
+{"who": "elin", "text": "You look like you've already lost.", "say": "You look like you've already lost.", "act": "Soft, motherly, quiet, worried but teasing a little, sitting close", "voice": "elin", "seeds": [1, 2, 3]},
+{"who": "tobin", "text": "Fifty times.", "say": "Fifty times.", "act": "Flat, tired, looking at the ceiling, dry", "voice": "tobin", "seeds": [1, 2, 3]},
+{"who": "elin", "text": "Good.|Then you know fifty ways that don't work.", "say": "Good. Then you know fifty ways that don't work.", "act": "Warm, practical, tender, a smile that grows, as if it were the simplest thing in the world", "voice": "elin", "seeds": [1, 2, 3]}
+]

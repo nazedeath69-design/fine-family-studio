@@ -1,0 +1,9 @@
+[
+{"who": "tobin", "text": "This is the first time I died.", "say": "So... this is the first time I died.", "act": "Telling a friend an embarrassing story, goofy, dry and a little sheepish, a smile in the voice, natural", "voice": "tobin", "tell": 1, "seeds": [1, 2, 3, 4]},
+{"who": "tobin", "text": "Sixty-three knights in that arena.", "say": "Sixty-three knights in that arena. Sixty-three!", "act": "Goofy young man telling a funny story, can't believe his own bad luck, voice jumps up on the second number, lively", "voice": "tobin", "tell": 1, "seeds": [1, 2, 3, 4]},
+{"who": "tobin", "text": "And he walked up to me.", "say": "And he walks up... to me.", "act": "Goofy, deadpan, small pause before the last two words, self-mocking", "voice": "tobin", "tell": 1, "seeds": [1, 2, 3, 4]},
+{"who": "tobin", "text": "Elin!", "say": "Elin!", "act": "A scared young man shouts a friend's name, desperate, loud, voice cracks", "voice": "tobin", "seeds": [1, 2, 3, 4]},
+{"who": "elin", "text": "Up, sixty-four!|Big day. Try not to die.", "say": "Up you get, sixty-four! Big day, sweetheart. Try not to die.", "act": "Sweet, warm, motherly, cheerful in the morning, gently teasing, a smile in every word", "voice": "elin", "seeds": [1, 2, 3, 4]},
+{"who": "tobin", "text": "Oh no.", "say": "Oh... no.", "act": "Goofy, tiny, high voice, slowly understanding that it is all happening again", "voice": "tobin", "seeds": [1, 2, 3, 4]},
+{"who": "corvin", "text": "...", "say": "One.", "act": "Very deep, very quiet, sad, almost only for himself", "voice": "corvin", "seeds": [1, 2, 3, 4]}
+]
