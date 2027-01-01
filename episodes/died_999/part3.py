@@ -7,7 +7,8 @@ import part2 as PT2
 from part2 import ring, sunk, hatch, dawn, SHADE, DAWN, THR as THR7, lid
 import wave
 LN3 = json.load(open(f'{D9}/lines3.json')); _d3 = f'{D9}/voice3/dur.json'; REC3 = os.path.exists(_d3); D3 = json.load(open(_d3)) if REC3 else [4.6, 1.4, 1.5, .9, 3.4]
-SONG = json.load(open(f'{D9}/song.json')); BE = SONG['beats']; B_ = (BE[-1] - BE[0]) / (len(BE) - 1); INK9['sweeper'] = (214, 220, 232)
+SONG = json.load(open(f'{D9}/song.json')); i_, j_ = SONG['cut']; BE = SONG['beats'][:i_] + [x - SONG['beats'][j_] + SONG['beats'][i_] for x in SONG['beats'][j_:]]   # the song sings beats 76 to 108 twice: we take them once
+B_ = (BE[-1] - BE[0]) / (len(BE) - 1); INK9['sweeper'] = (214, 220, 232)
 @lru_cache(None)
 def _wav3(i): w = wave.open(f'{D9}/voice3/{i:02d}.wav'); a = np.abs(np.frombuffer(w.readframes(w.getnframes()), np.int16)).astype(float); return a, w.getframerate(), a.max()
 def says(i, T):
@@ -124,12 +125,12 @@ def lines9(c, u, q, T):   # the same line in the sand, morning after morning, ea
     tb(c, V, T, 0, 1, **{**p, 'ang': p['ang'] + 40, 'nh': (p['nh'][0], p['nh'][1] + 8)}, mood=('hm', 'steady', 'steady', 'sure')[min(3, i)], look=(.6, -.5), wind=.4); sweeper(c, V, T, -150 + 14 * i, 1, 90); dawn(c, (.2, .1, .16, .04)[min(3, i)]); b % 2 < .25 and i and OA.POST.update(white=.5 - 2 * (b % 2))
 def kick3(c, u, q, T):   # move three: he rides it, rolls, comes up on one knee
     LIT[0] = 3; s = 2 * B_; a = q - s; V = View(4 + 44 * ease((a + .05) / .9), 12, 1.34); arena(c, V, T, 1.8, .2, 9.); K1 = dict(K0, **{k: CHAM[k] for k in CHAM}); K2 = dict(K0, **KICK9); kn(c, V, T, -62, **seq([(0, K0), (s - .3, K0), (s - .1, K1), (s, K2, 1), (s + .22, K2), (s + .5, K1), (s + .9, K0), (99, K0)], q), wind=.5)
-    fl = min(1., max(0., a) / .62); x = 30 + 104 * fl; h = 74 * fl * (1 - fl) * 1.5; r = ease((a - .58) / .62); x += 74 * r + 10 * ease((a - 1.2) / .3)
+    fl = min(1., max(0., a) / .62); x = 30 + 88 * fl; h = 74 * fl * (1 - fl) * 1.5; r = ease((a - .58) / .62); x += 58 * r + 8 * ease((a - 1.2) / .3)
     if a < 0: tb(c, V, T, 30, **dict(TRY, nh=(20, 52), fh=(18, 46), ang=70, hip=(-3, 41)), mood='steady')
     elif a < .6: tb(c, V, T, x, **up9(dict(hip=(0, 40), nf=(12, 16), ff=(20, 22), nh=(24, 50), fh=(26, 44), lean=26, ang=74, head=8), h), mood='heave', look=(.8, 0), wind=-.8)
     elif a < 1.2: tb(c, V, T, x, **BALL, roll=360 * r * 1, mood='pain')
     else: k = ease((a - 1.2) / .25); tb(c, V, T, x, **seq([(0, dict(BALL, lean=30)), (.22, KNEE), (.8, dict(KNEE, nh=(20, 62), ang=62)), (9, dict(KNEE, nh=(20, 62), ang=62))], a - 1.2), mood='steady' if a < 1.55 else 'cheek', look=(.8, .1))
-    clash(c, V, 20, 62, a, 0, 26, 14, 2); [puff(c, V, 134 + 20 * i, (a - .6 - .14 * i) / .5, 17, 0, i, .4) for i in range(5)]; OA.shake(OA.pulse(q, s, 2.6, 6) + OA.pulse(q, s + .62, 1.3, 7))
+    clash(c, V, 20, 62, a, 0, 26, 14, 2); [puff(c, V, 118 + 17 * i, (a - .6 - .14 * i) / .5, 17, 0, i, .4) for i in range(5)]; OA.shake(OA.pulse(q, s, 2.6, 6) + OA.pulse(q, s + .62, 1.3, 7))
 CHAM = dict(hip=(8, 46), lean=-6, nh=(4, 58), fh=(22, 58), nf=(24, 32), ff=(8, 0), twist=0., ang=-120); KICK9 = dict(hip=(12, 46), lean=-26, nh=(-4, 62), fh=(-2, 50), nf=(52, 46), ff=(8, 0), twist=-.6, ang=-118)
 def flatblade(L): return lambda p, t=0., w=0.: (p.c.save(), p.c.scale(float(np.copysign(max(.12, abs(L)), L)), 1), greatsword(p, t, w), p.c.restore())
 def low9(i):   # move four, a low sweep: too late, too late, too late, over it
@@ -152,12 +153,13 @@ def belltower(c, x, y, k, *_):   # what stands behind every roof of this town: t
         p.part(p.path([(-3, -114), (3, -114), (8, -107), (11, -94), (15, -88), (-15, -88), (-11, -94), (-8, -107)], 1), ((96, 56, 44), (178, 120, 60), (236, 182, 88), (255, 236, 168)), 2., .8); p.dot(0, -86, 2.6, (96, 56, 44)); p.part(p.path([(-32, -118), (32, -118), (0, -158)]), ((96, 44, 62), (164, 76, 84), (208, 112, 104), (244, 170, 140)), 4, .9); p.stroke([(0, -158), (0, -168)], 1.4, (96, 44, 62)); c.restore()
 def flag9(p, X, Y, k, T, col, i=0):
     w = 2 * np.sin(T * 2.2 + i) * k; h = 30 * k; p.part(p.path([(X - 8 * k, Y), (X + 8 * k, Y), (X + 8 * k + w, Y + h), (X + w, Y + h + 5 * k), (X - 8 * k + w, Y + h)]), 'red' if col == 'red' else 'sky', 1. * k, .5); x, y = X + .5 * w, Y + 16 * k; p.fill(p.path([(x - 4 * k, y + 3 * k), (x - 2.4 * k, y - 3 * k), (x, y - 5 * k), (x + 2.4 * k, y - 3 * k), (x + 4 * k, y + 3 * k)], 1), M['gold'][3]); p.dot(x, y + 4 * k, 1. * k, M['gold'][3])
+def bell_sign(p, x, y, r, col=None, a=1., rot=0.): k = r / 5.; p.fill(p.path([(x - 5 * k, y - 3 * k), (x - 2.8 * k, y + 2.6 * k), (x, y + 5 * k), (x + 2.8 * k, y + 2.6 * k), (x + 5 * k, y - 3 * k)], 1), (206, 60, 44), a); p.dot(x, y - 4 * k, 1.1 * k, (206, 60, 44), a)   # this town's sign is the bell, film 1 had the sun
 def town(c, V, T, n=0., li=1.):
     import contextlib
-    F9 = SR.fame; old = F9.statue, F9.banner; F9.statue, F9.banner = belltower, flag9
+    F9 = SR.fame; old = F9.statue, F9.banner, F9.sign; F9.statue, F9.banner, F9.sign = belltower, flag9, bell_sign
     try:
         with (soft(c, n) if n else contextlib.nullcontext()): SR.bg(c, V, T, li)
-    finally: F9.statue, F9.banner = old
+    finally: F9.statue, F9.banner, F9.sign = old
 STEPS = (dict(hip=(0, 44), nf=(-8, 0), ff=(20, 16), nh=(21, 62), fh=(-21, 60), lean=-5), dict(hip=(3, 46), nf=(-5, 0), ff=(7, 0), nh=(10, 46), fh=(-9, 44), lean=2), dict(hip=(2, 44), nf=(20, 16), ff=(6, 0), nh=(-20, 60), fh=(21, 64), lean=-5, twist=.5), dict(hip=(-2, 46), nf=(-5, 0), ff=(6, 0), nh=(9, 46), fh=(-9, 46), lean=2))
 def jig(b): i = int(np.floor(b)); e = ease((b - i) / .45); return seq([(0, STEPS[i % 4]), (1, STEPS[(i + 1) % 4])], .999 * e), 5 * np.sin(np.pi * min(1, (b - i) / .45))
 def dancers(c, u, q, T):   # footwork he learns from the dancers
@@ -173,7 +175,7 @@ def acro(c, u, q, T):   # falling he learns from the acrobats
         t = b / 4; f = np.clip((b - .8) / 1.4, 0, 1); hit = b > 2.2
         act(c, V, 'tobin', -28 + 60 * f, 1, T, -2, **(dict(hip=(0, 38), nh=(8, 84), fh=(-4, 84), lean=-4, mood='goof') if b < .8 else {**up9(LOOSE, 50 * np.sin(np.pi * f) - 36 * f), 'roll': -(90 + 180 * 0) * f - 0 * f, 'mood': 'dread9' if not hit else 'pain'})); hit and puff(c, V, 32, (q - 2.2 * B_) / .6, 26, -4, 2); OA.shake(OA.pulse(q, 2.2 * B_, 1.6, 7))
     else:
-        g = b - 4; f = float(np.clip((g - .5) / 2, 0, 1)); act(c, V, 'tobin', -40 + 96 * f, 1, T, -2, **(dict(hip=(0, 38), nh=(8, 84), fh=(-4, 84), lean=4, mood='steady') if g < .5 else {**up9(BALL, 9 * np.sin(np.pi * f)), 'ang': None, 'prop': None, 'roll': -360 * f, 'mood': 'steady'} if f < 1 else dict(hip=(0, 43), nf=(-12, 0), ff=(12, 0), nh=(28, 82), fh=(-28, 82), lean=-4, mood='laugh9', head=-6)) ) if not .5 <= g < 2.5 else act(c, V, 'tobin', -40 + 96 * f, 1, T, -2, **{k: v for k, v in up9(BALL, 9 * np.sin(np.pi * f)).items() if k != 'ang'}, roll=-360 * f, mood='steady'); b < 4.25 and OA.POST.update(white=.5 - 2 * (b - 4))
+        g = b - 4; f = float(np.clip((g - .4) / 1.1, 0, 1)); act(c, V, 'tobin', -40 + 96 * f, 1, T, -2, **(dict(hip=(0, 38), nh=(8, 84), fh=(-4, 84), lean=4, mood='steady') if g < .4 else {**up9(BALL, 9 * np.sin(np.pi * f)), 'ang': None, 'prop': None, 'roll': -360 * f, 'mood': 'steady'} if f < 1 else dict(hip=(0, 43), nf=(-12, 0), ff=(12, 0), nh=(28, 82), fh=(-28, 82), lean=-4, mood='laugh9', head=-6)) ) if not .4 <= g < 1.5 else act(c, V, 'tobin', -40 + 96 * f, 1, T, -2, **{k: v for k, v in up9(BALL, 9 * np.sin(np.pi * f)).items() if k != 'ang'}, roll=-360 * f, mood='steady'); b < 4.25 and OA.POST.update(white=.5 - 2 * (b - 4))
 def smithy(c, V, T, n=0.):   # Elin's own four walls: bricks, tools, a fire that breathes
     import contextlib
     with (soft(c, n) if n else contextlib.nullcontext()), big(c) as p:
@@ -248,7 +250,7 @@ def child(c, u, q, T):   # a cart horse. A child looks at a butterfly. He has al
     b = q / B_; V = View(6, 2, 1.42 + .05 * u); town(c, V, T, 1.5); g = ease((b - 2.2) / 1.3)
     hh = 24 * np.sin(np.pi * g); zc = lerp(44, -26, g); cx_ = lerp(36, 6, g)
     with world(c, V, cx_ + 4 + 8 * np.sin(q * 3), zc) as p: bx, by = 20, 84 + 6 * np.sin(q * 5); [p.fill(p.path([(bx, by), (bx + e * 6 * abs(np.sin(q * 22)), by + 6), (bx + e * 5 * abs(np.sin(q * 22)), by - 4)], 1), (255, 210, 90)) for e in (-1, 1)]
-    if b > 2.: xh = lerp(-420, 420, (q - 2.0 * B_) / (6.2 * B_)); SR.GALLOP[0] = 1; SR.horse(c, V, xh, T, xh / SR.GSTEP, 40, 'bay', 'dark', 'brick', 'must', 1); SR.GALLOP[0] = 0; [puff(c, V, xh - 60 - 30 * i, .3 + .2 * i, 24, 38, i, -.5) for i in range(3)]
+    if b > 2.: xh = lerp(-420, 420, (q - 2.0 * B_) / (4.2 * B_)); SR.GALLOP[0] = 1; SR.horse(c, V, xh, T, xh / SR.GSTEP, 40, 'bay', 'dark', 'brick', 'must', 1); SR.GALLOP[0] = 0; [puff(c, V, xh - 60 - 30 * i, .3 + .2 * i, 24, 38, i, -.5) for i in range(3)]
     if b < 1.98: act(c, V, 'tobin', lerp(-170, cx_ - 30, ease(b / 2)), 1, T, zc, **legs(176 * ease(b / 2)), lean=17, nh=(22, 62), fh=(-8, 50), mood='steady', wind=.7)
     else: act(c, V, 'tobin', cx_ - 30, 1, T, zc, **(legs(60 * g) if 0 < g < 1 else dict(hip=(0, 43), nf=(-10, 0), ff=(10, 0))), lean=6, nh=(22, 52 + .3 * hh), fh=(25, 44 + .3 * hh), mood='steady' if b < 4.4 else 'soft_', look=(.7, -.5), head=5)
     act(c, V, 'girl', cx_, 1, T, zc - 2, **up9(dict(hip=(0, 43), nf=(-5, 4 * (0 < g < 1)), ff=(6, 2 * (0 < g < 1)), nh=(20, 84 + 3 * np.sin(q * 6)), fh=(6, 46)), hh), mood='joy' if b < 2.6 or b > 4.6 else 'wow', look=(.6, .9) if b < 2.3 else (-.3, .8), head=-8)
@@ -315,8 +317,8 @@ def monster(c, u, q, T):   # TOBIN (telling): Six hundred times I'd thought he w
 # ---- the clock: seconds, or ('b', beats of the song)
 b9 = lambda n: ('b', n)
 S3 = [('nail0', .92, nail(0)), ('b51', .42, ring(51, 1., .42)), ('nail1', .86, nail(1)), ('b52', .42, ring(52, 1., .42)), ('nail2', 1.0, nail(2)), ('b53', .55, ring(53, 1., .55)), ('turn60', 2.1, turn60), ('cheers', 1.35, cheers), ('chain', 1.9, chain), ('two', D3[0] - 1.9 + .30 + .62 + .15, two), ('b61', .9, ring(61)),
-      ('hacks', 2.0, hacks), ('tight', D3[1] + .65, tight), ('askg', D3[2] + .5, askg), ('isweep', D3[3] + .85, isweep), ('oneline', 2.8, oneline), ('copies', 3.3, copies),
-      ('lines9', b9(8), lines9), ('kick3', b9(8), kick3), ('low0', b9(2), low9(0)), ('b98', b9(1), ring(98, 1., .4)), ('low1', b9(2), low9(1)), ('b99', b9(1), ring(99, 1., .4)), ('low2', b9(2), low9(2)), ('b100', b9(1), ring(100, 1., .4)), ('low3', b9(5), low9(3)), ('dancers', b9(8), dancers), ('acro', b9(8), acro), ('smith9', b9(8), smith9), ('b186', b9(2), ring(186)), ('circle', b9(22), circle), ('apples', b9(8), apples), ('moves', b9(12), moves), ('b289', b9(2), ring(289)), ('cupfall', b9(6), cupfall), ('child', b9(8), child), ('hatman', b9(8), hatman), ('slide', b9(8), slide), ('catches', b9(4), catches), ('touch', b9(10), touch),
+      ('hacks', 2.0, hacks), ('tight', D3[1] + .65, tight), ('askg', D3[2] + .5, askg), ('isweep', D3[3] + .85, isweep), ('oneline', 2.5, oneline), ('copies', 2.95, copies),
+      ('lines9', b9(8), lines9), ('kick3', b9(8), kick3), ('low0', b9(2), low9(0)), ('b98', b9(1), ring(98, 1., .4)), ('low1', b9(2), low9(1)), ('b99', b9(1), ring(99, 1., .4)), ('low2', b9(2), low9(2)), ('b100', b9(1), ring(100, 1., .4)), ('low3', b9(5), low9(3)), ('dancers', b9(6), dancers), ('acro', b9(6), acro), ('smith9', b9(6), smith9), ('b186', b9(2), ring(186)), ('circle', b9(14), circle), ('moves', b9(12), moves), ('b289', b9(2), ring(289)), ('child', b9(6), child), ('hatman', b9(6), hatman), ('slide', b9(8), slide), ('catches', b9(4), catches), ('touch', b9(10), touch),
       ('scratch', 1.35, scratch), ('bothlook', 2.2, bothlook), ('b400', 1.25, ring(400)), ('eleven', 2.75, eleven), ('men', 2.0, men), ('behind', 1.5, behind), ('turns', 1.25, turns), ('cuts', 2.5, cuts), ('monster', D3[4] + 1.1, monster), ('b600', 1.7, ring(600, 1., 1.7))]
 NM3 = [s[0] for s in S3]; n_song = sum(s[1][1] for s in S3 if isinstance(s[1], tuple)); T3, bt = [0.], 0
 for _, l, _f in S3:

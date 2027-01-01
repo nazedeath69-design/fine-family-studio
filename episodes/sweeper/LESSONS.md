@@ -21,6 +21,9 @@ Director, 1 Jan 2027: "Each improve you must remember so it can be applied to th
 - Smoke is solid, without holes of sky, and softens away as a whole.
 - Nothing floats: boots, swords and lids are held, thrown or lying. Loose boots are tied as a pair.
 - Dark contact shadow under every foot and body. Sunbeams, dust and a veil of air in every big place.
+- Things that land touch what they land on: a pair of boots comes down soles first and stands in its hollow. Figures and animals standing side by side do not cross each other; only one thing may stand in front of another, and never at its feet.
+- A crooked sword has ONE clear kink and the same shape in every shot; soft waves read as a blade that melts. From the moment somebody holds a weapon it is drawn as part of the hand (`hold=`), never laid over the picture.
+- After a flight or a roll the camera goes along: he comes to rest well inside the frame.
 - Attack names made of the attack itself, never like a strip stuck on.
 - Titles readable: no flame over a letter, still for 1.2 to 1.8 seconds. The word that matters turns gold when said.
 ## Sound
@@ -28,6 +31,9 @@ Director, 1 Jan 2027: "Each improve you must remember so it can be applied to th
 - Real recordings for effects, each with its credit. Nothing shrill, no gasps.
 - Voices like real people, with the feeling of that second: quiet ones near, loud ones rough, never flat, never the same twice. Main hero goofy, the woman who cares for him warm and motherly.
 - Silence just before the greatest stroke. A voice never covers a great stroke: the cut waits for the word.
+- A training montage: each idea once, 2 to 2.5 seconds, about 45 seconds together, no second scene that says the same. Cut whole bars out of the song where it repeats itself.
+- **Prove the music:** after mixing, compare the finished sound with the song file and see that the chosen place really plays (film 2, check 1, played the intro instead of the chorus and nobody noticed).
+- Voices that sound made ruin everything else (director, 1 Jan, "it sounds so bad"): before a film is recorded, two lines per person in different voices go to the director, who chooses.
 ## Work
 - Free and allowed only (CC0, CC BY, OFL), names in the description. No credits spent without a yes.
 - **The director checks a film only three times** (1 Jan), each time at most 4 minutes of new film. So cut a film into three parts, check everything ourselves in between, put the points of one check into all that follows, and show part three inside the whole corrected film. For film 2: 1 = sections 1 to 3, 2 = sections 4 to 6, 3 = sections 7 and 8 and the whole film.
