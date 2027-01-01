@@ -1,0 +1,30 @@
+{
+ "tobin": {
+  "name": "Josh",
+  "voice_id": "rjKtzJx9xv9eARrF8yjv"
+ },
+ "elin": {
+  "name": "Sarah",
+  "voice_id": "EXAVITQu4vr4xnSDxMaL"
+ },
+ "corvin": {
+  "name": "Brian",
+  "voice_id": "nPczCjzI2devNBz1zQrb"
+ },
+ "sweeper": {
+  "name": "Bill",
+  "voice_id": "pqHfZKP75CvOlQylNhV4"
+ },
+ "garrick": {
+  "name": "Adam",
+  "voice_id": "pNInz6obpgDQGcFmaJgB"
+ },
+ "ember": {
+  "name": "Laura",
+  "voice_id": "FGY2WhTYpPnrIDTdsKH5"
+ },
+ "boy": {
+  "name": "Jessica",
+  "voice_id": "cgSgspJ2msm6clMCkdW9"
+ }
+}

@@ -5,7 +5,8 @@
   "say": "You remember!",
   "voice": "tobin",
   "energy": 8,
-  "seed": 12
+  "seed": 12,
+  "xi": "[shocked] You… REMEMBER!"
  },
  {
   "who": "corvin",
@@ -13,7 +14,8 @@
   "say": "Sit down, boy. I've killed you enough this week.",
   "voice": "corvin",
   "energy": 2,
-  "seed": 2
+  "seed": 2,
+  "xi": "[deep voice] [weary] Sit down, boy. [dry] I've killed you enough this week."
  },
  {
   "who": "corvin",
@@ -21,7 +23,8 @@
   "say": "It comes once in a hundred years. The bell gives one person nine hundred and ninety-nine tries.",
   "voice": "corvin",
   "energy": 3,
-  "seed": 1
+  "seed": 1,
+  "xi": "[deep voice] [grave] It comes once in a hundred years. The bell gives one person… [pause] nine hundred and ninety-nine tries."
  },
  {
   "who": "corvin",
@@ -29,7 +32,8 @@
   "say": "But the ones it takes don't come back. Not even in the morning.",
   "voice": "corvin",
   "energy": 2,
-  "seed": 2
+  "seed": 2,
+  "xi": "[deep voice] [grieving] But the ones it TAKES don't come back. [softly] Not even in the morning."
  },
  {
   "who": "corvin",
@@ -37,7 +41,8 @@
   "say": "I had two hands. It has four. I held it off. I never beat it.",
   "voice": "corvin",
   "energy": 3,
-  "seed": 1
+  "seed": 1,
+  "xi": "[deep voice] [bitter] I had two hands. It has four. [pause] I held it off. [quietly] I never beat it."
  },
  {
   "who": "tobin",
@@ -45,7 +50,8 @@
   "say": "So you killed me. Every day.",
   "voice": "tobin",
   "energy": 4,
-  "seed": 2
+  "seed": 2,
+  "xi": "[hurt] So you killed me. [pause] [trembling voice] Every day."
  },
  {
   "who": "corvin",
@@ -53,7 +59,8 @@
   "say": "Before sunset. Always before sunset. So that you'd wake up.",
   "voice": "corvin",
   "energy": 3,
-  "seed": 1
+  "seed": 1,
+  "xi": "[deep voice] [urgent] Before sunset. Always before sunset. [tender] So that you'd wake up."
  },
  {
   "who": "tobin",
@@ -61,7 +68,8 @@
   "say": "You could have told me!",
   "voice": "tobin",
   "energy": 8,
-  "seed": 12
+  "seed": 12,
+  "xi": "[angry, close to tears] You could have TOLD me!"
  },
  {
   "who": "corvin",
@@ -69,7 +77,8 @@
   "say": "I was told. I spent two hundred lives being afraid of the evening.",
   "voice": "corvin",
   "energy": 3,
-  "seed": 1
+  "seed": 1,
+  "xi": "[deep voice] [ashamed] I was told. [pause] I spent two hundred lives being afraid of the evening."
  },
  {
   "who": "corvin",
@@ -77,7 +86,8 @@
   "say": "You spent them getting up.",
   "voice": "corvin",
   "energy": 3,
-  "seed": 12
+  "seed": 12,
+  "xi": "[deep voice] [proud, softly] You spent them getting up."
  },
  {
   "who": "elin",
@@ -85,7 +95,8 @@
   "say": "Try not to",
   "voice": "elin",
   "energy": 7,
-  "seed": 12
+  "seed": 12,
+  "xi": "[urgent] Try not to—"
  },
  {
   "who": "corvin",
@@ -93,6 +104,7 @@
   "say": "Close your eyes, boy!",
   "voice": "corvin",
   "energy": 9,
-  "seed": 11
+  "seed": 11,
+  "xi": "[deep voice] [shouting] CLOSE your eyes, [voice breaking] boy!"
  }
 ]

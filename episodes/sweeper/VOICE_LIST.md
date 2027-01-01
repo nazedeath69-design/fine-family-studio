@@ -35,6 +35,7 @@ Our working version of the director's "Voice-Over Performance & Emotional Delive
 | Garrick | bright, show-off, over-articulated | stretches the vowels |
 
 **Film 2, chosen by the director 1 Jan 2027:** voice A for both. Everybody speaks with Chatterbox (`died_999/speak_a.py`) from VCTK speakers: Tobin p226, Elin p267, Corvin p254, sweeper p281. VCTK is CC BY 4.0, name it in the description.
+**Changed by the director the same evening:** ElevenLabs (`eleven_v4`), Tobin = Josh, Elin = Sarah; the lines with feeling tags are `xi` in `died_999/lines*.json`. Breaths and a small laugh are allowed again (their correction list), still nothing shrill.
 
 ## 4. Choosing the take
 Record both readings, three seeds each (`TAKE=soft|full SEEDS="1 2 3" python3 speak9.py takes <folder>`). Throw out wrong words, gasps, flat takes (range under 2 semitones, unless deadpan), and takes far from the person's own pitch. Comedy and quiet scenes take `soft` when in doubt, danger takes `full`. Nobody here can hear: the director's ear decides.

@@ -5,7 +5,8 @@
   "say": "I was nobody. So I went looking for everyone better than me.",
   "voice": "tobin",
   "energy": 3,
-  "seed": 2
+  "seed": 2,
+  "xi": "[flat, tired] I was nobody. [determined] So I went looking for everyone BETTER than me."
  },
  {
   "who": "tobin",
@@ -13,7 +14,8 @@
   "say": "And every morning, I was sixty-four again.",
   "voice": "tobin",
   "energy": 3,
-  "seed": 2
+  "seed": 2,
+  "xi": "[wry] And every morning… [pause] I was sixty-four again."
  },
  {
   "who": "ember",
@@ -21,7 +23,8 @@
   "say": "Have we met?",
   "voice": "ember",
   "energy": 3,
-  "seed": 1
+  "seed": 1,
+  "xi": "[breathless, confused] Have we met?"
  },
  {
   "who": "tobin",
@@ -29,7 +32,8 @@
   "say": "Eleven times.",
   "voice": "tobin",
   "energy": 3,
-  "seed": 2
+  "seed": 2,
+  "xi": "[deadpan] Eleven times."
  },
  {
   "who": "garrick",
@@ -37,7 +41,8 @@
   "say": "Impossible! Who are you?",
   "voice": "garrick",
   "energy": 8,
-  "seed": 11
+  "seed": 11,
+  "xi": "[shocked] Impossible! [voice cracking] WHO are you?"
  },
  {
   "who": "tobin",
@@ -45,7 +50,8 @@
   "say": "Sixty-four.",
   "voice": "tobin",
   "energy": 3,
-  "seed": 2
+  "seed": 2,
+  "xi": "[calm, proud] Sixty-four."
  },
  {
   "who": "tobin",
@@ -53,6 +59,7 @@
   "say": "That made me number one. And he still stood above me.",
   "voice": "tobin",
   "energy": 3,
-  "seed": 1
+  "seed": 1,
+  "xi": "[quietly] That made me number one. [pause] [uneasy] And he STILL stood above me."
  }
 ]

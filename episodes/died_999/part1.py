@@ -71,7 +71,7 @@ def gatehouse(p, V, T, g):
     else: [p.part(p.path([at(x, h), at(x + 9, h - 5), at(x + 12, 100), at(x, 100)]), 'wood', 1.6 * s, .5) for x, h in ((-38, 50), (-27, 74), (27, 62))]
 def cloud9(p, x, y, r, a, n=9, seed=1, dx=0., up=.35, cols=SAND9, flat=.55, size=.26):   # FX.puffs without the holes: it grows, rises, settles and thins out as one thing
     if not 0 < a < 1: return
-    b = max(0., (a - .29) / .71); b and p.c.saveLayer(None, skia.Paint(Alphaf=float(1 - ease((b - .05) / .55)), ImageFilter=skia.ImageFilters.Blur(.1 + .13 * r * b, .1 + .13 * r * b))); k = 1 + .22 * ease(b); FX.puffs(p, x, y, r * k, min(a, .29), n, seed, dx, up, cols, flat, size); b and p.c.restore()
+    b = max(0., (a - .29) / .71); b and p.c.saveLayer(None, skia.Paint(Alphaf=float(1 - ease((b - .05) / .55)), ImageFilter=skia.ImageFilters.Blur(.1 + .13 * r * b, .1 + .13 * r * b))); k = 1 + .22 * ease(b); FX.puffs(p, x, y, r * k, min(a, .29), n, seed, dx, up, cols, flat, size, curl=False); b and p.c.restore()
 def blast(c, V, t, back=1, front=1):   # the gate, in pieces, towards us. The dust stays behind the people, the wood flies past them
     if t < 0: return
     with big(c) as p:

@@ -10,7 +10,8 @@
   "feels": "another good morning",
   "soft": "lively, quick, cheerful, a smile in every word",
   "full": "bright and singing, loud and happy, calls up the stairs",
-  "pause": 0.08
+  "pause": 0.08,
+  "xi": "[cheerful] Up you get, sixty-four!"
  },
  {
   "who": "elin",
@@ -23,7 +24,8 @@
   "energy": 7,
   "feels": "no time",
   "soft": "calls quickly up the stairs, in a hurry",
-  "full": "calls loudly up the stairs, in a great hurry, clipped"
+  "full": "calls loudly up the stairs, in a great hurry, clipped",
+  "xi": "[calling, in a hurry] Up, sixty—"
  },
  {
   "who": "elin",
@@ -35,7 +37,8 @@
   "energy": 8,
   "feels": "up, now",
   "soft": "one short bright call",
-  "full": "one short loud call, commanding and loving"
+  "full": "one short loud call, commanding and loving",
+  "xi": "[bright] Up!"
  },
  {
   "who": "tobin",
@@ -47,7 +50,8 @@
   "energy": 2,
   "feels": "he wants to know it, really",
   "soft": "natural, very quiet and honest, slow, no joke left, the voice goes up at the end and hangs in the air",
-  "full": "natural, very quiet, fragile, the voice trembles on the last word, close to tears but holding it"
+  "full": "natural, very quiet, fragile, the voice trembles on the last word, close to tears but holding it",
+  "xi": "[quietly, honest] Why… me?"
  },
  {
   "who": "elin",
@@ -60,7 +64,8 @@
   "energy": 2,
   "feels": "she sees how bad it is",
   "soft": "very close to the microphone, slow, soft and low, tender, a little sad",
-  "full": "almost a whisper, slow, soft, the voice a little unsteady, tender"
+  "full": "almost a whisper, slow, soft, the voice a little unsteady, tender",
+  "xi": "[tender] [slowly] You look… like you've already lost."
  },
  {
   "who": "tobin",
@@ -72,7 +77,8 @@
   "energy": 1,
   "feels": "empty",
   "soft": "natural, hollow, exhausted, low creaky voice, no melody at all",
-  "full": "natural, exhausted, slow, low and rough, breaks a little on the first word"
+  "full": "natural, exhausted, slow, low and rough, breaks a little on the first word",
+  "xi": "[exhausted] [flat] Fifty times."
  },
  {
   "who": "elin",
@@ -85,6 +91,7 @@
   "energy": 3,
   "feels": "I am not giving up on you",
   "soft": "first word short and sure, a pause, then slow, soft and warm, a smile that grows",
-  "full": "first word firm and surprising, a long pause, then very tender, close to the microphone, the last words sure and proud"
+  "full": "first word firm and surprising, a long pause, then very tender, close to the microphone, the last words sure and proud",
+  "xi": "[sure] Good. [pause] [warmly] Then you know… fifty ways that DON'T work."
  }
 ]

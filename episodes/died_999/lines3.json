@@ -10,7 +10,8 @@
   "soft": "natural, leans in like telling a secret, lively, a grin in the voice, the last words slower and lower",
   "full": "natural, excited, he has found out how it works, quick and bright, then the last words careful and low",
   "seed": 2,
-  "act": "natural, leans in like telling a secret, lively, a grin in the voice, the last words slower and lower"
+  "act": "natural, leans in like telling a secret, lively, a grin in the voice, the last words slower and lower",
+  "xi": "[mischievously] Twelve moves. Always the same twelve. Live through one, [slowly] and you meet the next."
  },
  {
   "who": "sweeper",
@@ -22,7 +23,8 @@
   "soft": "natural, an old man, warm, calm and dry, unhurried, close to the microphone, not looking up from his work",
   "full": "natural, an old man, warm, amused and kind, a small smile, slow",
   "seed": 2,
-  "act": "natural, an old man, warm, calm and dry, unhurried, close to the microphone, not looking up from his work"
+  "act": "natural, an old man, warm, calm and dry, unhurried, close to the microphone, not looking up from his work",
+  "xi": "[elderly voice] [calm] You hold it too tight."
  },
  {
   "who": "tobin",
@@ -34,7 +36,8 @@
   "soft": "natural, curious and cheeky, the voice goes up at the end",
   "full": "natural, half joking, half hoping, friendly, the last word teasing",
   "seed": 1,
-  "act": "natural, half joking, half hoping, friendly, the last word teasing"
+  "act": "natural, half joking, half hoping, friendly, the last word teasing",
+  "xi": "[playful] Can you fight, grandfather?"
  },
  {
   "who": "sweeper",
@@ -46,7 +49,8 @@
   "soft": "natural, an old man, warm, very dry and quiet, short, the end of the discussion",
   "full": "natural, an old man, warm, a tiny smile, slow, sure of himself",
   "seed": 2,
-  "act": "natural, an old man, warm, very dry and quiet, short, the end of the discussion"
+  "act": "natural, an old man, warm, very dry and quiet, short, the end of the discussion",
+  "xi": "[elderly voice] [dry] I sweep."
  },
  {
   "who": "tobin",
@@ -59,6 +63,7 @@
   "soft": "natural, very quiet and serious for once, slow, ashamed, the last word almost swallowed",
   "full": "natural, hushed, shaken, each word slow, the voice a little unsteady on the last word",
   "seed": 1,
-  "act": "natural, very quiet and serious for once, slow, ashamed, the last word almost swallowed"
+  "act": "natural, very quiet and serious for once, slow, ashamed, the last word almost swallowed",
+  "xi": "[ashamed] [quietly] Six hundred times… [pause] I'd thought he was a… [trembling voice] monster."
  }
 ]

@@ -5,7 +5,8 @@
   "say": "What do people do? On the next day.",
   "voice": "corvin",
   "energy": 2,
-  "seed": 1
+  "seed": 1,
+  "xi": "[deep voice] [lost, quietly] What do people do? [pause] On the next day."
  },
  {
   "who": "tobin",
@@ -13,7 +14,8 @@
   "say": "I think... breakfast.",
   "voice": "tobin",
   "energy": 2,
-  "seed": 11
+  "seed": 11,
+  "xi": "[thoughtful] I think… [pause] [warmly] breakfast."
  },
  {
   "who": "sweeper",
@@ -21,7 +23,8 @@
   "say": "Better.",
   "voice": "sweeper",
   "energy": 2,
-  "seed": 1
+  "seed": 1,
+  "xi": "[elderly voice] [dry, pleased] Better."
  },
  {
   "who": "tobin",
@@ -29,7 +32,8 @@
   "say": "I died nine hundred and ninety-nine times to get to Tuesday.",
   "voice": "tobin",
   "energy": 3,
-  "seed": 1
+  "seed": 1,
+  "xi": "[tired, warm] I died nine hundred and ninety-nine times… [wry chuckle] to get to TUESDAY."
  },
  {
   "who": "tobin",
@@ -37,6 +41,7 @@
   "say": "It was worth every one.",
   "voice": "tobin",
   "energy": 3,
-  "seed": 2
+  "seed": 2,
+  "xi": "[softly, happy] It was worth every one."
  }
 ]

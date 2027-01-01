@@ -25,11 +25,12 @@ def people8(c, u, q, T): pair8(c, aim(-12, 76, 3.5 + .2 * u, 128), T, 'rest8_t' 
 def think8(c, u, q, T): pair8(c, aim(26, 66, 4.5 + .2 * u, 132), T, 'rest8', 'think8_t' if says(1, T) and q > .1 else 'warm8' if q > TK[1] + .2 else 'think8', (.8, 0), (.3, .9) if q < .9 else (.8, .3), 0, -5 * ease(q / .4) + 4 * ease((q - .9) / .3), 6)
 def close8(c, u, q, T):   # he fights it. He has never slept from a day into the next one
     V = aim(26, 68, 5.2 + .3 * u, 132); k = np.interp(q, (0, .35, .5, .75, 1.05, 1.15, 1.45), (0, .75, .1, .1, 1, .55, 1)); pair8(c, V, T, 'rest8', 'rest8', (.8, 0), (.6, .1), 0, 3 + 11 * k, 7, float(k) if k > .4 else .01)
-def black8(c, u, q, T): c.clear(C4((0, 0, 0)))
+def black8(c, u, q, T): c.clear(C4((0, 0, 0)))   # a blink long, the rain is already there: longer, and people think the film is over
 def wet8(c, T, a=1.):   # rain between us and the world
     with big(c) as p: [p.stroke([(x, y), (x - 5 - 5 * g, y + 20 + 22 * g)], .5 + .7 * g, (210, 226, 250), a * (.28 + .4 * g)) for i, (b, e, g) in enumerate(np.random.default_rng(77).uniform(0, 1, (120, 3))) for x in ((b * 560 + 40 * ((T * (1.6 + g) + e) // 1) * .37) % 560 - 20,) for y in (((T * (1.6 + g) + e) % 1) * 330 - 40,)]
 def wake8(c, u, q, T):   # no bell. Something else is drumming on the roof
     V = aim(BED + 42, 27, 6.4 - .4 * ease(q / 1.6), 140); loft(c, V, T, 8); c.saveLayer(None, skia.Paint(BlendMode=skia.BlendMode.kMultiply)); c.clear(C4((150, 164, 204))); c.restore(); straw(c, V, BED + 6, 92, 15, 6, 2); act(c, V, 'tobinb', BED, -1, T, 0, RT, 0, **dict(up9(dict(hip=(0, 45), nf=(-7, 0), ff=(6, 0), nh=(6, 50), fh=(10, 47)), -27), roll=-88, head=-4, mood='sleep' if q < .4 else 'think8' if q < 1. else 'joy8_', look=(-.5, .6) if q < .9 else (-.8, .2), wind=0, blink=0)); straw(c, V, BED + 30, 66, 7, -14, 5)
+    q < .4 and c.drawColor(C4((0, 0, 0), float(1 - ease(q / .4))))   # out of the dark with him
 def rtown(c, V, T, n=0.): town(c, V, T, n); c.saveLayer(None, skia.Paint(BlendMode=skia.BlendMode.kMultiply)); c.clear(C4((136, 146, 176))); c.restore(); c.drawColor(C4((128, 138, 162), .24))
 def rings8(c, V, T):
     with big(c) as p:
@@ -72,7 +73,7 @@ def fin8(c, u, q, T):   # the whole town in the rain, and one who stands in it o
     V = View(0, lerp(24, 48, ease(u)), lerp(1.24, 1.02, ease(u))); rtown(c, V, T, .2); rings8(c, V, T)
     for w, X, z, d in (('corvin_shirt', -70, 22, 1), ('elin', 64, 12, -1), ('boy9', -34, 16, 1), ('garrick', 142, 40, -1), ('baker', -136, 46, 1), ('lass', 104, 24, -1), ('weaver', -166, 54, 1)): act(c, V, w, X, d, T + X, z, RT, .42, nh=(14, 46), fh=(-5, 42), mood='warm' if w != 'garrick' else 'vex_', wind=.3)
     act(c, V, 'tobinb', 4, 1, T, 0, RT, .42, hip=(0, 43), nf=(-11, 0), ff=(11, 0), nh=(34, 76), fh=(-34, 56), head=-14, lean=-7, mood='joy8', wind=.4); wet8(c, T); a = ease((q - .7) / .4); a > 0 and PL.text(c, 'THE END', 'Bangers-Regular.ttf', 170, 960, 300, (255, 248, 226), (40, 16, 36), 24) if a > .5 else None; k = ease((q - 2.3) / .7); k > 0 and c.drawColor(C4((0, 0, 0), float(k)))
-S8 = [('night8', 1.9, night8), ('people8', TK[0] + .55, people8), ('think8', TK[1] + 1., think8), ('close8', 1.7, close8), ('black8', 1.9, black8), ('wake8', 1.6, wake8), ('rain8', 2.9, rain8), ('hat8', 1.75, hat8), ('number8', 1.9, number8), ('sword8', 1.95, sword8), ('nod8', .75 + TK[2] + .6, nod8), ('end8', TK[3] + TK[4] + .95, end8), ('fin8', 3.1, fin8)]
+S8 = [('night8', 1.9, night8), ('people8', TK[0] + .55, people8), ('think8', TK[1] + 1., think8), ('close8', 1.7, close8), ('black8', .55, black8), ('wake8', 1.6, wake8), ('rain8', 2.9, rain8), ('hat8', 1.75, hat8), ('number8', 1.9, number8), ('sword8', 1.95, sword8), ('nod8', .75 + TK[2] + .6, nod8), ('end8', TK[3] + TK[4] + .95, end8), ('fin8', 3.1, fin8)]
 part1.KEYW.update({'people', 'next', 'day', 'breakfast', 'better', 'tuesday', 'worth', 'every', 'hundred'})
 R8 = Reel(S8, TK, lambda r: [(r.st('people8') + .25, 0), (r.st('think8') + .35, 1), (r.st('nod8') + .75, 2), (r.st('end8') + .25, 3), (r.st('end8') + .25 + TK[3] + .3, 4)])
 if __name__ == '__main__':

@@ -18,7 +18,7 @@ def ring(p, x, y, r, a, flat=.24, cols=STONE, w=.16):   # a shock wave: thick in
 def sparks(p, x, y, r, a, n=14, seed=1, ang=None, spread=70, cols=STAR, g=.35):
     if not 0 <= a < 1: return
     for q, u, v in np.random.default_rng(seed).uniform(0, 1, (n, 3)): w = A(ang + spread * (2 * q - 1)) if ang is not None else A(360 * q); d = lambda k: v2(x, y) + w * r * (.4 + 1.1 * u) * out3(k) + (0, g * r * k * k); h, t = d(a), d(max(0, a - .14 - .1 * v)); n_ = unit(h - t + 1e-6); n_ = v2(-n_[1], n_[0]) * r * .028 * (1 + v) * (1 - a); p.fill(p.path([t, h + n_, h + unit(h - t + 1e-6) * r * .06, h - n_]), cols[3 if v > .5 else 2])
-def puffs(p, x, y, r, a, n=9, seed=1, dx=0., up_=.35, cols=STONE, flat=.55, size=.26):   # smoke as balls with a light side; they do not fade, they shrink and leave holes
+def puffs(p, x, y, r, a, n=9, seed=1, dx=0., up_=.35, cols=STONE, flat=.55, size=.26, curl=True):   # smoke as balls with a light side; they do not fade, they shrink and leave holes
     if not 0 < a < 1: return
     Z = []
     for q, u, v in np.random.default_rng(seed).uniform(0, 1, (n, 3)): e = out3(a * (.8 + .4 * v)); Z.append((x + (2 * q - 1 + dx) * r * (.25 + .75 * e), y - (u * flat + up_ * a * (1 + v)) * r * e, r * size * (.6 + .8 * v) * (.45 + .8 * out3(a * 2)) * np.clip(1.25 * (1 - a ** 4), 0, 1)))
@@ -26,7 +26,7 @@ def puffs(p, x, y, r, a, n=9, seed=1, dx=0., up_=.35, cols=STONE, flat=.55, size
     if a > .30: h = (a - .30) / .70; p.c.clipPath(C_(1.18 * h ** .8, .55 - .3 * h, .5 - .5 * h), skia.ClipOp.kDifference, True)   # eaten away from below: what is left are sickles
     p.fill(C_(1.08), cols[0]); p.fill(C_(1.), cols[1]); p.fill(C_(.80, -.14, -.16), cols[2]); p.fill(C_(.42, -.34, -.38), cols[3])
     done = []
-    for i, (x_, y_, r_) in enumerate(sorted(Z, key=lambda z: -z[2])[:18]):   # ours: every big ball is a curl of an old print
+    for i, (x_, y_, r_) in enumerate(sorted(Z, key=lambda z: -z[2])[:18 if curl else 0]):   # ours: every big ball is a curl of an old print
         if r_ < 3.2: break
         if any(np.hypot(x_ - a_, y_ - b_) < .85 * (r_ + c_) for a_, b_, c_ in done): continue   # curls side by side, never through each other
         done.append((x_, y_, r_))

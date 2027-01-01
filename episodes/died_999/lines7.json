@@ -5,7 +5,8 @@
   "say": "There!",
   "voice": "tobin",
   "energy": 8,
-  "seed": 11
+  "seed": 11,
+  "xi": "[shouting] THERE!"
  },
  {
   "who": "corvin",
@@ -13,7 +14,8 @@
   "say": "Go, boy!",
   "voice": "corvin",
   "energy": 9,
-  "seed": 11
+  "seed": 11,
+  "xi": "[deep voice] [shouting, strained] GO, boy!"
  },
  {
   "who": "tobin",
@@ -21,7 +23,8 @@
   "say": "Twelfth bell!",
   "voice": "tobin",
   "energy": 10,
-  "seed": 12
+  "seed": 12,
+  "xi": "[battle cry] TWELFTH BELL!"
  },
  {
   "who": "corvin",
@@ -29,7 +32,8 @@
   "say": "Twelfth bell!",
   "voice": "corvin",
   "energy": 10,
-  "seed": 11
+  "seed": 11,
+  "xi": "[deep voice] [battle cry] TWELFTH BELL!"
  },
  {
   "who": "boy",
@@ -37,7 +41,8 @@
   "say": "Corvin? You got old.",
   "voice": "boy",
   "energy": 4,
-  "seed": 2
+  "seed": 2,
+  "xi": "[childlike voice] [amazed] Corvin? [pause] You got OLD."
  },
  {
   "who": "elin",
@@ -45,7 +50,8 @@
   "say": "I said: try not to die!",
   "voice": "elin",
   "energy": 9,
-  "seed": 12
+  "seed": 12,
+  "xi": "[shouting, half laughing, half crying] I SAID: try not to die!"
  },
  {
   "who": "tobin",
@@ -53,6 +59,7 @@
   "say": "Thank you.",
   "voice": "tobin",
   "energy": 2,
-  "seed": 2
+  "seed": 2,
+  "xi": "[softly] [trembling voice] Thank you."
  }
 ]

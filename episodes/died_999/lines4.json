@@ -5,7 +5,8 @@
   "say": "Nine hundred and ninety-eight.",
   "voice": "corvin",
   "energy": 2,
-  "seed": 1
+  "seed": 1,
+  "xi": "[deep voice] [weary] Nine hundred… [pause] and ninety-eight."
  },
  {
   "who": "corvin",
@@ -13,7 +14,8 @@
   "say": "One.",
   "voice": "corvin",
   "energy": 1,
-  "seed": 1
+  "seed": 1,
+  "xi": "[deep voice] [flat] One."
  },
  {
   "who": "corvin",
@@ -21,7 +23,8 @@
   "say": "Twelve.",
   "voice": "corvin",
   "energy": 1,
-  "seed": 2
+  "seed": 2,
+  "xi": "[deep voice] [flat] Twelve."
  },
  {
   "who": "corvin",
@@ -29,7 +32,8 @@
   "say": "Four hundred.",
   "voice": "corvin",
   "energy": 1,
-  "seed": 1
+  "seed": 1,
+  "xi": "[deep voice] [slowly] Four hundred."
  },
  {
   "who": "corvin",
@@ -37,7 +41,8 @@
   "say": "Good. You're almost ready.",
   "voice": "corvin",
   "energy": 2,
-  "seed": 1
+  "seed": 1,
+  "xi": "[deep voice] [breathing hard] Good. [pause] [warmly] You're almost ready."
  },
  {
   "who": "tobin",
@@ -45,6 +50,7 @@
   "say": "Ready for what?",
   "voice": "tobin",
   "energy": 6,
-  "seed": 1
+  "seed": 1,
+  "xi": "[breathless] Ready for WHAT?"
  }
 ]

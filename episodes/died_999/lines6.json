@@ -5,7 +5,8 @@
   "say": "Nine hundred and ninety-nine times she told me not to die. I'd never once said thank you.",
   "voice": "tobin",
   "energy": 2,
-  "seed": 2
+  "seed": 2,
+  "xi": "[softly] Nine hundred and ninety-nine times she told me not to die. [pause] [ashamed] I'd never once said thank you."
  },
  {
   "who": "tobin",
@@ -13,7 +14,8 @@
   "say": "He's with me.",
   "voice": "tobin",
   "energy": 5,
-  "seed": 1
+  "seed": 1,
+  "xi": "[firmly] He's with me."
  },
  {
   "who": "corvin",
@@ -21,7 +23,8 @@
   "say": "How many tries do we have?",
   "voice": "corvin",
   "energy": 3,
-  "seed": 2
+  "seed": 2,
+  "xi": "[deep voice] [calm] How many tries do we have?"
  },
  {
   "who": "tobin",
@@ -29,7 +32,8 @@
   "say": "This one.",
   "voice": "tobin",
   "energy": 4,
-  "seed": 1
+  "seed": 1,
+  "xi": "[determined, quietly] This one."
  },
  {
   "who": "sweeper",
@@ -37,6 +41,7 @@
   "say": "Everyone behind this, please.",
   "voice": "sweeper",
   "energy": 2,
-  "seed": 2
+  "seed": 2,
+  "xi": "[elderly voice] [politely] Everyone behind this, please."
  }
 ]

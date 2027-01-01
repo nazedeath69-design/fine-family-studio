@@ -11,7 +11,8 @@
   "energy": 4,
   "feels": "he still cannot believe it, so he jokes",
   "soft": "natural, close to the microphone, calm and a little hollow, tells it like a small silly thing, the pitch falls on the last word",
-  "full": "natural, starts bright and cheerful, then on the last word the voice drops low and flat, no smile left"
+  "full": "natural, starts bright and cheerful, then on the last word the voice drops low and flat, no smile left",
+  "xi": "[softly] So, this is the first time I… [deadpan] died."
  },
  {
   "who": "tobin",
@@ -25,7 +26,8 @@
   "energy": 5,
   "feels": "why me, of all people",
   "soft": "natural, dry disbelief, speaks the first sentence lightly, then repeats the number slower, lower and quieter",
-  "full": "natural, really outraged and funny, stresses the number, then repeats it slowly, nearly a whisper, shaking his head"
+  "full": "natural, really outraged and funny, stresses the number, then repeats it slowly, nearly a whisper, shaking his head",
+  "xi": "[outraged] Sixty-three knights in that arena. [slowly] SIXTY-three."
  },
  {
   "who": "tobin",
@@ -38,7 +40,8 @@
   "energy": 4,
   "feels": "fear under the joke",
   "soft": "natural, quick and light, a held pause, then the last word very small and quiet, the voice goes up like a question",
-  "full": "natural, tells it fast, stops, swallows, and the last word comes out tiny and shaky"
+  "full": "natural, tells it fast, stops, swallows, and the last word comes out tiny and shaky",
+  "xi": "[nervous] And he walks up to… [pause] [whispers] me."
  },
  {
   "who": "tobin",
@@ -50,7 +53,8 @@
   "energy": 9,
   "feels": "do not take her",
   "soft": "natural, shouts a name across a field, desperate, the voice breaks",
-  "full": "natural, screams a name with all his strength, pure fear for somebody he loves, the voice cracks"
+  "full": "natural, screams a name with all his strength, pure fear for somebody he loves, the voice cracks",
+  "xi": "[screaming, terrified] ELIN!"
  },
  {
   "who": "elin",
@@ -62,7 +66,8 @@
   "energy": 6,
   "feels": "she is worried and hides it behind a smile",
   "soft": "lively morning warmth, teasing, a smile in every word, the last sentence softer, a little worried underneath",
-  "full": "bright and singing, proud of him, then the last sentence suddenly gentle and serious, close to the microphone"
+  "full": "bright and singing, proud of him, then the last sentence suddenly gentle and serious, close to the microphone",
+  "xi": "[cheerful] Up you get, sixty-four! Big day, love. [softly] Try not to die."
  },
  {
   "who": "tobin",
@@ -74,7 +79,8 @@
   "energy": 2,
   "feels": "he understands",
   "soft": "natural, hollow, very small and flat, each word slower than the one before",
-  "full": "natural, the voice trembles, very quiet, trailing off as he slowly understands"
+  "full": "natural, the voice trembles, very quiet, trailing off as he slowly understands",
+  "xi": "[trembling voice] Oh no…"
  },
  {
   "who": "corvin",
@@ -86,6 +92,7 @@
   "energy": 1,
   "feels": "grief he keeps in",
   "soft": "Very deep, very quiet, tight throat, holding back grief, almost only for himself",
-  "full": "Very deep, nearly a whisper, slow, trembling a little with old grief"
+  "full": "Very deep, nearly a whisper, slow, trembling a little with old grief",
+  "xi": "[deep voice] [grieving] One."
  }
 ]
