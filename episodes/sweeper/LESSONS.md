@@ -26,7 +26,7 @@ Director, 1 Jan 2027: "Each improve you must remember so it can be applied to th
 - A crooked sword has ONE clear kink and the same shape in every shot; soft waves read as a blade that melts. From the moment somebody holds a weapon it is drawn as part of the hand (`hold=`), never laid over the picture.
 - After a flight or a roll the camera goes along: he comes to rest well inside the frame.
 - Seen from our own sheets: an arm raised behind a head reads as long hair; a round mark must be a circle, not an oval; cracks are straight and jagged, never wavy.
-- **Blood and gore are wanted** (director, 1 Jan, replaces the old "no gore"): sprays, drops that fly and land, puddles, cuts and soaked clothes that stay until the bell, a splash on the picture before the cut. Hard edges, our four reds (`died_999/gore9.py`); the monster has dark violet instead of blood. Nobody is taken apart, no child is hurt.
+- **Blood and gore are wanted** (director, 1 Jan, replaces the old "no gore"): sprays, drops that fly and land, puddles, cuts and soaked clothes that stay until the bell, a splash on the picture before the cut. Hard edges, our four reds (`died_999/gore9.py`); the monster has dark violet instead of blood. Nobody is taken apart, no child is hurt. Check in every close-up that the wound is still there, and in every new morning that it is gone.
 - Attack names made of the attack itself, never like a strip stuck on.
 - Titles readable: no flame over a letter, still for 1.2 to 1.8 seconds. The word that matters turns gold when said.
 ## Sound
