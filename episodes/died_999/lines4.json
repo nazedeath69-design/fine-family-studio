@@ -1,0 +1,44 @@
+[
+ {
+  "who": "corvin",
+  "text": "Nine hundred and ninety-eight.",
+  "say": "Nine hundred and ninety-eight.",
+  "voice": "corvin",
+  "energy": 2
+ },
+ {
+  "who": "corvin",
+  "text": "One.",
+  "say": "One.",
+  "voice": "corvin",
+  "energy": 1
+ },
+ {
+  "who": "corvin",
+  "text": "Twelve.",
+  "say": "Twelve.",
+  "voice": "corvin",
+  "energy": 1
+ },
+ {
+  "who": "corvin",
+  "text": "Four hundred.",
+  "say": "Four hundred.",
+  "voice": "corvin",
+  "energy": 1
+ },
+ {
+  "who": "corvin",
+  "text": "Good.|You're almost ready.",
+  "say": "Good. You're almost ready.",
+  "voice": "corvin",
+  "energy": 2
+ },
+ {
+  "who": "tobin",
+  "text": "Ready for what?",
+  "say": "Ready for what?",
+  "voice": "tobin",
+  "energy": 6
+ }
+]

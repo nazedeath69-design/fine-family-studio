@@ -1,0 +1,86 @@
+[
+ {
+  "who": "tobin",
+  "text": "You remember!",
+  "say": "You remember!",
+  "voice": "tobin",
+  "energy": 8
+ },
+ {
+  "who": "corvin",
+  "text": "Sit down, boy.|I've killed you enough this week.",
+  "say": "Sit down, boy. I've killed you enough this week.",
+  "voice": "corvin",
+  "energy": 2
+ },
+ {
+  "who": "corvin",
+  "text": "It comes once in a hundred years.|The bell gives one person 999 tries.",
+  "say": "It comes once in a hundred years. The bell gives one person nine hundred and ninety-nine tries.",
+  "voice": "corvin",
+  "energy": 3
+ },
+ {
+  "who": "corvin",
+  "text": "But the ones it takes don't come back.|Not even in the morning.",
+  "say": "But the ones it takes don't come back. Not even in the morning.",
+  "voice": "corvin",
+  "energy": 2
+ },
+ {
+  "who": "corvin",
+  "text": "I had two hands. It has four.|I held it off. I never beat it.",
+  "say": "I had two hands. It has four. I held it off. I never beat it.",
+  "voice": "corvin",
+  "energy": 3
+ },
+ {
+  "who": "tobin",
+  "text": "So you killed me.|Every day.",
+  "say": "So you killed me. Every day.",
+  "voice": "tobin",
+  "energy": 4
+ },
+ {
+  "who": "corvin",
+  "text": "Before sunset. Always before sunset.|So that you'd wake up.",
+  "say": "Before sunset. Always before sunset. So that you'd wake up.",
+  "voice": "corvin",
+  "energy": 3
+ },
+ {
+  "who": "tobin",
+  "text": "You could have told me!",
+  "say": "You could have told me!",
+  "voice": "tobin",
+  "energy": 8
+ },
+ {
+  "who": "corvin",
+  "text": "I was told.|I spent two hundred lives being afraid of the evening.",
+  "say": "I was told. I spent two hundred lives being afraid of the evening.",
+  "voice": "corvin",
+  "energy": 3
+ },
+ {
+  "who": "corvin",
+  "text": "You spent them getting up.",
+  "say": "You spent them getting up.",
+  "voice": "corvin",
+  "energy": 3
+ },
+ {
+  "who": "elin",
+  "text": "Try not to",
+  "say": "Try not to",
+  "voice": "elin",
+  "energy": 7
+ },
+ {
+  "who": "corvin",
+  "text": "Close your eyes, boy!",
+  "say": "Close your eyes, boy!",
+  "voice": "corvin",
+  "energy": 9
+ }
+]
