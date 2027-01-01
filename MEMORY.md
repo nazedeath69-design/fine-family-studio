@@ -24,7 +24,8 @@ Every chat on this repo loads this file at the start (`CLAUDE.md` imports it). I
 ## Waiting for the director
 - Whistler Part 1: make it public. Parts 2 and 3: approve or change, then say when to post them.
 - By hand in YouTube Studio: Related videos, each part to the next one, Part 3 to the film. Until the Whistler film is up, Whistler Part 3 points to The Operator.
-- New channel: section 5 with the real song: good? Then sections 1 to 4 get songs and new music too.
+- New channel: **which fight music** (1 Jan: they want real, catchy fight music and choose it themselves): nine numbered pieces sent, 1 Boss Battle #2, 2 Battle RPG Theme, 3 Fighting Is Not an Option, 4 Blinding Lights, 5 Fight Them Until We Can't, 6 Swordfight III, 7 Vilified, 8 Battle Theme A, 9 Boss Battle #9 (OpenGameArt; 4, 5, 7 CC BY 3.0, the rest CC0). Then all fights get the chosen ones.
+- New channel: sections 4 and 6 with songs, sent 1 Jan: good?
 - New channel: judge the first 8:05 of the film (new: temple section from 5:27, capes that move like cloth). The director wants tiny details checked (weapons through bodies, legs through robes).
 - New titles for the two published films: proposed by the long-form chat, not decided.
 
