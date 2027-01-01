@@ -50,4 +50,6 @@
 ## Songs with a singer, 1 Jan 2027 (the director asked for real songs)
 - `song_everything.mp3`, `song_everything_inst.mp3`: "This Is Everything" by Josh Woodward, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Source: https://freemusicarchive.org/music/Josh_Woodward/The_Wake_1790/
 - `song_sunrise.mp3`, `song_sunrise_inst.mp3`: "Golden Sunrise" by Josh Woodward, CC BY 3.0. Source: the same album.
-- **In the video description, word for word** (his own rule, https://joshwoodward.com/faq): Music: "This Is Everything" and "Golden Sunrise" by Josh Woodward. Free download: http://joshwoodward.com/
+- `song_overthrown.mp3`, `song_overthrown_inst.mp3`: "Overthrown" by Josh Woodward, CC BY 3.0. Source: https://freemusicarchive.org/music/Josh_Woodward/Breadcrumbs/
+- `song_dreamers.mp3`, `song_dreamers_inst.mp3`: "The Dreamers" by Josh Woodward, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: https://freemusicarchive.org/music/Josh_Woodward/The_Beautiful_Machine/
+- **In the video description, word for word** (his own rule, https://joshwoodward.com/faq): Music: "This Is Everything", "Golden Sunrise", "Overthrown" and "The Dreamers" by Josh Woodward. Free download: http://joshwoodward.com/
