@@ -79,7 +79,7 @@ def folk7(c, V, T, do=JOY7, to=270., mood=None, tone=NIGHT7, gap=None, row=None)
     for i in sorted(range(len(FOLK7)), key=lambda i: -FOLK7[i][2]):
         w, x, z = FOLK7[i]
         if row is not None and (i < 11) != (row == 0) or gap and z < 120 and gap[0] < x < gap[1]: continue
-        d = 1 if x < to else -1; a = do[(i * 3 + i // 7) % len(do)]; n = int(T * 7.7778 + 5 * i) % 10; n = min(n, 10 - n); m = (mood if isinstance(mood, str) else mood[i % len(mood)]) if mood else None
+        d = 1 if x < to else -1; a = do[(i * 3 + i // 7) % len(do)]; n = int(T * 7.7778 + 5 * i) % 10; n = min(n, 10 - n) // 2 * 2; m = (mood if isinstance(mood, str) else mood[i % len(mood)]) if mood else None
         spr(c, V, x, z, ('f7', w, d, a, n, m, tone), lambda q, W: SR.body(q, W, n / 5.5 + 1.3 * i, w, x, z, d, a, tone, .28, i=i, **({'mood': m} if m else {}), **({'lean': 9, 'head': 14, 'nh': (7, 38), 'fh': (3, 37)} if do is WEAK7 else {})), (-44, 44, 124, -9))
 def near7(c, V, T, do=JOY7, tone=NIGHT7, gap=(-120, 150)):   # backs of heads, close to us; only at the sides, so that nobody stands in front of the story
     for i, x in enumerate(np.arange(-330, 400, 44)):

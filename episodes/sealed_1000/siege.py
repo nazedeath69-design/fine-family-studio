@@ -70,7 +70,7 @@ SQ7 = (20, 22, 62), (52, 50, 104), (88, 84, 142), (176, 172, 222)   # the floor 
 GOLDF = ((150, 70, 20), (236, 150, 40), (255, 214, 100), (255, 250, 214)); AIR7 = ((50, 66, 130), (110, 136, 200), (176, 200, 240), (240, 248, 255)); CLOUD7 = ((34, 32, 82), (84, 80, 138), (134, 130, 182), (206, 204, 236))
 HOLES = []   # (x, size, seed, z): every blow leaves its hole, and the hole stays for the rest of the night
 def place7(c, V, T, n=0, soft_=0, tow=1, **k):   # the square while Aldric has all its strength. n = how many holes there are. tow 1: where it always stood, 0: only the stump, 2: where Dain put it down
-    old, S7.rivers7, S7.folk7 = (S7.rivers7, S7.folk7), lambda *a: None, lambda c, V, t_, *a, f=S7.folk7, **q: f(c, V, ((0, 2, 4, 2)[int(t_ * 3.9) % 4] + .01) / 7.7778, *a, **q); k = {**dict(lit=1, grey=1, tower=tow == 1), **k}   # the crowd in three pictures each, and the same crowd in every shot: drawn once
+    old, S7.rivers7 = S7.rivers7, lambda *a: None; k = {**dict(lit=1, grey=1, tower=tow == 1), **k}
     def f(c): square(c, V, T, **k); tow == 2 and tower7(c, V, T, *SET_, 0, 40)
     try:
         if soft_:   # out of focus: half the size is enough, 30 units of edge for the blur
@@ -78,7 +78,7 @@ def place7(c, V, T, n=0, soft_=0, tow=1, **k):   # the square while Aldric has a
             with soft(q, soft_): f(q)
             c.drawImageRect(s.makeImageSnapshot(), skia.Rect.MakeLTRB(-120, -120, 2040, 1200), skia.SamplingOptions(skia.FilterMode.kLinear))
         else: f(c)
-    finally: S7.rivers7, S7.folk7 = old
+    finally: S7.rivers7 = old
     with big(c) as p: [RB.crater(p, V, x, 9, r, sd, z, 0, .8, SQ7) for x, r, sd, z in HOLES[:n]]
 def dn(c, V, x, d, p, T, seals, z=0., tone=NIGHT7, **k): p = dict(p); p.pop('d', 0); up(p); da(c, V, x, d, {'mood': 'calm', 'wind': .15, **p}, T, z, hat_=0, lan=0, seals=seals, tone=tone, **k)
 def al(c, V, x, d, p, T, z=0., **k):

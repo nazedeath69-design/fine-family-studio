@@ -9,23 +9,25 @@ RING9 = (((255, 220, 130), .18), ((60, 44, 90), .26), ((8, 8, 34), .58)); PL.RIM
 GL_ = crack8(0, 1.)
 from stay import crook
 from part2_anime import KNEEL, steam
-from feast import lantern, wall_
+from feast import lantern
+from street import dog
 BRM = OA_.BRM
+on9 = lambda f: lambda *a: on_(f)(*a[:11], None)   # the same for what is drawn over somebody
 def knot9(p, nk, U, *a): p.part(p.tube([nk + (-6, -1), nk + (-2, -4.4), nk + (3, -4.6), nk + (6.6, -1.4)], (2.6, 3.4, 3.2, 2.2)), 'red', 1.6, .7); p.part(p.tube([nk + (-5, -3), nk + (-8, -9), nk + (-7.4, -16)], (2.2, 2.8, 2.)), 'red', 1.2, .6)   # his scarf, on her from now on
-def grey9(n=3): return on_(lambda p, w, t: [(p.stroke([(a, 11.6), (a - 3 + 1.2 * i, 7.6), (a - 6.4 + 1.5 * i, 2.4 - i)], 1.1, (96, 104, 140), 1, 0), p.stroke([(a, 11.6), (a - 3 + 1.2 * i, 7.6), (a - 6.4 + 1.5 * i, 2.4 - i)], .7, (222, 226, 236), 1, 0)) for i, a in enumerate((-4., -1.6, .8)[:n])])   # a few at the temple
+def grey9(n=3): return on9(lambda p, w, t: [(p.stroke([(a, 11.6), (a - 3 + 1.2 * i, 7.6), (a - 6.4 + 1.5 * i, 2.4 - i)], .9, (96, 104, 140), 1, 0), p.stroke([(a, 11.6), (a - 3 + 1.2 * i, 7.6), (a - 6.4 + 1.5 * i, 2.4 - i)], .55, (222, 226, 236), 1, 0)) for i, a in enumerate((-4., -1.6, .8)[:n])])   # a few at the temple
 def dn9(c, V, x, d, p, T, z=0., tone=NIGHT7, grey=0, scarf=0, **k):   # DAIN. His scarf is hers
     p = dict(P(), **{**dict(prop=None, cuff=0, wind=.08, blink=blink(T, 1)), **p}); f = p.pop('over', None); g = all_(*[a for a in (f, grey and grey9(grey)) if a]); p['over'] = g
     if scarf: man(c, V, 'kaen', x, d, p, T, z, tone, **k)
     else:
         with bare8(): man(c, V, 'kaen', x, d, p, T, z, tone, **k)
 def rn9(c, V, x, d, p, T, z=0., tone=NIGHT7, hold=None, scarf=1, grey=0, **k):   # RUNA
-    F = [GL_] + [knot9] * scarf + ([on_(lambda p, w, t: p.stroke([(3, 11), (-1.4, 10), (-6.4, 8.4)], 1., (206, 208, 222), .9, 0))] if grey else []); who(c, V, 'runa', x, d, dict(P(), **{**dict(prop=None, wind=.08, blink=blink(T, 6), over=all_(*F)), **p}), T, z, tone, hold=hold, **k)
+    F = [GL_] + [knot9] * scarf + ([on9(lambda p, w, t: p.stroke([(3, 11), (-1.4, 10), (-6.4, 8.4)], 1., (206, 208, 222), .9, 0))] if grey else []); who(c, V, 'runa', x, d, dict(P(), **{**dict(prop=None, wind=.08, blink=blink(T, 6), over=all_(*F)), **p}), T, z, tone, hold=hold, **k)
 def al9(c, V, x, d, p, T, z=0., tone=RING9, **k): aldric7(c, V, x, d, dict(P(), **{**dict(prop=None, wind=.06), **p}), T, 1., 0., z=z, tone=tone, **k)
 # ---- the circle: RUNA's gold is in it. gap 1..0 = how much of the last line is missing
 def ring9(c, V, T, gap=1., li=1., grow=1., x=4., click=9.):
     X, Y = V.at((x, 0)); Y += 4; R = 104 * V.s; f = np.exp(-4 * click) if 0 <= click < 3 else 0
     with big(c) as p:
-        p.glow(X, Y, 1.15 * R, (255, 170, 60), .30 * li); FX.mcircle(p, 'lock', X, Y, R, min(0., -gap), grow, .24, (.55 + .45 * (1 - gap)) * li + 1.2 * f); a0, a1 = 2.55 - .62 * gap, 2.55 - 2 * np.pi; L = [(X + 1.13 * R * np.cos(a), Y + 1.13 * .24 * R * np.sin(a)) for a in np.linspace(a0, a1, 90)]
+        p.glow(X, Y, 1.15 * R, (255, 170, 60), .30 * li); FX.mcircle(p, 'lock', X, Y, R, min(0., -gap), grow, .24, (.55 + .45 * (1 - gap)) * li + 1.2 * f); a0, a1 = 2.55 - .25 * gap, 2.55 - 2 * np.pi; L = [(X + 1.13 * R * np.cos(a), Y + 1.13 * .24 * R * np.sin(a)) for a in np.linspace(a0, a1, 90)]
         [p.stroke(L, w * V.s, k, a, 0) for w, k, a in ((4.2, (255, 160, 50), .25 * li), (2.1, (96, 52, 12), 1.), (1.3, (255, 206, 84), 1.), (.5, (255, 248, 210), li))]; 0 < gap < 1 and p.glow(*L[0], 26 * V.s, (255, 220, 120), .8)
         f > .02 and FX.ring(p, X, Y, 170 * V.s, min(1, click / .5), .24, FX.STAR, .1)
 def far9(c, V, T, blur=0, **k): sq8(c, V, T, blur, mood='still', **k)
@@ -51,6 +53,8 @@ def lo_put(c, u, q, T):   # no word, no push: a hand on his back, as with an old
     rn9(c, V, -96, 1, dict(KN, nh=(23, 24), fh=(13, 26), lean=18, head=8, mood='calm', look=(.7, -.2)), T, -12, RING9); brush9(c, V, -96, -12, (23, 24)); fl8(c, V, T)
 def brush9(c, V, x, z, h):
     with world(c, V, x, z) as p: h = v2(*h) * .84 + (4, 1); brush8(p, h[0] + 8, h[1] - 10, 128, .62)
+TUNE7.update({(109, 1): 1.96, (109, 2): 2.72, (110, 1): 1.82, (111, 1): 1.72, (111, 2): 4.60, (113, 1): 2.58, (114, 1): 1.78, (115, 2): 4.84, (116, 1): .92, (116, 2): 2.56, (118, 1): 1.48, (119, 1): 1.06, (120, 1): 3.34})   # as in jubilee.py
+INK2.setdefault("boy", (255, 200, 150))   # colour of his subtitle
 P109, P110, P111, P112, P113, P114 = .3, .2, .3, .25, .3, 1.7
 def lo_beg(c, u, q, T):   # ALDRIC: You can't. Dain. Please. We were friends!
     t = talk_(109, T); a, b = P109 + part_(109, 1), P109 + part_(109, 2); V = aim(-20, 49, 2.42 + .12 * ease(u), 142); far9(c, V, T, 8); ring9(c, V, T); k = ease((q - a + .2) / .5)
@@ -79,8 +83,9 @@ def lo_ring(c, u, q, T):   # the last line. The same picture as a thousand years
     g = 1 - ease((q - .1) / (CLICK9 - .1)); f = q - CLICK9; hit = np.exp(-6 * f) if f > 0 else 0; shake(5 * hit); V = View(-6, 0, 1.50 + .22 * ease(q / 2)); far9(c, V, T); ring9(c, V, T, g, 1 + .4 * hit, click=f); others9(c, V, T); a = ease((q - .2) / 1.)
     with world(c, V, 52, 4) as p: kettle(p, 0, 23 + 1.4 * hit, 1.)
     al9(c, V, 6, -1, dict(DOWN9, nh=(14, 26), fh=(10, 25), lean=12, head=4 - 18 * (f > 0), mood='dread' if f < 0 else 'scared', look=(.5, -.8) if f < 0 else (.3, .9), wind=.06 + .5 * hit), T); dn9(c, V, -58, 1, dict(nh=(9, 42), fh=(-4, 41), head=8, mood='sorry', look=(.7, -.6), wind=.1 + .4 * hit), T, 20, RING9)
-    X, Y = V.at((4, 0)); Y += 4; at = lambda b: (X + 1.13 * 104 * V.s * np.cos(b), Y + 1.13 * .24 * 104 * V.s * np.sin(b)); tx, ty = at(2.55 - .62 * g); rx = (tx - 240) / (V.s * kz(-20)) + V.cx - 27; rn9(c, V, rx, 1, dict(KN, hip=(0, 21), nh=(24, 12), fh=(12, 22), lean=30, head=6, mood='focus' if f < 0 else 'still', look=(.7, -.8)), T, -20, RING9)
-    with world(c, V, rx, -20) as p: brush8(p, 27, 1.5, 118, .62)
+    X, Y = V.at((4, 0)); Y += 4; at = lambda b: (X + 1.13 * 104 * V.s * np.cos(b), Y + 1.13 * .24 * 104 * V.s * np.sin(b)); W_ = lambda b: (at(b)[0] - 240) / (V.s * kz(-20)) + V.cx; rx = W_(2.55) - 27; dx = W_(2.55 - .25 * g) - W_(2.55)   # she kneels still, only the hand goes along the line
+    rn9(c, V, rx, 1, dict(KN, hip=(0, 21), nh=(24 + 1.1 * dx, 12), fh=(12, 22), lean=30 + .3 * dx, head=6, mood='focus' if f < 0 else 'still', look=(.7, -.8)), T, -20, RING9)
+    with world(c, V, rx, -20) as p: brush8(p, 27 + dx, 1.5, 118, .62)
     with big(c) as p: beam(p, [(X - 95 * V.s, Y), (X + 95 * V.s, Y), (X + 110 * V.s, Y - 120), (X - 110 * V.s, Y - 120)], (255, 170, 60), .05 + .14 * (1 - g), 14); gather(p, X, Y - 30, -T, .22 * (1 - g), 200, ((255, 200, 90), (255, 226, 150), (255, 160, 60)))
     fl8(c, V, T)
 def lo_close(c, u, q, T):   # from below: the floor closes like an eye. The same picture, and another hand
@@ -97,42 +102,42 @@ def lo_close(c, u, q, T):   # from below: the floor closes like an eye. The same
     finally: PL.SKIN.update(old)
     POST['dim'] = 1. if k_ > .02 else float(np.clip(1 - (q - 1.68) / .3, 0, 1))
 def lo_dark(c, u, q, T):   # both hands, and everything he has. DAIN (telling): I didn't kill him. I gave him my chair.
-    old, OA_.man = OA_.man, lambda *a, **k: None   # the same wall, the same lid; only the man is another one
+    z = 1 + .34 * ease(u); c.save(); c.translate(880, 800); c.scale(z, z); c.translate(-880, -800); old, OA_.man = OA_.man, lambda *a, **k: None   # the same wall, the same lid; only the man is another one
     try: OA_.lid(c, 0., 0., T)
     finally: OA_.man = old
     V = View((240 - 200.) / 1.25, 0, 1.25); E = 2.9; push = ease((q - .55) / .5) * (1 - ease((q - E) / .5)); tr = (.5 + .7 * ease((q - .9) / 1.2)) * push * np.sin(q * 53); d = ease((q - E - .3) / .9); hy = (GY - 118) / 1.25 / HA9; shake(.5 * push)
     with world(c, V, 46) as p: kettle(p, 0, 23, 1.)
-    a = dict(hip=(0, 44 - 11 * push), nf=(-12 - 5 * push, 0), ff=(13 + 4 * push, 0), lean=-2, nh=(9 + tr, lerp(44, hy, push)), fh=(3 + tr, lerp(43, hy, push)), head=-16 * push); b = dict(hip=(0, 12), nf=(21, 0), ff=(17, 0), lean=12, nh=(21, 25), fh=(23, 23), head=14)
+    a = dict(hip=(0, 26 + 7 * push), nf=(-17, 0), ff=(17, 0), lean=24 - 26 * push, nh=(lerp(16, 9, push) + tr, lerp(30, hy, push)), fh=(lerp(12, 3, push) + tr, lerp(29, hy, push)), head=-10 - 6 * push); b = dict(hip=(0, 12), nf=(21, 0), ff=(17, 0), lean=12, nh=(21, 25), fh=(23, 23), head=14)
     al9(c, V, 0, 1, {n: tuple(lerp(v2(*a[n]), v2(*b[n]), d)) if isinstance(a[n], tuple) else lerp(a[n], b[n], d) for n in a} | dict(mood='dread' if q < .6 else 'strain' if push > .3 else 'numb' if d < .6 else 'ashen', look=(.2, .8) if d < .4 else (.8, -.3), wind=.02), T, 0, CELL_)
     with big(c) as p: push > .5 and [p.dot(150 + 120 * a + 6 * np.sin(T + a), 119 + ((b * 120 + 60 * q * (1 + b)) % 118), .5 + .6 * b, (150, 164, 196), .5) for a, b in R_(3).uniform(0, 1, (10, 2))]; p.glow(*V.at((46, 12)), 46, (255, 190, 100), .22 * d)
-    POST['dim'] = float(np.clip((SHOTS_L['lo_dark'] - q) / .5, 0, 1))
+    c.restore(); POST['dim'] = float(np.clip((SHOTS_L['lo_dark'] - q) / .5, 0, 1))
 HA9 = 1.16
 # ---- ev_: what became of everything. Short pictures, one thing in each
 import reveal as RE
 DAY9 = (((255, 244, 214), .14), ((255, 190, 150), .05), ((50, 50, 130), .22)); EVE9 = (((255, 214, 140), .20), ((170, 90, 110), .10), ((40, 26, 84), .34)); FIRE9 = (((255, 210, 110), .30), ((210, 90, 40), .22), ((44, 14, 40), .46)); SNOW9 = (((255, 246, 232), .10), ((140, 160, 220), .08), ((34, 44, 110), .26)); PL.RIM.update({DAY9: (255, 244, 214), EVE9: (255, 206, 130), FIRE9: (255, 220, 120), SNOW9: (240, 246, 255)})
 GOLD9 = ((120, 64, 20), (214, 140, 40), (255, 206, 84), (255, 244, 180)); JOY9 = ('glad', 'joy', 'smile')
-SR.person('mila', 'hair', [((-6, 8), (-12, 15), 3.4, 1.4, 1.2), ((-4, 4), (-9, -4), 2.6, 1., 1.)], AN.FRONT['girl'], AN.IRIS['runa'], (.50, .80, .84, .96, .94, .84, 1.0, 1.14, 0), dict(top='jade', skirt='jade', sl='milk', hem='gold', col='red', legs='trousers', ln=22), 1, 0, on_(lambda p, w, t: (p.part(p.path([v2(-7, 12.6) + A(a) * (4., 3.8) for a in range(0, 360, 40)], 1), 'hair', 1.6, .7), p.stroke([(-11, 15), (-2.6, 10.4)], 1.1, M['red'][2], 1, 0))))
+SR.person('mila', 'hair', [((-6, 8), (-12, 15), 3.4, 1.4, 1.2), ((-4, 4), (-9, -4), 2.6, 1., 1.)], AN.FRONT['girl'], AN.IRIS['runa'], (.42, .84, .88, 1.0, .98, .86, 1.0, 1.34, 0), dict(top='jade', skirt='jade', sl='milk', hem='gold', col='red', legs='trousers', ln=22), 1, 0, on_(lambda p, w, t: (p.part(p.path([v2(-7, 12.6) + A(a) * (4., 3.8) for a in range(0, 360, 40)], 1), 'hair', 1.6, .7), p.stroke([(-11, 15), (-2.6, 10.4)], 1.1, M['red'][2], 1, 0))))
 mila9 = lambda c, V, x, d, p, T, z=0., tone=EVE9, **k: SR.one_(c, V, 'mila', x, d, dict(P(), **{**dict(prop=None, wind=.06, blink=blink(T, 3), under=WHO3['mila'][1]), **p}), T, z, tone, .3, **k)
 def sky9(c, V, T, cs, far, near, gr, sun=None):   # an open land by day: sky, two rows of hills, a field
     hz = V.at((0, 0), 1400)[1]
     with big(c) as p:
-        grad(c, (-60, -60, 540, hz + 6), cs); sun and p.glow(sun[0], sun[1], 150, (255, 244, 200), .7)
+        grad(c, (-60, -60, 540, hz + 6), cs); sun and p.glow(sun[0], sun[1], 110, (255, 244, 200), .35)
         for i, (x, y, w) in enumerate(((60, 42, 44), (250, 26, 60), (420, 54, 40))): X = (x + 3 * T - V.cx * .1) % 620 - 70; p.fill(p.path([(X + a * w, y + b * w * .24) for a, b in ((-1, .4), (-.6, -.5), (-.1, -.2), (.3, -1), (.7, -.2), (1, .4))], 1), (255, 255, 255), .55)
         for h, col, f, m in ((30, far, .9, .08), (15, near, 1.7, .2)): p.fill(p.path([(-60, hz + 12)] + [(-60 + 30 * i, hz + 5 - h * (.55 + .45 * np.sin(i * f + 2 * m + V.cx * m * .03))) for i in range(21)] + [(540, hz + 12)], 1), col)
         grad(c, (-60, hz + 2, 540, 330), gr)
 def ev_melt(c, u, q, T):   # the golden man goes into the pot, smiling to the end
-    V = aim(0, 52, 1.5 + .05 * u, 138); y = -16 - 22 * ease(q / 1.5)
+    V = aim(0, 52, 1.5 + .05 * u, 138); y = -62 - 44 * ease(q / 1.5)
     with big(c) as p: blocks(p, -20, -20, 500, 300, 64, 26, 5, .8, ((34, 16, 34), (80, 40, 52), (128, 66, 60), (190, 110, 80))); p.glow(240, 190, 250, (255, 130, 40), .6)
     with world(c, V) as p: p.part(R4(p, -76, 2, 76, 34), 'iron', 6, 1.6)
     c.save(); a, b = V.at((-200, 300)), V.at((200, 33)); c.clipRect(skia.Rect.MakeLTRB(a[0] * 4, a[1] * 4, b[0] * 4, b[1] * 4)); statue7(c, V, T, 0, y, 3 * np.sin(q * 2), 0, sh=0, cape=0); c.restore()
     with world(c, V) as p:
-        O = lambda k, e=0.: p.path([(66 * k * np.cos(a), 33 + 6.5 * k * np.sin(a) + e) for a in np.linspace(0, 2 * np.pi, 30)[:-1]], 1); c.save(); c.clipPath(p.path([(-90, 33), (90, 33), (90, -10), (-90, -10)], 0), True); p.fill(O(1.), (255, 150, 40)); p.fill(O(.9), (255, 216, 90)); p.fill(O(.5, -2), (255, 248, 190)); c.restore(); p.part(p.path([(-78, 31), (-72, 28), (-40, 26.4), (0, 25.6), (40, 26.4), (72, 28), (78, 31), (74, -4), (-74, -4)], 1), 'iron', 6, 1.6); p.stroke([(-76, 30.6), (-40, 27.2), (0, 26.4), (40, 27.2), (76, 30.6)], 1.6, (255, 190, 90), .9); p.glow(0, 34, 90, (255, 180, 70), .7)
+        O = lambda k, e=0.: p.path([(66 * k * np.cos(a), 33 + 6.5 * k * np.sin(a) + e) for a in np.linspace(0, 2 * np.pi, 30)[:-1]], 1); c.save(); c.clipPath(p.path([(-90, 33), (90, 33), (90, -10), (-90, -10)], 0), True); p.fill(O(1.), (255, 150, 40)); p.fill(O(.9), (255, 216, 90)); p.fill(O(.5, -2), (255, 248, 190)); c.restore(); p.part(p.path([(-74, 33), (-62, 28.6), (-40, 26.6), (0, 25.6), (40, 26.6), (62, 28.6), (74, 33), (72, 8), (52, -4), (-52, -4), (-72, 8)], 0), 'iron', 6, 1.6); p.stroke([(-76, 30.6), (-40, 27.2), (0, 26.4), (40, 27.2), (76, 30.6)], 1.6, (255, 190, 90), .9); p.glow(0, 34, 90, (255, 180, 70), .7)
     SR.body(c, V, T, 'mason', -116, 0, 1, 'lean_', FIRE9, .3, mood='focus', nh=(24, 46), fh=(17, 42), lean=9); SR.body(c, V, T, 'baker2', 116, 0, -1, 'hold', FIRE9, .3, mood='glad')
     with big(c) as p: [p.dot(240 + (a - .5) * 210 + 9 * np.sin(T * 2 + 9 * b), 168 - ((T * (30 + 40 * b) + 190 * k) % 170), .6 + 1.3 * k, (255, 214, 110), .9) for a, b, k in R_(2).uniform(0, 1, (34, 3))]
 def bridge9(c, V):   # one golden arch; where the handrail ends the old sun is still on it
     B = lambda x: 20 + 30 * np.sqrt(max(0, 1 - (x / 150) ** 2)); X = np.linspace(-150, 150, 41)
     with world(c, V) as p:
-        q = p.path([(x, B(x)) for x in X] + [(x, 20 + 30 * np.sqrt(max(0, 1 - (x / 118) ** 2)) - 30) for x in np.linspace(118, -118, 31)], 0); p.part(q, GOLD9, 6, 1.8); p.clip(q); [p.stroke([(x, -20), (x * 1.04, 60)], .8, GOLD9[0], .6) for x in range(-144, 150, 18)]; p.c.restore(); [p.part(R4(p, s * 150 - 17, -24, s * 150 + 17, 26), 'stone_', 4, 1.4) for s in (-1, 1)]
+        q = p.path([(x, B(x)) for x in X] + [(x, 20 + 30 * np.sqrt(max(0, 1 - (x / 118) ** 2)) - 30) for x in np.linspace(118, -118, 31)], 0); p.part(q, GOLD9, 6, 1.8); p.clip(q); [p.stroke([(x, -20), (x * 1.04, 60)], .8, GOLD9[0], .6) for x in range(-144, 150, 18)]; p.c.restore(); [p.part(R4(p, s * 138 - 22, -26, s * 138 + 22, 31), 'stone_', 4, 1.4) for s in (-1, 1)]
     return B
 def rail9(c, V, B):
     with world(c, V, 0, -14) as p: [p.part(R4(p, x - 1.6, B(x) - 3, x + 1.6, B(x) + 19), GOLD9, 1, .6) for x in range(-132, 133, 24)]; p.part(p.tube([(x, B(x) + 20) for x in np.linspace(-140, 140, 31)], [2.2] * 31), GOLD9, 1.4, .8); [fame.sign(p, s * 152, 44, 11, (255, 206, 84)) for s in (-1, 1)]
@@ -145,11 +150,10 @@ def ev_bridge(c, u, q, T):   # a bridge. Everybody walks over him now, and every
 def ev_bell(c, u, q, T):   # a school bell
     r = 24 * np.sin(q * 4.4 + .5); V = aim(4, 74, 1.72 + .06 * u, 140); sky9(c, V, T, ('5aa8e0', '8cc8f0', 'c4e6f4', 'fff2d0'), (120, 170, 190), (104, 168, 130), ('c4bc84', 'b0a870', '988c5c'), (380, 46))
     with world(c, V, 0, 60) as p: p.part(R4(p, -190, 0, -46, 92), 'plast', 4, 1.4); p.part(p.path([(-204, 88), (-36, 88), (-58, 126), (-182, 126)], 0), 'jade', 5, 1.4); [(p.fill(R4(p, x, 34, x + 26, 66), (255, 226, 150)), p.stroke(R4(p, x, 34, x + 26, 66), 2., M['beam'][1]), p.stroke([(x + 13, 34), (x + 13, 66)], 1.2, M['beam'][1])) for x in (-176, -138, -100)]
-    with world(c, V) as p: [p.part(R4(p, s * 34 - 3, 0, s * 34 + 3, 128), 'red', 3, 1) for s in (-1, 1)]; p.part(R4(p, -46, 122, 46, 129), 'red', 2, .9); p.part(p.path([(-58, 132), (58, 132), (40, 146), (-40, 146)], 0), 'jade', 4, 1.2)
+    with world(c, V) as p: [p.part(R4(p, s * 34 - 3, 0, s * 34 + 3, 128), 'red', 3, 1) for s in (-1, 1)]; p.part(R4(p, -46, 122, 46, 129), 'red', 2, .9); p.part(p.path([(-58, 128), (58, 128), (40, 143), (-40, 143)], 0), 'jade', 4, 1.2)
     with world(c, V) as p:
         c.translate(0, 121); c.rotate(float(r)); b = np.clip(26 * np.sin(q * 4.4 - .1), -20, 20); p.stroke([(0, 1), (0, -8)], 2.4, M['iron'][1]); p.part(p.tube([(0, -18), (b * .22, -37)], (1.1, 3.2)), 'iron', 1, .6); g = p.path([(-5, -7), (5, -7), (9.6, -14), (11, -24), (16, -33), (-16, -33), (-11, -24), (-9.6, -14)], 1); p.part(g, GOLD9, 3, 1.2); p.clip(g); fame.sign(p, 0, -21, 5.4, (214, 130, 40)); p.c.restore(); p.stroke([(-13, -30), (13, -30)], 1., GOLD9[0], .7); p.stroke([(b * .22, -38), (9, -52), (16, -70)], .9, M['wrap'][1])
-    for i, (w, x) in enumerate((('girl', -44), ('lad', -14), ('lass2', 62), ('lad3', 88))): h = 5 * abs(np.sin(q * 6.4 + i)); SR.body(c, up_(V, h), T, w, x, -6, 1 if x < 20 else -1, ('up', 'clap', 'wave', 'up')[i], DAY9, .3 if h < 1 else 0, i=i, mood=('joy', 'laugh', 'joy', 'glad')[i], head=-8)
-    with big(c) as p: X, Y = V.at((0, 90)); [FX.ring(p, X, Y, 120 * V.s, g, 1., FX.STAR, .05) for g in ((q * 1.4) % 1,) if g < .55]
+    for i, (w, x) in enumerate((('girl', -44), ('lad', -14), ('girl2', 62), ('lad3', 88))): h = 5 * abs(np.sin(q * 6.4 + i)); SR.body(c, up_(V, h), T, w, x, -6, 1 if x < 20 else -1, ('up', 'clap', 'wave', 'up')[i], DAY9, .3 if h < 1 else 0, i=i, mood=('joy', 'laugh', 'joy', 'glad')[i], head=-8)
 def ev_bowls(c, u, q, T):   # and a great deal of gold for broken bowls
     V = aim(lerp(-6, 8, u), 47, 3.1, 138)
     with big(c) as p: OA_.rad(c, 250, 110, 300, ('ffe0a0', 'e8a05c', '96503c', '4c2434'), [0, .4, .8, 1.])
@@ -165,13 +169,13 @@ def old_s(c, V, x, d, p, T, z=0., tone=EVE9, **k):   # SERIS, white now
     finally: M['ash_r'], M['grey'] = o
 def ev_seris(c, u, q, T):   # the fire goes from one candle to the next. This is how big it has to be
     V = aim(lerp(-22, 18, ease(u)), 42, 2.15 + .1 * u, 142); K9 = ((-22, 'lass', .35), (8, 'lad3', .85), (36, 'girl', 1.3), (66, 'lad2', 1.75))
-    with big(c) as p: blocks(p, -20, -20, 500, 300, 70, 40, 2, .8, ((44, 24, 48), (80, 48, 74), (110, 68, 90), (160, 110, 120))); li = .35 + .15 * sum(q > t for *_, t in K9); p.glow(*V.at((6, 46)), 300, (255, 160, 70), .6 * li)
+    with big(c) as p: blocks(p, -20, -20, 500, 300, 70, 40, 2, .8, ((44, 24, 48), (80, 48, 74), (110, 68, 90), (160, 110, 120))); li = .35 + .15 * sum(q > t for *_, t in K9); p.glow(*V.at((6, 46)), 240, (255, 160, 70), .4 * li)
     with world(c, V, 30, 50) as p: g = R4(p, -36, 42, 36, 100); p.fill(g, (24, 30, 80)); [p.dot(a * 70 - 35, 44 + b * 54, .8, (230, 236, 255), .9) for a, b in R_(4).uniform(0, 1, (14, 2))]; p.stroke(g, 4, M['beam'][1]); p.stroke([(0, 42), (0, 100)], 2, M['beam'][1]); p.stroke([(-36, 70), (36, 70)], 2, M['beam'][1])
     with world(c, V) as p: p.part(R4(p, -240, -40, 240, 0), 'wood', 4, 1)
     old_s(c, V, -62, 1, dict(nh=(21, 50), fh=(8, 42), lean=9, head=7, mood='soft', look=(.7, -.3)), T, 0, EVE9)
     for i, (x, w, t) in enumerate(K9): SR.body(c, V, T, w, x, 0, -1, 'hold', EVE9, .3, i=i, nh=(13, 46), fh=(7, 43), lean=3, mood='awe' if q > t else 'focus', look=(.7, -.2), head=2)
     with world(c, V) as p:
-        candle(p, -62 + 21 * .84 + 3, 50 * .84 + 2, T, .8)
+        candle(p, -62 + 21 * .84 + 3, 50 * .84 + 2, T, .5)
         for i, (x, w, t) in enumerate(K9): b = AN.BUILD[w][0] * .84; candle(p, x - 13 * b - 2, 46 * b + 1, T + i, .6, 0, ease((q - t) / .2))
     with big(c) as p: bokeh(p, T, 0, (255, 190, 100), 24, .6)
 MISS9 = 1.35
@@ -189,14 +193,14 @@ def ev_voss(c, u, q, T):   # for a bowl of soup he tells it as it was. Best of a
 # ---- the note
 P115, P116, P117, P118, P119, P120 = 2.45, .35, .9, .9, .25, .9
 def ev_note(c, u, q, T):   # where the last seal was, there is a seam in the wood, and something white in it
-    V = aim(20, 46, 2.5, 140); k = ease((q - .5) / 1.1); o = ease((q - 1.55) / .6)
+    V = aim(20, 46, 2.5, 140); k = ease((q - .5) / 1.1)
     with soft(c, 14): YARD['spring'](c, V, T)
-    OA_.upright(c, 226, 560, 7.4, broom, 6, t=T, seals=0); h = np.radians(6)
-    c.save(); c.scale(4, 4); c.translate(240, 128); c.scale(1, -1); p = AN.Pen(c, -1, .8); G = v2(-2 + 12, -14); w = lerp(9, 78, k) + 8 * k; y = G[1] + 26 * o
+    OA_.upright(c, 226, 560, 7.4, broom, 6, t=T, seals=0)
+    c.save(); c.scale(4, 4); c.translate(240, 128); c.scale(1, -1); p = AN.Pen(c, -1, .8); G = v2(-56, -13); w = lerp(6, 92, k)
     p.stroke([G + (-3, -15), G + (-1, 14)], 2.6, (40, 20, 20), .9, 0)   # the seam
     Q = [(-2, 11), (w * .5, 13 + 2 * np.sin(T * 2)), (w, 12), (w + 1, -11), (w * .5, -10 + 2 * np.sin(T * 2)), (-2, -12)]; L = p.path([G + z for z in Q], 0); p.part(L, 'cream', 2.2, 1.); p.clip(L)
-    [p.stroke([G + (8 + 9 * i + 1.1 * np.sin(j * 2.3 + i), 9 - 2.9 * j) for j in range(1, 7 - (i % 3 == 2))], 1.1, (70, 60, 110), .9, 0) for i in range(9)]; p.c.restore()   # her small upright writing
-    r = p.path([G + (w + a, b) for a, b in ((-3, 13), (4, 14), (7, 12), (7, -11), (4, -13), (-3, -12))], 1); p.part(r, 'cream', 2, 1.); big_hand(p, G + (w + 33, -26), (-.72, .66), 'skin', 'wrap', .84, 1, .8); c.restore(); petals(c, T, 9)
+    [p.stroke([G + (12 + 9 * i + 1.1 * np.sin(j * 2.3 + i), 9 - 2.9 * j) for j in range(1, 7 - (i % 3 == 2))], 1.1, (70, 60, 110), .9, 0) for i in range(9)]; p.c.restore()   # her small upright writing
+    r = p.path([G + (w + a, b) for a, b in ((-3, 13), (4, 14), (7, 12), (7, -11), (4, -13), (-3, -12))], 1); p.part(r, 'cream', 2, 1.); big_hand(p, G + (w + 23, -25), (-.72, .66), 'skin', 'wrap', .84, 1, .8); c.restore(); petals(c, T, 9)
 def snowland9(c, V, T, n):   # the same place, three times: first only ruins, then a few houses, then a village with lamps
     hz = V.at((0, 0), 900)[1]; cs = (('6a86c4', '9ab0e0', 'd0dcf4', 'f8ece4'), ('3c5aa8', '7c94d4', 'd8c4dc', 'ffd8b4'), ('2a2e78', '5a4e9c', 'b87aa0', 'ffb47c'))[n]
     with big(c) as p:
@@ -230,41 +234,41 @@ def ev_mir(n):
 def ev_mirend(c, u, q, T):   # MIRELLE: When you come out, don't look back too long. Find someone who makes soup.
     b = P116 + part_(116, 2); V = aim(lerp(-8, -4, u), 46, 2.9 + .2 * ease(u), 138); snowland9(c, View(V.cx * .6, V.cy + 14, V.s * .72), T, 2)
     with world(c, V, -6, 0) as p: p.part(p.path([(-30, -2), (-29, 12), (-22, 15), (18, 15), (26, 12), (27, -2)], 0), 'stone_', 4, 1.4); p.part(p.path([(-30, 12), (-22, 17.4), (18, 17.2), (27, 12), (16, 13.6), (-20, 13.4)], 1), 'snowy', 1.4, .6)
-    k = ease((q - b - .2) / 1.); t = talk_(116, T); h = v2(lerp(19, 24, k), lerp(50, 44, k))
+    k = ease((q - b - .2) / 1.); t = talk_(116, T); h = v2(lerp(19, 27, k), lerp(50, 38, k))
     mir9(c, V, -8, 1, dict(SIT, hip=(0, 23), nh=tuple(h), fh=(25, 36), lean=10, head=12 - 8 * k, mood='talk' if t and int(q * 7) % 3 else 'soft' if q < b else 'glad', look=(.6, -.8) if k < .8 else (.8, .1), blink=blink(T, 2), wind=.06), T, 1., prop=0)
-    with world(c, V, -8) as p: c.save(); c.translate(24, 33); c.rotate(-16); c.scale(.62, .62); broom(AN.Pen(c, -1, .8), t=T, seals=0); c.restore(); g = h * .74 + (4, 2.4); p.part(p.tube([g + (-1, 0), g + (7 - 3 * k, .6)], (1.5, 1.5)), 'cream', .5, .5)   # the paper, rolled, on its way into the handle
+    with world(c, V, -8) as p: c.save(); c.translate(24, 33); c.rotate(-16); c.scale(.62, .62); broom(AN.Pen(c, -1, .8), t=T, seals=0); c.restore(); g = h * .74 + (1.5, 6.4); p.part(p.tube([g + (-1, 0), g + (7 - 3 * k, .6)], (1.5, 1.5)), 'cream', .5, .5)   # the paper, rolled, on its way into the handle
     snow(c, V, T, 4.)
 # ---- years later
 def yard9(c, V, T): YARD['spring'](c, V, T); cherry(c, V, -118, 66, T)
 def wall9(c, V, T):   # the white wall of the yard, seen from the lane
     sky9(c, V, T, ('5aa8e0', '8cc8f0', 'c4e6f4', 'fff2d0'), (120, 170, 190), (104, 168, 130), ('d8c89c', 'c8b488', 'b09a70'), (400, 40)); cherry(c, V, 120, 90, T)
-    with lit(c, DAY9, V.at((0, 90), 50)[1], V.at((0, 0), 50)[1]), world(c, V, 0, 50) as p: wall_(p, -330, 330, 62)
+    with lit(c, DAY9, V.at((0, 90), 50)[1], V.at((0, 0), 50)[1]), world(c, V, 0, 50) as p: p.part(R4(p, -330, 0, 330, 66), 'plast', 3, 0); p.part(R4(p, -330, 0, 330, 11), 'stone_', 2, .8); p.part(p.path([(-340, 62), (340, 62), (330, 78), (-330, 78)], 0), 'teal', 3, 1); [p.stroke([(x, 63), (x, 77)], 1.2, M['teal'][0], .8, 0) for x in range(-324, 330, 12)]
 def ev_wall(c, u, q, T):   # two small boys and something enormous. BOY: I'm being a dain!
     V = aim(6, 31, 2.75 + .1 * ease(u), 150); wall9(c, V, T); g = ease((q - .25) / .4); t = talk_(117, T); e = q < .6 or q > 2.4; dog(c, V, -52, T, 4, yawn=pulse9(q, .15, .75) * .6, eye=1. * (q > .8), wag=ease((q - 1.2) / .4), tone=DAY9, k=.80)
-    SR.one_(c, V, 'lad', 62, -1, dict(P(), prop=None, hip=(1.5 * np.sin(q * 29) * .3, 42), nh=(13, 46), fh=(15, 44), lean=-5, head=6, mood='scared' if q < 2. else 'awe', look=(.8, -.3), blink=0, wind=.05), T, 6, DAY9)
-    x = lerp(54, 33, g); w = walk(g * 1.1, 'lad2') if 0 < g < 1 else dict(nf=(13, 0), ff=(-13, 0)); SR.one_(c, V, 'lad2', x, -1, dict(P(), prop=None, **{a: w[a] for a in ('nf', 'ff')}, hip=(0, 41), nh=(lerp(10, 25, g), lerp(42, 62, g)), fh=(lerp(4, -23, g), lerp(42, 60, g)), lean=-4 * g, head=-6 * g, mood='joy' if t and int(q * 8) % 3 else 'proud' if q > .8 else 'stern', look=(.8, -.1), blink=blink(T, 5), wind=.1), T, 0, DAY9); petals(c, T, 20)
+    f = ease((q - 2.) / .35); SR.one_(c, V, 'lad', 69, -1, dict(P(), prop=None, hip=(1.5 * np.sin(q * 29) * .3 * (1 - f), 42), nh=(lerp(13, 25, f), lerp(46, 62, f)), fh=(lerp(15, -23, f), lerp(44, 60, f)), lean=-5 * (1 - f), head=6 - 12 * f, mood='scared' if q < 2. else 'joy', look=(.8, -.3), blink=0, wind=.05), T, 6, DAY9)
+    x = lerp(50, 33, g); w = walk(g * 1.1, 'lad2') if 0 < g < 1 else dict(nf=(13, 0), ff=(-13, 0)); SR.one_(c, V, 'lad2', x, -1, dict(P(), prop=None, **{a: w[a] for a in ('nf', 'ff')}, hip=(0, 41), nh=(lerp(10, 25, g), lerp(42, 62, g)), fh=(lerp(4, -23, g), lerp(42, 60, g)), lean=-4 * g, head=-6 * g, mood='joy' if t and int(q * 8) % 3 else 'proud' if q > .8 else 'stern', look=(.8, -.1), blink=blink(T, 5), wind=.1), T, 0, DAY9); petals(c, T, 20)
 pulse9 = lambda q, a, b: SR.pulse_(q, a, b)
 def ev_down(c, u, q, T):   # he has to put the broom down for a moment
-    k = ease((q - .75) / .6); h = ease((q - 1.35) / .5); V = aim(lerp(6, 0, u), 58, lerp(1.9, 2.5, ease(u)), 142); yard9(c, V, T); S = RE.sweeping(q, T, .25); b = dict(hip=(0, 45), nf=(-7, 0), ff=(8, 0), lean=5, nh=(18, 50), fh=(4, 42)); P_ = {n: tuple(lerp(v2(*S[n]), v2(*b[n]), k)) if isinstance(b[n], tuple) else lerp(S[n], b[n], k) for n in b}
-    with world(c, V) as p: o = v2(46, 0); p.part(R4(p, 52, 0, 60, 64), 'red', 3, 1); p.part(R4(p, 50, 62, 62, 68), 'gold', 1.4, .6)
-    m = dict(mood='calm' if q < .35 else 'shock' if q < .75 else 'worry' if h < .5 else 'happy', look=(.8, .2) if q < .8 else (.6, -.6), grey=2, scarf=0)
-    if k < .6: dn9(c, V, 0, 1, OA.later({**P_, 'ang': lerp(S['ang'], 74, k), 'mood': m['mood'], 'look': m['look']}, BRM(0), T) | dict(cuff=0), T, 0, DAY9, 2)
-    else:
-        with world(c, V, 44, 2) as p: c.save(); c.rotate(-7); c.scale(.72, .72); broom(AN.Pen(c, -1, .8), t=T, seals=0); c.restore()
-        dn9(c, V, 0, 1, dict(P_, nh=(lerp(18, 10.5, h), lerp(50, 66.5, h)), fh=(3, 43), head=12 * h, lean=5 + 3 * h, mood=m['mood'], look=m['look'], blink=h > .6), T, 0, DAY9, 2)
+    k = ease((q - .75) / .6); h = ease((q - 1.35) / .5); V = aim(lerp(6, 0, u), 58, lerp(1.9, 2.5, ease(u)), 142); yard9(c, V, T); S = RE.sweeping(min(q, .75), T); b = dict(hip=(0, 45), nf=(-7, 0), ff=(10, 0), lean=14 - 6 * h, fh=(3, 43)); P_ = {n: tuple(lerp(v2(*S[n]), v2(*b[n]), k)) if isinstance(b[n], tuple) else lerp(S[n], b[n], k) for n in b}
+    th = lerp(S['ang'] + 180, 82, k); foot = lerp(v2(*S['nh']) + 56 * A(S['ang']), v2(33, 1.5), k); g = foot + 56 * A(th)   # the broom stands up over its own bristles and leans on the post; the hand goes with it
+    with world(c, V) as p:
+        p.part(R4(p, 44, 0, 52, 64), 'red', 3, 1); p.part(R4(p, 42, 62, 54, 68), 'gold', 1.4, .6)
+        if h > 0: c.save(); c.translate(*map(float, g)); c.rotate(float(th - 180)); BRM(0)(p, T, .05); c.restore()
+    p_ = dict(P_, nh=tuple(lerp(g, v2(10.5, 66.5), h)), head=12 * h, mood='calm' if q < .35 else 'shock' if q < .75 else 'worry' if h < .5 else 'happy', look=(.8, .2) if q < .8 else (.6, -.6), blink=h > .6)
+    dn9(c, V, 0, 1, p_ if h > 0 else OA.later({**p_, 'ang': th - 180}, BRM(0), T) | dict(cuff=0), T, 0, DAY9, 2)
     petals(c, T, 24)
 def two9(c, V, T, rp, dp, grey=3): step(c, V, 0, 78, snow=0); rn9(c, V, 27, -1, dict(SIT, **{**dict(wind=.05), **rp}), T, 0, SPRING_, scarf=1, grey=1); dn9(c, V, -27, 1, dict(SIT, **{**dict(wind=.05), **dp}), T, 0, SPRING_, grey)
 PLUCK = .62
 def ev_hair(c, u, q, T):   # RUNA: You're getting old. With me.
-    r = ease(q / .45); k = ease((q - PLUCK) / .35); b = P118 + part_(118, 1); t = talk_(118, T); o = np.exp(-7 * max(0, q - PLUCK)) * (q > PLUCK); V = aim(2, 52, 2.7 + .2 * ease(u), 138); yard9(c, V, T); h = lerp(lerp(v2(20, 42), v2(37, 66), r), v2(20, 62), k)
-    two9(c, V, T, dict(nh=tuple(h), fh=(17, 40), lean=lerp(6, 13, r) - 8 * k, mood=('talk' if int(q * 7) % 3 else 'soft') if t else 'focus' if q < PLUCK else 'smile', look=(.8, .2) if q < PLUCK + .5 or q > b else (.6, .7), head=0), dict(nh=(17, 39), fh=(20, 38), lean=6 - 5 * o, head=4 - 12 * o, mood='calm' if q < PLUCK else 'oops' if q < PLUCK + .5 else 'unsure' if q < b else 'soft', look=(.8, .1) if q < PLUCK + .5 or q > b + .3 else (.7, .3)))
+    r = ease(q / .45); k = ease((q - PLUCK) / .35); b = P118 + part_(118, 1); t = talk_(118, T); o = np.exp(-7 * max(0, q - PLUCK)) * (q > PLUCK); V = aim(2, 52, 2.7 + .2 * ease(u), 138); yard9(c, V, T); h = lerp(lerp(v2(20, 42), v2(42, 68), r), v2(20, 62), k)
+    two9(c, V, T, dict(nh=tuple(h), fh=(17, 40), lean=lerp(6, 17, r) - 12 * k, mood=('talk' if int(q * 7) % 3 else 'soft') if t else 'focus' if q < PLUCK else 'smile', look=(.8, .2) if q < PLUCK + .5 or q > b else (.6, .7), head=0), dict(nh=(17, 39), fh=(20, 38), lean=6 - 5 * o, head=4 - 12 * o, mood='calm' if q < PLUCK else 'oops' if q < PLUCK + .5 else 'unsure' if q < b else 'soft', look=(.8, .1) if q < PLUCK + .5 or q > b + .3 else (.7, .3)))
     if k > 0:
-        with world(c, V, 27) as p: g = v2(-h[0], h[1]) * .815 + (-2, 3); L = [g, g + (-4, 5), g + (-5 + 1.2 * np.sin(T * 3), 12), g + (-2 + 2. * np.sin(T * 3), 18)]; p.stroke(L, 1.1, (90, 96, 140), 1, 0); p.stroke(L, .65, (246, 248, 255), 1, 0); FX.star(p, *L[-1], 4, ((q - PLUCK - .3) / .5) if .0 < q - PLUCK - .3 < .5 else 1.)
+        with world(c, V, 27) as p: g = v2(-h[0], h[1]) * .815 + (-1, 9); L = [g, g + (-1.6, 4), g + (-2.6 + .8 * np.sin(T * 3), 9), g + (-1 + 2. * np.sin(T * 3), 15)]; p.stroke(L, 1.1, (90, 96, 140), 1, 0); p.stroke(L, .65, (246, 248, 255), 1, 0)
     petals(c, T, 22)
 def ev_won(c, u, q, T):   # DAIN: I know. Isn't it wonderful?
     b = P119 + part_(119, 1); t = talk_(119, T)
     with soft(c, 7): V = View(-24, 26, 2.7); yard9(c, V, T)
-    petals(c, T, 16, 9, 8); face(c, 'dain', 0, 12 - 2 * u, 1.0 + .07 * ease(u), SPRING_, (255, 236, 220), mend=0., lid=.5 if q < b else .30, look=3, brow=.8, mouth=(7 if t else 3) if q < b else (6 if t else 2))
+    petals(c, T, 16, 9, 8); face(c, 'dain', 0, 21 - 2 * u, 1.16 + .06 * ease(u), SPRING_, (255, 236, 220), mend=0., lid=.5 if q < b else .30, look=3, brow=.8, mouth=(7 if t else 3) if q < b else (3 if t else 2))
 # ---- evening
 EVW = (((255, 206, 120), .18), ((200, 110, 70), .10), ((50, 20, 50), .30)); PL.RIM[EVW] = (255, 224, 150)
 DOORX = 128.
@@ -272,7 +276,7 @@ def room9(c, V, T, j=0.):   # their room. j = how the door trembles
     with world(c, V, 0, 30) as p:
         c.drawPaint(skia.Paint(Color=C4((120, 66, 52)))); p.part(R4(p, -260, 0, 260, 118), ((84, 40, 40), (168, 100, 66), (214, 146, 90), (244, 196, 130)), 3, 1); [p.part(R4(p, x - 4, 0, x + 4, 124), 'beam', 2, .9) for x in (-170, -62, 84, 172)]; p.part(R4(p, -260, 112, 260, 122), 'beam', 2, .9); p.fill(R4(p, -260, 122, 260, 240), (70, 34, 40))
         g = R4(p, -148, 40, -84, 92); p.fill(g, (54, 62, 130)); [p.dot(-146 + 60 * a, 44 + 46 * b, .7, (240, 244, 255), .8) for a, b in R_(5).uniform(0, 1, (12, 2))]; [p.fill(p.path([(-150, y - 3), (-120 + 8 * i, y + 4), (-112 + 6 * i, y - 1), (-150, y - 8)], 1), (244, 170, 196)) for i, y in enumerate((90, 82, 70))]; p.stroke(g, 3, M['beam'][1]); p.stroke([(-116, 40), (-116, 92)], 1.6, M['beam'][1])
-        [p.part(R4(p, -40, y - 2.4, 62, y), 'beam', 1, .5) for y in (66, 90)]; [bowl(p, x, y + .6, .62, m) for x, y, m in ((-30, 66, 'jade'), (-10, 66, 'clay_'), (34, 66, 'milk'), (52, 66, 'jade'), (-22, 90, 'milk'), (46, 90, 'clay_'))]; crook(p, 12, 66.6, .8); kettle(p, 12, 113 - 1, .9)
+        [p.part(R4(p, -40, y - 2.4, 62, y), 'beam', 1, .5) for y in (66, 90)]; [bowl(p, x, y + .6, .62, m) for x, y, m in ((-30, 66, 'jade'), (-10, 66, 'clay_'), (34, 66, 'milk'), (52, 66, 'jade'), (-22, 90, 'milk'), (46, 90, 'clay_'))]; crook(p, 12, 66.6, .8)
         c.save(); c.translate(float(j), 0); g = R4(p, 92, 0, 164, 104); p.part(g, 'beam', 2, 1.); [(p.fill(R4(p, a, 30, a + 30, 98), (250, 214, 150)), p.stroke(R4(p, a, 30, a + 30, 98), 1., M['beam'][1]), p.stroke([(a, 64), (a + 30, 64)], .9, M['beam'][1]), p.stroke([(a + 15, 30), (a + 15, 98)], .9, M['beam'][1]), p.part(R4(p, a, 5, a + 30, 26), 'wood', 1, .6)) for a in (96, 130)]; c.restore()
     with world(c, V, 0, 30) as p: p.part(R4(p, -300, -120, 300, 0), ((70, 50, 40), (168, 148, 92), (206, 188, 120), (236, 222, 160)), 3, .6); [p.stroke([(x, 0), (x * 1.5, -60)], 1.2, (96, 70, 50), .6) for x in range(-280, 290, 70)]
 KN9 = 1.0; KNOCK9 = (KN9, KN9 + .26, KN9 + .58)   # short, short, long
@@ -284,35 +288,35 @@ def ev_table(c, u, q, T):   # two cups, and the third one. And then the knock th
     with big(c) as p: [FX.ring(p, *V.at((DOORX, 54), 30), (26 + 20 * i) * V.s, (q - a) / .5, 1., FX.STAR, .05) for i, a in enumerate(KNOCK9) if 0 < q - a < .5]; bokeh(p, T, 0, (255, 200, 120), 18, .5)
 def house9(c, V, T, o=0., sil=None, li=1.):   # the same door from outside, blue evening. o = how far it is open; sil = what is seen through the paper of the window
     with lit(c, (((120, 120, 200), .22), ((60, 50, 130), .24), ((16, 16, 70), .42)), V.at((0, 130))[1], V.at((0, 0))[1]), world(c, V) as p:
-        grad_ = R4(p, -400, 96, 400, 400); p.fill(grad_, (40, 50, 110)); p.part(R4(p, -400, 0, 400, 104), 'wood', 4, 1); [p.stroke([(x, 0), (x, 100)], .6, M['wood'][0], .6, 0) for x in range(-396, 400, 11)]; p.part(p.path([(-420, 100), (420, 100), (420, 190), (-420, 190)], 0), 'teal', 6, 1.4); [p.stroke([(x, 101), (x, 190)], 2., M['teal'][0], .7, 0) for x in range(-416, 420, 12)]; p.part(R4(p, -420, 97, 420, 103), 'beam', 2, .8); [p.part(R4(p, x - 4, 0, x + 4, 98), 'beam', 2, .8) for x in (-190, -46, 46, 150, 260)]
-        p.part(R4(p, -400, -14, 400, 2), 'stone_', 3, 1); p.part(R4(p, -44, -26, 44, -12), 'stone_', 3, 1.2)
+        grad_ = R4(p, -400, 112, 400, 400); p.fill(grad_, (40, 50, 110)); p.part(R4(p, -400, 0, 400, 118), 'wood', 4, 1); [p.stroke([(x, 0), (x, 116)], .6, M['wood'][0], .6, 0) for x in range(-396, 400, 11)]; p.part(p.path([(-420, 114), (420, 114), (420, 206), (-420, 206)], 0), 'teal', 6, 1.4); [p.stroke([(x, 115), (x, 206)], 2., M['teal'][0], .7, 0) for x in range(-416, 420, 12)]; p.part(R4(p, -420, 111, 420, 117), 'beam', 2, .8); [p.part(R4(p, x - 4, 0, x + 4, 112), 'beam', 2, .8) for x in (-190, -46, 46, 150, 260)]
+        p.fill(R4(p, -400, -200, 400, -12), (64, 92, 96)); p.part(R4(p, -400, -14, 400, 2), 'stone_', 3, 1); p.part(R4(p, -52, -26, 52, -12), 'stone_', 3, 1.2)
     with world(c, V) as p:
-        g = R4(p, -33, 1, 33, 92); c.save(); c.clipPath(g, True); c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial((0., 50.), 74., [C4(k) for k in ((255, 236, 170), (246, 176, 96), (170, 90, 64))], [0, .55, 1]))); p.part(R4(p, -33, 56, 33, 58.4), 'beam', .6, .4); [bowl(p, x, 58.6, .5, m) for x, m in ((-22, 'jade'), (0, 'clay_'), (21, 'milk'))]; c.restore()
+        g = R4(p, -33, 1, 33, 107); c.save(); c.clipPath(g, True); c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial((0., 50.), 74., [C4(k) for k in ((255, 236, 170), (246, 176, 96), (170, 90, 64))], [0, .55, 1]))); p.part(R4(p, -33, 56, 33, 58.4), 'beam', .6, .4); [bowl(p, x, 58.6, .5, m) for x, m in ((-22, 'jade'), (0, 'clay_'), (21, 'milk'))]; c.restore()
         w = R4(p, 66, 30, 134, 82); c.drawPath(w, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeRadial((100., 56.), 52., [C4(k) for k in ((255, 240, 180), (255, 200, 104), (226, 128, 56))], [0, .5, 1])))
     if sil:
         c.save(); a, b = V.at((66, 82)), V.at((134, 30)); c.clipRect(skia.Rect.MakeLTRB(a[0] * 4, a[1] * 4, b[0] * 4, b[1] * 4)); c.saveLayer(None, skia.Paint(Alphaf=.78, ColorFilter=skia.ColorFilters.Blend(C4((96, 40, 34)), skia.BlendMode.kSrcIn), ImageFilter=skia.ImageFilters.Blur(.7 * V.s, .7 * V.s))); sil(); c.restore(); c.restore()
     with world(c, V) as p: [p.stroke([(x, 30), (x, 82)], 1., M['beam'][1], 1, 0) for x in (83, 100, 117)]; [p.stroke([(66, y), (134, y)], 1., M['beam'][1], 1, 0) for y in (47, 65)]; p.stroke(R4(p, 66, 30, 134, 82), 3., M['beam'][1]); p.glow(100, 54, 86, (255, 170, 80), .5 * li)
 def doors9(c, V, o):   # two panels of paper that slide apart, in front of whoever stands inside
-    a, b = V.at((-33, 92)), V.at((33, 1)); c.save(); c.clipRect(skia.Rect.MakeLTRB(a[0] * 4, a[1] * 4, b[0] * 4, b[1] * 4))
-    with world(c, V) as p: [(p.part(R4(p, x, 1, x + 33, 92), 'beam', 1.4, .8), p.fill(R4(p, x + 3, 24, x + 30, 88), (252, 204, 124)), [p.stroke([(x + 3, y), (x + 30, y)], .8, M['beam'][1], 1, 0) for y in (40, 56, 72)], p.stroke([(x + 16.5, 24), (x + 16.5, 88)], .8, M['beam'][1], 1, 0)) for x in (-33 - 33 * o, 33 * o)]
+    a, b = V.at((-33, 107)), V.at((33, 1)); c.save(); c.clipRect(skia.Rect.MakeLTRB(a[0] * 4, a[1] * 4, b[0] * 4, b[1] * 4))
+    with world(c, V) as p: [(p.part(R4(p, x, 1, x + 33, 107), 'beam', 1.4, .8), p.fill(R4(p, x + 3, 26, x + 30, 103), (252, 204, 124)), [p.stroke([(x + 3, y), (x + 30, y)], .8, M['beam'][1], 1, 0) for y in (45, 64, 84)], p.stroke([(x + 16.5, 26), (x + 16.5, 103)], .8, M['beam'][1], 1, 0)) for x in (-33 - 33 * o, 33 * o)]
     c.restore()
-    with world(c, V) as p: p.stroke([(-35, 0), (-35, 94), (35, 94), (35, 0)], 4, M['beam'][1]); p.stroke([(-35, 0), (-35, 94), (35, 94), (35, 0)], 2, M['beam'][2]); o > .05 and p.glow(0, 44, 80, (255, 190, 100), .45 * o)
+    with world(c, V) as p: [p.stroke(z, w, M['beam'][i], 1, 0) for w, i in ((4, 1), (2, 2)) for z in ([(-35, 0), (-35, 109)], [(-36, 109), (36, 109)], [(35, 109), (35, 0)])]; o > .05 and p.glow(0, 44, 80, (255, 190, 100), .45 * o)
 def spill9(c, V, o):
     with big(c) as p: o > .02 and beam(p, [V.at((-30 * o, 0)), V.at((30 * o, 0)), V.at((70 * o, -60)), V.at((-70 * o, -60))], (255, 190, 100), .5 * o, 6)
 def ev_open(c, u, q, T):   # he tears it open. Nobody. He looks left, he looks right. He looks down
-    o = ease((q - .25) / .22); dn = ease((q - 1.75) / .55); V = aim(0, lerp(78, 52, dn), lerp(2.9, 2.25, dn), 132); house9(c, V, T, o); L = (.9, .1) if q < .9 else (-.7, .1) if q < 1.3 else (.9, .1) if q < 1.6 else (.55, -1.)
-    c.save(); a, b = V.at((-33, 92)), V.at((33, 0)); c.clipRect(skia.Rect.MakeLTRB(a[0] * 4, a[1] * 4, b[0] * 4, 1200)); o > .05 and dn9(c, V, -6, 1, dict(nh=(14, 47), fh=(-5, 44), nf=(8, 0), ff=(-8, 0), lean=5 + 5 * dn, head=-4 + 22 * dn, mood='shock' if q < 1.3 else 'blank' if q < 1.8 else 'soft', look=L, blink=1.36 < q < 1.46), T, 8, EVW, 3); c.restore(); doors9(c, V, o); spill9(c, V, o)
-    mila9(c, up_(V, -14), 31, -1, dict(nh=(17, 60 - 6 * dn), fh=(-3, 41), head=-10, lean=-3, mood='proud', look=(.6, .9)), T, -22)
+    o = ease((q - .25) / .22); dn = ease((q - 1.75) / .55); V = aim(0, lerp(90, 54, dn), lerp(2.9, 2.2, dn), 132); house9(c, V, T, o); L = (.9, .1) if q < .9 else (-.7, .1) if q < 1.3 else (.9, .1) if q < 1.6 else (.55, -1.)
+    c.save(); a, b = V.at((-33, 107)), V.at((33, 0)); c.clipRect(skia.Rect.MakeLTRB(a[0] * 4, a[1] * 4, b[0] * 4, 1200)); o > .05 and dn9(c, V, -6, 1, dict(nh=(14, 47), fh=(-5, 44), nf=(8, 0), ff=(-8, 0), lean=5 + 5 * dn, head=-4 + 22 * dn, mood='shock' if q < 1.3 else 'blank' if q < 1.8 else 'awe' if q < 2.2 else 'glad', look=L, blink=1.36 < q < 1.46), T, 8, EVW, 3); c.restore(); doors9(c, V, o); spill9(c, V, o)
+    mila9(c, up_(V, -14), 31, -1, dict(nh=(17, 76 - 8 * dn), fh=(-3, 41), head=-10, lean=-3, mood='proud', look=(.6, .9)), T, -22)
 def ev_she(c, u, q, T):   # DAIN (telling): They sealed me for a thousand years. She is four, and the knock was perfect
-    V = aim(1, 27, 4.7 + .3 * ease(u), 142)
+    V = aim(1, 23, 5.4 + .3 * ease(u), 142)
     with soft(c, 6): house9(c, V, T, 1.); spill9(c, V, 1.)
-    h = q > 1.25 and np.exp(-3 * (q - 1.25)) * abs(np.sin(q * 11)); mila9(c, V, 2, -1, dict(nh=(16, 62 if q < 1.2 else 56), fh=(-4, 41), head=-9, lean=-3, hip=(0, 45 + 3 * (h or 0)), mood='proud' if q < 1.2 else 'joy', look=(.6, .9)), T, -22)
+    h = q > 1.25 and np.exp(-3 * (q - 1.25)) * abs(np.sin(q * 11)); mila9(c, V, 2, -1, dict(nh=(16, 74 if q < 1.2 else 60), fh=(-4, 41), head=-9, lean=-3, hip=(0, 45 + 3 * (h or 0)), mood='proud' if q < 1.2 else 'joy', look=(.6, .9)), T, -22)
     with big(c) as p: bokeh(p, T, 0, (255, 200, 120), 18, .6)
 def ev_in(c, u, q, T):   # he kneels, she runs in, the door closes. Three shadows in a warm window
     r = ease((q - .5) / .6); shut = ease((q - 1.7) / .35); e = ease((q - 1.6) / 2.2); V = aim(lerp(8, 58, e), lerp(50, 48, e), lerp(1.95, 1.55, e), 138); o = 1 - shut; i_ = q > 2.
     def sil():
-        W = up_(V, 2); t = ease((q - 2.1) / .9); rn9(c, W, 120, -1, dict(SIT, hip=(0, 22), wind=0), T, 0, DAY9, sh=0); dn9(c, W, 84, 1, dict(nh=(12, 74), fh=(4, 72), head=-12, wind=0), T, 0, DAY9, sh_=0); mila9(c, up_(V, 2 + 40 * t), 90, 1, dict(nh=(18, 70), fh=(-16, 66), hip=(0, 30), nf=(14, 12), ff=(8, 10), wind=0), T, 0, DAY9)
-    house9(c, V, T, o, sil if q > 2.1 else None); c.save(); a, b = V.at((-33, 92)), V.at((33, 0)); c.clipRect(skia.Rect.MakeLTRB(a[0] * 4, a[1] * 4, b[0] * 4, 1200))
+        W = up_(V, -27); far = 1 - ease((q - 2.1) / .9); rn9(c, W, 121 + 70 * far, -1, dict(nh=(8, 41), fh=(-4, 41), head=8, lean=4, wind=0), T, 0, DAY9, scarf=0, sh=0); dn9(c, W, 80 - 75 * far, 1, dict(nh=(8, 41), fh=(-5, 41), head=12 + 2 * np.sin(q * 2), lean=5, wind=0), T, 0, DAY9, sh_=0); mila9(c, up_(V, 9 + 5 * abs(np.sin(q * 5)) * (q < 4.6)), 101 - 75 * far, -1 if 3. < q < 3.6 else 1, dict(nh=(17, 74 + 8 * np.sin(q * 9) * (q < 4.6)), fh=(-4, 41), wind=0), T, 0, DAY9)
+    house9(c, V, T, o, sil if q > 2.1 else None); c.save(); a, b = V.at((-33, 107)), V.at((33, 0)); c.clipRect(skia.Rect.MakeLTRB(a[0] * 4, a[1] * 4, b[0] * 4, 1200))
     if shut < 1:
         dn9(c, V, -14, 1, dict(hip=(0, 20), nf=(13, 0), ff=(-15, 0), lean=12 - 6 * r, nh=(lerp(28, 18, r), 42), fh=(lerp(24, 16, r), 34), mood='happy' if r > .6 else 'glad', look=(.7, 0), wind=.05), T, 8, EVW, 3)
         r > .35 and mila9(c, V, lerp(31, 3, r), -1, dict(walk(q * 3.2, 'mila') if r < 1 else dict(hip=(0, 44), nf=(4, 0), ff=(-5, 0)), nh=(18, 62), fh=(16, 58), lean=12, mood='joy', look=(.7, .5)), T, 4)
@@ -330,4 +334,10 @@ SHOTS_ = [('lo_find', 2.9, lo_find), ('lo_put', 2.6, lo_put), ('lo_beg', P109 + 
           ('ev_melt', 1.5, ev_melt), ('ev_bridge', 2.1, ev_bridge), ('ev_bell', 1.9, ev_bell), ('ev_bowls', 1.4, ev_bowls), ('ev_seris', 2.5, ev_seris), ('ev_voss', 2.8, ev_voss), ('ev_note', 2.6, ev_note), ('ev_mir1', P115 + c115 - 2.6, ev_mir(0)), ('ev_mir2', d115 - c115, ev_mir(1)), ('ev_mir3', d_(115) - d115 + .6, ev_mir(2)), ('ev_mirend', P116 + d_(116) + .7, ev_mirend),
           ('ev_wall', P117 + d_(117) + .8, ev_wall), ('ev_down', 2.6, ev_down), ('ev_hair', P118 + d_(118) + .3, ev_hair), ('ev_won', P119 + d_(119) + .7, ev_won), ('ev_table', 3.3, ev_table), ('ev_open', 2.7, ev_open), ('ev_she', P120 + 1.1, ev_she), ('ev_in', d_(120) + .9, ev_in), ('ev_end', 2.5, ev_end)]
 SHOTS_L = {n: l for n, l, _ in SHOTS_}
-SAY_ = [('lo_beg', P109, 109), ('lo_lock', P110, 110), ('lo_quiet', P111, 111), ('lo_long', P112, 112), ('lo_inside', P113, 113), ('lo_dark', P114, 114), ('ev_note', P115, 115), ('ev_mirend', P116, 116), ('ev_wall', P117, 117), ('ev_hair', P118, 118), ('ev_won', P119, 119), ('ev_she', P120, 120)]; CUES_ = []
+SAY_ = [('lo_beg', P109, 109), ('lo_lock', P110, 110), ('lo_quiet', P111, 111), ('lo_long', P112, 112), ('lo_inside', P113, 113), ('lo_dark', P114, 114), ('ev_note', P115, 115), ('ev_mirend', P116, 116), ('ev_wall', P117, 117), ('ev_hair', P118, 118), ('ev_won', P119, 119), ('ev_she', P120, 120)]; 
+CUES_ = [('lo_find', 0., 'snow, far away many people who say nothing; until "lo_close"'), ('lo_find', .1, 'slow steps in snow, three'), ('lo_find', 1.3, 'heavy cloth is moved aside'), ('lo_put', 0., 'two people walk, one of them in armour that is too heavy'), ('lo_put', 2.1, 'armour kneels'), ('lo_nobody', 0., 'nothing at all, a whole square of it'), ('lo_pot', .75, 'a small clay pot is set into snow'), ('lo_ring', .1, 'a thin brush on stone'), ('lo_ring', CLICK9, 'the same click and the same deep tone as at the beginning of the film'), ('lo_close', 0., 'the same stone as at the beginning: the floor closes, 1.7 s'), ('lo_close', 1.65, 'stone on stone, shut. And everything above is gone'), ('lo_dark', .6, 'armour strains, the stone does not even creak'), ('lo_dark', 3.3, 'he sits down. Somewhere a drop of water'), ('lo_dark', SHOTS_L['lo_dark'] - .6, 'a great fire, already'),
+         ('ev_melt', 0., 'gold boils slowly, a fire under it'), ('ev_bridge', 0., 'water, many feet on metal, a child laughs'), *[('ev_bell', t, 'a bright school bell') for t in (.1, .82, 1.53)], ('ev_bowls', .1, 'a finger along the rims of bowls, one note after the other'), *[('ev_seris', t, 'a candle catches') for t in (.35, .85, 1.3, 1.75)], ('ev_voss', 0., 'an inn, wood, spoons'), ('ev_voss', MISS9 + .05, 'the whole room laughs and claps'), ('ev_note', .5, 'paper is drawn out of wood'), ('ev_note', 2., 'wind over snow, one broom, already'), ('ev_mir1', 0., 'a broom on snow: swish; until "ev_mir3"'), ('ev_mir2', .9, 'two men laugh, far down, under stone'), ('ev_mirend', 4.9, 'the paper slides into the handle'),
+         ('ev_wall', .3, 'a very big dog yawns'), ('ev_wall', 1.2, 'its tail on the ground: tap, tap, tap'), ('ev_down', 0., 'a broom on dry ground, and it stops'), ('ev_down', 1.2, 'wood against wood, put down with care'), ('ev_hair', PLUCK, 'a tiny pluck'), ('ev_table', 0., 'evening: a candle, tea, crickets'), *[('ev_table', t, 'KNOCK, a small hand on wood' + (' (long: the hand stays)' if i == 2 else '')) for i, t in enumerate(KNOCK9)], ('ev_table', KN9 + .7, 'nothing'), ('ev_open', .25, 'the door flies open'), ('ev_open', .5, 'crickets, nobody'), ('ev_in', .2, 'small boots, very fast'), ('ev_in', 1.7, 'the door slides shut, softly. Voices behind paper'), ('ev_end', .35, 'the last note; the gold line has the sound of the brush')]
+if __name__ == '__main__':
+    n_ = SHOTS_L; bad = [(n, a) for n, a, *_ in CUES_ if not 0 <= a < n_.get(n, 0)]; assert not bad, bad; assert len(n_) == len(SHOTS_) and all(n in n_ for n, *_ in SAY_) and all(l > .6 for l in n_.values()), n_
+    print('ok', len(SHOTS_), 'shots', {k: round(sum(l for n, l in n_.items() if n[:2] == k), 1) for k in ('lo', 'ev')})

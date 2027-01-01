@@ -5,6 +5,7 @@ from below8 import *
 from dance import dark
 from mender import run_
 import mender as ME, temple as TE
+TUNE7.update({(101, 1): 1.30, (102, 1): 2.10, (103, 1): 2.70})   # second part of a line: measured in the pauses of voice/*.wav, as in jubilee
 AN.MOOD.update(numb=(1.02, -1.0, .9, 'frown'), numb_t=(1.02, -.95, .9, 'small'), numb_w=(1.0, -1.15, 1.0, 'wave', 'tear'), faint=(.52, -.55, .5, 'smile'), faint_t=(.52, -.55, .5, 'small'), gone=(0, -.25, .3, 'line'), wake=(.50, -.35, .5, 'smile'), wake_t=(.50, -.35, .5, 'small'), plead=(.95, -1.1, 1.1, 'small', 'tear'), brave=(.74, .75, -.5, 'line'), brave_t=(.74, .75, -.5, 'small'), happy=(0, -.9, .9, 'grin', 'tear'))
 AT8 = lambda n: sys.modules['part8_anime' if 'part8_anime' in sys.modules else '__main__'].st8(n)
 SNOW8 = tuple(hx(z) for z in '26305e 6a7cb4 a4b6e0 dfe9ff'.split()); COLD8 = tuple(hx(z) for z in '1a1a38 4a4a72 8a84a4 d8cfd8'.split()); HUM8 = (130, 128, 255)
@@ -86,7 +87,9 @@ PX8, WX8 = 56., -330.
 def wide8(c, V, T, **k): square8(c, V, T, do=HUSH7, **{**dict(mood='scared', snow_t=T * .8 + 9), **k})
 def ri_hand(c, u, q, T):   # out of the split square comes a hand of black stone. Fingers first, higher and higher
     k = ease((q - .2) / 1.7); cl = ease((q - 1.9) / .6); shake(1.2 + 3.5 * np.sin(np.pi * np.clip(q / 2., 0, 1))); V = aim(-10, lerp(74, 128, ease(u)), lerp(1.16, .92, ease(u)), 146)
-    def it(): c.save(); c.clipRect(skia.Rect.MakeLTRB(-400, -900, 2400, float(4 * V.at((0, 2), 200)[1]))); dark8(c, V, -20, 20, 170, 70 * k, 220, .8); k > 0 and hand8(c, V, T, -30 + 16 * cl, lerp(-190, 268, k) - 14 * cl, -152 + 20 * ease(q / 2.8) + 12 * cl, 1. - .42 * cl, 220, 1.1, sh=0); c.restore(); _dust8(c, V, (q - .2) % .9 if q < 2. else q - 1.1)
+    def g_(k):
+        with big(c) as p: p.glow(*V.at((-20, 40 + 150 * k), 230), 210 * V.s, COLDL[1], .6 * k)
+    def it(): c.save(); c.clipRect(skia.Rect.MakeLTRB(-400, -900, 2400, float(4 * V.at((0, 2), 200)[1]))); dark8(c, V, -20, 20, 170, 70 * k, 220, .8); g_(k); k > 0 and hand8(c, V, T, -30 + 16 * cl, lerp(-190, 214, k) - 14 * cl, -152 + 20 * ease(q / 2.8) + 12 * cl, 1. - .42 * cl, 220, 1.1, sh=0); c.restore(); _dust8(c, V, (q - .3) % .9 if .3 < q < 2. else q - 1.2 if q > 2. else 0)
     wide8(c, V, T, mid=it, mood=('scared', 'oh_'))
     SI.al(c, V, 150, -1, dict(ON_, hip=(0, 43), lean=-6, nh=(14, 46), fh=(-10, 44), prop=None, mood='ashen', look=(.6, .9), wind=.3), T, age=1., gold=0.); pim8(c, V, T, PX8, -1, 'scared', 0, hip=(0, 44), nf=(-6, 0), ff=(6, 0), lean=-6, head=-12, look=(.3, 1.), nh=(12, 46), fh=(14, 44)); soot8(c, lambda: ru7(c, V, -96, 1, dict(**ON_, nh=(12, 50), fh=(8, 42), ang=0, prop=1, hold=on_arm, mood='scared', look=(.3, 1.), head=-10), T, -4))
 def _dust8(c, V, f):
@@ -101,14 +104,15 @@ def ri_all(c, u, q, T):   # they look at it. And then they all look at the one m
 def ri_aldric(c, u, q, T):   # he sees that they look at him
     k = ease((q - .7) / .4); dark7(c, T)
     with greyed(c, .55): face(c, 'aldric', -6 * k, 7, 1.12 + .08 * u, DIM(.10, .36, (18, 14, 60)), (176, 180, 255), lid=1., look=lerp(-3, 5, k), brow=1.3, mouth=4 if q > .5 else 0)
-SHOVE8 = 1.05
+SHOVE8 = .75
 def ri_runs(c, u, q, T):   # ALDRIC RUNS. He pushes PIM aside, and the hand is already over her
     f = q - SHOVE8; x = 168 - 105 * q - 90 * max(0, f) ** 1.5; V = aim(lerp(74, 34, ease(u)), 62, 1.72, 150); shake(1.); wide8(c, V, T, gap=(-170, 230)); k = ease(f / .4) if f > 0 else 0; a = ease((q - .9) / 1.4)
     with big(c) as p: X, Y = V.at((40, 0)); p.fill(p.path([(X + 130 * V.s * a * np.cos(t), Y + 22 * V.s * a * np.sin(t)) for t in np.linspace(0, 6.28, 25)[:-1]], 1), (5, 5, 24), .55 * a)
     pp = dict(hip=(0, 44), nf=(-6, 0), ff=(6, 0), lean=-4, head=-10, look=(.3, 1.), nh=(12, 46), fh=(14, 44)) if f < 0 else sq([(0, dict(hip=(0, 44), lean=-4, head=-10, nf=(-6, 0), ff=(6, 0), nh=(12, 46), fh=(14, 44))), (.18, dict(hip=(-3, 34), lean=-34, nf=(6, 5), ff=(14, 2), nh=(20, 50), fh=(-20, 34))), (.42, dict(hip=(0, 10), lean=-22, bend=4, head=4, nf=(27, 1), ff=(23, 1), nh=(-16, 5), fh=(-19, 6))), (9, {})], f)
-    pim8(c, V, T, PX8 - 6 * k, -1 if f < 0 else 1, z=4, **{**pp, 'mood': 'scared' if f < .8 else 'fear', 'look': (.3, 1.) if f < 0 else (-.5, .6) if f < .7 else (.2, 1.)}); r = dict(run_(q * 2.7), mood='fear', look=(.8, .2), wind=.9)
+    r = dict(run_(q * 2.7), mood='fear', look=(.8, .2), wind=.9)
     if abs(f) < .22: r.update(nh=(26, 52), fh=(23, 48))
-    SI.al(c, V, x, -1, dict(r, prop=None), T, -8, age=1., gold=0.)
+    SI.al(c, V, x, -1, dict(r, prop=None), T, 6, age=1., gold=0.)
+    pim8(c, V, T, PX8 - 6 * k, -1 if f < 0 else 1, z=-4, **{**pp, 'mood': 'scared' if f < .8 else 'fear', 'look': (.3, 1.) if f < 0 else (-.5, .6) if f < .7 else (.2, 1.)})
     with big(c) as p: 0 < f < .6 and FX.puffs(p, *V.at((PX8 - 6, 1)), 24 * V.s, f / .6, 7, 2, .2, .3, SNOW8, size=.2, flat=.35)
 def slab8(c, V, T, sag=0.):   # the side of a house that came loose; his hands are under it, forty people behind him
     with world(c, V, WX8, 16) as p: c.translate(0, -sag); q = p.path([(-128, 92), (-40, 88), (22, 90), (58, 102), (50, 130), (66, 168), (30, 226), (-20, 240), (-136, 232)], 0); p.part(q, 'stone_', 8, 1.8); p.clip(q); [p.stroke([(-136, y), (70, y + 2)], .9, M['stone_'][0], .6) for y in range(104, 240, 14)]; [p.stroke([(x + 9 * (i % 2), y), (x + 9 * (i % 2), y + 14)], .9, M['stone_'][0], .6) for i, y in enumerate(range(104, 232, 14)) for x in range(-130, 70, 22)]; w = p.path([(-84, 132), (-84, 176), (-52, 176), (-52, 132)]); p.fill(w, (20, 20, 50)); p.stroke(w, 3, M['stone_'][0]); p.c.restore(); p.part(p.path([(-140, 0), (-140, 96), (-112, 92), (-116, 46), (-108, 0)], 0), 'stone_', 5, 1.2)
@@ -118,7 +122,7 @@ def ri_far(c, u, q, T):   # DAIN is on the other side of the square, and he cann
     V = aim(lerp(-286, -130, ease((q - .7) / 1.5)), lerp(92, 104, ease((q - .7) / 1.5)), lerp(1.3, .74, ease((q - .7) / 1.5)), 146); shake(.8); wide8(c, V, T); hand8(c, V, T, 20, lerp(330, 236, ease(u)), 0, 1., 0, 1.); pim8(c, V, T, PX8 - 6, 1, 'fear', 4, hip=(0, 10), lean=-22, nf=(27, 1), ff=(23, 1), nh=(-16, 5), fh=(-19, 6), look=(.2, 1.)); soot8(c, lambda: ru7(c, V, -34, 1, dict(P(), **{n: v for n, v in run_(q * 2.2).items() if n in ('hip', 'nf', 'ff')}, lean=14, nh=(15, 50), fh=(8, 46), ang=0, prop=1, hold=on_arm, mood='vow_s', look=(.9, .1), wind=.4), T, 0)) if q > 1.5 else None
     under8(c, V, T); slab8(c, V, T); SI.dn(c, V, WX8, 1, HOLD8(T, look=(.9, .1), head=-4), T, 2)
 def ri_face(c, u, q, T):   # his face
-    cold_(c, View(-300, 20, 2.), T); sh = .8 * np.sin(q * 47); k = sm_(.35, .55, q); face(c, 'dain', 3 + sh, 4 + 2 * u, 1.05 + .12 * ease(u), DIM(.24, .36, (10, 12, 50)), EDGE8, mend=1., lid=lerp(.7, 1.15, k), look=5, mouth=0 if k < .5 else 5, brow=lerp(-.6, 1.4, k))
+    cold_(c, View(-300, 20, 2.), T); sh = .8 * np.sin(q * 47); k = sm_(.35, .55, q); face(c, 'dain', 3 + sh, 7 + 2 * u, .96 + .05 * ease(u), DIM(.24, .36, (10, 12, 50)), EDGE8, mend=1., lid=lerp(.7, 1.15, k), look=5, mouth=0 if k < .5 else 5, brow=lerp(-.6, 1.4, k))
     with big(c) as p: [p.dot(480 * a, (300 * b + 160 * T * (1 + k_)) % 300 - 10, .8 + 1.4 * k_, (150, 146, 170), .8) for a, b, k_ in R_(6).uniform(0, 1, (20, 3))]
 STAND8 = dict(hip=(-3, 37), lean=14, nf=(-15, 0), ff=(16, 0), nh=(26, 46), fh=(18, 42))   # as he stood in front of the five, a thousand years ago
 def shade8(c, V, x, a):   # the shadow of the hand on the ground
@@ -151,7 +155,7 @@ def ho_there(c, u, q, T):   # he is there. Only snow. RUNA: Look at that. I was 
 def cold_(c, V, T, n=10): sq8(c, V, T, n)
 def ho_mend(c, u, q, T):   # DAIN: Don't talk. I can mend it. You showed me. I can...
     t = talk_(102, T); w = P102 + part_(102, 1); cold_(c, View(40, 0, 2.2), T); sh = .5 * np.sin(q * 41) * ease(q / 2.)
-    face(c, 'dain', 3 + sh, 4 + 4 * u, 1.05 + .07 * ease(u), DIM(.14, .32, (10, 14, 56)), EDGE8, mend=1., lid=.95 if q < w else .8, look=-3 if q < w * .5 else 0 if q < w else -4, mouth=(7 if t else 0), brow=1.2 if q < w else 1.4); ME.tear(c, 5, 1.08, (q - w - .2) / 1.8, 1); fl8(c, View(0, 0, 1), T)
+    face(c, 'dain', 3 + sh, 7 + 2 * u, .96 + .05 * ease(u), DIM(.14, .32, (10, 14, 56)), EDGE8, mend=1., lid=.95 if q < w else .8, look=-3 if q < w * .5 else 0 if q < w else -4, mouth=(7 if t else 0), brow=1.2 if q < w else 1.4); ME.tear(c, 8, .985, (q - w - .2) / 1.8, 1); fl8(c, View(0, 0, 1), T)
 def ho_break(c, u, q, T):   # RUNA: You always break them. You hold them too tight.
     t = talk_(103, T); b = P103 + part_(103, 1); V = aim(-10, 38, 3.65 + .12 * ease(u), 138); sq8(c, V, T, 12); hold8(c, V, T, dict(head=22), dict(mood='faint_t' if t else 'faint', look=(-.3, .9) if q < b + 2. else (.2, .5), blink=blink(T, 9)), .85 - .2 * u); fl8(c, V, T)
 def big_hand(p, o, u, sk, sl, k=1., flip=1, curl=0.):   # a large hand that comes from o - u*..: wrist, back, four fingers, thumb. u = where the fingers point
@@ -173,13 +177,13 @@ def ho_dim(c, u, q, T):   # the light in the crack grows weak
 def it8(c, V, T, open=1., look=(-.7, -.6), wide=0., y=0., k=1., rot=0., x=60, z=150.): dark8(c, V, x, 235 + y, 300 * k, 210 * k, z, .96); crown8(c, V, T, x, 318 + y, rot, z, 1.15 * k); eye8(c, V, T, x, 236 + y, 66 * k, open, look, z, 1., wide)   # an eye and a crown over the roofs, as in stars.rise8
 def ho_scarf(c, u, q, T):   # he lays his red scarf over her and stands up
     a = ease((q - .2) / .8); b = ease((q - 1.5) / 1.0); r = sm_(2.3, 2.7, q); V = aim(0, lerp(38, 52, b), lerp(2.3, 1.95, b), 148); shake(5 * r * np.exp(-.9 * max(0, q - 2.4)) + .8 * r); sq8(c, V, T, 4, li=.35 + .65 * r); r > .01 and it8(c, View(V.cx - 20, V.cy + 92, V.s * .50), T, .9 * r, (-.5, -.9), .8 * r, 24 - 60 * (1 - r), z=90)
-    pim8(c, V, T, 60, -1, 'cry' if q < 2.4 else 'scared', look=(.6, -.7) if q < 2.4 else (-.3, .8)); lay = q > .55; p0 = dict(KN8, lean=26, head=10, nh=(lerp(18, 40, a), lerp(44, 20, a)), fh=(lerp(14, 34, a), lerp(44, 18, a)), look=(.6, -1), mood='numb_w'); p1 = dict(hip=(0, 45), nf=(-7, 0), ff=(7, 0), lean=2, head=3, nh=(9, 41), fh=(-3, 41))
+    bits8(c, V, 22); pim8(c, V, T, 60, -1, 'cry' if q < 2.4 else 'scared', look=(.6, -.7) if q < 2.4 else (-.3, .8)); lay = q > .55; p0 = dict(KN8, lean=26, head=10, nh=(lerp(18, 40, a), lerp(44, 20, a)), fh=(lerp(14, 34, a), lerp(44, 18, a)), look=(.6, -1), mood='numb_w'); p1 = dict(hip=(0, 45), nf=(-7, 0), ff=(7, 0), lean=2, head=3, nh=(9, 41), fh=(-3, 41))
     dp = {n: (tuple(lerp(v2(*p0[n]), v2(*p1[n]), b)) if isinstance(p1[n], tuple) else lerp(p0[n], p1[n], b)) for n in p1}; dk(c, V, -40, 1, dict(dp, mood='numb_w' if b < .3 else 'gone' if q < 2.9 else 'stern', look=(.5, -1) if q < 2.9 else (.9, .0), wind=.1 + .5 * r), T, 0, 0); lie(c, V, T, 10, light=.14); shawl(c, V, T, -14, 34, max(.12, a), 18.) if lay else None
     if not lay:
         with world(c, V, -40) as p: h = v2(*dp['nh']); o = 1.5 * np.sin(q * 6); [p.part(p.tube([h + (1 + 3 * i, 1), h + (2 + 5 * i + o * .5, -9), h + (1 + 6 * i + o, -22 + 5 * i)], (2.6, 3.6, 2.6)), 'red', 1.4, .7) for i in (1, 0)]
     fl8(c, V, T, 5 + 30 * r)
 def ho_king(c, u, q, T):   # the old king, his warm room, the cup: Loudly, if you can.
-    t = talk_(104, T); e = ease(u); V = aim(lerp(26, 34, e), lerp(92, 98, e), lerp(1.36, 1.5, e), 134); SI.cell(c, V, T, .9)
+    t = talk_(104, T); e = ease(u); V = aim(lerp(26, 34, e), lerp(92, 98, e), lerp(1.2, 1.3, e), 138); SI.cell(c, V, T, .9)
     with world(c, V) as p: set_(p)
     kg(c, V, T, near=(-28, 28), far=(-50, 24), lid=.70, look=(-.9, -.2), brow=1.2, talk=t * .8, smile=1.1, tilt=4 + 2 * np.sin(T * .8), tone=WARM, sh=.2)
     with world(c, V) as p: table(p, TX); candle(p, TX + 18, 17, T, .9); cup(p, TX - 13, 17, 1.05, 1, 1); steam(p, TX - 13, 26, T, .5)
@@ -189,9 +193,11 @@ def sleeping8(c, V, T, light=.10, gold=0., x=6, pim=1, bits=1, **k):   # she und
     bits and bits8(c, V, x + 12)
     pim and pim8(c, V, T, x + 50, -1, k.pop('pm', 'hurt'), 8); lie(c, V, T, x, light=light, gold=gold, **k); shawl(c, V, T, x - 13, x + 34, 1., 18.)
 def me_run(c, u, q, T):   # he runs, he falls
-    f = q - 1.5; x = -266 + 88 * min(q, 1.5) + 28 * ease(max(0, f) / .5); V = aim(lerp(-196, -84, ease(u)), 50, 1.62, 150); shake(5 * np.exp(-5 * abs(f - .36)) * (f > .3)); sq8(c, V, T, 2, mood='still'); sleeping8(c, V, T, .10)
+    f = q - 1.5; a = max(0, -f); x = -134 - 88 * a + 26 * a * a + 28 * ease(max(0, f) / .5); k = ease((q - .95) / .75); V = aim(lerp(x + 6, lerp(-120, -84, ease(u)), k), lerp(78, 50, k), lerp(3.2, 1.62, k), lerp(140, 150, k))   # near him at first: nobody sees how far it is
+    shake(5 * np.exp(-5 * abs(f - .36)) * (f > .3)); sq8(c, V, T, lerp(9, 2, k), mood='still'); sleeping8(c, V, T, .10)
     if f < 0: p = dict(run_(q * 2.9), mood='plead', look=(.9, -.1), wind=.9)
     else: p = sq([(0, dict(hip=(0, 42), lean=32, nf=(-22, 8), ff=(6, 0), nh=(26, 48), fh=(20, 44), head=-16)), (.36, dict(hip=(0, 10), lean=66, nf=(-34, 3), ff=(-29, 1), nh=(33, 4), fh=(29, 3), head=-34)), (.7, dict(hip=(0, 9), lean=70, head=-10)), (9, {})], f); p.update(mood='pain' if f < .7 else 'plead', look=(.9, .1), wind=.3)
+    k = min(1, q / .5) ** 2; X, Y = V.at((-216, 3 + 4 * k), 6); OA.upright(c, X, Y, .75 * V.s, PL.broom, 180 + lerp(8, 86, k), 0, 112, t=T, seals=0)   # he has let go of the broom
     dk(c, V, x, 1, dict(p, cuff=int(f < 0)), T, 0, 0)
     with big(c) as p: [FX.puffs(p, *V.at((x - 10, 1)), 16 * V.s, g, 5, i, -.3, .3, SNOW8, size=.22, flat=.4) for i in range(5) for g in [(q - .28 * i - .1) / .45] if 0 < g < 1 and f < 0]; 0 < f - .3 < .7 and [FX.puffs(p, *V.at((x + a, 1)), 20 * V.s, (f - .3) / .7, 6, i, 0, .3, SNOW8, size=.2, flat=.35) for i, a in enumerate((-38, 44))]
     fl8(c, V, T, 8)
@@ -225,14 +231,14 @@ def me_paint(c, u, q, T):   # he paints: gold into the crack, from the shoulder 
     fl8(c, View(0, 0, 1), T)
 FL8 = (((200, 108), (206, 114), (204, 121), (209, 128)), ((206, 114), (212, 111)), ((210, 150), (216, 158), (213, 168), (221, 179), (219, 191)), ((216, 158), (224, 160), (228, 167)), ((213, 168), (206, 173), (208, 181)))   # as in places.face
 def me_gold(c, u, q, T):   # the gold runs out of the lines in his own face
-    cold_(c, View(40, 0, 2.2), T); k = [ease((q - .35) / .9), ease((q - .35) / .5), ease((q - .9) / 1.1), ease((q - .9) / .6), ease((q - 1.) / .6)]; x, y, z = 3, 19, 1.24 + .04 * u; e = q > 2.3
+    cold_(c, View(40, 0, 2.2), T); k = [ease((q - .35) / .9), ease((q - .35) / .5), ease((q - .9) / 1.1), ease((q - .9) / .6), ease((q - 1.) / .6)]; x, y, z = 3, 6, .96 + .03 * u; e = q > 2.3
     face(c, 'dain', x, y, z, DIM(.12, .28, (10, 14, 56)), EDGE8, mend=0., lid=.62 if not e else .8, look=-3, mouth=0, brow=.5 if q < 1.6 else 1.)
     c.save(); c.scale(4, 4); c.translate(240 + x, 150 + y); c.scale(z, z); c.translate(-240, -150); p = AN.Pen(c, -1, .3)
     for l, s in zip(FL8, k):
         if s < 1: m = cut8(l, s); p.glow(*m[0], 15, (255, 206, 100), .7 * (s > 0)); [p.stroke(m, w_, k_, 1, 0) for w_, k_ in ((2., (80, 30, 14)), (1.25, (246, 180, 62)), (.5, (255, 244, 180)))]
     for i, t0 in enumerate((1.1, 1.35, 1.6, 1.85)):   # drops of light, along the cheek and down the neck
         s = np.clip((q - t0) / .8, 0, 1); D = [(219, 190), (221, 202), (229, 212), (233, 222), (232, 262)]; 0 < s < 1 and (p.stroke(cut8(D, max(0, s - .22), s), 1.7, (255, 214, 110), 1, 1), p.glow(*cut8(D, 0, s)[-1], 15, (255, 200, 90), .8))
-    c.restore(); ME.tear(c, 20, 1.27, (q - 2.1) / 1.4, 1); fl8(c, View(0, 0, 1), T)
+    c.restore(); ME.tear(c, 7, .975, (q - 2.1) / 1.4, 1); fl8(c, View(0, 0, 1), T)
 BX8 = -48.
 def bend8(c, V, T, **p): dk(c, V, BX8, 1, dict(KN8, **{**dict(lean=27, head=14, nh=(31, 24), fh=(26, 21), look=(.6, -1), mood='focus', cuff=0), **p}), T, 9, 0)
 def me_arm(c, u, q, T):   # down his arm, into her
@@ -258,7 +264,19 @@ SHOTS_ = [('ri_hand', 2.8, ri_hand), ('ri_eye', 3., ri_eye), ('ri_all', 2., ri_a
           ('ho_there', P101 + d_(101) + .7, ho_there), ('ho_mend', P102 + d_(102) + .3, ho_mend), ('ho_break', P103 + d_(103) + .4, ho_break), ('ho_hand', 2.5, ho_hand), ('ho_dim', 1.5, ho_dim), ('ho_scarf', 4., ho_scarf), ('ho_king', P104 + d_(104) + .6, ho_king),
           ('me_run', 2.5, me_run), ('me_crawl', 2.5, me_crawl), ('me_brush', 2.7, me_brush), ('me_paint', 2.7, me_paint), ('me_gold', 2.8, me_gold), ('me_arm', 2.3, me_arm), ('me_stay', P107 + d_(107) + 3.1, me_stay), ('me_crooked', P108 + d_(108) + .6, me_crooked), ('me_pim', 1.6, me_pim), ('me_all', 3., me_all)]
 SAY_ = [('ri_not', P100, 100), ('ho_there', P101, 101), ('ho_mend', P102, 102), ('ho_break', P103, 103), ('ho_king', P104, 104), ('me_stay', P107, 107), ('me_crooked', P108, 108)]
-CUES_ = []
+def _c(n, *L): return [(n, round(a, 2), w) for a, w in L]
+CUES_ = [*_c('ri_hand', (0., 'MUSIC: none. Very deep ground tone, stone under the city, until the white of "ri_down"'), (.3, 'stone pushes through stone, slow, growing; gravel runs down'), (2., 'five stone fingers close a little: dry cracks')),
+         *_c('ri_eye', (0., 'something huge slides up behind houses, roof tiles fall'), (1.7, 'two rows of stones part: grinding, then a cold hollow breath of wind'), (2.2, 'the eye turns: one short stone scrape')),
+         *_c('ri_all', (.2, 'half a million people hold still; only cloth'), (.85, 'many heads turn, cloth and shoes')), *_c('ri_aldric', (.6, 'one step back, iron on stone')),
+         *_c('ri_runs', (0., 'iron boots, fast, away'), (SHOVE8, 'two iron hands push a small body, cloth; she lands on snow'), (1.2, 'air is pressed down from above, slowly rising')),
+         *_c('ri_far', (0., 'a house wall groans on two hands, people whimper behind him'), (1., 'all this grows far and thin: wind over an empty square')), *_c('ri_face', (.4, 'mortar trickles; his heart, twice')),
+         *_c('ri_front', (0., 'light quick boots'), (.7, 'she stops, one foot is set'), (1., 'a leather strap is pulled tight, wood and iron come up')), *_c('ri_not', (0., 'the wind of the hand, deep, near; quiet under her voice')),
+         *_c('ri_down', (0., 'the air howls down'), (DOWN8 - .04, 'ALL SOUND AWAY, hard cut, no hit')), *_c('ri_thin', (0., 'nothing at all'), (1.6, 'very soft: snow, dust that settles'), (2.9, 'one thin clear tone, as when a bowl gets a crack; it stays')),
+         *_c('ho_there', (0., 'MUSIC: one instrument alone, very slow, the tune of the yard. Snow. Nothing else')), *_c('ho_mend', (0., 'snow, his breath')), *_c('ho_break', (0., 'snow')), *_c('ho_hand', (.9, 'cloth, a hand slides out of a hand'), (1.47, 'a small brush falls in snow: one soft tap')), *_c('ho_dim', (0., 'the thin tone from "ri_thin" fades, almost gone')),
+         *_c('ho_scarf', (.3, 'a scarf is laid down, cloth'), (1.5, 'he stands up'), (2.35, 'behind him a stone roar, deep and wide, everything trembles; the music goes on as if it did not hear it')), *_c('ho_king', (0., 'the old cell, a candle; warm, near'), (P104 + d_(104) + .2, 'a cup is set down')),
+         *_c('me_run', (0., 'boots in snow, running, uneven; no music'), (.45, 'the broom falls flat behind him, wood on snow'), (1.8, 'he falls: soft heavy thump, snow')), *_c('me_crawl', (.1, 'hands and knees in snow, one after the other')), *_c('me_brush', (.7, 'wood lifted out of snow'), (.85, 'the brush trembles in his fingers, tiny rattle'), (2.1, 'the rattle stops')),
+         *_c('me_paint', (0., 'MUSIC: the tune of the yard again, very soft; a brush on cloth, slow, one warm tone that grows with the line')), *_c('me_gold', (.35, 'gold runs: like warm glass, very soft')), *_c('me_arm', (0., 'the same, nearer, then it sinks away'), (1.9, 'the warm tone ends')),
+         *_c('me_stay', (P107 + d_(107), 'nothing. Snow. One, two, three seconds; the music has stopped')), *_c('me_crooked', (.45, 'a breath in, small')), *_c('me_pim', (.75, 'PIM cries out loud, alone')), *_c('me_all', (.4, 'half a million people begin to cry and laugh, far away first, then everywhere; music, full and warm'))]
 if __name__ == '__main__':
     n_ = {n: l for n, l, _ in SHOTS_}; assert all(t + d_(i) < n_[n] for n, t, i in SAY_), 'a line is longer than its shot'; assert all(0 <= t < n_[n] for n, t, _ in CUES_)
     for k in ('ri', 'ho', 'me'): print(k, round(sum(l for n, l in n_.items() if n[:2] == k), 2), 's')

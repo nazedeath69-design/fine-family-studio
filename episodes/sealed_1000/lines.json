@@ -946,12 +946,7 @@
   "act": "a battle cry with everything he has, full-voiced, powerful",
   "voice": "dain",
   "pause": 0.5,
-  "seed": 2,
-  "seeds": [
-   5,
-   6,
-   7
-  ]
+  "seed": 7
  },
  {
   "who": "dain",
@@ -977,7 +972,8 @@
   "say": "You can't. Dain. ... Please. ... We were friends!",
   "act": "an old man begging, afraid, voice shaking",
   "voice": "aldric",
-  "pause": 0.6
+  "pause": 0.6,
+  "seed": 3
  },
  {
   "who": "dain",
@@ -985,7 +981,8 @@
   "say": "It needs a lock, Aldric. ... A living one.",
   "act": "quiet, calm, final",
   "voice": "dain",
-  "pause": 0.6
+  "pause": 0.6,
+  "seed": 1
  },
  {
   "who": "dain",
@@ -993,7 +990,8 @@
   "say": "It isn't hard. ... It sleeps, as long as you're quiet. ... Nobody will sing. ... Nobody will know.",
   "act": "quiet, almost kind, no triumph",
   "voice": "dain",
-  "pause": 0.6
+  "pause": 0.6,
+  "seed": 3
  },
  {
   "who": "aldric",
@@ -1001,7 +999,8 @@
   "say": "For how long?",
   "act": "a frightened whisper that wants to be loud",
   "voice": "aldric",
-  "pause": 0.5
+  "pause": 0.5,
+  "seed": 3
  },
  {
   "who": "dain",
@@ -1009,7 +1008,8 @@
   "say": "The lid opens from the inside. ... If you're the man in the songs, you can leave on the first day.",
   "act": "very quiet, clear, every word counts",
   "voice": "dain",
-  "pause": 0.7
+  "pause": 0.7,
+  "seed": 3
  },
  {
   "who": "dain",
@@ -1017,7 +1017,8 @@
   "say": "I didn't kill him. ... I gave him my chair.",
   "act": "telling an old story by a fire, dry, at peace",
   "voice": "dain",
-  "pause": 0.8
+  "pause": 0.8,
+  "seed": 3
  },
  {
   "who": "mirelle",
@@ -1025,7 +1026,8 @@
   "say": "I came back every day. ... I could hear you two laughing down there. ... So I kept it quiet for you.",
   "act": "reading her own letter, warm, smiling, older now",
   "voice": "mirelle",
-  "pause": 0.7
+  "pause": 0.7,
+  "seed": 2
  },
  {
   "who": "mirelle",
@@ -1033,7 +1035,8 @@
   "say": "When you come out, don't look back too long. ... Find someone who makes soup.",
   "act": "warm, tender, a smile at the end",
   "voice": "mirelle",
-  "pause": 0.7
+  "pause": 0.7,
+  "seed": 2
  },
  {
   "who": "boy",
@@ -1041,7 +1044,8 @@
   "say": "I'm being a dain!",
   "act": "proud, loud, a small boy defending somebody",
   "voice": "boy",
-  "pause": 0.5
+  "pause": 0.5,
+  "seed": 3
  },
  {
   "who": "runa",
@@ -1049,7 +1053,8 @@
   "say": "You're getting old. ... With me.",
   "act": "teasing, then very tender",
   "voice": "runa",
-  "pause": 0.7
+  "pause": 0.7,
+  "seed": 2
  },
  {
   "who": "dain",
@@ -1057,7 +1062,8 @@
   "say": "I know. ... Isn't it wonderful?",
   "act": "so happy he can hardly say it, quiet, warm",
   "voice": "dain",
-  "pause": 0.7
+  "pause": 0.7,
+  "seed": 3
  },
  {
   "who": "dain",
@@ -1065,6 +1071,7 @@
   "say": "They sealed me for a thousand years. ... I'd wait another thousand ... for this one.",
   "act": "telling an old story by a fire, warm, slow, smiling, the end of the story",
   "voice": "dain",
-  "pause": 0.7
+  "pause": 0.7,
+  "seed": 2
  }
 ]
