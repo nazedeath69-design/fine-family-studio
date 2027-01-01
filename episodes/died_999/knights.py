@@ -73,7 +73,9 @@ def dusk_sword(p, h, a, l, kind):   # four different ones: they belonged to the 
 POSE_E = dict(a=((-50, 138), (-44, 84), (50, 142), (46, 80)), ang=(104, 246, 74, -66), glow=1.)
 def evenfall(c, X, Y, s, d=1, t=0., q=POSE_E, tone=None):
     c.save(); c.translate(float(X), float(Y)); c.scale(float(s * d), float(-s)); c.saveLayer(None, None); p = AN.Pen(c, -1., max(.5, 1.5 / s)); b_ = .8 * np.sin(t * 1.3); S_ = ((-13, 130 + b_), (-10, 118 + b_), (13, 131 + b_), (11, 118 + b_)); sw = lambda i, k=1.: k * np.sin(t * 1.7 + i * 1.3)
-    def arm(i, dk):
+    def arm(i, dk):   # on: the arm that strikes is bright, the others wait in the dark
+        on = q.get('on', (1.,) * 4)[i]; f = .46 + .54 * on; c.saveLayer(None, skia.Paint(ColorFilter=skia.ColorFilters.Matrix([f, 0, 0, 0, 0, 0, f, 0, 0, 0, 0, 0, .1 + .9 * f, 0, 0, 0, 0, 0, 1, 0]))); arm_(i, dk); c.restore()
+    def arm_(i, dk):
         a, h = v2(*S_[i]), v2(*q['a'][i]); e, h = AN.bend_(a, h, 33., 33., 1 if i < 2 else -1); u = AN.unit(h - e); dusk_sword(p, h, q['ang'][i], (52, 44, 48, 50)[i], i); p.part(p.tube([a, a * .5 + e * .5, e], (4.4, 3.2, 2.5)), 'dusk', 1.5, .7, dk=dk); p.part(p.tube([e, e * .55 + h * .45, h - u * 3], (2.6, 3.1, 1.8)), 'bone_', 1.3, .6, dk=dk); p.part(p.path([e + A(z) * 3.3 for z in range(0, 360, 60)], 1), 'horn_', 1, .5)
         n = v2(-u[1], u[0]); [p.part(p.tube([h - u * 3 + n * j, h + n * j * 1.1 + u * .6, h + u * 1.6 - n * j * .4], (1., .9, .5)), 'bone_', .5, .3) for j in (-1.8, 0, 1.8)]
         m_ = AN.unit(e - a); f_ = v2(-m_[1], m_[0]); f_ = f_ * np.sign(f_[0] * a[0] if abs(m_[0]) < .5 else -f_[1]); q_ = p.path([a + (0, 4.4), a * .5 + e * .5 - f_ * 4, e - f_ * 2.6, e + f_ * 1.6 + m_ * 1.6, e + f_ * (9 + sw(i)) - m_ * 2, e * .7 + a * .3 + f_ * 6.6, e * .55 + a * .45 + f_ * (13 + sw(i, 1.4)), e * .3 + a * .7 + f_ * 7.4, a * .85 + e * .15 + f_ * (10 + sw(i)), a + f_ * 4], 1); p.part(q_, 'dusk', 1.8, .6, dk=dk); p.folds(q_, [[a, e * .5 + a * .5 + f_ * 4, e * .55 + a * .45 + f_ * 12], [a + m_ * 3, e * .7 + a * .3, e + f_ * 7]], 'dusk', 1.2, dk=dk)

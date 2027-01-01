@@ -2,7 +2,7 @@
 #   commands: reel9.py. The duel is one single piece of choreography on the beat of its music (142 a minute); the shots are cameras inside it, so nobody ever jumps.
 from reel9 import *
 import part3 as PT3
-from part3 import kn, tb, K0, KUP, KDN, KLOW, TRY, BALL, KNEE, CHAM, KICK9, LLN, trail, clash, puff, chain9, flatblade, LIT, KIT, THR7
+from part3 import kn, tb, K0, KUP, KDN, KLOW, TRY, BALL, KNEE, CHAM, KICK9, LLN, trail, clash, puff, stop, chain9, flatblade, LIT, KIT, THR7
 from part2 import sunk, SHADE, hatch
 from places9 import woods, roofs, hill, lava, snow, SN
 TK = Talk(4); BT = 60 / 142.; says = TK.says
@@ -18,7 +18,7 @@ KIT['corvin'] = {**KIT['corvin'], 'over': both(pauldron, on2(beak4), chain9)}; K
 def cv(c, V, T, x, d=1, z=0., tone=AN.DAY, sh=.5, **q):   # Corvin with half a helmet: his own face under it
     o = KIT['corvin']; KIT['corvin'] = KIT['corvin4']; CK[0] = 2; act(c, V, 'corvin', x, d, T, z, tone, sh, **{**dict(nh=(8, 52), fh=(14, 44)), **q}); KIT['corvin'] = o; CK[0] = 0
 # ---- what the Knight does: wind up, strike, follow through. Hips first
-K_ = {1: (KUP, KDN, KLOW), 2: (dict(K0, hip=(-7, 43), lean=-7, twist=-1., nh=(-20, 62), fh=(20, 60), ang=-150), dict(K0, hip=(13, 41), lean=20, twist=1., nh=(26, 58), fh=(-9, 52), ang=-168, nf=(-20, 0), ff=(18, 0)), None), 3: (dict(K0, **CHAM), dict(K0, **KICK9), dict(K0, **CHAM)),
+K_ = {1: (KUP, dict(KDN, ang=-43, nh=(32, 46), lean=26), dict(KLOW, ang=-40, nh=(31, 44), lean=24)), 2: (dict(K0, hip=(-7, 43), lean=-7, twist=-1., nh=(-20, 62), fh=(20, 60), ang=-150), dict(K0, hip=(13, 41), lean=20, twist=1., nh=(26, 58), fh=(-9, 52), ang=-168, nf=(-20, 0), ff=(18, 0)), None), 3: (dict(K0, **CHAM), dict(K0, **KICK9), dict(K0, **CHAM)),
       4: (dict(K0, hip=(-4, 34), lean=10, twist=-1., nh=(-20, 30), fh=(-10, 34), ang=-176, nf=(-19, 0), ff=(19, 0)), dict(K0, hip=(7, 33), lean=17, twist=1., nh=(30, 27), fh=(23, 31), ang=-5, nf=(-19, 0), ff=(19, 0), head=-8), None), 5: (dict(K0, hip=(-8, 41), lean=-4, twist=-1., nh=(-18, 60), fh=(6, 62), ang=-2, nf=(-16, 0), ff=(11, 0)), dict(K0, hip=(14, 38), lean=17, twist=1., nh=(36, 63), fh=(-14, 54), ang=0, nf=(-22, 0), ff=(22, 0)), None),
       6: (dict(K0, hip=(-6, 42), lean=-3, twist=-1., nh=(-20, 64), fh=(-10, 62), ang=172), dict(K0, hip=(9, 40), lean=8, twist=1., nh=(34, 60), fh=(28, 56), ang=3, nf=(-18, 0), ff=(18, 0)), None), 8: (dict(K0, hip=(-4, 40), lean=8, twist=-1., nh=(-14, 40), fh=(-6, 44), ang=-172), dict(K0, hip=(8, 42), lean=-4, twist=1., nh=(30, 84), fh=(24, 78), ang=48, nf=(-16, 0), ff=(18, 0)), None),
       9: (dict(K0, hip=(3, 42), lean=-4, twist=1., nh=(20, 72), fh=(-10, 58), ang=60), dict(K0, hip=(7, 39), lean=12, twist=-1., nh=(33, 74), fh=(-16, 50), ang=-14, nf=(-20, 0), ff=(20, 0)), None), 10: (KUP, dict(KDN, hip=(6, 34), lean=30, nh=(30, 44), fh=(33, 40), ang=-34), dict(KDN, hip=(6, 34), lean=30, nh=(30, 40), fh=(33, 37), ang=-36))}
@@ -74,7 +74,7 @@ def bout(c, V, b, T, blur=1.8, joy=.25, who=None):   # everything that is there 
     LIT[0] = 12 if b >= 90 else min(11, 1 + sum(s <= b for s, _ in HITS)) if b < 90 else 12; q = b * BT; pl = where4(b); pl(c, V, T, blur, joy, 9.); 65 < b < 82 and bench(c, V, T)
     if 32 < b < 35.3:
         with big(c) as p: FX.cracks(p, V, 62, min(1., (b - 32) / .3), 62, 5, 0, 0, .5, (SN[0], (120, 146, 190), (190, 212, 236), (255, 255, 255)))
-    X, kp, _ = kpose(b); x, tp, v, h = tpose(b); m, l = mood4(b); r = {}
+    bs = stop(b, [s for s, _ in HITS + FAST], .085 / BT, .3 / BT); X, kp, _ = kpose(bs); x, tp, v, h = tpose(bs); m, l = mood4(b); r = {}
     if 70.4 < b < 72.2: r['roll'] = -360 * ease((b - 70.4) / 1.8) * 1.
     if 33. < b < 34.9: tp['lean'] = tp.get('lean', 0) + 8
     d_k, d_t = dk(b), dt(b); low_ = any(k == 4 and s - .8 < b < s + .6 for s, k in HITS + FAST)

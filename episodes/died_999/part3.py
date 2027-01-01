@@ -38,10 +38,19 @@ def trail(c, V, x, d, f, q, s, n=9, dt=.011, a=.9, z=0., HT=1.38, l=66, cols=((2
         FX.smear(p, O, I, cols, a)
 def clash(c, V, x, y, a, z=0., r=26, n=14, seed=1, ground=0):
     if a < 0: return
-    with big(c) as p: X, Y = V.at((x, y), z); FX.star(p, X, Y, r * V.s, a / .2, FX.STAR, seed); FX.sparks(p, X, Y, 2.6 * r * V.s, a / .4, n, seed); ground and (FX.ring(p, *V.at((x, 1), z), 4.6 * r * V.s, a / .5, .18, SAND9), cloud9(p, *V.at((x, 3), z), 1.9 * r * V.s, a / .8, 11, seed, .1, .2, SAND9, .35, .13))
-def puff(c, V, x, a, r=18, z=0., seed=1, dx=0.):
+    with big(c) as p: X, Y = V.at((x, y), z); FX.star(p, X, Y, r * V.s, a / .2, FX.STAR, seed); FX.sparks(p, X, Y, 2.6 * r * V.s, a / .4, n, seed); ground and (FX.ring(p, *V.at((x, 1), z), 4.6 * r * V.s, a / .5, .18, SAND9))
+    ground and puff(c, V, x, a / .9, 2.2 * r, z, seed)
+def stop(q, at, h=.085, out=.3):   # the moment steel meets steel stands still for two pictures, then time catches up. at: when it hits, all in the unit of q
+    for t in at:
+        if t <= q < t + out: a = q - t; return t + (.12 * a if a < h else lerp(.12 * h, out, (a - h) / (out - h)))
+    return q
+def puff(c, V, x, a, r=18, z=0., seed=1, dx=0.):   # low and soft, in layers: no balls
     if 0 < a < 1:
-        with big(c) as p: cloud9(p, *V.at((x, 2), z), r * V.s, a, 6, seed, dx, .2, SAND9)
+        with big(c) as p:
+            X, Y = V.at((x, 1), z); k = r * V.s; o = (1 - a) ** 1.3
+            for j, (w, h, al) in enumerate(((1.5, .30, .34), (1.05, .42, .42), (.6, .34, .5))):
+                p.c.saveLayer(None, skia.Paint(Alphaf=float(al * o), ImageFilter=skia.ImageFilters.Blur(.10 * k, .06 * k))); g = np.random.default_rng(seed * 7 + j).uniform(.6, 1.1, 9); W = k * w * (.55 + .9 * ease(a)); H = k * h * (.7 + .8 * a)
+                p.fill(p.path([(X - W + dx * k * a, Y + .05 * k)] + [(X + dx * k * a + W * np.cos(z_), Y - H * g[i] * np.sin(z_)) for i, z_ in enumerate(np.linspace(np.pi * .94, np.pi * .06, 9))] + [(X + W + dx * k * a, Y + .05 * k)], 1), SAND9[1 + j]); p.c.restore()
 legs = lambda dx, w='tobin', k=.97: {n: v for n, v in P2.walk(dx / (48 * k), w).items() if n in ('hip', 'nf', 'ff')}
 BALL = dict(hip=(0, 17), nf=(13, 20), ff=(17, 17), nh=(18, 22), fh=(21, 26), lean=52, head=22, ang=40)   # rolled up; roll turns him round his middle
 KNEE = dict(hip=(0, 24), nf=(-17, 1), ff=(17, 0), nh=(22, 46), fh=(-14, 34), lean=6, ang=30)
