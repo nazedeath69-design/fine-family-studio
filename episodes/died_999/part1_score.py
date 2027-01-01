@@ -4,8 +4,9 @@ import sys, os
 _d = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [f'{_d}/../sealed_1000', f'{_d}/../sweeper']
 from score import load, put, fade, low, snap, pitch, master, louder, echo, side, R, LIB, P1, S_, H_, np
 K_ = lambda n: load(f'{LIB}/sfx/knight/{n}.mp3'); HUNT = lambda n: load(f'{LIB}/sfx/hunt/{n}.mp3'); SFX = lambda n: load(f'{LIB}/sfx/{n}')
+WAKES = ('boot', 'catch', 'straw')   # the blows that start the tune: it does not step back for them
 ARENA, LOFT, BIG = (1.1, 2600, -14), (.35, 3200, -17), (2.2, 1500, -8)
-THEME, BEAT, UP = 22.20, .6930, .70   # morning_tobin: where the whole band comes in, its beat, and how long after THEME the first heavy beat is
+THEME = 23.585   # morning_tobin: the strong beat where the whole band is in. It falls on whatever wakes him
 MARCH, STEP = 20.748, .44 / .45       # black_knight: a heavy beat; played this much faster, its beat is one step of the Knight (.44 s)
 land = lambda vy, h0=0.: (vy + np.sqrt(vy * vy + 2 * 560 * (h0 + 37))) / 560   # when somebody thrown by part1.toss comes down
 
@@ -15,7 +16,7 @@ class Desk:   # four buses and the few things one does with them
         a = H_(a) if isinstance(a, str) else a; a = pitch(a, k) if k != 1 else a; a = a if run or not peak else snap(a); a = a[:S_(cut)] if cut else a; a = fade(a, .002, min(out, len(a) / R * .8)); a = side(low(a, lp) if lp else a, p); put(s.m, t, a, db, peak); i = int(np.abs(a).max(1).argmax()) / R if peak else 0; room and put(s.m, t - i, echo(a, *room), db, False)
     def air(s, bus, a, b, x, at, db, i=.3, q=.3, lp=None, k=1., p=0.):   # a place, a crowd or music, as long as it is needed
         x = load(f'{LIB}/music/{x}.mp3') if isinstance(x, str) else x; x = x[S_(at):S_(at + (b - a) * k + .1)] if len(x) > S_(at + (b - a) * k) else np.tile(x[S_(at):], (2 + S_((b - a) * k) // max(1, len(x) - S_(at)), 1)); x = (pitch(x, k) if k != 1 else x)[:S_(b - a)]; x = low(x, lp) if lp else x; put(bus, a, side(fade(x / (np.sqrt((x ** 2).mean()) + 1e-6) * .1, i, q), p), db, False)
-    def theme(s, down, end, db=-6, lead=UP): s.air(s.bed, down - lead, end, 'morning_tobin', THEME + UP - lead, db, .004, .012)   # his morning: the first heavy beat falls on down
+    def theme(s, down, end, db=-6, lead=.55): s.air(s.bed, down - lead, end, 'morning_tobin', THEME - lead, db, .004, .012)   # his morning: the first heavy beat falls on down
     def dead(s, a, b): i, j = S_(a), S_(b) - 24; f = S_(.006); s.gate[i:j] = 0; s.gate[max(0, i - f):i] *= np.linspace(1, 0, f)[:len(s.gate[max(0, i - f):i])]   # true silence, also for every echo
     def bong(s, t, tail=3.2, db=3.): s.dead(t - .11, t); s.go(t, K_('bell_great'), db, cut=tail, out=tail * .7, room=None); s.go(t, 'impact_deep', -7, .6, cut=.9, out=.7, lp=300, room=None); s.hits.append((t, 'bell'))   # always the same bell
     def man(s, t, db=-9, k=1., p=0.):   # a knight lands: body, plates, sand
@@ -35,7 +36,7 @@ class Desk:   # four buses and the few things one does with them
         a = fade(load(f), .005, .03); e = np.sqrt((a ** 2).mean(1)); a = a * float(np.clip(.13 / np.sqrt((e[e > .02] ** 2).mean()), .7, 1.8)); a = low(low(a, lp), lp) if lp else a; put(s.v if not lp else s.m, t, a, db, False); room and put(s.m, t, echo(a, *room), db + rdb, False)
     def finish(s, wav, muffled=(), end=.5):   # muffled: [(from, to)] everything as through wool, his ears after a blow
         s.bed, s.m = louder(s.bed, s.m, s.v); m = s.m + s.bed + s.amb; m -= .35 * low(m, 90); X = np.arange(s.n) / R
-        for t, k in s.hits: w = np.interp(X[(i := S_(t - .16)):S_(t + .35)], [t - .16, t - .11, t - .004, t, t + .1, t + .35], [1, .22, .22, .5, .5, 1])[:, None].astype(np.float32); m[i:i + len(w)] *= np.where(X[i:i + len(w), None] < t - .003, w, 1); m[i:i + len(w)] -= s.bed[i:i + len(w)] * np.where(X[i:i + len(w), None] < t - .003, 0, 1 - w)   # everything steps back just before a blow, the music also during it
+        for t, k in s.hits: w = np.interp(X[(i := S_(t - .16)):S_(t + .35)], [t - .16, t - .11, t - .004, t, t + .1, t + .35], [1, .22, .22, .5, .5, 1])[:, None].astype(np.float32); m[i:i + len(w)] *= np.where(X[i:i + len(w), None] < t - .003, w, 1); m[i:i + len(w)] -= s.bed[i:i + len(w)] * np.where(X[i:i + len(w), None] < t - .003, 0, 0 if k in WAKES else 1 - w)   # everything steps back just before a blow, the music also during it
         env = np.convolve(np.abs(s.v).max(1)[::480], np.ones(24) / 24, 'same'); m *= np.interp(X * R, np.arange(len(env)) * 480, 1 - .8 * np.clip(env / .05, 0, 1))[:, None].astype(np.float32)
         for a, b in muffled: w = np.interp(X, [a, a + .12, b - .002, b], [0, 1, 1, 0])[:, None].astype(np.float32); m = m * (1 - w) + .8 * low(low(m, 520), 1100) * w
         f = np.interp(X, [s.len - end, s.len], [1, 0]).astype(np.float32) * s.gate; master((m + s.v) * f[:, None], wav); sync(m * f[:, None], s.hits)   # the effects by themselves: a word may lie over a blow

@@ -63,7 +63,7 @@ def gatehouse(p, V, T, g):
 def blast(c, V, t, back=1, front=1):   # the gate, in pieces, towards us. The dust stays behind the people, the wood flies past them
     if t < 0: return
     with big(c) as p:
-        X, Y = V.at((GW, 46), 250); back and t < .5 and FX.star(p, X, Y, 60 * V.s, t / .28, FX.STAR, 3); back and FX.ring(p, *V.at((GW, 2), 240), 260 * V.s, t / .7, .22, SAND9); back and FX.puffs(p, *V.at((GW, 8), 225), 190 * V.s, t / 1.7, 34, 4, 0, .30, SAND9, .5, .10); front and FX.chunks(p, V, GW, 48, t, 20, 5, 1.5, 7., tuple(M['wood'][i] for i in (0, 1, 2)))
+        X, Y = V.at((GW, 46), 250); back and t < .5 and FX.star(p, X, Y, 60 * V.s, t / .28, FX.STAR, 3); back and FX.ring(p, *V.at((GW, 2), 240), 260 * V.s, t / .7, .22, SAND9); back and FX.puffs(p, *V.at((GW, 8), 225), 190 * V.s, t / 1.7, 34, 4, 0, .30, SAND9, .5, .10); front and FX.chunks(p, V, GW, 48, t, 20, 5, 1.5, 7., tuple(M['wood'][i] for i in (0, 1, 2)), dust=0)
         for i, (a, b, e, f) in enumerate(np.random.default_rng(12).uniform(0, 1, (13 * front, 4))):   # planks that fly past the lens
             z = 240 - (420 + 260 * e) * t; h = 30 + 50 * b + (150 + 130 * f) * t - 280 * t * t
             if z > -215 and h > 2: X, Y = V.at((GW + (a - .5) * (70 + 560 * t), h), z); s = V.s * PL.kz(z); g = i * 50 + (500 if i % 2 else -420) * t; u = A(g); n = v2(-u[1], u[0]); o = v2(X, Y); p.part(p.path([o + u * 19 * s + n * 3 * s, o + u * 15 * s - n * 3 * s, o - u * 18 * s - n * 3.4 * s, o - u * 15 * s + n * 2.6 * s]), 'wood', 1.4 * s, .5)
