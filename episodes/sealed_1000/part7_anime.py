@@ -8,7 +8,7 @@ for i_, l_ in enumerate(LINE): i_ >= len(DUR) and (DUR.append(.35 + len(l_['say'
 MODS7 = [importlib.import_module(m) for m in ('jubilee', 'siege') if importlib.util.find_spec(m)]
 SHOTS7 = sorted([s[:3] for m in MODS7 for s in m.SHOTS_], key=lambda s: dict(rf=0, jb=1, en=3).get(s[0][:2], 2)); NM7 = [s[0] for s in SHOTS7]; T07 = np.cumsum([0] + [s[1] for s in SHOTS7]); LEN7 = float(T07[-1]); st7 = lambda n: float(T07[NM7.index(n)]); n7 = lambda n: SHOTS7[NM7.index(n)][1]
 SAY7 = sorted((st7(n) + t, i) for m in MODS7 for n, t, i in m.SAY_); AT.update({i: t for t, i in SAY7})
-INK2.update(runa=(255, 224, 150), gao=(170, 222, 255), voss=(176, 236, 170), pim=(255, 236, 130))
+INK2.update(seris=(224, 200, 255), runa=(255, 224, 150), gao=(170, 222, 255), voss=(176, 236, 170), pim=(255, 236, 130))
 def final7(T):
     OA.LEN = LEN7; old = P2.SHOTS2, P2.T0_, P2.SAY2; P2.SHOTS2, P2.T0_, P2.SAY2 = SHOTS7, T07, SAY7
     try: return P2.final2(T)

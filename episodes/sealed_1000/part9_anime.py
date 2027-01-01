@@ -8,7 +8,7 @@ for i_, l_ in enumerate(LINE): i_ >= len(DUR) and (DUR.append(.35 + len(l_['say'
 MODS9 = [importlib.import_module(m) for m in ('after',) if importlib.util.find_spec(m)]
 SHOTS9 = [s[:3] for m in MODS9 for s in m.SHOTS_]; NM9 = [s[0] for s in SHOTS9]; T09 = np.cumsum([0] + [s[1] for s in SHOTS9]); LEN9 = float(T09[-1]); st9 = lambda n: float(T09[NM9.index(n)]); n9 = lambda n: SHOTS9[NM9.index(n)][1]
 SAY9 = sorted((st9(n) + t, i) for m in MODS9 for n, t, i in m.SAY_); AT.update({i: t for t, i in SAY9})
-INK2.update(runa=(255, 224, 150), gao=(170, 222, 255), voss=(176, 236, 170), pim=(255, 236, 130))
+INK2.update(seris=(224, 200, 255), runa=(255, 224, 150), gao=(170, 222, 255), voss=(176, 236, 170), pim=(255, 236, 130))
 def final9(T):
     OA.LEN = LEN9; old = P2.SHOTS2, P2.T0_, P2.SAY2; P2.SHOTS2, P2.T0_, P2.SAY2 = SHOTS9, T09, SAY9
     try: return P2.final2(T)

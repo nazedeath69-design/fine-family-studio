@@ -116,7 +116,7 @@ def po_palm(c, u, q, T):
     d = pose8([(0, dict(WAIT8, nh=(33, 64), lean=4)), (.45, dict(look=(.5, .6))), (.8, dict(nh=(14, 50), lean=-1)), (1.35, dict(nh=(12, 84), look=(.4, 1), head=-10)), (PALM8, dict(HOLD8, nh=(8, 104)), 1), (PALM8 + .18, dict(hip=(0, 35), nh=(8, 98), lean=2)), (2.1, dict(hip=(0, 40), nh=(7, 101), lean=-1)), (2.6, dict(HOLD8, look=(.8, .3), head=-4)), (9, {})], q)
     hand8(c, V, T, X8 + 8, y, 0, 1. - .25 * sm_(PALM8 + .2, 3., q) if f > 0 else .75 + .25 * fall, 2, 1., -1, 1.); d8(c, V, X8, 1, dict(d, wind=.7 + 1. * bump(q, PALM8, 1, 2)), T, None, 1., -4)
     with big(c) as p:
-        if f >= 0: X, Y = V.at((X8 + 8, 96)); [FX.puffs(p, *V.at((X8 + s_ * 90, 2)), 76 * V.s, f / 1.1, 9, 4 + s_, .9 * s_, .25, CLOUD7, flat=.3) for s_ in (-1, 1) if f < 1.1]; [p.fill(p.path([v2(X, Y) + A(a) * (16 + 330 * f) * (1, .30), v2(X, Y) + A(a + 5) * (40 + 430 * f) * (1, .30), v2(X, Y) + A(a + 10) * (16 + 330 * f) * (1, .30)], 0), STAR_[2], .8 * (1 - f / .4)) for a in range(0, 360, 24) if f < .4]
+        if f >= 0: X, Y = V.at((X8 + 8, 96)); [FX.puffs(p, *V.at((X8 + s_ * 90, 2)), 54 * V.s, f / 1.1, 9, 4 + s_, .9 * s_, .25, CLOUD7, flat=.3) for s_ in (-1, 1) if f < 1.1]; [p.fill(p.path([v2(X, Y) + A(a) * (16 + 330 * f) * (1, .30), v2(X, Y) + A(a + 5) * (40 + 430 * f) * (1, .30), v2(X, Y) + A(a + 10) * (16 + 330 * f) * (1, .30)], 0), STAR_[2], .8 * (1 - f / .4)) for a in range(0, 360, 24) if f < .4]
 WAIT8 = dict(hip=(0, 45), lean=-1, nf=(-9, 0), ff=(10, 0), nh=(9, 42), fh=(-9, 42), head=0, look=(.8, .3), mood='iron', twist=0., yaw=0, h=0, bend=0)
 def sword_(c, V, T, lift=0.):   # it stands in the ground before him: for this he needs his hands
     X, Y = V.at((X8 + 36, 0))
@@ -146,7 +146,7 @@ def blocks8(seed, n): j = R_(seed); return [(j.uniform(-150, 60), j.uniform(0, 6
 def block8(c, V, x, y, a, r, seed, z=0., lit=.6, flat=.72):   # one piece of it, its upper side at y
     with world(c, V, x, z) as p0: c.translate(0, float(y)); p = AN.Pen(c, -1, max(.9, 1.1 / V.s)); j = R_(seed + 200); stone8(p, [v2(0, -r * flat) + v2(np.cos(np.radians(g)), np.sin(np.radians(g)) * flat) * r * j.uniform(.88, 1.12) if 200 < g < 340 else v2(np.cos(np.radians(g)) * r, 0 if 20 < g < 160 else -r * flat * .7) for g in np.linspace(0, 360, 8)[:-1]] if abs(a) < 1 else [A(a + g) * r * j.uniform(.8, 1.1) * (1, .9) for g in np.linspace(0, 360, 8)[:-1]], seed, BLK8 if seed % 2 else BLK8_, .8, lit, 1, r * .22)
 def po_one(c, u, q, T):
-    f = q - FIST8; V = aim(X8 + lerp(6, 10, u), lerp(84, 118, ease(max(0, f) / 1.2)), lerp(1.35, 1.02, ease(max(0, f) / .9)), 142); shake(.5 + 12 * bump(q, FIST8, 1, 4.5)); night8(c, V, T, 0, snow_t=3. - .12 * sm_(FIST8, 2.5, q), mood='awe'); rise8(c, V, T, 0, .5 + .5 * (f > 0), 1., (-.8, -.7)); hole8(c, V); SI.dark(c, .15 + .45 * (0 <= f < 2.5 / 24)); sword_(c, V, T, 16 * ease((q - 2.1) / .4))
+    f = q - FIST8; V = aim(X8 + lerp(6, 10, u), lerp(84, 118, ease(max(0, f) / 1.2)), lerp(1.35, 1.02, ease(max(0, f) / .9)), 142); shake(.5 + 12 * bump(q, FIST8, 1, 4.5)); night8(c, V, T, 0, snow_t=3. - .12 * sm_(FIST8, 2.5, q), mood='awe'); rise8(c, V, T, 0, .5 + .5 * (f > 0), 1., (-.8, -.7)); hole8(c, V); sleeping8(c, V, T, .14, x=10, pm='oh_'); SI.dark(c, .15 + .45 * (0 <= f < 2.5 / 24)); sword_(c, V, T, 16 * ease((q - 2.1) / .4))
     d = pose8([(0, dict(HOLD8, look=(.4, 1))), (.3, {}), (.72, dict(hip=(-3, 27), lean=6, head=-20, nh=(-14, 32), fh=(16, 88), nf=(-14, 0), ff=(14, 0), twist=-.9)), (.9, dict(hip=(-3, 25), nh=(-16, 29))), (FIST8, dict(hip=(5, 50), lean=-6, head=-14, nh=(12, 109), fh=(-10, 50), nf=(-12, 3), ff=(13, 0), twist=.8, h=-3), 1), (1.25, dict(nh=(12, 110))), (1.9, dict(hip=(0, 45), nf=(-9, 0), ff=(10, 0), nh=(33, 64), lean=4, look=(.8, .8), twist=0., h=-7)), (2.1, {}), (2.5, dict(nh=(33, 80)))], q)
     if f < .10: hand8(c, V, T, X8 + 8, 98 - 2 * sm_(.3, .9, q) + 4 * (f > 0), 0, .75 - .1 * u, 2, 1., -1, 1., 1., hurt=max(0, f) * 10 if f > 0 else 0)
     else:   # it comes apart along its old cracks, block by block, and goes UP
@@ -186,7 +186,7 @@ def po_crown(c, u, q, T):
             X, Y = V.at((cx, cy + 20), 60); c.save(); c.scale(4, 4); c.translate(float(X + s_ * 60 * f * V.s), float(Y + (70 * f * f - 18 * f) * V.s * 1.2)); c.rotate(float(s_ * 24 * (1 - np.exp(-2.5 * f)))); c.translate(-float(X), -float(Y)); j = [v2(X + 4 * (-1) ** n, Y - 160 + 26 * n) for n in range(11)]; c.clipPath(AN.Pen(c, -1).path(j + [(X + s_ * 400, Y + 110), (X + s_ * 400, Y - 170)], 0), True); c.scale(.25, .25); crown8(c, V, T, cx, cy, 0, 60, .92, gone=3); c.restore()
         [block8(c, V, cx + a_ * (1 + 1.3 * f), cy + 110 + (150 + 40 * n) * f - 260 * f * f, 20 + (200 - 130 * n) * f, 20 - 2 * n, 80 + n, 60, .9) for n, a_ in enumerate((-120, 0, 60, 110))]
     KD = [(0, dict(x=70, h=Y0 - 20, hip=(-2, 38), lean=12, nf=(-13, 0), ff=(14, 0), nh=(12, 50), fh=(0, 52), ang=-60, twist=0., mood='iron', look=(.9, .5), head=-6)), (.42, dict(hip=(-5, 30), lean=18, nh=(-14, 46), ang=-150, twist=-.8)), (.62, dict(hip=(6, 50), nf=(-16, -6), ff=(8, 14), lean=8, nh=(-16, 74), fh=(-8, 70), ang=-196)), (1., dict(x=118, h=Y0 + 74, hip=(0, 46), lean=-16, nf=(-18, 14), ff=(12, 22), nh=(-10, 98), fh=(-14, 90), ang=-214, twist=-.9)), (1.14, {}), (CROWN8, dict(x=140, h=Y0 + 62, lean=30, nh=(38, 56), fh=(28, 50), nf=(-20, 20), ff=(4, 12), ang=-24, twist=.9), 1), (1.5, dict(h=Y0 + 58, nh=(30, 40), ang=-50)), (2.5, dict(x=150, h=Y0 + 50, lean=14, nh=(22, 44), ang=-62, twist=.2)), (9, {})]
-    d = sq(KD, q); x = d.pop('x'); h = d.pop('h'); W = lambda h_: View(V.cx, V.cy - h_, V.s); q < 1.4 and block8(c, V, 70, Y0 - 20 - 40 * max(0, q - .6), 0, 34, 66, 0, .9); SI.swing(c, V, [(t, {**p, 'dir': 1}, *r) for t, p, *r in KD], q, .12, STAR_); d8(c, W(h), x, 1, dict(d, wind=.9), T, SWORD(7), 1., 0, BLAZE8 if 0 <= f < .2 else SHINE8)
+    d = sq(KD, q); x = d.pop('x'); h = d.pop('h'); W = lambda h_: View(V.cx, V.cy - h_, V.s); q < 1.4 and block8(c, V, 70, Y0 - 20 - 40 * max(0, q - .6), 0, 34, 66, 0, .9); 1.14 < q < 1.5 and SI.swing(c, V, [(t, {**p, 'dir': 1}, *r) for t, p, *r in KD], q, .12, STAR_); d8(c, W(h), x, 1, dict(d, wind=.9), T, SWORD(7), 1., 0, BLAZE8 if 0 <= f < .2 else SHINE8)
     with big(c) as p:
         X, Y = V.at((cx - 6, cy + 30), 60)
         if 0 <= f < .8: k = np.exp(-4 * f); p.fill(p.path([(X - 150 * V.s, Y - 120 * V.s), (X + 8 * k, Y - 6 * k), (X + 170 * V.s, Y + 120 * V.s), (X - 8 * k, Y + 6 * k)], 0), STAR_[3], min(1, 1.6 * k)); FX.sparks(p, X, Y, 170 * V.s, f / .8, 26, 4, cols=STAR_)
@@ -257,7 +257,7 @@ def po_sky(c, u, q, T):
 # ---- 19: small, and asleep
 LAND8 = 1.5
 def po_sleep(c, u, q, T):   # down, down. It was never as big as it looked from above
-    t = min(1, q / LAND8); s = .9 * (1 - ease(t)) ** 1.4 + .40; b = 1 + .02 * np.sin(T * 2.2) * (t >= 1); y = lerp(70, 184, ease(t) ** 1.3)
+    t = min(1, q / LAND8); s = .9 * (1 - ease(t)) ** 1.4 + .40; b = 1 + .02 * np.sin(T * 2.2) * (t >= 1); y = lerp(70, 198, ease(t) ** 1.3)
     with big(c) as p:
         grad(c, (-60, -60, 540, 330), ('0c1034', '080a24', '04040f'), None); [p.part(p.path([(x0, -20), (x0 + s_ * w, -20), (x0 + s_ * (w * .55 + 8 * (i % 2)), 60 + 40 * i), (x0 + s_ * w * .3, 300), (x0, 300)], 0), ((3, 3, 12), (10, 11, 32), c_, (52, 56, 110)), 8, 1.6) for x0, s_ in ((-20, 1), (500, -1)) for i, (w, c_) in enumerate(((190, (18, 20, 52)), (120, (26, 28, 66))))]
         p.fill(p.path([(150, -20), (250, -20), (330, 290), (120, 290)], 0), (150, 176, 255), .10); HALO(p, 236, 200, 130, .5); p.fill(p.path([(90, 232), (236, 226), (390, 233), (500, 250), (500, 300), (-20, 300), (-20, 250)], 1), (14, 15, 40)); p.stroke([(90, 232), (236, 226), (390, 233)], 1.2, (70, 76, 140), .8)
@@ -269,12 +269,35 @@ def po_sleep(c, u, q, T):   # down, down. It was never as big as it looked from 
 # ---- 20: and what he has in his hand
 FLAKE8 = 1.
 def po_broom(c, u, q, T):   # the light goes out of it, one star after the other; it is only a broom. The snow falls again
-    V = aim(X8 + 14, 50, 1.75 + .1 * ease(u), 140); n = int(np.clip(7 - q / .12, 0, 7)); a = 1 - sm_(.3, 1.3, q); night8(c, V, T, 1.5, snow_t=3. + max(0, q - FLAKE8) ** 1.5, mood='still', split=1.); hole8(c, V, 120); SI.dark(c, .12); w = q > 1.; shake(.2)
+    V = aim(X8 + 14, 50, 1.75 + .1 * ease(u), 140); n = int(np.clip(7 - q / .12, 0, 7)); a = 1 - sm_(.3, 1.3, q); night8(c, V, T, 1.5, snow_t=3. + max(0, q - FLAKE8) ** 1.5, mood='still', split=1.); hole8(c, V, 120); sleeping8(c, V, T, .12, x=10, pm='hurt'); SI.dark(c, .12); w = q > 1.; shake(.2)
     with big(c) as p: p.fill(p.path([(60, -20), (260, -20), (420, 290), (40, 290)], 0), (200, 220, 255), .12)
     d = sq([(0, dict(WAIT8, nh=(17, 42), ang=-42, look=(.7, -.6), head=6)), (.95, {}), (1.15, dict(ang=-60)), (1.6, dict(look=(.9, -.1), head=0, mood='numb')), (2.1, dict(nh=(14, 40), lean=6)), (2.5, dict(lean=16, nf=(-16, 0), ff=(14, 0), hip=(3, 41), mood='plead', nh=(18, 44), ang=-70)), (9, {})], q); d8(c, View(V.cx, V.cy + 7, V.s), X8, 1, dict(d, wind=.15 + .4 * a), T, SWORD(n) if not w else OA.BRM(0), .25 + .75 * a, 0, SHINE8 if q < .9 else NIGHT7)
     f = q - FLAKE8; X, Y = V.at((X8 + 32, 22))
     with big(c) as p: 0 <= f < .7 and ([p.fill(p.path([v2(X, Y) + A(a_ * 360) * (10 + 52 * b_) * (1 - np.exp(-4 * f)) + (0, 40 * f * f) + A(z) * (1.6 + 2 * k) * (1 - f / .7) for z in (0, 90, 180, 270)], 0), STAR_[2 + int(k > .5)]) for a_, b_, k in R_(71).uniform(0, 1, (26, 3))])
-SHOTS_ = [('po_back', 2.5, po_back), ('po_take', 2., po_take), ('po_burst', 3., po_burst), ('po_halt', 3., po_halt), ('po_face', 1.5, po_face), ('po_seris', round(np.ceil((S105 + d_(105) + .3) / B7) * B7, 2), po_seris), ('po_palm', 4., po_palm), ('po_city', 1.5, po_city), ('po_one', 2.5, po_one), ('po_stairs', 3.25, po_stairs), ('po_crown', 2.25, po_crown), ('po_hush', 1., po_hush), ('po_fist', 1., po_fist), ('po_hip', 1., po_hip), ('po_heel', 1., po_heel), ('po_breath', 1.5, po_breath), ('po_star', LST8, po_star), ('po_sky', 3., po_sky), ('po_sleep', 3., po_sleep), ('po_broom', 2.5, po_broom)]
+SHOTS_ = [('po_back', 2.5, po_back), ('po_take', 2., po_take), ('po_burst', 3., po_burst), ('po_halt', 3., po_halt), ('po_face', 1.5, po_face), ('po_seris', round(np.ceil((S105 + d_(105) + .3) / B7) * B7, 2), po_seris), ('po_palm', 4., po_palm), ('po_city', 1.5, po_city), ('po_one', 2.5, po_one), ('po_stairs', 3.25, po_stairs), ('po_crown', 2.25, po_crown), ('po_hush', 1., po_hush), ('po_fist', 1., po_fist), ('po_hip', 1., po_hip), ('po_heel', 1., po_heel), ('po_breath', 1.5, po_breath), ('po_star', LST8, po_star), ('po_sky', 3., po_sky), ('po_sleep', 2.5, po_sleep), ('po_broom', 2.5, po_broom)]
 SAY_ = [('po_seris', S105, 105), ('po_star', S106, 106)]
-CUES_ = []
-if __name__ == '__main__': print(round(sum(l for _, l, _ in SHOTS_), 2), d_(105), d_(106), STAR8)
+_c = lambda n, *L: [(n, a, t) for a, t in L]
+CUES_ = [*_c('po_back', (0., 'only snow, and cloth: he stands up'), (.15, 'stone eyelids grind open'), (ROAR8, 'it roars: wind through a mountain, so deep that it is felt; no throat in it')),
+         *_c('po_take', (0., 'the roar far off, as if behind snow'), (GRIP8, 'a hand closes round a wooden stick, snow crunches')),
+         *_c('po_burst', (.2, 'two strips of paper begin to shake'), (BURST81, 'SEAL SIX bursts: paper, and a glass tone under it'), (BURST82, 'SEAL SEVEN, one step higher'), (LINE8, 'the wood flies off; seven star tones in seven quick steps, the last one stays')),
+         *_c('po_halt', (0., 'the star tone holds'), (HALT8, 'THE SNOW STOPS: wind and crowd cut off; only every window of the city hums, very low'), (SINK8, 'the ground gives way under his feet, slow and heavy; pebbles go up')),
+         *_c('po_face', (0., 'the hum'), (.45, 'a hair tie snaps; hair in a wind that nobody hears')),
+         *_c('po_seris', (0., 'the hum, softer, under her line')),
+         *_c('po_palm', (.15, 'a sword goes into the ground, short'), (.6, 'something as big as a street comes down, air is pressed away'), (PALM8 - .08, 'all sound away'), (PALM8, 'BLOW: a mountain on one open hand. Dull, short, and then nothing falls'), (PALM8 + .42, 'the square sets itself down again: one soft thud')),
+         *_c('po_city', (JUMP8, 'a thousand roof tiles, bells and cups clink once, all together'), (JUMP8 + .42, 'the whole city lands on its feet: wide, soft, deep; the tower bell just breathes')),
+         *_c('po_one', (.5, 'light runs in, rising'), (FIST8 - .08, 'all sound away'), (FIST8, 'BLOW: a fist upwards. Dry crack like ice on a lake, then it goes through the whole arm'), (1.3, 'big stones float, knocking against each other softly'), (2.1, 'the sword out of the ground, ringing')),
+         *_c('po_stairs', (0., 'high wind, no drums'), *[(z, 'one boot on stone, each one a tone higher') for z in STEP8]),
+         *_c('po_crown', (.62, 'he jumps, a stone falls away'), (CROWN8 - .08, 'all sound away'), (CROWN8, 'BLOW: one cut, long and bright, and a crown splits like slate'), (1.75, 'black points tumble into the deep')),
+         *_c('po_hush', (0., 'nothing. Wind, very far')), *_c('po_fist', (HEART8, 'a heartbeat; bandage creaks')), *_c('po_hip', (HEART8, 'a heartbeat, a belt')), *_c('po_heel', (HEART8, 'a heartbeat, stone cracks under a heel')),
+         *_c('po_breath', (0., 'no breath to be heard'), (OPEN8, 'the star tone is back, very thin')),
+         *_c('po_star', (.25, 'seven star tones one after the other, each comes down and stays: together one chord'), (STAR8 - .35, 'he is gone from the stone'), (STAR8 - .08, 'all sound away'), (STAR8, 'BLOW: not loud. So deep that everything else stops; then a long line of light going down')),
+         *_c('po_sky', (0., 'still deaf'), (SKY8, 'the sky tears open from left to right: a wave as wide as the picture; the chord opens with it')),
+         *_c('po_sleep', (0., 'something falls and gets smaller'), (LAND8, 'a small thump on sand'), (2., 'stone lids close; it sleeps')),
+         *_c('po_broom', (0., 'seven small lights go out, downwards'), (FLAKE8, 'light falls off wood like dust; snow falls again'), (1.9, 'he remembers; cloth, one step'))]
+if __name__ == '__main__':
+    n_ = {n: l for n, l, _ in SHOTS_}; on_ = lambda x: abs(x / (B7 / 2) - round(x / (B7 / 2))) < 1e-6
+    assert all(0 <= a < n_[n] for n, a, _ in CUES_) and {n for n, *_ in CUES_} == set(n_); assert all(a + d_(i) <= n_[n] for n, a, i in SAY_), 'a line is longer than its shot'
+    assert all(map(on_, [*n_.values(), ROAR8, GRIP8, BURST81, BURST82, LINE8, HALT8, SINK8, PALM8, JUMP8, FIST8, *STEP8, CROWN8, HEART8, OPEN8, STAR8, SKY8, LAND8, FLAKE8])), 'every cut and every blow on a beat or half beat'
+    t_ = 0.
+    for n, l, _ in SHOTS_: print(f'{t_:6.2f} {n} {l}'); t_ += l
+    print('ok', round(t_, 2), 's,', len(CUES_), 'sounds', dict(PALM8=PALM8, FIST8=FIST8, CROWN8=CROWN8, STAR8=STAR8))

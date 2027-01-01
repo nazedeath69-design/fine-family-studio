@@ -891,7 +891,8 @@
   "say": "Not her.",
   "act": "low, firm, not loud, completely decided",
   "voice": "runa",
-  "pause": 0.5
+  "pause": 0.5,
+  "seed": 3
  },
  {
   "who": "runa",
@@ -899,7 +900,8 @@
   "say": "Look at that. ... I was a dain.",
   "act": "very weak, a small smile, almost a whisper",
   "voice": "runa",
-  "pause": 0.8
+  "pause": 0.8,
+  "seed": 3
  },
  {
   "who": "dain",
@@ -907,7 +909,8 @@
   "say": "Don't talk. I can mend it. You showed me. I can ...",
   "act": "afraid, voice breaking, trying to stay calm",
   "voice": "dain",
-  "pause": 0.5
+  "pause": 0.5,
+  "seed": 1
  },
  {
   "who": "runa",
@@ -915,7 +918,8 @@
   "say": "You always break them. ... You hold them too tight.",
   "act": "very weak, tender, smiling, slower and slower",
   "voice": "runa",
-  "pause": 0.9
+  "pause": 0.9,
+  "seed": 3
  },
  {
   "who": "king",
@@ -923,7 +927,8 @@
   "say": "Loudly, if you can.",
   "act": "a memory, soft, slow and kind",
   "voice": "king",
-  "pause": 0.5
+  "pause": 0.5,
+  "seed": 2
  },
  {
   "who": "seris",
@@ -931,20 +936,21 @@
   "say": "All those years ... that was him, holding BACK?",
   "act": "stunned, quiet, in awe",
   "voice": "seris",
-  "pause": 0.7
+  "pause": 0.7,
+  "seed": 2
  },
  {
   "who": "dain",
   "text": "SEVENTH STAR!",
-  "say": "SEVENTH STAR!",
+  "say": "Seventh! Star!",
   "act": "a battle cry with everything he has, full-voiced, powerful",
   "voice": "dain",
   "pause": 0.5,
+  "seed": 2,
   "seeds": [
-   1,
-   2,
-   3,
-   4
+   5,
+   6,
+   7
   ]
  },
  {
@@ -953,7 +959,8 @@
   "say": "Stay?",
   "act": "very quiet, pleading, close to tears",
   "voice": "dain",
-  "pause": 0.5
+  "pause": 0.5,
+  "seed": 2
  },
  {
   "who": "runa",
@@ -961,7 +968,8 @@
   "say": "It's crooked.",
   "act": "very weak, dry, smiling",
   "voice": "runa",
-  "pause": 0.5
+  "pause": 0.5,
+  "seed": 3
  },
  {
   "who": "aldric",
