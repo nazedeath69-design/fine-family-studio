@@ -377,7 +377,7 @@ SHOTS2 = [('doors', 4.2, doors), ('meet', 4.6, meet), ('pour', 2.7, pour), ('cou
 NM = [s[0] for s in SHOTS2]; T0_ = np.cumsum([0] + [s[1] for s in SHOTS2]); LEN2 = float(T0_[-1]); st2 = lambda n: float(T0_[NM.index(n)]); n_ = lambda n: SHOTS2[NM.index(n)][1]
 SAY2 = [(st2('count') + .35, 18), (st2('stand') + 1.0, 36), (st2('pity') + .55, 19), (st2('ask') + .25, 20), (st2('beg') + .3, 37), (st2('lock') + .3, 21), (st2('why') + .7, 22), (st2('bitter') + .3, 23), (st2('memory') + .3, 38), (st2('thanks') + .55, 39), (st2('held') + .55, 24), (st2('scream') + 1.0, 40), (st2('prison') - d_(25) * .38 + .3, 25), (st2('loud') + .35, 26), (st2('sky') + .6, 41), (st2('sugar') + 1.7, 27), (st2('names') + .3, 42), (st2('lesson') + .5, 28), (st2('bye1') + .25, 29), (st2('bye2') + .2, 30), (st2('alone') + 1.0, 31), (st2('three') + .5, 43)]; AT = {i: t for t, i in SAY2}
 TUNE7 = {}   # (line, part) -> second it begins; filled by jubilee, stands and after
-INK2 = dict(nar=(255, 255, 255), dain=(150, 200, 255), aldric=(255, 224, 120), king=(236, 190, 150), mirelle=(190, 226, 255))
+INK2 = dict(nar=(255, 255, 255), seris=(224, 200, 255), dain=(150, 200, 255), aldric=(255, 224, 120), king=(236, 190, 150), mirelle=(190, 226, 255))
 def final2(T):
     i = min(len(SHOTS2) - 1, int(np.searchsorted(T0_, T + 1e-6, 'right') - 1)); q = T - T0_[i]; o = OA.shot(SHOTS2[i][2], q, SHOTS2[i][1], T, T, i)
     for t, j in SAY2:
