@@ -1,4 +1,4 @@
-"""python3 speak_xi.py FOLDER: looks through the saved answers of the ElevenLabs connector in FOLDER, fetches every finished take into voice_xi/SECTION_LINE_id.mp3 and says what is still missing (two per line)"""
+"""python3 speak_xi.py FOLDER: looks through the saved answers of the ElevenLabs connector in FOLDER, fetches every finished take into voice_xi/SECTION_LINE_id.mp3 and says what is still missing (one per line)"""
 import glob, json, os, re, subprocess, sys
 D = os.path.dirname(os.path.abspath(__file__)); O = f'{D}/voice_xi'; os.makedirs(O, exist_ok=True)
 L = {l['xi']: (n or '1', i, l['who']) for n in ('', '2', '3', '3b', '4', '5', '6', '7', '8') for i, l in enumerate(json.load(open(f'{D}/lines{n}.json')))}
@@ -21,4 +21,4 @@ for f in glob.glob(sys.argv[1] + '/**/*', recursive=True):
                 n, i, _ = L[g['prompt']]; o = f'{O}/{n}_{i:02d}_{g["id"]}.mp3'
                 if not os.path.exists(o) and subprocess.run(['curl', '-sf', '-o', o + '.part', U[g['id']]]).returncode == 0: os.replace(o + '.part', o)
 n_ = {t: len(glob.glob(f'{O}/{n}_{i:02d}_*.mp3')) for t, (n, i, w) in L.items()}
-print(sum(n_.values()), 'takes here'); [print('missing', 2 - k, L[t], t) for t, k in n_.items() if k < 2]
+print(sum(n_.values()), 'takes here'); [print('missing', L[t], t) for t, k in n_.items() if not k]
