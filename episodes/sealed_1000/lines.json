@@ -684,7 +684,8 @@
   "say": "Yes. ... It leaks.",
   "act": "tender, almost a whisper, then dry and smiling",
   "voice": "runa",
-  "pause": 0.6
+  "pause": 0.6,
+  "seed": 1
  },
  {
   "who": "gao",
@@ -692,7 +693,8 @@
   "say": "Ohh! Fireworks!",
   "act": "delighted like a big child, loud, amazed",
   "voice": "gao",
-  "pause": 0.4
+  "pause": 0.4,
+  "seed": 1
  },
  {
   "who": "runa",
@@ -700,7 +702,8 @@
   "say": "Friend of yours?",
   "act": "light, a little out of breath from dancing, amused",
   "voice": "runa",
-  "pause": 0.4
+  "pause": 0.4,
+  "seed": 2
  },
  {
   "who": "dain",
@@ -708,7 +711,8 @@
   "say": "Old friend.",
   "act": "dry, calm, quiet, busy with something else",
   "voice": "dain",
-  "pause": 0.4
+  "pause": 0.4,
+  "seed": 2
  },
  {
   "who": "runa",
@@ -716,7 +720,8 @@
   "say": "Left!",
   "act": "quick, sharp, laughing",
   "voice": "runa",
-  "pause": 0.4
+  "pause": 0.4,
+  "seed": 2
  },
  {
   "who": "seris",
@@ -724,7 +729,8 @@
   "say": "I drew the circle. I've drawn it in my sleep every night since. ... Why aren't you angry?",
   "act": "broken, tired, quiet, ashamed, at the end holding back tears",
   "voice": "seris",
-  "pause": 0.6
+  "pause": 0.6,
+  "seed": 3
  },
  {
   "who": "dain",
@@ -732,7 +738,8 @@
   "say": "I am. ... It's also my wedding.",
   "act": "quiet and serious, then dry and mild",
   "voice": "dain",
-  "pause": 0.6
+  "pause": 0.6,
+  "seed": 3
  },
  {
   "who": "seris",
@@ -740,6 +747,7 @@
   "say": "He isn't looking for you any more. He has found something bigger. In three days, at the jubilee. ... The circle is the whole city.",
   "act": "urgent, low, afraid, slower and heavier at the end",
   "voice": "seris",
-  "pause": 0.6
+  "pause": 0.6,
+  "seed": 3
  }
 ]

@@ -8,6 +8,7 @@ D_ = os.path.dirname(os.path.abspath(__file__)); LINE = json.load(open(f'{D_}/li
 WORD = json.load(open(os.environ.get('WORD_') or f'{D_}/voice/word.json')); d_ = lambda i: DUR[i]
 KX, TX, DX = 75., 4., -48.   # where the king sits, the table stands, and Dain
 WARM = (((255, 200, 130), .10), ((60, 30, 70), .14), ((10, 8, 40), .40)); PALE = (((190, 220, 255), .20), ((60, 60, 120), .14), ((10, 14, 50), .40))
+CELL_MAN = WARM[:2] + (((10, 8, 41), .40),); LOUD_ = (((200, 226, 255), .25), ((60, 80, 180), .10), ((10, 14, 50), .25)); __import__('places').RIM.update({CELL_MAN: (150, 176, 226), LOUD_: (150, 176, 226)})   # Dain in the cell: a thin edge keeps dark blue off dark blue. CELL_MAN = WARM with a name of its own, the hall has no edge
 sm_ = lambda a, b, q: ease((q - a) / (b - a)); lerp = lambda a, b, u: a + (b - a) * u
 aim = lambda x, y, s, sy=128.: View(x, (sy - GY) / s + y, s)   # the point (x, y) of the world in the middle of the picture
 def seq(K, q):   # poses in time: (when, pose, snap). Hips first, the hands a little later; a snap is a blow
@@ -36,6 +37,10 @@ def tea(p, T, n=2, x=TX, k=1., lit=1., bend=0., tea_=1, crack=0): table(p, x); [
 def five(c, V, T, tone=HALL_, who=WHO5, **o):   # they stand on the left and look to the right
     A = dict(voss=(-244, 46, dict(nh=(12, 46), fh=(6, 50), prop=None, mood='focus')), seris=(-150, 52, dict(nh=(22, 58), ang=86, prop=1, mood='cold')), mirelle=(-292, 6, dict(nh=(16, 50), fh=(12, 46), prop=None, mood='worry')), aldric=(-98, 4, dict(nh=(24, 56), fh=(8, 46), ang=30, prop=1, mood="focus", lean=4)), dain=(-206, -20, dict(nh=(16, 46), prop=1, mood='calm')))
     for w in sorted(who, key=lambda w: -A[w][1]): x, z, p = A[w]; q = {**dict(P(), look=(.7, .2), wind=.12 + .1 * np.sin(T * 1.8 + x), blink=blink(T, abs(x))), **p, **o.get(w, {})}; man(c, V, w, x + q.pop('dx', 0), q.pop('d', 1), q, T, z, tone, .45, .2)
+def left(c, V, who, x, y, ang, T, z=0., tone=WARM, flat=1.):   # a weapon nobody holds: in the floor or on it
+    c.saveLayer(None, None)
+    with world(c, V, x, z) as p: p.c.translate(0, y); p.c.scale(1, flat); p.c.rotate(ang); AN.weapon(p, who)
+    AN.wash(c, tone, (0, 400), (0, 1000)); c.restore()
 # ---- 1 the hall
 def doors(c, u, q, T):
     c.clear(C4((5, 5, 14))); g = 150 * ease((q - .5) / 2.2) ** 1.5; shake(1.6 * (.5 < q < 2.4)); x0, x1 = 240 - g, 240 + g
@@ -46,7 +51,7 @@ def doors(c, u, q, T):
             r = p.path([v2(a + e * 34, 70) + A(w) * (13, 15) for w in range(0, 360, 20)], 1); p.stroke(r, 4.4, M['iron'][0]); p.stroke(r, 2.4, M['gold'][1])
     k = ease((q - 1.2) / 2.6); V = View(0, 24 - 24 * k, .62 + .30 * k)
     c.save(); c.clipRect(skia.Rect.MakeLTRB((x0 + 2) * 4 if k < .8 else -100, -100, (x1 - 2) * 4 if k < .8 else 2200, 1200))
-    for who, x, z, y_ in (('voss', -84, 40, 40), ('mirelle', 86, 40, -40), ('seris', 46, 20, -30), ('aldric', 0, 0, 25), ('kaen', -44, 20, 35)): k > .02 and man(c, V, who, x, 1 if x <= 0 else -1, dict(walk(1.5 * q + abs(x) / 90, who), prop=1 if who in ('aldric', 'kaen', 'seris') else None, mood='grim', wind=.25), T, z, (((40, 16, 40), .75), ((30, 12, 40), .80), ((10, 6, 26), .92)), .55, 0., (4, 2, 14), min(1, k * 6))
+    for who, x, z, y_ in (('mirelle', -86, 40, 40), ('voss', -44, 40, 35), ('seris', 46, 20, -30), ('aldric', 88, 0, -40), ('kaen', 0, 20, 25)): k > .02 and man(c, V, who, x, 1 if x <= 0 else -1, dict(walk(1.5 * q + abs(x) / 90, who), prop=1 if who in ('aldric', 'kaen', 'seris') else None, mood='grim', wind=.25), T, z, (((40, 16, 40), .75), ((30, 12, 40), .80), ((10, 6, 26), .92)), .55, 0., (4, 2, 14), min(1, k * 6))
     c.restore()
     with big(c) as p: bokeh(p, T, 0, (255, 210, 130), 34, .8 * ease(q)); p.glow(240, 130, 60 + 1.4 * g, (255, 200, 120), .7 * ease(q / 1.5))
 def meet(c, u, q, T):   # no army. One old man, and tea
@@ -74,7 +79,7 @@ def stand(c, u, q, T):   # ALDRIC: Stand right here, brother. Like always. And h
     w = ease(q / 1.1); h = ease((q - 1.0) / .4); V = View(-142 + 4 * u, 22, 2.25 + .12 * u); hall(c, V, T, .8); t = lev(36, T); X, Y = V.at((-150, 0)); g = walk(1.5 * w, 'kaen'); g = g if w < .99 else P()
     with big(c) as p: FX.mcircle(p, 'lock', X, Y + 2, 112 * V.s, 0., 1., .24, .10 + .20 * ease((q - n_('stand') + .9) / .6))   # it is already drawn on the floor. Only the viewer sees it
     man(c, V, 'kaen', -196 + 46 * w, 1, dict(g, nh=(16, 46), prop=1, mood='calm' if q < 1.5 else 'smile', look=(.7, .3), wind=.15, blink=blink(T, 4)), T, 0, WARM, .5, 0.)
-    man(c, V, 'aldric', -104, -1, dict(P(), nh=(lerp(12, 37, h), lerp(46, 57, h)), fh=(4, 42), prop=None, mood='smile' if q < d_(36) + .5 or t > .1 else 'cold', look=(.6, -.2), wind=.15, lean=2 + 4 * h), T, -4, WARM, .5, 0.); air(c, V, T)
+    left(c, V, 'aldric', -62, 42, -84, T, 14); man(c, V, 'aldric', -104, -1, dict(P(), nh=(lerp(12, 37, h), lerp(46, 57, h)), fh=(4, 42), prop=None, mood='smile' if q < d_(36) + .5 or t > .1 else 'cold', look=(.6, -.2), wind=.15, lean=2 + 4 * h), T, -4, WARM, .5, 0.); air(c, V, T)
 def pity(c, u, q, T):   # KING: Oh. He doesn't know, does he?
     t = lev(19, T); a = ease((q - (AT[19] - st2('pity')) - .5) / .6); V = aim(48, 134, 3.0 + .25 * u, 122)
     with soft(c, 9): hall(c, V, T, 1.)
@@ -108,11 +113,12 @@ def beg(c, u, q, T):   # DAIN: Seris? Voss? One turns her back. The other one ta
 def tear(c, y0, z, a, side=-1):   # one tear on a big face; a = how far it has run
     if a <= 0: return
     with big(c) as p: P_ = [v2(240 + side * z * (27 + 1.5 * np.sin(4 * v)), 150 + y0 + z * (-1 + 42 * v)) for v in np.linspace(0, min(1, a), 8)]; p.stroke(P_, 1.5 * z, (150, 200, 255), .45); p.stroke(P_, .6 * z, (255, 255, 255), .75); p.dot(*P_[-1], 2.2 * z, (170, 214, 255), .95, 2.9 * z); p.dot(P_[-1][0] - .6 * z, P_[-1][1] - .5 * z, .7 * z, (255, 255, 255))
-def lock(c, u, q, T):   # ALDRIC walks round him while he says it
-    V = View(-118 + 10 * u, 8, 1.95); hall(c, V, T, .8); X, Y = V.at((-150, 0)); w = ease(q / 4.4); f = w * 1.6; t = lev(21, T)
+def lock(c, u, q, T):   # ALDRIC walks round him while he says it: from his right to his left, where 'pinned' finds him. Six steps, as in the sound
+    w = float(np.clip((q - .06) / 4.3, 0, 1)); f = 3 * w; x = -66 - 150 * w; by = x < -150; V = View(lerp(-118, -176, ease(w)), 8, 1.95); hall(c, V, T, .8); X, Y = V.at((-150, 0)); t = lev(21, T)
     with big(c) as p: p.glow(X, Y, 200, (255, 170, 60), .5); FX.mcircle(p, 'lock', X, Y + 2, 112 * V.s, T * .25, 1., .24, 1.3)
-    man(c, V, 'kaen', -150, 1, dict(P(), nh=(16, 46), prop=1, mood='shock' if q < 2 else 'hurt', look=(.7, .1), wind=.5, blink=blink(T, 3)), T, 0, WARM, .5, 0.); g = walk(f, 'aldric'); g = g if w < .99 else P()
-    man(c, V, 'aldric', -62 - 18 * w, -1, dict(g, nh=(9, 42), fh=(13 + 8 * t, 50 + 9 * t), ang=-98, prop=1, mood='sneer' if t < .3 else 'cold', look=(.7, 0), wind=.35, head=-3), T, 0, WARM, .5, 0.)
+    man(c, V, 'mirelle', -72, -1, dict(P(), nh=(12, 48), fh=(8, 50), prop=None, mood='shock', look=(.6, -.4), wind=.25), T, 42, HALL_, .5, 0.); man(c, V, 'seris', -112, -1, dict(P(), nh=(22, 58), ang=86, prop=1, head=12, mood='guilt', look=(.5, -1), wind=.25), T, 42, HALL_, .5, 0.)   # they have gone round too
+    by and left(c, V, 'dain', -112, 4, 0, T, -14, flat=.34); man(c, V, 'kaen', -150, -1 if by else 1, dict(P(), nh=(16, 46), prop=None if by else 1, mood='shock' if q < 2 else 'hurt', look=(.7, .1), wind=.5, blink=blink(T, 3)), T, 0, WARM, .5, 0.); g = walk(f, 'aldric'); g = g if 0 < w < 1 else P()
+    man(c, V, 'aldric', x, -1 if w < 1 else 1, dict(g, nh=(9, 42), fh=(13 + 8 * t, 50 + 9 * t), ang=-98, prop=1, mood='sneer' if t < .3 else 'cold', look=(.7, 0), wind=.35, head=-3), T, -16, WARM, .5, 0.)
     with big(c) as p: beam(p, [(X - 160, Y), (X + 160, Y), (X + 180, Y - 200), (X - 180, Y - 200)], (255, 170, 60), .14, 14); gather(p, X, Y - 20, -T, .22, 220, ((255, 200, 90), (255, 226, 150), (255, 160, 60))); bokeh(p, T, 0, (255, 200, 110), 40, .8)
 why = dface(22, 'dain', lambda q: dict(lid=.9, brow=1.2, look=0, mouth=0))
 bitter = dface(23, 'aldric', lambda q: dict(lid=.55, brow=-.2, look=0) if q < 1.6 else dict(lid=.5, look=5, brow=-.7) if q < d_(23) - 1.0 else dict(lid=.62, look=0, brow=-1.4, mouth=4))
@@ -171,8 +177,10 @@ def carve(p, k=(1, 1, 1), hot=0.):   # three names, cut with a stone, gone over 
                 o.append(a + (b - a) * min(1, r / w)); r -= w
             hot and FX.plus(p, p.path(o, 0, False), (0, 0, 0), 0); p.stroke(o, 2.7, (5, 5, 14), 1, 0); p.stroke([a + (.5, .8) for a in o], 1.0, (150, 158, 200), .8, 0); hot and p.stroke(o, 1.5, (255, 176, 60), hot, 0); tip = o[-1]
     return tip
+HOLE = lambda r: [A(i * 360 / 26) * r * g for i, g in enumerate(np.random.default_rng(4).uniform(.62, 1.12, 26))]   # what his fist breaks out of the wall in 'wrong'
+def patch(p): q = p.path([v2(66, -62) + a for a in HOLE(36)]); p.fill(q, (4, 4, 12)); p.clip(q); blocks(p, 28, -100, 104, -24, 15, 10, 21, 1.6, WALL_); p.c.restore(); p.stroke(q, 1.2, (5, 5, 14), .8, 0); [p.stroke([v2(66, -62) + A(a) * 36, v2(66, -62) + A(a + 6) * 49, v2(66, -62) + A(a - 3) * 61], .9, WALL_[0], 1, 0) for a in (20, 75, 130, 200, 260, 320)]   # filled again, with what lay there
 def cell(c, V, T, warm=1., marks=0, li=1.55, pale=0., lamp=None, names=None, hot=0.):   # the hole he lives in for a thousand years; marks = how many days are on the wall
-    X, Y = V.at((0, 0)); c.clear(C4((4, 5, 12))); c.save(); c.scale(4, 4); c.translate(X, Y); c.scale(V.s, V.s); c.drawPicture(_wall(li)); p = AN.Pen(c, -1, .4); marks and tally(p, marks, .30 if li == 1.55 and marks > 4000 else 1.); (names or T > st2('names')) and carve(p, names or (1, 1, 1), hot); c.restore()
+    X, Y = V.at((0, 0)); c.clear(C4((4, 5, 12))); c.save(); c.scale(4, 4); c.translate(X, Y); c.scale(V.s, V.s); c.drawPicture(_wall(li)); p = AN.Pen(c, -1, .4); T > st2('lesson') - .01 and patch(p); marks and tally(p, marks, .30 if li == 1.55 and marks > 4000 else 1.); (names or T > st2('names')) and carve(p, names or (1, 1, 1), hot); c.restore()
     with big(c) as p:
         x, y = lamp or V.at((TX + 18, 31)); f = 1 + .05 * np.sin(T * 13) + .04 * np.sin(T * 7.7); c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kMultiply, Shader=skia.GradientShader.MakeRadial((float(x), float(y)), 330. * max(.6, V.s) * f, [C4(tuple(lerp(a, b, warm) for a, b in zip(m, w))) for m, w in (((150, 170, 230), (255, 232, 200)), ((90, 104, 170), (190, 150, 170)), ((30, 34, 80), (56, 44, 96)))], [0, .45, 1.]))); warm > 0 and p.glow(x, y, 190 * V.s * f, (255, 140, 50), .42 * warm)
         if pale: a, b = V.at((-150, 236)); beam(p, [(a - 26 * V.s, b), (a + 26 * V.s, b), (a + 150 * V.s, b + 250 * V.s), (a - 10 * V.s, b + 250 * V.s)], (170, 206, 255), .5 * pale, 9)
@@ -221,7 +229,7 @@ def loud(c, u, q, T):   # DAIN (telling): It wakes when it hears strength. And I
     X1, Y1 = V.at((8, 0))
     with big(c) as p: aura(p, X, Y, V.s * 1.25, T, a); h > 0 and (RB.crater(p, V, 8, h, 96, 6, 0, .9 * np.exp(-h * 2.5), 1., CELL_), FX.ring(p, X1, Y1, 190 * V.s, h / .45, .22, COLD))
     stand_ = dict(P(), prop=None, head=-6, nh=(15, 42), fh=(-12, 42), hip=(0, 41), nf=(-13, 0), ff=(13, 0)); up_ = dict(stand_, hip=(-4, 42), lean=-14, nh=(-8, 92), fh=(20, 54), head=-10, ff=(20, 0), nf=(-20, 0)); down = dict(stand_, hip=(-6, 21), lean=50, nh=(29, 4), fh=(-20, 40), head=-14, ff=(20, 0), nf=(-30, 0))
-    man(c, V, 'kaen', -20, 1, dict(seq([(0, stand_), (f - .62, stand_), (f - .16, up_), (f - .06, up_), (f, down, 1), (f + 9, down)], q), mood='rage' if n < .8 else 'shock', look=(.3, -.4), wind=.4 + .8 * a + 1.2 * np.exp(-max(0, h) * 3) * (h > 0), cuff=1), T, 0, (((200, 226, 255), .25), ((60, 80, 180), .10), ((10, 14, 50), .25)), .2, 0.)
+    man(c, V, 'kaen', -20, 1, dict(seq([(0, stand_), (f - .62, stand_), (f - .16, up_), (f - .06, up_), (f, down, 1), (f + 9, down)], q), mood='rage' if n < .8 else 'shock', look=(.3, -.4), wind=.4 + .8 * a + 1.2 * np.exp(-max(0, h) * 3) * (h > 0), cuff=1), T, 0, LOUD_, .2, 0.)
     with big(c) as p: h > 0 and (FX.chunks(p, V, 8, 4, h, 30, 6, 1.15, 5.5, CELL_[:3], pit=58), FX.puffs(p, X1, Y1, 90 * V.s, h / .7, 20, 6, 0, .22, CELL_, size=.13, flat=.34), FX.star(p, *V.at((9, 5)), 34, h / .2, FX.LIGHT, 4))
     with big(c) as p:   # and through the floor, something opens an eye
         aura(p, X, Y, V.s, T, a * .4); y = 152.; r = np.random.default_rng(1); c.save(); c.clipRect(skia.Rect.MakeLTRB(-20, y + 12, 500, 300)); grad(c, (-20, y + 6, 500, 280), ('0a0612', '1e0812', '3c0c14')); w = .10 + .90 * n; e = p.path([(60, 218), (150, 218 - 40 * w), (250, 218 - 46 * w), (350, 218 - 36 * w), (424, 212), (340, 218 + 30 * w), (240, 218 + 38 * w), (140, 218 + 28 * w)], 1); FX.plus(p, e, (255, 60, 20), .8 * n + .1, 14); p.fill(e, (150, 20, 18)); p.clip(e); p.glow(244, 214, 100, (255, 170, 40), 1.); ix = 244 + 5 * np.sin(T * 3) * n; p.dot(ix, 214, 40, (255, 150, 30)); [p.stroke([v2(ix, 214) + A(g) * 14, v2(ix, 214) + A(g) * 38], 1.1, (255, 220, 110), .8, 0) for g in range(0, 360, 14)]; p.fill(p.path([(ix, 214 - 40), (ix + 9 - 5 * n, 214), (ix, 214 + 40), (ix - 9 + 5 * n, 214)], 1), (20, 2, 8)); p.dot(ix + 12, 200, 3.4, (190, 220, 255), a); c.restore()
@@ -234,7 +242,9 @@ def sky(c, u, q, T):   # DAIN (telling): Up there, they were already singing. He
     with big(c) as p: [p.dot((480 * a + 14 * np.sin(T + 9 * k)) % 480, (300 * d + 26 * T * (.5 + k)) % 300 - 10, .7 + 1.6 * k, (245, 250, 255), .9 * b) for a, d, k in np.random.default_rng(3).uniform(0, 1, (50, 3))]
     POST['dim'] = float(1 - .85 * (1 - b))
 def sugar(c, u, q, T):   # he sits down
-    V = View(14, 12, 1.16 + .05 * u); cell(c, V, T, 1.); a = AT[27] - st2('sugar'); dn = ease((q - .2) / 1.1); f = ease((q - a + .3) / .6); t = lev(27, T)
+    V = View(14, 12, 1.16 + .05 * u); cell(c, V, T, 1.)
+    with big(c) as p: RB.crater(p, V, -142, 9., 62, 6, 0, 0., 1., CELL_)   # where his fist went in
+    a = AT[27] - st2('sugar'); dn = ease((q - .2) / 1.1); f = ease((q - a + .3) / .6); t = lev(27, T)
     man(c, V, 'kaen', DX, 1, dict(seq([(0, dict(P(), prop=None, lean=3, head=6)), (1, dict(KNEEL, head=9))], dn), mood='sad' if q < a + .5 else 'calm', look=(.6, -.3) if q < a else (.7, .4), blink=blink(T, 4), wind=.05, cuff=1), T, 0, WARM, .45, -.4)
     h = (-55, 34 + 4 * f); kg(c, V, T, near=h, far=(-50, 24), hold=lambda p, h: (p.part(p.path([(h[0] - 13, h[1] - 2), (h[0] - 9, h[1] - 6), (h[0] - 4, h[1] - 3), (h[0] - 8, h[1] + 1)]), 'white', 1, .5)) if f > .3 else None, lid=.8, look=(-.9, -.1), brow=.9, talk=t, smile=.8, tilt=3 * f, tone=WARM)
     with world(c, V) as p: tea(p, T, 2); steam(p, TX - 14, 26, T); steam(p, TX - 5, 26, T + 2)
@@ -261,12 +271,12 @@ def wrong(c, u, q, T):   # a fist through a drop of water, and through the wall 
     with world(c, V) as p:
         if h < 0: drip(p, 8, 60 + 300 * max(0, -h) ** 2 * 1.2)
         elif h < .5: [p.fill(p.path([v2(8, 60) + A(g) * (6 + 90 * h * k), v2(8, 60) + A(g + 5) * (10 + 110 * h * k), v2(8, 60) + A(g - 5) * (10 + 110 * h * k)]), (190, 226, 255), 1 - 2 * h) for g, k in zip(range(0, 360, 24), np.random.default_rng(1).uniform(.5, 1.3, 15))]
-        if h > .03: W0 = v2(66, 62); r = 36 * min(1, h / .06); g_ = np.random.default_rng(4).uniform(.62, 1.12, 26); hole = p.path([W0 + A(i * 360 / 26) * r * g_[i] for i in range(26)]); p.fill(hole, (3, 3, 8)); p.clip(hole); p.glow(*W0, 52, (255, 60, 24), 1.5 * ease((h - .4) / .5)); c.restore(); p.stroke(hole, 2.6, WALL_[3], 1, 0); [p.stroke([W0 + A(a) * r * .95, W0 + A(a + 6) * r * 1.35, W0 + A(a - 3) * r * 1.7], .9, WALL_[0], 1, 0) for a in (20, 75, 130, 200, 260, 320)]
+        if h > .03: W0 = v2(66, 62); r = 36 * min(1, h / .06); hole = p.path([W0 + a for a in HOLE(r)]); p.fill(hole, (3, 3, 8)); p.clip(hole); p.glow(*W0, 52, (255, 60, 24), 1.5 * ease((h - .4) / .5)); c.restore(); p.stroke(hole, 2.6, WALL_[3], 1, 0); [p.stroke([W0 + A(a) * r * .95, W0 + A(a + 6) * r * 1.35, W0 + A(a - 3) * r * 1.7], .9, WALL_[0], 1, 0) for a in (20, 75, 130, 200, 260, 320)]
     with big(c) as p: X, Y = V.at((66, 62)); h > .03 and (FX.chunks(p, V, 62, 50, h, 26, 3, 1.3, 6, CELL_[:3]), FX.puffs(p, X, Y, 150, h / .8, 14, 2, -.3, .3, ((30, 32, 52), (66, 72, 104), (112, 122, 160), (170, 182, 214)), size=.17)); p.glow(240, 330, 300, (230, 40, 24), .8 * ease((h - .4) / .5) * (.7 + .3 * np.sin(T * 9)))
     big_hit('echo', h, *V.at((10, 60)))
 def lesson(c, u, q, T):   # KING: Your hate is loud, boy. Keep it. But pour the tea without a sound.
     t = lev(28, T); V = View(12, 12, 1.18 + .06 * u); cell(c, V, T, 1., 1); a = AT[28] - st2('lesson') + d_(28) * .55; g = ease((q - a) / .5); r = 24 * ease((q - a - .5) / .4); tr = .8 * np.sin(T * 34) * (g > .6); X_ = v2(DX, 0)
-    h = (24, 38 + tr); man(c, V, 'kaen', DX, 1, dict(KNEEL, nh=(lerp(14, 27, g), lerp(27, 40, g) + tr), fh=(16, 26), lean=6 + 6 * g, mood='guilt' if q < a else 'strain', look=(.6, .5 if q < a else -.5), wind=.05, cuff=1), T, 0, WARM, .45, -.4)
+    h = (24, 38 + tr); man(c, V, 'kaen', DX, 1, dict(KNEEL, nh=(lerp(14, 27, g), lerp(27, 40, g) + tr), fh=(16, 26), lean=6 + 6 * g, mood='guilt' if q < a else 'strain', look=(.6, .5 if q < a else -.5), wind=.05, cuff=1), T, 0, CELL_MAN, .45, -.4)
     kg(c, V, T, near=(-40, 52), far=(-52, 24), hold=lambda p, h: cup(p, h[0] - 9, h[1] + 1, 1.2), lid=.78, look=(-.8, .0), brow=.6, talk=t, smile=.7, tilt=2 * np.sin(T * .8), tone=WARM, u=(-1, .1))
     with world(c, V) as p:
         tea(p, T, 1, tea_=g > .9); gx = v2(DX + 28, 41 + tr)
@@ -310,35 +320,45 @@ def drop(c, u, q, T):   # the fist stops against it. The drop sits down on his h
     if h > 0: big_hit('focus', h, *V.at((X, Y)), .7)
 def quiet(c, u, q, T):   # he pours. Not a sound
     V = View(12, 12, 1.18 + .05 * u); cell(c, V, T, 1., 4600); g = ease(q / .7); r = 24 * ease((q - .6) / .5); a = ease((q - 1.9) / .7)
-    man(c, V, 'kaen', DX, 1, dict(KNEEL, nh=(lerp(14, 27, g), lerp(27, 40, g)), lean=6 + 4 * g, mood='calm' if a < .5 else 'smile', look=(.6, -.5) if a < .5 else (.7, .4), wind=.05, cuff=1), T, 0, WARM, .45, -.4)
+    man(c, V, 'kaen', DX, 1, dict(KNEEL, nh=(lerp(14, 27, g), lerp(27, 40, g)), lean=6 + 4 * g, mood='calm' if a < .5 else 'smile', look=(.6, -.5) if a < .5 else (.7, .4), wind=.05, cuff=1), T, 0, CELL_MAN, .45, -.4)
     kg(c, V, T, near=(-30, 30), far=(-52, 24), lid=.2 + .6 * a, look=(-.8, -.5), brow=.6 + .7 * a, smile=.4 + a, tilt=4 * a, tone=WARM)
     with world(c, V) as p: tea(p, T, 1); gx = v2(DX + 28, 41); c.save(); c.translate(2 * float(gx[0]), 0); c.scale(-1, 1); kettle(p, gx[0], gx[1] - 4, .8, r); c.restore(); tp = spout((gx[0] + 3, gx[1]), r, .8); r > 14 and p.stroke([(2 * gx[0] - tp[0], tp[1]), (TX - 14, 25)], .9, (200, 130, 70)); steam(p, TX - 14, 27, T)
     with big(c) as p: bokeh(p, T, 0, (255, 190, 110), 26, .7)
 # ---- 4 the last cup
 def thin(p, V, T, a, x=KX): [p.dot(X, Y, .6 + 1.3 * k, (236, 220, 214), a * (1 - v)) for g, b, k in np.random.default_rng(9).uniform(0, 1, (70, 3)) for v in [(T * (.18 + .2 * k) + g) % 1] for X, Y in [V.at((x - 60 + 130 * b + 10 * np.sin(T + 9 * g), 20 + 150 * g + 70 * v))]]
-def last(c, u, q, T):   # he is thin as smoke. He pushes it over: it has a crack
-    V = View(10, 10, 1.22 + .10 * ease(u)); cell(c, V, T, .9, 5200); f = ease((q - 1.0) / 1.3); x = lerp(TX + 6, TX - 14, f); man(c, V, 'kaen', DX, 1, dict(KNEEL, mood='worry', look=(.7, .3) if q < 1.4 else (.6, -.5), wind=.05, cuff=1, blink=blink(T, 5)), T, 0, WARM, .45, -.4)
+def set_(p, cushion=0.):   # the same things in every shot of the last cup, behind him: the teapot, and under him a red cushion. cushion = how much of him lies on it
+    kettle(p, TX + 2, 40, 1., 0); q_ = p.path([(KX - 44, 0), (KX - 48, 7), (KX - 30, 12), (KX + 24, 12), (KX + 44, 7), (KX + 42, 0)], 1); p.part(q_, ((40, 14, 24), (92, 30, 44), (146, 54, 60), (214, 120, 100)), 4, 1.2); p.stroke([(KX - 30, 9), (KX, 7.4), (KX + 28, 9)], .8, (60, 18, 30)); h = 4.4 * cushion; h > .2 and p.part(p.path([(KX - 24, 11), (KX - 8, 11 + h), (KX + 12, 10.6 + h), (KX + 24, 11)], 1), ASH, 1.6, .5, .5)
+def last(c, u, q, T):   # he is thin as smoke. He pushes it over: it has a crack. Close, on the cup and who it is for
+    V = aim(-12, 36, 2.75 + .15 * ease(u), 140); cell(c, V, T, .9, 5200); f = ease((q - 1.0) / 1.3); x = lerp(TX + 6, TX - 14, f); man(c, V, 'kaen', DX, 1, dict(KNEEL, mood='worry', look=(.7, .3) if q < 1.4 else (.6, -.5), wind=.05, cuff=1, blink=blink(T, 5)), T, 0, CELL_MAN, .45, -.4)
+    with world(c, V) as p: set_(p)
     kg(c, V, T, near=(x - KX + 14, 25), far=(-36, 24), lid=.55, look=(-.8, -.3), brow=1., smile=.6, tilt=5, lean=6, tone=PALE, alpha=.74, sh=.15, u=(-1, -.1))
     with world(c, V) as p: table(p, TX); candle(p, TX + 18, 17, T, .8); cup(p, x, 17, 1.05, 1, 1); steam(p, x, 26, T, .6)
     with big(c) as p: thin(p, V, T, .8); bokeh(p, T, 0, (255, 190, 110), 22, .6)
-def bye(line, s0, al):
-    def f(c, u, q, T):
-        t = lev(line, T); V = aim(46, 134, s0 + .2 * u, 122); cell(c, V, T, .8); kg(c, V, T, near=(-28, 28), far=(-50, 24), lid=.62 if line == 29 else .7, look=(-.9, -.1), brow=1.2, talk=t * .8, smile=.5 + .6 * (line == 30), tilt=4 + 2 * np.sin(T * .8), tone=PALE, alpha=al - .10 * u, sh=0)
-        with big(c) as p: thin(p, V, T, 1.); bokeh(p, T, 0, (255, 190, 110), 22, .6)
-    return f
-def ash_(c, u, q, T):   # a big hand on his hair, and then nobody
-    V = View(6, 10, 1.24); cell(c, V, T, .75, 5200); w = ease((q - 1.3) / 2.6); y = lerp(250, -30, w)   # above this line he is already gone
-    man(c, V, 'kaen', DX, 1, dict(KNEEL, lean=8, head=8, mood='sad' if q < 1.2 else 'hurt', look=(.7, .5), wind=.05 + .15 * w, cuff=1), T, 0, WARM, .45, -.4); X0_, Y_ = V.at((KX, y)); c.save(); P0 = [(-20, 290), (500, 290)] + [(x, Y_ + 7 * np.sin(x * .09 + T * 3) + 4 * np.sin(x * .31)) for x in range(500, -21, -10)]; q_ = skia.Path(); q_.addPoly([skia.Point(float(a) * 4, float(b) * 4) for a, b in P0], True); c.clipPath(q_, True); kg(c, V, T, near=(-84, 84), far=(-50, 24), lid=.3, look=(-.9, -.3), brow=1.2, smile=1., tilt=7, lean=12, tone=PALE, alpha=.72, sh=0, x=KX - 26, u=(-1, -.35), grip=0); c.restore()
-    with world(c, V) as p: table(p, TX); candle(p, TX + 18, 17, T, .8, -3 * w); cup(p, TX - 14, 17, 1.05, 1, 1)
+def bye1(c, u, q, T):
+    t = lev(29, T); V = aim(46, 134, 2.4 + .2 * u, 122); cell(c, V, T, .8); kg(c, V, T, near=(-28, 28), far=(-50, 24), lid=.62, look=(-.9, -.1), brow=1.2, talk=t * .8, smile=.5, tilt=4 + 2 * np.sin(T * .8), tone=PALE, alpha=.80 - .10 * u, sh=0)
+    with big(c) as p: thin(p, V, T, 1.); bokeh(p, T, 0, (255, 190, 110), 22, .6)
+def bye2(c, u, q, T):   # the same words, but past Dain, who hears them
+    t = lev(30, T); V = aim(18, 120, 1.9 + .1 * u, 122); cell(c, V, T, .8); kg(c, V, T, near=(-28, 28), far=(-50, 24), lid=.7, look=(-.9, -.4), brow=1.2, talk=t * .8, smile=1.1, tilt=4 + 2 * np.sin(T * .8), tone=PALE, alpha=.74 - .10 * u, sh=0)
+    with big(c) as p: thin(p, V, T, 1.); bokeh(p, T, 0, (255, 190, 110), 22, .6)
+    man(c, aim(-7, 54, 3.3 + .1 * u, 186), 'kaen', -47, 1, dict(KNEEL, head=-8, mood='sad', look=(.8, .9), wind=.05, cuff=1, blink=blink(T, 5)), T, 0, CELL_MAN, 0)
+def grains(c, V, q):   # each grain leaves when the line has reached it
     with big(c) as p:
-        for a, b, k in np.random.default_rng(14).uniform(0, 1, (260, 3)):   # each grain leaves when the line has reached it
+        for a, b, k in np.random.default_rng(14).uniform(0, 1, (260, 3)):
             h0 = 215 * b; t0 = 1.3 + 2.6 * float(np.interp((250 - h0) / 280, [0, 1], [.12, .9])); s = q - t0
-            if s > 0: wd = 42 if h0 > 130 else 78; x, yy = V.at((KX - 26 - wd + 2 * wd * a - 40 * s * (.4 + k) + 7 * np.sin(4 * s + 9 * a), h0 + 34 * s * (.3 + k))); p.dot(x, yy, (.8 + 1.7 * k) * max(0, 1 - s / 3), (238, 224, 216) if k < .7 else (255, 206, 120), .95)
-def alone(c, u, q, T):   # DAIN (telling): They sent me down there to kill him.
-    V = View(8 + 8 * u, 14, 1.35 - .16 * ease(u)); cell(c, V, T, .7, 5200); man(c, V, 'kaen', DX, 1, dict(KNEEL, nh=(17, 34), fh=(20, 33), lean=9, head=13, mood='sad', look=(.4, -1), wind=.04, cuff=1, blink=blink(T, 5)), T, 0, WARM, .45, -.4)
-    with world(c, V) as p:
-        g = v2(DX, 0) + F2.grip(dict(KNEEL, nh=(17, 34), lean=9)); cup(p, g[0] + 3.4, g[1] - 1, .95, 1, 1); q_ = p.path([(KX - 44, 0), (KX - 48, 7), (KX - 30, 12), (KX + 24, 12), (KX + 44, 7), (KX + 42, 0)], 1); p.part(q_, ((40, 14, 24), (92, 30, 44), (146, 54, 60), (214, 120, 100)), 4, 1.2); p.stroke([(KX - 30, 9), (KX, 7.4), (KX + 28, 9)], .8, (60, 18, 30)); p.part(p.path([(KX - 24, 11), (KX - 8, 15.5), (KX + 12, 15), (KX + 24, 11)], 1), ASH, 1.6, .5, .5); table(p, TX); candle(p, TX + 18, 17, T, .8); kettle(p, TX + 2, 40, 1., 0)
-    with big(c) as p: bokeh(p, T, 0, (255, 190, 110), 22, .6)
+            if 0 < s < 3: wd = 42 if h0 > 130 else 78; x, yy = V.at((KX - 26 - wd + 2 * wd * a - 40 * s * (.4 + k) + 7 * np.sin(4 * s + 9 * a), h0 + 34 * s * (.3 + k))); p.dot(x, yy, (.8 + 1.7 * k) * max(0, 1 - s / 3), (238, 224, 216) if k < .7 else (255, 206, 120), .95)
+REACH = dict(KNEEL, nh=(34, 25), fh=(33, 23), lean=24, head=9)   # both hands at the cup on the table
+def ash_(c, u, q, T):   # a big hand on his hair, and then nobody. Dain reaches for the cup
+    V = View(6, 10, 1.24); cell(c, V, T, .75, 5200); w = ease((q - 1.3) / 2.6); y = lerp(250, -30, w)   # above this line he is already gone
+    man(c, V, 'kaen', DX, 1, dict(seq([(0, dict(KNEEL, lean=8, head=8)), (3.9, dict(KNEEL, lean=8, head=8)), (4.95, REACH)], q), mood='sad' if q < 1.2 else 'hurt', look=(.7, .5 if q < 3.9 else -.6), wind=.05 + .15 * w, cuff=1), T, 0, CELL_MAN, .45, -.4)
+    with world(c, V) as p: set_(p, ease((q - 3.) / 1.))
+    X0_, Y_ = V.at((KX, y)); c.save(); P0 = [(-20, 290), (500, 290)] + [(x, Y_ + 7 * np.sin(x * .09 + T * 3) + 4 * np.sin(x * .31)) for x in range(500, -21, -10)]; q_ = skia.Path(); q_.addPoly([skia.Point(float(a) * 4, float(b) * 4) for a, b in P0], True); c.clipPath(q_, True); kg(c, V, T, near=(-84, 84), far=(-50, 24), lid=.3, look=(-.9, -.3), brow=1.2, smile=1., tilt=7, lean=12, tone=PALE, alpha=.72, sh=0, x=KX - 26, u=(-1, -.35), grip=0); c.restore()
+    with world(c, V) as p: table(p, TX); candle(p, TX + 18, 17, T, .8, -3 * w); cup(p, TX - 14, 17, 1.05, 1, 1)
+    grains(c, V, q)
+def alone(c, u, q, T):   # DAIN (telling): They sent me down there to kill him. The picture runs on from the one before: he takes the cup to him
+    e = ease(u); V = View(6 + 10 * e, 10 + 4 * e, 1.24 - .05 * e); cell(c, V, T, .75 - .05 * e, 5200); h = ease((q - .1) / .9); D_K = seq([(0, REACH), (1, dict(KNEEL, nh=(17, 34), fh=(20, 33), lean=9, head=13))], h); man(c, V, 'kaen', DX, 1, dict(D_K, mood='sad', look=(.4, -1), wind=.04, cuff=1, blink=blink(T, 5)), T, 0, CELL_MAN, .45, -.4)
+    with world(c, V) as p: set_(p, 1.); table(p, TX); candle(p, TX + 18, 17, T, .8, -3 * (1 - h)); g = v2(DX, 0) + F2.grip(D_K); k = ease(h / .3); cup(p, *(v2(TX - 14, 17) * (1 - k) + (g + (3.4, -1)) * k), lerp(1.05, .95, k), 1, 1)
+    grains(c, V, q + n_('ash'))
+    with big(c) as p: bokeh(p, T, 0, (255, 190, 110), 22, .6 * e)
 def friend(c, u, q, T):   # He was the best friend I ever had
     V = View(40, 0, 2.2)
     with soft(c, 9): cell(c, V, T, .9)
@@ -353,7 +373,7 @@ KNOCK = 2.65; N8 = 4 * BT
 SHOTS2 = [('doors', 4.2, doors), ('meet', 4.6, meet), ('pour', 2.7, pour), ('count', d_(18) + 1.0, count), ('party', 1.9, party), ('stand', d_(36) + 1.7, stand), ('pity', d_(19) + 1.5, pity), ('knows', 1.9, knows), ('circle', 2.9, circle), ('ask', d_(20) + .8, ask), ('beg', d_(37) + 1.5, beg), ('lock', d_(21) + .8, lock), ('why', d_(22) + 1.6, why), ('bitter', d_(23) + .9, bitter), ('memory', d_(38) + 1.2, memory), ('thanks', d_(39) + 1.0, thanks), ('pinned', 1.65, pinned), ('held', 1.7, held), ('shut', 2.3, shut),
           ('scream', d_(40) + 1.7, scream), ('lift', 4.2, lift), ('deep', 5.2, deep), ('prison', d_(25) * .62 + .9, prison), ('loud', d_(26) + .9, loud), ('sky', d_(41) + 1.6, sky), ('sugar', d_(27) + 3.0, sugar), ('names', d_(42) + 1.3, names_),
           ('wake', 8 * BT, wake), ('wrong', 8 * BT, wrong), ('lesson', BT * round((d_(28) + 1.7) / BT), lesson), ('m10', 4 * BT, marks(2, 10, 5.2, 4.8)), ('dust0', 6 * BT, stomp(0)), ('kick0', 6 * BT, kick(0)), ('m100', 4 * BT, marks(10, 260, 4.2, 2.2)), ('duel', 10 * BT, duel), ('m999', 8 * BT, marks(260, 5200, 2.2, .86)), ('forms', 12 * BT, forms), ('drop', 12 * BT, drop), ('dust1', 6 * BT, stomp(1)), ('kick1', 9 * BT, kick(1)), ('quiet', 4.0, quiet),
-          ('last', 3.6, last), ('bye1', d_(29) + .7, bye(29, 2.4, .80)), ('bye2', d_(30) + .8, bye(30, 2.9, .74)), ('ash', 5.0, ash_), ('alone', d_(31) * .55 + 1.4, alone), ('friend', d_(31) * .45 + 1.2, friend), ('three', WORD[43] + .5, three), ('cold', d_(43) - WORD[43] + 1.9, cold)]
+          ('last', 3.6, last), ('bye1', d_(29) + .7, bye1), ('bye2', d_(30) + .8, bye2), ('ash', 5.0, ash_), ('alone', d_(31) * .55 + 1.4, alone), ('friend', d_(31) * .45 + 1.2, friend), ('three', WORD[43] + .5, three), ('cold', d_(43) - WORD[43] + 1.9, cold)]
 NM = [s[0] for s in SHOTS2]; T0_ = np.cumsum([0] + [s[1] for s in SHOTS2]); LEN2 = float(T0_[-1]); st2 = lambda n: float(T0_[NM.index(n)]); n_ = lambda n: SHOTS2[NM.index(n)][1]
 SAY2 = [(st2('count') + .35, 18), (st2('stand') + 1.0, 36), (st2('pity') + .55, 19), (st2('ask') + .25, 20), (st2('beg') + .3, 37), (st2('lock') + .3, 21), (st2('why') + .7, 22), (st2('bitter') + .3, 23), (st2('memory') + .3, 38), (st2('thanks') + .55, 39), (st2('held') + .55, 24), (st2('scream') + 1.0, 40), (st2('prison') - d_(25) * .38 + .3, 25), (st2('loud') + .35, 26), (st2('sky') + .6, 41), (st2('sugar') + 1.7, 27), (st2('names') + .3, 42), (st2('lesson') + .5, 28), (st2('bye1') + .25, 29), (st2('bye2') + .2, 30), (st2('alone') + 1.0, 31), (st2('three') + .5, 43)]; AT = {i: t for t, i in SAY2}
 INK2 = dict(nar=(255, 255, 255), dain=(150, 200, 255), aldric=(255, 224, 120), king=(236, 190, 150), mirelle=(190, 226, 255))

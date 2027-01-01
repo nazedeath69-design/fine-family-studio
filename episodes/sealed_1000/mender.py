@@ -34,8 +34,8 @@ def closed(c, u, q, T):   # RUNA: We're closed. Unless you broke something. / DA
     a, b = at_(51, 'm_closed'), at_(52, 'm_closed'); up = q > a + d_(51) * .45; g = ease((q - b + .7) / .5); V = aim(24, 48, 2.15 + .15 * u, 150)
     pair(c, V, T, dict(mood='talk' if lev(51, T) > .2 else 'smile' if up else 'focus', look=(.8, .4) if up else (.5, -1), head=0 if up else 12), dict(look=(.8, -.5), mood='talk' if lev(52, T) > .2 else 'sad' if g > .3 else 'calm', nh=(lerp(9, 24, g), lerp(40, 46, g)), fh=(lerp(5, 22, g), lerp(38, 45, g)), under=mug(27, 45, tea=0, crack=1) if g > .4 else None, lean=3 * g), hold=lambda p, *a: bowl(p, 18, 39, .8, 'jade', 1, 1))
 def drank(c, u, q, T):   # RUNA: Who drank from this? / DAIN: A friend.
-    b = at_(54, 'm_drank'); V = aim(24, 54, 2.35 + .25 * ease(u), 150)
-    pair(c, V, T, dict(mood='talk' if lev(53, T) > .2 else 'calm' if q < .5 else 'sad', look=(.6, -1) if q < b - .7 else (.8, .6), head=10 if q < b - .7 else 0, nh=(18, 44 + 1.4 * np.sin(q * 2)), fh=(20, 43)), dict(look=(.7, -1), mood='talk' if lev(54, T) > .2 else 'sad', head=8), hold=mug(20, 43.6, tea=0, crack=1))
+    b = at_(54, 'm_drank'); V = aim(RX - 6, 58, 3.9 + .2 * u, 150) if q < b - .7 else aim(DX_ + 15, 62, 3.4 + .2 * u, 150); g = ease(q / .45)   # two close pictures: her with the cup, then him
+    pair(c, V, T, dict(mood='talk' if lev(53, T) > .2 else 'calm' if q < .5 else 'sad', look=(.6, -1) if q < b - .7 else (.8, .6), head=10 if q < b - .7 else 0, nh=(18, 44 + 1.4 * np.sin(q * 2)), fh=(20, 43)), dict(look=(.7, -1), mood='talk' if lev(54, T) > .2 else 'sad', head=8, nh=(lerp(24, 9, g), lerp(46, 40, g)), fh=(lerp(22, 5, g), lerp(45, 38, g))), hold=mug(20, 43.6, tea=0, crack=1))
 def well(c, u, q, T):   # RUNA: Then I'll do it well. Can you sweep?
     a = at_(55, 'm_well'); m = a + d_(55) * .58; k = ease((q - m) / .3); V = aim(24, 54, 2.6, 150)
     pair(c, V, T, dict(mood=('talk' if lev(55, T) > .2 else 'smile') if q < m else 'joy' if lev(55, T) > .15 else 'smug', look=(.8, .5), head=lerp(4, -5, k), nh=(18, 42), fh=(20, 41)), dict(look=(.7, 0), mood='calm'), hold=mug(20, 41.6, tea=0, crack=1))
@@ -47,7 +47,7 @@ def gift(c, u, q, T):   # RUNA: It came with the yard ... She holds out an old b
 def seven(c, u, q, T):   # close on the seals: one rule, seven
     V = View(20, 0, 2.2)
     with soft(c, 14): YARD['day'](c, V, T)
-    OA.upright(c, 236, 290 + 50 * u, 3.3, broom, -8, t=T, seals=7, w=.3 + .3 * np.sin(T * 2)); snow(c, V, T)
+    OA.upright(c, 236, 290 + 50 * u, 3.3, lambda p, **k: (broom(p, **k), OA.grip_(p)), -8, t=T, seals=7, w=.3 + .3 * np.sin(T * 2)); snow(c, V, T)
 def nobody(c, u, q, T):   # Nobody knows what it means. He does
     V = View(60, 0, 2.2); t = at_(56, 'm_nobody') + d_(56)
     with soft(c, 10): YARD['day'](c, V, T)
@@ -80,6 +80,8 @@ def choose(c, u, q, T):   # no trick is fast enough
 # ---- after it
 def dust(c, u, q, T):   # he sweeps. He turns round. RUNA: That was a lot of dust
     a = at_(61, 'm_dust'); t = a - 1.5; f = q > t; V = aim(-16, 50, lerp(1.3, 1.62, ease(q / 3.)), 150); PL.yard(c, V, T)
+    with big(c) as p: OA.RB.crater(p, V, 178, 9., 150, 5, 0, 0, 1., OA.RB.COLD_)
+    who(c, V, 'pim', -88, 1, dict(P(), nh=(16, 40), fh=(13, 38), mood='shock' if q < t else 'smile', look=(.8, .2), wind=.1), T, 16, NIGHT_, .4)   # she is safe, and holds on to RUNA
     with world(c, V, 74, 10) as p: r = np.random.default_rng(5); [p.part(p.path([v2(x, y) + A(w + 60 * z) * (2.4 + 3.4 * z) * (1, .8) * m for w, m in zip(range(0, 360, 60), (1, .8, 1.1, .85, 1, .9))]), ((14, 18, 40), (52, 66, 104), (104, 124, 166), (206, 224, 250)), 3, .8) for x, y, z in sorted([((a_ - .5) * 100, 2 + 17 * b_ * (1 - abs(a_ - .5) * 2), d) for a_, b_, d in r.uniform(0, 1, (70, 3))], key=lambda o: -o[1])]
     who(c, V, 'runa', -62, 1, dict(P(), nh=(16, 54), fh=(18, 52), mood='shock' if q < a - .2 else 'talk' if lev(61, T) > .2 else 'worry' if q < a + d_(61) + .4 else 'smug', look=(.8, .5) if q < a - .6 else (.8, .1), wind=.12), T, 0, NIGHT_, .5, hold=lambda p, *z: bowl(p, 18, 52, .8, 'jade', 1, 1))
     s = RE.sweeping(q, T, t - .2); man(c, V, 'kaen', 22, 1 if not f else -1, later(dict(P(), **(s if not f else {}), yaw=turn_(q, t)), BRM(6), T, **({} if not f else dict(nh=(14, 50), fh=(9, 38), ang=lerp(-58, 80, ease((q - t) / .45)) if q < t + .45 else 80)), mood='calm' if not f else 'shock' if q < a else 'guilt', look=(.4, -.7) if not f else (.8, .2) if q < a + d_(61) else (-.8, .3)), T, 0, NIGHT_, .5)

@@ -201,7 +201,7 @@ def word(c, u, q, T):   # DAIN (telling): They hadn't forgotten me. He gives the
 def parade(c, u, q, T):   # the real heroes. Young, shining, and every window shouts their names
     v = STEP_ * .92; x = v * q; V = View(2 + 30 * q, 7, 1.04); bg(c, V, T, 1., -3400); a = x - 112; crowd(c, V, T, 88, -300, 420, 27, 3, a + 60); crowd(c, V, T, 60, -300, 420, 31, 0, a + 60); road(c, V, T)
     flowers(c, V, T, q, far=1)
-    for who, dx, z, f, k in (('voss', -262, 14, .37, dict(mood='focus', look=(.3, 0))), ('seris', -130, 4, .62, dict(mood='smile', look=(.2, .1), nh=(17, 55))), ('aldric', 0, -4, 0, dict(mood='smile', nh=(15, 54), fh=(25 + 6 * np.sin(T * 7), 93), head=-4, look=(.6, .1)))): rider(c, V, who, a + dx, T, .92 * q + f, z, SUNNY, **k)
+    for who, dx, z, f, k in (('seris', -262, 4, .62, dict(mood='smile', look=(.2, .1), nh=(17, 55))), ('voss', -130, 14, .37, dict(mood='focus', look=(.3, 0))), ('aldric', 0, -4, 0, dict(mood='smile', nh=(15, 54), fh=(25 + 6 * np.sin(T * 7), 93), head=-4, look=(.6, .1)))): rider(c, V, who, a + dx, T, .92 * q + f, z, SUNNY, **k)
     flowers(c, V, T, q); heads(c, T, ((-4, 352, 1.5), (60, 372, 1.6), (430, 366, 1.6), (492, 350, 1.55)), 4, -5 * q + 12)
     with big(c) as p: p.glow(100, -10, 260, (255, 232, 170), .30); fame.confetti(p, T * 1.2, 70)
 def road(c, V, T):   # what has already been thrown
@@ -220,7 +220,7 @@ def wave(c, u, q, T):   # ALDRIC, a little from below. A hero's smile
 GH = ((244, 38), (260, 41), (275, 54), (286, 72), (292.5, 94), (293.5, 114), (291.5, 132), (294, 146), (300, 152))   # the one grey hair: from the parting down the temple with all the others, and only its tip stands off
 def hair_(p, P_, k=1.): P_ = [v2(*a) for a in P_]; n = len(P_); w = np.interp(np.arange(n), (0, 2, n - 3, n - 1), (.5, 1, 1, .15)) * k; p.fill(p.tube(P_, w * 1.9 + .25 * k), (74, 66, 96)); p.fill(p.tube(P_, w * 1.25), (186, 196, 220)); p.fill(p.tube([a + (.35 * k, -.35 * k) for a in P_], w * .5), (255, 255, 255))
 def gauntlet(p, x, y, k=1., rot=0., pinch=1.):   # his hand in leather and steel; (x, y) = where finger and thumb meet. y down
-    c = p.c; c.save(); c.translate(float(x), float(y)); c.scale(k, k); c.rotate(float(rot)); g = 5 * (1 - pinch); f_ = lambda P_, r, dk=0: (p.part(p.tube(P_, r), 'leather', 2, .8, 1.6, dk=dk), [p.part(p.tube([v2(*a) * .82 + v2(*b) * .18, v2(*a) * .3 + v2(*b) * .7], (s * 1.02, s * 1.04)), 'steel', 1.4, .7, 1.2, dk=dk) for a, b, s in zip(P_[1:], P_[2:], r[1:])])
+    c = p.c; c.save(); c.translate(float(x), float(y)); c.scale(k, k); c.rotate(float(rot)); g = 5 * (1 - pinch); f_ = lambda P_, r, dk=0: p.part(p.tube(P_, r), 'leather', 2, .8, 1.6, dk=dk)   # the brown glove he waves with
     p.part(p.path([(74, 56), (96, 34), (170, 92), (420, 330), (330, 420), (118, 144)], 0), 'steel', 8, 2, 2.4); [p.stroke([(70 + d, 66 + 1.04 * d), (106 + d * 1.05, 38 + .82 * d)], 1.6, M['steel'][0], .7) for d in (16, 34, 54, 78, 104)]; p.stroke([(72, 60), (99, 31)], 7, M['gold'][0]); p.stroke([(72, 60), (99, 31)], 4.6, M['gold'][2]); [f_([(70 + 3 * i, 22 + 3 * i), (56 + 8 * i, -4 + 2 * i), (34 + 13 * i, -22 + 3 * i), (22 + 16 * i, -26 + 5 * i)], (8.4, 7.6, 6.6, 5), i > 1) for i in (2, 1, 0)]
     f_([(66, 52), (46, 40 + g), (22, 22 + g), (2, 3 + g)], (10, 8.6, 7.2, 5.4)); f_([(62, 26), (40, 6 - g), (18, -5 - g), (0, -2 - g)], (9, 8, 7, 5.2)); q = p.path([(50, 20), (72, 8), (98, 24), (100, 48), (80, 66), (56, 54)], 1); p.part(q, 'steel', 5, 1.6, 2.2); p.stroke([(56, 22), (74, 14), (94, 27)], 1.8, M['gold'][2]); c.restore(); return q
 def grey(c, u, q, T):   # one grey hair in the gold. He pulls it out, and he is frightened
@@ -243,7 +243,7 @@ def low(c, u, q, T):   # ALDRIC (low): The gold has stopped. The smile stays on 
     t = lev(48, T); n = AT[48] - st_('low') + WORD[48] - 1.15; x = STEP_ * .62 * q; b = ease((q - .05) / .6)
     if q < n:
         V = aim(x + 56, 134, 1.96 + .08 * u, 124); bg(c, V, T, 1., 2500); crowd(c, V, T, 96, x - 130, x + 240, 27, 9, x + 40)
-        rider(c, V, 'voss', x + 88, T, .62 * q + .4, 26, SUNNY, hl=-6, mood='calm' if q < 1.1 else 'worry' if q > n - .8 else 'focus', look=(-.9, -.1), lean=0, head=-3 * b)
+        up_ = 44 * (1 - ease(q / 1.5)); rider(c, V, 'voss', x + 88 - up_, T, .62 * q + .4 - up_ / STEP_, 26, SUNNY, hl=-6, mood='calm' if q < 1.1 else 'worry' if q > n - .8 else 'focus', look=(-.9, -.1), lean=0, head=-3 * b)
         rider(c, V, 'aldric', x - 8, T, .62 * q, -4, SUNNY, hl=-24, mood='mask' if t < .12 else 'mask2', lean=4 + 19 * b, bend=12 * b, head=-9 * b, look=(1., .1), nh=(20, 54), fh=(26, 46), blink=0); flowers(c, V, T, q, 6); motes(c, V, T, 26); return
     k = q - n; sunblur(c, View(x, 24, 2.2), T, 10, lambda: crowd(c, View(x, 24, 2.2), T, 40, x - 120, x + 130, 30, 9)); face(c, 'aldric', -6, 9 - 4 * k / 3, 1.10 + .03 * k, DIM(.06, .30, (50, 16, 60)), (255, 236, 170), lid=.9 if (k * .8) % 1 < .93 else .0, brow=.9, look=6 if k < 1.5 else 3, mouth=1 if t > .22 else 3); motes(c, None, T, 14)
 BLUE = ((170, 214, 255), .30), ((60, 90, 200), .22), ((14, 16, 60), .46)

@@ -12,7 +12,10 @@ SAY4 = sorted((st4(n) + t, i) for m in (mender, luck, seasons) for n, t, i in m.
 INK2.update(runa=(255, 224, 150), gao=(170, 222, 255))
 def final4(T):
     q = T - st4('golem'); OA.LEN = LEN4
-    if 0 <= q < n4('golem'): return OLD(G0 + q)
+    if 0 <= q < n4('golem'):
+        OA.PIM = lambda c, V, T: mender.who(c, V, 'pim', -116, 1, mender.P(hip=(0, 15), lean=18, nf=(-15, 0), ff=(7, 0), nh=(17, 22), fh=(14, 24), prop=None, mood='fear', look=(.8, .6), wind=.2), T, 16, mender.NIGHT_, .4)
+        try: return OLD(G0 + q)
+        finally: OA.PIM = lambda c, V, T: 0
     old = P2.SHOTS2, P2.T0_, P2.SAY2; P2.SHOTS2, P2.T0_, P2.SAY2 = SHOTS4, T04, SAY4
     try: return P2.final2(T)
     finally: P2.SHOTS2, P2.T0_, P2.SAY2 = old

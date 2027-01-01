@@ -61,6 +61,8 @@ Short rules from the research, and where each one lives in the code. ✔ = page 
 |---|---|
 | on the road, adventure | `adventure_woodland`, `adventure_sky` |
 | a quiet evening, sad | `night_calm`, `sad_piano` |
+| a wedding dance, 3/4 | `waltz_witches`: one bar = 1.800 s exactly, soft from bar 24, loud from bar 32; cut on the bar |
+| a feast, merry | `feast_king` |
 | mystery, something is wrong | `threat_drone`, `suspense` |
 | a normal fight | `fight_commodus`, `fight_drums` |
 | the boss appears, boss fight | `boss_descent`, `boss_loop`, `boss_battle` |

@@ -233,11 +233,12 @@ def sweep(c, u, q, T):
         w = np.sin(min(q, 1.6) * 5.6); [FX.puffs(p, *V.at((-42 - 8 * i, 1)), 20 * V.s, (q - t_) / .5, 7, i, -.5, .3, COLD, size=.2, flat=.3) for i, t_ in enumerate((.2, 1.3))]
     snow(c, V, T); moonrim(c, V, T)
     if .15 < q < 1.6: text(c, '1,000 YEARS LATER', 'CinzelDecorative-Black.ttf', 84, 960, 170, (244, 248, 255), (8, 12, 40), 14, a=ease((q - .15) / .25) * (1 - ease((q - 1.35) / .25)), track=5)
+def grip_(p): sl = p.part(p.tube([(48, -14), (17, 21), (4, 29)], (12, 8.4, 6)), 'blue', 3, .9); p.folds(sl, [[(30, 16), (18, 14), (12, 16)], [(38, 2), (26, 4), (20, 2)]], 'blue', 1.6); p.part(p.tube([(9, 25.4), (4.4, 28)], (6.2, 5.8)), 'wrap', 1.4, .5); p.part(p.tube([(4, 26), (3.4, 36)], (3.4, 3.2)), 'skin', 1.2, .4); [p.part(p.tube([(3.6, 26 + 3.3 * i), (-1, 26 + 3.3 * i), (-2.8, 26.6 + 3.3 * i)], (2., 2., 1.7)), 'skin', .9, .4) for i in range(4)]; p.part(p.tube([(5, 35.4), (1.4, 38.6), (-1.6, 39)], (2.1, 1.9, 1.6)), 'skin', .9, .4)   # his hand on the broom, seen close; in the broom's own measure
 def seal(c, u, q, T):   # close: one paper seal burns
     V = View(20, 0, 2.2)
     with soft(c, 14): yard(c, V, T)
     c.drawColor(C4((6, 8, 30), .45)); b = np.clip((q - .25) / .55, 0, 1); shake(1.6 * (q > .8)); X0_, Y0_, k = 232, 290, 2.9; r = np.radians(-7); at_ = lambda v: (X0_ + k * (np.cos(r) * v[0] - np.sin(r) * v[1]), Y0_ - k * (np.sin(r) * v[0] + np.cos(r) * v[1]))
-    c.saveLayer(None, None); upright(c, X0_, Y0_, k, broom, np.degrees(r), t=T, seals=7 if b < .8 else 6); c.save(); c.translate(X0_ * 4, Y0_ * 4); c.scale(4 * k, -4 * k); c.rotate(float(np.degrees(r))); p = AN.Pen(c, -1, .45); sl = p.part(p.tube([(48, -14), (17, 21), (4, 29)], (12, 8.4, 6)), 'blue', 3, .9); p.folds(sl, [[(30, 16), (18, 14), (12, 16)], [(38, 2), (26, 4), (20, 2)]], 'blue', 1.6); p.part(p.tube([(9, 25.4), (4.4, 28)], (6.2, 5.8)), 'wrap', 1.4, .5); p.part(p.tube([(4, 26), (3.4, 36)], (3.4, 3.2)), 'skin', 1.2, .4); [p.part(p.tube([(3.6, 26 + 3.3 * i), (-1, 26 + 3.3 * i), (-2.8, 26.6 + 3.3 * i)], (2., 2., 1.7)), 'skin', .9, .4) for i in range(4)]; p.part(p.tube([(5, 35.4), (1.4, 38.6), (-1.6, 39)], (2.1, 1.9, 1.6)), 'skin', .9, .4); c.restore(); g = .3 * np.sin(np.pi * b); AN.wash(c, (((255, 200, 110), .20 + g), ((30, 40, 110), .16), ((8, 14, 50), .40)), (0, 0), (0, 1080)); c.restore()
+    c.saveLayer(None, None); upright(c, X0_, Y0_, k, broom, np.degrees(r), t=T, seals=7 if b < .8 else 6); c.save(); c.translate(X0_ * 4, Y0_ * 4); c.scale(4 * k, -4 * k); c.rotate(float(np.degrees(r))); p = AN.Pen(c, -1, .45); grip_(p); c.restore(); g = .3 * np.sin(np.pi * b); AN.wash(c, (((255, 200, 110), .20 + g), ((30, 40, 110), .16), ((8, 14, 50), .40)), (0, 0), (0, 1080)); c.restore()
     X, Y = at_((-4.6, SEALP(6) - 5))
     with big(c) as p:
         if .02 < b < 1:
@@ -261,11 +262,12 @@ def turn(c, u, q, T):   # the straw goes up in light from the hand to the tip; w
         if q > .80: z = (q - .80) / .35; z < 1 and p.glow(240, oy - (30 + 84 * ease(z)) * s, 40, (255, 255, 235), 1.); FX.star(p, 240, oy - 112 * s, 34, (q - 1.12) / .35, FX.LIGHT, 2, 4) if q > 1.12 else None; FX.ring(p, 240, 112, 240, (q - .80) / .5, 1., FX.LIGHT, .08)
     if q > 1.05: a = ease((q - 1.05) / .12); text(c, 'SEVENFOLD', 'CinzelDecorative-Black.ttf', 128, 960, 1000, lw=16, line=(30, 14, 50), grad_=((255, 252, 220), (246, 170, 60)), a=a, track=8); text(c, 'one seal burned, one star lit', 'AlegreyaSans-ExtraBold.ttf', 48, 960, 1052, (222, 232, 250), (10, 14, 44), 10, a=ease((q - 1.2) / .2))
     POST['white'] = .75 * f * (q < 1)
+PIM = lambda c, V, T: 0   # section 4 puts the girl he protects behind him
 def slash(c, u, q, T):
     CUT, HOLD = RE.CUT, RE.HOLD; t = min(q, CUT) if q < CUT + HOLD else q - HOLD; af = max(t - CUT, 0.) if q >= CUT + HOLD else t - CUT; hit = np.exp(-max(0, af) * 6) * (q >= CUT); s = .90 + .10 * ease(q / CUT) - .10 * ease(max(0, af) / .5); shake(9 * hit); V = View(58, 0, s); yard(c, V, T); f = np.clip(t / (CUT + .02), 0, 1) ** 2.6; fist = v2(-66., 226.) * (1 - f) + v2(-146., 128.) * f
     if q < CUT + HOLD: rock(c, V, T, near=tuple(fist), far=(66, 70), lean=-7 + 12 * f, eye=1., heart=0)
     else: k = ease(af / .45); rock(c, V, T, near=(-100 + 50 * k, 128 - 54 * k), far=(66, 70), lean=9 - 21 * k + 3 * np.sin(af * 9) * np.exp(-af * 3), eye=1.5 - .5 * k, broken=1, heart=1)
-    x, d, p_ = F2.pose(RE.KEYS, t); dain(c, V, x, 1, later(p_, SEVEN, T, mood='focus' if q < .3 else 'rage' if af < .35 else 'grim', look=(.5, .8 if af < .4 else 0), blink=.95 < af < 1.05, wind=.5 + 1.1 * hit), T)
+    PIM(c, V, T); x, d, p_ = F2.pose(RE.KEYS, t); dain(c, V, x, 1, later(p_, SEVEN, T, mood='focus' if q < .3 else 'rage' if af < .35 else 'grim', look=(.5, .8 if af < .4 else 0), blink=.95 < af < 1.05, wind=.5 + 1.1 * hit), T)
     a0, h0 = v2(*V.at((GX - 146, 128))), v2(*V.at((152, 150))); v = AN.unit(h0 - a0); n = v2(-v[1], v[0])
     with big(c) as p:
         if CUT - .10 < q < CUT + HOLD: tip = lambda t_, r: (lambda x, d, p: V.at((x + (F2.grip(p) + A(p['ang']) * r)[0], (F2.grip(p) + A(p['ang']) * r)[1])))(*F2.pose(RE.KEYS, max(.36, t_))); Q_ = np.linspace(t - .09, t, 12); FX.smear(p, [tip(z, 74) for z in Q_], [tip(z, 24) for z in Q_], FX.LIGHT)
@@ -280,8 +282,9 @@ def knock(c, u, q, T):   # a broom again, six seals left. And from below ...
     if k < 1: p_.update(nh=(16, 49), fh=(4, 52), ang=-44)
     p_ = later(p_, SEVEN if k <= 0 else BRM(6), T, mood='calm' if q < .75 else 'talk' if tk(10, T) else 'grim' if q < KN[0] + .1 else 'worry' if q < KN[2] else 'shock', look=(.4, -.5) if q < KN[1] else (.2, -1), blink=.42 < q < .55 or 1.35 < q < 1.45); g = sum(.34 * ease((q - a) / .22) for a in KN); r = np.random.default_rng(3); X, Y = V.at((4, 0)); Y += 4
     with big(c) as p:
+        RB.crater(p, V, 172, 9., 170, 5, 0, 0, 1., RB.COLD_)   # the hole of his blow is still there: he has walked back to the sword
         p.glow(X, Y, 130 * s, (255, 60, 120), .30 * g + .1 * j); p.dot(X, Y, 108 * s, (40, 8, 60), .55 * min(1, g * 1.4), 21 * s); FX.mcircle(p, 'below', X, Y, 112 * s, T, g, .20, 1.1 + .2 * j)   # not his circle: each knock opens a third of it
-        for i, (a, b, d) in enumerate(r.uniform(0, 1, (34, 3))): x, y = V.at((30 + 130 * a, 0)); y += 2 + 18 * b - 6 * j * d; z = 2 + 5 * d; p.part(p.path([v2(x, y) + A(w + 60 * d) * z * (1, .7) * m for w, m in zip(range(0, 360, 60), (1, .8, 1.1, .85, 1, .9))]), ((14, 18, 40), (52, 66, 104), (104, 124, 166), (206, 224, 250)), z * .5, z * .18)
+        for i, (a, b, d) in enumerate(r.uniform(0, 1, (34, 3))): x, y = V.at((30 + 42 * a, 0)); y += 2 + 18 * b - 6 * j * d; z = 2 + 5 * d; p.part(p.path([v2(x, y) + A(w + 60 * d) * z * (1, .7) * m for w, m in zip(range(0, 360, 60), (1, .8, 1.1, .85, 1, .9))]), ((14, 18, 40), (52, 66, 104), (104, 124, 166), (206, 224, 250)), z * .5, z * .18)
     dain(c, V, -4, 1, p_, T)
     with big(c) as p:
         if 0 < k < 1: x, y = V.at((34, 30)); p.glow(x, y, 120, (255, 220, 130), .95 * (1 - k)); ash(p, [(V.at((14 + 46 * a, 0))[0], V.at((0, 6 + 50 * b))[1] - 40 * k * d, 1 - k) for a, b, d in r.uniform(0, 1, (60, 3))])
@@ -294,7 +297,7 @@ def me(c, V, t, T, li=0.): x, d, p = F2.pose(FI.FIN, t); p.pop('prop', 0); dain(
 def stance(c, u, q, T):   # the foot comes down, the hips turn away from him, everything goes back into the hand
     k = ease((q - .45) / .6); shake(pulse(q, .34, 6., 6.) + 1.8 * k); V = yard2(c, q, 34 - 8 * u, 1.30 + .22 * ease(u), T); s = V.s; X, Y = V.at((6, 0)); Y += 4
     with big(c) as p: p.glow(X, Y, 100 * s, (110, 160, 255), .45 * k); FX.mcircle(p, 'stars', X, Y, 74 * s, T, ease((q - .34) / .7), .22, .9 + .5 * k); FX.cracks(p, V, 14, (q - .34) / .15, 84, 3, 0, 0, .25, RB.COLD_) if q > .34 else None
-    planted(c, V, -66, T); me(c, V, q, T); fx_, fy = V.at(FI.fist_at(q))
+    PIM(c, V, T); planted(c, V, -66, T); me(c, V, q, T); fx_, fy = V.at(FI.fist_at(q))
     with big(c) as p: gather(p, fx_, fy, T, k, 130); FX.puffs(p, *V.at((34, 2)), 60 * s, (q - .34) / .6, 13, 9, 0, .25, COLD, size=.15, flat=.3); FX.ring(p, *V.at((34, 0)), 90 * s, (q - .34) / .4, .22, COLD)
     snow(c, V, T, 8., 1.6 * k)
 def clench(c, u, q, T):   # finger by finger
@@ -349,7 +352,7 @@ def burst(c, u, q, T):   # it leaves through his back, and he is a thousand year
             v = AN.unit(o - C0 + (30, 0)); z = o + v * (150 + 330 * r[0]) * a + (120 * a, 60 * a * r[1] - 420 * a * a); x, y = V.at((z[0], max(4, z[1]))); R = (4 + 8 * r[2]) * s * (1 - .5 * a); p.part(p.path([v2(x, y) + A(60 * i + 700 * a * (r[3] - .5)) * R * (.8 + .4 * r[i]) for i in range(6)]), ((18, 20, 44), (62, 74, 112), (128, 142, 176), (226, 238, 255)), R * .5, R * .18); r[4] > .55 and p.glow(x, y, R * 3, (150, 196, 255), .5 * (1 - a))
         for v, cols in ((330, FX.LIGHT), (230, FX.STAR)): 0 <= q < 1.2 and ring_side(p, X, Y, v * (1 - np.exp(-q * 3.2)), 1 - q / 1.2, cols)
         FX.puffs(p, *V.at((210, 2)), 260 * s, (q - .06) / 1.3, 44, 7, .2, .25, COLD, size=.065, flat=.2); FX.puffs(p, *V.at((190, 2)), 200 * s, (q - .4) / 1.2, 34, 8, 0, .2, COLD, size=.065, flat=.14); FX.cracks(p, V, 110, q / .15, 170, 5, 0, .5 * w, .25, RB.COLD_); w > .05 and p.glow(X, Y, 240, (190, 216, 255), .95 * w); FX.star(p, X, Y, 90, q / .26, FX.LIGHT, 5, 13); q < .25 and FX.radial(p, X, Y, T, 80, 80, (240, 246, 255), .9)
-    planted(c, V, -66, T); me(c, V, t, T)
+    PIM(c, V, T); planted(c, V, -66, T); me(c, V, t, T)
     with big(c) as p: FX.puffs(p, *V.at((86, 2)), 74 * s, (q - FI.FALL_) / .7, 16, 9, 0, .25, COLD, size=.15, flat=.3); FX.ring(p, *V.at((86, 0)), 100 * s, (q - FI.FALL_) / .4, .22, COLD); ash(p, [(V.at((40 + 270 * a, 0))[0] + 26 * np.sin(T * 2 + 9 * b), V.at((0, 30 + 200 * b))[1] - 30 * q * (1 + d), 1.2 - q * .45) for a, b, d in np.random.default_rng(8).uniform(0, 1, (90, 3)) if q > .3 * d])
     snow(c, V, T, 8 + 110 * w); POST['white'] = .9 * np.exp(-q * 12); POST['split'] = 10 * np.exp(-q * 5)
 def ring_side(p, X, Y, R, a, cols): q = skia.Path(); o = lambda k: q.addOval(skia.Rect.MakeLTRB(X - R * .55 * k, Y - R * k, X + R * .55 * k, Y + R * k)); o(1); o(1 - .07 * a); q.setFillType(skia.PathFillType.kEvenOdd); FX.plus(p, q, cols[1], .6 * a, 4); p.fill(q, cols[3], a)

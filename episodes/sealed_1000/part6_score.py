@@ -1,0 +1,49 @@
+# The sound of part6_anime.py, like part5_score.py; the times come from stay, feast and dance.
+from score import *
+YARD_ = (.9, 2600, -17)
+def mix(wav, o):
+    n = round(o.LEN6 * R); bed, amb, m, v = (np.zeros((n, 2), np.float32) for _ in range(4)); st, AT = o.st6, o.AT; end = lambda k: st(k) + o.n6(k); X = np.arange(n) / R; rms = lambda x: x / (np.sqrt((x ** 2).mean()) + 1e-6) * .1; import feast as F
+    def go(t, a, db, k=1., cut=None, out=.3, lp=None, p=0., room=YARD_, peak=True):
+        a = H_(a) if isinstance(a, str) else a; a = pitch(a, k) if k != 1 else a; a = snap(a) if peak else a; a = a[:S_(cut)] if cut else a; a = fade(a, .002, min(out, len(a) / R * .8)); a = side(low(a, lp) if lp else a, p); put(m, t, a, db, peak); i = int(np.abs(a).max(1).argmax()) / R if peak else 0; room and put(m, t - i, echo(a, *room), db, False)
+    def tune(a, b, f, at, db, i=.01, q=.3, lp=None): x = load(f'{LIB}/music/{f}.mp3')[S_(at):S_(at + b - a)]; put(bed, a, fade(rms(low(x, lp) if lp else x), i, q), db, False)
+    def air(a, b, f, at, db, i=.4, q=.4, lp=None, k=1.):
+        x = load(f if '/' in f else f'{LIB}/music/{f}.mp3'); x = pitch(x, k) if k != 1 else x; x = np.roll(x, -S_(at), 0); x = np.tile(x, (1 + S_(b - a) // len(x), 1))[:S_(b - a)]; put(amb, a, fade(rms(low(x, lp) if lp else x), i, q), db, False)
+    p1 = lambda f: load(f'{P1}{f}.mp3'); fx = lambda f: load(f'{LIB}/sfx/{f}.wav'); step = lambda t, db=-17, k=.85, p=0.: go(t, 'boot_step', db, k, lp=2600, p=p); cloth = lambda t, db=-18, k=.9, p=0.: go(t, 'leather_creak', db, k, cut=.4, p=p, room=None); clink = p1('salt_clink'); spoon = p1('spoon_bowl'); star = p1('glass_tinkle'); sweep_ = low(fx('sweep'), 3800)
+    gold = lambda t, db=-20, k=1.2, p=0.: go(t, star, db, k, cut=.7, out=.5, lp=6000, p=p); below = lambda t, db, l=.6: go(t, 'impact_deep', db, .62, cut=l, out=l * .7, lp=700, room=PIT); hl = lambda f: load(f'{HL}/02_the_operator/sfx/{f}.mp3'); w1, w2, w3 = load('wood1'), load('wood2'), load('wood3')
+    puff = lambda t, db=-20, p=0.: go(t, p1('fire_whoosh'), db, 1.5, cut=.3, out=.2, lp=4000, p=p); tick = lambda t, db=-20, k=1., p=0.: go(t, w3, db, k, cut=.1, p=p, room=None); tea = lambda t, db, c: go(t, 'tea_pour', db, 1., cut=c, out=.2, peak=False, room=None)
+    # ---- his first bowl: a small warm room, one piano, and things on a table
+    a = st('b_paint'); air(0, end('b_yes'), 'amb_kitchen', 4, -34, .3, .3, 1500); tune(0, end('b_yes') + .2, 'family_theme', 2., -12, .4, .6); [go(t, fx('rustle'), -27, 1.9, cut=.25, lp=6000, room=None) for t in np.arange(.3, 2.9, .42)]
+    a = st('b_put'); go(a + .9, spoon, -15, .8, cut=.5, lp=5000, room=None); cloth(a + 1.5, -21); tick(a + 1.05, -18, .8); gold(st('b_word') + .3, -19, .9); a = st('b_soup'); cloth(a + .3, -21, 1.1); tea(a + .9, -15, 1.3); a = st('b_yes'); go(a + .25, spoon, -19, 1.1, cut=.35, room=None); [go(AT[77] + o.d_(77) + .3 + .33 * i, hl('plop'), -19, 1.5 + .1 * i, cut=.1, room=None) for i in range(4)]
+    # ---- the feast
+    a = st('g_lanterns'); air(a, st('g_vows') + .2, 'amb_market', 12, -20, .3, .3); air(st('g_vows'), st('g_chair'), 'amb_market', 30, -31, .1, .3, 900); air(st('g_chair'), end('g_drum'), 'amb_market', 50, -28, .3, .4, 1100); tune(a, st('g_vows') + .1, 'feast_king', 12, -12, .2, .5, 5000); [puff(a + t, -19, -.6 + .15 * i) for i, t in enumerate(np.linspace(.4, 3., 9))]; [tick(a + t, -20, .8, .3) for t in np.arange(.2, 4., .7)]
+    a = st('g_vows'); tune(a, end('g_gao') + .3, 'family_theme', 20., -14, .3, .6); gold(a + .1, -20, .8); go(a + .75, hl('plop'), -15, .8, cut=.12, room=None); go(a + 2.05, p1('cloth'), -15, 1.1, cut=.4); a = st('g_gao'); go(a + .95, p1('meme_trombone'), -13, 1.25, cut=.9, out=.3, lp=3500); go(a + 1.5, p1('fountain_splash'), -25, 1.3, cut=1.6, out=.4, lp=4000, peak=False); go(a + 1.9, 'kids_cheer', -24, .85, cut=1.2, out=.6, peak=False)
+    a = st('g_chair'); [go(a + t, 'boot_step', -23, 1.5, lp=3000) for t in (.15, .5, .85)]; tea(a + 1.75, -9, 1.); tick(a + 2.95, -14, 1.2); go(a + 3.5, fx('creak'), -26, 1.2, cut=1., lp=3000, peak=False)
+    # ---- the waltz: bars of 1.8 s. Its soft part lies under the first eight bars, it opens on the first "firework" and is quiet again right after the clap
+    b0 = st('n_first'); BAR = 1.8; tune(st('g_drum') + .1, b0 + .005, 'waltz_witches', 24 * BAR + .03 - (b0 - st('g_drum') - .1), -9, .25, .005); tune(b0, st('n_clap') + BAR, 'waltz_witches', 24 * BAR + .03, -6, .005, .03); tune(st('n_end') - .2, end('n_end') + .3, 'waltz_witches', 50 * BAR - .17, -6, .6, .5)
+    a = st('g_drum'); [puff(a + 3.75 + .2 * i, -15, .6) for i in range(2)]; below(a + 3.75, -9, 1.)
+    import dance as N; t_ = lambda k: N.BEAT * k; fire = lambda t, p=0., db=-10, k=1.: go(t, 'fire_short', db, k, cut=.9, out=.5, lp=5200, p=p); crack = lambda t, p, db=-21: go(t, p1('sizzle'), db, 1.1, cut=.5, out=.3, lp=5000, p=p, peak=False); silk = lambda t, db=-16, p=0., k=1.3: go(t, p1('cloth'), db, k, cut=.5, p=p, room=None)
+    def out(t, p=0., db=-9): go(t, 'boot_step', db, 1.25, cut=.25, lp=1800, p=p); go(t + .03, p1('sizzle'), db - 11, 1.3, cut=.45, out=.35, lp=4500, p=p, peak=False)   # fire goes out in cloth: a dull pat, a short hiss
+    boom = lambda t, p, db: go(t, 'explosion', db, .8, cut=1.8, out=1.2, lp=900, p=p, room=PIT); ahh = lambda t, db, c=1.6, k=.9: go(t, 'kids_cheer', db, k, cut=c, out=.7, lp=4200, peak=False)
+    C = st('n_clap') + N.CLAP5; air(b0, C - .2, 'amb_market', 70, -33, .3, .03, 1000); air(st('n_end'), end('n_end') + .2, 'amb_market', 20, -31, .8, .4, 900)
+    a = b0; [step(a + t_(i), -17, .75, -.15) for i in (1, 3, 5)]; [step(a + t_(i), -24, 1.5, .15) for i in (0, 2, 4)]; step(a + t_(8), -17, .85)
+    a = st('n_wall'); fire(a + .1, .3, -20, 1.4); silk(a + N.THROW - .22, -18); fire(a + N.THROW, .3, -7, .8)
+    a = st('n_bird'); fire(a + .1, -.2, -13, .7); fire(a + t_(3), .6, -10, .9); silk(a + N.PUT - .2, -13, .2, .9); out(a + N.PUT, .1, -6); ahh(a + t_(5), -28, .7)
+    a = st('n_dip'); crack(a + t_(.3), .6); silk(a + t_(1), -15, 0, .9); fire(a + 1.0, .5, -9, 1.1); go(a + 1.15, fx('gust'), -14, 1.2, cut=.8, p=-.2, lp=5000); boom(a + N.BURST_, -.2, -7); crack(a + N.BURST_ + .3, -.3, -23)
+    a = st('n_ohh'); boom(a + .05, .4, -12); ahh(a + .2, -21); boom(a + t_(2), -.5, -12); boom(a + t_(4), .3, -13); go(a + t_(4), 'crowd_cheer', -24, 1., cut=1.2, out=.5, lp=5000, peak=False)
+    a = st('n_friend'); gold(a + t_(4), -23, 1.3, .4); [tick(a + t_(8) + .2 * i, -17, .7) for i in range(3)]
+    a = st('n_quick'); crack(a + .05, -.7); fire(a + t_(.5), -.6, -10, 1.2); out(a + N.Q1, -.3, -7); go(a + t_(2), 'fire_big', -13, .8, cut=1.9, out=.4, lp=2200, p=.5, peak=False); silk(a + t_(3), -15, 0, 1.5); out(a + N.Q3, .3, -5); below(a + N.Q3, -11); [crack(a + t_(5.5), p) for p in (-.8, .8)]; silk(a + t_(6), -14, 0, 1.1); fire(a + t_(6.6), -.7, -12, 1.4); fire(a + t_(6.6) + .04, .7, -12, 1.5); out(a + N.Q4, -.5, -6); out(a + N.Q4, .5, -6)
+    a = st('n_left'); crack(a, -.7); fire(a + t_(1.2), -.6, -8, 1.3); go(a + N.CATCH, fx('highfive'), -7, .8, cut=.25, lp=3200); out(a + N.CATCH + .04, 0, -15)
+    a = st('n_kick'); crack(a, .7); fire(a + t_(.5), .5, -13, 1.5); silk(a + N.KICK5, -7, .3, 1.1); out(a + N.KICK5 + .03, .3, -10); crack(a + t_(3), .6); silk(a + t_(3.2), -18); tick(a + N.TAKE, -21, 1.3); go(a + N.TING, fx('k_bell'), -12, 1., cut=1.3, out=1., lp=6000, p=.2); fire(a + N.TING + .05, .4, -15, 1.5)
+    a = st('n_sun'); tune(a + t_(.6), C - .2, 'threat_drone', 30, -11, 2.2, .03); silk(a + t_(2), -14); fire(a + t_(2), .3, -11, .7); go(a + t_(3), 'fire_wind', -14, .8, cut=2.2, out=.6, lp=3000, peak=False)
+    a = st('n_light'); air(a, C - .2, 'amb_wind', 30, -24, .2, .03, 500); go(a, 'fire_big', -14, .6, cut=C - .2 - a, out=.03, lp=1600, peak=False, room=None); [go(a + .05 + t_(i), fx('highfive'), -24, 1. + .1 * i, cut=.12, lp=3000) for i in range(3)]
+    a = st('n_seal'); crack(a + .15, 0, -15); go(a + N.KNOCK, w1, -4, .55, cut=.6, out=.4, lp=900, room=PIT); below(a + N.KNOCK, -4, .9)
+    go(C, fx('highfive'), -5, 1.05, cut=.16, lp=4200, room=None); go(C + .9, fx('creak'), -30, 1.3, cut=.5, lp=2600, peak=False)   # one clap. Then nothing
+    a = st('n_end'); [puff(a + .15 + .17 * i, -19, -.6 + .2 * i) for i in range(7)]; go(a + t_(1), fx('highfive'), -18, 1., cut=.15); go(a + t_(1) + .25, 'crowd_cheer', -18, 1., cut=3.4, out=1.6, lp=5000, peak=False)
+    # ---- the gate: the feast is behind a wall
+    a = st('gate_knee'); g = st('gate_city'); air(a, g + .1, 'amb_wind', 20, -31, .2, .1, 800); tune(a, g + .05, 'feast_king', 40, -24, .3, .05, 420); [step(a + .1 + .55 * i, -15 + i, .8, .5 - .15 * i) for i in range(4)]; go(st('gate_circle'), p1('sizzle'), -22, .9, cut=1.2, out=.8, lp=4000, peak=False); a = st('gate_cake'); cloth(a + 2.14, -14, .8); go(a + 3.27, p1('salt_clink'), -16, .8, cut=.3); tune(st('gate_why') + .6, g, 'sad_piano', 26., -15, .8, .4)
+    air(g, st('gate_face'), 'amb_wind', 60, -20, .15, .02); tune(g, st('gate_face') + .02, 'threat_drone', 30, -9, .5, .02); T_ = np.cumsum([.22 * .9 ** i for i in range(40)]); [go(g + .35 + t, p1('salt_clink'), -24 + .15 * i, 1.2 + .02 * i, cut=.08, room=None, p=.6 * np.sin(i)) for i, t in enumerate(T_) if t < end('gate_city') - g - .4]; below(st('gate_face') + .9, -3, 1.2)
+    # ---- voices; the music steps aside for them
+    for t, i in o.SAY6:
+        a = fade(load(f'{o.D_}/voice/{i:02d}.wav'), .005, .03); e = np.sqrt((a ** 2).mean(1)); a = a * float(np.clip(.13 / np.sqrt((e[e > .02] ** 2).mean()), .7, 1.8)); put(v, t, a, -3, False); put(m, t, echo(a, *YARD_), -13, False)
+    m = m + bed + amb; m -= .35 * low(m, 90); env = np.convolve(np.abs(v).max(1)[::480], np.ones(24) / 24, 'same'); g = np.interp(np.arange(n), np.arange(len(env)) * 480, 1 - .70 * np.clip(env / .05, 0, 1)); x = m * g[:, None].astype(np.float32) + v
+    f = np.interp(X, [o.LEN6 - .9, o.LEN6], [1, 0]); master(x * f[:, None].astype(np.float32), wav)

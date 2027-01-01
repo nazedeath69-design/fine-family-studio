@@ -15,13 +15,14 @@ OA.shot, TM.anime_ = upright(OA.shot), upright(TM.anime_); hit_ = BR.hit; BR.hit
 text = OA.text; mute = lambda *a, **k: 0
 # ---- the cut: length, where from, shot, second in the shot, speed, centre x from -> to, zoom from -> to (1 = the whole height)
 SH = {n: (OA.DRAW[n], s[0]) for n, s in zip(OA.SHOT, OA.O.SHOTS)}; SH.update({s[0]: (s[2], s[1]) for s in P2.SHOTS2 if s[0] not in SH})
+_s = inspect.getsource(OA.smile); _a = "'aldric', 0, 10 - 6 * u, 1 + .05 * u"; assert _a in _s; _e = dict(OA.__dict__); exec(_s.replace(_a, "'aldric', 0, -24 - 6 * u, 1.07 + .05 * u"), _e); SH['smile'] = (_e['smile'], SH['smile'][1])   # his face sits higher here, so that the words fit under his chin
 g = lambda i, x=0.: d_(i) + x
 CUT = [('smile', 1.45, .0, .78, (960, 960), (1.02, 1.10)), ('closing', 1.7, .05, 1., (930, 960), (1., 1.)), ('m999', g(0, .35) - 3.15, 0., 1.65, (960, 960), (1., 1.)),
        ('lid', g(1, .55), .75, 1., (890, 900), (1., 1.04)), ('kick0', 1.0, .85, 1., (780, 1000), (1., 1.)), ('duel', 1.5, .45, 1., (930, 930), (1., 1.)), ('wrong', 1.3, 1.1, 1., (740, 860), (1., 1.)),
        ('launch', 1.7, .55, 1., (900, 1050), (1., 1.)), ('cheer', g(32, .25) - 1.7, .1, .85, (1000, 1000), (1., 1.04)), ('sweep', g(33, .85), .35, 1., (640, 640), (1., 1.12)),
        ('seal', 1.0, .2, 1., (960, 960), (1., 1.)), ('turn', 1.75, .1, 1., (960, 960), (1., 1.)), ('stance', g(34, .5) - 2.75, .2, 1., (900, 900), (1.05, 1.15)),
        ('gaze', 1.0, .1, 1., (960, 960), (1., 1.08)), ('drive', .55, .18, 1., (900, 1050), (1., 1.)), ('lens', .32, 0., 1., (960, 960), (1., 1.)), ('core', .55, .03, 1., (1100, 1100), (1., 1.)), ('burst', 1.9, 0., 1., (1000, 900), (1., 1.)),
-       ('knock', KN, .75, 2.0 / KN, (930, 930), (1., 1.12)), ('card', g(35, .55) - KN + .25, 0., 1., (960, 960), (1., 1.))]
+       ('knock', KN, .75, 2.0 / KN, (930, 930), (1., 1.12)), ('card', g(35, .55) - KN - .25, 0., 1., (960, 960), (1., 1.)), ('eyes', .5, .76, .64, (960, 960), (1., 1.06))]   # the last picture: his eyes open, and the Short starts again with the friend
 T0 = np.cumsum([0] + [c[1] for c in CUT]); LEN = float(T0[-1]); at_ = lambda n: float(T0[[c[0] for c in CUT].index(n)])
 SAY = [(.12, 0), (at_('lid') + .15, 1), (at_('launch') + .15, 32), (at_('sweep') + .45, 33), (at_('seal') + .2, 34), (at_('gaze') + .1, 14), (at_('knock') + .25, 35)]
 def card(T, q):   # his name for it, and where to find it
@@ -45,7 +46,7 @@ def words(o, T):
             for w in s.split():
                 if l and f.measureText(l + ' ' + w) > 730: R.append(l); l = w
                 else: l = (l + ' ' + w).strip()
-            R.append(l); [text(c, r, 'AlegreyaSans-ExtraBold.ttf', 82, 540, 1330 + 92 * k, (255, 255, 255), (8, 8, 22), 18) for k, r in enumerate(R)]; o = np.asarray(S.toarray())[..., 2::-1].copy()
+            R.append(l); [text(c, r, 'AlegreyaSans-ExtraBold.ttf', 82, 540, (1450 if T < at_('closing') else 1330) + 92 * k, (255, 255, 255), (8, 8, 22), 18) for k, r in enumerate(R)]; o = np.asarray(S.toarray())[..., 2::-1].copy()
     q = T - at_('gaze') - .1
     return NA.light(o, 'FIRST STAR', q, 1.0, NA.art('FIRST STAR', q, 1.0, W, H, ['FIRST', 'STAR'], 540, 1500, 370, -8.)) if 0 <= q < 1.0 else o
 final = lambda T: words(raw(T), T)

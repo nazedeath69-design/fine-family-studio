@@ -34,3 +34,5 @@
 - `music/royal_fanfare.mp3`: "Orchestral Royal Theme Fanfare" by humanoide9000 is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: https://freesound.org/people/humanoide9000/sounds/468924
 - `music/fair_theme.mp3`: "Medieval/RPG Music" by sonically_sound is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: https://freesound.org/people/sonically_sound/sounds/624644
 - `music/amb_market.mp3`: "Medieval market" by Metzik is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), 70 s cut. Source: https://freesound.org/people/Metzik/sounds/371222
+- `music/waltz_witches.mp3`: "RPG - The Witches Waltz" by Hitctrl is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/. Source: https://opengameart.org/content/rpg-the-witches-waltz (changed: slowed to 100 beats a minute)
+- `music/feast_king.mp3`: "Medieval: King's Feast" by RandomMind is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. Source: https://opengameart.org/content/medieval-kings-feast

@@ -7,6 +7,7 @@ M.update({k: tuple(hx(z) for z in v.split()) for k, v in dict(bloom='7c2c50 e07c
 AN.MOOD.update(soft=(0, -.4, .6, 'smile'), unsure=(1., -.75, .9, 'wave', 'flush'), half=(.9, -.5, .8, 'smirk', 'flush'), blank=(1.12, -.2, 1.2, 'line'), oops=(1.0, -.9, 1., 'small'), brow_=(.72, .1, 13., 'smirk'), roll=(.8, -.4, 1.1, 'small'))
 YARD.update(autumn=_yard(_day("('3c2c64', '8c4a7c', 'e88468', 'ffd09a')", ('(255, 186, 140)', '(196, 110, 120)'), ("'6c4668'", "'4a3054'"), "('a48478', 'cba68c', 'a07c74', '6a4c58')", '7c3420 c86430 f0a050 ffd890', '(140, 104, 100)', 5, 0, '(255, 226, 170)', 1)))
 RAIN_ = (((120, 160, 230), .16), ((30, 44, 110), .30), ((8, 14, 50), .52)); SPRING_ = (((255, 246, 230), .10), ((255, 190, 210), .05), ((80, 50, 120), .20)); MORN_ = (((255, 246, 210), .14), ((255, 230, 180), .04), ((50, 60, 110), .22)); EVE_ = (((255, 196, 130), .20), ((190, 90, 110), .10), ((50, 26, 90), .30))
+__import__("places").RIM[RAIN_] = (150, 182, 236)
 up = lambda V, h: View(V.cx, V.cy - h, V.s)   # the same camera for somebody who stands h higher
 def D(c, V, x, d, p, T, tone, z=0., sh=.36, **k): man(c, V, 'kaen', x, d, {**dict(P(), prop=None, cuff=1, wind=.10, blink=blink(T, 1)), **p}, T, z, tone, sh, **k)
 @contextmanager

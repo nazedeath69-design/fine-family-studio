@@ -113,7 +113,7 @@ def l_handle(c, u, q, T):   # he turns away, and the handle turns with him; he t
         if 1.22 < q < SWEPT + .08: E = lambda s, k: V.at((-50 + 62 * k * np.sin(s), 4), -8 - 26 * k * np.cos(s)); S = np.linspace(-1.2 + 2.7 * np.clip((q - 1.24) / .16, 0, 1), -1.4, 9); FX.smear(p, [E(s, 1.05) for s in S], [E(s, .72) for s in S], AIR_, .8 * (1 if q < SWEPT else .5))
         boomf(p, V, q, POKE, 4, 50, 11, 4); boomf(p, V, q, SWEPT, 16, 8, 12, 6); boomf(p, V, q, FLAT, 18, 8, 14, 7); [puff(p, V, x_, (q - t) / .45, r, s_, dx) for t, x_, r, s_, dx in ((POKE + .24, 40, 18, 2, -.5), (POKE + .6, 104, 34, 3, .2), (SWEPT, 22, 20, 4, .6), (FLAT, 42, 40, 5, .2), (FLAT + .04, 8, 18, 6, -.4))]; q > FLAT + .3 and dizzy(p, V, T, 10, 36); fly(p, V, T)
 def l_sip(c, u, q, T):   # RUNA drinks. This is the best morning in years
-    V = View(RX + 14, 26, 3.3 + .1 * u); a = ease((q - .30) / .35) * (1 - ease((q - 1.15) / .3)); YARD['day'](c, V, T); step(c, V, RX, z=40); tea_(c, V, T, cup_=(17 - 1.5 * a, 48 + 11.5 * a), mood='joy' if a < .2 else 'smile', blink=.62 < q < 1.12, look=(.8, 0), head=-3 * a + 2 * np.sin(T * 9) * (q > 1.2), lean=4)
+    V = View(RX + 14, 26, 3.3 + .1 * u); a = ease((q - .30) / .35) * (1 - ease((q - 1.15) / .3)); YARD['day'](c, V, T); X = RX + 120 - 150 * q; pal(c, V, T, 'tik', -1, dict(STAND, **{**walk(150 * q / 38, 'tik'), 'x': X}, mood='angry', look=(.6, .2)), q, 62); step(c, V, RX, z=40); tea_(c, V, T, cup_=(17 - 1.5 * a, 48 + 11.5 * a), mood='joy' if a < .2 else 'smile', blink=.62 < q < 1.12, look=(.8, 0), head=-3 * a + 2 * np.sin(T * 9) * (q > 1.2), lean=4)
     with big(c) as p: fly(p, V, T)
 JUMP, OVER, CLASH, CUT = .52, .84, 1.10, 1.52
 BANG = .34

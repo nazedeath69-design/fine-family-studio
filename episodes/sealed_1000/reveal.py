@@ -23,7 +23,7 @@ def letters(img, lines_, mid):
 dith = lambda v, pal: pal[np.clip(np.floor(v * (len(pal) - 1) + BAYER * .999), 0, len(pal) - 1).astype(int)].astype(np.uint8); hexr = lambda t: np.array([[int(c[i:i + 2], 16) for i in (0, 2, 4)] for c in t.split()])
 F8, F16, FS = fnt(16, font='PressStart2P-Regular.ttf'), fnt(24, font='PressStart2P-Regular.ttf'), fnt(16, font='PixelifySans.ttf')
 def sweeping(q, T, stop=9.):   # the broom end stays on the ground; the hips do the work
-    k = 1 - ease((q - stop) / .25); w = np.sin(min(q, stop + .2) * 5.6) * k; a = -58 + 13 * w; nh = (15 + 5 * w, 55 * np.sin(np.radians(-a)) + 1.5); return dict(hip=(2 * w, 44.5 - abs(w)), lean=9 + 4 * w - 6 * (1 - k), nh=nh, fh=tuple(np.array(nh) - A(a) * 15), ang=a, prop='broom', nf=(-13, 0), ff=(13, 0), wind=.25 + .3 * w)
+    k = 1 - ease((q - stop) / .25); w = np.sin(min(q, stop + .2) * 5.6) * k; a = -50 + 11 * w; nh = (15 + 5 * w, 55 * np.sin(np.radians(-a)) + 1.5); return dict(hip=(2 * w, 44.5 - abs(w)), lean=9 + 4 * w - 6 * (1 - k), nh=nh, fh=tuple(np.array(nh) - A(a) * 15), ang=a, prop='broom', nf=(-13, 0), ff=(13, 0), wind=.25 + .3 * w)
 def sweep(u, q, T):
     shake(2.4 * np.sin(np.pi * np.clip((q - .5) / 1.2, 0, 1)) + pulse(q, 1.45, 3.)); cx, _, s = hold(66 - 4 * u, 0, .93 + .05 * u, .93); img, lf = night(cx, s, T); a = ease((q - .55) / .9); up_ = ease((q - 1.5) / .7); G = Layer()
     golem(G, cx, s, .30 + .60 * a, near=(-86 + 20 * up_, 80 + 146 * up_), far=(66, 66), lean=2 - 9 * up_, eye=1. * (q > 1.0)); m = seen(G) & ((BAYER < a * 1.1) | (q > 1.4)); g = put(img, G, .75); img = np.where(m[..., None], g, img)

@@ -8,7 +8,7 @@ FIN = [Q(0, 8, 45, 2, -10, 20, (17, 50), (6, 46)), Q(.20, 3, 43, -7, -13, (24, 2
        Q(1.38, 0, 26, 10, -24, 34, (-21, 40), (30, 62)), Q(1.52, 24, 52, 20, (-2, 10), (38, 20), (-20, 66), (30, 84)), Q(1.64, 57, 86, 8, (30, 54), (62, 60), (-22, 104), (32, 118)), Q(1.82, 84, 113, -4, (54, 92), (97, 95), (-22, 128), (32, 140)), Q(HIT_, 103, 121, 22, (58, 107), (113, 93), (43, 147), (-13, 124), snap=1), Q(2.40, 105, 121, 23, (60, 106), (115, 93), (43, 147), (-13, 123)),
        Q(2.78, 92, 70, 10, (74, 42), (106, 36), (20, 86), (-10, 84)), Q(3.0, 86, 24, 24, 66, 110, (20, 26), (-20, 40), snap=1), Q(3.45, 86, 26, 22, 66, 110, (20, 28), (-18, 40)), Q(4.3, 86, 45, 2, 76, 98, (14, 46), (-4, 44)), Q(9, 86, 45, 2, 76, 98, (14, 46), (-4, 44))]
 def foe(t):   # one arm gone, his chest open; he lifts the other fist and never gets to use it
-    k = ease((t - .3) / 1.3); d = ease((t - HIT_) / .16) * (t > HIT_); return dict(near=(-50, 74), far=(66 - 46 * k, 70 + 156 * k), lean=-10 + 16 * k - 20 * d, broken=1, heart=1, eye=1. + .5 * k)
+    k = ease((t - .3) / 1.3); d = ease((t - HIT_) / .16) * (t > HIT_); return dict(near=(-50 - 8 * k, 74 + 50 * k + 2 * np.sin(t * 17) * k), far=(66 - 46 * k, 70 + 156 * k), lean=-10 + 16 * k - 20 * d, broken=1, heart=1, eye=1. + .5 * k)
 def planted(img, X, Y, s, li):   # the sword waits, point down in the snow
     L = Layer(); n = Pen(L, X, Y, s, 1, (-.5, -.8)); at = n.at; n.at = lambda q: at((-q[0] + .10 * q[1] - 10, 104 - q[1])); Wp.legend(n, 1); outline(L); L.m[L.yy > Y + 1] = 0; return put(img, L, li)
 def gather(img, x, y, T, a, r0=130, col=((255, 240, 190), (150, 200, 255), (255, 206, 110)), seed=3, k=1.):   # light runs in from everywhere, faster the closer it gets
