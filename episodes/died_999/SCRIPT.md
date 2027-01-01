@@ -1,5 +1,5 @@
 # I Died 999 Times to Become the No. 1 Knight
-**Film 2 of PixelLifeBits, about 10 minutes. Proposal, 1 Jan 2027, not approved yet.** Widescreen, 2D anime like film 1, told by Tobin.
+**Film 2 of PixelLifeBits, about 10 minutes. Approved by the director, 1 Jan 2027.** Widescreen, 2D anime like film 1, told by Tobin.
 
 **In one line:** the weakest squire in the kingdom dies on the same day 999 times, and the man who kills him is trying to save his life.
 

@@ -211,7 +211,7 @@ def figure(c, X, Y, s, who, q, d=1, t=0., lx=-1., alpha=1., tint=None):
             else: p.part(p.path([wr - n * 5.2 - u * 7.6, wr + n * 5.2 - u * 7.6, wr + n * 3.4 + u * .4, wr - n * 3.4 + u * .4]), 'steel', 1.4, .8, dk=dk); p.stroke([wr - n * 5.2 - u * 7.6, wr + n * 5.2 - u * 7.6], 1.1, M['gold'][2]); p.stroke([wr - n * 4 - u * 4, wr - u * 3, wr + n * 4 - u * 4], .36, M['steel'][0])
         return e, h2, u
     def fist(h, u, ang=None):
-        n = v2(-u[1], u[0]) * max(.86, bAr ** .5); u = u * max(.88, bAr ** .5); m = 'leather' if who == 'aldric' else 'skin'; p.part(p.path([h - u * 2.6 - n * 2.3, h + u * 1 - n * 3.1, h + u * 3 - n * 1.5, h + u * 3 + n * 1.9, h + u * .8 + n * 3., h - u * 2.6 + n * 2.3], 1), m, 1.3, .5); [p.stroke([h + u * 1.0 + n * k, h + u * 2.8 + n * k * .95], .3, M[m][0], .9) for k in (-1.4, 0, 1.4)]
+        n = v2(-u[1], u[0]) * max(.86, bAr ** .5); u = u * max(.88, bAr ** .5); m = W_.get('hand', 'leather' if who == 'aldric' else 'skin'); p.part(p.path([h - u * 2.6 - n * 2.3, h + u * 1 - n * 3.1, h + u * 3 - n * 1.5, h + u * 3 + n * 1.9, h + u * .8 + n * 3., h - u * 2.6 + n * 2.3], 1), m, 1.3, .5); [p.stroke([h + u * 1.0 + n * k, h + u * 2.8 + n * k * .95], .3, M[m][0], .9) for k in (-1.4, 0, 1.4)]
     def fall(f, dx, dy):   # f throws its own shadow on whatever of him is behind it
         c.saveLayer(skia.Rect.MakeLTRB(-90, -12, 100, 150), skia.Paint(Alphaf=.40, BlendMode=skia.BlendMode.kSrcATop, ColorFilter=skia.ColorFilters.Blend(C4((52, 18, 74)), skia.BlendMode.kSrcIn))); c.translate(float(-p.lx * dx), float(-dy)); f(); c.restore()
     def chain(h, u):   # the broken chain of a thousand years
