@@ -7,10 +7,10 @@
   "energy": 4,
   "feels": "he has found the rule, half proud, half afraid",
   "pause": 0.35,
-  "soft": "A goofy young man of nineteen, natural speaking voice, chest voice, leans in like telling a secret, lively, a grin in the voice, the last words slower and lower",
-  "full": "A goofy young man of nineteen, natural speaking voice, chest voice, excited, he has found out how it works, quick and bright, then the last words careful and low",
+  "soft": "natural, leans in like telling a secret, lively, a grin in the voice, the last words slower and lower",
+  "full": "natural, excited, he has found out how it works, quick and bright, then the last words careful and low",
   "seed": 3,
-  "act": "A goofy young man of nineteen, natural speaking voice, chest voice, leans in like telling a secret, lively, a grin in the voice, the last words slower and lower"
+  "act": "natural, leans in like telling a secret, lively, a grin in the voice, the last words slower and lower"
  },
  {
   "who": "sweeper",
@@ -19,10 +19,10 @@
   "voice": "sweeper",
   "energy": 2,
   "feels": "he has seen this mistake for a thousand years",
-  "soft": "An old man with a warm, low, rough voice, calm and dry, unhurried, close to the microphone, not looking up from his work",
-  "full": "An old man with a warm, low, rough voice, amused and kind, a small smile, slow",
+  "soft": "natural, an old man, warm, calm and dry, unhurried, close to the microphone, not looking up from his work",
+  "full": "natural, an old man, warm, amused and kind, a small smile, slow",
   "seed": 1,
-  "act": "An old man with a warm, low, rough voice, calm and dry, unhurried, close to the microphone, not looking up from his work"
+  "act": "natural, an old man, warm, calm and dry, unhurried, close to the microphone, not looking up from his work"
  },
  {
   "who": "tobin",
@@ -31,10 +31,10 @@
   "voice": "tobin",
   "energy": 4,
   "feels": "out of breath, cheeky, a little hopeful",
-  "soft": "A goofy young man of nineteen, natural speaking voice, chest voice, curious and cheeky, the voice goes up at the end",
-  "full": "A goofy young man of nineteen, natural speaking voice, chest voice, half joking, half hoping, friendly, the last word teasing",
+  "soft": "natural, curious and cheeky, the voice goes up at the end",
+  "full": "natural, half joking, half hoping, friendly, the last word teasing",
   "seed": 3,
-  "act": "A goofy young man of nineteen, natural speaking voice, chest voice, half joking, half hoping, friendly, the last word teasing"
+  "act": "natural, half joking, half hoping, friendly, the last word teasing"
  },
  {
   "who": "sweeper",
@@ -43,10 +43,10 @@
   "voice": "sweeper",
   "energy": 1,
   "feels": "the whole truth, and a small joke",
-  "soft": "An old man with a warm, low, rough voice, very dry and quiet, short, the end of the discussion",
-  "full": "An old man with a warm, low, rough voice, a tiny smile, slow, sure of himself",
+  "soft": "natural, an old man, warm, very dry and quiet, short, the end of the discussion",
+  "full": "natural, an old man, warm, a tiny smile, slow, sure of himself",
   "seed": 3,
-  "act": "An old man with a warm, low, rough voice, very dry and quiet, short, the end of the discussion"
+  "act": "natural, an old man, warm, very dry and quiet, short, the end of the discussion"
  },
  {
   "who": "tobin",
@@ -56,9 +56,9 @@
   "energy": 2,
   "feels": "shame and wonder, quietly",
   "pause": 0.5,
-  "soft": "A goofy young man of nineteen, natural speaking voice, chest voice, very quiet and serious for once, slow, ashamed, the last word almost swallowed",
-  "full": "A goofy young man of nineteen, natural speaking voice, chest voice, hushed, shaken, each word slow, the voice a little unsteady on the last word",
+  "soft": "natural, very quiet and serious for once, slow, ashamed, the last word almost swallowed",
+  "full": "natural, hushed, shaken, each word slow, the voice a little unsteady on the last word",
   "seed": 3,
-  "act": "A goofy young man of nineteen, natural speaking voice, chest voice, very quiet and serious for once, slow, ashamed, the last word almost swallowed"
+  "act": "natural, very quiet and serious for once, slow, ashamed, the last word almost swallowed"
  }
 ]

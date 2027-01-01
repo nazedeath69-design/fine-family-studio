@@ -34,13 +34,15 @@ Our working version of the director's "Voice-Over Performance & Emotional Delive
 | Corvin | very deep, nearly a whisper | one word at a time, long silence round it |
 | Garrick | bright, show-off, over-articulated | stretches the vowels |
 
+**Film 2, chosen by the director 1 Jan 2027:** Tobin = VoxCPM2 from VCTK speaker p258 (`speak9.py`), Elin = Chatterbox from p267 (`died_999/voice_test/elin.py`); by the same method Corvin p254 and the sweeper p281. VCTK is CC BY 4.0, name it in the description.
+
 ## 4. Choosing the take
 Record both readings, three seeds each (`TAKE=soft|full SEEDS="1 2 3" python3 speak9.py takes <folder>`). Throw out wrong words, gasps, flat takes (range under 2 semitones, unless deadpan), and takes far from the person's own pitch. Comedy and quiet scenes take `soft` when in doubt, danger takes `full`. Nobody here can hear: the director's ear decides.
 
 ## 5. Mixing
 | Scene | Sound of the voice |
 |---|---|
-| Intimate, whisper, thought | dry and near: +3 dB under 200 Hz, almost no room |
+| Intimate, whisper, thought | dry and near, almost no room |
 | Normal | a little of the room one sees |
 | Shout, arena, void | more room, less bass |
-Only a gentle gate; soften sharp s-sounds (5 to 9 kHz) instead of cutting all air; a little warmth on low, quiet lines. Music stays behind the words (30 / 70 rule).
+The voice itself is left alone (director, check 1 of film 2): no filter against s-sounds, no added warmth, no roughness. Music stays behind the words (30 / 70 rule).

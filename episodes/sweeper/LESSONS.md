@@ -33,6 +33,7 @@ Director, 1 Jan 2027: "Each improve you must remember so it can be applied to th
 - Silence just before the greatest stroke. A voice never covers a great stroke: the cut waits for the word.
 - A training montage: each idea once, 2 to 2.5 seconds, about 45 seconds together, no second scene that says the same. Cut whole bars out of the song where it repeats itself.
 - **Prove the music:** after mixing, compare the finished sound with the song file and see that the chosen place really plays (film 2, check 1, played the intro instead of the chorus and nobody noticed).
+- Do not work on a voice after the recording: no roughness, no dulling filter. It sounds in the film as it did in the sample the director chose.
 - Voices that sound made ruin everything else (director, 1 Jan, "it sounds so bad"): before a film is recorded, two lines per person in different voices go to the director, who chooses.
 ## Work
 - Free and allowed only (CC0, CC BY, OFL), names in the description. No credits spent without a yes.

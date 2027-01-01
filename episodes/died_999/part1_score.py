@@ -11,8 +11,7 @@ MARCH, STEP = 20.748, .44 / .45       # black_knight: a heavy beat; played this 
 land = lambda vy, h0=0.: (vy + np.sqrt(vy * vy + 2 * 560 * (h0 + 37))) / 560   # when somebody thrown by part1.toss comes down
 
 def LINES(folder): import json; return json.load(open(f"{_d}/lines{folder[5:]}.json"))
-def voice(a, e):   # VOICE_LIST.md, the mix: quiet lines are near (warm below 200 Hz), loud ones a little rough, sharp s-sounds held back
-    hi = a - low(a, 5200); k = np.convolve(np.abs(hi).max(1), np.ones(480) / 480, 'same'); t = .10 * np.sqrt((a ** 2).mean()) + 1e-5; a = a - hi * (1 - np.minimum(1, t / (k + 1e-6)) ** .5)[:, None].astype(np.float32); a = a + .41 * low(a, 200) if e <= 4 else a; d = 1 + .22 * e; return (np.tanh(a * d) / d).astype(np.float32)
+def voice(a, e): return a - low(a, 80)   # the voice as it was recorded, only the rumble goes. Sharpness filter, warmth and roughness made them dull and broken (director, check 1: "sounds so bad")
 class Desk:   # four buses and the few things one does with them
     def __init__(s, length): s.n = round(length * R); s.len = length; s.bed, s.amb, s.m, s.v = (np.zeros((s.n, 2), np.float32) for _ in range(4)); s.gate = np.ones(s.n, np.float32); s.hits = []
     def go(s, t, a, db, k=1., cut=None, out=.3, lp=None, p=0., room=ARENA, peak=True, run=False):   # one sound, its loudest point on t. run: with its own run-up
