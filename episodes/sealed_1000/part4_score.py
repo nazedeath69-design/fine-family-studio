@@ -27,7 +27,8 @@ def mix(wav, o):
     a = st('m_dust'); s = AT[61] - 1.7 - a; [go(a + t, sweep_, -15, .95 + .08 * (i % 2), cut=.5, out=.3, p=.2) for i, t in enumerate(np.arange(.15, s, .56))]; [go(a + t, 'rock_hit', -27, 2.2 + .2 * i, cut=.15, p=.4, room=None) for i, t in enumerate((.6, 1.5))]; cloth(AT[61] - 1.45, -18, .9, .2)
     a = st('m_soup'); tune(a - .1, end('m_tell') - .05, 'night_calm', 17.04, -8, .8, .6, 3600); go(a + .25, spoon, -20, 1., cut=.5, lp=5000, room=None); cloth(a + 1.2, -21); go(a + 2.35, spoon, -22, .9, cut=.4, lp=5000, room=None); go(AT[64] + .4, clink, -20, 1.05, cut=.4, room=None)
     # ---- a year of music; it ends with her hand on his face
-    a = st(o.seasons.SHOTS_[0][0]) if o.seasons.SHOTS_ else st('m_whole'); L = o.LEN4 - a; tune(a, o.LEN4, 'family_theme', max(0, 82.6 - L), -7, .6, 1.6); a = st('m_whole'); gold(a + .6, -19, 1.); gold(a + 1.5, -21, 1.3); a = st('m_cheek'); cloth(a + .1, -21); gold(a + .7, -20, .85, -.1)
+    a = st(o.seasons.SHOTS_[0][0]) if o.seasons.SHOTS_ else st('m_whole'); L = o.LEN4 - a; R0 = a - 12.5; r1, r2 = AT[65] - .15, st('m_cheek') - .05; tune(a, r1, 'song_there', 12.5, -6, .6, .02); tune(r1, r2, 'song_there_inst', r1 - R0, -13, .02, .02); tune(r2, o.LEN4, 'song_there', r2 - R0, -7, .02, 1.6);   # "I spent so long just wandering ... but slowly I found purpose"
+    a = st('m_whole'); gold(a + .6, -19, 1.); gold(a + 1.5, -21, 1.3); a = st('m_cheek'); cloth(a + .1, -21); gold(a + .7, -20, .85, -.1)
     # ---- the two pieces drawn in their own files bring their own cues: (t, what, dB, more)
     for f in CUES: f(o, st, end, go, tune, air, step, cloth, sweep_, below, gold, fx, p1)
     # ---- voices; the music steps aside for them

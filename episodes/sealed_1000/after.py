@@ -327,7 +327,7 @@ def ev_end(c, u, q, T):   # the end, small
     with big(c) as p:
         OA_.rad(c, 240, 130, 260, ('3a2434', '1a1230', '06070f'), [0, .5, 1]); bokeh(p, T, 0, (255, 200, 110), 22, .6 * a); X = np.linspace(176, 304, 9); g = ease((q - .35) / .7); L = [(x, 158 + 2.2 * (-1) ** i * (.5 + .5 * (i % 3))) for i, x in enumerate(X) if x <= 176 + 128 * g]; [len(L) > 1 and p.stroke(L, w, k, 1, 0) for w, k in ((2.6, (96, 54, 12)), (1.5, (255, 206, 84)), (.5, (255, 250, 220)))]; p.glow(240, 140, 120, (255, 190, 90), .16 * a)
     text(c, 'The end', 'CinzelDecorative-Black.ttf', 88, 960, 590, lw=10, line=(50, 14, 20), grad_=((255, 250, 210), (232, 142, 44)), a=a, track=6)
-CRED = (('Story, pictures and sound', ('PixelLifeBits',)), ('Songs by Josh Woodward', ('This Is Everything', 'Golden Sunrise', 'Overthrown', 'The Dreamers')), ('Music by', ('Matthew Pablo', 'Leonard B. Blaesing', 'Hitctrl, tyops and others')), ('Thank you for watching', ('All credits and links are in the description',)))
+CRED = (('Story, pictures and sound', ('PixelLifeBits',)), ('Songs by Josh Woodward', ('Already There', 'This Is Everything', 'Golden Sunrise', 'Overthrown', 'The Dreamers')), ('Music by', ('Matthew Pablo', 'Leonard B. Blaesing', 'Hitctrl, tyops and others')), ('Thank you for watching', ('All credits and links are in the description',)))
 def ev_cred(c, u, q, T):   # the names, four quiet cards, while the song plays out
     c.clear(C4((4, 5, 12))); n = SHOTS_L['ev_cred'] / len(CRED); i = min(len(CRED) - 1, int(q / n)); e = q - i * n; a = float(min(ease(e / .5), ease((n - e) / .4)))
     with big(c) as p: OA_.rad(c, 240, 130, 260, ('3a2434', '1a1230', '06070f'), [0, .5, 1]); bokeh(p, T, 0, (255, 200, 110), 22, .6); p.glow(240, 140, 120, (255, 190, 90), .16)
