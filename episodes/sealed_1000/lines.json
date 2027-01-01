@@ -829,11 +829,7 @@
   "act": "furious, a full-voiced shout across a square",
   "voice": "aldric",
   "pause": 0.5,
-  "seeds": [
-   4,
-   5,
-   6
-  ]
+  "seed": 5
  },
  {
   "who": "dain",
@@ -886,6 +882,85 @@
   "say": "I TOLD you.",
   "act": "small girl, proud and a bit cross",
   "voice": "pim",
-  "pause": 0.3
+  "pause": 0.3,
+  "seed": 3
+ },
+ {
+  "who": "runa",
+  "text": "Not her.",
+  "say": "Not her.",
+  "act": "low, firm, not loud, completely decided",
+  "voice": "runa",
+  "pause": 0.5
+ },
+ {
+  "who": "runa",
+  "text": "Look at that.|I was a dain.",
+  "say": "Look at that. ... I was a dain.",
+  "act": "very weak, a small smile, almost a whisper",
+  "voice": "runa",
+  "pause": 0.8
+ },
+ {
+  "who": "dain",
+  "text": "Don't talk. I can mend it.|You showed me. I can...",
+  "say": "Don't talk. I can mend it. You showed me. I can ...",
+  "act": "afraid, voice breaking, trying to stay calm",
+  "voice": "dain",
+  "pause": 0.5
+ },
+ {
+  "who": "runa",
+  "text": "You always break them.|You hold them too tight.",
+  "say": "You always break them. ... You hold them too tight.",
+  "act": "very weak, tender, smiling, slower and slower",
+  "voice": "runa",
+  "pause": 0.9
+ },
+ {
+  "who": "king",
+  "text": "Loudly, if you can.",
+  "say": "Loudly, if you can.",
+  "act": "a memory, soft, slow and kind",
+  "voice": "king",
+  "pause": 0.5
+ },
+ {
+  "who": "seris",
+  "text": "All those years...|That was him holding back?",
+  "say": "All those years ... that was him, holding BACK?",
+  "act": "stunned, quiet, in awe",
+  "voice": "seris",
+  "pause": 0.7
+ },
+ {
+  "who": "dain",
+  "text": "SEVENTH STAR!",
+  "say": "SEVENTH STAR!",
+  "act": "a battle cry with everything he has, full-voiced, powerful",
+  "voice": "dain",
+  "pause": 0.5,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "who": "dain",
+  "text": "Stay?",
+  "say": "Stay?",
+  "act": "very quiet, pleading, close to tears",
+  "voice": "dain",
+  "pause": 0.5
+ },
+ {
+  "who": "runa",
+  "text": "...It's crooked.",
+  "say": "It's crooked.",
+  "act": "very weak, dry, smiling",
+  "voice": "runa",
+  "pause": 0.5
  }
 ]

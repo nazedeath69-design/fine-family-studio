@@ -70,13 +70,23 @@ SQ7 = (20, 22, 62), (52, 50, 104), (88, 84, 142), (176, 172, 222)   # the floor 
 GOLDF = ((150, 70, 20), (236, 150, 40), (255, 214, 100), (255, 250, 214)); AIR7 = ((50, 66, 130), (110, 136, 200), (176, 200, 240), (240, 248, 255)); CLOUD7 = ((34, 32, 82), (84, 80, 138), (134, 130, 182), (206, 204, 236))
 HOLES = []   # (x, size, seed, z): every blow leaves its hole, and the hole stays for the rest of the night
 def place7(c, V, T, n=0, soft_=0, tow=1, **k):   # the square while Aldric has all its strength. n = how many holes there are. tow 1: where it always stood, 0: only the stump, 2: where Dain put it down
-    old, S7.rivers7 = S7.rivers7, lambda *a: None; k = {**dict(lit=1, grey=1, tower=tow == 1), **k}
+    old, S7.rivers7, S7.folk7 = (S7.rivers7, S7.folk7), lambda *a: None, lambda c, V, t_, *a, f=S7.folk7, **q: f(c, V, ((0, 2, 4, 2)[int(t_ * 3.9) % 4] + .01) / 7.7778, *a, **q); k = {**dict(lit=1, grey=1, tower=tow == 1), **k}   # the crowd in three pictures each, and the same crowd in every shot: drawn once
+    def f(c): square(c, V, T, **k); tow == 2 and tower7(c, V, T, *SET_, 0, 40)
     try:
-        with soft(c, soft_) if soft_ else big(c): c.save(); soft_ or c.scale(.25, .25); square(c, V, T, **k); tow == 2 and tower7(c, V, T, *SET_, 0, 40); c.restore()
-    finally: S7.rivers7 = old
+        if soft_:   # out of focus: half the size is enough, 30 units of edge for the blur
+            s = skia.Surface(1080, 660); q = s.getCanvas(); q.translate(60, 60); q.scale(.5, .5)
+            with soft(q, soft_): f(q)
+            c.drawImageRect(s.makeImageSnapshot(), skia.Rect.MakeLTRB(-120, -120, 2040, 1200), skia.SamplingOptions(skia.FilterMode.kLinear))
+        else: f(c)
+    finally: S7.rivers7, S7.folk7 = old
     with big(c) as p: [RB.crater(p, V, x, 9, r, sd, z, 0, .8, SQ7) for x, r, sd, z in HOLES[:n]]
 def dn(c, V, x, d, p, T, seals, z=0., tone=NIGHT7, **k): p = dict(p); p.pop('d', 0); up(p); da(c, V, x, d, {'mood': 'calm', 'wind': .15, **p}, T, z, hat_=0, lan=0, seals=seals, tone=tone, **k)
-def al(c, V, x, d, p, T, z=0., **k): p = dict(p); up(p); aldric7(c, V, x, d, {'mood': 'yell7', 'prop': 1, 'wind': .6, **p}, T, z=z, **{**dict(age=.45, gold=.75), **k})
+def al(c, V, x, d, p, T, z=0., **k):
+    p = dict(p); up(p)
+    if p.get('prop', 1) is None:   # both hands empty: the sword hangs on his back, hilt over the shoulder
+        U = A(90 - p.get('lean', 0) * 1.12); o = v2(*p['hip']) + U * 47 - v2(U[1], -U[0]) * 9
+        with world(c, V, x, z) as q: c.scale(float(d), 1); c.translate(*map(float, o)); c.rotate(float(np.degrees(np.arctan2(-U[1], -U[0]))) - 9); AN.weapon(AN.Pen(c, -d, .5), 'aldric')
+    aldric7(c, V, x, d, {'mood': 'yell7', 'prop': 1, 'wind': .6, **p}, T, z=z, **{**dict(age=.45, gold=.75), **k})
 def up(p):   # 'h' in the keys: everything that much higher, he is in the air
     h = p.pop('h', 0)
     for n in ('hip', 'nf', 'ff', 'nh', 'fh') if h else (): p[n] = (p[n][0], p[n][1] + h)
@@ -124,7 +134,7 @@ def fg_wrist(c, u, q, T):
     for i, z in enumerate(STAB7): KA += [(z - .07, dict(x=92 - 18 * i, hip=(-5, 38), lean=2, nh=(0, 58), twist=-.8, ang=2)), (z, dict(x=74 - 18 * i, hip=(9, 37), lean=22, nh=(42, 62 - 6 * (i % 2)), twist=.9, ang=0, nf=(-20, 0), ff=(20, 0)), 1)]
     KA += [(1.45, dict(x=-36, hip=(-7, 40), lean=-10, nh=(-6, 96), fh=(-10, 90), ang=140, twist=-.5, nf=(-14, 0), ff=(15, 0))), (TAKE7, dict(x=-44, hip=(8, 37), lean=20, nh=(32, 74), fh=(20, 66), ang=40, twist=.5), 1), (1.9, dict(nh=(30, 62), lean=26, ang=10))]
     KD = [(0, dict(WAIT7, x=-38, look=(.9, .1), mood='still'))] + [y for i, z in enumerate(STAB7) for y in ((z - .05, {}), (z, dict(x=-60 - 18 * i, lean=(-12, 8, -10)[i], hip=((-4, 42), (-3, 36), (-5, 42))[i], head=(4, -8, 4)[i], nf=(7, 0), ff=(-11, 3 * (i % 2)), nh=(6, 44), fh=(-10, 44)), 1))] + [(1.3, dict(look=(-1, .1), hip=(0, 44), lean=0, nf=(-6, 0), ff=(8, 0), mood='worry', head=0)), (1.5, dict(look=(.9, .4), mood='grim')), (TAKE7, dict(x=-96, hip=(4, 38), lean=6, nh=(19, 71), fh=(27, 64), nf=(-10, 0), ff=(15, 0)), 1), (1.9, dict(nh=(20, 60), fh=(26, 54), hip=(0, 37)))]
-    f = q - TAKE7; g = q - AWAY7; V = aim(lerp(8, -64, sm_(.4, 1.5, q)) - 62 * sm_(1.85, 2.25, q), 62, 1.6 - .22 * sm_(1.85, 2.3, q), 140); shake(1.2 * sum(bump(q, z, 1, 9) for z in STAB7) + 3 * bump(q, TAKE7, 1) + 9 * bump(q, AWAY7, 1, 5)); place7(c, V, T, 2, 1.6, mood=('scared',), do=('hear', 'hold'))
+    f = q - TAKE7; g = q - AWAY7; V = aim(lerp(8, -64, sm_(.4, 1.5, q)) - 62 * sm_(1.85, 2.25, q), 62, 1.6 - .22 * sm_(1.85, 2.3, q), 140); shake(1.2 * sum(bump(q, z, 1, 9) for z in STAB7) + 3 * bump(q, TAKE7, 1) + 9 * bump(q, AWAY7, 1, 5)); place7(c, V, T, 2, 1.6)
     w = float(np.clip((q - 1.9) / (AWAY7 - 1.9), 0, 1)); th = np.pi * ease(w)   # round him as round a post: right, behind him, left
     d = sq(KD + [(9, {})], q) if q < 1.9 else dict(WAIT7, x=-96, hip=(-2, 38), nf=(-13, 0), ff=(12, 0), yaw=180 * ease(w) if w < 1 else 0, nh=(22, 58), fh=(25, 52), lean=6, mood='grim', look=(.9, 0)); dr = 1 if w < 1 else -1
     if w >= 1: d = sq([(0, dict(d, lean=14, nh=(33, 50), fh=(20, 50))), (.5, dict(WAIT7, x=-96, look=(.9, 0), mood='calm')), (9, {})], g)
@@ -166,7 +176,7 @@ RIP7, HEAVE7 = 1., 2.5
 def fg_tower(c, u, q, T):
     x0, z0 = S7.TOW7; zt = lerp(z0 - 2, 40, sm_(HEAVE7, 3.5, q)); w = sm_(RIP7, 1.9, q); f = q - HEAVE7
     K = [(0, dict(hip=(0, 30), lean=4, nf=(16, 0), ff=(-16, 0), nh=(-30, 44), fh=(30, 42), yaw=180, mood='strain', prop=None)), (.9, dict(hip=(0, 26), lean=-2)), (RIP7, dict(hip=(0, 38), nh=(-30, 62), fh=(30, 60)), 1), (1.5, dict(hip=(0, 24), yaw=20, nh=(24, 88), fh=(-22, 88), mood='yell7')), (1.95, dict(hip=(0, 41), yaw=0, nh=(22, 104), fh=(-20, 104))), (2.25, dict(hip=(-7, 34), lean=-14, nh=(6, 102), fh=(-32, 100))), (HEAVE7, dict(hip=(10, 39), lean=26, nh=(44, 84), fh=(20, 86), nf=(-20, 0), ff=(20, 0)), 1), (2.9, dict(nh=(34, 50), fh=(24, 46))), (9, {})]
-    V = aim(lerp(-236, -128, sm_(1.4, 3.3, q)), lerp(66, 140, sm_(.7, 1.9, q)), lerp(1.5, .74, sm_(.7, 1.9, q)), 138); shake(1.6 * (q < RIP7) + 7 * bump(q, RIP7, 1) + 5 * bump(q, HEAVE7, 1)); place7(c, V, T, 4, tow=1 if q < RIP7 else 0, ring=1.5 * np.sin(T * 31) * (q < RIP7), mood=('scared',), do=('hear', 'hold', 'talk')); pillar_(c, V); t_ = q - RIP7; r_ = 0
+    V = aim(lerp(-236, -128, sm_(1.4, 3.3, q)), lerp(66, 140, sm_(.7, 1.9, q)), lerp(1.5, .74, sm_(.7, 1.9, q)), 138); shake(1.6 * (q < RIP7) + 7 * bump(q, RIP7, 1) + 5 * bump(q, HEAVE7, 1)); place7(c, V, T, 4, tow=1 if q < RIP7 else 0, ring=1.5 * np.sin(T * 31) * (q < RIP7)); pillar_(c, V); t_ = q - RIP7; r_ = 0
     A_ = lambda: al(c, V, x0 + 2, 1, sq(K, q), T, z0 - 8, gold=1.)
     if t_ < 0:
         A_()
@@ -178,7 +188,7 @@ def fg_tower(c, u, q, T):
         with big(c) as p: FX.chunks(p, V, x0 * .8, 14, t_, 14, 41, 1., 5., SQ7[:3], 0.); t_ < .9 and [dust(p, V, x0 + 46 * s_, 34, t_ / .9, 5, .5 * s_, z=z0 - 6, n=6) for s_ in (-1, 1)]; 0 < f < .6 and dust(p, V, x0, 60, f / .6, 6, z=z0 - 20)
 # ---- 6: he runs. The shadow is faster
 def fg_run(c, u, q, T):
-    x = 96 - 168 * (q / 1.5) ** .92; V = aim(x - 34, 60, 1.5, 140); k = ease(q / 1.5); sl = sm_(1.05, 1.2, q); shake(1.2 + 2 * k); place7(c, V, T, 4, 1.2, tow=0, mood=('scared',), do=('hear', 'hold', 'talk')); dark(c, .30 * k)
+    x = 96 - 168 * (q / 1.5) ** .92; V = aim(x - 34, 60, 1.5, 140); k = ease(q / 1.5); sl = sm_(1.05, 1.2, q); shake(1.2 + 2 * k); place7(c, V, T, 4, 1.2, tow=0); dark(c, .30 * k)
     with big(c) as p: X, Y = V.at((-94, 0), 34); p.fill(p.path([(X + (60 + 130 * k) * V.s * np.cos(a), Y + (12 + 26 * k) * V.s * np.sin(a)) for a in np.linspace(0, 6.28, 25)[:-1]], 1), (8, 8, 34), .66)
     w = RUN7(-(x - 96) * .72); r = dict(w, lean=30, head=-14, nh=(22 * np.sin(q * 15) + 8, 52), fh=(-22 * np.sin(q * 15) + 4, 50), mood='shock' if q < .3 else 'grim', look=(.8, .8)); S_ = dict(hip=(-8, 24), lean=-14, nf=(26, 1), ff=(-12, 1), nh=(16, 86), fh=(-4, 88), mood='grim', look=(.3, 1), head=-14); p_ = {a: (tuple(lerp(v2(*r[a]), v2(*S_[a]), sl)) if isinstance(S_[a], tuple) else S_[a] if isinstance(S_[a], str) else lerp(r.get(a, 0), S_[a], sl)) for a in S_}
     dn(c, V, x, -1, dict(p_, wind=1.3), T, 4)
@@ -191,7 +201,7 @@ def tow_(c, V, T, th, foot, ring=0.): tower7(c, V, T, *foot, -th, 0, ring)
 HOLD7 = 70., (-232., 88.)
 def fg_catch(c, u, q, T):
     f = q - CATCH7; a = min(1, max(0, q / CATCH7)) ** 1.6; th = lerp(56, 70, a) + 2.5 * bump(q, CATCH7, 1, 4) * np.cos(18 * f); hip = sq([(0, dict(hip=(0, 44))), (CATCH7, {}), (.72, dict(hip=(0, 24))), (.95, dict(hip=(0, 27))), (1.4, dict(hip=(0, 26))), (2.4, dict(hip=(0, 31))), (9, {})], q)['hip'][1]; foot = (-232 - 60 * (1 - a), 88 + (hip - 33) + 190 * (1 - a) if f < 0 else 88 + (hip - 33))
-    V = aim(-98, 92 + 10 * (1 - a), .96 + .34 * ease((q - .8) / 2.), 140); shake(14 * bump(q, CATCH7, 1, 4) + 5 * bump(q, BELL7, 1, 4) + .5); place7(c, V, T, 4, tow=0, mood=('scared',), do=('hear', 'hold')); pillar_(c, V); x = under7(70, (-232, 88), 88.) ; b = q - BELL7
+    V = aim(-98, 92 + 10 * (1 - a), .96 + .34 * ease((q - .8) / 2.), 140); shake(14 * bump(q, CATCH7, 1, 4) + 5 * bump(q, BELL7, 1, 4) + .5); place7(c, V, T, 4, tow=0); pillar_(c, V); x = under7(70, (-232, 88), 88.) ; b = q - BELL7
     with big(c) as p:
         X, Y = V.at((x - 40, 0), 24); p.fill(p.path([(X + 170 * V.s * np.cos(z), Y + 26 * V.s * np.sin(z)) for z in np.linspace(0, 6.28, 25)[:-1]], 1), (8, 8, 34), .55); f >= 0 and (RB.crater(p, V, x, f, HOLES[4][1], HOLES[4][2], 0, 0, .3, SQ7), f < 1 and dust(p, V, x, 92, f, 12, n=14))
     tow_(c, V, T, th, foot, 0 if b < 0 else 34 * np.exp(-1.1 * b) * np.cos(7.5 * b)); dn(c, V, x, -1, dict(bear7(x, hip), **({} if f > 0 else dict(mood='grim')), wind=.2 + 1.5 * bump(q, CATCH7, 1, 3)), T, 4)
@@ -201,9 +211,9 @@ def fg_catch(c, u, q, T):
 # ---- 8: "Fight me!" "I'm busy."
 S93 = .55; S94 = round(S93 + d_(93) + .35, 2); E94 = S94 + d_(94)   # the real voices set the times
 def fg_busy(c, u, q, T):
-    x = under7(70, (-232, 88), 88.); V = aim(x + 60, 72, 1.58 + .05 * u, 138); shake(.6); place7(c, V, T, 5, 2.4, tow=0, mood=('scared',), do=('hear', 'hold')); tr = .5 * np.sin(T * 23); xa = lerp(96, 30, sm_(0, .5, q)); w = {a: b for a, b in walk((96 - xa) / 50, 'aldric').items() if a in ('hip', 'nf', 'ff')} if q < .5 else dict(hip=(0, 41), nf=(-14, 0), ff=(15, 0))
+    x = under7(70, (-232, 88), 88.); V = aim(x + 60, 72, 1.58 + .05 * u, 138); shake(.6); place7(c, V, T, 5, 2.4, tow=0); tr = .5 * np.sin(T * 23); xa = lerp(96, 30, sm_(0, .5, q)); w = {a: b for a, b in walk((96 - xa) / 50, 'aldric').items() if a in ('hip', 'nf', 'ff')} if q < .5 else dict(hip=(0, 41), nf=(-14, 0), ff=(15, 0))
     t = talk_(93, T); K = sq([(0, dict(nh=(18, 54), fh=(-10, 44), ang=60, lean=6)), (.5, dict(nh=(10, 50), ang=40)), (.7, dict(nh=(33, 68), fh=(16, 88), ang=18, lean=12, head=-4), 1), (S94, dict(nh=(30, 62), ang=10, fh=(8, 60))), (E94 - .1, {}), (E94 + .4, dict(nh=(19, 46), ang=-20, fh=(-8, 44), lean=2, head=4)), (9, {})], q)
-    al(c, V, xa, -1, {**K, **w, 'mood': ('yell7' if t else 'hate') if q < E94 else 'unsure', 'look': (.9, .1) if q < E94 else (.7, .9)}, T, 6)
+    al(c, V, xa, -1, {**K, **w, **(dict(prop=None, nh=tuple(lerp(v2(10, 50), v2(-4, 88), ease(q / .2)))) if q < .2 else dict(nh=tuple(lerp(v2(-4, 88), v2(18, 84), ease((q - .2) / .25))), ang=150 - 110 * ease((q - .2) / .25)) if q < .45 else {}), 'mood': ('yell7' if t else 'hate') if q < E94 else 'unsure', 'look': (.9, .1) if q < E94 else (.7, .9)}, T, 6)
     tow_(c, V, T, 70 + .25 * np.sin(T * 9), (-232, 86 + tr), 3 * np.sin(T * 4)); busy = S94 - .25 < q; dn(c, V, x, 1, dict(bear7(x, 31 + tr), mood='heave' if not busy else 'dry7_t' if talk_(94, T) else 'dry7', look=(.4, .9) if not busy else (.9, .0), head=-8 if not busy else 3, yaw=0, blink=S94 - .32 < q < S94 - .2), T, 4)
     with big(c) as p: [p.dot(*V.at((x - 40 + 90 * g, 96 - 96 * ((T * .9 + h) % 1)), -4), 1.1 * V.s, CLOUD7[2], .8) for g, h in R_(4).uniform(0, 1, (9, 2))]
 # ---- 9: he sets it down, softly. One hand stays on it until it stands; the rest of him has a fight to avoid
@@ -212,7 +222,7 @@ def fg_set(c, u, q, T):
     a = sm_(.1, TOUCH7, q); foot = (-232., 86 * (1 - sm_(.1, 1.5, q))); th = 70 * (1 - a) + 2.2 * np.sin(5.5 * (q - TOUCH7)) * np.exp(-1.0 * max(0, q - TOUCH7)) * (q > TOUCH7); hy = lerp(88, 74, a); x = under7(th, foot, hy) + 24 * a; f = q - TOUCH7
     KA = [(0, dict(x=64, hip=(0, 41), lean=3, nf=(-14, 0), ff=(15, 0), nh=(18, 48), fh=(-8, 44), ang=-10, mood='unsure', look=(.7, .9))), (1.3, {}), (1.6, dict(x=10, mood='hate', look=(.9, 0), lean=12)), (2.15, dict(x=-82, nh=(-14, 74), fh=(-6, 66), ang=168, hip=(-6, 38), twist=-.9, mood='yell7')), (2.36, {}), (CUTA, dict(x=-94, hip=(8, 37), lean=18, nh=(31, 76), fh=(22, 66), ang=6, twist=.9), 1), (2.62, dict(nh=(10, 90), fh=(4, 84), ang=92)), (2.86, dict(x=-76, hip=(-7, 34), lean=8, nh=(-10, 34), fh=(-6, 38), ang=-4, twist=-.7)), (CUTB, dict(x=-88, hip=(9, 31), lean=30, nh=(38, 28), fh=(28, 30), ang=-4, twist=.8), 1), (3.18, dict(nh=(8, 44), fh=(0, 40), ang=-62)), (3.6, dict(hip=(0, 38), lean=10, mood='hate')), (9, {})]
     KD = [(0, dict(hip=(0, 31), lean=5, nf=(-15, 0), ff=(16, 0), head=-8, fh=(-12, 85), mood='heave', look=(.5, .9), twist=0., h=0)), (1., dict(hip=(0, 40), lean=8, fh=(-4, 88))), (TOUCH7, dict(hip=(-2, 42), lean=14, fh=(18, 64), mood='still', look=(.8, .3), head=0)), (2.3, dict(look=(.9, .6))), (2.38, dict(look=(-.9, .2), fh=(-8, 44), lean=4)), (CUTA, dict(hip=(4, 21), lean=16, nf=(-12, 1), ff=(17, 0), fh=(-16, 30), head=-12), 1), (2.74, {}), (CUTB - .02, dict(h=34, hip=(2, 43), lean=18, nf=(-9, 14), ff=(10, 18), fh=(-20, 60)), 1), (3.18, {}), (3.4, dict(h=0, hip=(0, 41), lean=6, nf=(-10, 0), ff=(12, 0), fh=(-6, 44), head=0)), (3.7, dict(look=(.8, .5), mood='calm')), (9, {})]
-    V = aim(lerp(-96, -140, sm_(.4, 2., q)), lerp(88, 70, sm_(.8, 2.1, q)), lerp(1., 1.42, sm_(.8, 2.1, q)), 140); shake(.6 * (q < 2) + 1.6 * bump(q, TOUCH7, 1) + 1.5 * bump(q, CUTA, 1) + 1.5 * bump(q, CUTB, 1)); place7(c, V, T, 5, 1. * sm_(1.5, 2.1, q), tow=0, mood=('scared',) if q < 2 else ('oh_',), do=('hear', 'hold')); pillar_(c, V)
+    V = aim(lerp(-96, -140, sm_(.4, 2., q)), lerp(88, 70, sm_(.8, 2.1, q)), lerp(1., 1.42, sm_(.8, 2.1, q)), 140); shake(.6 * (q < 2) + 1.6 * bump(q, TOUCH7, 1) + 1.5 * bump(q, CUTA, 1) + 1.5 * bump(q, CUTB, 1)); place7(c, V, T, 5, 1. * sm_(1.5, 2.1, q), tow=0); pillar_(c, V)
     d = sq(KD, q); d['nh'] = (x - under7(th, foot, hy) - 2 if q > .3 else 13, hy - d.get('h', 0)); aa = sq(KA, q)
     tow_(c, V, T, th, foot, 5 * np.sin(4 * q) * np.exp(-.5 * q))
     0 < q < 1.9 and d.update({b: z for b, z in RUN7(-(x + 94)).items() if b != 'hip'}); ax = aa.pop('x'); w = {b: z for b, z in walk((64 - ax) / 50, 'aldric').items() if b in ('hip', 'nf', 'ff')} if 1.3 < q < 2.15 else {}
@@ -221,7 +231,7 @@ def fg_set(c, u, q, T):
 # ---- a seal burns, and somebody knocks. Twice tonight
 KNOCK71, KNOCK72 = 1.5, 1.
 def seal7(c, T, q, n, kn, V, body, at, **k):
-    b = np.clip((q - .1) / (kn - .22), 0, 1); f = q - kn; shake(3.5 * bump(q, kn, 1, 6)); place7(c, V, T, 0, 9, mood='scared', do=('hear', 'hold'), **k); dark(c, .25 + .2 * (f > 0) * np.exp(-max(0, f) * 3)); j = (0, 1.3 * np.exp(-max(0, f) * 9) * np.sin(max(0, f) * 60) * (f >= 0)); body(n if b < .8 else n - 1, j[1]); X, Y = V.at(at)
+    b = np.clip((q - .1) / (kn - .22), 0, 1); f = q - kn; shake(3.5 * bump(q, kn, 1, 6)); place7(c, V, T, 0, 9, **k); dark(c, .25 + .2 * (f > 0) * np.exp(-max(0, f) * 3)); j = (0, 1.3 * np.exp(-max(0, f) * 9) * np.sin(max(0, f) * 60) * (f >= 0)); body(n if b < .8 else n - 1, j[1]); X, Y = V.at(at)
     with big(c) as p: .02 < b < 1 and flame_(p, X, Y, b, T); OA.ash(p, [(X + 60 * (a - .5) + 20 * np.sin(T * 5 + 9 * a), Y - (q - .2 - .5 * d) * 150 * (.5 + e), 1 - (q - .2 - .5 * d) * 1.1) for a, d, e in R_(5).uniform(0, 1, (40, 3)) if q > .2 + .5 * d])
 def fg_seal1(c, u, q, T): V = aim(2, 69, 5.2 + .5 * u, 130); seal7(c, T, q, 4, KNOCK71, V, lambda n, j: dn(c, V, j * .4, 1, dict(P(), yaw=180, hip=(0, 45), nf=(9, 0), ff=(-9, 0), nh=(-15, 42), fh=(10, 42), wind=.1 + .6 * (q < KNOCK71)), T, n), SPOT7(3), tow=2)
 SPOT7 = lambda i: (2 + .454 * (SEALP(i) - 50) * .7 + (3.2 if i % 2 else -3.2), 61 + .89 * (SEALP(i) - 50) * .7)
@@ -238,7 +248,7 @@ def furrow(p, V, x0, x1):   # his heels plough the floor
     for z in (-7, 7):
         X = np.linspace(x0, x1, 12); p.fill(p.path([V.at((x, 0), z + 3.4 * min(1, (x0 - x) / 20)) for x in X] + [V.at((x, 0), z - 3.4 * min(1, (x0 - x) / 20)) for x in X[::-1]], 0), SQ7[0]); [p.part(p.path([V.at((x0 - 118 * a + e, h), z + 5 * s) for e, h in ((-4 - 3 * b, 0), (-2, 4 + 5 * w), (3 + 2 * b, 3 + 3 * w), (5, 0))], 0), SQ7, 1., .5) for i, (a, b, w) in enumerate(j) for s in [1 if i % 2 else -1] if x0 - 118 * a > x1 + 8 and (i % 4 < 2) == (z > 0)]
 def fg_ram(c, u, q, T):
-    x = slide7(q); f = q - RAM7; m = np.exp(-2.2 * max(0, f)) * (f >= 0); xa = lerp(190, 30 + 60, (q / RAM7) ** 1.3) if f < 0 else x + 60; V = aim(x + 18 - 16 * sm_(RAM7, STOP7, q), 62, 1.42, 140); shake(1 + 8 * bump(q, RAM7, 1, 5) + 3 * m); place7(c, V, T, 5, 1.4, tow=2, mood=('scared',), do=('hear', 'hold'))
+    x = slide7(q); f = q - RAM7; m = np.exp(-2.2 * max(0, f)) * (f >= 0); xa = lerp(190, 30 + 60, (q / RAM7) ** 1.3) if f < 0 else x + 60; V = aim(x + 18 - 16 * sm_(RAM7, STOP7, q), 62, 1.42, 140); shake(1 + 8 * bump(q, RAM7, 1, 5) + 3 * m); place7(c, V, T, 5, 1.4, tow=2)
     with big(c) as p: furrow(p, V, 16, x - 14)
     child7(c, V, T, GIRL, head=-4, look=(.8, .5)); w = dict(WAIT7, look=(.9, .1), mood='still'); d = sq([(0, w), (.6, {}), (.92, brace7()), (RAM7, {}), (1.08, dict(hip=(-9, 31), lean=8)), (1.4, brace7()), (9, {})], q)
     dn(c, V, x, 1, dict(d, hip=(d['hip'][0], d['hip'][1] + .5 * np.sin(T * 25) * (f > 0)), mood='grim' if q > .6 else 'still', wind=.2 + 1.3 * m), T, 3); al(c, V, xa, -1, bull7(190 - xa if f < 0 else 100 + 90 * f - 14 * f * f, T), T, 7)
@@ -246,10 +256,10 @@ def fg_ram(c, u, q, T):
         0 <= f < .26 and FX.star(p, *V.at((x + 32, 62)), 44 * V.s, f / .26, GOLDF, 6, 8); [0 < (g := (q - t0) / .45) < 1 and dust(p, V, slide7(t0) - 18, 15 + 16 * np.exp(-1.4 * (t0 - RAM7)), g, i, .6, n=6) for i, t0 in enumerate(np.arange(RAM7 + .05, STOP7, .16))]; 0 < f < 1.5 and FX.sparks(p, *V.at((x - 20, 2)), 40 * V.s, (f * 2.5) % 1, 7, int(f * 2.5), 150, 40, cols=CLOUD7)
     big_hit('focus', f, *V.at((x + 32, 62)), .5)
 def fg_nose(c, u, q, T):   # he does not look at Aldric. He looks whether she can still get away
-    x = slide7(9); tr = .6 * np.sin(T * 27); V = aim(-78, 76, 2.75 + .1 * ease(u), 132); shake(1.); place7(c, V, T, 5, 5, tow=2, mood=('scared',), do=('hear', 'hold')); back = sm_(.3, .5, q) * (1 - sm_(1.5, 1.7, q)); g = sm_(1.35, 2.3, q); child7(c, V, T, GIRL - 70 * g * g, .9, 1 if q < 1.35 else -1, head=-8 if q < 1.35 else 2, look=(.9, .6), mood='scared' if q < .9 else 'oh_')
+    x = slide7(9); tr = .6 * np.sin(T * 27); V = aim(-78, 76, 2.75 + .1 * ease(u), 132); shake(1.); place7(c, V, T, 5, 5, tow=2); back = sm_(.3, .5, q) * (1 - sm_(1.5, 1.7, q)); g = sm_(1.35, 2.3, q); child7(c, V, T, GIRL - 70 * g * g, .9, 1 if q < 1.35 else -1, head=-8 if q < 1.35 else 2, look=(.9, .6), mood='scared' if q < .9 else 'oh_')
     dn(c, V, x, 1, dict(brace7(1, T), head=-14 + 16 * back, look=(lerp(.9, -1, back), lerp(.1, -.1, back)), mood='heave' if q < .3 else 'worry' if q < 1.6 else 'grim', blink=.3 < q < .38 or 1.1 < q < 1.2 or 1.52 < q < 1.6), T, 3); al(c, V, x + 60 + tr * .4, -1, dict(bull7(20 * q, T), nh=(16, 36)), T, 7)
 def fg_let(c, u, q, T):   # now there is nobody. So he simply is not there any more
-    x = slide7(9); f, g = q - LET7, q - FALL7; V = aim(lerp(-84, -126, sm_(.9, 1.6, q)), 62, 1.45, 140); shake(.8 * (f < 0) + 8 * bump(q, FALL7, 1, 5)); place7(c, V, T, 5, 1.4, tow=2, mood=('scared',), do=('hear', 'hold'))
+    x = slide7(9); f, g = q - LET7, q - FALL7; V = aim(lerp(-84, -126, sm_(.9, 1.6, q)), 62, 1.45, 140); shake(.8 * (f < 0) + 8 * bump(q, FALL7, 1, 5)); place7(c, V, T, 5, 1.4, tow=2)
     with big(c) as p: furrow(p, V, 16, x - 14)
     d = sq([(0, brace7()), (.88, {}), (LET7, dict(hip=(0, 42), lean=-4, nf=(8, 0), ff=(-9, 0), nh=(6, 52), fh=(-12, 48), yaw=50, mood='still'), 1), (1.3, dict(yaw=180, nh=(12, 46))), (1.7, dict(yaw=180)), (1.9, {}), (9, {})], q); s = ease(f / .2) if f > 0 else 0.
     if f < 0: a, xa = bull7(20 * q, T), x + 60
@@ -265,10 +275,10 @@ HUG = [dict(hip=(0, 22), lean=6, nf=(-9, 1), ff=(10, 0), nh=(-13, 34), fh=(-9, 2
 def wave7(p, V, m, ang, r, a=1.):   # a blow that flies on alone: a half moon of gold
     L = [(np.cos(e), np.sin(e)) for e in np.linspace(-1.25, 1.25, 13)]; R = A(ang); N = v2(-R[1], R[0]); o = [V.at(v2(*m) + (R * x + N * y) * r) for x, y in L]; i = [V.at(v2(*m) + (R * (x * .55 - .05) + N * y) * r) for x, y in L]; p.glow(*V.at(m), 2.2 * r * V.s, (255, 180, 70), .6 * a); p.fill(p.path(o + i[::-1], 1), GOLDF[1], a); i2 = [v2(*x) * .6 + v2(*y) * .4 for x, y in zip(o, i)]; p.fill(p.path(o + i2[::-1], 1), GOLDF[3], a)
 def fg_wave(c, u, q, T):
-    KA = [(0, dict(x=-196, hip=(-2, 41), lean=0, nf=(-14, 0), ff=(15, 0), nh=(6, 60), fh=(0, 56), ang=90, twist=0., mood='hate')), (.5, dict(hip=(-9, 35), lean=-14, nh=(-18, 66), fh=(-12, 60), ang=186, twist=-1., mood='yell7')), (.84, dict(hip=(-10, 34))), (SLASH7, dict(x=-184, hip=(10, 35), lean=26, nh=(36, 62), fh=(26, 56), ang=-8, twist=1., nf=(-22, 0), ff=(20, 0)), 1), (1.2, dict(nh=(22, 52), ang=-44)), (1.9, dict(hip=(0, 41), lean=2, nh=(18, 50), fh=(-8, 44), ang=30, mood='sneer')), (9, {})]
+    KA = [(0, dict(x=-196, hip=(-2, 41), lean=0, nf=(-14, 0), ff=(15, 0), nh=(-5, 88), fh=(8, 50), ang=160, twist=0., mood='hate')), (.5, dict(hip=(-9, 35), lean=-14, nh=(-18, 66), fh=(-12, 60), ang=186, twist=-1., mood='yell7')), (.84, dict(hip=(-10, 34))), (SLASH7, dict(x=-184, hip=(10, 35), lean=26, nh=(36, 62), fh=(26, 56), ang=-8, twist=1., nf=(-22, 0), ff=(20, 0)), 1), (1.2, dict(nh=(22, 52), ang=-44)), (1.9, dict(hip=(0, 41), lean=2, nh=(18, 50), fh=(-8, 44), ang=30, mood='sneer')), (9, {})]
     KD = [(0, dict(WAIT7, x=-74, hip=(0, 43), nf=(-11, 0), ff=(12, 0), mood='grim', look=(.9, .2))), (.5, dict(look=(-.8, -.3))), (.8, dict(look=(.9, .1), hip=(-4, 39), nh=(4, 40), fh=(-6, 44), twist=-.4)), (1.12, {}), (BEND7, dict(hip=(5, 38), lean=6, nh=(30, 72), fh=(20, 58), twist=.5), 1), (1.38, dict(nh=(6, 104), fh=(4, 92), lean=-12, hip=(0, 43), head=-10, look=(.2, 1))), (1.9, dict(nh=(-4, 96), fh=(-8, 70))), (2.1, dict(yaw=0, look=(-.9, .9), mood='shock', nh=(0, 74), fh=(-10, 56))), (9, {})]
-    k = sm_(1.2, 1.7, q); V = aim(lerp(-92, -12, k), lerp(70, 92, k), lerp(1.24, 1.02, k), 140); shake(3 * bump(q, SLASH7, 1) + 4 * bump(q, BEND7, 1) + 7 * bump(q, CUT7, 1)); f = q - CUT7; place7(c, V, T, 5, tow=2, mood=('scared',), statue_=dict(x=150, y=34, rot=2.5 * sm_(CUT7 + .3, 2.5, q)), do=('hear', 'hold')); a, d = sq(KA, q), sq(KD, q)
-    kids(c, V, T, HUG); al(c, V, a.pop('x'), 1, a, T, 4); swing(c, V, [(t, {**p, 'dir': 1}, *r) for t, p, *r in KA], q, cols=GOLDF); dn(c, V, d.pop('x'), -1, dict(d, wind=.2 + 1.1 * bump(q, BEND7, 1, 3)), T, 3)
+    k = sm_(1.2, 1.7, q); V = aim(lerp(-92, -12, k), lerp(70, 92, k), lerp(1.24, 1.02, k), 140); shake(3 * bump(q, SLASH7, 1) + 4 * bump(q, BEND7, 1) + 7 * bump(q, CUT7, 1)); f = q - CUT7; place7(c, V, T, 5, tow=2, statue_=dict(x=150, y=34, rot=2.5 * sm_(CUT7 + .3, 2.5, q))); a, d = sq(KA, q), sq(KD, q)
+    kids(c, V, T, HUG); al(c, V, a.pop('x'), 1, dict(a, **(dict(prop=None) if q < .15 else {})), T, 4); q > .3 and swing(c, V, [(t, {**p, 'dir': 1}, *r) for t, p, *r in KA], q, cols=GOLDF); dn(c, V, d.pop('x'), -1, dict(d, wind=.2 + 1.1 * bump(q, BEND7, 1, 3)), T, 3)
     with big(c) as p:
         if SLASH7 <= q < BEND7: z = (q - SLASH7) / .25; wave7(p, V, (lerp(-140, -112, z), 60), 0, 24 + 10 * z)
         elif BEND7 <= q < CUT7: z = (q - BEND7) / .25; wave7(p, V, (lerp(-106, 130, z), 70 + 4 * 62 * z * (1 - z) * 1. - 14 * z), 70 - 130 * z, 34 - 8 * z)
@@ -277,7 +287,7 @@ def fg_wave(c, u, q, T):
 # ---- 11: gold falls very slowly, and then it does not
 def stat_at(k): return lerp(150, 62, k), lerp(34, 101, k), lerp(104, 0, ease(min(1, k * 1.4)))   # k 0 standing .. 1 across his back
 def fg_tip(c, u, q, T):
-    k = ease(q / 2.) ** 2.1 * .74; x, y, z = stat_at(k); V = aim(lerp(22, 4, ease(u)), 74, 1.28, 146); shake(1 + 3 * u); place7(c, V, T, 5, 1., tow=2, statue_=None, mood=('scared',), do=('hear', 'hold')); dark(c, .25 * u)
+    k = ease(q / 2.) ** 2.1 * .74; x, y, z = stat_at(k); V = aim(lerp(22, 4, ease(u)), 74, 1.28, 146); shake(1 + 3 * u); place7(c, V, T, 5, 1., tow=2, statue_=None); dark(c, .25 * u)
     with big(c) as p: X, Y = V.at((-30, 0), 10); p.fill(p.path([(X + (40 + 130 * u) * V.s * np.cos(a), Y + (8 + 16 * u) * V.s * np.sin(a)) for a in np.linspace(0, 6.28, 25)[:-1]], 1), (8, 8, 34), .3 + .35 * u)
     statue7(c, V, T, x, y, 2.5 + 87 * k, z); K = [dict(HUG[0]), dict(HUG[1])]; kids(c, V, T, K)
     if q > 1.5: g = (q - 1.5) / .5; dn(c, V, lerp(150, 30, g), -1, dict(RUN7(120 * g * .8), lean=34, head=-16, nh=(20, 60), fh=(-18, 46), mood='grim', look=(.8, .8), wind=1.4), T, 3)
@@ -289,7 +299,7 @@ def lying(c, V, T, h, r=0.): statue7(c, V, T, 62 + 2 * r, h + 71, 90 + r, 0)
 def straw7(c, V, T, x=27.):   # one straw stands up out of the broken floor
     with world(c, V, x, -8) as p: b = .8 * np.sin(T * 2.2); p.fill(p.tube([(0, -1), (.6, 7), (1.6 + b, 14)], (1.1, .9, .2)), (70, 44, 20)); p.fill(p.tube([(0, 0), (.6, 7), (1.5 + b, 13)], (.7, .6, .1)), (246, 206, 110))
 def fg_back(c, u, q, T):
-    f = q - BACK7; h = sq([(0, dict(hip=(0, 38))), (BACK7, {}), (.72, dict(hip=(0, 20))), (1., dict(hip=(0, 23))), (1.5, dict(hip=(0, 21))), (3., dict(hip=(0, 30))), (9, {})], q)['hip'][1]; V = aim(-16, 66, 1.3 + .22 * ease(max(0, q - .8) / 2.4), 138); shake(13 * bump(q, BACK7, 1, 4.5) + .7); place7(c, V, T, 5, 1.2 * sm_(.8, 1.6, q), tow=2, statue_=None, mood=('scared',) if q < 1.6 else ('oh_',), do=('hear', 'hold'))
+    f = q - BACK7; h = sq([(0, dict(hip=(0, 38))), (BACK7, {}), (.72, dict(hip=(0, 20))), (1., dict(hip=(0, 23))), (1.5, dict(hip=(0, 21))), (3., dict(hip=(0, 30))), (9, {})], q)['hip'][1]; V = aim(-16, 66, 1.3 + .22 * ease(max(0, q - .8) / 2.4), 138); shake(13 * bump(q, BACK7, 1, 4.5) + .7); place7(c, V, T, 5, 1.2 * sm_(.8, 1.6, q), tow=2, statue_=None)
     with big(c) as p: X, Y = V.at((-30, 0), 10); p.fill(p.path([(X + 180 * V.s * np.cos(a), Y + 24 * V.s * np.sin(a)) for a in np.linspace(0, 6.28, 25)[:-1]], 1), (8, 8, 34), .6); f >= 0 and (RB.crater(p, V, 0, f, HOLES[5][1], HOLES[5][2], 0, 0, .3, SQ7), f < .9 and dust(p, V, 0, 70, f / .9, 12, n=14))
     kids(c, V, T, HUG if q < 2 else [dict(HUG[0], mood='oh_'), dict(HUG[1], mood='oh_')]); dn(c, V, 0, 1, dict(bow7(h), wind=.15 + 1.2 * bump(q, BACK7, 1, 3)), T, 3)
     if f < 0: k = .74 + .26 * (q / BACK7) ** 1.5; x, y, z = stat_at(k); statue7(c, V, T, x, y + 30 * (1 - q / BACK7), 2.5 + 87.5 * k, 0)
@@ -311,7 +321,7 @@ def fg_eyes(c, u, q, T):
     with big(c) as p: p.glow(440, 60, 200, (255, 190, 90), .35 * sm_(.2, 1.2, q)); bokeh(p, T, 0, (255, 200, 110), 24, .5)
 # ---- 14: as jubilee.py takes it over
 def fg_last(c, u, q, T):
-    V = aim(14, 76, 1.40 + .05 * ease(u), 138); shake(.7); place7(c, V, T, 6, 1.4, tow=2, statue_=None, mood=('oh_', 'scared'), do=('hear', 'hold')); kids(c, V, T, HUG); straw7(c, V, T); dn(c, V, 0, 1, dict(bow7(30 + .5 * np.sin(T * 21))), T, 2); lying(c, V, T, 30 + .5 * np.sin(T * 21), .2 * np.sin(T * 8))
+    V = aim(14, 76, 1.40 + .05 * ease(u), 138); shake(.7); place7(c, V, T, 6, 1.4, tow=2, statue_=None); kids(c, V, T, HUG); straw7(c, V, T); dn(c, V, 0, 1, dict(bow7(30 + .5 * np.sin(T * 21))), T, 2); lying(c, V, T, 30 + .5 * np.sin(T * 21), .2 * np.sin(T * 8))
     K = [(0, dict(x=150, hip=(0, 41), lean=6, nh=(18, 50), fh=(-8, 44), ang=-58, mood='hate', nf=(-14, 0), ff=(15, 0))), (1., dict(x=90)), (1.6, dict(nh=(4, 84), fh=(0, 78), ang=116, lean=-4)), (2.2, dict(nh=(0, 98), fh=(-5, 92), ang=124, hip=(-4, 40), lean=-9, mood='yell7')), (9, {})]; a = sq(K, q); x = a.pop('x'); q < 1 and a.update({b: z for b, z in walk((150 - x) / 50, 'aldric').items() if b in ('hip', 'nf', 'ff')}); al(c, V, x, -1, a, T, -8)
 HOLES += [(-94., 96., 11, 0.), (0., 90., 13, 0.)]
 SHOTS_ = [('fg_leap', 2.5, fg_leap), ('fg_sweep', 3.5, fg_sweep), ('fg_wrist', 3.5, fg_wrist), ('fg_pillar', 3.5, fg_pillar), ('be_crawl', 6.5, be_crawl), ('fg_tower', 3.5, fg_tower), ('fg_run', 1.5, fg_run), ('fg_catch', 3.5, fg_catch), ('fg_busy', round(np.ceil((E94 + .7) / B7) * B7, 2), fg_busy), ('fg_set', 4., fg_set), ('fg_seal1', 2.5, fg_seal1), ('fg_ram', 3., fg_ram), ('fg_nose', 2.5, fg_nose), ('fg_let', 2.5, fg_let), ('be_crack', 5., be_crack), ('fg_wave', 2.5, fg_wave), ('fg_tip', 2., fg_tip), ('fg_back', 3.5, fg_back), ('fg_seal2', 2., fg_seal2), ('fg_eyes', 3., fg_eyes), ('be_sleeve', round(np.ceil((S95 + d_(95) + 3.4) / B7) * B7, 2), be_sleeve), ('fg_last', 3., fg_last)]
