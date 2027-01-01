@@ -2,14 +2,21 @@
 from score import *
 import os
 YARD_ = (.9, 2600, -17); HUNT = f'{LIB}/sfx/hunt/'
+# STYLE=song (default): a real song from the first arrow on, sung where nobody speaks (`song_*`), the same take without the singer (`_inst`) under the voices.
 # New music, 1 Jan 2027: long pieces that play through, each on its own clock (film second -> second of the piece). STYLE=live: an orchestra; STYLE=taiko: Japanese drums
-STYLES = dict(live=dict(yard='live_ireland', hunt='dream_raid', ear=44., end='live_brother', home=46.), taiko=dict(yard='busy_market', hunt='taiko_ninjas', ear=30., end='kawarayu', home=34.))
+STYLES = dict(song=dict(yard='live_ireland', hunt='song_everything_inst', ear=0., end='live_brother', home=46.), live=dict(yard='live_ireland', hunt='dream_raid', ear=44., end='live_brother', home=46.), taiko=dict(yard='busy_market', hunt='taiko_ninjas', ear=30., end='kawarayu', home=34.))
 def music(tune, o, S):
-    Z = STYLES[os.environ.get('STYLE', 'live')]; st = o.st5; end = lambda k: st(k) + o.n5(k); E = st('ear'); V = st('v_coward')
+    Z = STYLES[os.environ.get('STYLE', 'song')]; st = o.st5; end = lambda k: st(k) + o.n5(k); E = st('ear'); V = st('v_coward')
     y = lambda a, b, db, i=.01, q=.05, lp=None: tune(a, b, Z['yard'], a, db, i, q, lp); h = lambda a, b, db, i=.02, q=.05, lp=None: tune(a, b, Z['hunt'], a - E + Z['ear'], db, i, q, lp)
     y(0, st('s_who') + .3, -9, .05, .4); y(st('s_who') + .3, st('s_push') + S.PUSH, -19, .3, .05, 900); y(st('s_push') + S.PUSH, end('s_charge') - .1, -8, .01, .03); y(st('s_cheer'), end('s_pim'), -9, .01, 1.8)
-    h(st('s_roof') + .8, E, -18, 1.5, .02, 420); h(E, st('fan') + .05, -8); h(st('fan'), st('eyes'), -13, .05, .05, 380); h(st('eyes'), st('hat') + .74, -7, .02, .02); h(st('run'), st('shadow') + .05, -7)
-    h(st('shadow') + 1., st('window'), -19, 1.2, .1, 300); h(st('loose') + .55, st('stripe') + .02, -10, 1.2, .02, 900); h(st('stripe') + .05, st('there'), -6, .01, .03)
+    if Z['hunt'] == 'song_everything_inst':
+        f = lambda a, b, at, db, i=.01, q=.05, lp=None, who='': tune(a, b, 'song_everything' + who, at, db, i, q, lp)
+        f(st('s_roof') + .8, E, 155. - (E - st('s_roof') - .8), -18, 1.5, .02, 420, '_inst'); f(E, st('hat') + .08, 0., -7, .005, .12)   # "In the wake of the storm I was shaken, I was reborn"
+        f(st('run') - .12, st('shadow') + .05, 19.47, -6, .01, .25)   # "I'm ready for the slings and arrows"
+        f(st('shadow') + 1., st('window'), 26., -19, 1.2, .1, 300, '_inst'); f(st('loose') + .55, st('stripe') + .02, 38. - (st('stripe') - st('loose') - .55), -10, 1.2, .02, 900, '_inst'); f(st('stripe') + .02, end('there') + .1, 38., -6, .01, .5)   # "Hey, I got another chance"
+    else:
+        h(st('s_roof') + .8, E, -18, 1.5, .02, 420); h(E, st('fan') + .05, -8); h(st('fan'), st('eyes'), -13, .05, .05, 380); h(st('eyes'), st('hat') + .74, -7, .02, .02); h(st('run'), st('shadow') + .05, -7)
+        h(st('shadow') + 1., st('window'), -19, 1.2, .1, 300); h(st('loose') + .55, st('stripe') + .02, -10, 1.2, .02, 900); h(st('stripe') + .05, st('there'), -6, .01, .03)
     tune(st('v_back') + .3, o.LEN5, Z['end'], st('v_back') + .3 - V + Z['home'], -10, 1.5, 1.6)
 def mix(wav, o):
     n = round(o.LEN5 * R); bed, amb, m, v = (np.zeros((n, 2), np.float32) for _ in range(4)); st, AT = o.st5, o.AT; end = lambda k: st(k) + o.n5(k); X = np.arange(n) / R; rms = lambda x: x / (np.sqrt((x ** 2).mean()) + 1e-6) * .1; import straw as S, arrows as A

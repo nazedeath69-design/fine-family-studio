@@ -46,3 +46,8 @@
 - `busy_market.mp3`: "Busy Day At The Market" by ViRiX (David McKee), CC BY 3.0. Source: https://opengameart.org/content/busy-day-at-the-market
 - `kawarayu.mp3`: "Kawarayu" by Yubatake, CC BY 3.0, first 110 s. Source: https://opengameart.org/content/kawarayu
 - `../sfx/hunt/`: real bows, arrows flying past and a katana from "Medieval sound effects - Weapon Textures" by Ben Jaszczak & Brian Nelson, CC0 (https://opengameart.org/content/medieval-sound-effects-weapon-textures); `air_*` by qubodup, CC0 (https://opengameart.org/content/swish-bamboo-stick-weapon-swhoshes, https://opengameart.org/content/wind-hit-time-morph); `hit_*` by Independent.nu, CC0 (https://opengameart.org/content/37-hitspunches); `rain_roof` from "Rain (loopable)" by Ylmir and "Rain in the Gutter Loop" by Ogrebane, both CC0 (https://opengameart.org/content/rain-loopable, https://opengameart.org/content/rain-gutter-loop); `cheer_big` from "Free Crowd Cheering Sounds" by Gregor Quendel, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/, https://opengameart.org/content/free-crowd-cheering-sounds). Cut and made even in loudness.
+
+## Songs with a singer, 1 Jan 2027 (the director asked for real songs)
+- `song_everything.mp3`, `song_everything_inst.mp3`: "This Is Everything" by Josh Woodward, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Source: https://freemusicarchive.org/music/Josh_Woodward/The_Wake_1790/
+- `song_sunrise.mp3`, `song_sunrise_inst.mp3`: "Golden Sunrise" by Josh Woodward, CC BY 3.0. Source: the same album.
+- **In the video description, word for word** (his own rule, https://joshwoodward.com/faq): Music: "This Is Everything" and "Golden Sunrise" by Josh Woodward. Free download: http://joshwoodward.com/
