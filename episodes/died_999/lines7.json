@@ -1,0 +1,51 @@
+[
+ {
+  "who": "tobin",
+  "text": "There!",
+  "say": "There!",
+  "voice": "tobin",
+  "energy": 8
+ },
+ {
+  "who": "corvin",
+  "text": "Go, boy!",
+  "say": "Go, boy!",
+  "voice": "corvin",
+  "energy": 9
+ },
+ {
+  "who": "tobin",
+  "text": "Twelfth bell!",
+  "say": "Twelfth bell!",
+  "voice": "tobin",
+  "energy": 10
+ },
+ {
+  "who": "corvin",
+  "text": "Twelfth bell!",
+  "say": "Twelfth bell!",
+  "voice": "corvin",
+  "energy": 10
+ },
+ {
+  "who": "boy",
+  "text": "Corvin?|You got old.",
+  "say": "Corvin? You got old.",
+  "voice": "boy",
+  "energy": 4
+ },
+ {
+  "who": "elin",
+  "text": "I said:|try not to die!",
+  "say": "I said: try not to die!",
+  "voice": "elin",
+  "energy": 9
+ },
+ {
+  "who": "tobin",
+  "text": "Thank you.",
+  "say": "Thank you.",
+  "voice": "tobin",
+  "energy": 2
+ }
+]

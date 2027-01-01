@@ -66,4 +66,4 @@ Film 2, "I Died 999 Times" (1 Jan 2027):
 - `song_uncharted.mp3`: "Uncharted Lands" by Finn Anderson, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: http://freemusicarchive.org/music/Finn_Anderson/Uncharted_Lands_EP/. The training song, sung (beats from 1:24 to 2:23 in `episodes/died_999/song.json`). **For the description:** `"Uncharted Lands" by Finn Anderson, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/`
 
 ## Voices (film 2, `episodes/died_999/voices/`)
-- Built from recordings of the VCTK Corpus (speakers p258, p267, p254, p281), CSTR, University of Edinburgh, CC BY 4.0. **For the description:** `Voices built with the VCTK Corpus, CSTR, University of Edinburgh, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/`
+- Built from recordings of the VCTK Corpus (speakers p226, p267, p254, p281), CSTR, University of Edinburgh, CC BY 4.0. **For the description:** `Voices built with the VCTK Corpus, CSTR, University of Edinburgh, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/`

@@ -4,6 +4,7 @@ from reel9 import *
 import part3 as PT3
 from part3 import kn, tb, K0, KUP, KDN, KLOW, TRY, BALL, KNEE, CHAM, KICK9, LLN, trail, clash, puff, chain9, flatblade, LIT, KIT, THR7
 from part2 import sunk, SHADE, hatch
+from places9 import woods, roofs, hill, lava, snow, SN
 TK = Talk(4); BT = 60 / 142.; says = TK.says
 SR.person('tobinh', 'sand', SR.SHORT, SR.MESS, SR.BL_, AN.BUILD['tobin'], dict(AN.WEAR['tobin']), 0, 1); KIT['tobinh'] = dict(under=quilt, over=plate1('tin'), hold=crooked)   # his helmet is somewhere else
 AN.MOOD.update(still=(.78, .05, .1, 'line'), still_s=(.72, -.1, .35, 'smile'), wet=(.62, -.9, .35, 'line', 'tear'), wet_t=(.62, -.9, .35, 'small', 'tear'), what=(1.25, -.2, 1.1, 'open'))
@@ -67,10 +68,12 @@ def helm(b):   # its own way: thrown, struck, up into the sky and down into the 
     if b < 79: u = (b - 77.4) / 1.6; return lerp(-270, -246, u) - 0, lerp(78, 74, u) + 130 * u * (1 - u), 200 * u
     t = (b - 79) * BT; x, y, r = -246 - 190 * t, 74 + 330 * t - 280 * t * t, 200 + 900 * t; tl = (330 + np.sqrt(330 ** 2 + 1120 * 66)) / 560
     return (x, y, r) if t < tl else (-246 - 190 * tl - 14 * (1 - np.exp(-5 * (t - tl))), 8, 200 + 900 * tl + 60 * (1 - np.exp(-5 * (t - tl))))
+DAYS = [(7, woods), (15.5, roofs), (21.2, lambda c, V, T, n, *a: hill(c, V, T, n, e=0.)), (28.2, lava), (31, snow), (35.3, arena), (48.1, lambda c, V, T, n, *a: hill(c, V, T, n, e=.8)), (61.2, arena)]   # every camera is another day, and he finds him in another place
+def where4(b): return ([arena] + [p for s, p in DAYS if b >= s - .01])[-1]
 def bout(c, V, b, T, blur=1.8, joy=.25, who=None):   # everything that is there at beat b
-    LIT[0] = 12 if b >= 90 else min(11, 1 + sum(s <= b for s, _ in HITS)) if b < 90 else 12; q = b * BT; arena(c, V, T, blur, joy, 9.); 65 < b < 82 and bench(c, V, T)
-    if b > 32:
-        with big(c) as p: FX.cracks(p, V, 62, min(1., (b - 32) / .3), 62, 5, 0, 0, .5, (SAND9[0], (128, 78, 72), (206, 154, 110), (255, 232, 186)))
+    LIT[0] = 12 if b >= 90 else min(11, 1 + sum(s <= b for s, _ in HITS)) if b < 90 else 12; q = b * BT; pl = where4(b); pl(c, V, T, blur, joy, 9.); 65 < b < 82 and bench(c, V, T)
+    if 32 < b < 35.3:
+        with big(c) as p: FX.cracks(p, V, 62, min(1., (b - 32) / .3), 62, 5, 0, 0, .5, (SN[0], (120, 146, 190), (190, 212, 236), (255, 255, 255)))
     X, kp, _ = kpose(b); x, tp, v, h = tpose(b); m, l = mood4(b); r = {}
     if 70.4 < b < 72.2: r['roll'] = -360 * ease((b - 70.4) / 1.8) * 1.
     if 33. < b < 34.9: tp['lean'] = tp.get('lean', 0) + 8
@@ -203,7 +206,7 @@ def almost(c, u, q, T): e = ease((q - TK[4] * .35) / .8); two4(c, aim(2, 88, 2.5
 def readyw(c, u, q, T):   # Ready for what? And there is the sword again, nearly gentle
     e = ease((q - TK[5] - .1) / .3); V = aim(lerp(40, 30, e), 84, lerp(4.7, 3.6, e), 138); arena(c, V, T, 8, .0, 9., li=.95); cv(c, V, T, -50, 1, 0, **{**KUP, 'head': 4}, mood='kind', look=(.8, -.2)) if e > .05 else None; act(c, V, 'tobinh', 44, -1, T, 0, nh=(17, 46 + 14 * (q > .2)), fh=(10, 44 + 12 * (q > .2)), mood='what' if says(5, T) else 'wow' if e < .2 else 'flat_', look=(.8, .4 + .5 * e), lean=3 - 6 * e, head=-5)
 W4 = lambda n: n * BT
-S4 = [('count', 2.15, count4), ('meet', W4(7), shot4(0, lambda b: View(lerp(-50, -42, b / 7), 14, lerp(.98, 1.34, ease(b / 7))), joy=.9)), ('m123', W4(8.5), shot4(7, cam(lambda b: 1.5 + .05 * np.sin(b), 12, .5))), ('m45', W4(5.7), shot4(15.5, cam(1.62, 10, .55))), ('m678', W4(7), shot4(21.2, cam(1.45, 14, .5))), ('m9', W4(2.8), shot4(28.2, cam(1.9, 4, .55))), ('m10', W4(4.3), shot4(31, lambda b: View(lerp(20, -50, ease((b - 32) / 3)), 26, 1.32))), ('touch4', W4(6.7), shot4(35.3, cam(lambda b: lerp(1.55, 2.1, ease((b - 38) / 2)), 10, .5))),
+S4 = [('count', 2.15, count4), ('meet', W4(7), shot4(0, lambda b: View(lerp(-50, -42, b / 7), 14, lerp(.98, 1.34, ease(b / 7))), joy=.9)), ('m123', W4(8.5), shot4(7, cam(lambda b: 1.5 + .05 * np.sin(b), 12, .5))), ('m45', W4(5.7), shot4(15.5, cam(1.62, 10, .55))), ('m678', W4(7), shot4(21.2, cam(1.45, 14, .5))), ('m9', W4(2.8), shot4(28.2, cam(1.9, 4, .55))), ('m10', W4(4.3), shot4(31, lambda b: View(lerp(20, -50, ease((b - 32) / 3)), 19, 1.3))), ('touch4', W4(6.7), shot4(35.3, cam(lambda b: lerp(1.55, 2.1, ease((b - 38) / 2)), 10, .5))),
       ('nod', W4(4.2), nod), ('nod2', W4(2), nod2), ('press', W4(6.2), shot4(48.2, cam(1.45, 12, .5))), ('press2', W4(8.2), shot4(54.4, cam(1.58, 12, .5))), ('sand', W4(4.0), shot4(62.6, cam(lambda b: lerp(1.5, 1.85, ease((b - 63.4) / .8)), 20, .42))), ('bench', W4(8.2), shot4(66.6, lambda b: View(float(np.interp(b, (66.6, 69, 73, 75), (-110, -84, -196, -220))), lerp(14, 34, ease((b - 69) / 1.6)) - 20 * ease((b - 72.4) / 1), 1.36))), ('bait', W4(9.2), shot4(74.8, lambda b: View(float(np.interp(b, (75, 79, 81, 84), (-226, -224, -180, -140))), 14, 1.56))),
       ('raises', W4(7.) - .0, raises), ('twelve', .42 + W4(4), twelve), ('calm4', W4(3.), calm4), ('runs', W4(5.), runs), ('apex', W4(5.2), apex), ('answer', 1.35, answer), ('splits', 3.1, splits), ('says998', TK[0] + .7, says998), ('hears', 1.0, hears), ('w1', max(.75, TK[1] + .25), word(0, -14, 330)), ('w12', max(.75, TK[2] + .25), word(1, 10, 120)), ('w400', max(.9, TK[3] + .25), word(2, -7, 260)), ('almost', TK[4] + .7, almost), ('readyw', TK[5] + .55, readyw), ('b998', 2.2, ring4(998, 2.))]
 part1.KEYW.update({'ninety-eight', 'one', 'twelve', 'hundred', 'ready', 'almost', 'what'})

@@ -1,0 +1,37 @@
+[
+ {
+  "who": "corvin",
+  "text": "What do people do?|On the next day.",
+  "say": "What do people do? On the next day.",
+  "voice": "corvin",
+  "energy": 2
+ },
+ {
+  "who": "tobin",
+  "text": "I think... breakfast.",
+  "say": "I think... breakfast.",
+  "voice": "tobin",
+  "energy": 2
+ },
+ {
+  "who": "sweeper",
+  "text": "Better.",
+  "say": "Better.",
+  "voice": "sweeper",
+  "energy": 2
+ },
+ {
+  "who": "tobin",
+  "text": "I died nine hundred and ninety-nine times|to get to Tuesday.",
+  "say": "I died nine hundred and ninety-nine times to get to Tuesday.",
+  "voice": "tobin",
+  "energy": 3
+ },
+ {
+  "who": "tobin",
+  "text": "It was worth every one.",
+  "say": "It was worth every one.",
+  "voice": "tobin",
+  "energy": 3
+ }
+]
