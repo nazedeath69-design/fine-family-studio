@@ -24,6 +24,7 @@ Every chat on this repo loads this file at the start (`CLAUDE.md` imports it). I
 ## Waiting for the director
 - Whistler Part 1: make it public. Parts 2 and 3: approve or change, then say when to post them.
 - By hand in YouTube Studio: Related videos, each part to the next one, Part 3 to the film. Until the Whistler film is up, Whistler Part 3 points to The Operator.
+- New channel, film 2 (1 Jan): "I Died 999 Times to Become the No. 1 Knight", idea approved, full script in `episodes/died_999/SCRIPT.md` waits for a yes. Nothing drawn yet.
 - New channel: choose title and thumbnail (A or B) for the film, then a yes before anything is uploaded.
 - New titles for the two published films: proposed by the long-form chat, not decided.
 
