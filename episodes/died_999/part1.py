@@ -272,7 +272,7 @@ KEYW = {'died', 'first', 'sixty-three', 'me', 'die', 'no', 'why', 'fifty', 'lost
 def cap9(c, s, col, t, dur):   # a subtitle: the word that matters gets bigger and golden when it is said
     f = lambda z: skia.Font(PL.F_('AlegreyaSans-ExtraBold.ttf'), z); W_ = s.split(' '); hot = [w.strip('.,!?…|').lower().split('…')[-1] in KEYW for w in W_]; ct = lambda w, z: sum(f(z).measureText(q) for q in w); wd = [ct(w, 72 if h else 62) for w, h in zip(W_, hot)]; x = 960 - (sum(wd) + 17 * (len(W_) - 1)) / 2; n = 0
     for w, h, d in zip(W_, hot, wd):
-        e = t - dur * n / max(1, len(s)); k = 72 * (1 + .30 * np.exp(-9 * max(0, e)) * (e >= 0)) if h else 62; x_ = x + d / 2; [PL.text(c, w, 'AlegreyaSans-ExtraBold.ttf', k, x_ + o_, 1030 + o_, fl, (8, 8, 22), 13 if not o_ else 15, a=al) for o_, fl, al in ((5, (8, 8, 22), .45), (0, EMC if h and e >= 0 else col, 1.))]; x += d + 17; n += len(w) + 1
+        e = t - dur * n / max(1, len(s)); k = 72 * (1 + .15 * np.exp(-9 * max(0, e)) * (e >= 0)) if h else 62; x_ = x + d / 2; [PL.text(c, w, 'AlegreyaSans-ExtraBold.ttf', k, x_ + o_, 1030 + o_, fl, (8, 8, 22), 13 if not o_ else 15, a=al) for o_, fl, al in ((5, (8, 8, 22), .45), (0, EMC if h and e >= 0 else col, 1.))]; x += d + 17; n += len(w) + 1
 def final(T):
     i = min(len(S9) - 1, int(np.searchsorted(T09, T + 1e-6, 'right') - 1)); q = T - T09[i]; NM.NOW[0] = None; o = OA.shot(S9[i][2], q, S9[i][1], T, T, i)
     for t, j in SAY9:

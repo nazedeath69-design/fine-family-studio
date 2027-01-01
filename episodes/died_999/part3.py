@@ -138,7 +138,7 @@ def low9(i):   # move four, a low sweep: too late, too late, too late, over it
         def T_():
             if a < .0 or (i == 3): 
                 if i < 3: e = ease((a + .1) / .1); tb(c, V, T, 42, **dict(TRY, hip=(0, 40 - 5 * e), nh=(20, 50)), mood='steady' if a < -.12 else 'oops_', look=(.7, -.6))
-                else: h = 62 * max(0, 1 - ((a - .10) / .42) ** 2) if -.32 < a < .52 else 0; cr = ease((a + .62) / .25) * (1 - ease((a + .34) / .08)); tk = min(1, h / 40); tb(c, V, T, 42, **up9(dict(hip=(0, 43 - 9 * cr), nf=(lerp(-10, 2, tk), 21 * tk), ff=(lerp(10, 15, tk), 25 * tk), nh=(lerp(18, 24, tk), lerp(52, 62, tk)), fh=(lerp(10, -18, tk), lerp(46, 60, tk)), lean=5 + 9 * tk, ang=lerp(44, 74, tk), head=4), h), mood='steady' if a < .1 else 'wow' if a < .5 else 'laugh9', look=(.5, -.9) if a < .4 else (.6, .2), sh=.5 - .25 * tk, wind=.6 * tk)
+                else: h = 62 * max(0, 1 - ((a - .10) / .42) ** 2) if -.32 < a < .52 else 0; cr = ease((a + .62) / .25) * (1 - ease((a + .34) / .08)); tk = min(1, h / 40); tb(c, V, T, 42 + 24 * ease((a + .25) / .7), **up9(dict(hip=(0, 43 - 9 * cr), nf=(lerp(-10, 2, tk), 21 * tk), ff=(lerp(10, 15, tk), 25 * tk), nh=(lerp(18, 24, tk), lerp(52, 62, tk)), fh=(lerp(10, -18, tk), lerp(46, 60, tk)), lean=5 + 9 * tk, ang=lerp(44, 74, tk), head=4), h), mood='steady' if a < .1 else 'wow' if a < .5 else 'laugh9', look=(.5, -.9) if a < .4 else (.6, .2), sh=.5 - .25 * tk, wind=.6 * tk)
             else: dx, r, _ = toss(a, (70, -60, 90)[i], (150, 120, 190)[i], ((94, -96, 460)[i])); act(c, V, 'tobin', 42 + dx, -1, T, 0, **r, mood='pain')
         kn(c, V, T, -50, **{**K, 'hold': flatblade(L)}, z=0); T_()
         if 0 < w < 1:
@@ -162,7 +162,7 @@ STEPS = (dict(hip=(0, 44), nf=(-8, 0), ff=(20, 16), nh=(21, 62), fh=(-21, 60), l
 def jig(b): i = int(np.floor(b)); e = ease((b - i) / .45); return seq([(0, STEPS[i % 4]), (1, STEPS[(i + 1) % 4])], .999 * e), 5 * np.sin(np.pi * min(1, (b - i) / .45))
 def dancers(c, u, q, T):   # footwork he learns from the dancers
     b = q / B_; V = View(lerp(-12, 10, u), 4, 1.5 + .05 * u); town(c, V, T, 1.5)
-    for i, (w, x) in enumerate((('weaver', -112), ('dyer', -50), ('tobin', 14), ('miller', 78), ('mason', 136))):
+    for i, (w, x) in enumerate((('weaver', -106), ('dyer', -54), ('tobin', 2), ('miller', 54), ('mason', 104))):
         if w == 'tobin': b_ = b + (1. if b < 3 else lerp(1., 0., ease((b - 3) / 1.2))) + (.25 * np.sin(b * 2) if b < 3 else 0); p, h = jig(b_); tb(c, V, T, x, 1, 0, prop=None, ang=None, **up9(p, h), mood='oops_' if b < 3 else 'hm' if b < 4.5 else 'laugh9', look=(.8, -.6) if b < 4.5 else (.4, 0), head=6 if b < 4 else -4) if 0 else act(c, V, 'tobin', x, 1, T, 0, **up9(p, h), mood='oops_' if b < 3 else 'hm' if b < 4.5 else 'laugh9', look=(.8, -.6) if b < 4.5 else (.4, 0), head=6 if b < 4 else -4)
         else: p, h = jig(b); act(c, V, w, x, 1, T + i, 6 if i % 2 else -2, **up9(p, h), mood='smile' if (b + i) % 4 < 2.6 else 'joy', head=-4)
 def acro(c, u, q, T):   # falling he learns from the acrobats
