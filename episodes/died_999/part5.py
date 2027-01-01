@@ -131,14 +131,14 @@ HIT5 = 1.02
 def strike(q, h):   # one of them, faster than anything in 998 lives
     k = ease((q - h + .10) / .10); w = ease((q - h + .6) / .4); return dict(a=((-50, 138), (-26, 80), tuple(lerp(np.array((50, 142.)), np.array((28, 152.)), w) * (1 - k) + np.array((62, 76.)) * k), (46, 80)), ang=(104, 262, lerp(lerp(74, 118, w), -26, k), -66), glow=1.)
 def push5(c, u, q, T):   # somebody pushes him away
-    h = HIT5; V = View(lerp(20, 14, u), 24, 1.14 + .1 * u); river(c, V, T, .8, 1.); efall(c, V, 158, 0, 40, 1.45, T, -1, strike(q, h)); act(c, V, 'corvin_bare', -150, 1, T, 22, DUSK, .4, **{**P2.walk(q * 3, 'corvin'), 'nh': (22, 62), 'fh': (-8, 50), 'ang': 30, 'lean': 14, 'wind': .9}, mood='shout', look=(.9, .4)); p0 = h - .17; t = q - p0
+    h = HIT5; V = View(lerp(20, 14, u), 24, 1.14 + .1 * u); river(c, V, T, .8, 1.); efall(c, V, 154, 0, 40, 1.3, T, -1, strike(q, h)); act(c, V, 'corvin_bare', -150, 1, T, 22, DUSK, .4, **{**P2.walk(q * 3, 'corvin'), 'nh': (22, 62), 'fh': (-8, 50), 'ang': 30, 'lean': 14, 'wind': .9}, mood='shout', look=(.9, .4)); p0 = h - .17; t = q - p0
     if t < 0: tob(c, V, T, 34, 1, 0, DUSK, nh=(12, 54), fh=(4, 48), lean=-8, head=-10, hip=(-2, 41), mood='shock', look=(.8, .9), wind=.7)
     else: r_ = min(1, t / .5); tob(c, V, T, 34 + 92 * ease(r_), 1, -26, DUSK, **{**dict(up9(LOOSE, 18 * 4 * r_ * (1 - r_) - 30 * ease(r_))), 'roll': 82 * ease(r_)}, mood='shock', look=(-.6, .2), wind=.9)
     x = lerp(-150, 14, min(1, q / p0) ** .9) + (8 * ease(t / .12) if t > 0 else 0); g = P2.walk(x / 46., 'elin'); k = ease((t + .1) / .1); hitw = q - h
     if hitw < .05: act(c, V, 'elin', x, 1, T, 0, DUSK, .5, **{**(g if t < 0 else dict(nf=(-19, 0), ff=(18, 0), hip=(8, 40))), 'lean': lerp(20, 24, k), 'nh': (lerp(12, 34, k), lerp(52, 62, k)), 'fh': (lerp(-10, 31, k), lerp(50, 57, k)), 'wind': 1.}, mood='hot_' if t < 0 else 'hot', look=(.9, .1)); pair5(c, V, x, T, t)
     else: glow_girl(c, V, T, x, hitw)
     if 0 <= hitw < .5:
-        with big(c) as p: X, Y = V.at((24, 46), 0); FX.streaks(p, q, -70, 12, a=.7 * (1 - 2 * hitw)); FX.star(p, X, Y, 90 * np.exp(-6 * hitw), 8, (255, 244, 210)); FX.ring(p, X, Y, 220, hitw / .5, .8, ((120, 40, 80), (255, 150, 80), (255, 220, 150), (255, 250, 230)))
+        with big(c) as p: X, Y = V.at((24, 46), 0); FX.streaks(p, q, -70, 12, a=.7 * (1 - 2 * hitw)); FX.star(p, X, Y, 90 * np.exp(-6 * hitw), 8, (255, 244, 210)); p.stroke([(X + (10 + 380 * hitw) * np.cos(z), Y + (10 + 380 * hitw) * np.sin(z)) for z in np.linspace(0, 6.3, 60)], 4.4 - 8 * hitw, (255, 244, 214), .9 - 1.7 * hitw)
     OA.shake(OA.pulse(q, h, 5., 4)); 0 <= hitw < .08 and OA.POST.update(white=.9 - 9 * hitw)
 def pair5(c, V, x, T, t):   # his boots. She had run after him with them
     with world(c, V, x - 12 if t < 0 else x + 10 + 120 * t, 6) as p: y = 48 if t < 0 else 48 + 60 * t - 330 * t * t; pair9(p, (-5, max(2, y - 14), 8 - 300 * max(0, t)), (6, max(2, y - 15), -10 - 240 * max(0, t)), .8, 3)
@@ -151,7 +151,7 @@ def taken5(c, u, q, T):   # ELIN: Try not to. And then she is a small light
     with big(c) as p:
         X0, Y0 = V.at((10, 62), 0)
         for i, (b, e, g) in enumerate(np.random.default_rng(3).uniform(0, 1, (70, 3))): t = a - .1 * b; t > 0 and p.dot(X0 + (b - .5) * 110 * (1 - min(1, t / .9)) + 60 * max(0, t - .5) ** 1.5 * 3, Y0 + (e - .5) * 190 * (1 - min(1, t / .9)) - 130 * max(0, t - .5) ** 1.5 * 2, 1.2 + 2 * g, (255, 236, 170), .9 * min(1, t / .1))
-        if a > 0: t = max(0, a - .5); X, Y = X0 + 170 * t ** 1.5, Y0 - 250 * t ** 1.5; p.glow(X, Y, 80, (255, 190, 90), .8 * ease(a / .5)); p.dot(X, Y, 9 * ease((a - .1) / .5), (255, 250, 220), 1, 5)
+        if a > 0: t = max(0, a - .5); X, Y = X0 + 170 * t ** 1.5, Y0 - 250 * t ** 1.5; p.glow(X, Y, 80, (255, 190, 90), .8 * ease(a / .5)); p.dot(X, Y, 9 * ease((a - .1) / .5), (255, 250, 220), 1)
 def hammer5(c, u, q, T):   # her hammer drops into the grass
     V = View(0, -22, 4.4); river(c, V, T, 5, 1.); t = min(q, .42); y = 50 - 283 * t * t if q < .42 else 0; b = max(0, 7 * np.sin((q - .42) * 14) * np.exp(-7 * (q - .42))) if q > .42 else 0
     with world(c, V, 0, 6) as p: FX.shadow(p, 0, 0, 24, .4) if 0 else None; p.c.translate(2, max(0, y) + 2 + b); p.c.rotate(-70 + 260 * t - 5); p.part(p.tube([(-26, 0), (18, 0)], (2.3, 2.1)), 'wood', 1, .6); p.part(p.path([(14, -12), (28, -12), (28, 13), (14, 13)], 0), 'iron', 2., .9)
@@ -159,9 +159,9 @@ def hammer5(c, u, q, T):   # her hammer drops into the grass
     OA.shake(OA.pulse(q, .42, 1.4, 9))
 def lantern5(c, u, q, T):   # the light is in the lantern
     c.save(); c.scale(4, 4); rad(c, 240, 130, 320, ('7a2c50', '3a1440', '120820'), [0, .5, 1.]); c.restore(); k = ease(q / .55); evenfall(c, 960, 2080, 13.6 + .8 * u, -1, T, dict(POSE_E, glow=.7 + .5 * k)); y = 2080 - 112 * (13.6 + .8 * u)
-    with big(c) as p: X, Y = 240, y / 4; x = lerp(120, X, k); Y_ = lerp(-20, Y, k) + 20 * np.sin(np.pi * k); p.glow(x, Y_, 50, (255, 200, 110), .8); p.dot(x, Y_, 5.4 + 1.2 * np.sin(q * 11), (255, 252, 230), 1, 4); q > .55 and [p.stroke([(X - 17, Y - 34), (X - 17, Y + 34)], 0, (0, 0, 0), 0)]; q > .55 and FX.ring(p, X, Y, 70, (q - .55) / .5, 1., ((120, 40, 80), (255, 150, 80), (255, 220, 150), (255, 250, 230)))
+    with big(c) as p: X, Y = 240, y / 4; x = lerp(120, X, k); Y_ = lerp(-20, Y, k) + 20 * np.sin(np.pi * k); p.glow(x, Y_, 50, (255, 200, 110), .8); p.dot(x, Y_, 5.4 + 1.2 * np.sin(q * 11), (255, 252, 230), 1); q > .55 and [p.stroke([(X - 17, Y - 34), (X - 17, Y + 34)], 0, (0, 0, 0), 0)]; q > .55 and FX.ring(p, X, Y, 70, (q - .55) / .5, 1., ((120, 40, 80), (255, 150, 80), (255, 220, 150), (255, 250, 230)))
 def eyes5(c, u, q, T):   # CORVIN: Close your eyes, boy! And for the first time his voice breaks
-    V = aim(4, 104, 5. + .3 * u, 116); c.save(); c.translate(960, 540); c.rotate(-4); c.scale(1.1, 1.1); c.translate(-960, -540); river(c, V, T, 9, 1.); k = ease((q - .7) / .4); act(c, V, 'corvin_bare', -2, 1, T, 0, DUSK, 0, nh=(18, lerp(66, 84, k)), fh=(10, lerp(62, 80, k)), ang=lerp(96, 118, k), lean=8, head=14, mood='call5' if says(11, T) else 'wet', look=(.6, -.6), wind=.9); c.restore()
+    V = aim(4, 104, 5. + .3 * u, 116); c.save(); c.translate(960, 540); c.rotate(-4); c.scale(1.1, 1.1); c.translate(-960, -540); river(c, V, T, 9, 1.); k = ease((q - .7) / .4); act(c, V, 'corvin_bare', -2, 1, T, 0, DUSK, 0, nh=(26, 40 + 3 * k), fh=(-12, 46), ang=-74, lean=8, head=14, mood='call5' if says(11, T) else 'wet', look=(.6, -.6), wind=.9); c.restore()
 def reach5(c, u, q, T):   # he still holds one hand out to where she was. Then he does what he is told
     V = aim(-2, 40, 4.3 + .3 * u, 142); river(c, V, T, 7, 1.); s = q > .55; act(c, V, 'tobinb', -4, 1, T, 0, DUSK, .2, hip=(0, 18), nf=(-16, 0), ff=(14, 0), nh=(lerp(30, 24, u), lerp(44, 34, u)), fh=(-6, 20), lean=10, head=-4, mood='plead' if not s else 'pain', look=(.8, .5), blink=1 if s else 0, wind=.4)
     with big(c) as p: k = ease((q - .55) / .35); p.fill(p.path([(-40, -40), (520, -40), (520, lerp(-40, 330, k)), (-40, lerp(-60, 300, k))]), (9, 5, 16), .9 * k)
