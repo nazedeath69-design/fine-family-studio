@@ -30,6 +30,6 @@ Director, 1 Jan 2027: "Each improve you must remember so it can be applied to th
 - Silence just before the greatest stroke. A voice never covers a great stroke: the cut waits for the word.
 ## Work
 - Free and allowed only (CC0, CC BY, OFL), names in the description. No credits spent without a yes.
-- Send each section when it is done, up to 4 minutes of film so far in one video, to check and improve.
+- **The director checks a film only three times** (1 Jan), each time at most 4 minutes of new film. So cut a film into three parts, check everything ourselves in between, put the points of one check into all that follows, and show part three inside the whole corrected film. For film 2: 1 = sections 1 to 3, 2 = sections 4 to 6, 3 = sections 7 and 8 and the whole film.
 
 The lists: `STYLE_2D_LIST.md` (picture), `VOICE_LIST.md`, `PRODUCTION_LIST.md` (before it goes out), `RULES.md` (fights, weapons, music), `STYLE_3D_LIST.md` (only if we ever go 3D).

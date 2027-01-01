@@ -3,7 +3,7 @@
 import sys, os
 _d = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [f'{_d}/../sealed_1000', f'{_d}/../sweeper']
 from score import load, put, fade, low, snap, pitch, master, louder, echo, side, R, LIB, P1, S_, H_, np
-K_ = lambda n: load(f'{LIB}/sfx/knight/{n}.mp3'); HUNT = lambda n: load(f'{LIB}/sfx/hunt/{n}.mp3'); SFX = lambda n: load(f'{LIB}/sfx/{n}')
+K_ = lambda n: load(f'{LIB}/sfx/knight/{n}.mp3'); HUNT = lambda n: load(f'{LIB}/sfx/hunt/{n}.mp3'); REAL9 = {'rustle.wav': ('sfx/p1/broom_sweep.mp3', .2, 1.1), 'snowhit.wav': ('sfx/knight/sand_steps.mp3', 0., .5)}; SFX = lambda n: load(f'{LIB}/{REAL9[n][0]}')[S_(REAL9[n][1]):S_(REAL9[n][2])] if n in REAL9 else load(f'{LIB}/sfx/{n}')   # straw and thrown sand: recordings, not the old made-up ones
 WAKES = ('boot', 'catch', 'straw')   # the blows that start the tune: it does not step back for them
 ARENA, LOFT, BIG = (1.1, 2600, -14), (.35, 3200, -17), (2.2, 1500, -8)
 THEME = 23.585   # morning_tobin: the strong beat where the whole band is in. It falls on whatever wakes him
