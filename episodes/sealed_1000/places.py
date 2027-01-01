@@ -19,13 +19,14 @@ def beam(p, P, col, a, blur=6): FX.plus(p, p.path(P), col, a, blur)
 # ---- people and the golem, with the light of the place on them and their own shape as shadow on the ground
 def lying(c, X, Y, k, f, a=.34, flat=.20, slope=.80, col=(46, 16, 60)):   # f draws in full HD pixels
     c.saveLayer(skia.Rect.MakeLTRB(X - 90 * k, Y - 60 * k, X + 260 * k, Y + 12 * k), skia.Paint(Alphaf=float(a), ImageFilter=skia.ImageFilters.Blur(k * .5, k * .5))); c.translate(X, Y); m = skia.Matrix(); m.setAll(1, -slope, 0, 0, -flat, 0, 0, 0, 1); c.concat(m); c.translate(-X, -Y); c.saveLayer(None, skia.Paint(ColorFilter=skia.ColorFilters.Blend(C4(col), skia.BlendMode.kSrcIn))); f(); c.restore(); c.restore()
+RIM = {}   # a night fills in its own: tone -> the colour of the thin edge of light from up left that keeps a dark figure off a dark sky
 def man(c, V, who, x, d, p, T, z=0., tone=AN.DAY, sh_=.36, slope=.8, scol=(46, 16, 60), alpha=1.):
     k = V.s * kz(z) * 4; X, Y = (4 * q for q in V.at((x, 0), z))
     if not -150 * k / 4 < X / 4 < 480 + 150 * k / 4: return
     p = dict(p, at=(x, 0)); p['prop'] = 1 if p.get('prop') is not None else None; p['wind'] = max(-.12, p.get('wind', .2)); who = 'dain' if who == 'kaen' else who
     AN.TONE[0] = tone; h = min(1, max(0, min(p['nf'][1], p['ff'][1])) / 90)
     if sh_: lying(c, X, Y, k, lambda: AN.figure(c, X, Y, k, who, p, d, T, tint=scol), sh_ * (1 - .5 * h), slope=slope, col=scol); FX.shadow(AN.Pen(c), X, Y, (20 - 10 * h) * k, sh_ * .9 * (1 - .6 * h))
-    AN.figure(c, X, Y, k, who, p, d, T, alpha=alpha); AN.TONE[0] = AN.DAY
+    rim = tone in RIM; rim and c.saveLayer(None, skia.Paint(ImageFilter=skia.ImageFilters.DropShadow(-.55 * k, -.45 * k, 0, 0, skia.Color(*RIM[tone], 230)))); AN.figure(c, X, Y, k, who, p, d, T, alpha=alpha); rim and c.restore(); AN.TONE[0] = AN.DAY
 def golem(c, V, T, gp, gx=170., tone=AN.DAY, li=1., sh_=.36, slope=.5, scol=(46, 16, 60), clip=None, sink=0):   # sink = how deep he still stands in the ground
     X, Y = (4 * q for q in V.at((gx, 3))); s = V.s * 4
     if sh_: sink or lying(c, X, Y, s, lambda: AN.giant(c, X, Y, s, t=T, **gp), sh_, slope=slope, col=scol); FX.shadow(AN.Pen(c), X, Y, (62 + gp.get('tilt', 0) * .6) * s, sh_)

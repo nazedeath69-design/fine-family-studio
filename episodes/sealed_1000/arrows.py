@@ -8,7 +8,7 @@ import seasons, rubble; unit, COLD_ = AN.unit, rubble.COLD_
 rain = lambda c, V, T, back=0: [seasons.rain(c, V, T + 7.37 * i) for i in (0, 1)]   # twice as heavy as in summer
 M.update({k: tuple(hx(z) for z in v.split()) for k, v in dict(tile='0a1228 1c3452 34587c 86b4d8', tile2='0a1026 182c4a 2a4a6c 6c98c4', kasa='3a2430 9c7448 d8b070 fae4a8', plas='1c2036 5c6888 98a6c4 d4e0f2', beam='100c1c 34222c 5c3a38 98685c').items()})
 AN.MOOD.update(scared=(1.18, .85, 1.3, 'line', 'sweat'), hate=(.62, -1.25, 1.1, 'line'))
-NITE = (((170, 200, 255), .12), ((40, 60, 130), .16), ((8, 14, 50), .34)); WET = (150, 190, 255)
+NITE = (((170, 200, 255), .12), ((40, 60, 130), .16), ((8, 14, 50), .34)); WET = (150, 190, 255); __import__("places").RIM[NITE] = (150, 182, 236)
 mix_ = lambda a, b, k: tuple(int(x + (y - x) * k) for x, y in zip(a, b)); hexs = lambda c_: '%02x%02x%02x' % c_
 flash = lambda q, *t: max([0.] + [np.exp(-(q - a) * 7) * (.6 + .4 * np.cos((q - a) * 60)) for a in t if q >= a])   # lightning, with its flicker
 def talk_(i, T):
@@ -158,12 +158,12 @@ def r_hat(c, u, q, T):   # he takes his hat off for the next one. Looks at the h
     da(c, V, 0, 1, dict(P(), hip=(0, 45 - .8 * j), nf=(10, 0), ff=(-11, 0), lean=3 - 5 * j - 2 * r, nh=tuple(h) if .1 < q < 3.15 else (lerp(12, 17, sm_(0, .1, q)), 72) if q < 1 else (lerp(17, 14, sm_(3.1, 3.4, q)), lerp(85, 50, sm_(3.1, 3.4, q))), fh=(-18, 46), hold=hold_, ang=0, look=(.8, .1) if q < 3. else (.8, 0), mood='calm' if q < 1.3 else 'blank' if q < 2.6 else 'calm', head=4 * r * (1 - b), blink=1.98 < q < 2.1), T, hat_=on, hole=q > 3.)
     with big(c) as p:
         FX.sparks(p, *V.at((38, 69)), 36, (q - H) / .3, 9, 5, cols=FX.STAR); t = q - 1.5
-        if 0 < t < .9: m = v2(38 + 14 * t, 66 + 20 * t - 300 * t * t); e = A(-150 - 420 * t) * 22; A2(p, V.at(m - e), V.at(m + e), V.s)   # the arrow is no longer needed
+        if 0 < t < .9: m = v2(56 + 40 * t, 66 + 20 * t - 300 * t * t); e = A(200 + 420 * t) * 22; A2(p, V.at(m - e), V.at(m + e), V.s)   # the arrow is no longer needed
     rain(c, V, T)
 # ---- 3 VOSS
 def r_run(c, u, q, T):   # along the ridges, over the gap, and he shoots while he is in the air
     J0, J1, RL = .85, 1.75, 1.32; x = -210 + 175 * q; t = np.clip((q - J0) / (J1 - J0), 0, 1); y = 4 * 40 * t * (1 - t); g0, g1 = -210 + 175 * J0 + 14, -210 + 175 * J1 - 12; f = flash(q, 1.18); V = aim(x + 24, 60 + .45 * y, 1.46); sky_(c, V, T, f); town(c, V, T, f, tower=330); rain(c, V, T + 5); ridge(c, V, T, x1=g0); ridge(c, V, T, x0=g1)
-    if q < J0 or q > J1: w = walk((x + 210) / 74, 'voss'); a = 1.22; p = dict(P(), hip=(0, w['hip'][1] - 4), nf=(w['nf'][0] * a, w['nf'][1] * 2.2), ff=(w['ff'][0] * a, w['ff'][1] * 2.2), lean=21, **bowp(-24, .0 if q < .3 else .5 * sm_(.3, J0, q), (8, 60)), wind=1.1, mood='focus', look=(.8, -.2))
+    if q < J0 or q > J1: w = walk((x + 210) / 74, 'voss'); a = 1.22; p = dict(P(), hip=(0, w['hip'][1] - 4), nf=(w['nf'][0] * a, w['nf'][1] * 2.2), ff=(w['ff'][0] * a, w['ff'][1] * 2.2), lean=21, **bowp(-24, .0 if q < .3 or q > J1 else .5 * sm_(.3, J0, q), (8, 60), q < J0), wind=1.1, mood='focus', look=(.8, -.2))
     else: p = dict(P(), **bowp(-12 if q < RL else -6, 1. if q < RL else .8, (2, 64), q < RL), hip=(0, 46 + y), wind=1., lean=6, mood='strain' if q < RL else 'worry', look=(.8, -.3)); p.update({a: (p[a][0], p[a][1] + y) for a in ('nh', 'fh')}, nf=(15, y + 15 * np.sin(np.pi * t)), ff=(-22, y + 11 * np.sin(np.pi * t)))
     vo(c, V, x, 1, p, T); s0 = v2(x + 46, y + 56)
     with big(c) as p_: q >= RL and (lambda r: r < 500 and A2(p_, V.at((-210 + 175 * RL + 30 + r, 90 - .12 * r)), V.at((-210 + 175 * RL + 76 + r, 84 - .12 * r)), V.s))(1100 * (q - RL)); leaves(p_, *V.at((x - 10, y + 40)), .2 + (q % .8), 8, 6, 1.2, -60)
@@ -197,20 +197,23 @@ def r_dust(c, u, q, T):   # four metres. Lightning. VOSS: It is you. You should 
 def r_hear(c, u, q, T):   # DAIN: I keep hearing that
     t = talk_(68, T); V = aim(DX + 7, 68, 2.9 + .22 * u); roofs(c, V, T, tower=-420); da(c, V, DX, 1, dict(P(), nf=(9, 0), ff=(-9, 0), look=(.85, .05), mood='talk' if t else 'calm' if q < 1.4 else 'half', head=-2 + 3 * sm_(1.1, 1.4, q), blink=.30 < q < .40), T, hole=1); rain(c, V, T)
 # ---- 5 the window
-def hall(c, V, T, f=0., work=0., up_=0.):   # the side of the temple where RUNA works: one paper window with light in it
+def hall(c, V, T, f=0., work=0., eave=92, fig=(1., 0.)):   # the side of the temple where RUNA works: one paper window with light in it
     Y0_, Y1 = V.at((0, 150))[1], V.at((0, -30))[1]; X = lambda x, y: V.at((x, y))
     with lit(c, NITE, Y0_, Y1), world(c, V) as p:
-        p.fill(p.path([(-400, -200), (-400, 100), (400, 100), (400, -200)], 0), (30, 38, 74)); p.fill(p.path([(-400, 0), (-400, 100), (400, 100), (400, 0)], 0), (62, 52, 80)); [p.stroke([(x, 0), (x, 96)], .5, (30, 24, 48), .8, 0) for x in range(-400, 400, 8)]
+        p.fill(p.path([(-400, -200), (-400, eave + 8), (400, eave + 8), (400, -200)], 0), (30, 38, 74)); p.fill(p.path([(-400, 0), (-400, eave + 8), (400, eave + 8), (400, 0)], 0), (62, 52, 80)); [p.stroke([(x, 0), (x, eave + 4)], .5, (30, 24, 48), .8, 0) for x in range(-400, 400, 8)]
         for x in range(-279, 280, 62): x != 31 - 62 * 0 - 31 and abs(x) > 40 and p.part(p.path([(x - 24, 16), (x - 24, 76), (x + 24, 76), (x + 24, 16)], 0), ((14, 16, 40), (44, 54, 92), (62, 76, 122), (104, 124, 176)), 2, .6)
     with world(c, V) as p:   # the window
         w = p.path([(-32, 14), (-32, 80), (32, 80), (32, 14)], 0); p.stroke(w, 6, M['beam'][0]); p.stroke(w, 4, M['beam'][2]); c.drawPath(w, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeRadial((9., 48.), 48., [C4(k) for k in ((255, 240, 180), (255, 200, 104), (226, 128, 56))], [0, .5, 1])))
-    c.save(); a, b = X(-32, 80), X(32, 14); c.clipRect(skia.Rect.MakeLTRB(a[0] * 4, a[1] * 4, b[0] * 4, b[1] * 4)); c.saveLayer(None, skia.Paint(Alphaf=.80, ColorFilter=skia.ColorFilters.Blend(C4((96, 40, 34)), skia.BlendMode.kSrcIn), ImageFilter=skia.ImageFilters.Blur(.9 * V.s, .9 * V.s))); m = np.sin(T * 5) * work; who(c, up(V, 4), 'runa', -9, 1, dict(SIT, hip=(0, 20), nh=(20, 44), fh=(29 + 1.5 * m, 50 + 1.2 * m), lean=8, head=12, wind=0, yaw=0), T, 0, NITE, 0, hold=inhand((23, 45), .8)); c.restore(); c.restore()
+    c.save(); a, b = X(-32, 80), X(32, 14); c.clipRect(skia.Rect.MakeLTRB(a[0] * 4, a[1] * 4, b[0] * 4, b[1] * 4)); shade = lambda k: c.saveLayer(None, skia.Paint(Alphaf=.80 * float(k), ColorFilter=skia.ColorFilters.Blend(C4((96, 40, 34)), skia.BlendMode.kSrcIn), ImageFilter=skia.ImageFilters.Blur(.9 * V.s, .9 * V.s))); m = np.sin(T * 5) * work
+    if fig[0] > 0: shade(fig[0]); who(c, up(V, 4), 'runa', -9, 1, dict(SIT, hip=(0, 20), nh=(20, 44), fh=(29 + 1.5 * m, 50 + 1.2 * m), lean=8, head=12, wind=0, yaw=0), T, 0, NITE, 0, hold=inhand((23, 45), .8)); c.restore()
+    if fig[1] > 0: shade(fig[1]); who(c, up(V, -20), 'runa', 8, -1, dict(P(), prop=None, nh=(13, 40), fh=(19, 39), lean=6, wind=0), T, 0, NITE, 0); c.restore()   # she has got up
+    c.restore()
     with world(c, V) as p:
         [p.stroke([(x, 14), (x, 80)], 1.1, M['beam'][1], 1, 0) for x in (-16, 0, 16)]; [p.stroke([(-32, y), (32, y)], 1.1, M['beam'][1], 1, 0) for y in (30.5, 47, 63.5)]; p.glow(0, 46, 86, (255, 160, 70), .45)
     with lit(c, NITE, Y0_, Y1), world(c, V) as p:
-        [p.part(p.path([(x - 4, -6), (x - 4, 100), (x + 4, 100), (x + 4, -6)], 0), 'beam', 2.4, .8) for x in (-310, -248, -186, -124, -62 + 8, 62 - 8, 124, 186, 248, 310)]; p.part(p.path([(-420, -8), (-420, 0), (420, 0), (420, -8)], 0), 'beam', 2, .8)
-        q = p.path([(-430, 92), (-430, 190), (430, 190), (430, 92)], 0); p.fill(q, M['tile'][1]); [p.stroke([(x, 92), (x, 190)], 4.6, M['tile'][2], 1, 0) or p.stroke([(x + 3, 92), (x + 3, 190)], 1.8, M['tile'][0], .9, 0) or p.stroke([(x - 1.2, 92), (x - 1.2, 190)], .7, M['tile'][3], .6, 0) for x in range(-430, 431, 9)]; [(p.dot(x, 91, 3.4, M['tile'][0]), p.dot(x, 91, 2.5, M['tile'][3]), p.dot(x, 91, 1.4, M['tile'][1])) for x in range(-430, 431, 9)]
-        for i, x in enumerate(range(-425, 430, 9)): t = (T * 1.3 + R2[i % 90][0]) % 1; p.stroke([(x, 88 - 90 * t * t), (x, 84 - 96 * t * t)], .8, (206, 226, 255), .8, 0)   # water from the eaves
+        [p.part(p.path([(x - 4, -6), (x - 4, eave + 8), (x + 4, eave + 8), (x + 4, -6)], 0), 'beam', 2.4, .8) for x in (-310, -248, -186, -124, -62 + 8, 62 - 8, 124, 186, 248, 310)]; p.part(p.path([(-420, -8), (-420, 0), (420, 0), (420, -8)], 0), 'beam', 2, .8)
+        q = p.path([(-430, eave), (-430, eave + 98), (430, eave + 98), (430, eave)], 0); p.fill(q, M['tile'][1]); [p.stroke([(x, eave), (x, eave + 98)], 4.6, M['tile'][2], 1, 0) or p.stroke([(x + 3, eave), (x + 3, eave + 98)], 1.8, M['tile'][0], .9, 0) or p.stroke([(x - 1.2, eave), (x - 1.2, eave + 98)], .7, M['tile'][3], .6, 0) for x in range(-430, 431, 9)]; [(p.dot(x, eave - 1, 3.4, M['tile'][0]), p.dot(x, eave - 1, 2.5, M['tile'][3]), p.dot(x, eave - 1, 1.4, M['tile'][1])) for x in range(-430, 431, 9)]
+        for i, x in enumerate(range(-425, 430, 9)): t = (T * 1.3 + R2[i % 90][0]) % 1; p.stroke([(x, eave - 4 - (eave - 2) * t * t), (x, eave - 8 - (eave + 4) * t * t)], .8, (206, 226, 255), .8, 0)   # water from the eaves
         p.fill(p.path([(-34, -8), (34, -8), (62, -60), (-62, -60)], 0), (255, 170, 90), .28); [p.stroke([(x - 8 * g, y), (x + 8 * g, y)], .8, (150, 180, 240), .5, 0) for x, y, g in ((800 * r[0] - 400, -12 - 60 * r[1], .4 + r[2]) for r in R2[:60])]
 def under_him(c, V, at, k, T, l=112, t=60):   # that side of the temple, small, below the roof; at = where the foot of the window is
     W = V.at(at); w_ = k * V.s; hv = View(0, 0, w_); hv.cx = (240 - W[0]) / w_; hv.cy = (W[1] - hv.at((0, 0))[1]) / w_; c.save(); c.clipRect(skia.Rect.MakeLTRB((W[0] - l * V.s) * 4, (W[1] - t * V.s) * 4, 2400, 1300)); hall(c, hv, T, 0, 1.); c.restore()

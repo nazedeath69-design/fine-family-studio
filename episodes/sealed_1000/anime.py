@@ -87,7 +87,8 @@ def locks(p, L_, hc, sw, base=()):   # many pointed locks that become one shape:
     for a, m, e, w, n in T: f = -p.lx * n[0]; f = 1 if f >= 0 else -1; p.fill(p.tube([a * .4 + m * .6 - n * f * w * .5, m * .5 + e * .5 - n * f * w * .3, e], (.15, w * .36, .05)), H[1]); p.stroke([a * .5 + m * .5 + n * f * w * .7, m + n * f * w * .74, e], .26, dk, .9); p.fill(p.tube([a * .62 + m * .38 + n * f * w * .25, a * .2 + m * .8 + n * f * w * .3], (.1, w * .16)), li, .9)
     p.c.restore(); return q
 def head(p, who, mood='calm', blink=0, look=(0, 0), t=0., wind=0., yaw=0.):   # three quarters, small and sharp: soft round chin (director), ear, long eyes, hair in locks
-    op, br, by, mo, *ex = MOOD.get(mood, MOOD['calm']); ex = (ex + [''])[0]; op = 0 if blink else op; L = M['skin'][0]; hc = HAIR[who]; H = M[hc]; lash = (26, 16, 34) if who != 'mirelle' else (44, 48, 92); w_ = float(np.clip(wind, -1.5, 1.8)); sw = lambda k, ph=0.: -w_ * k + .22 * k * np.sin(t * 5 + ph); fem = who in ('seris', 'mirelle')
+    op, br, by, mo, *ex = MOOD.get(mood, MOOD['calm']); ex = (ex + [''])[0]; op = 0 if blink else op; look = v2(*look) + .3 * v2(np.sin(5.1 * np.floor(t * .8 + len(who) * .37)), .4 * np.sin(8.3 * np.floor(t * .8 + len(who) * .37)));   # eyes are never nailed down: a small jump about every second
+    L = M['skin'][0]; hc = HAIR[who]; H = M[hc]; lash = (26, 16, 34) if who != 'mirelle' else (44, 48, 92); w_ = float(np.clip(wind, -1.5, 1.8)); sw = lambda k, ph=0.: -w_ * k + .22 * k * np.sin(t * 5 + ph); fem = who in ('seris', 'mirelle')
     if who == 'dain':   # the long tail of night, tied up high
         base = v2(-4.4, 10.6); D_ = [((0, 0), (-25, -23), 3.8, -7, 11), ((-1, 1), (-30, -12), 3., -6, 11), ((0, -1), (-19, -29), 3.2, -5.4, 10), ((-1, 1), (-22, 3), 2.2, -4, 8)]; locks(p, [(base + a, base + v2(*b) + (0, 6 * max(0, w_)), w, k, z) for a, b, w, k, z in D_], hc, sw)
     locks(p, BACK[who], hc, sw, SKULL)
@@ -173,9 +174,10 @@ def seams_(p, e, h):   # Dain, a thousand years later: every crack in him is clo
     for l in (L, [L[1], L[1] + n * 2.2 + u * 3], [L[2], L[2] - n * 2.6 + u * 2.4]): p.glow(*((v2(*l[0]) + l[-1]) / 2), 6, (255, 170, 50), .3); [p.stroke(l, w, k_, 1, 0) for w, k_ in ((1.5, (84, 34, 16)), (1.05, (246, 180, 62)), (.42, (255, 246, 190)))]
 def sole(u, h):   # where the toes point: u = down the shin, h = how high the ankle is over the flat foot. In front of the shin, whatever the leg does: up and pulled back in a kick (the heel leads), down behind a runner
     n = v2(-u[1], u[0]); w = float(np.clip(h / 9, 0, 1)); f = v2(1, 0) * (1 - w) + unit(n + v2(.35, 0) * max(0, n[0]) + u * .12) * w; f = unit(f) if np.hypot(*f) > .05 else n; a = np.arctan2(f @ u, f @ n)
-    k = float(np.clip((-u[0] - .72) / .16, 0, 1)) * (1 - w)   # the shin lies on the floor (he kneels): the foot lies behind it on its instep, toes back
+    k = float(np.clip((-u[0] - .85) / .1, 0, 1)) * (1 - w)   # the shin lies on the floor (he kneels): the foot lies behind it on its instep, toes back
     if k: b = np.radians(-196 * k); return v2(np.cos(b), np.sin(b))
-    return f if a < .8 else n * np.cos(.8) + u * np.sin(.8)   # an ankle stretches 45 degrees, no more: then the toes leave the ground
+    f = f if a < .8 else n * np.cos(.8) + u * np.sin(.8); y = -max(.06, (h + .6) / 10.6)   # an ankle stretches 45 degrees, no more: then the toes leave the ground
+    return f if f[1] > y or h < -.3 else v2(np.copysign(np.sqrt(1 - y * y), f[0]), y)   # a heel that comes up turns over the ball of the foot: the toes stay on the floor, never in it
 def figure(c, X, Y, s, who, q, d=1, t=0., lx=-1., alpha=1., tint=None):
     """soles at (X, Y) on the picture, s pixels a unit, d 1 = looks right. q = a pose as in fight2.pose, plus bend, twist, yaw, roll, mood"""
     GL[0] = t; who = 'dain' if who == 'kaen' else who; W_ = WEAR[who]; HT, bSh, bCh, bWa, bHi, bAr, bLe, bHd, bBu = BUILD[who]; Y = Y - s * max(0, min(q['nf'][1], q['ff'][1])) * (1 - HT); s = s * HT; c.save(); layer = True   # taller people do not jump higher: the air under the feet stays as planned

@@ -184,7 +184,7 @@ def s_roof(c, u, q, T):   # up, over the flags, over the roof. The day is over, 
     k = ease(q / 1.7); V = View(lerp(-20, 26, k), lerp(22, 96, k), 1.5); d = ease((q - .1) / 1.0)
     if d < 1: YARD['spring'](c, V, T)
     if d > 0: c.saveLayer(None, skia.Paint(Alphaf=float(d))); EVE(c, V, T); c.restore()
-    s = 1.25 * V.s / 1.5; W = View(0, (RIDGE(V) + 1.5 * s - GY) / s, s); W.cx = -(334 - 240) / s; c.saveLayer(None, skia.Paint(Alphaf=float(d))); man(c, W, 'voss', 0, -1, dict(VOSS, mood='cold', look=(.7, -.6), head=5, wind=.7), T, 0, DARK_, 0); c.restore()   # behind everybody in the yard
+    s = 1.25 * V.s / 1.5; W = View(0, (RIDGE(V) + 1.5 * s - GY) / s, s); W.cx = -(334 - 240) / s; c.saveLayer(None, skia.Paint(Alphaf=float(ease((q - 1.25) / .25)))); man(c, W, 'voss', 0, -1, dict(VOSS, mood='cold', look=(.7, -.6), head=5, wind=.7), T, 0, DARK_, 0); c.restore()   # behind everybody in the yard
     if k < .75: to = tuple((tuple(lerp(np.array(a), np.array(b), d)), lerp(e, f, d)) for (a, e), (b, f) in zip(SPRING_, LATE)); flags(c, V, T); folk5(c, V, T, CHEER, 10, to); winner(c, V, T, 9., to)
     dark(c, .16 * d)
 SAYV = .75; NARROW = .30
