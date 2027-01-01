@@ -26,7 +26,9 @@ for n_, (b_, ht, wd, cl, kd, sh_, hd) in zip(K9, (('mason', 1.04, 1.08, 'red', 2
     B_ = AN.BUILD[b_]; SR.person(n_, 'dark', SR.SHORT, SR.FRINGE, SR.BR_, (ht, *(z * wd for z in B_[1:7]), .80, 0), dict(top='steel', skirt=cl, sl='steel', hem='gold', legs='iron', boot='steel', col=cl, cuff='steel', hand='leather', ln=17), 0); KIT[n_] = dict(over=both(plate1('steel', 1.), bucket(kd, cl), *([shield(*sh_)] if sh_ else [])), **(dict(hold=hd) if hd else {}))
 SR.person('tobinb', 'sand', SR.SHORT, SR.MESS, SR.BL_, AN.BUILD['tobin'], dict(AN.WEAR['tobin'], boot='cream', hem='cream'), 0, 1); KIT['tobinb'] = dict(under=quilt); SR.person('broom9', 'steel', SR.SHORT, SR.MESS, SR.BL_, AN.BUILD['mason'][:7] + (.80, 0), dict(AN.WEAR['tobin'], top='sky', sl='sky', cuff='sky'), 0); KIT['broom9'] = dict(hold=OA.BRM(6))   # in bed: socks, no helmet
 AN.MOOD.update(sleep=(0, -.2, .6, 'line'), up_=(1.3, -1., 1.4, 'small', 'sweat'), dread9=(1.34, -1.1, 1.5, 'line', 'gloom'), call9=(1.3, -1.1, .9, 'open'), talk_e=(.9, -.45, 1., 'small', 'flush'), laugh9=(0, -.5, 1.2, 'grin', 'flush'), hm=(1., -.3, .8, 'line'))
+CAMV = [None]   # the camera of the last figure drawn, for gore9.py
 def act(c, V, who, x, d, T, z=0., tone=AN.DAY, sh=.52, **q):
+    CAMV[0] = V
     k = KIT[who]; b = who if who in KIT and not who.startswith(('tobin_', 'corvin_')) else who.split('_')[0]; p = {**STAND, 'prop': None, 'blink': PL.blink(T, abs(x) + z) if q.get('mood') != 'sleep' else 0, **{a: f for a, f in k.items() if a != 'hold'}, **q}
     if 'ang' in q: p.update(prop=1, hold=q.get('hold', k.get('hold')))
     old = M['skin']; M['skin'] = SR.WHO3[b][0]; AN.HOOD[0] = 0; PL.man(c, V, b, x, d, p, T, z, tone, sh); M['skin'] = old
@@ -273,6 +275,8 @@ def cap9(c, s, col, t, dur):   # a subtitle: the word that matters gets bigger a
     f = lambda z: skia.Font(PL.F_('AlegreyaSans-ExtraBold.ttf'), z); W_ = s.split(' '); hot = [w.strip('.,!?…|').lower().split('…')[-1] in KEYW for w in W_]; ct = lambda w, z: sum(f(z).measureText(q) for q in w); wd = [ct(w, 72 if h else 62) for w, h in zip(W_, hot)]; x = 960 - (sum(wd) + 17 * (len(W_) - 1)) / 2; n = 0
     for w, h, d in zip(W_, hot, wd):
         e = t - dur * n / max(1, len(s)); k = 72 * (1 + .15 * np.exp(-9 * max(0, e)) * (e >= 0)) if h else 62; x_ = x + d / 2; [PL.text(c, w, 'AlegreyaSans-ExtraBold.ttf', k, x_ + o_, 1030 + o_, fl, (8, 8, 22), 13 if not o_ else 15, a=al) for o_, fl, al in ((5, (8, 8, 22), .45), (0, EMC if h and e >= 0 else col, 1.))]; x += d + 17; n += len(w) + 1
+def bloody():
+    sys.modules['part1'] = sys.modules[__name__]; import gore9; gore9.dress(S9, {'flat': [(-3., 2, 0, 1, 1.5), (.02, 30, 14, 1, .8)], 'last': [(n9('last') - .13, .5, .45, 1, 1, 'splash')]}, {'flat': {'tobin': .6}})
 def final(T):
     i = min(len(S9) - 1, int(np.searchsorted(T09, T + 1e-6, 'right') - 1)); q = T - T09[i]; NM.NOW[0] = None; o = OA.shot(S9[i][2], q, S9[i][1], T, T, i)
     for t, j in SAY9:
@@ -281,6 +285,7 @@ def final(T):
     return o
 def check(): a = sorted(SAY9); bad = [(x, y) for (t, x), (u, y) in zip(a, a[1:]) if t + d_(x) > u - .1]; print('ok' if not bad else ('voices overlap', bad), round(LEN9, 2), 's'); print([(n, round(float(t), 2)) for n, t in zip(NM9, T09)]); return bool(bad)
 if __name__ == '__main__':
+    bloody()
     k, A9 = sys.argv[1], sys.argv[2:]
     if k == 'check': sys.exit(check())
     if k == 'still': Image.fromarray(final(float(A9[0]))).save(A9[1])

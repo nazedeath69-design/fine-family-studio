@@ -333,7 +333,12 @@ def final3(T):
             P_ = LN3[j]['text'].split('|'); n = np.cumsum([len(p) for p in P_]) / sum(map(len, P_)) * D3[j]; i_ = min(len(P_) - 1, int(np.searchsorted(n, T - t, 'right'))); t_ = n[i_ - 1] if i_ else 0; S = AN.surface(); c = S.getCanvas(); c.drawImage(skia.Image.fromarray(np.dstack([o, np.full(o.shape[:2], 255, np.uint8)]), colorType=skia.kRGBA_8888_ColorType), 0, 0); cap9(c, P_[i_].strip(), INK9[LN3[j]['who']], T - t - t_, n[i_] - t_); o = np.asarray(S.toarray())[..., 2::-1].copy()
     return o
 def check3(): a = sorted(SAY3); bad = [(x, y) for (t, x), (u, y) in zip(a, a[1:]) if t + D3[x] > u - .1]; ok = n_song == len(BE) - 1; print('ok' if ok and not bad else ('voices overlap', bad, 'song beats', n_song, 'of', len(BE) - 1), round(LEN3, 2), 's'); print([(n, round(float(t), 2)) for n, t in zip(NM3, T3)]); return bool(bad) or not ok
+def bloody():
+    import gore9; L = dict((s[0], s[1]) for s in S3); a = D3[0] + .30 - (st3('two') - AT3[0]); Lw = {f'low{i}': [(B_, 42, 34, (1, -1, 1)[i], 1.2)] for i in range(3)}; ground = lambda *X: [(-3., x, 0, 1, k) for x, k in X]
+    gore9.dress(S3, {'nail0': [(.42, 34, 84, 1, .7)], 'nail1': [(.42, 34, 64, 1, .9)] + ground((40, .8)), 'nail2': [(.42, 34, 44, 1, 1.3), (.88, .55, .5, 1, 1, 'splash')] + ground((40, 1.)), 'two': [(a, 20, 66, 1, 2., 'kill'), (L['two'] - .1, .6, .5, 1, 1, 'splash')], **Lw, 'circle': ground((-90, .7), (60, .9)), 'touch': ground((-120, .9), (90, .7)), 'bothlook': ground((-60, .8))},
+                {'nail1': {'tobin': .5}, 'nail2': {'tobin': .95}, 'circle': {'tobin': .3}, 'moves': {'tobin': .5}, 'slide': {'tobin': .7}, 'catches': {'tobin': .7}, 'touch': {'tobin': .8}, 'eleven': {'tobin': .5}})
 if __name__ == '__main__':
+    bloody()
     k, A9 = sys.argv[1], sys.argv[2:]
     if k == 'check': sys.exit(check3())
     if k == 'still': Image.fromarray(final3(float(A9[0]))).save(A9[1])

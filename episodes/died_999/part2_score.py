@@ -46,5 +46,5 @@ def mix(wav, M):
     a = st('sits'); g(a + .3, 'boot_step', -20, 1.2, p=.3); g(a + .62, 'boot_step', -19, 1.1, p=.2); g(a + .5, P('cloth')[S_(5.2):S_(6.2)], -18, .85, .7, p=.2); g(a + .95, SFX('rustle.wav'), -11, .8, .5, p=.1); a = st('good'); g(a + .9, P('cloth')[S_(1.):S_(1.6)], -23, .9, .4)
     a = st('gives'); g(a + .4, SFX('rustle.wav'), -17, .9, .4); t = a + 1.05; g(t, 'sword_draw', -12, 1.15, .5, lp=7000); g(t, K_('lid_ring'), -24, 1.5, 1.2, lp=6000); D.hits.append((t, 'sword')); a = st('first'); g(a + .6, HUNT('steel_slide'), -18, 1.1, .5, lp=6000); g(a + .3, SFX('rustle.wav'), -21, 1., .3)
     for t, i in M.SAY2: D.say(t, i, 'voice2', -.5, ARENA if i == 3 else LOFT, rdb=-9 if i < 4 else -14)
-    D.finish(wav, end=.7)
+    D.wet(M.st2); D.finish(wav, end=.7)
 if __name__ == '__main__': sys.path.insert(0, _d); import part2; mix(sys.argv[1], part2)

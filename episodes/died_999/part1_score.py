@@ -36,6 +36,11 @@ class Desk:   # four buses and the few things one does with them
         f = f'{_d}/{folder}/{i:02d}.wav'
         if not os.path.exists(f): return print('no voice yet:', f)
         a = fade(load(f), .005, .03); e = np.sqrt((a ** 2).mean(1)); a = a * float(np.clip(.13 / np.sqrt((e[e > .02] ** 2).mean()), .7, 1.8)); a = low(low(a, lp), lp) if lp else voice(a, LINES(folder)[i]['energy']); put(s.v if not lp else s.m, t, a, db, False); room and put(s.m, t, echo(a, *room), db + rdb, False)
+    def wet(s, st):   # blood has a sound too (gore9.LOG): cloth and water, and for the bad ones something that breaks
+        import gore9
+        for n, t, k, o in gore9.LOG:
+            t = st(n) + t; s.go(t + .015, load(f'{P1}fountain_splash.mp3'), -13 + 5 * min(k, 2), 1.75 - .25 * min(k, 2), cut=.34, out=.22, lp=4200)
+            if k >= 1.1 or 'splash' in o: s.go(t + .01, load(f'{P1}bread_break.mp3'), -10 + 2 * min(k, 2), .8, cut=.3, lp=5000); s.go(t, SFX('bodyhit2.mp3'), -7, .65, cut=.35, lp=3000)
     def finish(s, wav, muffled=(), end=.5):   # muffled: [(from, to)] everything as through wool, his ears after a blow
         s.bed, s.m = louder(s.bed, s.m, s.v); m = s.m + s.bed + s.amb; m -= .35 * low(m, 90); X = np.arange(s.n) / R
         for t, k in s.hits: w = np.interp(X[(i := S_(t - .16)):S_(t + .35)], [t - .16, t - .11, t - .004, t, t + .1, t + .35], [1, .22, .22, .5, .5, 1])[:, None].astype(np.float32); m[i:i + len(w)] *= np.where(X[i:i + len(w), None] < t - .003, w, 1); m[i:i + len(w)] -= s.bed[i:i + len(w)] * np.where(X[i:i + len(w), None] < t - .003, 0, 0 if k in WAKES else 1 - w)   # everything steps back just before a blow, the music also during it
@@ -93,4 +98,4 @@ def mix(wav, M):
     a = st('title'); D.bong(a, n9('title') - .1, 3.); D.dead(a + 1.20, a + 1.50, .22);   # a hand on the bell: nothing. Then the crack
     go(a + .46, 'impact_deep', -7, .6, cut=.9, out=.7, lp=500, room=BIG); ice = load(P1 + 'ice_crack.mp3'); go(a + 1.5, ice[S_(.25):S_(1.4)], -3, .9, cut=1.2, out=.2, peak=False, p=-.4, room=BIG); D.go(a + 1.5, K_('fence_break'), -9, 1.6, cut=.15, p=-.4, room=BIG); [go(a + 1.5 + t, load(P1 + 'ice_chip.mp3'), d, k, cut=.3, p=-.4, room=BIG) for t, d, k in ((.35, -10, .7), (.7, -9, .6), (1.1, -6, .5))]
     for t, i in M.SAY9: D.say(t, i, 'voice', -.5, {3: ARENA, 4: LOFT, 5: ARENA}.get(i))
-    D.finish(wav, [(z + .35, st('bell1'))])
+    D.wet(M.st9); D.finish(wav, [(z + .35, st('bell1'))])

@@ -30,4 +30,4 @@ def mix(wav, M):
     D.hit(at('gar2', 1)); D.hit(at('gar2', 6)); t = at('gar2', 7.05); D.go(t, HUNT('katana_1'), -5, .9, cut=.6, lp=6500); D.hit(t, 'cut'); D.go(t + .6, K_('lid_ring'), -12, 1.2, cut=.5, lp=5000, p=.4); D.plate(t + .75, -10)
     D.air(D.m, st('who1') + .1, st('me64'), K_('arena_cheer'), 3, -17, .2, .3)
     a = st('board1'); D.deepen(a + .05, -8); D.go(a + .05, 'wood_smash1', -9, .8, cut=.5); D.music(a + .4, r.LEN, 'black_knight', MARCH, -8, .8, .05); [D.boot(a + 2.6 + .88 * i, -9 + 2 * i, .3) for i in range(3)]; wind(a, r.LEN, 70, -23)
-    D.voices(r.SAY, '3b', ARENA); D.finish(wav, end=.1)
+    D.voices(r.SAY, '3b', ARENA); D.wet(st); D.finish(wav, end=.1)

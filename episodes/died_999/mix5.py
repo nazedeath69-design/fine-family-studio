@@ -16,4 +16,4 @@ def mix(wav, M):
     a = st('taken5'); D.dead(t + .5, a + .05, .2); D.music(a + .1, st('reach5') + .2, 'sky_choir', 4, -12, .8, .5); D.go(a + 1.1, P('glass_tinkle'), -16, .7, cut=1.2, out=.9, lp=5000)
     t = st('hammer5') + .42; D.go(t, K_('steel_bang')[S_(1.):S_(2.)], -8, 1.1, cut=.5, lp=5000); D.ground(t, -9); D.hit(t, 'hammer'); t = st('lantern5') + .55; D.go(t, K_('lid_ring'), -12, .9, cut=1.1, lp=4000); D.hit(t, 'lantern')
     a = st('eyes5'); D.plate(a + .15, -8, .6); D.big(end('eyes5') - .15, -5, .55); t = st('breaks5') + .62; D.air(D.m, st('reach5'), t - .11, 'amb_wind', 60, -18, .3, .01, 1000); D.dead(t - .11, t); D.go(t, K_('bell_great'), 2., .8, cut=2.1, out=1.6, room=None); D.go(t, 'rocks_long', -7, 1.1, cut=1.6, out=1.2); D.go(t, P('metal_clang'), -5, .6, cut=1., lp=4000); D.deepen(t, 0); D.hit(t, 'breaks')
-    D.voices(r.SAY, 5, ARENA); D.finish(wav, end=.3)
+    D.voices(r.SAY, 5, ARENA); D.wet(st); D.finish(wav, end=.3)

@@ -62,4 +62,4 @@ def mix(wav, M):
     a = st('monster'); go(a + 1.3, K_('dirt_step'), -21, 1.3, cut=.2); go(a + .7, 'leather_creak', -24, 1.1, cut=.3)
     D.bong(st('b600'), 1.7, 3.)
     for t, i in M.SAY3: D.say(t, i, 'voice3', -.5, ARENA if 0 < i < 4 else LOFT, rdb=-14)
-    sync(D.m, inside); D.finish(wav, end=.25)
+    sync(D.m, inside); D.wet(M.st3); D.finish(wav, end=.25)
