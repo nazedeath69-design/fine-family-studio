@@ -250,7 +250,7 @@ def bend8(c, V, T, **p): dk(c, V, BX8, 1, dict(KN8, **{**dict(lean=27, head=14, 
 def me_arm(c, u, q, T):   # down his arm, into her
     V = aim(-22, 30, 2.7 + .14 * ease(u), 142); sq8(c, V, T, 8, mood='still'); k = ease(q / 1.9); bend8(c, V, T, mood='numb'); w = 1 - sm_(1.7, 2.2, q); sleeping8(c, V, T, .1 + .5 * k, .55 + .45 * k, pim=0, bits=0)
     with world(c, V, BX8, 4) as p:
-        brush8(p, 30, 14.5, 84, .8); D = [(3, 46), (7, 42), (6, 38), (11, 34), (13, 30), (20, 28), (27, 27), (32, 25), (31, 14.5)]
+        brush8(p, 30, 14.5, 84, .8); D = [(7, 43), (9, 40), (8, 37), (11, 34), (13, 30), (20, 28), (27, 27), (32, 25), (31, 14.5)]
         for i in range(5): s = (q * .9 + i / 5) % 1; z = cut8(D, 0, s)[-1]; p.glow(*z, 9, (255, 206, 100), .9 * w); p.stroke(cut8(D, max(0, s - .16), s), 1., (255, 222, 130), w)
     with big(c) as p: p.glow(*V.at((-19, 11)), 60 * V.s * k, (255, 200, 100), .45 * k * (.6 + .4 * w))
     fl8(c, V, T)
