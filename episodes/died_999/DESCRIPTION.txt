@@ -10,14 +10,14 @@ What would you do on day one? Tell me in the comments.
 
 CHAPTERS
 0:00 The first time I died
-0:45 Everything except fighting
-1:47 Learning the twelve moves
-3:25 Five foes, each stronger
-4:28 The Black Knight
-5:34 Why he kills me
-6:38 The last morning
-7:10 The Evenfall
-7:57 The next day
+0:50 Everything except fighting
+1:59 Learning the twelve moves
+3:41 Five foes, each stronger
+4:49 The Black Knight
+6:00 Why he kills me
+7:09 The last morning
+7:40 The Evenfall
+8:29 The next day
 
 #anime #animation #fantasy
 
@@ -38,5 +38,5 @@ Music and sounds were cut, mixed and in places changed in speed.
 Licences: https://creativecommons.org/licenses/by/3.0/ and https://creativecommons.org/licenses/by/4.0/
 
 VOICES
-Made by computer with Chatterbox. Built with the VCTK Corpus, CSTR, University of Edinburgh (CC BY 4.0).
+Made by computer with ElevenLabs (elevenlabs.io).
 Story, pictures and sound: PixelLifeBits
