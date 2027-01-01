@@ -756,7 +756,8 @@
   "say": "I came up here to be left alone.",
   "act": "quiet, dry, tired",
   "voice": "dain",
-  "pause": 0.5
+  "pause": 0.5,
+  "seed": 2
  },
  {
   "who": "runa",
@@ -764,7 +765,8 @@
   "say": "I know.",
   "act": "calm, warm, sitting down beside him",
   "voice": "runa",
-  "pause": 0.5
+  "pause": 0.5,
+  "seed": 3
  },
  {
   "who": "dain",
@@ -772,7 +774,8 @@
   "say": "They called me a coward for a thousand years, and I didn't lift a finger. ... But those ... are people.",
   "act": "quiet, bitter at first, then low and firm, the last word matters",
   "voice": "dain",
-  "pause": 0.6
+  "pause": 0.6,
+  "seed": 2
  },
  {
   "who": "runa",
@@ -780,7 +783,8 @@
   "say": "So stand in front. You're good at it. ... And I'll fix the crack.",
   "act": "warm, practical, decided, a small smile",
   "voice": "runa",
-  "pause": 0.5
+  "pause": 0.5,
+  "seed": 3
  },
  {
   "who": "aldric",
@@ -788,7 +792,8 @@
   "say": "A thousand years ago I stood alone against the dark!",
   "act": "a grand speech to a huge square, proud, loud, false",
   "voice": "aldric",
-  "pause": 0.5
+  "pause": 0.5,
+  "seed": 1
  },
  {
   "who": "aldric",
@@ -796,7 +801,8 @@
   "say": "You look terrible.",
   "act": "shocked, then cold and mocking, not loud",
   "voice": "aldric",
-  "pause": 0.4
+  "pause": 0.4,
+  "seed": 3
  },
  {
   "who": "dain",
@@ -804,7 +810,8 @@
   "say": "You look a thousand.",
   "act": "dry, calm, not loud",
   "voice": "dain",
-  "pause": 0.5
+  "pause": 0.5,
+  "seed": 3
  },
  {
   "who": "aldric",
@@ -812,15 +819,21 @@
   "say": "You were ONE lock, Dain. ... Look how many I have now!",
   "act": "triumphant, half mad, rising to a shout",
   "voice": "aldric",
-  "pause": 0.5
+  "pause": 0.5,
+  "seed": 3
  },
  {
   "who": "aldric",
-  "text": "Fight me!",
-  "say": "Fight me!",
-  "act": "furious, a shout",
+  "text": "Fight me!|Fight me, Dain!",
+  "say": "Fight me! Fight me, Dain!",
+  "act": "furious, a full-voiced shout across a square",
   "voice": "aldric",
-  "pause": 0.5
+  "pause": 0.5,
+  "seeds": [
+   4,
+   5,
+   6
+  ]
  },
  {
   "who": "dain",
@@ -828,7 +841,8 @@
   "say": "I'm busy.",
   "act": "strained under a heavy weight, still dry",
   "voice": "dain",
-  "pause": 0.5
+  "pause": 0.5,
+  "seed": 3
  },
  {
   "who": "runa",
@@ -836,7 +850,8 @@
   "say": "I've had worse teapots.",
   "act": "through her teeth, stubborn, dry humour",
   "voice": "runa",
-  "pause": 0.5
+  "pause": 0.5,
+  "seed": 2
  },
  {
   "who": "dain",
@@ -844,7 +859,8 @@
   "say": "That was you. ... Just you. ... No one helping.",
   "act": "very quiet, calm, cold",
   "voice": "dain",
-  "pause": 0.6
+  "pause": 0.6,
+  "seed": 2
  },
  {
   "who": "dain",
@@ -852,7 +868,8 @@
   "say": "A thousand years, Aldric. ... And you never once practised.",
   "act": "quiet, almost sad, no triumph",
   "voice": "dain",
-  "pause": 0.6
+  "pause": 0.6,
+  "seed": 2
  },
  {
   "who": "seris",
@@ -860,7 +877,8 @@
   "say": "There were five of us. ... He stood in front. ... We ran.",
   "act": "old, clear, speaking to everybody, ashamed but steady",
   "voice": "seris",
-  "pause": 0.7
+  "pause": 0.7,
+  "seed": 3
  },
  {
   "who": "pim",
