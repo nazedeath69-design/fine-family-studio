@@ -38,5 +38,5 @@ Music and sounds were cut, mixed and in places changed in speed.
 Licences: https://creativecommons.org/licenses/by/3.0/ and https://creativecommons.org/licenses/by/4.0/
 
 VOICES
-Made by computer with Chatterbox. Built with the VCTK Corpus, CSTR, University of Edinburgh (CC BY 4.0).
+Made by computer with ElevenLabs (elevenlabs.io).
 Story, pictures and sound: PixelLifeBits''')
