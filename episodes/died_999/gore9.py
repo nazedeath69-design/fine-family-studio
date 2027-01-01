@@ -49,6 +49,7 @@ def wear(who):
     if b not in done: done.add(b); o = KIT[b]; KIT[b] = dict(o, over=both(o.get('over'), soaked(b), on2(brow(b))))
     return b
 def dress(S, EV, HURT=None):
+    LOG.clear()   # a section imports others; only its own blood is heard
     HURT = HURT or {}; names = [s[0] for s in S]; assert not (bad := [k for k in {**EV, **HURT} if k not in names]), bad
     for i, s in enumerate(S):
         LOG.extend((s[0], e[0], e[4], e[5] if len(e) > 5 else '') for e in EV.get(s[0], ()) if e[0] >= 0)
