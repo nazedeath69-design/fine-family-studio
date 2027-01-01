@@ -1,7 +1,7 @@
 # Sounds for "I Died 999 Times" (1 Jan 2027)
 Real recordings from Freesound, taken from the FSD50K collection (https://huggingface.co/datasets/Fhrozen/FSD50k), where the licence of every clip is written down. Cut and set to an even peak.
 
-- `bell_great.mp3`: "sorana bells_345 campanile.wav" by dADDoiT, CC0 (http://creativecommons.org/publicdomain/zero/1.0/), https://freesound.org/people/dADDoiT/sounds/57197/ (one stroke, slowed to 0.62)
+- `bell_great.mp3`: "sorana bells_345 campanile.wav" by dADDoiT, CC0 (http://creativecommons.org/publicdomain/zero/1.0/), https://freesound.org/people/dADDoiT/sounds/57197/ (one stroke, slowed to half), with `sfx/p1/tower_bell.mp3` tuned to it underneath
 - `armour_drop1.mp3`: "Steel - Combination drop short" by ldezem, CC0 (http://creativecommons.org/publicdomain/zero/1.0/), https://freesound.org/people/ldezem/sounds/386218/
 - `armour_drop2.mp3`: "Steel - Chain drop" by ldezem, CC0 (http://creativecommons.org/publicdomain/zero/1.0/), https://freesound.org/people/ldezem/sounds/386213/
 - `armour_crash.mp3`: "LoudMetalJingleCrash.WAV" by limbo63, CC BY 3.0 (http://creativecommons.org/licenses/by/3.0/), https://freesound.org/people/limbo63/sounds/263604/
@@ -28,3 +28,10 @@ Real recordings from Freesound, taken from the FSD50K collection (https://huggin
 - `cowbell.mp3`: "Cowbell (cowbell_ff_2.wav)" by Samulis, CC0 (http://creativecommons.org/publicdomain/zero/1.0/), https://freesound.org/people/Samulis/sounds/375613/
 - `horse_gallop.mp3`: "SRS_Foley_Horse_Galloping.wav" by StephenSaldanha, CC0 (http://creativecommons.org/publicdomain/zero/1.0/), https://freesound.org/people/StephenSaldanha/sounds/165532/
 - `flag_flap.mp3`: "Wing Flap (Flag Flapping) 4a" by ani_music, CC0 (http://creativecommons.org/publicdomain/zero/1.0/), https://freesound.org/people/ani_music/sounds/244976/
+- `cow_moo1.mp3`: "Cow moos" by josephsardin, CC0 (http://creativecommons.org/publicdomain/zero/1.0/), https://freesound.org/people/josephsardin/sounds/177253/
+- `cow_moo2.mp3`: "Cow - Moo 3 - 96kHz.wav" by JarredGibb, CC0 (http://creativecommons.org/publicdomain/zero/1.0/), https://freesound.org/people/JarredGibb/sounds/233128/
+- `cow_moo3.mp3`: "Cow - Moo 4 - 96kHz.wav" by JarredGibb, CC0 (http://creativecommons.org/publicdomain/zero/1.0/), https://freesound.org/people/JarredGibb/sounds/233127/
+- `horse_stop.mp3`: "Horse_Running_And_Stop_In_Dirt 02.wav" by n_audioman, CC BY 3.0 (http://creativecommons.org/licenses/by/3.0/), https://freesound.org/people/n_audioman/sounds/321956/
+- `horse_whinny.mp3`: "Horse Whinny, Close, A.wav" by InspectorJ, CC BY 3.0 (http://creativecommons.org/licenses/by/3.0/), https://freesound.org/people/InspectorJ/sounds/419231/
+- `man_laugh.mp3`: "Man laughs extensively (stuxer).mp3" by stuxer, CC0 (http://creativecommons.org/publicdomain/zero/1.0/), https://freesound.org/people/stuxer/sounds/401214/
+- `pub_laugh.mp3`: "Laugh 10.mp3" by J.Zazvurek, CC BY 3.0 (http://creativecommons.org/licenses/by/3.0/), https://freesound.org/people/J.Zazvurek/sounds/60774/
