@@ -3,7 +3,7 @@
 from square7 import *
 import rubble as RB, siege as SI   # the square as the fight left it, and how he stands under the statue
 AN.MOOD.update(ashen=(1.16, -1.0, 1.1, 'wave'), proud=(.66, .15, .3, 'smile'), vow=(.74, .9, -.6, 'small'), vow_s=(.74, .9, -.6, 'line'), awe=(1.15, -.3, 1.0, 'line'), cross=(.78, 1.05, -.5, 'small'), cross_s=(.78, 1.05, -.5, 'smirk'), lean_=(.5, .9, -.7, 'line'), sorry=(.58, -.75, .2, 'line'), sorry_t=(.58, -.75, .2, 'small'))
-TUNE7 = {}   # (line, part) -> second, for a part that does not begin where its letters say it does; shortcut: letters until the voices are there, then listen
+TUNE7 = {(87, 2): 4.18, (88, 1): 1.54, (88, 2): 2.86, (92, 1): 1.66, (96, 1): 1.72, (96, 2): 3.04, (97, 1): 2.38, (98, 1): 2.04, (98, 2): 3.70}   # (line, part) -> second it begins, measured in the pauses of voice/*.wav. shortcut: a newly recorded line needs its numbers again; without one, letters decide
 def part_(i, k): t = LINE[i]['text'].split('|'); return TUNE7.get((i, k), d_(i) * sum(map(len, t[:k])) / max(1, sum(map(len, t))))   # when part k of line i begins
 up_ = lambda V, y, z=0.: View(V.cx, V.cy - y * kz(z), V.s)   # somebody who stands y higher than the ground
 dn7 = lambda c, V, x, d, p, T, z=0., tone=NIGHT7, **k: man(c, V, 'kaen', x, d, dict(P(), **{**dict(prop=None, cuff=1, wind=.12, blink=blink(T, 1)), **p}), T, z, tone, **k)
@@ -72,14 +72,16 @@ def rf_pack(c, u, q, T):   # her gold, and the smallest brush
     c.restore(); petals(c, T, 5)
 # ---- the jubilee
 AX, AZ, SH_ = 292., 62., STAGE7[2]   # Aldric on his stage
-def al7(c, V, T, p, age=.3, gold=0., x=AX, d=-1, **k): aldric7(c, up_(V, SH_, AZ), x, d, p, T, age, gold, AZ, **k)
 SPREAD = dict(hip=(0, 45), lean=-4, nh=(25, 72), fh=(-22, 70), nf=(-10, 0), ff=(11, 0), ang=62, prop=1, head=-6, twist=.1); REST7 = dict(hip=(0, 45), lean=2, nh=(15, 48), fh=(-6, 44), nf=(-9, 0), ff=(10, 0), ang=-40, prop=1)
-def drum7(c, V, T, x, z, i):
+def drum7(c, V, T, x, z, i, b=1):
     def f(q, W):
         with world(q, W, x, z) as p: p.part(p.path([(-24, 6), (-30, 26), (-24, 48), (24, 48), (30, 26), (24, 6)], 1), 'red', 7, 1.6); [p.stroke([(u, 8), (u * 1.2, 26), (u, 46)], 1.1, M['gold'][2]) for u in (-16, 0, 16)]; p.part(p.path([(24 * np.cos(a), 48 + 6 * np.sin(a)) for a in np.linspace(0, 6.28, 19)[:-1]], 1), 'cream', 2, .8); p.part(R4(p, -28, 0, 28, 7), 'wood', 2, .8)
-    W = up_(V, SH_, z); spr(c, W, x, z, 'drum7', f, (-36, 36, 60, -4)); s = np.sin(T * 7.8 + 3 * i); SR.body(c, W, T, ('miller', 'lad')[i], x + 30, z + 5, -1, 'hold', NIGHT7, .2, i=i, **ON_, nh=(20, 62 + 12 * s), fh=(25, 62 - 12 * s), lean=7, mood='joy', look=(.7, -.3))
+    W = up_(V, SH_, z); spr(c, W, x, z, 'drum7', f, (-36, 36, 60, -4)); s = np.sin(T * 7.8 + 3 * i) * (b == 1); SR.body(c, W, T, ('miller', 'lad')[i], x + 30, z + 5, -1, 'hold', NIGHT7, .2, i=i, **ON_, nh=(20, 62 + 12 * s) if b == 1 else (13, 46), fh=(25, 62 - 12 * s) if b == 1 else (4, 42), lean=7 if b == 1 else 2 + 9 * (b == 2), mood=('awe', 'joy', 'spent')[b], look=(.7, -.3))
+def al7(c, V, T, p, age=.3, gold=0., x=AX, d=-1, drum=0, **k):   # Aldric and the two drums behind him. drum 0: they only watch, 1: they beat, 2: grey
+    with greyed(c, float(drum == 2)): drum7(c, V, T, 352, 74, 0, drum); drum7(c, V, T, 405, 60, 1, drum)
+    aldric7(c, up_(V, SH_, AZ), x, d, p, T, age, gold, AZ, **k)
 def jb_drums(c, u, q, T):   # drums. Down from the golden sword to the golden man
-    k = ease((q - .3) / 3.); V = aim(lerp(178, 196, k), lerp(262, 92, k), lerp(1.25, .98, k), lerp(128, 120, k)); square(c, V, T, do=JOY7); drum7(c, V, T, 352, 74, 0); drum7(c, V, T, 405, 60, 1); al7(c, V, T, dict(SPREAD, mood='proud', look=(.5, .4)), .3)
+    k = ease((q - .3) / 3.); V = aim(lerp(178, 196, k), lerp(262, 92, k), lerp(1.25, .98, k), lerp(128, 120, k)); square(c, V, T, do=JOY7); al7(c, V, T, dict(SPREAD, mood='proud', look=(.5, .4)), .3, drum=1)
     with big(c) as p: [p.dot((a * 560 + 12 * np.sin(T + 7 * e)) % 520 - 20, (b * 320 + T * 34 * (.6 + k_)) % 300 - 14, 1.2 + k_, ((255, 214, 110), (240, 120, 90), (160, 210, 255))[int(e * 3)], .95) for a, b, k_, e in R_(5).uniform(0, 1, (44, 4))]   # paper snow
 P89 = .3
 def jb_speech(c, u, q, T):   # ALDRIC: A thousand years ago I stood alone against the dark!
@@ -134,7 +136,7 @@ P92 = .35
 def jb_lock(c, u, q, T):   # ALDRIC: You were one lock, Dain. Look how many I have now!
     b = P92 + part_(92, 1); t = talk_(92, T)
     if q < b: dark7(c, T, ('2a1440', '7a3c3c', 'd08c3c', 'ffdc84')); f = q / b; face(c, 'aldric', 0, 4 - 3 * f, 1.14 + .06 * f, DIM(.0, .16, (90, 30, 20)), (255, 244, 180), lid=.62, look=0, brow=-.7, mouth=7 if t else 3, power=1.); return
-    f = q - b; k = ease(f / .5); V = aim(AX - 50, 92, lerp(1.35, 1.12, ease(f / 2)), 136); square(c, V, T, lit=1., grey=1., to=(AX, 76., AZ)); al7(c, V, T, dict(SPREAD, hip=(0, 45), nh=tuple(lerp(v2(20, 60), v2(25, 80), k)), fh=tuple(lerp(v2(-10, 50), v2(-25, 84), k)), ang=80, lean=-8 * k, mood='rage' if t else 'grin', look=(.5, .3), head=-9, wind=1.1), .12, 1.)
+    f = q - b; k = ease(f / .5); V = aim(AX - 50, 92, lerp(1.35, 1.12, ease(f / 2)), 136); square(c, V, T, lit=1., grey=1., to=(AX, 76., AZ)); al7(c, V, T, dict(SPREAD, hip=(0, 45), nh=tuple(lerp(v2(20, 60), v2(25, 80), k)), fh=tuple(lerp(v2(-10, 50), v2(-25, 84), k)), ang=80, lean=-8 * k, mood='rage' if t else 'grin', look=(.5, .3), head=-9, wind=1.1), .12, 1., drum=2)
 # ---- after the fight: he holds up the golden man and has no hand free
 ALX = 140.; TIP = v2(58., 66.)   # where Aldric strikes from; the end of the one straw
 def sq7(c, V, T, lit=0., grey=0., **k):   # holes, and the tower where Dain put it down
@@ -192,7 +194,7 @@ def en_straw(c, u, q, T):   # one straw
         for a, b, k in R_(14).uniform(0, 1, (16, 3)): x, y = 480 * a, 40 + 150 * b; p.dot(x, y, 9 + 9 * k, ((150, 70, 60), (170, 120, 70), (120, 60, 90))[int(3 * k)], .30)   # the lanterns of the city, far out of focus
     with big(c) as p:
         z = .9 * np.sin(q * 70) * np.exp(-7 * q); X, Y = 300., y0 + z
-        S = [(196, 300), (236, 236), (276, 186), (X, Y + 2)]; p.fill(p.tube(S, (5.4, 4.2, 3.1, 2.)), M['wrap'][0]); p.fill(p.tube(S, (4.2, 3.1, 2.2, 1.2)), M['wrap'][2]); p.stroke([(v[0] - .9, v[1]) for v in S], .9, M['wrap'][3], 1, 0); [p.stroke([(a - 3, b), (a + 3, b - 1)], .9, M['wrap'][0], .8) for a, b in ((236, 236), (262, 203))]
+        S = [(196, 300), (236, 236), (276, 186), (X, Y + 2)]; p.fill(p.tube(S, (3.6, 2.9, 2.2, 1.5)), M['wrap'][0]); p.fill(p.tube(S, (2.7, 2.1, 1.5, .8)), M['wrap'][2]); p.stroke([(v[0] - .9, v[1]) for v in S], .9, M['wrap'][3], 1, 0); [p.stroke([(a - 3, b), (a + 3, b - 1)], .9, M['wrap'][0], .8) for a, b in ((236, 236), (262, 203))]
     c.save(); c.scale(4, 4); c.translate(300, float(y0 + z)); c.rotate(-17); K = 5.6
     def blade(a, b, dx=0., dy=0., r=0.):   # a = 0..3 piece; the edge looks down and lies on the straw at (0, 0)
         E = (-62, -24, 2, 27, 66); J_ = R_(11).uniform(-2.2, 2.2, (5, 6)); e = lambda i: [(E[i] + (J_[i][k] if 0 < i < 4 else 0), v) for k, v in enumerate((-6, 1.2, 3.4, 5.4, 8., 16))]; c.save(); c.translate(float(dx), float(dy)); m = (E[a] + E[b]) / 2 * K; c.translate(m, -20); c.rotate(float(r)); c.translate(-m, 20); c.scale(K, -K); p = AN.Pen(c, -1, .28)

@@ -84,8 +84,8 @@ def dn(c, V, x, d, p, T, seals, z=0., tone=NIGHT7, **k): p = dict(p); p.pop('d',
 def al(c, V, x, d, p, T, z=0., **k):
     p = dict(p); up(p)
     if p.get('prop', 1) is None:   # both hands empty: the sword hangs on his back, hilt over the shoulder
-        U = A(90 - p.get('lean', 0) * 1.12); o = v2(*p['hip']) + U * 47 - v2(U[1], -U[0]) * 9
-        with world(c, V, x, z) as q: c.scale(float(d), 1); c.translate(*map(float, o)); c.rotate(float(np.degrees(np.arctan2(-U[1], -U[0]))) - 9); AN.weapon(AN.Pen(c, -d, .5), 'aldric')
+        U = A(90 - p.get('lean', 0) * 1.12); o = v2(*p['hip']) + U * 57 - v2(U[1], -U[0]) * 19
+        with world(c, V, x, z) as q: c.scale(float(d), 1); c.translate(*map(float, o)); c.rotate(float(np.degrees(np.arctan2(-U[1], -U[0]))) + 14); AN.weapon(AN.Pen(c, -d, .5), 'aldric')
     aldric7(c, V, x, d, {'mood': 'yell7', 'prop': 1, 'wind': .6, **p}, T, z=z, **{**dict(age=.45, gold=.75), **k})
 def up(p):   # 'h' in the keys: everything that much higher, he is in the air
     h = p.pop('h', 0)
