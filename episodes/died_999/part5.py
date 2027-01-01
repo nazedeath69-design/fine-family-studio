@@ -181,7 +181,7 @@ def breaks5(c, u, q, T):   # the crack meets itself. For the first time the bell
 CRACK_ = part1.CRACK
 def bell_only(p, x, y, k, T):   # the bell with all its cracks, without its beam
     c = p.c; c.save(); c.clipRect(skia.Rect.MakeLTRB(-60, 39, 540, 500)); bell9(p, x, y, k, 0, 2, T, .5); c.restore()
-S5 = [('dash5', 1.35, dash5), ('bridge5', 1.15 + TK[0] + .35, bridge5), ('sit5', .35 + TK[1] + .15, sit5), ('hurt5', .8, hurt5), ('old1', .45 + TK[2] + .35, paint5(old1, 1)), ('old2', .45 + TK[3] + .9, paint5(old2, 2, lights2)), ('old3', .35 + TK[4] + .35, paint5(old3, 3)), ('every5', .3 + TK[5] + .35, every5), ('before5', .25 + TK[6] + .5, before5), ('told5', .12 + TK[7] + .35, told5), ('afraid5', .35 + TK[8] + .5, afraid5), ('gotup5', .2 + TK[9] + .8, gotup5), ('ducks5', 1.7, ducks5),
+S5 = [('dash5', 1.35, dash5), ('bridge5', 1.15 + TK[0] + .35, bridge5), ('sit5', .35 + TK[1] + .15, sit5), ('hurt5', .8, hurt5), ('old1', .45 + TK[2] + .35, paint5(old1, 1)), ('old2', .45 + TK[3] + .55, paint5(old2, 2, lights2)), ('old3', .35 + TK[4] + .35, paint5(old3, 3)), ('every5', .3 + TK[5] + .35, every5), ('before5', .25 + TK[6] + .25, before5), ('told5', .12 + TK[7] + .35, told5), ('afraid5', .35 + TK[8] + .25, afraid5), ('gotup5', .2 + TK[9] + .45, gotup5), ('ducks5', 1.7, ducks5),
       ('lamps5', 2.15, lamps5), ('over5', 2.2, over5), ('swords5', 1.75, swords5), ('push5', HIT5 + .55, push5), ('taken5', .15 + TK[10] + 1.3, taken5), ('hammer5', 1.15, hammer5), ('lantern5', 1.35, lantern5), ('eyes5', .25 + TK[11] + .3, eyes5), ('reach5', 1.0, reach5), ('breaks5', 2.8, breaks5)]
 part1.KEYW.update({'remember', 'enough', '999', 'back', 'four', 'every', 'sunset', 'told', 'afraid', 'up', 'not', 'close'})
 import gore9
