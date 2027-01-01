@@ -3,7 +3,7 @@
 from square7 import *
 import rubble as RB, siege as SI   # the square as the fight left it, and how he stands under the statue
 AN.MOOD.update(ashen=(1.16, -1.0, 1.1, 'wave'), proud=(.66, .15, .3, 'smile'), vow=(.74, .9, -.6, 'small'), vow_s=(.74, .9, -.6, 'line'), awe=(1.15, -.3, 1.0, 'line'), cross=(.78, 1.05, -.5, 'small'), cross_s=(.78, 1.05, -.5, 'smirk'), lean_=(.5, .9, -.7, 'line'), sorry=(.58, -.75, .2, 'line'), sorry_t=(.58, -.75, .2, 'small'))
-TUNE7 = {(87, 2): 4.18, (88, 1): 1.54, (88, 2): 2.86, (92, 1): 1.66, (96, 1): 1.72, (96, 2): 3.04, (97, 1): 2.38, (98, 1): 2.04, (98, 2): 3.70}   # (line, part) -> second it begins, measured in the pauses of voice/*.wav. shortcut: a newly recorded line needs its numbers again; without one, letters decide
+TUNE7.update({(87, 2): 4.18, (88, 1): 1.54, (88, 2): 2.86, (92, 1): 1.66, (96, 1): 1.72, (96, 2): 3.04, (97, 1): 2.38, (98, 1): 2.04, (98, 2): 3.70})   # (line, part) -> second it begins, measured in the pauses of voice/*.wav. shortcut: a newly recorded line needs its numbers again; without one, letters decide
 def part_(i, k): t = LINE[i]['text'].split('|'); return TUNE7.get((i, k), d_(i) * sum(map(len, t[:k])) / max(1, sum(map(len, t))))   # when part k of line i begins
 up_ = lambda V, y, z=0.: View(V.cx, V.cy - y * kz(z), V.s)   # somebody who stands y higher than the ground
 dn7 = lambda c, V, x, d, p, T, z=0., tone=NIGHT7, **k: man(c, V, 'kaen', x, d, dict(P(), **{**dict(prop=None, cuff=1, wind=.12, blink=blink(T, 1)), **p}), T, z, tone, **k)

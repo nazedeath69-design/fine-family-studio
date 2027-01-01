@@ -271,7 +271,6 @@ def ev_won(c, u, q, T):   # DAIN: I know. Isn't it wonderful?
     petals(c, T, 16, 9, 8); face(c, 'dain', 0, 21 - 2 * u, 1.16 + .06 * ease(u), SPRING_, (255, 236, 220), mend=0., lid=.5 if q < b else .30, look=3, brow=.8, mouth=(7 if t else 3) if q < b else (3 if t else 2))
 # ---- evening
 EVW = (((255, 206, 120), .18), ((200, 110, 70), .10), ((50, 20, 50), .30)); PL.RIM[EVW] = (255, 224, 150)
-DOORX = 128.
 def room9(c, V, T, j=0.):   # their room. j = how the door trembles
     with world(c, V, 0, 30) as p:
         c.drawPaint(skia.Paint(Color=C4((120, 66, 52)))); p.part(R4(p, -260, 0, 260, 118), ((84, 40, 40), (168, 100, 66), (214, 146, 90), (244, 196, 130)), 3, 1); [p.part(R4(p, x - 4, 0, x + 4, 124), 'beam', 2, .9) for x in (-170, -62, 84, 172)]; p.part(R4(p, -260, 112, 260, 122), 'beam', 2, .9); p.fill(R4(p, -260, 122, 260, 240), (70, 34, 40))
@@ -284,8 +283,8 @@ def ev_table(c, u, q, T):   # two cups, and the third one. And then the knock th
     e = ease((q - KN9 - .9) / .9); V = aim(lerp(8, -2, e) + 4, lerp(44, 46, e), lerp(1.75, 2.35, e), 142); n = sum(np.exp(-9 * (q - a)) * (q >= a) for a in KNOCK9); room9(c, V, T, 1.3 * n * np.sin(q * 90)); f = q >= KN9 + .1
     rn9(c, V, 50, -1, dict(KNEEL, nh=(17, 34), fh=(20, 31), lean=5, mood='soft' if not f else 'smile' if q > KN9 + 1.1 else 'calm', look=(.7, 0), wind=.02), T, 0, EVW, grey=1); s = ease(q / .6); dn9(c, V, -44, 1, dict(KNEEL, nh=(lerp(17, 15, s), lerp(30, 44, s)), fh=(13, lerp(28, 40, s)), lean=5, head=0 if not f else -4, mood='glad' if not f else 'shock', look=(.7, -.3) if not f else (.95, .1), wind=.02, blink=0 if f else blink(T, 1)), T, 0, EVW, 3)
     with world(c, V, 0, -4) as p: table(p, 4, 58, 17); candle(p, 4, 17, T, .8, .2 * n); cup(p, 24, 17, .95, 1); cup(p, -7, 17, .95, 1, 1, 1); steam(p, 24, 26, T, .5); steam(p, -7, 26, T, .4)
-    with world(c, V, -44) as p: cup(p, 20, 36, .95, 1)
-    with big(c) as p: [FX.ring(p, *V.at((DOORX, 54), 30), (26 + 20 * i) * V.s, (q - a) / .5, 1., FX.STAR, .05) for i, a in enumerate(KNOCK9) if 0 < q - a < .5]; bokeh(p, T, 0, (255, 200, 120), 18, .5)
+    with world(c, V, -44) as p: cup(p, lerp(22, 20, s), lerp(22, 36, s), .95, 1)
+    with big(c) as p: bokeh(p, T, 0, (255, 200, 120), 18, .5)
 def house9(c, V, T, o=0., sil=None, li=1.):   # the same door from outside, blue evening. o = how far it is open; sil = what is seen through the paper of the window
     with lit(c, (((120, 120, 200), .22), ((60, 50, 130), .24), ((16, 16, 70), .42)), V.at((0, 130))[1], V.at((0, 0))[1]), world(c, V) as p:
         grad_ = R4(p, -400, 112, 400, 400); p.fill(grad_, (40, 50, 110)); p.part(R4(p, -400, 0, 400, 118), 'wood', 4, 1); [p.stroke([(x, 0), (x, 116)], .6, M['wood'][0], .6, 0) for x in range(-396, 400, 11)]; p.part(p.path([(-420, 114), (420, 114), (420, 206), (-420, 206)], 0), 'teal', 6, 1.4); [p.stroke([(x, 115), (x, 206)], 2., M['teal'][0], .7, 0) for x in range(-416, 420, 12)]; p.part(R4(p, -420, 111, 420, 117), 'beam', 2, .8); [p.part(R4(p, x - 4, 0, x + 4, 112), 'beam', 2, .8) for x in (-190, -46, 46, 150, 260)]
@@ -308,7 +307,7 @@ def ev_open(c, u, q, T):   # he tears it open. Nobody. He looks left, he looks r
     c.save(); a, b = V.at((-33, 107)), V.at((33, 0)); c.clipRect(skia.Rect.MakeLTRB(a[0] * 4, a[1] * 4, b[0] * 4, 1200)); o > .05 and dn9(c, V, -6, 1, dict(nh=(14, 47), fh=(-5, 44), nf=(8, 0), ff=(-8, 0), lean=5 + 5 * dn, head=-4 + 22 * dn, mood='shock' if q < 1.3 else 'blank' if q < 1.8 else 'awe' if q < 2.2 else 'glad', look=L, blink=1.36 < q < 1.46), T, 8, EVW, 3); c.restore(); doors9(c, V, o); spill9(c, V, o)
     mila9(c, up_(V, -14), 31, -1, dict(nh=(17, 76 - 8 * dn), fh=(-3, 41), head=-10, lean=-3, mood='proud', look=(.6, .9)), T, -22)
 def ev_she(c, u, q, T):   # DAIN (telling): They sealed me for a thousand years. She is four, and the knock was perfect
-    V = aim(1, 23, 5.4 + .3 * ease(u), 142)
+    V = aim(1, 24.5, 4.75 + .2 * ease(u), 142)
     with soft(c, 6): house9(c, V, T, 1.); spill9(c, V, 1.)
     h = q > 1.25 and np.exp(-3 * (q - 1.25)) * abs(np.sin(q * 11)); mila9(c, V, 2, -1, dict(nh=(16, 74 if q < 1.2 else 60), fh=(-4, 41), head=-9, lean=-3, hip=(0, 45 + 3 * (h or 0)), mood='proud' if q < 1.2 else 'joy', look=(.6, .9)), T, -22)
     with big(c) as p: bokeh(p, T, 0, (255, 200, 120), 18, .6)
