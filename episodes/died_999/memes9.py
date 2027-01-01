@@ -7,8 +7,8 @@ CRS = dict(hip=(3, 41), nf=(-7, 0), ff=(12, 0), nh=(15, 50), fh=(-15, 52), lean=
 DN = (KI, CRS, {**KI, 'nf': KI['ff'], 'ff': KI['nf'], 'nh': KI['fh'], 'fh': KI['nh'], 'twist': .4}, {**CRS, 'nf': CRS['ff'], 'ff': CRS['nf']})
 def step9(b): i = int(np.floor(b)); f = b - i; return up9(seq([(0, DN[i % 4]), (1, DN[(i + 1) % 4])], .999 * ease(min(1, f / .5))), 9 * np.sin(np.pi * min(1, f / .5)))
 def dance9(c, u, q, T):   # he has tried everything else: he dances out, sideways. And the Knight ...
-    b = q / BT; tx = 74 - 27 * b; V = View(tx + 28 + 30 * ease((b - 2.6) / 1.2), 6, lerp(1.72, 1.42, ease((b - 2.6) / 1.2))); arena(c, V, T, 1.6, .6, 9.); own = b > 4; stuck(c, V, 150, 14)
-    k = 174 - 27 * max(0, b - 4); act(c, V, 'corvin', k, -1, T, 22, **({**step9(b), 'wind': .5} if own else dict(nh=(12, 52), fh=(-6, 50), head=-5 + 9 * ease((b - 2.2) / .6), wind=.2)))
+    b = q / BT; tx = 62 - 18 * b; f = ease((b - 2.4) / 1.4); k = 128 - 18 * max(0, b - 4); V = View(lerp(tx + 34, (tx + k) / 2 + 6, f), 6, lerp(1.72, 1.5, f)); arena(c, V, T, 1.6, .6, 9.); own = b > 4; stuck(c, V, 106, 14)
+    act(c, V, 'corvin', k, -1, T, 22, **({**step9(b), 'wind': .5} if own else dict(nh=(12, 52), fh=(-6, 50), head=-5 + 9 * ease((b - 2.2) / .6), wind=.2)))
     act(c, V, 'tobin', tx, 1 if b < 5.4 else -1, T, 0, **step9(b), mood='laugh9' if b < 4.7 else 'hm' if b < 5.4 else 'shock', look=(.5, .2) if b < 4.7 else (.9, .1), wind=.7)
 def six7(c, u, q, T):   # two hands that weigh nothing against nothing. Everybody under fourteen understands it
     V = View(lerp(4, -2, u), 5, 1.62 + .05 * u); town(c, V, T, 2.5); w = np.sin(q * 9.5)
