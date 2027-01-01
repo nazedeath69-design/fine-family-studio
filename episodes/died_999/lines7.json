@@ -4,48 +4,55 @@
   "text": "There!",
   "say": "There!",
   "voice": "tobin",
-  "energy": 8
+  "energy": 8,
+  "seed": 11
  },
  {
   "who": "corvin",
   "text": "Go, boy!",
   "say": "Go, boy!",
   "voice": "corvin",
-  "energy": 9
+  "energy": 9,
+  "seed": 11
  },
  {
   "who": "tobin",
   "text": "Twelfth bell!",
   "say": "Twelfth bell!",
   "voice": "tobin",
-  "energy": 10
+  "energy": 10,
+  "seed": 12
  },
  {
   "who": "corvin",
   "text": "Twelfth bell!",
   "say": "Twelfth bell!",
   "voice": "corvin",
-  "energy": 10
+  "energy": 10,
+  "seed": 11
  },
  {
   "who": "boy",
   "text": "Corvin?|You got old.",
   "say": "Corvin? You got old.",
   "voice": "boy",
-  "energy": 4
+  "energy": 4,
+  "seed": 2
  },
  {
   "who": "elin",
   "text": "I said:|try not to die!",
   "say": "I said: try not to die!",
   "voice": "elin",
-  "energy": 9
+  "energy": 9,
+  "seed": 12
  },
  {
   "who": "tobin",
   "text": "Thank you.",
   "say": "Thank you.",
   "voice": "tobin",
-  "energy": 2
+  "energy": 2,
+  "seed": 2
  }
 ]

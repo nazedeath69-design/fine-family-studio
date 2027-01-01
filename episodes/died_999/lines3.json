@@ -9,7 +9,7 @@
   "pause": 0.35,
   "soft": "natural, leans in like telling a secret, lively, a grin in the voice, the last words slower and lower",
   "full": "natural, excited, he has found out how it works, quick and bright, then the last words careful and low",
-  "seed": 3,
+  "seed": 2,
   "act": "natural, leans in like telling a secret, lively, a grin in the voice, the last words slower and lower"
  },
  {
@@ -21,7 +21,7 @@
   "feels": "he has seen this mistake for a thousand years",
   "soft": "natural, an old man, warm, calm and dry, unhurried, close to the microphone, not looking up from his work",
   "full": "natural, an old man, warm, amused and kind, a small smile, slow",
-  "seed": 1,
+  "seed": 2,
   "act": "natural, an old man, warm, calm and dry, unhurried, close to the microphone, not looking up from his work"
  },
  {
@@ -33,7 +33,7 @@
   "feels": "out of breath, cheeky, a little hopeful",
   "soft": "natural, curious and cheeky, the voice goes up at the end",
   "full": "natural, half joking, half hoping, friendly, the last word teasing",
-  "seed": 3,
+  "seed": 1,
   "act": "natural, half joking, half hoping, friendly, the last word teasing"
  },
  {
@@ -45,7 +45,7 @@
   "feels": "the whole truth, and a small joke",
   "soft": "natural, an old man, warm, very dry and quiet, short, the end of the discussion",
   "full": "natural, an old man, warm, a tiny smile, slow, sure of himself",
-  "seed": 3,
+  "seed": 2,
   "act": "natural, an old man, warm, very dry and quiet, short, the end of the discussion"
  },
  {
@@ -58,7 +58,7 @@
   "pause": 0.5,
   "soft": "natural, very quiet and serious for once, slow, ashamed, the last word almost swallowed",
   "full": "natural, hushed, shaken, each word slow, the voice a little unsteady on the last word",
-  "seed": 3,
+  "seed": 1,
   "act": "natural, very quiet and serious for once, slow, ashamed, the last word almost swallowed"
  }
 ]

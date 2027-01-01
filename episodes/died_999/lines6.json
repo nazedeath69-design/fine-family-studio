@@ -4,34 +4,39 @@
   "text": "Nine hundred and ninety-nine times she told me not to die.|I'd never once said thank you.",
   "say": "Nine hundred and ninety-nine times she told me not to die. I'd never once said thank you.",
   "voice": "tobin",
-  "energy": 2
+  "energy": 2,
+  "seed": 2
  },
  {
   "who": "tobin",
   "text": "He's with me.",
   "say": "He's with me.",
   "voice": "tobin",
-  "energy": 5
+  "energy": 5,
+  "seed": 1
  },
  {
   "who": "corvin",
   "text": "How many tries do we have?",
   "say": "How many tries do we have?",
   "voice": "corvin",
-  "energy": 3
+  "energy": 3,
+  "seed": 2
  },
  {
   "who": "tobin",
   "text": "This one.",
   "say": "This one.",
   "voice": "tobin",
-  "energy": 4
+  "energy": 4,
+  "seed": 1
  },
  {
   "who": "sweeper",
   "text": "Everyone behind this, please.",
   "say": "Everyone behind this, please.",
   "voice": "sweeper",
-  "energy": 2
+  "energy": 2,
+  "seed": 2
  }
 ]

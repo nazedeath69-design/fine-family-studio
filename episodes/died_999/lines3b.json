@@ -4,48 +4,55 @@
   "text": "I was nobody.|So I went looking|for everyone better than me.",
   "say": "I was nobody. So I went looking for everyone better than me.",
   "voice": "tobin",
-  "energy": 3
+  "energy": 3,
+  "seed": 2
  },
  {
   "who": "tobin",
   "text": "And every morning|I was sixty-four again.",
   "say": "And every morning, I was sixty-four again.",
   "voice": "tobin",
-  "energy": 3
+  "energy": 3,
+  "seed": 2
  },
  {
   "who": "ember",
   "text": "Have we met?",
   "say": "Have we met?",
   "voice": "ember",
-  "energy": 3
+  "energy": 3,
+  "seed": 1
  },
  {
   "who": "tobin",
   "text": "Eleven times.",
   "say": "Eleven times.",
   "voice": "tobin",
-  "energy": 3
+  "energy": 3,
+  "seed": 2
  },
  {
   "who": "garrick",
   "text": "Impossible! Who are you?",
   "say": "Impossible! Who are you?",
   "voice": "garrick",
-  "energy": 8
+  "energy": 8,
+  "seed": 11
  },
  {
   "who": "tobin",
   "text": "Sixty-four.",
   "say": "Sixty-four.",
   "voice": "tobin",
-  "energy": 3
+  "energy": 3,
+  "seed": 2
  },
  {
   "who": "tobin",
   "text": "That made me number one.|And he still stood above me.",
   "say": "That made me number one. And he still stood above me.",
   "voice": "tobin",
-  "energy": 3
+  "energy": 3,
+  "seed": 1
  }
 ]
