@@ -749,5 +749,125 @@
   "voice": "seris",
   "pause": 0.6,
   "seed": 3
+ },
+ {
+  "who": "dain",
+  "text": "I came up here to be left alone.",
+  "say": "I came up here to be left alone.",
+  "act": "quiet, dry, tired",
+  "voice": "dain",
+  "pause": 0.5
+ },
+ {
+  "who": "runa",
+  "text": "I know.",
+  "say": "I know.",
+  "act": "calm, warm, sitting down beside him",
+  "voice": "runa",
+  "pause": 0.5
+ },
+ {
+  "who": "dain",
+  "text": "They called me a coward for a thousand years|and I didn't lift a finger.|But those are people.",
+  "say": "They called me a coward for a thousand years, and I didn't lift a finger. ... But those ... are people.",
+  "act": "quiet, bitter at first, then low and firm, the last word matters",
+  "voice": "dain",
+  "pause": 0.6
+ },
+ {
+  "who": "runa",
+  "text": "So stand in front.|You're good at it.|And I'll fix the crack.",
+  "say": "So stand in front. You're good at it. ... And I'll fix the crack.",
+  "act": "warm, practical, decided, a small smile",
+  "voice": "runa",
+  "pause": 0.5
+ },
+ {
+  "who": "aldric",
+  "text": "A thousand years ago|I stood alone against the dark!",
+  "say": "A thousand years ago I stood alone against the dark!",
+  "act": "a grand speech to a huge square, proud, loud, false",
+  "voice": "aldric",
+  "pause": 0.5
+ },
+ {
+  "who": "aldric",
+  "text": "...You look terrible.",
+  "say": "You look terrible.",
+  "act": "shocked, then cold and mocking, not loud",
+  "voice": "aldric",
+  "pause": 0.4
+ },
+ {
+  "who": "dain",
+  "text": "You look a thousand.",
+  "say": "You look a thousand.",
+  "act": "dry, calm, not loud",
+  "voice": "dain",
+  "pause": 0.5
+ },
+ {
+  "who": "aldric",
+  "text": "You were one lock, Dain.|Look how many I have now!",
+  "say": "You were ONE lock, Dain. ... Look how many I have now!",
+  "act": "triumphant, half mad, rising to a shout",
+  "voice": "aldric",
+  "pause": 0.5
+ },
+ {
+  "who": "aldric",
+  "text": "Fight me!",
+  "say": "Fight me!",
+  "act": "furious, a shout",
+  "voice": "aldric",
+  "pause": 0.5
+ },
+ {
+  "who": "dain",
+  "text": "I'm busy.",
+  "say": "I'm busy.",
+  "act": "strained under a heavy weight, still dry",
+  "voice": "dain",
+  "pause": 0.5
+ },
+ {
+  "who": "runa",
+  "text": "I've had worse teapots.",
+  "say": "I've had worse teapots.",
+  "act": "through her teeth, stubborn, dry humour",
+  "voice": "runa",
+  "pause": 0.5
+ },
+ {
+  "who": "dain",
+  "text": "That was you.|Just you.|No one helping.",
+  "say": "That was you. ... Just you. ... No one helping.",
+  "act": "very quiet, calm, cold",
+  "voice": "dain",
+  "pause": 0.6
+ },
+ {
+  "who": "dain",
+  "text": "A thousand years, Aldric.|And you never once practised.",
+  "say": "A thousand years, Aldric. ... And you never once practised.",
+  "act": "quiet, almost sad, no triumph",
+  "voice": "dain",
+  "pause": 0.6
+ },
+ {
+  "who": "seris",
+  "text": "There were five of us.|He stood in front.|We ran.",
+  "say": "There were five of us. ... He stood in front. ... We ran.",
+  "act": "old, clear, speaking to everybody, ashamed but steady",
+  "voice": "seris",
+  "pause": 0.7
+ },
+ {
+  "who": "pim",
+  "text": "I told you.",
+  "say": "I TOLD you.",
+  "act": "small girl, proud and a bit cross",
+  "voice": "pim",
+  "pause": 0.3
  }
 ]

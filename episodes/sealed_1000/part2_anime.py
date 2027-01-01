@@ -352,7 +352,7 @@ def ash_(c, u, q, T):   # a big hand on his hair, and then nobody. Dain reaches 
     man(c, V, 'kaen', DX, 1, dict(seq([(0, dict(KNEEL, lean=8, head=8)), (3.9, dict(KNEEL, lean=8, head=8)), (4.95, REACH)], q), mood='sad' if q < 1.2 else 'hurt', look=(.7, .5 if q < 3.9 else -.6), wind=.05 + .15 * w, cuff=1), T, 0, CELL_MAN, .45, -.4)
     with world(c, V) as p: set_(p, ease((q - 3.) / 1.))
     X0_, Y_ = V.at((KX, y)); c.save(); P0 = [(-20, 290), (500, 290)] + [(x, Y_ + 7 * np.sin(x * .09 + T * 3) + 4 * np.sin(x * .31)) for x in range(500, -21, -10)]; q_ = skia.Path(); q_.addPoly([skia.Point(float(a) * 4, float(b) * 4) for a, b in P0], True); c.clipPath(q_, True); kg(c, V, T, near=(-84, 84), far=(-50, 24), lid=.3, look=(-.9, -.3), brow=1.2, smile=1., tilt=7, lean=12, tone=PALE, alpha=.72, sh=0, x=KX - 26, u=(-1, -.35), grip=0); c.restore()
-    with world(c, V) as p: table(p, TX); candle(p, TX + 18, 17, T, .8, -3 * w); cup(p, TX - 14, 17, 1.05, 1, 1)
+    with world(c, V) as p: kettle(p, TX + 2, 40, 1., 0); table(p, TX); candle(p, TX + 18, 17, T, .8, -3 * w); cup(p, TX - 14, 17, 1.05, 1, 1)
     grains(c, V, q)
 def alone(c, u, q, T):   # DAIN (telling): They sent me down there to kill him. The picture runs on from the one before: he takes the cup to him
     e = ease(u); V = View(6 + 10 * e, 10 + 4 * e, 1.24 - .05 * e); cell(c, V, T, .75 - .05 * e, 5200); h = ease((q - .1) / .9); D_K = seq([(0, REACH), (1, dict(KNEEL, nh=(17, 34), fh=(20, 33), lean=9, head=13))], h); man(c, V, 'kaen', DX, 1, dict(D_K, mood='sad', look=(.4, -1), wind=.04, cuff=1, blink=blink(T, 5)), T, 0, CELL_MAN, .45, -.4)
