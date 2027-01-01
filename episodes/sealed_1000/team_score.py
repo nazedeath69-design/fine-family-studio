@@ -1,9 +1,6 @@
 # The sound of team.py: every cue sits on its own drawing (o.when(shot, fight time)). Same tools and library as score.py.
 from score import *
 import json
-def best_start(f, a, b, L, hits):   # which part of the piece has its beats where our blows are
-    import librosa; y = load(f'{LIB}/music/{f}.mp3').mean(1); h = 480; e = librosa.onset.onset_strength(y=y, sr=R, hop_length=h); e = e / e.max(); l = np.array([np.sqrt((y[i * h:(i + 100) * h] ** 2).mean()) for i in range(len(e))]); c = np.arange(a, min(b, len(y) / R - L - 1), .01)
-    return float(max(c, key=lambda s: sum(k * e[max(0, int((s + t) * R / h) - 1):int((s + t) * R / h) + 3].max() for t, k in hits) * (.4 + l[int(s * R / h):int((s + L) * R / h)].mean() / l.max())))
 def mix(wav, o):
     n = round(o.LEN * R); bed, m, v = (np.zeros((n, 2), np.float32) for _ in range(3)); w = o.when; at = o.at_
     def go(t, a, db, k=1., cut=None, out=.3, lp=None, p=0., room=PASS, peak=True, run=False):
@@ -17,7 +14,7 @@ def mix(wav, o):
     # who strikes when
     fist, stomp, stop, sun, swat, h1, h2, h3, h4, h5, h6, fall = (w(*q) for q in (('slam', .26), ('stomp', .33), ('stomp', .50), ('launch', 1.09), ('swat', .20), ('rush', .30), ('rush', .60), ('rush', .942), ('rush', 1.24), ('rush', 1.56), ('rush', 1.90), ('kneel', .35)))
     HITS = [(fist, 1.), (w('sweep', .42), .5), (stomp, .9), (w('volley', .72), .7), (sun, 1.), (swat, .9), (h1, .8), (h2, .6), (h3, .8), (h4, .7), (h5, .8), (h6, 1.), (fall, 1.)]
-    s0 = best_start('fight_commodus', 30, 110, o.LEN, HITS); x = load(f'{LIB}/music/fight_commodus.mp3')[S_(s0):S_(s0 + o.LEN)]; put(bed, 0, fade(x / np.sqrt((x ** 2).mean()) * .1, .01, .5), 2, False); print('music from', round(s0, 2))
+    s0 = 39.773; x = load(f'{LIB}/music/fight_golem.mp3')[S_(s0):S_(s0 + o.LEN)]; put(bed, 0, fade(x / np.sqrt((x ** 2).mean()) * .1, .01, .5), 2, False); print('music from', round(s0, 2))
     # 1 the run: five pairs of boots, metal, the air
     for j, (p, db, k) in enumerate(((.3, -15, .8), (.1, -12, .72), (-.5, -16, .95), (-.2, -19, 1.), (-.6, -20, 1.1))): [step(q, db, k + .03 * (int(q * 9) % 2), p) for q in np.arange(.03 + .045 * j, at('slam'), .22)]
     [go(q, 'clash_b', -31, .6, cut=.2, lp=3000, room=None) for q in np.arange(.1, at('slam'), .22)]; rush(at('slam') + .05, -14, .9)

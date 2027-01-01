@@ -20,8 +20,8 @@ def hit(m, t, k, cut=lambda a: a):
 def master(m, wav, lufs=-14):   # one gain for the whole film, then a limiter: a loudness "leveller" would lift the silence before a hit
     ff = lambda af, out: subprocess.run(['ffmpeg', '-nostdin', '-hide_banner', '-y', '-f', 'f32le', '-ar', str(R), '-ac', '2', '-i', '-', '-af', 'highpass=f=28,acompressor=threshold=-14dB:ratio=1.8:attack=12:release=140' + af, *out], input=m.astype(np.float32).tobytes(), check=True, capture_output=True).stderr.decode()
     g = 0.
-    for _ in range(3): lim = f',volume={g:.2f}dB,alimiter=limit=.80:attack=1:release=80:level=0'; g += lufs - float(ff(lim + ',ebur128', ['-f', 'null', '-']).split('Integrated loudness:')[1].split('I:')[1].split()[0])
-    ff(f',volume={g:.2f}dB,alimiter=limit=.80:attack=1:release=80:level=0', ['-c:a', 'pcm_s16le', wav])
+    for _ in range(3): lim = f',volume={g:.2f}dB,alimiter=limit=.77:attack=1:release=80:level=0'; g += lufs - float(ff(lim + ',ebur128', ['-f', 'null', '-']).split('Integrated loudness:')[1].split('I:')[1].split()[0])
+    ff(f',volume={g:.2f}dB,alimiter=limit=.77:attack=1:release=80:level=0', ['-c:a', 'pcm_s16le', wav])
 def reel(wav, length, hits): m = np.zeros((round(length * R), 2), np.float32); put(m, 0, fade(load('drums')[:len(m)], .02, 1.2), -13, False); [hit(m, t, k) for t, k in hits]; master(m, wav)
 def film_mix(wav, length, T0, SAY, when, start):
     n = round(length * R); m = np.zeros((n, 2), np.float32); v = np.zeros((n, 2), np.float32); s = lambda t: int(t * R)

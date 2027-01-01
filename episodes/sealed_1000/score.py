@@ -27,9 +27,9 @@ def mix(wav, o):
     # ---- music, one mood at a time
     dr = load(f'{LIB}/music/threat_drone.mp3'); put(bed, 0, fade(dr[S_(4):S_(4 + shut)], .05, .1), -9, False); put(bed, st('eyes'), fade(dr[S_(20):S_(20 + st('title') - st('eyes'))], 1.2, .3), -18, False)
     put(bed, st('title'), fade(H_('braam')[:S_(1.45)], .004, .6), -5, False)
-    tune(st('travel'), st('boss') + .05, 'adventure_woodland', 48.08, 1.5, .01, .10); tune(st('boss') + .1, st('s0'), 'boss_descent', 15.70, 3, .35, .06, big=rise)
-    tune(st('s0'), st('back'), 'heroic_arcana', 85.37, 3, .01, .02); x = load(f'{LIB}/music/heroic_arcana.mp3')[S_(91.5):S_(93.2)]; put(bed, st('back'), fade(pitch(x[::-1], 1.7)[:S_(.95)], .01, .2), -9, False)
-    tune(st('t0'), fall - .16, 'fight_commodus', 36.78, 3, .02, .05, big=fist); tune(st('cheer') + .1, st('dead') + .02, 'heroic_arcana', 85.37 + 5.33, -7, .1, .03); put(bed, st('turns') + .3, fade(dr[S_(30):S_(31.2)], .5, .3), -14, False)
+    tune(st('travel'), st('boss') + .05, 'adventure_woodland', 48.08, 1.5, .01, .10); tune(st('boss') + .1, st('s0'), 'fight_golem', 39.773, 3, .05, .01, big=st('s0'))   # Boss Battle #2 for the whole golem fight; its full band comes in where team_score.py starts
+    tune(st('s0'), st('back'), 'fight_golem', 39.773 + 15.25, 3, .01, .02); x = load(f'{LIB}/music/heroic_arcana.mp3')[S_(91.5):S_(93.2)]; put(bed, st('back'), fade(pitch(x[::-1], 1.7)[:S_(.95)], .01, .2), -9, False)
+    tune(st('t0'), fall - .16, 'fight_golem', 13.25, 3, .02, .05, big=fist); tune(st('cheer') + .1, st('dead') + .02, 'heroic_arcana', 85.37 + 5.33, -7, .1, .03); put(bed, st('turns') + .3, fade(dr[S_(30):S_(31.2)], .5, .3), -14, False)
     nc = load(f'{LIB}/music/night_calm.mp3'); put(bed, st('sweep') + .05, fade(nc[S_(2):S_(3.7)], .25, .25), -13, False); put(bed, st('sweep') + 1.2, fade(dr[S_(12):S_(12 + st('turn') - st('sweep') - 1.2)], .6, .25), -10, False)
     tune(st('turn') + .1, slash - .16, 'sky_choir', 1.60, 2, .05, .08, big=born); x = load(f'{LIB}/music/war_braams.mp3')[S_(40.5):S_(42.6)]; put(bed, last, fade(x, .004, 1.1), 1, False)   # the choir when the sword is born; one war horn, kept for the last blow; then only snow
     put(bed, slash + .1, fade(dr[S_(12):S_(12 + st('lens') - slash - .1)], .3, .05), -9, False); y = load(f'{LIB}/music/sky_choir.mp3'); y = low(y[S_(6):S_(6 + st('lens') - st('stance'))], 2200); put(bed, st('stance'), fade(y / np.sqrt((y ** 2).mean()) * .1, 1.2, .04) * np.linspace(.25, 1, len(y))[:, None].astype(np.float32), -3, False)   # it swells until the fist is there

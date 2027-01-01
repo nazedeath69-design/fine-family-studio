@@ -51,6 +51,10 @@
 - `song_everything.mp3`, `song_everything_inst.mp3`: "This Is Everything" by Josh Woodward, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Source: https://freemusicarchive.org/music/Josh_Woodward/The_Wake_1790/
 - `song_sunrise.mp3`, `song_sunrise_inst.mp3`: "Golden Sunrise" by Josh Woodward, CC BY 3.0. Source: the same album.
 - `song_overthrown.mp3`, `song_overthrown_inst.mp3`: "Overthrown" by Josh Woodward, CC BY 3.0. Source: https://freemusicarchive.org/music/Josh_Woodward/Breadcrumbs/
+- `fight_training.mp3`: "RPG Battle Theme II (Fighting Is Not an Option)" by CleytonKauffman, CC0, slowed by 7 %. Source: OpenGameArt
+- `fight_golem.mp3`: "Boss Battle #2 [Symphonic Metal]" by nene, CC0, opening and loop joined. Source: OpenGameArt
+- `fight_plaza.mp3`: "Fight Them Until We Can't" by Zander Noriega, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Source: OpenGameArt
+- `fight_final.mp3`: "Blinding Lights" by Zander Noriega, CC BY 3.0. Source: OpenGameArt. **For the description:** `"Fight Them Until We Can't" and "Blinding Lights" by Zander Noriega, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/`
 - `song_there.mp3`, `song_there_inst.mp3`: "Already There" by Josh Woodward, CC BY 3.0. Source: https://freemusicarchive.org/music/Josh_Woodward/Ashes/
 - `song_dreamers.mp3`, `song_dreamers_inst.mp3`: "The Dreamers" by Josh Woodward, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: https://freemusicarchive.org/music/Josh_Woodward/The_Beautiful_Machine/
 - **In the video description, word for word** (his own rule, https://joshwoodward.com/faq): Music: "This Is Everything", "Golden Sunrise", "Already There", "Overthrown" and "The Dreamers" by Josh Woodward. Free download: http://joshwoodward.com/
