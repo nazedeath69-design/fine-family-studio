@@ -215,7 +215,7 @@ for b_, k_, h_, d_, w_ in ((11.06, .6, 60, 1, 0), (14.05, 1.3, 46, 1, 0), (20.05
     n_ = [n for n in B4 if B4[n] <= b_][-1]; E4[n_].append(((b_ - B4[n_]) * BT, (kpose if w_ else tpose)(b_)[0], h_, d_ * (1 if w_ else -dt(b_)), k_))
 E4['m10'].append((-3., -60, 0, 1, 1.2)); E4['press2'] += [(-3., -90, 0, 1, .8)]; E4['bench'] += [(-3., -150, 0, 1, .9)]; L4 = {s[0]: s[1] for s in S4}
 gore9.dress(S4, {**E4, 'answer': [(.34, -148, 100, -1, 1.8, 'kill')], 'readyw': [(L4['readyw'] - .13, .5, .5, 1, 1, 'splash')]},
-    {**{n: {'tobin': l, 'tobinh': l} for n, l in dict(m45=.35, m678=.5, m9=.5, m10=.6, touch4=.6, nod=.6, press=.7, press2=.8, sand=.9, bench=.9, bait=1., raises=1., twelve=1., calm4=1., runs=1., apex=1., answer=1., splits=1., almost=1., readyw=1.).items()}, **{n: {'tobinh': 1., 'corvin4': .48} for n in ('says998', 'hears', 'w1', 'w12', 'w400', 'almost', 'readyw')}})
+    {**{n: {'tobin': l, 'tobinh': l} for n, l in dict(m45=.35, m678=.5, m9=.5, m10=.6, touch4=.6, nod=.6, nod2=.6, press=.7, press2=.8, sand=.9, bench=.9, bait=1., raises=1., twelve=1., calm4=1., runs=1., apex=1., answer=1., splits=1., almost=1., readyw=1.).items()}, 'splits': {'tobinh': 1., 'corvin4': (1.75, .48)}, **{n: {'tobinh': 1., 'corvin4': .48} for n in ('says998', 'hears', 'w1', 'w12', 'w400', 'almost', 'readyw')}})
 R4 = Reel(S4, TK, lambda r: [(r.st('says998') + .35, 0), (r.st('w1') + .12, 1), (r.st('w12') + .12, 2), (r.st('w400') + .12, 3), (r.st('almost') + .3, 4), (r.st('readyw') + .1, 5)])
 if __name__ == '__main__':
     def mix(w): import mix4; mix4.mix(w, sys.modules['__main__'])
