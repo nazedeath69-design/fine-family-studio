@@ -26,7 +26,7 @@ def mix(wav, M):
     a = st('timber'); t = a + M.FA + .40; air(D.m, a + .02, a + .75, P('gate_creak'), 1.6, -14, .05, .1, 2500, .9); [go(a + x, K_('dirt_step'), -14, 1.1, cut=.2) for x in (.12, .34, .55)]; put(D.m, t - .74, fade(pitch(HUNT('air_big')[::-1], .55)[-S_(.66):], .35, .01), -5, False)   # it tips, slowly, then not slowly
     D.dead(t - .07, t); go(t, K_('steel_bang'), 0, .42, cut=.9, out=.7, lp=6000, room=BIG); go(t, 'impact_deep', 0, .5, cut=.9, out=.7, lp=500, room=None); go(t, 'explosion', -4, .6, cut=.7, out=.5, lp=900, room=None); go(t + .02, SFX('bodyfall.mp3'), -4, .8, cut=.5); go(t + .05, SFX('snowhit.wav'), -6, .7, cut=.5); go(t + .28, K_('pot_hit'), -9, .9, cut=.4, p=.3); D.hits.append((t, 'timber')); go(a + 1.85, K_('armour_move3'), -15, .6, cut=.5, p=-.3)
     # ---- 19: he catches one. Then four cows
-    a = st('m19'); D.morning(a, end('m19'), .05); toss(a + .06); toss(a + .2, -17, 1.1); go(a + .27, SFX('bodyhit2.mp3'), -4, 1.25, cut=.25, room=LOFT); go(a + .27, 'boot_step', -9, 1.5, cut=.2, room=LOFT); D.hits.append((a + .27, 'catch')); go(a + .62, 'boot_step', -13, 1.1, cut=.2, room=LOFT, p=-.3)
+    a = st('m19'); D.morning(a, end('m19'), .05); toss(a + .06); toss(a + .2, -17, 1.1); go(a + .27, SFX('bodyhit2.mp3'), -1, 1.25, cut=.25, room=LOFT); go(a + .27, 'boot_step', -9, 1.5, cut=.2, room=LOFT); D.hits.append((a + .27, 'catch')); go(a + .62, 'boot_step', -13, 1.1, cut=.2, room=LOFT, p=-.3)
     a = st('cows'); day(a, st('b19'), 33); [boot(a + .18 + .43 * i, d, -.5 + .2 * i) for i, d in enumerate((-15, -14, -13))]; bell = lambda t, db, k=1.: go(t, K_('cowbell'), db, .62 * k, cut=.5, lp=3500, p=.4); go(a + .05, K_('cow_moo2'), -9, .9, cut=1.3, peak=False, p=-.5); bell(a + .62, -17); bell(a + .84, -20, 1.03); go(a + 1.5, K_('cow_moo3'), -11, .95, cut=1., peak=False, p=.6); bell(a + 2.15, -18, .97)
     a = st('points'); go(a + .3, K_('armour_move1'), -11, .7, cut=.3, p=-.2); go(a + .47, K_('armour_hit'), -5, .8, cut=.35, p=-.2); D.hits.append((a + .47, 'points')); bell(a + .86, -12, 1.1); bell(a + 1.02, -15, 1.14)   # the third cow shakes
     # ---- 26: nobody in the straw. He rides away
@@ -35,6 +35,9 @@ def mix(wav, M):
     x = K_('horse_stop'); go(h + .05, x[-S_(1.35):], -4, peak=False, out=.4); go(h + .32, K_('horse_whinny'), -7, 1., cut=1.15, peak=False, lp=5500, p=-.1); go(h + 1.12, 'hooves', -8, .8, cut=.25) ; day(h + .4, st('b26'), 60)
     # ---- 33: he simply asks. No tune: only wind, and the armour when the head tilts
     a = st('asks'); day(a, st('b33'), 70, -24); go(a + .4, K_('dirt_step'), -16, 1.1, cut=.25, p=-.3); a = st('tilts'); go(a + .5, K_('armour_move3'), -9, .55, cut=.8); go(a + .4, 'leather_creak', -10, .6, cut=.5); go(a + 1.45, K_('armour_move2'), -11, .6, cut=.4); put(D.m, st('b33') - .55, fade(pitch(HUNT('air_big')[::-1], .6)[-S_(.43):], .2, .01), -7, False)
+    # ---- 36: he dances out. The same beat as the steps, and the Knight's boots come in on beat four
+    a = st('dance9'); z = st('b36'); BT = 60 / 117.5; day(a, z, 75); air(D.bed, a, z - .11, 'pip_cute', 16.1, -5, .004, .02); go(st('timber') + M.FA + .78, K_('pot_hit'), -11, .6, cut=.5)
+    for i in range(7): go(a + i * BT + .2, K_('dirt_step'), -8, 1.1 + .1 * (i % 2), cut=.2); i > 3 and boot(a + i * BT + .2, -6, .4)
     # ---- 41: the pit
     a = st('digs'); D.theme(a, st('admires') + 1.55, -5, 0.); day(a, st('b41'), 80)
     for i in range(3):

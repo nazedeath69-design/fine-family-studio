@@ -27,7 +27,7 @@ MUSIC
 "Darkness March" by Alexandr Zhelanov (CC BY 4.0, opengameart.org)
 "Calm Piano Melody - Last hope" by Robbnix (CC BY 4.0, freesound.org/s/721570)
 "Distant Sad Piano" by PatrickLieberkind (CC BY 4.0, freesound.org/s/216669)
-Also, with thanks: RandomMind, guitarman213, secondbody and msx2plus (CC0)
+Also, with thanks: RandomMind, Migfus20, guitarman213, secondbody and msx2plus (CC0)
 
 SOUNDS
 CC BY 4.0, freesound.org: Metzik (371222), hykenfreak (207755), MeijstroAudio (377303), univ_lyon3 (540978), kev_durr (426205)

@@ -5,7 +5,7 @@ def mix(wav, M):
     D.music(0, st('map50'), 'taiko_ninjas', bar(12), -9, .5, .05); D.air(D.amb, 0, st('map50'), 'amb_market', 4, -25, .3, .1)
     F = [('50', 'ram1', 'b601', 'ram2'), ('32', 'mag1', 'b640', 'mag3'), ('16', 'tow1', 'b781', 'tow2'), ('8', 'emb1', 'b856', 'emb2'), ('1', 'gar1', 'b940', 'gar2')]; nx = ['map32', 'map16', 'map8', 'met8', 'who1']
     for i, (m, a, b, c) in enumerate(F):
-        t = st('map' + m); D.go(t + .05, P('pages_flip')[S_(.2):S_(1.)], -12, 1., cut=.7); D.steps(t + .15, t + .9, .2, -17, 1.25, (-.3, .3)); t = st('card' + m); D.music(t, st(b) - .11, 'taiko_ninjas', bar(1 + 4 * i), -4); D.go(t + .04, 'wood_smash1', -7, .8, cut=.5); D.deepen(t + .04, -7); D.hit(t + .04, 'card'); D.bong(st(b), .9, 1.); D.music(st(c), st(nx[i]) + (.95 if i < 3 else 0), 'taiko_ninjas', bar(4 + 4 * i), -3.5, .006, .1)
+        t = st('map' + m); D.go(t + .05, P('pages_flip')[S_(.2):S_(1.)], -12, 1., cut=.7); D.steps(t + .15, t + .9, .2, -17, 1.25, (-.3, .3)); t = st('card' + m); D.music(t, st(b) - .11, 'taiko_ninjas', bar(1 + 4 * i), -4); D.go(t + .04, 'wood_smash1', -7, .8, cut=.5); D.deepen(t + .04, -7); D.hit(t + .04, 'card'); D.bong(st(b), .9, 1.); D.music(st(c), st('bird9') if c == 'tow2' else st(nx[i]) + (.95 if i < 3 else 0), 'taiko_ninjas', bar(4 + 4 * i), -3.5, .006, .1)
     # the market: a man who is a battering ram
     a = st('ram1'); wind(a, st('b601')); D.air(D.amb, a, st('b601'), 'amb_market', 8, -24, .05, .05); [D.boot(at('ram1', b), -6, .4) for b in (.5, 1., 1.5)]; t = at('ram1', 2); D.ground(t, -1, 1.1); D.body(t, -2, .6); D.plate(t, -7, .7); D.hit(t); D.man(t + .75, -10)
     a = st('ram2'); D.air(D.amb, a, st('map32'), 'amb_market', 14, -24, .05, .05); [D.boot(at('ram2', b), -6, .3) for b in (.5, 1., 1.5, 2., 2.5)]; D.swing(at('ram2', 2.1), -8); t = at('ram2', 3); D.go(t, 'wood_smash2', -2, .75, cut=1.2, out=.8, room=BIG); D.ground(t, -2, 1.3); D.hit(t, 'wall'); D.man(t + .8, -7); [D.go(t + x, K_('wood_break'), -15, 1.1 + .2 * x, cut=.2, p=.3) for x in (.35, .6, .95)]
@@ -17,6 +17,7 @@ def mix(wav, M):
     # the snow: a tower with legs
     wind(st('tow1'), st('b781'), 40, -16); wind(st('tow2'), st('map8'), 50, -17); [D.boot(at('tow1', b), -5) for b in (.5, 1.5)]; t = at('tow1', 2); D.big(t, -5, .6); D.ground(t, 0, 1.4); D.hit(t)
     t = at('tow2', 2); D.big(t, -5, .6); D.ground(t, 0, 1.4); D.hit(t); [D.soft(at('tow2', b), -11, 1.2) for b in (2.6, 3., 3.4, 3.8, 4.3)]; t = at('tow2', 5.05); D.go(t, K_('lid_ring'), -7, .8, cut=.9, lp=5000); D.steel(t, -3, .8); D.hit(t, 'helmet'); D.go(t + .9, K_('helmet_roll'), -12, .9, cut=.9, p=.3); t = at('tow2', 7.4); D.man(t, -3, .8); D.ground(t, -1, 1.5); D.hit(t, 'falls')
+    a = st('bird9'); D.go(a + 1.6, K_('cowbell'), -13, 1.5, cut=.5, p=.2); D.soft(a + 2.05, -17); D.go(st('eleven8') + M.TK[3] + .22, K_('lid_ring'), -11, 1.7, cut=.7)   # the bird: only wind, and one small bell
     # the fire: a chain
     [D.air(D.amb, st(x), st(y), H_('fire_big'), 1., -20, .05, .05, 4000) for x, y in (('emb1', 'b856'), ('emb2', 'eleven8'))]; chain = lambda t, db=-8: (D.go(t, K_('armour_crash'), db, 1.35, cut=.5, lp=7000), D.big(t, -7, .9))
     t = at('emb1', 2); chain(t); D.go(t, 'fire_hit', -4, .9, cut=.7); D.body(t, -3); D.hit(t)
