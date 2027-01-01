@@ -64,5 +64,5 @@ def mix(wav, o):
     # ---- voices; the music steps aside for them
     for t, i in o.SAY7:
         a = fade(load(f'{o.D_}/voice/{i:02d}.wav'), .005, .03); e = np.sqrt((a ** 2).mean(1)); a = a * float(np.clip(.13 / np.sqrt((e[e > .02] ** 2).mean()), .7, 1.8)); put(v, t, a, -3, False); put(m, t, echo(a, *YARD_), -13, False)
-    m = m + bed + amb; m -= .35 * low(m, 90); env = np.convolve(np.abs(v).max(1)[::480], np.ones(24) / 24, 'same'); g = np.interp(np.arange(n), np.arange(len(env)) * 480, 1 - .70 * np.clip(env / .05, 0, 1)); x = m * g[:, None].astype(np.float32) + v
+    bed, m = louder(bed, m, v); m = m + bed + amb; m -= .35 * low(m, 90); env = np.convolve(np.abs(v).max(1)[::480], np.ones(24) / 24, 'same'); g = np.interp(np.arange(n), np.arange(len(env)) * 480, 1 - .70 * np.clip(env / .05, 0, 1)); x = m * g[:, None].astype(np.float32) + v
     f = np.interp(X, [o.LEN7 - .9, o.LEN7], [1, 0]); master(x * f[:, None].astype(np.float32), wav)

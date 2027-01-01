@@ -14,7 +14,7 @@ def mix(wav, o):
     # ---- air: snow swallows everything; a winter wind behind the walls
     air(0, st('m_rise') + 1.2, 'amb_wind', 6, -25, 1., .5, 1100); air(g1 - .05, st('m_whole') if not o.seasons.SHOTS_ else st(o.seasons.SHOTS_[0][0]), 'amb_wind', 40, -25, .3, .8, 900)
     # ---- the yard and the cup
-    a = st('m_come'); T_ = 25 / 26; [step(a + .25 + T_ * i, -18 + .5 * i, .82 + .05 * (i % 2), -.5 + .1 * i) for i in range(5)]; tune(a + 1.2, st('m_rise') + .3, 'night_calm', 5., -7, 1.5, .5, 3000)
+    a = st('m_come'); T_ = 25 / 26; [step(a + .25 + T_ * i, -18 + .5 * i, .82 + .05 * (i % 2), -.5 + .1 * i) for i in range(5)]; tune(a + 1.2, st('m_rise') + .3, 'song_there_inst', 60., -8, 1.5, .5, 3000)
     a = st('m_gold'); [go(a + t, clink, d, k, cut=.35, lp=5200, room=None) for t, d, k in ((.3, -23, 1.3), (1.2, -25, 1.5))]; gold(a + 2.45, -20); gold(st('m_same') + 1.1, -23, .9, -.1)
     b = AT[52]; cloth(b - .6, -18, .9, -.3); go(b + .1, clink, -21, .9, cut=.4, p=0, room=None); go(st('m_drank') + .1, clink, -22, 1., cut=.4, p=.2, room=None)
     a = st('m_gift'); step(a + .2, -20, 1., .1); go(a + 1.55, load('wood2'), -12, 1.1, cut=.25, lp=4000); [go(st('m_seven') + t, p1('newspaper'), -24, 1.2 + .1 * i, cut=.4, p=.1, room=None) for i, t in enumerate((.15, .9))]
@@ -25,7 +25,8 @@ def mix(wav, o):
     y = load(PATH)[S_(o.G0):S_(o.G0 + g1 - g0)]; y = fade(y, .01, .25)
     # ---- after it: nothing but a broom
     a = st('m_dust'); s = AT[61] - 1.7 - a; [go(a + t, sweep_, -15, .95 + .08 * (i % 2), cut=.5, out=.3, p=.2) for i, t in enumerate(np.arange(.15, s, .56))]; [go(a + t, 'rock_hit', -27, 2.2 + .2 * i, cut=.15, p=.4, room=None) for i, t in enumerate((.6, 1.5))]; cloth(AT[61] - 1.45, -18, .9, .2)
-    a = st('m_soup'); tune(a - .1, end('m_tell') - .05, 'night_calm', 17.04, -8, .8, .6, 3600); go(a + .25, spoon, -20, 1., cut=.5, lp=5000, room=None); cloth(a + 1.2, -21); go(a + 2.35, spoon, -22, .9, cut=.4, lp=5000, room=None); go(AT[64] + .4, clink, -20, 1.05, cut=.4, room=None)
+    a = st('m_soup'); y0 = st(o.seasons.SHOTS_[0][0]); tune(y0 - 12.4, y0 + .5, 'song_there_inst', .1, -10, .8, .5);   # its first notes, still without a voice; the song of their year grows out of them
+    go(a + .25, spoon, -20, 1., cut=.5, lp=5000, room=None); cloth(a + 1.2, -21); go(a + 2.35, spoon, -22, .9, cut=.4, lp=5000, room=None); go(AT[64] + .4, clink, -20, 1.05, cut=.4, room=None)
     # ---- a year of music; it ends with her hand on his face
     a = st(o.seasons.SHOTS_[0][0]) if o.seasons.SHOTS_ else st('m_whole'); L = o.LEN4 - a; R0 = a - 12.5; r1, r2 = AT[65] - .15, st('m_cheek') - .05; tune(a, r1, 'song_there', 12.5, -6, .6, .02); tune(r1, r2, 'song_there_inst', r1 - R0, -13, .02, .02); tune(r2, o.LEN4, 'song_there', r2 - R0, -7, .02, 1.6);   # "I spent so long just wandering ... but slowly I found purpose"
     a = st('m_whole'); gold(a + .6, -19, 1.); gold(a + 1.5, -21, 1.3); a = st('m_cheek'); cloth(a + .1, -21); gold(a + .7, -20, .85, -.1)
@@ -35,7 +36,7 @@ def mix(wav, o):
     for t, i in o.SAY4:
         if g0 <= t < g1: continue
         a = fade(load(f'{o.D_}/voice/{i:02d}.wav'), .005, .03); e = np.sqrt((a ** 2).mean(1)); a = a * float(np.clip(.13 / np.sqrt((e[e > .02] ** 2).mean()), .7, 1.8)); put(v, t, a, -3, False); put(m, t, echo(a, *YARD_), -12, False)
-    m = m + bed + amb; m -= .35 * low(m, 90); env = np.convolve(np.abs(v).max(1)[::480], np.ones(24) / 24, 'same'); g = np.interp(np.arange(n), np.arange(len(env)) * 480, 1 - .70 * np.clip(env / .05, 0, 1)); x = (m * g[:, None].astype(np.float32) + v)
+    bed, m = louder(bed, m, v); m = m + bed + amb; m -= .35 * low(m, 90); env = np.convolve(np.abs(v).max(1)[::480], np.ones(24) / 24, 'same'); g = np.interp(np.arange(n), np.arange(len(env)) * 480, 1 - .70 * np.clip(env / .05, 0, 1)); x = (m * g[:, None].astype(np.float32) + v)
     i = S_(g0); x[i:i + len(y)] = x[i:i + len(y)] * .15 + y * 1.; f = np.interp(X, [o.LEN4 - .9, o.LEN4], [1, 0]); master(x * f[:, None].astype(np.float32), wav)
 def luck(o, st, end, go, tune, air, step, cloth, sweep_, below, gold, fx, p1):   # "bad luck": a light tune, dry wood, snow; it stops when she understands
     L = o.luck; a = st('l_yard'); boot = lambda t, db, k, p=.3: step(t, db, k, p); fall = lambda t, db, k, p=.2: go(t, p1('body_fall'), db, k, cut=.6, lp=3500, p=p); w2, w1, w3 = load('wood2'), load('wood1'), load('wood3'); sw = lambda t, n, db, k, p=.1: go(t, f'swish{n}', db, k, cut=.5, lp=6000, p=p); bonk = lambda t, db, k: go(t, p1('meme_bonk'), db, k, cut=.35, lp=4500, p=.1)

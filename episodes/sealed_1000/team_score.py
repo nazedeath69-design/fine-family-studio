@@ -43,8 +43,8 @@ def mix(wav, o):
     [step(w('kneel', q), db, k, p) for q, db, k, p in ((.22, -11, .8, 0), (.26, -9, .65, -.2), (.24, -13, 1., -.6), (.30, -14, .95, -.4), (.34, -15, 1.1, -.7))]; ground(fall, 0, .85); go(fall + .5, 'rocks_long', -15, .8, cut=.9, out=.5, peak=False, p=.4); e = w('kneel', 1.36); go(e, 'fire_big', -9, .6, cut=.5, out=.4, p=.3); go(e, 'roar_deep', -4, .62, cut=.55, out=.2, lp=2400, p=.3, room=PIT)
     # under it: a click for small speakers, a low push, and a held breath before each blow
     x = np.arange(n) / R; j = int(np.abs(tick).max(1).argmax()); tick = fade(tick[j:j + S_(.05)], .0005, .04); tick /= np.abs(tick).max(); sub = fade(snap(low(boom, 110))[:S_(.5)], .001, .35); sub /= np.abs(sub).max(); g, hold = np.ones(n), np.ones(n)
-    for t, k in HITS: put(m, t, tick, -13 + 4 * k); put(m, t + .012, sub, -22 + 11 * k); g = np.minimum(g, 1 - (.40 + .30 * k) * np.interp(x, [t - .10, t - .05, t + .03, t + .22], [0, 1, 1, 0])); hold = np.minimum(hold, 1 - .7 * np.interp(x, [t - .08, t - .055, t - .010, t - .005], [0, 1, 1, 0]))
-    m = (m * hold[:, None]).astype(np.float32) + (bed * g[:, None]).astype(np.float32); m -= .35 * low(m, 90)
+    for t, k in HITS: put(m, t, tick, -13 + 4 * k); put(m, t + .012, sub, -22 + 11 * k); g = np.minimum(g, 1 - (.16 + .12 * k) * np.interp(x, [t - .10, t - .05, t + .03, t + .22], [0, 1, 1, 0])); hold = np.minimum(hold, 1 - .7 * np.interp(x, [t - .08, t - .055, t - .010, t - .005], [0, 1, 1, 0]))
+    bed, m = louder((bed * g[:, None]).astype(np.float32), (m * hold[:, None]).astype(np.float32), v); m = m + bed; m -= .35 * low(m, 90)
     from opening import VO
     for t, q in o.spoken(): put(v, t, fade(load(f'{VO}/{q:02d}.wav'), .005, .03), -2, False)
     env = np.convolve(np.abs(v).max(1)[::480], np.ones(24) / 24, 'same'); g = np.interp(np.arange(n), np.arange(len(env)) * 480, 1 - .5 * np.clip(env / .06, 0, 1)); master(m * g[:, None].astype(np.float32) + v, wav)

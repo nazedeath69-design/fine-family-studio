@@ -1,7 +1,7 @@
 # The sound of opening.py. Every cue is placed from the picture's own clock (o.st, o.real), left/right where it happens, with the echo of the place it is in.
 #   music: one piece per situation, never two at once, each starts on a cut and has its own big beat on the blow it belongs to
 from scipy.signal import fftconvolve, butter, sosfilt
-from mixdown import load, put, fade, low, snap, pitch, master, R, LIB, HL, np, functools
+from mixdown import load, put, fade, low, snap, pitch, master, louder, R, LIB, HL, np, functools
 P1 = f'{LIB}/sfx/p1/'; S_ = lambda t: int(t * R); H_ = lambda n: load(f'{LIB}/sfx/hero/{n}.mp3')
 @functools.lru_cache(4)
 def space(secs, dull): r = np.random.default_rng(3); n = S_(secs); x = r.normal(0, 1, (n, 2)) * np.exp(-6.2 * np.arange(n) / n)[:, None]; x[:S_(.018)] = 0; x = low(x.astype(np.float32), dull); return x / np.sqrt((x ** 2).sum())
@@ -37,8 +37,8 @@ def mix(wav, o):
     wd = low(load(f'{LIB}/music/amb_wind.mp3'), 900); [put(amb, a, fade(wd[S_(3 + a % 7):S_(3 + a % 7 + b - a)], .06, .06), db, False) for a, b, db in ((st('travel'), st('boss'), -20), (st('boss'), st('s0'), -17), (st('t0'), st('t4'), -23), (st('t4'), st('sweep'), -17), (st('sweep'), o.LEN, -21))]; put(amb, st('eyes'), fade(low(wd, 260)[S_(1):S_(1 + lift_ - st('eyes'))], .4, .2), -20, False)
     # ---- where the music steps aside
     HITS = [(born, .8), (slash, .7), (last, 1.), (click, .5), (.13, .8), (shut, 1.), (drop, .8), (rise, .8), (so(0, 1.17), .7), (so(2, 3.18), .6), (so(4, 5.07), .5), (fist, 1.), (cut_, .9), (foot, .9), (fire, .7), (gl, .5), (eye, .7)]; x = np.arange(n) / R; g = np.ones(n)
-    for t, k in HITS: g = np.minimum(g, 1 - (.45 + .35 * k) * np.interp(x, [t - .13, t - .07, t + .03, t + .26], [0, 1, 1, 0]))
-    m += (bed * g[:, None]).astype(np.float32) + amb; tick = load('plank'); i = int(np.abs(tick).max(1).argmax()); tick = fade(tick[i:i + S_(.05)], .0005, .04); tick /= np.abs(tick).max(); sub = fade(snap(low(load('boom'), 110))[:S_(.5)], .001, .35); sub /= np.abs(sub).max(); stone, slam, boom, ring, crack = load(P1 + 'stone_crumble.mp3'), load('slam'), load('boom'), load('ring1'), load('crack')
+    for t, k in HITS: g = np.minimum(g, 1 - (.18 + .14 * k) * np.interp(x, [t - .13, t - .07, t + .03, t + .26], [0, 1, 1, 0]))
+    bed, m = louder((bed * g[:, None]).astype(np.float32), m, v); m += bed + amb; tick = load('plank'); i = int(np.abs(tick).max(1).argmax()); tick = fade(tick[i:i + S_(.05)], .0005, .04); tick /= np.abs(tick).max(); sub = fade(snap(low(load('boom'), 110))[:S_(.5)], .001, .35); sub /= np.abs(sub).max(); stone, slam, boom, ring, crack = load(P1 + 'stone_crumble.mp3'), load('slam'), load('boom'), load('ring1'), load('crack')
     for t, k in HITS + [(fall, 1.)]: put(m, t, tick, -12 + 4 * k); put(m, t + .012, sub, -22 + 11 * k)
     # ---- the betrayal
     go(.13, ring, -9, cut=.9, room=HALL); go(.13, 'impact_deep', -9, cut=.8, room=HALL); go(.05, 'swish2', -15, .8, run=True, room=None); go(.2, low(load('deep'), 700), -15, cut=1.2, peak=False, room=None); go(.35, 'leather_creak', -20, .8, p=.3, room=HALL)

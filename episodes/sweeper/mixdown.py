@@ -22,6 +22,11 @@ def master(m, wav, lufs=-14):   # one gain for the whole film, then a limiter: a
     g = 0.
     for _ in range(3): lim = f',volume={g:.2f}dB,alimiter=limit=.77:attack=1:release=80:level=0'; g += lufs - float(ff(lim + ',ebur128', ['-f', 'null', '-']).split('Integrated loudness:')[1].split('I:')[1].split()[0])
     ff(f',volume={g:.2f}dB,alimiter=limit=.77:attack=1:release=80:level=0', ['-c:a', 'pcm_s16le', wav])
+def louder(bed, m, v, part=.30):   # the director, 1 Jan 2027: music 30 %, everything else 70 %, so it is always heard under the effects. Returns (music, effects); under a voice the music keeps its place behind the words
+    h = R // 50; n = len(bed) // h + 1; e = lambda x, w=40: np.convolve(np.sqrt(np.add.reduceat((x ** 2).mean(1), np.arange(0, len(x), h))[:n] + 1e-12), np.ones(w) / w, 'same'); b, f, t = e(bed), e(m), np.clip(e(v, 25) / .03, 0, 1); on = np.clip(b / .01, 0, 1)
+    want = part / (1 - part) * f / (b + 1e-4); up = np.clip(want, 1.15, 2.4); dn = np.clip(up / np.maximum(want, 1e-6), .6, 1)   # the music comes up first; only what is still missing is taken off the effects
+    k = np.arange(len(bed)) / h; g = lambda y: np.interp(k, np.arange(len(y)), 1 + (y - 1) * on * (1 - t))[:, None].astype(np.float32); bm, mm = bed * g(up), m * g(dn)
+    busy = (on > .9) & (t < .1) & (f > .02); sh = lambda p, q: 100 * (e(p) / (e(p) + e(q)))[busy] if busy.any() else np.zeros(1); a, c = sh(bed, m), sh(bm, mm); print('music under effects: share %.0f %% before, %.0f %% now; below 25 %%: %.0f %% of the time before, %.0f %% now' % (np.median(a), np.median(c), 100 * (a < 25).mean(), 100 * (c < 25).mean())); return bm, mm
 def reel(wav, length, hits): m = np.zeros((round(length * R), 2), np.float32); put(m, 0, fade(load('drums')[:len(m)], .02, 1.2), -13, False); [hit(m, t, k) for t, k in hits]; master(m, wav)
 def film_mix(wav, length, T0, SAY, when, start):
     n = round(length * R); m = np.zeros((n, 2), np.float32); v = np.zeros((n, 2), np.float32); s = lambda t: int(t * R)
