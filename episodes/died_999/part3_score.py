@@ -26,6 +26,7 @@ def mix(wav, M):
     a, z = st('hacks'), M.SONG0 - .05; air(D.amb, a, z, birds, 6, -25, .1, .3, 6000); day(a, z, 60, -25)
     for i in range(3): t = a + .34 + .62 * i; go(t - .08, HUNT('air_3'), -15, .9, cut=.2); go(t, K_('wood_break'), -5, .75 + .05 * i, cut=.25, p=.2); go(t, H_('stone_knock'), -6, .8, cut=.2, lp=2500, p=.2); hit(t, 'post')
     air(D.m, a, st('isweep') + .15, P('broom_sweep'), 1., -23, .3, .05, 6000, 1., -.3); air(D.m, st('isweep') + 1.15, end('isweep'), P('broom_sweep'), 3., -20, .05, .1, 6000)   # his broom never stops, but for the one second in which he answers
+    a = st('huss9'); [(go(a + .3 + .5 * i, HUNT('air_2'), -3, .62, cut=.24), go(a + .3 + .5 * i, 'boot_step', -7, .8, cut=.2)) for i in range(3)]; [soft(a + .185 * i, -13) for i in range(10)]   # huss, huss, huss
     a = st('oneline'); air(D.m, a + .9, a + 2.05, K_('sand_steps'), .4, -13, .25, .4, 5000, .8); x = K_('blade_scrape'); air(D.m, a + .9, a + 2.0, x, 1., -19, .3, .4, 1600, .6); go(a + .95, 'leather_creak', -19, .9, cut=.4); air(D.bed, a + .2, st('copies') + M.CS - .12, 'tender_dawn', 15.9 - .7, -9, .5, .06)
     a = st('copies'); t = a + M.CS; go(t - .05, HUNT('air_5'), -7, .85, cut=.3); go(t, HUNT('katana_1'), -9, .85, cut=.4, lp=6500); go(t, K_('wood_break'), -4, 1.1, cut=.2); hit(t, 'cut'); t += 1.05; go(t - .5, P('gate_creak')[S_(1.6):S_(2.2)], -19, 1.2, peak=False, out=.1, lp=3000); go(t, 'wood_smash1', -5, .9, cut=.4); sand(t, -8); hit(t, 'falls')
     # ---- the song: "Uncharted Lands", from the line about the sand to the last beat of the chorus

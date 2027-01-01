@@ -1,6 +1,7 @@
 """The jokes of the day (director, 1 Jan 2027), with our own people: the sideways dance (36), 6-7 (67), the bird nobody understands (in the snow), aura points. Only the idea of a meme, never its figure, its music or its picture."""
 from part5 import *   # stuck(): the sword that waits beside him
-from places9 import pal, snow, SN, rnd
+from places9 import pal, snow, SN, rnd, garden
+from part3 import act, arena, toss, town
 BT = 60 / 117.5; AT9 = 16.1   # the beat of pip_cute.mp3 (CC0) and where it is loud
 KI = dict(hip=(-3, 46), nf=(27, 37), ff=(-5, 0), nh=(-22, 78), fh=(24, 74), lean=-15, head=-9, twist=-.4)   # one leg as high as it goes
 CRS = dict(hip=(3, 41), nf=(-7, 0), ff=(12, 0), nh=(15, 50), fh=(-15, 52), lean=7, head=5)   # down, and the feet change places
@@ -15,8 +16,8 @@ def six7(c, u, q, T):   # two hands that weigh nothing against nothing. Everybod
     for i, (who, x, z, d) in enumerate((('lad', -62, 14, 1), ('tobin', 0, 0, 1), ('lass', 62, 14, -1))):
         on = 1. if who != 'tobin' else ease((q - .55) / .25); act(c, V, who, x, d, T, z, hip=(0, 44 + .8 * abs(w)), nf=(-10, 0), ff=(11, 0), nh=(lerp(12, 24, on), lerp(42, 60 + 19 * w, on)), fh=(lerp(-5, 20, on), lerp(42, 60 - 19 * w, on)), lean=1.5 * w * on, head=3 * w * on, mood='joy' if who != 'tobin' else 'hm' if q < .6 else 'laugh9', look=(.7, -.4) if who == 'tobin' and q < .7 else (.5, .2))
 FUR = pal('7c8cb4 c0cce4 e8eef8 ffffff')
-def bird(c, V, x, T, look=0.):   # ours: a walking snowdrift with a beak, and a little bell round its neck. Nobody knows what it wants
-    with world(c, V, x, 30) as p:
+def bird(c, V, x, T, look=0., z=30):   # ours: a walking snowdrift with a beak, and a little bell round its neck. Nobody knows what it wants
+    with world(c, V, x, z) as p:
         p.c.scale(1.15, 1.15); g = lambda y: 2.2 * np.sin(T * 1.9 + y * .05); p.fill(p.path([(52 * np.cos(a) + 6, 5 * np.sin(a)) for a in np.linspace(0, 6.28, 24)], 1), (70, 90, 150), .45)
         [p.part(p.tube([(a, 16), (a + 1, 3), (a + 11, 0)], (3, 2.6, 2.)), 'dark', 1.6, .6) for a in (-10, 9)]
         L = lambda s: [(s * (13 + 27 * (1 - y / 178.) ** .7) + g(y) * (1 - y / 200.), y) for y in range(176, 8, -14)]; l, r = L(-1), L(1)
@@ -38,3 +39,47 @@ def aura(f, when, s, x=1420, y=330):   # points for dignity
         f(c, u, q, T); a = q - when
         if 0 <= a < 1.5: k = 1 + .55 * np.exp(-14 * a); c.save(); c.translate(x, y - 46 * ease(a / 1.2)); c.rotate(-5); c.scale(k, k); PL.text(c, s, 'Bangers-Regular.ttf', 150, 0, 0, (255, 96, 80) if s[0] == '−' else (140, 244, 150), (24, 10, 32), 22, mid=True); c.restore()
     g.__name__ = f.__name__; return g
+# ---- the second five (director: "add more")
+def shout9(c, s, x, y, a, size=150, col=(255, 214, 90), rot=-5):   # a word that lands and stays; x, y in full HD
+    if a < 0: return
+    k = 1 + .55 * np.exp(-14 * a); c.save(); c.translate(x, y); c.rotate(rot); c.scale(k, k); PL.text(c, s, 'Bangers-Regular.ttf', size, 0, 0, col, (24, 10, 32), 22, mid=True); c.restore()
+def ball(c, V, x, y, T, rot=0., mad=1.):   # a leather ball, and it has had enough
+    with world(c, V, x, -4) as p:
+        p.fill(p.path([(15 * np.cos(a) * max(.3, 1 - y / 160), 3 * np.sin(a)) for a in np.linspace(0, 6.28, 20)], 1), (70, 34, 44), .45); p.c.translate(0, y + 18); p.c.scale(1.15, 1.15)
+        O = p.path([(16 * np.cos(a), 16 * np.sin(a)) for a in np.linspace(0, 6.283, 25)[:-1]], 1); p.part(O, ((96, 40, 34), (196, 96, 48), (236, 142, 66), (255, 196, 120)), 4, 1.1); p.c.save(); p.clip(O); p.c.rotate(rot); [p.stroke(z, .9, (96, 40, 34)) for z in ([(-17, 0), (17, 0)], [(0, -17), (0, 17)], [(-12, -14), (-5, 0), (-12, 14)], [(12, -14), (5, 0), (12, 14)])]; p.c.restore()
+        for e in (-1, 1): p.dot(5.5 * e - 2, 2, 4.1, (255, 255, 255)); p.dot(5.5 * e - 3.6, 1.4, 1.7, (30, 14, 24)); p.part(p.path([(5.5 * e - 2 + 5.4 * e, 9), (5.5 * e - 2 - 4.4 * e, 3.6), (5.5 * e - 2 - 4 * e, 6.4), (5.5 * e - 2 + 5 * e, 11.8)], 0), 'dark', .8, .3)
+        g = .6 + .4 * np.sin(T * 40) * mad; p.part(p.path([(-10, -4.6), (6, -4.6), (5, -10.5), (-9, -10.5)], 0), 'cream', .8, .5); [p.stroke([(a, -4.6), (a, -10.5)], .7, (60, 24, 30)) for a in (-6, -2, 2)]; p.stroke([(-10, -7.5), (6, -7.5)], .6 * g, (60, 24, 30))
+HB = 1.62
+def ball9(c, u, q, T):   # 45: it rolls in, it looks at him, and it is angry. Nobody knows why
+    a = q - HB; V = View(lerp(20, -14, ease(a / .5)) if a > 0 else 20, 6, 1.55 + .05 * u); arena(c, V, T, 1.8, .2, 9.); act(c, V, 'corvin', 118, -1, T, 54, nh=(-4, 51), ang=-128, wind=.2, head=8 * ease((q - .9) / .3)); t = q / .9
+    x = 190 - 152 * ease(min(t, 1)) ** .8 if t < 1 else 38 + 9 * ease((q - 1.3) / .22); y = 46 * abs(np.cos(np.pi * 2.5 * t)) * (1 - .6 * t) if t < 1 else 0
+    if 1 < t and a < -.1: x += 1.3 * np.sin(T * 60)
+    k = np.clip((a + .1) / .1, 0, 1)
+    if a < 0: act(c, V, 'tobin', -26, 1, T, 0, nh=(lerp(12, 22, ease((q - .8) / .25)), 48), fh=(-6, 43), lean=6 * ease((q - .8) / .3), head=8 * ease((q - .6) / .3), mood='hm' if q < .8 else 'smile' if q < 1.25 else 'oops_', look=(.9, -.5)); ball(c, V, lerp(x, -8, k), lerp(y, 74, k), T, -300 * min(t, 1))
+    else: dx, r, s = toss(a, 420, 210, -95); act(c, V, 'tobin', -26 - dx, 1, T, 0, **{**r, 'roll': -r['roll']}, mood='pain'); ball(c, V, -8 + 70 * a, max(0, 74 + 120 * a - 330 * a * a), T, 200 * a)
+    clash(c, V, -10, 88, a, 4, 26, 16, 5); OA.shake(OA.pulse(q, HB, 4., 6))
+def huss9(c, u, q, T):   # in this town nobody is locked in except him
+    V = View(4, 6, 1.68 + .08 * u); arena(c, V, T, 2., .05, 9.); g = np.sin(q * 17.); h = abs(np.cos(q * 17.)); L = lambda i: 3 * abs(np.sin(q * 6 + i))
+    for i, (w, x, d) in enumerate((('k_miller', -104, 1), ('k_lad', 96, -1), ('k_mason', 132, -1))): act(c, V, w, x, d, T + i, 46, lean=-7 - L(i), head=-2 * L(i), nh=(10, 46 + L(i)), fh=(5, 43), mood='laugh9' if (q * 3 + i) % 2 < 1.2 else 'smile')
+    act(c, V, 'tobin', 0, 1, T, 0, hip=(0, 43 + 3 * h), nf=(6 + 6 * g, max(0, 24 * g)), ff=(6 - 6 * g, max(0, -24 * g)), nh=(18 - 5 * g, 62 + 11 * g), fh=(16 + 5 * g, 62 - 11 * g), lean=6, head=5, mood='heave' if (q % .5) < .22 else 'focus', look=(.9, 0), wind=.3)
+    for i, (x, y) in enumerate(((1330, 560), (1400, 400), (1330, 240))): a = q - .3 - .5 * i; shout9(c, 'HUSS', x + 5 * np.sin(T * 50 + i), y, a, 120 + 18 * i, rot=(-6, 5, -4)[i])
+    with big(c) as p: [p.dot(*V.at((20 + 60 * b, 92 + 26 * b + 6 * i)), 3 + 9 * b, (255, 255, 255), .5 * (1 - b)) for i in range(3) for b in ((q * 2 - i * .08) % 1,)]
+def boom9(c, u, q, T):   # the market is free again. He wants to enjoy that. The market has confetti
+    V = View(4, 5, 1.66 + .05 * u); town(c, V, T, 2.); P = (.44, 1.1); a = [q - t for t in P]; f = sum(np.exp(-7 * z) for z in a if z > 0)
+    for w, x, z, d, i in (('baker', -96, 24, 1, 0), ('miller', 100, 24, -1, 1)):
+        k = ease((a[i] + .25) / .2); act(c, V, w, x, d, T + x, z, nh=(lerp(12, 30, k), lerp(46, 84, k)), fh=(lerp(-4, 22, k), lerp(42, 78, k)), lean=-9 * np.exp(-5 * max(0, a[i])) * (a[i] > 0), mood='joy' if k > .5 else 'smile')
+        if k > .2:
+            with world(c, V, x + d * 36 * 1.3, z) as p: p.c.translate(0, 112); p.c.rotate(d * -52); p.part(p.path([(-5, -13), (5, -13), (8, 15), (-8, 15)]), 'red', 1.6, .6); p.part(p.path([(-8.6, 13), (8.6, 13), (8.6, 18), (-8.6, 18)]), 'gold', .9, .4)
+    act(c, V, 'tobin', 0, 1, T, 0, hip=(0, 44 - 7 * min(1, f)), nh=(lerp(14, 26, min(1, f)), lerp(46, 88, min(1, f))), fh=(lerp(-12, 6, min(1, f)), lerp(44, 90, min(1, f))), lean=-3 - 6 * f, head=-10 * min(1, f) if f > .2 else -6, mood='shock' if f > .45 else 'goof' if q > 1.3 else 'smug', look=(.6, .6))
+    with big(c) as p:
+        for i, (z, d) in enumerate(zip(a, (1, -1))):
+            if z < 0: continue
+            o = np.array(V.at((-96 + 60 if d > 0 else 100 - 60, 122), 24)); p.glow(*o, 60, (255, 240, 190), np.exp(-9 * z))
+            for j, (e, g, h, w) in enumerate(np.random.default_rng(50 + i).uniform(0, 1, (90, 4))):
+                s = (1 - np.exp(-3.2 * z)) / 3.2; X = o[0] + d * (140 + 620 * e) * s + 7 * np.sin(6 * z + 9 * h); Y = o[1] - (420 * g - 40) * s + 95 * z * z; r = T * 9 + 6 * w; b = 3.1 * abs(np.cos(r)) + .5; p.fill(p.path([(X - b, Y - 2), (X + b, Y - 2 + np.sin(r)), (X + b, Y + 2), (X - b, Y + 2 - np.sin(r))], 0), ((240, 84, 84), (255, 206, 84), (96, 190, 220), (130, 206, 120), (244, 150, 190))[j % 5])
+    shout9(c, 'BOOM!', 560, 250, a[0], 150, (255, 120, 90)); shout9(c, 'BOOM!', 1380, 290, a[1], 170, (255, 206, 84), 6); OA.shake(sum(OA.pulse(q, t, 2.4, 8) for t in P))
+def cine9(c, u, q, T):   # the sweeper has seen a thousand fights. This one was cinema
+    c.saveLayer(None, skia.Paint(ColorFilter=skia.ColorFilters.Matrix([.36, .68, .12, 0, -.06] * 3 + [0, 0, 0, 1, 0]))); V = aim(0, 72, 2.75 + .16 * u, 132); garden(c, V, T, 6, .1, 9.); k = ease((q - .15) / .4)
+    act(c, V, 'broom9', 0, 1, T, 0, AN.DAY, 0, prop=None, ang=None, hold=None, hip=(0, 44), nh=(lerp(14, 33, k), lerp(50, 80, k)), fh=(lerp(-8, -31, k), lerp(46, 80, k)), lean=-3 * k, head=-7 * k, mood='wise', look=(.4, .3)); c.restore()
+    with big(c) as p: [p.fill(p.path([(-60, y), (560, y), (560, y + 60), (-60, y + 60)]), (8, 6, 12)) for y in (-60 + 24 * ease(q / .25), 270 - 24 * ease(q / .25))]
+    shout9(c, 'ABSOLUTE CINEMA', 960, 935, q - .6, 150, (255, 255, 255), 0)
