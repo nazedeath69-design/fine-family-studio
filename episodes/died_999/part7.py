@@ -174,5 +174,5 @@ S7 = [('dusk7', 2.6, dusk7), ('see7', BB(2.5), see7), ('duo1', BB(4.5), duo1), (
 part1.KEYW.update({'there', 'go', 'boy', 'twelfth', 'bell', 'old', 'not', 'die', 'thank'})
 R7 = Reel(S7, TK, lambda r: [(r.st('there7') + .1, 0), (r.st('go7') + TH7 - .25, 1), (r.st('bell12') + .05, 2), (r.st('boy7') + .35, 4), (r.st('elin7') + .1, 5), (r.st('thanks7') + .45, 6)])
 if __name__ == '__main__':
-    def mix(w): import part7_score; part7_score.mix(w, sys.modules['__main__'])
+    def mix(w): import mix7; mix7.mix(w, sys.modules['__main__'])
     R7.main(mix)

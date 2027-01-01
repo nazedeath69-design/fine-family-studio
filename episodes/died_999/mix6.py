@@ -1,0 +1,9 @@
+# The sound of part6.py: a morning in which nobody throws boots.   python3 part6.py mix out.wav
+from fx9 import *
+def mix(wav, M):
+    r = M.R6; st, end = r.st, r.end; D = Foley(r.LEN); D.air(D.amb, .3, st('forge6'), 'amb_birds_after_rain', 8, -25, .8, .2); D.air(D.amb, st('forge6'), st('hold6'), H_('fire_short'), .2, -30, .3, .3, 2500); a = st('wait6'); D.go(a + .5, 'leather_creak', -24, 1.1, cut=.3, room=LOFT)   # no anvil under the floor today
+    D.music(a + .9, st('one6'), 'sad_piano', 6, -11, 1.2, .2); a = st('hold6'); D.cloth(a + .3, -19); D.go(a + 1.1, HUNT('steel_slide'), -19, .8, cut=.5, lp=4000, room=LOFT)
+    a = st('one6'); D.air(D.amb, a, st('stop6'), 'amb_market', 20, -21, .1, .05); D.swing(a + .95, -6, 1.); D.soft(a + 1.22, -7); t = a + 1.64; D.go(t, P('fountain_splash'), 0, .9, cut=1.1, out=.6); D.body(t, -6); D.hit(t, 'trough'); D.go(t + .55, K_('pot_hit'), -5, 1., cut=.5); D.air(D.m, t + .25, st('stop6'), K_('men_laugh'), .3, -14, .1, .04)
+    a = st('stop6'); D.air(D.amb, a, st('gate6'), 'amb_wind', 10, -27, .05, .05, 2000); a = st('gate6'); D.boot(a + .3, -7, .2); D.boot(a + .85, -6, .1); [D.go(a + 1.15 + x, HUNT('steel_slide'), -9, k, cut=.45, lp=6000, p=p) for x, k, p in ((0, .9, -.4), (.05, 1.05, .4), (.12, .8, 0))]; D.air(D.m, a + 1.1, a + 1.7, K_('armour_move3'), .1, -14, .02, .3); D.air(D.amb, a, st('line6'), 'amb_wind', 20, -25, .1, .3, 2500)
+    a = st('withme'); D.plate(a + .9, -13); a = st('thisone'); D.music(a, r.LEN, 'heroic_arcana', 43.78 - (r.LEN - a), -5, .7, .004); D.deepen(a + .05, -9); a = st('line6'); D.air(D.m, a + .1, a + 2.4, P('broom_sweep'), 1., -14, .1, .2, 6000); D.steps(a + 2.2, a + 3.1, .16, -13, 1., (.4, .2)); a = st('two6'); D.go(a + .4, HUNT('steel_slide'), -9, .6, cut=.6, lp=5000, p=-.3); D.go(a + .75, HUNT('steel_slide'), -11, .95, cut=.5, lp=5000, p=.3); D.cloth(a + .2, -12)
+    D.voices(r.SAY, 6, lambda t: LOFT if t < st('one6') else ARENA); D.finish(wav, end=.004)

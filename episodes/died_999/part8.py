@@ -76,5 +76,5 @@ S8 = [('night8', 1.9, night8), ('people8', TK[0] + .55, people8), ('think8', TK[
 part1.KEYW.update({'people', 'next', 'day', 'breakfast', 'better', 'tuesday', 'worth', 'every', 'hundred'})
 R8 = Reel(S8, TK, lambda r: [(r.st('people8') + .25, 0), (r.st('think8') + .35, 1), (r.st('nod8') + .75, 2), (r.st('end8') + .25, 3), (r.st('end8') + .25 + TK[3] + .3, 4)])
 if __name__ == '__main__':
-    def mix(w): import part8_score; part8_score.mix(w, sys.modules['__main__'])
+    def mix(w): import mix8; mix8.mix(w, sys.modules['__main__'])
     R8.main(mix)

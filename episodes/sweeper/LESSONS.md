@@ -6,6 +6,7 @@ Director, 1 Jan 2027: "Each improve you must remember so it can be applied to th
 - The feeling must be earned and seen (betrayal, hatred, grief), and the face fits the moment: nobody smiles by default.
 - A morning or joke that comes back is never the same twice.
 - Something only we have in every film: our matte print look, our own monsters and weapons. Copy a style, never a character.
+- A hero who climbs meets several foes, each clearly stronger than the last, and each in a **different place** (market, roofs, snow, fire, garden, hill), never the same arena again and again (director, 1 Jan).
 ## People
 - Different heights, widths, muscles, helmets, shields. Recognisable as black shapes, also in a group.
 - No pointed chins. The close-up face style stays as it was approved. Women grown-up, dressed, modest.
@@ -24,6 +25,7 @@ Director, 1 Jan 2027: "Each improve you must remember so it can be applied to th
 - Things that land touch what they land on: a pair of boots comes down soles first and stands in its hollow. Figures and animals standing side by side do not cross each other; only one thing may stand in front of another, and never at its feet.
 - A crooked sword has ONE clear kink and the same shape in every shot; soft waves read as a blade that melts. From the moment somebody holds a weapon it is drawn as part of the hand (`hold=`), never laid over the picture.
 - After a flight or a roll the camera goes along: he comes to rest well inside the frame.
+- Seen from our own sheets: an arm raised behind a head reads as long hair; a round mark must be a circle, not an oval; cracks are straight and jagged, never wavy.
 - Attack names made of the attack itself, never like a strip stuck on.
 - Titles readable: no flame over a letter, still for 1.2 to 1.8 seconds. The word that matters turns gold when said.
 ## Sound

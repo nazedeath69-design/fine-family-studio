@@ -212,5 +212,5 @@ S4 = [('count', 2.15, count4), ('meet', W4(7), shot4(0, lambda b: View(lerp(-50,
 part1.KEYW.update({'ninety-eight', 'one', 'twelve', 'hundred', 'ready', 'almost', 'what'})
 R4 = Reel(S4, TK, lambda r: [(r.st('says998') + .35, 0), (r.st('w1') + .12, 1), (r.st('w12') + .12, 2), (r.st('w400') + .12, 3), (r.st('almost') + .3, 4), (r.st('readyw') + .1, 5)])
 if __name__ == '__main__':
-    def mix(w): import part4_score; part4_score.mix(w, sys.modules['__main__'])
+    def mix(w): import mix4; mix4.mix(w, sys.modules['__main__'])
     R4.main(mix)

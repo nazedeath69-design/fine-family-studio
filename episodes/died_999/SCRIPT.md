@@ -85,8 +85,14 @@ He sweeps one long calm line. Foot, hip, shoulder, arm. Tobin stares. Then he co
 **4:20** Move eleven. And now he has time to look around for once. What he sees doesn't fit: **the Knight has never touched anyone else.** The men at the gate are getting up again. And behind Elin a banner pole is falling. The Knight turns, lifts his sword over her, as on the first day, and **cuts the pole in two.** She never even noticed.
 - TOBIN (telling): "Six hundred times I'd thought he was a monster."
 
+## 3b. The ladder (added by the director, 1 Jan; deaths 601 to 940)
+**He is a nobody who walks from place to place and looks for everyone better than him.** The board on the square says 64. On a drawn map he walks on, and every foe is stronger than the last: number 50, a battering ram, in the market; 32, two thieves on the roofs; 16, a tower in the snow; 8, Ember with a chain between rivers of fire; number 1, Sir Garrick, in the palace garden. He loses each time once, and the bell brings him back. The next morning the board says 64 again, because nobody remembers.
+- EMBER: "Have we met?" TOBIN: "Eleven times."
+- GARRICK: "Impossible! Who are you?" TOBIN: "Sixty-four."
+- TOBIN (telling): "That made me number one. And he still stood above me."
+
 ## 4. Move twelve, 4:35 to 6:10 (deaths 601 to 998)
-**4:35 Fight: Tobin against the Black Knight, 70 seconds, in the rain of his own sand and sun.** This is the one they have both been waiting for. All twelve moves, whole, in one go, and Tobin answers every one of them. He isn't stronger: every block throws him back, so he never blocks. He leans, turns, steps in where the sword has just been.
+**4:35 Fight: Tobin against the Black Knight, 70 seconds, one duel that goes on through many days and many places: arena, woods, roofs, a hill, fire, snow** (director, 1 Jan: not always the arena). This is the one they have both been waiting for. All twelve moves, whole, in one go, and Tobin answers every one of them. He isn't stronger: every block throws him back, so he never blocks. He leans, turns, steps in where the sword has just been.
 - He uses the arena: sand in the visor, a bench as a ramp, his own big helmet thrown as bait.
 - The Knight speeds up. For the first time he takes the sword in both hands. It is a compliment.
 - **Move twelve:** the ground breaks, slabs stand up. Nobody can dodge that. Tobin doesn't. He runs up the falling slab, loose hands, one long calm line. Foot, hip, shoulder, arm.
@@ -146,6 +152,8 @@ Behind them the old man sweeps one long line in the sand, from wall to wall.
 - SWEEPER: "Everyone behind this, please."
 
 ## 7. Sunset, 8:05 to 9:20 (the final fight, 75 seconds)
+**Changed 1 Jan: it is fought on the hill above the town, not in the arena.** The sweeper's line runs across the hill.
+
 **8:05** The sun touches the bridge. The shadow comes into the arena like water, puts out the torches, and stops at the swept line.
 
 **Three steps, each with its own look:**

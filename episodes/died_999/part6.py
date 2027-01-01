@@ -72,5 +72,5 @@ S6 = [('eyes6', 2.5, eyes6), ('wait6', 3.0, wait6), ('forge6', TK[0] * .58 + .2,
 part1.KEYW.update({'thank', 'thank you', 'behind', 'tries', 'with', 'me'})
 R6 = Reel(S6, TK, lambda r: [(r.st('forge6') + .1, 0), (r.st('withme') + .15, 1), (r.st('tries6') + .15, 2), (r.st('thisone') + .2, 3), (r.st('line6') + .7, 4)])
 if __name__ == '__main__':
-    def mix(w): import part6_score; part6_score.mix(w, sys.modules['__main__'])
+    def mix(w): import mix6; mix6.mix(w, sys.modules['__main__'])
     R6.main(mix)

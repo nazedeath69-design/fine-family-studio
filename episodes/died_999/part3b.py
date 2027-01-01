@@ -188,5 +188,5 @@ S3B = [('board0', TK[0] + .5, board0), ('map50', .95, map9(64, 50)), ('card50', 
 part1.KEYW.update({'nobody', 'better', 'sixty-four', 'eleven', 'above', 'met', 'impossible'})
 R3B = Reel(S3B, TK, lambda r: [(.3, 0), (r.st('b700') - .35, 1), (r.st('met8') + .12, 2), (r.st('eleven8') + .15, 3), (r.st('who1') + .2, 4), (r.st('me64') + .2, 5), (r.st('board1') + .55, 6)])
 if __name__ == '__main__':
-    def mix(w): import part3b_score; part3b_score.mix(w, sys.modules['__main__'])
+    def mix(w): import mix3b; mix3b.mix(w, sys.modules['__main__'])
     R3B.main(mix)
