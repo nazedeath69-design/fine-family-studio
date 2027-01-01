@@ -80,8 +80,12 @@ def rag(c, V, x, d, p, T, z=0., tone=AN.DAY, sh=.4, **k):   # Dain among the peo
     old = AN.CLOAK['dain']; AN.CLOAK['dain'] = CL_; AN.HOOD[0] = 1; man(c, V, 'kaen', x, d, dict(dict(P(), prop=None, wind=.08, cuff=1, blink=blink(T, 4)), **p, over=ragged), T, z, tone, sh, **k); AN.CLOAK['dain'] = old; AN.HOOD[0] = 0
 # ---- the animals
 STEP_ = 44 / .62   # ground a horse covers in one round of its four feet
+GALLOP = [0]; GSTEP = 44 / .34   # 1 = galloping: hind feet nearly together, then the front ones, long in the air
 def hoof(ph):   # where one hoof is: flat and still on the ground for .62 of the round, then folded, lifted and brought forward
     ph %= 1
+    if GALLOP[0]:
+        if ph < .34: return 22 - 44 * ph / .34, 0., 0.
+        u = (ph - .34) / .66; return -22 + 44 * ease(u) + 12 * np.sin(2 * np.pi * u) * (-1), 19 * np.sin(np.pi * u ** .9), -70 * np.sin(np.pi * u ** .62)
     if ph < .62: return 22 - 44 * ph / .62, 0., 0.
     u = (ph - .62) / .38; return -22 + 44 * ease(u), 10.5 * np.sin(np.pi * u ** .85), -62 * np.sin(np.pi * u ** .62)
 def horse(c, V, x, T, ph, z=0., coat='snowy', mane='snowy', cloth='red', trim='gold', d=1, rein=None, tone=AN.DAY, look=0., ear=0.):   # facing right; ph = rounds walked; near hind, near fore, far hind, far fore, a quarter apart
@@ -95,9 +99,9 @@ def horse(c, V, x, T, ph, z=0., coat='snowy', mane='snowy', cloth='red', trim='g
             k = np.hypot(*(f - a0)) / (.996 * (l1 + l2)); w = 1 - min(1, hy / 5); k = w * (np.clip(k, .5, 1.1) if not hind else np.clip(k + .03, .5, 1.1)) + 1 - w; j, f = AN.bend_(a0, f, l1 * k, l2 * k, s_); top = v2(-35, 76 + bob) if hind else v2(27, 72 + bob); b = R((0, 4.6))
             L = p.tube([top, a0, (a0 + j) / 2 + ((2.2, 0) if hind else (0, 0)), j, (j + f) / 2, f], (14, 11.6, 7.4, 4.7, 3.1, 3.5) if hind else (10, 8, 6., 4.6, 3.2, 3.5)); pa = p.tube([f, (f + b) / 2, b], (3.3, 2.5, 3.)); H = p.path([R(v) for v in ((-3.4, 0), (7.4, 0), (3.8, 6.2), (-3., 5.4))])
             L = skia.Op(L, pa, skia.PathOp.kUnion_PathOp); p.part(H, 'dark', 1.2, .5, dk=dk); return L
-        for q, h in ((ph + .5, 1), (ph + .75, 0)): p.part(leg(q, h, 1), coat, 2, .6, dk=1)
+        for q, h in ((ph + .88, 1), (ph + .42, 0)) if GALLOP[0] else ((ph + .5, 1), (ph + .75, 0)): p.part(leg(q, h, 1), coat, 2, .6, dk=1)
         AN.locks(p, [((-47, 82 + bob), (-62 - i * 1.5, 34 + 7 * i), 5.4, 5 - 2 * i, 7) for i in range(4)], mane, sw)
-        G_ = [leg(q, h, 0) for q, h in ((ph, 1), (ph + .25, 0))]; u = np.radians(nod); N = lambda a, b: v2(30 + (a - 30) * np.cos(u) - (b - 82) * np.sin(u), 82 + bob + (a - 30) * np.sin(u) + (b - 82) * np.cos(u)); B = lambda a, b: v2(a, b + bob)
+        G_ = [leg(q, h, 0) for q, h in ((ph, 1), (ph + (.54 if GALLOP[0] else .25), 0))]; u = np.radians(nod); N = lambda a, b: v2(30 + (a - 30) * np.cos(u) - (b - 82) * np.sin(u), 82 + bob + (a - 30) * np.sin(u) + (b - 82) * np.cos(u)); B = lambda a, b: v2(a, b + bob)
         body = p.path([B(20, 95), B(2, 89), B(-18, 91), B(-35, 92.5), B(-48, 83), B(-51, 70), B(-44, 60), B(-28, 57), B(-8, 51.6), B(16, 50), B(34, 55), B(44, 68), B(42, 84)], 1); neck = p.path([B(6, 90), B(20, 96), N(32, 114), N(50, 130), N(60, 124), N(60, 112), N(52, 98), B(46, 80), B(44, 66), B(24, 66)], 1); hd = p.path([N(50, 131), N(57, 132), N(65, 125), N(75, 110), N(83, 99), N(84.5, 93), N(80, 89.4), N(75, 91), N(71, 96), N(64, 102), N(57, 108), N(51, 116)], 1)
         [p.part(p.path([N(a, 129), N(a - 1.5 + ear, 141), N(a + 5, 131)], 0), coat, 1.2, .4, dk=k) for a, k in ((55, 1),)]; o = skia.OpBuilder(); [o.add(q, skia.PathOp.kUnion_PathOp) for q in (body, neck, hd, *G_)]; q = o.resolve(); p.part(q, coat, 4.4, 1.); p.clip(q)
         p.fill(p.path([B(-44, 63), B(-24, 62), B(0, 57), B(26, 58), B(40, 62), B(40, 46), B(-44, 46)], 1), C_[1], .75); [p.stroke([B(*a) for a in l_], .9, C_[1], .9) for l_ in (((-24, 84), (-22, 72), (-27, 62)), ((22, 88), (30, 78), (35, 66)), ((18, 64), (24, 60)), ((-44, 72), (-41, 64)))]; [p.stroke([N(*a) for a in l_], .8, C_[1], .9) for l_ in (((56, 111), (61, 113), (65, 120)), ((73, 98), (78, 101)), ((50, 104), (44, 92), (43, 80)))]; p.c.restore()
