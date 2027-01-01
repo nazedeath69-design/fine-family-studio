@@ -10,17 +10,23 @@ VOX_ = os.path.exists(f'{D9}/voice/00.wav'); SAND9 = ((74, 40, 44), (172, 116, 8
 INK9 = dict(tobin=(255, 232, 170), elin=(176, 236, 224), corvin=(190, 200, 230))
 mouth = lambda i, T: VOX_ and lev(i, T) > .16
 # ---- who else is here. Sixty-two famous helmets
-def bucket(kind, col):
+def bucket(kind, col):   # 0 flat pot with a feather tail, 1 pointed snout, 2 horns, 3 a high brush like a rooster
     def f(p, w, t):
-        AN.locks(p, [((-1, 13), (-13 - 4 * w, 17), 3., -3, 2), ((-2, 12), (-17 - 4 * w, 9), 3., -2.4, 2.4), ((0, 13), (-7 - 3 * w, 21), 2.6, -2, 1.6)], col, lambda k, z=0.: -w * k + .2 * k * np.sin(t * 3 + z))
-        q = p.path({0: [(-9.6, -9), (-9.8, 8), (-6, 13.4), (1, 15), (7, 13), (10, 8), (10.6, -3), (8.4, -11), (0, -12.4)], 1: [(-9.6, -8), (-9.8, 7), (-4, 13), (4, 13.4), (9.4, 7), (14.6, -1), (9, -10), (0, -12)]}[kind], kind); p.part(q, 'steel' if kind else 'tin', 3., 1.1); p.clip(q); p.stroke([(-1, 1.4), (12, 1.8)], 1.7, (20, 14, 30)); p.stroke([(5.6, 14), (5.8, -12)], 1.1, M['gold'][2] if kind == 0 else M['steel'][1]); [p.dot(a, b, .55, (20, 14, 30)) for a in (2, 4, 8) for b in (-4, -6.4)]; p.c.restore()
+        fl = lambda k, z=0.: -w * k + .2 * k * np.sin(t * 3 + z)
+        if kind < 2: AN.locks(p, [((-1, 13), (-13 - 4 * w, 17), 3., -3, 2), ((-2, 12), (-17 - 4 * w, 9), 3., -2.4, 2.4), ((0, 13), (-7 - 3 * w, 21), 2.6, -2, 1.6)] if kind == 0 else [((-3, 13), (-9 - 5 * w, 27), 2.6, -4, 2), ((-4, 12), (-16 - 5 * w, 23), 2.6, -4, 2)], col, fl)
+        if kind == 2: [p.part(p.path([(a, 9), (a + 4.6 * b, 11), (a + 10 * b, 17), (a + 9.6 * b, 25), (a + 6 * b, 17.4), (a, 14)], 1), 'cream', 1.2, .5) for a, b in ((-7, -1), (7, 1))]
+        if kind == 3: p.part(p.path([(10, 11), (12 - w, 20), (5 - 2 * w, 25), (-5 - 3 * w, 25.6), (-14 - 4 * w, 20), (-17 - 4 * w, 9), (-15 - 3 * w, -4), (-9, -2), (-8, 9), (0, 14)], 1), col, 3, 1.); [p.stroke([(a * .8, 13 - abs(a) * .1), (a * 1.05 - 2 * w, 23 - .05 * a * a)], .5, M[col][0], .7) for a in (-9, -4, 1, 6)]
+        q = p.path({0: [(-9.6, -9), (-9.8, 8), (-8, 14), (7.6, 14.6), (10, 8), (10.6, -3), (8.4, -11), (0, -12.4)], 1: [(-9.6, -8), (-9.8, 7), (-5, 14), (2, 16), (9, 7), (17.4, -2), (9, -10), (0, -12)], 2: [(-9.8, -6), (-10.4, 6), (-7, 13), (0, 15), (7, 13), (10.6, 6), (10.6, -6), (5, -12), (-4, -12)], 3: [(-9.6, -9), (-9.8, 7), (-4, 13), (4, 13.4), (9.4, 7), (12, -1), (8, -11), (0, -12)]}[kind], 0 if kind == 0 else 1); p.part(q, 'tin' if kind in (0, 2) else 'steel', 3., 1.1); p.clip(q); p.stroke([(-1, 1.4), (12, 1.8)], 1.7, (20, 14, 30)); p.stroke([(5.6, 14), (5.8, -12)], 1.1, M['gold'][2] if kind in (0, 3) else M['steel'][1]); [p.dot(a, b, .55, (20, 14, 30)) for a in (2, 4, 8) for b in (-4, -6.4)]; p.c.restore()
     return on2(f)
+def shield(kind, col): return lambda p, nk, U, sd, hc, hu, hs, hip, w, t, k: (lambda g: (p.part(p.path([g(a, b) for a, b in ([(10.5 * np.cos(z), 10.5 * np.sin(z)) for z in np.linspace(0, 6.283, 17)[:-1]] if kind else [(-9, 11), (0, 13), (9, 11), (8.4, -2), (0, -16), (-8.4, -2)])], kind), col, 3, 1.2), p.stroke([g(0, 9), g(0, -11)] if not kind else [g(-7, 0), g(7, 0)], 1.6, M['gold'][2]), p.dot(*g(0, 0), 2.6, M['gold'][2]), p.dot(*g(-.5, .6), 1., M['gold'][3])))(lambda a, b: nk * .5 + hip * .5 - sd * 6.5 + sd * a + U * b)
+def spear(p, t=0., w=0.): p.part(p.tube([(-44, 0), (40, 0)], (1.3, 1.3)), 'wood', .8, .4); p.part(p.path([(38, -3.4), (54, 0), (38, 3.4)], 0), 'steel', 1., .5); p.fill(p.path([(37, 0), (24, -9 - 2 * np.sin(t * 4)), (22, 0)], 0), M['red'][2])
+def axe9(p, t=0., w=0.): p.part(p.tube([(-16, 0), (30, 0)], (1.5, 1.4)), 'wood', .8, .4); p.part(p.path([(21, 2), (18, 13), (27, 16), (36, 12), (32, 2)], 1), 'steel', 1.6, .7)
 K9 = ('k_mason', 'k_clerk', 'k_baker', 'k_miller', 'k_dyer', 'k_lad')
-for n_, (b_, s_, cl, kd) in zip(K9, (('mason', 'red', 'red', 0), ('clerk', 'teal', 'teal', 1), ('baker', 'must', 'must', 0), ('miller', 'plum', 'plum', 1), ('clerk', 'green', 'green', 0), ('mason', 'sky', 'sky', 1))):
-    SR.person(n_, 'dark', SR.SHORT, SR.FRINGE, SR.BR_, AN.BUILD[b_][:7] + (.80, 0), dict(top='steel', skirt=s_, sl='steel', hem='gold', legs='iron', boot='steel', col=s_, cuff='steel', hand='leather', ln=17), 0); KIT[n_] = dict(over=both(plate1('steel', 1.), bucket(kd, cl)))
+for n_, (b_, ht, wd, cl, kd, sh_, hd) in zip(K9, (('mason', 1.04, 1.08, 'red', 2, (1, 'red'), axe9), ('clerk', .93, .88, 'teal', 1, None, spear), ('baker', .84, 1.16, 'must', 0, (1, 'must'), None), ('miller', 1.13, .94, 'plum', 3, None, spear), ('clerk', .99, 1., 'green', 0, (0, 'green'), None), ('mason', .78, .84, 'sky', 1, (0, 'sky'), None))):
+    B_ = AN.BUILD[b_]; SR.person(n_, 'dark', SR.SHORT, SR.FRINGE, SR.BR_, (ht, *(z * wd for z in B_[1:7]), .80, 0), dict(top='steel', skirt=cl, sl='steel', hem='gold', legs='iron', boot='steel', col=cl, cuff='steel', hand='leather', ln=17), 0); KIT[n_] = dict(over=both(plate1('steel', 1.), bucket(kd, cl), *([shield(*sh_)] if sh_ else [])), **(dict(hold=hd) if hd else {}))
 SR.person('tobinb', 'sand', SR.SHORT, SR.MESS, SR.BL_, AN.BUILD['tobin'], dict(AN.WEAR['tobin'], boot='cream', hem='cream'), 0, 1); KIT['tobinb'] = dict(under=quilt); SR.person('broom9', 'steel', SR.SHORT, SR.MESS, SR.BL_, AN.BUILD['mason'][:7] + (.80, 0), dict(AN.WEAR['tobin'], top='sky', sl='sky', cuff='sky'), 0); KIT['broom9'] = dict(hold=OA.BRM(6))   # in bed: socks, no helmet
 AN.MOOD.update(sleep=(0, -.2, .6, 'line'), up_=(1.3, -1., 1.4, 'small', 'sweat'), dread9=(1.34, -1.1, 1.5, 'line', 'gloom'), call9=(1.3, -1.1, .9, 'open'), talk_e=(.9, -.45, 1., 'small', 'flush'), laugh9=(0, -.5, 1.2, 'grin', 'flush'), hm=(1., -.3, .8, 'line'))
-def act(c, V, who, x, d, T, z=0., tone=AN.DAY, sh=.36, **q):
+def act(c, V, who, x, d, T, z=0., tone=AN.DAY, sh=.52, **q):
     k = KIT[who]; b = who if who in KIT and not who.startswith(('tobin_', 'corvin_')) else who.split('_')[0]; p = {**STAND, 'prop': None, 'blink': PL.blink(T, abs(x) + z) if q.get('mood') != 'sleep' else 0, **{a: f for a, f in k.items() if a != 'hold'}, **q}
     if 'ang' in q: p.update(prop=1, hold=q.get('hold', k.get('hold')))
     old = M['skin']; M['skin'] = SR.WHO3[b][0]; AN.HOOD[0] = 0; PL.man(c, V, b, x, d, p, T, z, tone, sh); M['skin'] = old
@@ -53,17 +59,21 @@ def arena(c, V, T, n=0., joy=.3, gate=-1., li=1.):   # joy: how much the people 
         grad(c, (-60, yw, 540, 330), ('d8a878', 'eec48c', 'f8d8a4'), [0, .35, 1.]); p.fill(p.path([(-60, yw), (540, yw), (540, yw + 9 * s), (-60, yw + 6 * s)]), (120, 66, 70), .35)
         for a, b, e in np.random.default_rng(8).uniform(0, 1, (70, 3)):   # raked sand, small stones
             z = 250 - 300 * a; X, Y = at((((b * 1400 - V.cx * 1.) % 1400) - 700 + V.cx, 0), z); l = (9 + 26 * e) * k(z); -40 < X < 520 and Y > yw + 2 and (p.stroke([(X - l, Y), (X, Y - .12 * l), (X + l, Y)], .5 * k(z), (196, 136, 96), .75) if e < .8 else (p.dot(X, Y, 1.5 * k(z), (150, 98, 84), 1, .9 * k(z)), p.dot(X - .4 * k(z), Y - .4 * k(z), .8 * k(z), (250, 224, 184), 1, .4 * k(z))))
-        gatehouse(p, V, T, gate); li < 1 and c.drawColor(C4((20, 10, 40), 1 - li)); c.restore()
+        gatehouse(p, V, T, gate); hz = skia.Paint(Shader=skia.GradientShader.MakeLinear([(0, yw - 120 * s), (0, yw + 10 * s)], [C4((255, 236, 200), .30), C4((255, 232, 196), .12)])); c.drawRect(skia.Rect.MakeLTRB(-60, at((0, 150), 300)[1] - 30, 540, yw + 10 * s), hz) if 0 else p.fill(p.path([(-60, yt - 70 * s), (540, yt - 70 * s), (540, yw), (-60, yw)]), (255, 234, 200), .17)   # air between the steps and the fighters
+        gate > 0 and c.drawColor(C4((34, 52, 128), .085)); n < 3 and (beam(p, [(470, -20), (400, -20), (170, 300), (300, 300)], (255, 232, 170), .13, 16), PL.bokeh(p, T, 0, (255, 236, 190), 22, .45)); li < 1 and c.drawColor(C4((20, 10, 40), 1 - li)); c.restore()
 def gatehouse(p, V, T, g):
     at = lambda a, b, z=258: V.at((GW + a, b), z); s = V.s * PL.kz(258); q = p.path([at(-64, 0), at(-64, 128), at(64, 128), at(64, 0)]); p.part(q, ST9, 7 * s, 1.); [p.stroke([at(-64, y), at(64, y)], .6, ST9[1], .9, 0) for y in range(14, 128, 15)]; [p.part(p.path([at(x - 9, 126), at(x - 9, 142), at(x + 9, 142), at(x + 9, 126)]), ST9, 2 * s, .7) for x in (-55, -18, 18, 55)]
     hole = p.path([at(-38, 0), at(-38, 62)] + [at(38 * np.cos(a), 62 + 34 * np.sin(a)) for a in np.linspace(np.pi, 0, 12)] + [at(38, 62), at(38, 0)]); p.stroke(hole, 9 * s, ST9[1]); p.stroke(hole, 1.2, ST9[0]); p.fill(hole, (18, 10, 28))
     if g < 0:
         p.clip(hole); j = 1.6 * np.sin(T * 60) * (g > -.7); [p.part(p.path([at(x + j * (1 if x < 0 else -1), -2), at(x + j, 100), at(x + 12 + j, 100), at(x + 12 + j, -2)]), 'wood', 2 * s, .6) for x in range(-38, 38, 13)]; [p.part(p.path([at(-38, y), at(38, y), at(38, y + 7), at(-38, y + 7)]), 'iron', 1.4 * s, .5) for y in (18, 52, 78)]; p.c.restore()
     else: [p.part(p.path([at(x, h), at(x + 9, h - 5), at(x + 12, 100), at(x, 100)]), 'wood', 1.6 * s, .5) for x, h in ((-38, 50), (-27, 74), (27, 62))]
+def cloud9(p, x, y, r, a, n=9, seed=1, dx=0., up=.35, cols=SAND9, flat=.55, size=.26):   # FX.puffs without the holes: it grows, rises, settles and thins out as one thing
+    if not 0 < a < 1: return
+    b = max(0., (a - .29) / .71); b and p.c.saveLayer(None, skia.Paint(Alphaf=float(1 - ease((b - .05) / .55)), ImageFilter=skia.ImageFilters.Blur(.1 + .13 * r * b, .1 + .13 * r * b))); k = 1 + .22 * ease(b); FX.puffs(p, x, y, r * k, min(a, .29), n, seed, dx, up, cols, flat, size); b and p.c.restore()
 def blast(c, V, t, back=1, front=1):   # the gate, in pieces, towards us. The dust stays behind the people, the wood flies past them
     if t < 0: return
     with big(c) as p:
-        X, Y = V.at((GW, 46), 250); back and t < .5 and FX.star(p, X, Y, 60 * V.s, t / .28, FX.STAR, 3); back and FX.ring(p, *V.at((GW, 2), 240), 260 * V.s, t / .7, .22, SAND9); back and FX.puffs(p, *V.at((GW, 8), 225), 190 * V.s, t / 1.7, 34, 4, 0, .30, SAND9, .5, .10); front and FX.chunks(p, V, GW, 48, t, 20, 5, 1.5, 7., tuple(M['wood'][i] for i in (0, 1, 2)), dust=0)
+        X, Y = V.at((GW, 46), 250); back and t < .5 and FX.star(p, X, Y, 60 * V.s, t / .28, FX.STAR, 3); back and FX.ring(p, *V.at((GW, 2), 240), 260 * V.s, t / .7, .22, SAND9); back and cloud9(p, *V.at((GW, 8), 225), 190 * V.s, t / 1.9, 46, 4, 0, .22, SAND9, .42, .125); front and FX.chunks(p, V, GW, 48, t, 20, 5, 1.5, 7., tuple(M['wood'][i] for i in (0, 1, 2)), dust=0)
         for i, (a, b, e, f) in enumerate(np.random.default_rng(12).uniform(0, 1, (13 * front, 4))):   # planks that fly past the lens
             z = 240 - (420 + 260 * e) * t; h = 30 + 50 * b + (150 + 130 * f) * t - 280 * t * t
             if z > -215 and h > 2: X, Y = V.at((GW + (a - .5) * (70 + 560 * t), h), z); s = V.s * PL.kz(z); g = i * 50 + (500 if i % 2 else -420) * t; u = A(g); n = v2(-u[1], u[0]); o = v2(X, Y); p.part(p.path([o + u * 19 * s + n * 3 * s, o + u * 15 * s - n * 3 * s, o - u * 18 * s - n * 3.4 * s, o - u * 15 * s + n * 2.6 * s]), 'wood', 1.4 * s, .5)
@@ -88,16 +98,31 @@ def look(c, u, q, T):   # a helmet that is too big, and under it somebody who wo
     with big(c) as p:   # the same point, from his side: it stops a hand above the helmet, because the picture stops
         X, Y = V.at((5, 105)); y = lerp(-90, Y - 6, float(np.clip((q - .55) / .5, 0, 1)) ** 2.4); p.part(p.path([(X - 26, y - 190), (X + 34, y - 190), (X + 20, y - 34), (X, y), (X - 17, y - 34)]), 'night', 6, 2.); p.fill(p.path([(X - 3, y - 190), (X + 8, y - 190), (X + 4, y - 40), (X, y - 20), (X - 3, y - 40)]), M['raven'][0]); p.stroke([(X + 34, y - 190), (X + 20, y - 34), (X, y)], 1.1, (214, 226, 255), .95, 0)
     if fr: c.saveLayer(None, skia.Paint(BlendMode=skia.BlendMode.kSaturation, Alphaf=min(.72, 3 * (q - 1.05)))); c.drawColor(C4((128, 128, 128))); c.restore(); c.drawColor(C4((255, 226, 176), .10)); OA.CAM['float_'] = .0
+INK_ = (34, 18, 48)
+def brush(p, y, x0, x1, w, seed, a=1.):   # one stroke of a wet brush: full in the middle, dry and split at its tail
+    if x1 - x0 < 8: return
+    j = np.random.default_rng(seed).uniform(-1, 1, (2, 15)); X = np.linspace(x0, x1, 15); k = np.sin(np.pi * np.linspace(.06, .97, 15)) ** .4; yy = y + 5 * np.sin(np.linspace(0, 2.4, 15) + seed); p.fill(p.path(list(zip(X, yy - w * k * (1 + .12 * j[0]))) + list(zip(X[::-1], (yy + w * k * (1 + .12 * j[1]))[::-1])), 1), INK_, a)
+    for i in range(5): h = (j[0][i] * .8) * w; l = (.10 + .16 * abs(j[1][i])) * (x1 - x0); p.fill(p.path([(x1 - l, y + h - 1.4), (x1 + .8 * l, y + h - .3), (x1 + .8 * l, y + h + .3), (x1 - l, y + h + 1.6)], 0), INK_, .8 * a)
+def ink_back(c, u):   # the hours are painted over: paper, brush strokes from right to left, and the last one covers everything
+    c.drawColor(C4((250, 224, 172), .26)); u < .16 and c.drawColor(C4((255, 246, 222), 1 - u / .16))
+    with big(c) as p:
+        for i, (y, w, t0) in enumerate(((36, 5, .04), (222, 8, .12), (96, 4, .22), (250, 5, .30), (64, 9, .40), (196, 5, .48))): k = (u - t0) / .34; 0 < k < 1.5 and brush(p, y, lerp(520, -260, min(1, k * .9)), lerp(540, 560, 1) if k < .35 else lerp(560, -200, ease((k - .35) / .9)), w, i, .88)
+        ink_wipe(p, (u - .76) / .24)
+def ink_wipe(p, k):   # 0..1 covers the picture from the right, 1..2 leaves it to the left
+    if not 0 < k < 2: return
+    for i in range(9): e = ease(np.clip(k * 1.25 - .03 * ((i * 5) % 9), 0, 1)) if k <= 1 else 1; f = ease(np.clip((k - 1) * 1.25 - .03 * ((i * 4) % 9), 0, 1)) if k > 1 else 0; brush(p, 6 + 32 * i, lerp(530, -90, e), lerp(590, -70, f), 23, 20 + i)
 def back(c, u, q, T):   # two seconds earlier: everything runs backwards
-    v = 1 - u; V = View(lerp(GW + 120, 0, v), 8, 1.25); arena(c, V, T - 3 * q, 0, .6, .8 * v); dark_one(c, V, 3 - 5 * q, lerp(GW + 90, -40, v), 40, **strides(240 * v)); act(c, V, 'tobin', 90, -1, T, 0, mood='oops_', ang=70, nh=(18, 50)); OA.POST['rewind'] = 1
+    v = 1 - u; V = View(lerp(GW + 120, 0, v), 8, 1.25); arena(c, V, T - 3 * q, 0, .6, .8 * v); [(c.saveLayer(None, skia.Paint(Alphaf=g_)), dark_one(c, V, 3 - 5 * (q - d_9), lerp(GW + 90, -40, v) + 210 * d_9, 40, **strides(240 * v + 210 * d_9)), c.restore()) for d_9, g_ in ((.16, .22), (.08, .40))]; dark_one(c, V, 3 - 5 * q, lerp(GW + 90, -40, v), 40, **strides(240 * v)); act(c, V, 'tobin', 90, -1, T, 0, mood='oops_', ang=70, nh=(18, 50)); ink_back(c, u)
 G9 = .75
 def gate(c, u, q, T):   # the gate of the arena flies apart
     t = q - G9; V = View(GW + 10 + 6 * u, 20 - 4 * ease((t) / .5), 1.52 + .07 * u + .1 * np.exp(-max(0, t) * 5) * (t > 0)); arena(c, V, T, 0, .7 if t < 0 else .05, t); OA.shake(.7 * (q > .25) * (t < 0) + OA.pulse(q, G9, 4.2, 2.6)); t > .95 and dark_one(c, V, T, GW - 2 + 14 * (t - .95), 215 - 55 * (t - .95), a=1.4, **strides(40 * (t - .95)))
     blast(c, V, t, front=0)
     for i, (w, x, z, d, vx, vy, sp) in enumerate((('k_clerk', -74, 120, 1, -190, 250, 110), ('k_baker', 60, 130, -1, 200, 290, -100), ('k_mason', -30, 84, 1, -130, 340, 450), ('k_miller', 26, 70, -1, 160, 320, -460), ('k_dyer', -118, 52, 1, -230, 210, 100), ('k_lad', 116, 44, -1, 240, 230, -100))):
-        if t < .06 + .03 * i: act(c, V, w, GW + x, d, T + i, z, mood='calm', nh=(15, 50), fh=(9, 46), look=(.6, 0), lean=4)
+        if t < .06 + .03 * i: b9 = np.sin(T * (2.1 + .3 * i) + 2 * i); act(c, V, w, GW + x, d, T + i, z, mood='calm', look=(.6, 0), **[dict(ang=58 + 3 * b9, nh=(17, 56 + b9), fh=(4, 43), lean=-4, head=4), dict(nh=(15, 46), fh=(-7, 50), lean=3, head=-6 + 3 * b9), dict(ang=112, nh=(14, 62 + b9), fh=(8, 52), lean=9, hip=(0, 41)), dict(ang=90, nh=(16, 54), fh=(-6, 45), lean=-6, head=7), dict(nh=(20, 62 + 2 * b9), fh=(12, 44), lean=12, hip=(3, 40), nf=(-15, 0), ff=(14, 0)), dict(nh=(10, 68 + 2 * b9), fh=(7, 48), lean=-2, head=-9)][i])
         else: dx, p, _ = toss(t - .06 - .03 * i, vx, vy, -sp * d * (1 if vx * d < 0 else -1)); act(c, V, w, GW + x + dx, d, T + i, z, **p)
     blast(c, V, t, back=0); 0 <= t < .5 and OA.big_hit('press', t, *V.at((GW, 46), 250))
+    if q < .2:
+        with big(c) as p: ink_wipe(p, 1 + q / .2)
 W0 = -200.; VC = 78.
 HIT9 = ((.62, 'k_mason', 4), (1.45, 'k_lad', -4), (2.30, 'k_miller', 6)); GAR = 3.45
 def walks(c, u, q, T):   # he walks through all of them, and he is not in a hurry
@@ -116,8 +141,8 @@ def walks(c, u, q, T):   # he walks through all of them, and he is not in a hurr
         for i, (t0, w, z) in enumerate(HIT9):
             a = q - t0; x, y = V.at((W0 + VC * t0 + 72, 88), z)
             if 0 <= a < .5: FX.star(pn, x, y, 24 * V.s, a / .2, FX.STAR, i + 2); FX.sparks(pn, x, y, 60 * V.s, a / .4, 12, i)
-            tl = a - 1.0; 0 < tl < .7 and FX.puffs(pn, *V.at((W0 + VC * t0 + 76 + 400, 3), z), 46 * V.s, tl / .7, 9, i, 0, .2, SAND9)
-        for i in range(8): tf = q - i * .44 - .1; 0 < tf < .5 and FX.puffs(pn, *V.at((W0 + VC * (i * .44 + .1) + 18, 2)), 17 * V.s, tf / .5, 6, i, 0, .2, SAND9)
+            tl = a - 1.0; 0 < tl < .7 and cloud9(pn, *V.at((W0 + VC * t0 + 76 + 400, 3), z), 46 * V.s, tl / .7, 9, i, 0, .2, SAND9)
+        for i in range(8): tf = q - i * .44 - .1; 0 < tf < .5 and cloud9(pn, *V.at((W0 + VC * (i * .44 + .1) + 18, 2)), 17 * V.s, tf / .5, 6, i, 0, .2, SAND9)
     OA.shake(sum(OA.pulse(q, t0, 1.7, 7) for t0, *_ in HIT9) + .35 * abs(np.sin(q * 7.1)) ** 8); sun_side(c)
 def small(c, u, q, T):   # past every famous name, to the smallest one
     V = View(20 + 4 * u, 20, 1.6 + .07 * ease(u)); arena(c, V, T, 3, .04, 9.); x = lerp(-120, -44, ease(q / 1.9) * .96 + .04 * u); z = lerp(190, 40, ease(q / 1.9)); dark_one(c, V, T, x, z, a=.8, head=8 * ease((q - 1.7) / .4), **({k: v for k, v in strides(150 * ease(q / 1.9) if q < 1.9 else 0).items() if k != 'head'} if q < 1.9 else {})); [act(c, V, w, x_, d, T + x_, z_, lean=-8, nh=(18, 58), fh=(12, 54), hip=(-3, 43)) for w, x_, d, z_ in (('k_clerk', -150, 1, 120), ('k_baker', 128, -1, 150), ('k_dyer', 168, -1, 96))]
@@ -130,7 +155,7 @@ def lifts(c, u, q, T):   # he lifts his sword. The Knight moves once
     else: dx, r, s = toss(a - .02, 250, 150, -92); act(c, V, 'tobin', TX9 + dx, -1, T, 0, **{**r, 'roll': -r['roll']}, mood='pain')
     with big(c) as pn:
         P_ = [(lambda z: (sword9((CX9,), z['nh'], z['ang'], 66), sword9((CX9,), z['nh'], z['ang'], 34)))(seq(RAISE, q - .011 * i)) for i in range(8)]; -.12 < a < .09 and FX.smear(pn, [V.at(o) for o, _ in P_], [V.at(i) for _, i in P_], ((20, 16, 50), (60, 70, 130), (150, 170, 230), (240, 246, 255)), .9)
-        x, y = V.at((TX9 - 20, 90)); a >= 0 and (FX.star(pn, x, y, 40 * V.s, a / .24, FX.STAR, 5), FX.sparks(pn, x, y, 110 * V.s, a / .5, 22, 3), FX.ring(pn, *V.at((TX9 - 20, 1)), 190 * V.s, a / .6, .2, SAND9), FX.puffs(pn, *V.at((TX9 - 10, 3)), 74 * V.s, a / .7, 16, 3, .2, .2, SAND9, .3, .11)); 0 < a < .07 and FX.radial(pn, x, y, T, 60, 80)
+        x, y = V.at((TX9 - 20, 90)); a >= 0 and (FX.star(pn, x, y, 40 * V.s, a / .24, FX.STAR, 5), FX.sparks(pn, x, y, 110 * V.s, a / .5, 22, 3), FX.ring(pn, *V.at((TX9 - 20, 1)), 190 * V.s, a / .6, .2, SAND9), cloud9(pn, *V.at((TX9 - 10, 3)), 74 * V.s, a / .7, 16, 3, .2, .2, SAND9, .3, .11)); 0 < a < .07 and FX.radial(pn, x, y, T, 60, 80)
         if a > 0: o = v2(TX9 - 14 + 90 * a, 92 + 250 * a - 280 * a * a); X, Y = V.at(o); pn.c.save(); pn.c.translate(X, Y); pn.c.scale(.97 * V.s, -.97 * V.s); pn.c.rotate(90 + 800 * a); crooked(AN.Pen(pn.c, -1, .5)); pn.c.restore()   # the crooked sword goes its own way
     OA.shake(.4 * (q > .5) * (a < 0) + OA.pulse(q, SL, 5.5, 4)); 0 <= a < .42 and OA.big_hit('focus', a, x, y)
 LIE = dict(up9(dict(hip=(0, 45), nf=(-7, 3), ff=(9, 1), nh=(-3, 36), fh=(13, 54), lean=2, head=-4), -36.5), roll=-90)
@@ -139,7 +164,7 @@ def bowl(c, V, x, r, T, z=0.):   # his helmet, by itself
 def flat(c, u, q, T):   # on his back. The Knight says one quiet word
     V = aim(-22 + 4 * u, 66, 1.72 + .10 * ease(u), 134); arena(c, V, T, 5, .02, 9.); hs = ease(q / .9); act(c, V, 'tobin', 20, 1, T, 0, over=plate1('tin'), **{**LIE, 'roll': -90}, mood='pain' if q < .5 else 'up_', look=(.1, .9), wind=0); bowl(c, V, 74 - 20 * hs, 400 * (1 - hs) + 150, T, -8)
     b = ease((q - .55) / .8); act(c, V, 'corvin', -98, 1, T, 30, (((255, 226, 160), .06), ((14, 10, 40), .30), ((10, 8, 34), .45)), nh=(20, 66.6), fh=(-8, 44), ang=-90, lean=4 + 7 * b, head=8 + 12 * b, wind=.22)
-    with big(c) as p: FX.puffs(p, *V.at((26, 2)), 80 * V.s, .30 + q / 1.3, 16, 6, .2, .2, SAND9, .3, .12); m = float(np.clip(1 - abs(q - 1.55) / .4, 0, 1)); X, Y = V.at((-66, 106), 30); [p.stroke([(X + 6 + 5 * i, Y - 5 - i), (X + 9 + 6 * i, Y), (X + 6 + 5 * i, Y + 6 + i)], 1.1, (236, 226, 246), .75 * m) for i in range(2)]   # a word, and we don't hear it
+    with big(c) as p: cloud9(p, *V.at((26, 2)), 80 * V.s, .30 + q / 1.3, 16, 6, .2, .2, SAND9, .3, .12); m = float(np.clip(1 - abs(q - 1.55) / .4, 0, 1)); X, Y = V.at((-66, 106), 30); [p.stroke([(X + 6 + 5 * i, Y - 5 - i), (X + 9 + 6 * i, Y), (X + 6 + 5 * i, Y + 6 + i)], 1.1, (236, 226, 246), .75 * m) for i in range(2)]   # a word, and we don't hear it
     sun_side(c, .2)
 def last(c, u, q, T):   # the last thing he sees: everything lies on its side, and the sword is over her
     k = ease((q - .2) / .8); r = -17 + 3 * u; c.save(); c.translate(960, 540); c.rotate(r); c.scale(1.28, 1.28); c.translate(-960, -540); V = View(36, 10, 1.42 + .08 * u); arena(c, V, T, 2.5, .0, 9.); p = seq([(0., dict(RAISE[0][1], ang=-95)), (.25, dict(RAISE[0][1], ang=-95)), (1.0, RAISE[1][1]), (9., RAISE[2][1])], q); pole(c, V, 156, 44, T, 2 + 5 * u * u); act(c, V, 'elin', 124, -1, T, 10, mood='shock' if q < 1.1 else 'dread9', hip=(-4, 42), lean=-10 * k, nh=(12, 60), fh=(7, 62), look=(.4, .9), head=-8 * k); act(c, V, 'corvin', -6, 1, T, 10, **p, wind=.3); c.restore()
@@ -181,6 +206,12 @@ def straw(c, V, x, w, h, z=0., seed=1, part_=1):   # the heap he sleeps on
     with world(c, V, x, z) as p:
         j = np.random.default_rng(seed); top = [(-w + 2 * w * i / 14, h * (1 - abs(2 * i / 14 - 1) ** 2.4) * (.86 + .2 * j.uniform())) for i in range(15)]; q = p.path([(-w - 6, 0)] + top + [(w + 6, 0)], 1); p.part(q, 'hay', 4, 1.2)
         for a, b, e in j.uniform(0, 1, (int(w * 1.4), 3)): X = -w + 2 * w * a; Y = b * h * (1 - abs(2 * a - 1) ** 2.4); g = A(180 * e) * (4 + 6 * b); p.stroke([(X, Y), (X + g[0], Y + .5 * g[1])], .7, M['straw'][1 + int(3 * e) % 3])
+BP = [(-5, 12), (5.6, 13.6), (-6, 13.6), (4.6, -2), (11, -4.4), (12.6, -9), (-5, -9)]
+def rest9(r, k=.9): a = np.radians(r); return -min(x * np.sin(a) + y * np.cos(a) for x, y in BP) * k + .6   # how high its middle is when it lies on the floor, turned by r
+def lace(p, a, b, sag=7.):   # she ties them together, so they cannot be lost one by one
+    a, b = v2(*a), v2(*b); m = (a + b) / 2 - (0, sag); L = [a * (1 - t) ** 2 + 2 * m * t * (1 - t) + b * t * t for t in np.linspace(0, 1, 9)]; p.stroke(L, 1.9, M['leather'][0]); p.stroke(L, .9, M['cream'][2]); [p.dot(*z, 1.5, M['cream'][1]) for z in (a, b)]
+def top9(x, y, r, k=.9): a = np.radians(r); return x + k * (-9 * np.sin(a)), y + k * 9 * np.cos(a)
+def pair9(p, A_, B_, k=.9, sag=7.): boot9(p, *B_, k); lace(p, top9(*A_, k), top9(*B_, k), sag); boot9(p, *A_, k)
 def boot9(p, x, y, r, k=1.):
     c = p.c; c.save(); c.translate(float(x), float(y)); c.rotate(float(r)); c.scale(k, k); p.part(p.path([(-5, 12), (4.4, 12), (4.6, -2), (11, -4.4), (12.6, -9), (-5, -9)], 1), 'leather', 1.7, .7); p.part(p.path([(-6, 13.6), (5.6, 13.6), (5.6, 8.6), (-6, 8.6)], 0), 'leather', .9, .5); p.stroke([(-5, -8.4), (12.4, -8.4)], 1.5, M['leather'][0], 1, 0); c.restore()
 SIT = dict(hip=(0, 20), nf=(33, 12), ff=(38, 11), nh=(-14, 20), fh=(12, 24), lean=-10, wind=0)
@@ -198,22 +229,28 @@ def boots(c, u, q, T, first=True):   # ELIN: Up, sixty-four! Big day. Try not to
     thr = seq(THR, q)
     c.save(); X0, Y0 = V.at((0, -3), 8); c.clipRect(skia.Rect.MakeLTRB(-200, -200, 2200, Y0 * 4)); act(c, V, 'elin', HX9, -1, T, 10, AN.DAY, 0, hip=(0, 12 + 1.2 * np.sin(q * 5) * (q > 1)), nf=(-4, -33), ff=(4, -33), **{k: ((v[0], v[1] - 33) if isinstance(v, tuple) else v) for k, v in thr.items() if k != 'lean'}, lean=thr['lean'], head=-4 + 3 * np.sin(q * 3.1), mood='talk_e' if say else 'warm' if q > 1 else 'joy', look=(.7, -.3)); c.restore()
     with world(c, V, HX9 - 4, 6) as p: p.part(p.path([(-50, -3.4), (50, -3.4), (52, -9), (-52, -9)]), 'wood', 1.4, .6)
-    a = q - BN; r = ease((q - .1) / .4); hit_ = np.exp(-max(0, a) * 7) * (a > 0); w = dict(SIT, lean=-10 - 13 * hit_ + 9 * ease((a - .3) / .5), head=-16 * hit_ + 4, mood='hm' if a < 0 else 'laugh9' if False else 'pain' if a < .4 else 'hm' if q < 2.2 else 'unsure', look=(.7, .2), nh=(-14, 21) if a < .5 else (lerp(-14, 12, ease((a - .5) / .4)), lerp(21, 58, ease((a - .5) / .4)))); act(c, V, 'tobinb', BED, 1, T, 0, AN.DAY, .2, **w); straw(c, V, BED + 34, 46, 9, -12, 5)
+    a = q - BN; r = ease((q - .1) / .4); hit_ = np.exp(-max(0, a) * 7) * (a > 0); w = dict(SIT, lean=-10 - 13 * hit_ + 9 * ease((a - .3) / .5), head=-16 * hit_ + 4, mood='hm' if a < 0 else 'laugh9' if False else 'pain' if a < .4 else 'hm' if q < 2.2 else 'unsure', look=(.7, .2), nh=(-14, 21) if a < .5 else (lerp(-14, 12, ease((a - .5) / .4)), lerp(21, 58, ease((a - .5) / .4)))); 
+    if not first:   # he has heard this bell before: his eyes are on the hatch too early, he pulls his head in, and it does not help
+        e9 = ease((q - .12) / .1); w.update(mood='dread9' if a < 0 or a > .4 else 'pain', look=(1., .15 if q < .3 else .3 * np.sin(q * 30)), **(dict(nh=(lerp(-14, 21, e9), lerp(21, 60, e9)), fh=(lerp(12, 15, e9), lerp(24, 62, e9)), lean=-10 - 9 * e9, head=-9 * e9) if a < 0 else dict(head=-16 * hit_ + 7)))
+    act(c, V, 'tobinb', BED, 1, T, 0, AN.DAY, .34, **w); straw(c, V, BED + 34, 46, 9, -12, 5)
     hd = lambda t: (lambda z: (HX9 - z[0] * EH, (z[1] - 33) * EH))(seq(THR, t)['nh'])
     with world(c, V, 0, -4) as p:
-        for i, (dt, dx, hh) in enumerate(((0., 0, 66), (.12, 8, 40))):
+        PR = []
+        for i, (dt, dx, hh) in enumerate(((0., 0, 66), (.07, 8, 40))):
             t = q - TH - dt; f = BN - TH
-            if t < 0: h = hd(min(q, TH)); boot9(p, h[0] - 2 + 7 * i, h[1] - 11 + 2 * i, -14 + 30 * i + (40 * ease((q - .2) / .25)), .9)
-            elif t < f: k = t / f; h = hd(TH); boot9(p, lerp(h[0], BED + 14 + dx, k), lerp(h[1], hh, k) + 26 * k * (1 - k), 700 * t + 90 * i, .9)
-            else: s = t - f; k = min(1, s / .42); boot9(p, BED + 12 + dx + (30 + 30 * i) * k, max(9, hh + 60 * s - 300 * s * s), 90 * i + (260 if i else 400) * (1 - k) - (0 if i else 90), .9)
+            if t < 0: h = hd(min(q, TH)); PR.append((h[0] - 2 + 7 * i, h[1] - 13 + 2 * i, -14 + 30 * i + (40 * ease((q - .2) / .25))))
+            elif t < f: k = t / f; h = hd(TH); PR.append((lerp(h[0], BED + 14 + dx, k), lerp(h[1], hh, k) + 26 * k * (1 - k), 360 * t / f + 90 * i * k))
+            else: s = t - f; k = min(1, s / .42); R_ = (0, 88)[i]; rr = R_ + (-270, -250)[i] * (1 - k); g_ = rest9(rr) + 3.; yy = hh + 60 * s - 300 * s * s; tl = (60 + np.sqrt(3600 + 1200 * (hh - g_))) / 600; PR.append((BED + 12 + dx + (34 + 22 * i) * k, max(g_, yy) + (5 * np.sin(np.pi * np.clip((s - tl) / .16, 0, 1)) if s > tl else 0), rr))
+        pair9(p, *PR, sag=7 if q > TH else 3)
+    straw(c, V, BED + 62, 30, 5, -14, 8)   # the straw closes over their soles
     if 0 <= a < .3:
         with big(c) as p: FX.star(p, *V.at((BED + 11, 61)), 13 * V.s, a / .25, FX.STAR, 4)
-    OA.shake(OA.pulse(q, BN, 1.4, 8))
+    OA.shake(OA.pulse(q, BN, 1.4 if first else 2.2, 8))
     with big(c) as p: PL.bokeh(p, T, 0, (255, 232, 170), 34, .9)
 def boots2(c, u, q, T): boots(c, u, q, T, False)
 def dream(c, u, q, T):   # he feels his chest: nothing. A dream!
     V = aim(BED + 8, 53, 4.6 + .25 * ease(u), 140); loft(c, V, T, 7); straw(c, V, BED + 14, 76, 15, 10, 2); g = q > 1.05; pat = 3 * abs(np.sin(q * 11)) * (q < 1.)
-    act(c, V, 'tobinb', BED, 1, T, 0, AN.DAY, .2, **dict(SIT, lean=-2 - 7 * ease((q - 1.05) / .3), nh=(11 + pat, 46 - (4 if int(q * 3.5) % 2 else 0)) if not g else (lerp(11, 24, ease((q - 1.05) / .3)), lerp(44, 78, ease((q - 1.05) / .3))), fh=(13, 40 + (5 if int(q * 3.5) % 2 else 0)) if not g else (lerp(13, 2, ease((q - 1.05) / .3)), lerp(42, 24, ease((q - 1.05) / .3))), head=14 if q < .9 else -9 + 2.5 * np.sin(q * 15), mood='hm' if q < .55 else 'shock' if q < 1.05 else 'laugh9' if q * 2 % 1 < .6 else 'goof', look=(.5, -1) if q < .95 else (.4, .3)))
+    act(c, V, 'tobinb', BED, 1, T, 0, AN.DAY, .2, **dict(SIT, nf=(33, 12 + 5 * abs(np.sin((q - 1.05) * 9)) * g), ff=(38, 11 + 5 * abs(np.cos((q - 1.05) * 9)) * g), lean=-2 - 7 * ease((q - 1.05) / .3) + 1.6 * np.sin(q * 15 - .6) * g, nh=(11 + pat, 46 - (4 if int(q * 3.5) % 2 else 0)) if not g else (lerp(11, 24, ease((q - 1.05) / .3)), lerp(44, 78, ease((q - 1.05) / .3))), fh=(13, 40 + (5 if int(q * 3.5) % 2 else 0)) if not g else (lerp(13, 2, ease((q - 1.05) / .3)), lerp(42, 24, ease((q - 1.05) / .3))), head=14 if q < .9 else -9 + 2.5 * np.sin(q * 15), mood='hm' if q < .55 else 'shock' if q < 1.05 else 'laugh9' if q * 2 % 1 < .6 else 'goof', look=(.5, -1) if q < .95 else (.4, .3)))
     with big(c) as p: beam(p, [(60, -20), (200, -20), (420, 300), (150, 300)], (255, 226, 150), .2, 14); PL.bokeh(p, T, 0, (255, 232, 170), 40, .9)
 def again(c, u, q, T):   # the same place, the same hour. And there it goes
     g = q - 1.25; k = ease((g - .25) / .9); V = aim(lerp(-14, -6, k), lerp(54, 77, k), lerp(1.75, 4.1, k), 142); VB = View(GW + lerp(70, 28, k), 16, lerp(1.25, 1.7, k)); arena(c, VB, T, 1.2 + 4 * k, .8 if g < 0 else .05, g); g > .7 and dark_one(c, VB, T, GW - 2 + 12 * (g - .7), 205 - 40 * (g - .7), a=1.5, **strides(30 * (g - .7))); c.saveLayer(None, None); blast(c, VB, g); c.restore()
@@ -225,17 +262,22 @@ def again(c, u, q, T):   # the same place, the same hour. And there it goes
 AN.MOOD['small9'] = (1.34, -1.1, 1.5, 'small', 'gloom')
 def title(c, u, q, T):   # struck by the bell: I DIED 999 TIMES. A thin crack runs through the bronze
     c.clear(C4((9, 5, 16))); c.save(); c.scale(4, 4); rad(c, 200, 120, 330, ('a8603c', '4a2038', '0c0716'), [0, .45, 1.]); p = AN.Pen(c, -1, .6); PL.shafts(p, 240, -30, T, .10, (255, 200, 120)); p.glow(240, 120, 220, (255, 190, 90), .5 + .4 * np.exp(-2 * q)); cr = .08 + .62 * ease((q - 1.5) / 1.1); bell(p, 128, 44, 2.1, .8 * swing(q), cr, T, .25 + .7 * (1.4 < q < 2.8)); PL.bokeh(p, T, 0, (255, 210, 130), 36, .9); c.restore()
-    for s_, r, o in (('#t2', '999', dict(cx=1335, cy=560, size=400, ang=-4)), ('#t1', 'I DIED', dict(cx=1310, cy=250, size=215, ang=-4)), ('#t3', 'TIMES', dict(cx=1375, cy=850, size=215, ang=-4))): NM.KIND[s_], NM.PLACE[s_] = 'sun', {}; e = q - {'#t1': .10, '#t2': .34, '#t3': .62}[s_]; NM.NOW[0] = NM.art(s_, e, 9., rows=[r], **o) if e > 0 else None; NM.put(c)
+    for s_, r, o in (('#t3', 'TIMES', dict(cx=1375, cy=878, size=205, ang=-4)), ('#t2', '999', dict(cx=1335, cy=560, size=390, ang=-4)), ('#t1', 'I DIED', dict(cx=1310, cy=232, size=205, ang=-4))): NM.KIND[s_], NM.PLACE[s_] = 'sun', {}; e = q - {'#t1': .10, '#t2': .34, '#t3': .62}[s_]; NM.NOW[0] = NM.art(s_, e, 9., rows=[r], **o) if e > 0 else None; NM.put(c)
     OA.shake(4.5 * np.exp(-3.4 * q) + OA.pulse(q, .46, 2.4, 6) + .5 * (1.5 < q < 2.5)); q < .1 and OA.POST.update(white=.9 - 9 * q)
 # ---- the clock
-S9 = [('down', 1.35, down), ('look', max(2.6, d_(0) + .75), look), ('back', .65, back), ('gate', 2.75, gate), ('walks', max(4.1, d_(1) + .7), walks), ('small', max(2.5, d_(2) + .7), small), ('lifts', 2.25, lifts), ('flat', 2.5, flat), ('last', 2.1, last), ('bell1', 1.7, bell1), ('wake', 2.1, wake), ('boots', d_(4) + 1.3, boots), ('dream', 2.5, dream), ('again', 2.2 + d_(5) + .5, again), ('bell2', 1.05, bell2), ('boots2', d_(4) + 1.05, boots2), ('title', 4.6, title)]
+S9 = [('down', 1.35, down), ('look', max(2.6, d_(0) + .75), look), ('back', .65, back), ('gate', 2.75, gate), ('walks', max(4.1, d_(1) + .7), walks), ('small', max(2.5, d_(2) + .7), small), ('lifts', 2.25, lifts), ('flat', 2.5, flat), ('last', max(2.1, 1.15 + d_(3) + .06), last), ('bell1', 1.7, bell1), ('wake', 2.1, wake), ('boots', d_(4) + 1.3, boots), ('dream', 2.5, dream), ('again', 2.2 + d_(5) + .5, again), ('bell2', 1.05, bell2), ('boots2', d_(4) + 1.05, boots2), ('title', 4.6, title)]
 NM9 = [s[0] for s in S9]; T09 = np.cumsum([0] + [s[1] for s in S9]); LEN9 = float(T09[-1]); st9 = lambda n: float(T09[NM9.index(n)]); n9 = lambda n: S9[NM9.index(n)][1]
 AT2 = st9('boots2') + .55; SAY9 = [(st9('look') + .35, 0), (st9('walks') + .35, 1), (st9('small') + .45, 2), (st9('last') + 1.15, 3), (st9('boots') + .55, 4), (st9('again') + 2.2, 5), (AT2, 4)]; P2.AT.clear(); P2.AT.update({i: t for t, i in SAY9[:6]})
+KEYW = {'died', 'first', 'sixty-three', 'me', 'die', 'no', 'why', 'fifty', 'lost'}; EMC = (255, 190, 60)
+def cap9(c, s, col, t, dur):   # a subtitle: the word that matters gets bigger and golden when it is said
+    f = lambda z: skia.Font(PL.F_('AlegreyaSans-ExtraBold.ttf'), z); W_ = s.split(' '); hot = [w.strip('.,!?…|').lower().split('…')[-1] in KEYW for w in W_]; ct = lambda w, z: sum(f(z).measureText(q) for q in w); wd = [ct(w, 72 if h else 62) for w, h in zip(W_, hot)]; x = 960 - (sum(wd) + 17 * (len(W_) - 1)) / 2; n = 0
+    for w, h, d in zip(W_, hot, wd):
+        e = t - dur * n / max(1, len(s)); k = 72 * (1 + .30 * np.exp(-9 * max(0, e)) * (e >= 0)) if h else 62; x_ = x + d / 2; [PL.text(c, w, 'AlegreyaSans-ExtraBold.ttf', k, x_ + o_, 1030 + o_, fl, (8, 8, 22), 13 if not o_ else 15, a=al) for o_, fl, al in ((5, (8, 8, 22), .45), (0, EMC if h and e >= 0 else col, 1.))]; x += d + 17; n += len(w) + 1
 def final(T):
     i = min(len(S9) - 1, int(np.searchsorted(T09, T + 1e-6, 'right') - 1)); q = T - T09[i]; NM.NOW[0] = None; o = OA.shot(S9[i][2], q, S9[i][1], T, T, i)
     for t, j in SAY9:
         if t <= T < t + d_(j) + .25:
-            P_ = P2.LINE[j]['text'].split('|'); n = np.cumsum([len(p) for p in P_]) / sum(map(len, P_)) * d_(j); s = P_[min(len(P_) - 1, int(np.searchsorted(n, T - t, 'right')))].strip(); S = AN.surface(); c = S.getCanvas(); c.drawImage(skia.Image.fromarray(np.dstack([o, np.full(o.shape[:2], 255, np.uint8)]), colorType=skia.kRGBA_8888_ColorType), 0, 0); PL.text(c, s, 'AlegreyaSans-ExtraBold.ttf', 62, 960, 1030, INK9[P2.LINE[j]['who']], (8, 8, 22), 13); o = np.asarray(S.toarray())[..., 2::-1].copy()
+            P_ = P2.LINE[j]['text'].split('|'); n = np.cumsum([len(p) for p in P_]) / sum(map(len, P_)) * d_(j); s = P_[min(len(P_) - 1, int(np.searchsorted(n, T - t, 'right')))].strip(); S = AN.surface(); c = S.getCanvas(); c.drawImage(skia.Image.fromarray(np.dstack([o, np.full(o.shape[:2], 255, np.uint8)]), colorType=skia.kRGBA_8888_ColorType), 0, 0); i_ = min(len(P_) - 1, int(np.searchsorted(n, T - t, 'right'))); t_ = n[i_ - 1] if i_ else 0; cap9(c, s, INK9[P2.LINE[j]['who']], T - t - t_, n[i_] - t_); o = np.asarray(S.toarray())[..., 2::-1].copy()
     return o
 def check(): a = sorted(SAY9); bad = [(x, y) for (t, x), (u, y) in zip(a, a[1:]) if t + d_(x) > u - .1]; print('ok' if not bad else ('voices overlap', bad), round(LEN9, 2), 's'); print([(n, round(float(t), 2)) for n, t in zip(NM9, T09)]); return bool(bad)
 if __name__ == '__main__':

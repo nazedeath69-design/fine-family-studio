@@ -10,6 +10,9 @@ THEME = 23.585   # morning_tobin: the strong beat where the whole band is in. It
 MARCH, STEP = 20.748, .44 / .45       # black_knight: a heavy beat; played this much faster, its beat is one step of the Knight (.44 s)
 land = lambda vy, h0=0.: (vy + np.sqrt(vy * vy + 2 * 560 * (h0 + 37))) / 560   # when somebody thrown by part1.toss comes down
 
+def LINES(folder): import json; return json.load(open(f"{_d}/lines{folder[5:]}.json"))
+def voice(a, e):   # VOICE_LIST.md, the mix: quiet lines are near (warm below 200 Hz), loud ones a little rough, sharp s-sounds held back
+    hi = a - low(a, 5200); k = np.convolve(np.abs(hi).max(1), np.ones(480) / 480, 'same'); t = .10 * np.sqrt((a ** 2).mean()) + 1e-5; a = a - hi * (1 - np.minimum(1, t / (k + 1e-6)) ** .5)[:, None].astype(np.float32); a = a + .41 * low(a, 200) if e <= 4 else a; d = 1 + .22 * e; return (np.tanh(a * d) / d).astype(np.float32)
 class Desk:   # four buses and the few things one does with them
     def __init__(s, length): s.n = round(length * R); s.len = length; s.bed, s.amb, s.m, s.v = (np.zeros((s.n, 2), np.float32) for _ in range(4)); s.gate = np.ones(s.n, np.float32); s.hits = []
     def go(s, t, a, db, k=1., cut=None, out=.3, lp=None, p=0., room=ARENA, peak=True, run=False):   # one sound, its loudest point on t. run: with its own run-up
@@ -17,7 +20,7 @@ class Desk:   # four buses and the few things one does with them
     def air(s, bus, a, b, x, at, db, i=.3, q=.3, lp=None, k=1., p=0.):   # a place, a crowd or music, as long as it is needed
         x = load(f'{LIB}/music/{x}.mp3') if isinstance(x, str) else x; x = x[S_(at):S_(at + (b - a) * k + .1)] if len(x) > S_(at + (b - a) * k) else np.tile(x[S_(at):], (2 + S_((b - a) * k) // max(1, len(x) - S_(at)), 1)); x = (pitch(x, k) if k != 1 else x)[:S_(b - a)]; x = low(x, lp) if lp else x; put(bus, a, side(fade(x / (np.sqrt((x ** 2).mean()) + 1e-6) * .1, i, q), p), db, False)
     def theme(s, down, end, db=-6, lead=.55): s.air(s.bed, down - lead, end, 'morning_tobin', THEME - lead, db, .004, .012)   # his morning: the first heavy beat falls on down
-    def dead(s, a, b): i, j = S_(a), S_(b) - 24; f = S_(.006); s.gate[i:j] = 0; s.gate[max(0, i - f):i] *= np.linspace(1, 0, f)[:len(s.gate[max(0, i - f):i])]   # true silence, also for every echo
+    def dead(s, a, b, soft=.006): i, j = S_(a), S_(b) - 24; f = S_(soft); s.gate[i:j] = 0; s.gate[max(0, i - f):i] *= np.linspace(1, 0, f)[:len(s.gate[max(0, i - f):i])]   # true silence, also for every echo
     def bong(s, t, tail=3.2, db=3.): s.dead(t - .11, t); s.go(t, K_('bell_great'), db, cut=tail, out=tail * .7, room=None); s.go(t, 'impact_deep', -7, .6, cut=.9, out=.7, lp=300, room=None); s.hits.append((t, 'bell'))   # always the same bell
     def man(s, t, db=-9, k=1., p=0.):   # a knight lands: body, plates, sand
         s.go(t, SFX('bodyfall.mp3'), db, .85 * k, cut=.5, p=p); s.go(t + .01, K_(('armour_crash', 'armour_drop1', 'armour_drop2')[int(t * 97) % 3]), db - 3, .8 * k, cut=.7, lp=7000, p=p); s.go(t + .04, SFX('snowhit.wav'), db - 6, .8 * k, cut=.4, p=p)
@@ -27,13 +30,13 @@ class Desk:   # four buses and the few things one does with them
         for i, d in enumerate((.55, .72, .9, 1.06, 1.3)): s.go(t + d, K_('wood_break'), db - 15 - i, .8 + .13 * i, cut=.22, p=p + (-.5, .5, -.2, .35, .1)[i])
     def boots(s, t0, M, bm):   # two of them, and his head. part1.boots: she throws at TH, it hits at BN
         g = lambda t, a, db, **k: s.go(t0 + t, a, db, **{'room': LOFT, **k}); g(M.TH - .03, HUNT('air_2'), -13, k=.9, p=.3); g(M.TH + .10, HUNT('air_4'), -16, k=1.05, p=.3); g(.2, 'leather_creak', -18, cut=.3, p=.4)
-        g(M.BN, 'boot_step', 0, k=1.25, cut=.3); g(M.BN, SFX('bodyhit1.mp3'), -4, k=.9, cut=.3); g(M.BN, K_('dirt_step'), -9, k=.9, cut=.2, lp=1500); g(M.BN + .12, 'boot_step', -9, k=1.0, cut=.3, lp=2500); s.hits.append((t0 + M.BN, 'boot'))
-        for d, k in ((M.BN + .547, .95), (M.BN + .12 + .437, 1.1)): g(d, 'boot_step', -12, k=k, cut=.35, p=-.2); g(d + .03, SFX('rustle.wav'), -20, k=1.1, cut=.25, p=-.2)
+        g(M.BN, 'boot_step', 0, k=1.25, cut=.3); g(M.BN, SFX('bodyhit1.mp3'), -4, k=.9, cut=.3); g(M.BN, K_('dirt_step'), -9, k=.9, cut=.2, lp=1500); g(M.BN + .07, 'boot_step', -9, k=1.0, cut=.3, lp=2500); s.hits.append((t0 + M.BN, 'boot'))
+        for d, k in ((M.BN + .547, .95), (M.BN + .07 + .44, 1.1)): g(d, 'boot_step', -12, k=k, cut=.35, p=-.2); g(d + .03, SFX('rustle.wav'), -20, k=1.1, cut=.25, p=-.2)
     def morning(s, a, b, i=.3): s.air(s.amb, a, b, 'amb_birds_after_rain', 3, -23, i, .1); s.air(s.amb, a, b, K_('anvil_work'), .0, -25, i, .1, 1700, p=.2)   # birds outside, the smithy under the floor
     def say(s, t, i, folder, db=-3, room=None, lp=None, rdb=-9):
         f = f'{_d}/{folder}/{i:02d}.wav'
         if not os.path.exists(f): return print('no voice yet:', f)
-        a = fade(load(f), .005, .03); e = np.sqrt((a ** 2).mean(1)); a = a * float(np.clip(.13 / np.sqrt((e[e > .02] ** 2).mean()), .7, 1.8)); a = low(low(a, lp), lp) if lp else a; put(s.v if not lp else s.m, t, a, db, False); room and put(s.m, t, echo(a, *room), db + rdb, False)
+        a = fade(load(f), .005, .03); e = np.sqrt((a ** 2).mean(1)); a = a * float(np.clip(.13 / np.sqrt((e[e > .02] ** 2).mean()), .7, 1.8)); a = low(low(a, lp), lp) if lp else voice(a, LINES(folder)[i]['energy']); put(s.v if not lp else s.m, t, a, db, False); room and put(s.m, t, echo(a, *room), db + rdb, False)
     def finish(s, wav, muffled=(), end=.5):   # muffled: [(from, to)] everything as through wool, his ears after a blow
         s.bed, s.m = louder(s.bed, s.m, s.v); m = s.m + s.bed + s.amb; m -= .35 * low(m, 90); X = np.arange(s.n) / R
         for t, k in s.hits: w = np.interp(X[(i := S_(t - .16)):S_(t + .35)], [t - .16, t - .11, t - .004, t, t + .1, t + .35], [1, .22, .22, .5, .5, 1])[:, None].astype(np.float32); m[i:i + len(w)] *= np.where(X[i:i + len(w), None] < t - .003, w, 1); m[i:i + len(w)] -= s.bed[i:i + len(w)] * np.where(X[i:i + len(w), None] < t - .003, 0, 0 if k in WAKES else 1 - w)   # everything steps back just before a blow, the music also during it
@@ -54,6 +57,7 @@ def mix(wav, M):
     put(D.m, stop - .75, fade(pitch(HUNT('air_big')[::-1], .6)[-S_(.75):], .3, .004), -7, False); D.dead(stop, a + 1.30); air(D.amb, a + 1.3, st('back'), wind, 20, -27, .2, .02, 900)   # one moment of nothing, then only he
     # ---- backwards: the same real sounds, the other way round
     a, b = st('back'), st('gate'); rev = lambda x, k=1.5: pitch(x, k)[::-1]; n = S_(b - a); [put(D.m, b - len(y) / R, fade(y, .06, .01), d, False) for y, d in ((rev(cheer[:S_(1.)])[-n:], -13), (rev(snap(K_('armour_crash')), 1.3)[-n:], -9), (rev(snap(H_('wood_smash1')), 1.9)[-n:], -8), (rev(K_('sand_steps')[:S_(1.2)], 2.)[-n:], -12))]
+    go(b - .06, HUNT('air_4'), -11, .8, cut=.25, lp=3800); [go(a + n9('back') * t, HUNT('air_2'), -20, 1.3 + .1 * i, cut=.14, lp=4200, p=.4 - .2 * i) for i, t in enumerate((.1, .3, .48))]   # a wet brush
     # ---- the gate. They cheer until it bursts
     a = st('gate'); h = a + M.G9; air(D.amb, a, h + .22, cheer, 3, -11, .03, .2); air(D.amb, h + .2, st('lifts') + M.SL - .2, wind, 30, -22, .5, .1); [go(a + t, H_('stone_knock'), d, .5, lp=700, p=-.1) for t, d in ((.06, -12), (.30, -8), (.52, -6))]; go(a + .3, load(P1 + 'gate_creak.mp3'), -18, .7, cut=.4, peak=False); D.dead(h - .08, h); D.burst(h)
     for i, (vy, p) in enumerate(((250, -.5), (290, .4), (340, -.3), (320, .3), (210, -.7), (230, .6))): t = h + .06 + .03 * i; i < 4 and go(t, K_('armour_hit' if i % 2 else 'armour_crash'), -10, .75 + .1 * i, cut=.5, p=p); D.man(t + land(vy), -11, .85 + .06 * i, p)
@@ -84,8 +88,10 @@ def mix(wav, M):
     for p, k, o, d in ((-.5, .92, .6, 0.), (.6, 1.06, 3.4, .05), (-.3, 1., 7.1, .10)):   # everybody else knows what to do: three men in armour, running
         for j, f in enumerate(np.arange(0, 1.5, .21)): t = g + .42 + d + f; t < end('again') - .1 and (go(t, 'boot_step', -12 - 2.2 * j, 1.05 * k, cut=.2, p=p * min(1.5, .6 + .2 * j)), go(t + .02, K_(f'armour_move{1 + j % 3}'), -12 - 2.2 * j, 1.1 * k, cut=.22, p=p * min(1.5, .6 + .2 * j)))
     boot(g + .8 + 1., -17)
-    D.bong(st('bell2'), 2.4); a = st('boots2'); D.morning(a - .3, st('title') - .1, .25); D.theme(a + M.BN, st('title') - .11, -5); D.boots(a, M, None)
+    D.bong(st('bell2'), 2.4); go(st('bell2') + .30, load(P1 + 'ice_chip.mp3'), -20, .9, cut=.2, p=-.3, room=BIG); go(st('boots2') + .14, SFX('rustle.wav'), -12, 1.15, cut=.3, room=LOFT, p=-.4);   # the first hair in the bronze, and he pulls his head in
+    a = st('boots2'); D.morning(a - .3, st('title') - .1, .25); D.theme(a + M.BN, st('title') - .11, -5); D.boots(a, M, None)
     # ---- the title, struck by the bell. Then the bronze gives way
-    a = st('title'); D.bong(a, n9('title') - .1, 3.); go(a + .46, 'impact_deep', -7, .6, cut=.9, out=.7, lp=500, room=BIG); ice = load(P1 + 'ice_crack.mp3'); go(a + 1.5, ice[S_(.25):S_(1.4)], -3, .9, cut=1.2, out=.2, peak=False, p=-.4, room=BIG); D.go(a + 1.5, K_('fence_break'), -9, 1.6, cut=.15, p=-.4, room=BIG); [go(a + 1.5 + t, load(P1 + 'ice_chip.mp3'), d, k, cut=.3, p=-.4, room=BIG) for t, d, k in ((.35, -10, .7), (.7, -9, .6), (1.1, -6, .5))]
+    a = st('title'); D.bong(a, n9('title') - .1, 3.); D.dead(a + 1.20, a + 1.50, .22);   # a hand on the bell: nothing. Then the crack
+    go(a + .46, 'impact_deep', -7, .6, cut=.9, out=.7, lp=500, room=BIG); ice = load(P1 + 'ice_crack.mp3'); go(a + 1.5, ice[S_(.25):S_(1.4)], -3, .9, cut=1.2, out=.2, peak=False, p=-.4, room=BIG); D.go(a + 1.5, K_('fence_break'), -9, 1.6, cut=.15, p=-.4, room=BIG); [go(a + 1.5 + t, load(P1 + 'ice_chip.mp3'), d, k, cut=.3, p=-.4, room=BIG) for t, d, k in ((.35, -10, .7), (.7, -9, .6), (1.1, -6, .5))]
     for t, i in M.SAY9: D.say(t, i, 'voice', -.5, {3: ARENA, 4: LOFT, 5: ARENA}.get(i))
     D.finish(wav, [(z + .35, st('bell1'))])

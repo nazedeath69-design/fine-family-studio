@@ -1,0 +1,35 @@
+# Every improvement the director asked for
+Director, 1 Jan 2027: "Each improve you must remember so it can be applied to the future video as well." So: read this before drawing, and check a section against it before sending. After every answer of the director add the new point here, in the same commit. Details live in the lists named at the end.
+
+## Story and pace
+- Show more than is said: more action, less talk, fast cuts. One whole film, shown section by section so changes come early.
+- The feeling must be earned and seen (betrayal, hatred, grief), and the face fits the moment: nobody smiles by default.
+- A morning or joke that comes back is never the same twice.
+- Something only we have in every film: our matte print look, our own monsters and weapons. Copy a style, never a character.
+## People
+- Different heights, widths, muscles, helmets, shields. Recognisable as black shapes, also in a group.
+- No pointed chins. The close-up face style stays as it was approved. Women grown-up, dressed, modest.
+- The person looks right in the far view too, not only close up.
+## Body and fight
+- Weight, coil before the blow, twist, dodge, follow-through, a charged last punch with a close-up. A team fights as a team.
+- Knees bend the right way; toes never point down; no foot, cape or weapon goes through the ground or a body. Nobody is cut off at the edge.
+- Capes, hair and scarves move like real cloth, after the body.
+- Ground breaks, craters and rubble fall with real weight; the ground trembles when something huge comes.
+- Camera smooth. Different hit effects, not the same one again; the cracked screen once per film.
+## Picture
+- No gloss, no lines or swirls as decoration over the picture, no digital glitch. Going back in time = ink and paper.
+- Smoke is solid, without holes of sky, and softens away as a whole.
+- Nothing floats: boots, swords and lids are held, thrown or lying. Loose boots are tied as a pair.
+- Dark contact shadow under every foot and body. Sunbeams, dust and a veil of air in every big place.
+- Attack names made of the attack itself, never like a strip stuck on.
+- Titles readable: no flame over a letter, still for 1.2 to 1.8 seconds. The word that matters turns gold when said.
+## Sound
+- Real songs and catchy fight music, another piece for every fight. Music 30 %, everything else 70 %; the music steps back for effects and words.
+- Real recordings for effects, each with its credit. Nothing shrill, no gasps.
+- Voices like real people, with the feeling of that second: quiet ones near, loud ones rough, never flat, never the same twice. Main hero goofy, the woman who cares for him warm and motherly.
+- Silence just before the greatest stroke. A voice never covers a great stroke: the cut waits for the word.
+## Work
+- Free and allowed only (CC0, CC BY, OFL), names in the description. No credits spent without a yes.
+- Send each section when it is done, up to 4 minutes of film so far in one video, to check and improve.
+
+The lists: `STYLE_2D_LIST.md` (picture), `VOICE_LIST.md`, `PRODUCTION_LIST.md` (before it goes out), `RULES.md` (fights, weapons, music), `STYLE_3D_LIST.md` (only if we ever go 3D).

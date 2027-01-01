@@ -1,9 +1,9 @@
 # Section 2 of SCRIPT.md, "Everything except fighting": deaths 3, 7, 12, 19, 26, 33, 41, then the fiftieth morning. Places, people, bell: part1.py.
 #   python3 part2.py check | still T out.png | sheet out.png [shot ...] | part k out.mp4 [n] | mix out.wav
-import wave
 from functools import lru_cache
 import part1
 from part1 import *
+import wave   # after the star: one of its names is wave too
 LN2 = json.load(open(f'{D9}/lines2.json')); _d2 = f'{D9}/voice2/dur.json'; REC2 = os.path.exists(_d2); D2 = json.load(open(_d2)) if REC2 else [round(.15 + .38 * len(l['text'].replace('|', ' ').split()), 2) for l in LN2]
 @lru_cache(None)
 def _wav2(i): w = wave.open(f'{D9}/voice2/{i:02d}.wav'); a = np.abs(np.frombuffer(w.readframes(w.getnframes()), np.int16)).astype(float); return a, w.getframerate(), a.max()
@@ -34,7 +34,7 @@ def hides(c, u, q, T):   # the lid looks left, the lid goes down, the barrel sha
     up = ease(q / .3) * (1 - ease((q - 1.15) / .16)); j = .9 * np.sin(q * 46) * (q > 1.35); barrel(c, V, BX + j, 0, 1); sunk(c, V, BX, 0, 54, 62 - 38 * up, lambda: act(c, V, 'tobin', BX - 2 + j, -1, T, 0, AN.DAY, 0, mood='peep' if q < .75 else 'dread9', look=(.8, .1) if q > .5 else (-.6, .1), nh=(9, 40), fh=(2, 40)))
     barrel(c, V, BX + j)
     with world(c, V, BX + j, -2) as p: lid(p, 2, 57 + 23 * up + 1.5 * (up > 0), 9 * up)
-    with big(c) as p: [FX.puffs(p, *V.at((-190 + 144 * ease(t / 2.2) + 14, 2), 26), 16 * V.s, (q - t) / .4, 6, i, 0, .2, SAND9) for i, t in enumerate((.3, .75, 1.2, 1.65, 2.1)) if 0 < q - t < .4]
+    with big(c) as p: [cloud9(p, *V.at((-190 + 144 * ease(t / 2.2) + 14, 2), 26), 16 * V.s, (q - t) / .4, 6, i, 0, .2, SAND9) for i, t in enumerate((.3, .75, 1.2, 1.65, 2.1)) if 0 < q - t < .4]
     OA.shake(.7 * (abs(np.sin(q * 7)) ** 8) * (q < 2.2))
 def inside(c, u, q, T):   # from the bottom of the barrel: the lid goes away, and there he is
     o = ease((q - .35) / .35); V = aim(0, 116 - 3 * ease((q - .7) / .5), 3.7 + .25 * u, 118); c.save(); c.scale(4, 4); rad(c, 300, 40, 260, ('fffbe0', 'ffe6a0', '9cd4ec', '5494c8'), [0, .2, .6, 1.]); c.restore(); act(c, V, 'corvin', lerp(50, 16, ease((q - .55) / .4)), -1, T, 0, SHADE, 0, lean=10, head=6 + 12 * ease((q - 1.0) / .3), nh=(20, 60), fh=(12, 50), wind=.1)
@@ -54,9 +54,11 @@ THR = [(0., dict(nh=(-12, 115), fh=(18, 97), lean=-9)), (.10, dict(nh=(-12, 115)
 def morning7(c, u, q, T):   # with his eyes: boots, straight at us
     h = np.exp(-max(0, q - .44) * 5) * (q > .44); c.translate(960, 540); c.rotate(float(-7 * h)); c.scale(1 + .14 * h, 1 + .14 * h); c.translate(-960, -540); V = aim(16 - 4 * u, 58, 2.9, 138); loft(c, V, T, 4); thr = seq(THR, q); thr = {k: ((v[0], v[1] - 33) if isinstance(v, tuple) else v) for k, v in thr.items()}; hatch(c, V, T, **{**thr, 'hip': (0, 45), 'nh': (thr['nh'][0], thr['nh'][1]), 'fh': (thr['fh'][0], thr['fh'][1])}, mood='talk_e' if says(0, T) else 'joy', look=(.7, -.2), head=3 * np.sin(q * 6))
     with world(c, V, 0, -20) as p:
+        PR = []
         for i, dt in enumerate((0., .09)):
             t = q - .18 - dt; k = t / .26
-            if 0 < k < 1.1: boot9(p, lerp(HX9 - 30, -66 - 14 * i, k), lerp(58, 34, k) + 20 * k * (1 - k), 900 * t + 80 * i, lerp(.9, 3.4, k))
+            if 0 < k < 1.1: PR.append((lerp(HX9 - 30, -66 - 14 * i, k), lerp(58, 34, k) + 20 * k * (1 - k), 900 * t + 80 * i, lerp(.9, 3.4, k)))
+        len(PR) == 2 and lace(p, top9(*PR[0]), top9(*PR[1]), 9); [boot9(p, *z) for z in PR[::-1]]
     if 0 <= q - .44 < .25:
         with big(c) as p: FX.star(p, 130, 150, 90, (q - .44) / .25, FX.STAR, 4)
     OA.shake(OA.pulse(q, .44, 1.6, 8))
@@ -66,12 +68,15 @@ def morning12(c, u, q, T):   # his face, and the sole of a boot
     OA.shake(OA.pulse(q, hit, 1.5, 8))
 def morning19(c, u, q, T):   # he has learned: a hand comes up and catches it
     V = aim(-16, 50, 2.5, 140); loft(c, V, T, 2); straw(c, V, BED + 14, 76, 15, 10, 2); k = ease((q - .14) / .14); act(c, V, 'tobinb', BED, 1, T, 0, AN.DAY, .2, **dict(SIT, lean=-8, nh=(lerp(-14, 24, k), lerp(20, 68, k)), mood='sleep', head=-6)); straw(c, V, BED + 34, 46, 9, -12, 5); hatch(c, V, T, hip=(0, 45), nh=(30, 78), fh=(-6, 50), lean=12 - 8 * ease(q / .5), mood='talk_e' if says(2, T) else 'shock', look=(.7, 0))
-    with world(c, V, 0, -4) as p: f = float(np.clip(q / .27, 0, 1)); boot9(p, lerp(20, BED + 25, f), lerp(66, 67, f) + 20 * f * (1 - f), 120 - 420 * f, .9); g = float(np.clip((q - .1) / .34, 0, 1)); boot9(p, lerp(30, BED - 24, g), lerp(60, 78, g) + 24 * g * (1 - g), 500 * g, .9) if g < 1 else boot9(p, BED - 24 - 8 * (q - .44), 78 - 290 * (q - .44) ** 2, 500 + 200 * (q - .44), .9)
+    with world(c, V, 0, -4) as p:   # he has one, the other one swings on the lace and hits the back of his hand
+        f = float(np.clip(q / .27, 0, 1)); a_ = (lerp(20, BED + 25, f), lerp(66, 67, f) + 20 * f * (1 - f), 330 - 360 * f); s = max(0, q - .27); w = np.radians(-72 + 150 * np.exp(-3 * s) * np.cos(9 * s)); tp = v2(*top9(*a_)); b_ = (lerp(34, tp[0] + 17 * np.cos(w), ease(q / .30)), lerp(60, tp[1] + 17 * np.sin(w), ease(q / .30)) + 10 * f * (1 - f), 200 * (1 - f) + 30 * np.exp(-3 * s) * np.cos(9 * s) * (s > 0)); pair9(p, a_, b_, sag=2)
 def morning26(c, u, q, T):   # nobody there any more: a hole in the straw, and a boot falls into it
     V = aim(BED + 20, 34, 3.6, 140); loft(c, V, T, 5); straw(c, V, BED + 16, 80, 18, 6, 2)
     with world(c, V, BED + 6, 0) as p: p.fill(p.path([(30 * np.cos(a), 15 + 4.5 * np.sin(a)) for a in np.linspace(0, 6.28, 20)], 1), M['straw'][0], .8)
     with world(c, V, 0, -4) as p:
-        for i, dt in enumerate((0., .10)): t = max(0, q - dt); k = min(1, t / .22); s = min(1, max(0, t - .22) / .2); boot9(p, lerp(40, BED - 6 + 26 * i, k), lerp(70, 18, k) + 9 * np.sin(np.pi * s), (500 * (k - 1)) - 30 + 80 * i, .9)
+        PR = []
+        for i, dt in enumerate((0., .06)): t = max(0, q - dt); k = min(1, t / .22); s = min(1, max(0, t - .22) / .2); PR.append((lerp(40, BED - 6 + 26 * i, k), lerp(70, 18, k) + 9 * np.sin(np.pi * s), (360 * (k - 1)) - 30 + 80 * i))
+        pair9(p, *PR)
 # ---- 7: he warns everybody
 def warns(c, u, q, T):
     V = View(GW + 12 + 6 * u, 12, 1.72 + .05 * u); arena(c, V, T, 1.5, .5); L = lambda i: 5 * abs(np.sin(q * 9 + i)); f = q * 11; act(c, V, 'tobin', GW - 62, 1, T, 0, hip=(1.5 * np.sin(f / 2), 43), lean=8 + 5 * np.sin(f / 2), nh=(24 + 8 * np.sin(f), 88 + 8 * np.cos(f)), fh=(18 - 9 * np.sin(f + 1), 84 - 9 * np.cos(f + 1)), nf=(-12, 0), ff=(12, 0), mood='call9' if f % 2 < 1.2 else 'dread9', look=(.6, .2), head=4 * np.sin(f))
@@ -91,7 +96,7 @@ def timber(c, u, q, T):   # it goes, and he goes with it
     act(c, V, 'tobin', 0, 1, T, 0, AN.DAY, 0, hold=huge(), ang=90 - 3 * k, nh=(12, 68 + 20 * k), fh=(13, 57 + 20 * k), hip=(-2 + 2 * k, 43 + 2 * k), lean=-5 + 5 * k, nf=(-12 + 14 * k, 0), ff=(11 - 5 * k, 0), mood='heave' if t < .2 else 'dread9', head=-8, wind=-.1); c.restore()
     h = t - .75
     with big(c) as p:
-        if h > 0: FX.ring(p, *V.at((150, 1)), 150 * V.s, h / .5, .16, SAND9); [FX.puffs(p, *V.at((x, 2)), 60 * V.s, h / .8, 9, i, .0, .25, SAND9, .4, .12) for i, x in enumerate((70, 130, 190, 240))]
+        if h > 0: FX.ring(p, *V.at((150, 1)), 150 * V.s, h / .5, .16, SAND9); [cloud9(p, *V.at((x, 2)), 60 * V.s, h / .8, 9, i, .0, .25, SAND9, .4, .12) for i, x in enumerate((70, 130, 190, 240))]
     FX.shadow(AN.Pen(c), (X + 4) * 4, Y * 4, 24 * V.s * 4, .3 * (1 - k)); OA.shake(OA.pulse(q, FA + .40, 4., 5))
 # ---- 19: four cows
 SPOT = ([(-22, 52, 9, 7), (6, 46, 11, 8), (-4, 60, 6, 4)], [(-14, 48, 12, 8), (14, 55, 7, 6)], [(-20, 45, 8, 6), (2, 56, 10, 6), (18, 44, 6, 6)], [(-10, 55, 11, 6), (12, 46, 8, 7)])
@@ -133,11 +138,11 @@ def ridden(c, V, x, T, ph, pitch=0., **p):   # horse and man on the slope they a
     h1, h2 = HL_(x - 38), HL_(x + 34); X, Y = V.at((x, min(HL_(x), (h1 + h2) / 2 + 1))); Y0 = V.at((x, 0))[1]; a = np.degrees(np.arctan((h2 - h1) / 72)) + pitch; c.save(); c.translate(4 * X, 4 * Y); c.rotate(float(-a)); c.translate(-4 * X, -4 * Y0); k = KIT['tobin']; old = M['skin']; M['skin'] = SR.WHO3['tobin'][0]; AN.HOOD[0] = 0; SR.rider(c, V, 'tobin', x, T, ph, under=k['under'], over=k['over'], **p); M['skin'] = old; c.restore()
 def rides(c, u, q, T):   # three hills, laughing into the wind. He looks back: nothing
     x = 215 * q; V = View(x + 26 - 20 * u, 2, 1.3); land(c, V, T); b = ease((q - 1.65) / .2) ; g = x / SR.GSTEP; SR.GALLOP[0] = 1; ridden(c, V, x, T, g, 5 * np.sin(2 * np.pi * (g + .15)), mood='ha' if q < 1.65 and q * 3.5 % 1 < .6 else 'laugh9' if q < 1.65 else 'peep' if q < 2.3 else 'smug', look=(.5, .2) if b < .5 else (-1, .1), head=-9 * (1 - b) + 6 * b, lean=14 - 20 * b, wind=1.2); SR.GALLOP[0] = 0
-    with big(c) as p: FX.streaks(p, q, 0, 9, a=.5); [FX.puffs(p, *V.at((a, HL_(a) + 2)), 18 * V.s, (q - a / 215 - .1) / .45, 5, int(abs(a)), -.5, .2, ((70, 110, 60), (120, 170, 90), (170, 210, 120), (220, 240, 170))) for a in np.arange(0, x, 34) - 30 if 0 < (q - a / 215 - .1) < .45]
+    with big(c) as p: FX.streaks(p, q, 0, 9, a=.5); [cloud9(p, *V.at((a, HL_(a) + 2)), 18 * V.s, (q - a / 215 - .1) / .45, 5, int(abs(a)), -.5, .2, ((70, 110, 60), (120, 170, 90), (170, 210, 120), (220, 240, 170))) for a in np.arange(0, x, 34) - 30 if 0 < (q - a / 215 - .1) < .45]
 def ahead(c, u, q, T):   # he looks forward
     s = 1 - ease(q / .75); x1 = 58 * np.pi * 3.2 ; x = x1 - 105 * s; V = View(x1 + 52, 0, 1.2 + .06 * u); land(c, V, T); kx = x1 + 138; Y = HL_(kx); c.save(); c.translate(0, -4 * Y * V.s); act(c, V, 'corvin', kx, -1, T, 0, ang=-132, nh=(-6, 51), wind=.35, head=6); c.restore(); r = np.sin(np.clip((q - .2) / .9, 0, 1) * np.pi)
     ridden(c, V, x, T, .30 + .12 * (1 - s), 17 * r, hl=14 * r, mood='shock' if q > .3 else 'smug', look=(.9, .3), lean=-14 * r, head=-6 * r, wind=.9 * s + .1)
-    with big(c) as p: 0 < q - .1 < .9 and FX.puffs(p, *V.at((x + 34, HL_(x + 34) + 1)), 44 * V.s, (q - .1) / .9, 12, 3, .5, .2, ((70, 110, 60), (120, 170, 90), (170, 210, 120), (220, 240, 170)), .3, .12)
+    with big(c) as p: 0 < q - .1 < .9 and cloud9(p, *V.at((x + 34, HL_(x + 34) + 1)), 44 * V.s, (q - .1) / .9, 12, 3, .5, .2, ((70, 110, 60), (120, 170, 90), (170, 210, 120), (220, 240, 170)), .3, .12)
 # ---- 33: he simply asks
 def asks(c, u, q, T):
     V = aim(2, 90, 2.28 + .12 * u, 126); arena(c, V, T, 5, .03, 9.); act(c, V, 'corvin', 52, -1, T, 4, nh=(-4, 51), ang=-128, head=7, wind=.2); t = says(3, T); act(c, V, 'tobin', -48, 1, T, 0, nh=(lerp(10, 20, ease((q - .3) / .3)), lerp(46, 56, ease((q - .3) / .3))), fh=(lerp(-3, 9, ease((q - .3) / .3)), lerp(41, 50, ease((q - .3) / .3))), lean=-4, head=-9, mood='small9' if t else 'guilt' if q < .4 else 'hm', look=(.6, .9)); sun_side(c)
@@ -173,7 +178,9 @@ SITE = dict(hip=(0, 14), nf=(20, 3), ff=(25, 2), nh=(22, 30), fh=(19, 26), lean=
 def stays(c, u, q, T):   # the boots come. He doesn't
     V = aim(-16, 58, 1.72 + .06 * u, 136); loft(c, V, T, .8); straw(c, V, BED + 14, 82, 15, 10, 2); act(c, V, 'tobinb', BED, -1, T, 0, DAWN, .1, **LAIN, mood='flat_', look=(.0, .6)); straw(c, V, BED + 34, 60, 7, -14, 5); thr = seq(THR, q - .25); k = ease((q - 1.5) / .5); hatch(c, V, T, hip=(0, 45), nh=(lerp(thr['nh'][0], 14, k), thr['nh'][1] - 33 - 6 * k), fh=(thr['fh'][0], thr['fh'][1] - 33), lean=thr['lean'], mood='warm' if q < 1.3 else 'unsure', look=(.7, -.4), head=9 * k)
     with world(c, V, 0, -18) as p:
-        for i, dt in enumerate((0., .13)): t = q - .43 - dt; k = t / .42; e = min(1, max(0, t - .42) / .22); 0 < k and boot9(p, lerp(HX9 - 30, BED + 69 + 19 * i, min(1, k)) - 8 * e, lerp(50, 9, min(1, k)) + 26 * min(1, k) * (1 - min(1, k)) + 7 * np.sin(np.pi * e), 600 * (min(1, k) - 1) - 90 * i, .9)
+        PR = []
+        for i, dt in enumerate((0., .06)): t = q - .43 - dt; k = min(1, t / .42); e = min(1, max(0, t - .42) / .22); rr = 360 * (k - 1) + 88 * i; 0 < k and PR.append((lerp(HX9 - 30, BED + 62 + 19 * i, k) - 8 * e, lerp(50, rest9(rr), k) + 26 * k * (1 - k) + 6 * np.sin(np.pi * e), rr))
+        len(PR) == 2 and pair9(p, *PR)
     dawn(c)
 def seat(c, V, T, x, **p): sunk(c, V, 0, 8, -1, 0, lambda: act(c, V, 'elin', x, -1, T, 14, DAWN, .1, **p))   # her apron ends where the straw begins
 def sits(c, u, q, T):   # she has never done that before
@@ -191,14 +198,14 @@ def first(c, u, q, T):   # he looks at it properly for the first time
     with big(c) as p: g = ease((q - 1.0) / 1.4); beam(p, [(40, -20), (190, -20), (470, 300), (190, 300)], (255, 226, 150), .24 * g, 14); PL.bokeh(p, T, 0, (255, 232, 170), 34, .9 * g)
     dawn(c, .26 * (1 - .8 * ease((q - 1.0) / 1.4)))
 # ---- the clock
-S2 = [('hides', 2.55, hides), ('inside', 1.7, inside), ('b3', 1.0, ring(3)), ('m7', max(1.15, D2[0] + .3), morning7), ('warns', 1.7, warns), ('longest', 2.7, longest), ('b7', 1.0, ring(7, 1.1)), ('m12', max(.75, D2[1] + .1), morning12), ('proud12', .95, proud12), ('timber', 2.35, timber), ('b12', 1.0, ring(12)), ('m19', max(.7, D2[2] + .25), morning19), ('cows', 2.5, cows), ('points', 1.35, points), ('b19', 1.0, ring(19)), ('m26', .65, morning26), ('rides', 2.75, rides), ('ahead', 1.45, ahead), ('b26', 1.0, ring(26)), ('asks', .5 + D2[3] + .5, asks), ('tilts', 2.0, tilts), ('b33', 1.0, ring(33)), ('digs', 1.5, digs), ('admires', 2.9, admires), ('b41', 1.0, ring(41)), ('b50', 1.5, ring(50, 1., 1.5)), ('stays', 2.8, stays), ('sits', 1.7, sits), ('lost', D2[4] + .7, lost), ('fifty', D2[5] + 1.0, fifty), ('good', D2[6] + .8, good), ('gives', 2.0, gives), ('first', 3.2, first)]
+S2 = [('hides', 2.55, hides), ('inside', 1.7, inside), ('b3', 1.0, ring(3)), ('m7', max(1.15, D2[0] + .12), morning7), ('warns', 1.7, warns), ('longest', 2.7, longest), ('b7', 1.0, ring(7, 1.1)), ('m12', max(.75, D2[1] + .1), morning12), ('proud12', .95, proud12), ('timber', 2.35, timber), ('b12', 1.0, ring(12)), ('m19', max(.7, D2[2] + .25), morning19), ('cows', 2.5, cows), ('points', 1.35, points), ('b19', 1.0, ring(19)), ('m26', .65, morning26), ('rides', 2.75, rides), ('ahead', 1.45, ahead), ('b26', 1.0, ring(26)), ('asks', .5 + D2[3] + .5, asks), ('tilts', 2.0, tilts), ('b33', 1.0, ring(33)), ('digs', 1.5, digs), ('admires', 2.9, admires), ('b41', 1.0, ring(41)), ('b50', 1.5, ring(50, 1., 1.5)), ('stays', 2.8, stays), ('sits', 1.7, sits), ('lost', D2[4] + .7, lost), ('fifty', D2[5] + 1.0, fifty), ('good', D2[6] + .8, good), ('gives', 2.0, gives), ('first', 3.2, first)]
 NM2 = [s[0] for s in S2]; T2 = np.cumsum([0] + [s[1] for s in S2]); LEN2 = float(T2[-1]); st2 = lambda n: float(T2[NM2.index(n)]); n2 = lambda n: S2[NM2.index(n)][1]
 SAY2 = [(st2('m7') + .1, 0), (st2('m12') + .05, 1), (st2('m19') + .1, 2), (st2('asks') + .5, 3), (st2('lost') + .3, 4), (st2('fifty') + .35, 5), (st2('good') + .25, 6)]; AT_ = {i: t for t, i in SAY2}
 def final2(T):
     i = min(len(S2) - 1, int(np.searchsorted(T2, T + 1e-6, 'right') - 1)); NM.NOW[0] = None; o = OA.shot(S2[i][2], T - T2[i], S2[i][1], T, T, i)
     for t, j in SAY2:
         if t <= T < min(t + D2[j] + .25, T2[np.searchsorted(T2, t, 'right')] if j < 3 else 1e9):
-            P_ = LN2[j]['text'].split('|'); n = np.cumsum([len(p) for p in P_]) / sum(map(len, P_)) * D2[j]; s = P_[min(len(P_) - 1, int(np.searchsorted(n, T - t, 'right')))].strip(); S = AN.surface(); c = S.getCanvas(); c.drawImage(skia.Image.fromarray(np.dstack([o, np.full(o.shape[:2], 255, np.uint8)]), colorType=skia.kRGBA_8888_ColorType), 0, 0); PL.text(c, s, 'AlegreyaSans-ExtraBold.ttf', 62, 960, 1030, INK9[LN2[j]['who']], (8, 8, 22), 13); o = np.asarray(S.toarray())[..., 2::-1].copy()
+            P_ = LN2[j]['text'].split('|'); n = np.cumsum([len(p) for p in P_]) / sum(map(len, P_)) * D2[j]; s = P_[min(len(P_) - 1, int(np.searchsorted(n, T - t, 'right')))].strip(); S = AN.surface(); c = S.getCanvas(); c.drawImage(skia.Image.fromarray(np.dstack([o, np.full(o.shape[:2], 255, np.uint8)]), colorType=skia.kRGBA_8888_ColorType), 0, 0); i_ = min(len(P_) - 1, int(np.searchsorted(n, T - t, 'right'))); t_ = n[i_ - 1] if i_ else 0; cap9(c, s, INK9[LN2[j]['who']], T - t - t_, n[i_] - t_); o = np.asarray(S.toarray())[..., 2::-1].copy()
     return o
 def check2(): a = sorted(SAY2); bad = [(x, y) for (t, x), (u, y) in zip(a, a[1:]) if t + D2[x] > u - .1]; print('ok' if not bad else ('voices overlap', bad), round(LEN2, 2), 's'); print([(n, round(float(t), 2)) for n, t in zip(NM2, T2)]); return bool(bad)
 if __name__ == '__main__':
