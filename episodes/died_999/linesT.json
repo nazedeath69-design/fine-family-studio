@@ -1,0 +1,158 @@
+[
+ {
+  "who": "tobin",
+  "text": "Ellin!",
+  "say": "Ellin!",
+  "act": "A goofy young man of nineteen, shouts his friend's name in sudden fear for her, full chest voice, loud, the voice breaks on the last syllable",
+  "voice": "tobin",
+  "tag": "1f",
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "who": "tobin",
+  "text": "Ellin! No!",
+  "say": "Ellin! No!",
+  "act": "A goofy young man of nineteen, screams desperately across a big arena, panicked, as loud as he can, voice cracking",
+  "voice": "tobin",
+  "tag": "1f2",
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "who": "tobin",
+  "text": "Oh no.",
+  "say": "Oh no.",
+  "act": "A goofy young man of nineteen, very small voice, almost a whisper, the smile dies in the middle of the line, going from warm to cold",
+  "voice": "tobin",
+  "tag": "5r",
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "who": "tobin",
+  "text": "Oh... no.",
+  "say": "Oh... no.",
+  "act": "A goofy young man of nineteen, frozen with disbelief, the voice rises on the first word and drops down on the second, trembling a little",
+  "voice": "tobin",
+  "tag": "5f",
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "who": "tobin",
+  "text": "Why me?",
+  "say": "Why me?",
+  "act": "A goofy young man of nineteen, very quiet and honest, no joke any more, close to the microphone, the voice trembles a little on the last word",
+  "voice": "tobin",
+  "tag": "3r",
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "who": "tobin",
+  "text": "Why... me?",
+  "say": "Why... me?",
+  "act": "A goofy young man of nineteen, at the end of his strength, tired and hurt, the voice cracks on the last word, rising question",
+  "voice": "tobin",
+  "tag": "3f",
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "who": "elin",
+  "text": "You look... like you've already lost.",
+  "say": "You look... like you've already lost.",
+  "act": "A warm young woman with a low, motherly voice, almost whispering, close to the microphone, gentle, worried, hiding it behind a small smile",
+  "voice": "elin",
+  "tag": "4r",
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "who": "elin",
+  "text": "You look like you've already lost.",
+  "say": "You look like you've already lost.",
+  "act": "A warm young woman with a low, motherly voice, soft and slow, sad for him, tender, the voice drops warmly at the end of the line",
+  "voice": "elin",
+  "tag": "4f",
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "who": "tobin",
+  "text": "Fifty times.",
+  "say": "Fifty times.",
+  "act": "A goofy young man of nineteen, hollow, completely flat, no melody, exhausted, staring at the ceiling, low creaky voice",
+  "voice": "tobin",
+  "tag": "5r2",
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "who": "tobin",
+  "text": "Fifty... times.",
+  "say": "Fifty... times.",
+  "act": "A goofy young man of nineteen, close to tears but hiding it, tight throat, quiet, a tremble in the voice, slow",
+  "voice": "tobin",
+  "tag": "5f2",
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "who": "elin",
+  "text": "Good. Then you know... fifty ways that don't work.",
+  "say": "Good. Then you know... fifty ways that don't work.",
+  "act": "A warm young woman with a low, motherly voice, quiet and calm, close to the microphone, warm and sure, a smile grows through the line",
+  "voice": "elin",
+  "tag": "6r",
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "who": "elin",
+  "text": "Good! Then you know... fifty ways that don't work.",
+  "say": "Good! Then you know... fifty ways that don't work.",
+  "act": "A warm young woman with a low, motherly voice, tender and proud of him, brightens up at the first word, then slow and soft like a secret",
+  "voice": "elin",
+  "tag": "6f",
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ }
+]

@@ -1,9 +1,89 @@
 [
-{"who": "elin", "text": "Up, sixty-four!", "say": "Up, sixty-four!", "act": "Warm, low, motherly, cheerful in the morning, quick lively pace, a smile in every word", "voice": "elin", "seeds": [4, 5, 6, 7]},
-{"who": "elin", "text": "Up, sixty\u2014", "say": "Up, sixty", "act": "A mother calls warmly up the stairs in her low clear voice, quick", "voice": "elin", "seeds": [4, 5, 6, 7]},
-{"who": "elin", "text": "Up!", "say": "Up!", "act": "A mother calls warmly up the stairs in her low clear voice, quick", "voice": "elin", "seeds": [4, 5, 6, 7]},
-{"who": "tobin", "text": "Why me?", "say": "Why me?", "act": "A goofy young man of nineteen, relaxed everyday speaking voice, not loud, honest for once, small and tired, really wants to know", "voice": "tobin", "seeds": [1, 2, 3]},
-{"who": "elin", "text": "You look like you've already lost.", "say": "You look like you've already lost.", "act": "Soft, low, motherly, quiet, sitting close, worried but teasing a little", "voice": "elin", "seeds": [1, 2, 3]},
-{"who": "tobin", "text": "Fifty times.", "say": "Fifty times.", "act": "A goofy young man of nineteen, relaxed everyday speaking voice, not loud, flat and tired, lying on his back, dry", "voice": "tobin", "seeds": [1, 2, 3]},
-{"who": "elin", "text": "Good.|Then you know fifty ways that don't work.", "say": "Good. Then you know fifty ways that don't work.", "act": "Soft, low, warm, tender and practical, sitting close, a smile that grows, as if it were the simplest thing in the world", "voice": "elin", "seeds": [1, 2, 3]}
+ {
+  "who": "elin",
+  "text": "Up you get, sixty-four!",
+  "say": "Up you get, sixty-four!",
+  "act": "Warm, low, motherly, cheerful in the morning, quick lively pace, a smile in every word",
+  "voice": "elin",
+  "seed": 3,
+  "energy": 7,
+  "feels": "another good morning",
+  "soft": "A warm motherly young woman with a low clear voice, natural, lively, quick, cheerful, a smile in every word",
+  "full": "A warm motherly young woman with a low clear voice, natural, bright and singing, loud and happy, calls up the stairs"
+ },
+ {
+  "who": "elin",
+  "text": "Up, sixty—",
+  "say": "Up, sixty",
+  "act": "A mother calls warmly up the stairs in her low clear voice, quick",
+  "voice": "elin",
+  "seed": 5,
+  "pause": 0.1,
+  "energy": 7,
+  "feels": "no time",
+  "soft": "A warm motherly young woman with a low clear voice, natural, calls quickly up the stairs, in a hurry",
+  "full": "A warm motherly young woman with a low clear voice, natural, calls loudly up the stairs, in a great hurry, clipped"
+ },
+ {
+  "who": "elin",
+  "text": "Up!",
+  "say": "Up!",
+  "act": "A mother calls warmly up the stairs in her low clear voice, quick",
+  "voice": "elin",
+  "seed": 1,
+  "energy": 8,
+  "feels": "up, now",
+  "soft": "A warm motherly young woman with a low clear voice, natural, one short bright call",
+  "full": "A warm motherly young woman with a low clear voice, natural, one short loud call, commanding and loving"
+ },
+ {
+  "who": "tobin",
+  "text": "Why me?",
+  "say": "Why me?",
+  "act": "A goofy young man of nineteen, relaxed everyday speaking voice, not loud, honest for once, small and tired, really wants to know",
+  "voice": "tobin",
+  "seed": 3,
+  "energy": 2,
+  "feels": "he wants to know it, really",
+  "soft": "A goofy young man of nineteen, natural speaking voice, chest voice, very quiet and honest, slow, no joke left, the voice goes up at the end and hangs in the air",
+  "full": "A goofy young man of nineteen, natural speaking voice, chest voice, very quiet, fragile, the voice trembles on the last word, close to tears but holding it"
+ },
+ {
+  "who": "elin",
+  "text": "You look like you've already lost.",
+  "say": "You look... like you've already lost.",
+  "act": "Very slow and soft, low, motherly, quiet, sitting close, worried but teasing a little",
+  "voice": "elin",
+  "seed": 4,
+  "pause": 0.6,
+  "energy": 2,
+  "feels": "she sees how bad it is",
+  "soft": "A warm motherly young woman with a low clear voice, natural, very close to the microphone, slow, soft and low, tender, a little sad",
+  "full": "A warm motherly young woman with a low clear voice, natural, almost a whisper, slow, soft, the voice a little unsteady, tender"
+ },
+ {
+  "who": "tobin",
+  "text": "Fifty times.",
+  "say": "Fifty times.",
+  "act": "A young man answers quickly, short and dry, tired, low voice, clipped",
+  "voice": "tobin",
+  "seed": 5,
+  "energy": 1,
+  "feels": "empty",
+  "soft": "A goofy young man of nineteen, natural speaking voice, chest voice, hollow, exhausted, low creaky voice, no melody at all",
+  "full": "A goofy young man of nineteen, natural speaking voice, chest voice, exhausted, slow, low and rough, breaks a little on the first word"
+ },
+ {
+  "who": "elin",
+  "text": "Good.|Then you know fifty ways that don't work.",
+  "say": "Good. Then you know... fifty ways that don't work.",
+  "act": "Slow, soft, low, warm and tender, sitting close, a smile that grows, as if it were the simplest thing in the world",
+  "voice": "elin",
+  "seed": 4,
+  "pause": 0.6,
+  "energy": 3,
+  "feels": "I am not giving up on you",
+  "soft": "A warm motherly young woman with a low clear voice, natural, first word short and sure, a pause, then slow, soft and warm, a smile that grows",
+  "full": "A warm motherly young woman with a low clear voice, natural, first word firm and surprising, a long pause, then very tender, close to the microphone, the last words sure and proud"
+ }
 ]

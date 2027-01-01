@@ -7,7 +7,11 @@
   "voice": "tobin",
   "tell": 1,
   "seed": 6,
-  "pause": 0.09
+  "pause": 0.09,
+  "energy": 4,
+  "feels": "he still cannot believe it, so he jokes",
+  "soft": "A goofy young man of nineteen, natural speaking voice, chest voice, close to the microphone, calm and a little hollow, tells it like a small silly thing, the pitch falls on the last word",
+  "full": "A goofy young man of nineteen, natural speaking voice, chest voice, starts bright and cheerful, then on the last word the voice drops low and flat, no smile left"
  },
  {
   "who": "tobin",
@@ -17,7 +21,11 @@
   "voice": "tobin",
   "tell": 1,
   "seed": 5,
-  "pause": 0.38
+  "pause": 0.38,
+  "energy": 5,
+  "feels": "why me, of all people",
+  "soft": "A goofy young man of nineteen, natural speaking voice, chest voice, dry disbelief, speaks the first sentence lightly, then repeats the number slower, lower and quieter",
+  "full": "A goofy young man of nineteen, natural speaking voice, chest voice, really outraged and funny, stresses the number, then repeats it slowly, nearly a whisper, shaking his head"
  },
  {
   "who": "tobin",
@@ -26,7 +34,11 @@
   "act": "A goofy young man of nineteen, relaxed everyday speaking voice, not loud, deadpan, a small pause before the last word, self-mocking",
   "voice": "tobin",
   "tell": 1,
-  "seed": 6
+  "seed": 6,
+  "energy": 4,
+  "feels": "fear under the joke",
+  "soft": "A goofy young man of nineteen, natural speaking voice, chest voice, quick and light, a held pause, then the last word very small and quiet, the voice goes up like a question",
+  "full": "A goofy young man of nineteen, natural speaking voice, chest voice, tells it fast, stops, swallows, and the last word comes out tiny and shaky"
  },
  {
   "who": "tobin",
@@ -34,7 +46,11 @@
   "say": "Ellin!",
   "act": "A young man shouts to his friend across a field, desperate, chest voice, short",
   "voice": "tobin",
-  "seed": 7
+  "seed": 7,
+  "energy": 9,
+  "feels": "do not take her",
+  "soft": "A goofy young man of nineteen, natural speaking voice, chest voice, shouts a name across a field, desperate, the voice breaks",
+  "full": "A goofy young man of nineteen, natural speaking voice, chest voice, screams a name with all his strength, pure fear for somebody he loves, the voice cracks"
  },
  {
   "who": "elin",
@@ -42,7 +58,11 @@
   "say": "Up you get, sixty-four! Big day, love. Try not to die.",
   "act": "Warm, low, motherly, lively morning pace, gently teasing, a smile in every word",
   "voice": "elin",
-  "seed": 6
+  "seed": 6,
+  "energy": 6,
+  "feels": "she is worried and hides it behind a smile",
+  "soft": "A warm motherly young woman with a low clear voice, natural, lively morning warmth, teasing, a smile in every word, the last sentence softer, a little worried underneath",
+  "full": "A warm motherly young woman with a low clear voice, natural, bright and singing, proud of him, then the last sentence suddenly gentle and serious, close to the microphone"
  },
  {
   "who": "tobin",
@@ -50,7 +70,11 @@
   "say": "Oh no.",
   "act": "A goofy young man of nineteen, relaxed everyday speaking voice, not loud, small and flat, slowly understanding that it is all happening again",
   "voice": "tobin",
-  "seed": 7
+  "seed": 7,
+  "energy": 2,
+  "feels": "he understands",
+  "soft": "A goofy young man of nineteen, natural speaking voice, chest voice, hollow, very small and flat, each word slower than the one before",
+  "full": "A goofy young man of nineteen, natural speaking voice, chest voice, the voice trembles, very quiet, trailing off as he slowly understands"
  },
  {
   "who": "corvin",
@@ -58,6 +82,10 @@
   "say": "One.",
   "act": "Very deep, very quiet, sad, almost only for himself",
   "voice": "corvin",
-  "seed": 3
+  "seed": 3,
+  "energy": 1,
+  "feels": "grief he keeps in",
+  "soft": "Very deep, very quiet, tight throat, holding back grief, almost only for himself",
+  "full": "Very deep, nearly a whisper, slow, trembling a little with old grief"
  }
 ]
