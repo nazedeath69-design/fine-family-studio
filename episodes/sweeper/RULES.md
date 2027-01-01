@@ -64,6 +64,7 @@ Short rules from the research, and where each one lives in the code. ✔ = page 
 | a wedding dance, 3/4 | `waltz_witches`: one bar = 1.800 s exactly, soft from bar 24, loud from bar 32; cut on the bar |
 | a feast, merry | `feast_king` |
 | mystery, something is wrong | `threat_drone`, `suspense` |
+| a fight cut to a beat of .5 s | `battle_120`: 120 beats a minute, starts on a beat |
 | a normal fight | `fight_commodus`, `fight_drums` |
 | the boss appears, boss fight | `boss_descent`, `boss_loop`, `boss_battle` |
 | victory, the hero of the song | `heroic_arcana`, `climax_anthem` |

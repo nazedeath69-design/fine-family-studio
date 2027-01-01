@@ -11,15 +11,27 @@ ru7 = lambda c, V, x, d, p, T, z=0., tone=NIGHT7, **k: who(c, V, 'runa', x, d, d
 ON_ = dict(nf=(-7, 0), ff=(7, 0)); legs_ = lambda w: {a: w[a] for a in ('hip', 'nf', 'ff')}
 # ---- the roof
 RTONE = (((255, 190, 120), .08), ((50, 60, 140), .22), ((12, 14, 56), .40)); PL.RIM[RTONE] = (170, 196, 250)
-def town_(c, x, y, rx, ry, T, k, cam=0.):   # the whole city from up here; k 0..1 = how much of the ring of lanterns hangs
-    L, b = lights6()
+@lru_cache(1)
+def town7():   # every light of the city and of the land round it: x, y on the plain (1 = where the houses stop standing close), and how bright. Nowhere does it simply end
+    L, b = lights6(); j = R_(77); w = np.hypot(*L.T)[:, None]; L = L * (1 + .30 * np.clip(w - .72, 0, 1) * j.exponential(1., (len(L), 1))); a, r = j.uniform(0, 2 * np.pi, 2600), .95 + j.exponential(.42, 2600); R7 = np.c_[r * np.cos(a), r * np.sin(a)]
+    V7 = np.concatenate([np.c_[x, y] + j.normal(0, 1, (n, 2)) * (.10, .07) for x, y, n in ((-1.9, .5, 60), (1.7, -.6, 50), (2.3, .5, 60), (-1.5, -.9, 40), (.5, 1.75, 60), (-2.7, -.1, 40))]); W = np.concatenate([np.c_[g * np.cos(a) + .05 * np.sin(5 * g + a), g * np.sin(a) + .05 * np.cos(4 * g + a)] for a in ROAD7 for g in (.95 + 1.9 * j.uniform(0, 1, 80) ** 1.5,)])
+    Z = np.concatenate([L, R7, V7, W]); return Z, np.concatenate([b * (1 - .45 * np.clip(np.hypot(*L.T) - .8, 0, 1)), j.uniform(0, .7, len(R7)), j.uniform(.3, .9, len(V7)), j.uniform(.2, .8, len(W))])
+ROAD7 = (.5, 1.15, 2.2, 2.95, 3.7, 4.5, 5.6)
+def town_(c, x, y, rx, ry, T, k, cam=0., eaves=1):   # the whole city from up here; k 0..1 = how much of the ring of lanterns hangs; eaves = roofs of our own hill in front of it
+    L, b = town7(); at = lambda u, v: (x + u * rx, y + v * ry)
     with big(c) as p:
-        O = lambda r, w=0.: p.path([(x + r * rx * np.cos(a), y + w + r * ry * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 61)[:-1]], 1); [p.stroke([(x + 1.1 * rx * np.cos(a), y + 1.1 * ry * np.sin(a)), (x + 2.6 * rx * np.cos(a), y + 2.6 * ry * np.sin(a) + 3 * np.sin(5 * a))], 1.6 * (1 + .6 * np.sin(a)), (62, 60, 126), .8) for a in (.5, 1.2, 2.3, 2.9, 3.6, 5.7)]; [p.dot(x + g * rx * np.cos(a), y + g * ry * np.sin(a), .7 + .3 * np.sin(a), (255, 200, 120), .8) for a, b in R_(3).uniform(0, 1, (60, 2)) * (6.28, 1) for g in (1.18 + 1.3 * b * b,)]; p.fill(O(1.13, 3), (10, 12, 44)); p.fill(O(1.11), (70, 62, 120)); p.fill(O(1.08), (40, 32, 78)); p.fill(O(.7), (52, 38, 82)); X = x + L[:, 0] * rx; Y = y + L[:, 1] * ry; tw = (b * 4).astype(int)
-        for i, (col, w) in enumerate((((150, 84, 60), .8), ((226, 140, 76), 1.), ((255, 196, 110), 1.2), ((255, 240, 196), 1.6))): m = tw == i; c.drawPoints(skia.Canvas.kPoints_PointMode, [skia.Point(float(u), float(v)) for u, v in zip(X[m], Y[m])], skia.Paint(AntiAlias=True, Color=C4(col, .62 + .1 * i + .05 * np.sin(T * 4 + i)), StrokeWidth=w, StrokeCap=skia.Paint.kRound_Cap))
-        for r, n, w, off in ((.97, 130, 1.5, 0.), (.50, 70, 1.1, .35)):
+        for r, a in ((2.2, .10), (1.7, .12), (1.35, .14), (1.1, .16), (.8, .16)): p.fill(p.path([at(r * np.cos(z) * (1 + .07 * np.sin(3 * z + 5 * r)), r * np.sin(z) * (1 + .07 * np.sin(4 * z + r))) for z in np.linspace(0, 2 * np.pi, 41)[:-1]], 1), (120, 74, 110), a)   # its light lies on the land
+        rv = [at(*z) for z in ((-3.4, -.55), (-2.3, -.15), (-1.35, .22), (-.6, .10), (.1, .34), (.8, .16), (1.5, .55), (2.4, .95), (3.6, 1.1))]; w = [ry * z for z in (.03, .05, .07, .08, .10, .10, .13, .18, .24)]
+        X, Y = x + L[:, 0] * rx, y + L[:, 1] * ry; tw = np.clip(b * 4, 0, 3).astype(int)
+        for i, (col, s_) in enumerate((((170, 96, 74), .8), ((230, 144, 80), 1.), ((255, 198, 112), 1.2), ((255, 240, 196), 1.6))): m = tw == i; c.drawPoints(skia.Canvas.kPoints_PointMode, [skia.Point(float(u), float(v)) for u, v in zip(X[m], Y[m])], skia.Paint(AntiAlias=True, Color=C4(col, .62 + .1 * i + .05 * np.sin(T * 4 + i)), StrokeWidth=s_, StrokeCap=skia.Paint.kRound_Cap))
+        p.fill(p.tube(rv, w), (20, 26, 84)); p.stroke([(a, e - .4 * z) for (a, e), z in zip(rv, w)], .7, (126, 120, 190), .5); [p.stroke([at(u, v - .13), at(u + .02, v + .16)], 1.3, (240, 180, 110), .9) for u, v in ((-.6, .10), (.1, .34), (.8, .16))]   # the river and its bridges
+        for r, n, w_, off in ((.97, 130, 1.5, 0.), (.50, 70, 1.1, .35)):
             for i in range(n):
                 z = abs(i / n - .5) * 2; h = np.clip((k - off) / (1 - off) * 1.1 - z, 0, .1) / .1
-                if h > 0: a = 2 * np.pi * (i / n) + np.pi * .5; u, v = x + r * rx * np.cos(a), y + r * ry * np.sin(a); s_ = w * (.75 + .35 * np.sin(a)); p.glow(u, v, 7 * s_, (255, 110, 50), .5 * h); p.dot(u, v, 1.7 * s_ * h, (255, 120, 56)); p.dot(u, v, .8 * s_ * h, (255, 226, 160))
+                if h > 0: a = 2 * np.pi * (i / n) + np.pi * .5; u, v = at(r * np.cos(a), r * np.sin(a)); s_ = w_ * (.75 + .35 * np.sin(a)); p.glow(u, v, 7 * s_, (255, 110, 50), .5 * h); p.dot(u, v, 1.7 * s_ * h, (255, 120, 56)); p.dot(u, v, .8 * s_ * h, (255, 226, 160))
+        if eaves:
+            for i, (u, h, w_) in enumerate(((-.05, 30, 46), (.13, 20, 34), (.27, 34, 52), (.46, 16, 36), (.60, 28, 44), (.77, 20, 38), (.92, 34, 54))):   # the nearest roofs, dark against it
+                X0 = 480 * u + .05 * (x - 240); Y0 = max(y + 1.0 * ry, 142) + 30 - h; p.fill(p.path([(X0 - w_ * .72, Y0 + h * .62), (X0 - w_ * .2, Y0 + 2), (X0 - w_ * .12, Y0), (X0 + w_ * .12, Y0), (X0 + w_ * .2, Y0 + 2), (X0 + w_ * .72, Y0 + h * .62), (X0 + w_ * .6, Y0 + h * .62), (X0 + w_ * .6, 330), (X0 - w_ * .6, 330), (X0 - w_ * .6, Y0 + h * .62)], 0), (22, 22, 70)); p.stroke([(X0 - w_ * .7, Y0 + h * .6), (X0 - w_ * .12, Y0), (X0 + w_ * .12, Y0)], .8, (110, 110, 176), .8, 0); i % 2 and p.fill(p.path([(X0 - 3, Y0 + h * .62 + 7), (X0 + 4, Y0 + h * .62 + 7), (X0 + 4, Y0 + h * .62 + 15), (X0 - 3, Y0 + h * .62 + 15)], 0), (255, 190, 100))
 def night_(c, V, T, hz=64):   # sky, far hills, and the dark plain the city lies on
     with big(c) as p:
         grad(c, (-60, -60, 540, hz + 14), ('050820', '101a54', '34347e', '7a5a98'), [0, .5, .8, 1]); [p.dot((a * 640 - V.cx * .05) % 560 - 40, (hz + 4) * b, .4 + .8 * k, (236, 240, 255), .3 + .6 * abs(np.sin(T * (1 + 2 * k) + 9 * a))) for a, b, k in R_(31).uniform(0, 1, (90, 3))]
@@ -158,21 +170,21 @@ def chips(c, V, t):   # the pieces: up, over, and down for good
             k == 1 and p.dot(0, .5, 7, (8, 10, 34), .4, 1); c.translate(0, float(y)); c.rotate(float(a if k < 1 or i == 3 else round(a / 180) * 180 + 5)); k == 1 and i < 3 and c.scale(1, .55); c.translate(-(32.5, 44., 58.)[i - 1], 0); cut7(p, i)
 def old7(c, V, x, d, p, T, age, gold=0., **k): aldric7(c, V, x, d, {**ON_, **p}, T, age, gold, **k)
 ALOFT = dict(hip=(-4, 44), lean=-10, nh=(2, 101), fh=(-3, 97), nf=(-14, 0), ff=(13, 0), ang=112, prop=1, head=4, twist=-.4)
-def en_lift(c, u, q, T):   # the sword goes up. His hands are full
-    k = ease((q - .25) / .9); V = aim(lerp(56, 66, ease(u)), 84, 1.30 + .06 * u, 136); x = lerp(112, ALX, ease(q / .8)); sq7(c, V, T, lit=1., grey=1., to=(x, 60., 2.)); load7(c, V, T, grey=.85); w = walk((ALX - x) / 40, 'aldric') if q < .8 else {}
-    old7(c, V, x, -1, {**{a: tuple(lerp(v2(*(w.get(a) or b)), v2(*ALOFT[a]), k)) for a, b in dict(hip=(0, 45), nh=(18, 52), fh=(14, 48), nf=(-9, 0), ff=(10, 0)).items()}, 'lean': lerp(3, -10, k), 'ang': lerp(20, 112, k), 'prop': 1, 'mood': 'grin' if q < 1.3 else 'rage', 'look': (.8, -.4), 'wind': .7}, T, .1, 1.)
-def deep7(c, T, k, g):   # the crack under the city: k = how much of it is closed with gold, g = how much still roars out
-    with big(c) as p:
-        p.c.drawColor(C4((8, 8, 26))); blocks_ = PL.blocks; blocks_(p, -20, -20, 500, 290, 74, 40, 9, .62); L = [(-20, 176), (40, 150), (86, 168), (134, 128), (186, 146), (236, 112), (282, 124), (330, 84), (384, 98), (440, 52), (500, 62)]; n = k * 10; i = min(9, int(n)); b = v2(*L[i]) * (1 - n + i) + v2(*L[i + 1]) * (n - i)
-        rest = [b] + [v2(*z) for z in L[i + 1:]]
-        if k < .999: w = np.linspace(2., 15, len(rest)) * (.3 + .7 * g); up, lo = [z + (0, -a) for z, a in zip(rest, w)], [z + (3, a) for z, a in zip(rest, w)]; q = p.path(up + lo[::-1], 0); FX.plus(p, q, (255, 170, 50), .9, 16); p.fill(q, (255, 214, 110)); p.fill(p.path([z * .7 + y * .3 for z, y in zip(up, lo)] + [z * .3 + y * .7 for z, y in zip(up, lo)][::-1], 0), (255, 250, 220)); p.glow(430, 70, 230, (255, 190, 80), .8 * g)
-        done = [v2(*z) for z in L[:i + 1]] + [b]; FX.plus(p, p.tube(done, [5] * len(done)), (255, 170, 60), .35, 8); p.stroke(done, 7.4, (70, 34, 20), 1, 0); p.stroke(done, 5., (246, 184, 66), 1, 0); p.stroke([z - (0, 1.1) for z in done], 1.6, (255, 246, 196), 1, 0)
-    return b
-def en_stroke(c, u, q, T):   # the last stroke of her brush
-    k = lerp(.60, 1., ease(q / 1.9)); g = 1 - sm_(1.5, 2.0, q); b = deep7(c, T, k, g); b = b if k < .97 else v2(lerp(b[0], 470, .0), b[1]); sk = SR.WHO3['runa'][0]; off = ease((q - 2.0) / .5)
-    c.save(); c.scale(4, 4); c.translate(float(b[0] - 40 * off), float(b[1] + 46 * off)); c.scale(1, -1); p = AN.Pen(c, -1, .8); F = lambda P_, r, m=sk: p.part(p.tube(P_, r), m, 3, 1.); D = unit(v2(-.52, -.85)); p.part(p.path([(0, 0), D * 9 + (-4.4, 2), D * 20 + (-2.4, 1), D * 20 + (2.4, -1), D * 9 + (4.4, -3)], 1), 'gold', 1.6, .6); p.part(p.tube([D * 19, D * 92], (2.8, 3.4)), 'red', 1.5, .6)
-    h = D * 58; F([h + (-170, -150), h + (-84, -70), h + (-34, -22)], (44, 36, 24), 'milk'); F([h + (-52, -40), h + (-20, -8)], (16, 15)); [F([h + (-20, 8 - 11 * j), h + (-2, 9 - 11 * j), h + (8, 4 - 11 * j)], (7.4, 7.2, 6)) for j in range(4)]; [p.dot(*(h + z), 2.2, (70, 56, 66), .6) for z in ((-26, -14), (-14, 2), (-34, -24), (-2, -9))]; c.restore()
-    with big(c) as p: g > .05 and p.glow(*b, 60, (255, 230, 140), .6 * g); 1.5 < q < 2.6 and FX.sparks(p, *b, 60, (q - 1.5) / 1.1, 14, 5, cols=FX.STAR); p.c.drawColor(C4((6, 8, 30), .46 * (1 - g)))
+LAST7 = dict(hip=(-4, 40), lean=-9, nh=(0, 98), fh=(-5, 92), nf=(-14, 0), ff=(15, 0), ang=124)   # how siege.fg_last leaves him, at x = 90
+def en_lift(c, u, q, T):   # two steps back for more room; the sword comes down with the first one and goes up with everything he has. Dain's hands are full
+    b = ease((q - .12) / 1.15); k = ease((q - .75) / .75); V = aim(lerp(46, 66, ease(u)), 84, 1.30 + .06 * u, 136); x = lerp(90, ALX, b); sq7(c, V, T, lit=1., grey=1., to=(x, 60., 2.)); load7(c, V, T, grey=.85); d = np.sin(np.pi * np.clip((q - .1) / 1.1, 0, 1)); w = walk((ALX - x) / 46, 'aldric')
+    p = {a: tuple(lerp(v2(*LAST7[a]), v2(*ALOFT[a]), k)) for a in ('hip', 'nh', 'fh', 'nf', 'ff')}; e = min(1., 5 * b * (1 - b)); p.update({a: tuple(lerp(v2(*p[a]), v2(*w[a]), e)) for a in ('hip', 'nf', 'ff')}); p.update(nh=(p['nh'][0] + 13 * d, p['nh'][1] - 22 * d), fh=(p['fh'][0] + 13 * d, p['fh'][1] - 22 * d))
+    old7(c, V, x, -1, dict(p, lean=lerp(-9, -10, k) + 9 * d, ang=lerp(124, 112, k) - 34 * d, prop=1, mood='grin' if .2 < q < 1.3 else 'rage', look=(.8, -.4), wind=.7), T, .1, 1.)
+def en_stroke(c, u, q, T):   # the last stroke of her brush: the gap of siege.be_sleeve, from the height where that shot leaves it
+    g = .55 + .26 * ease(q / 1.5); z = ease((q - 1.55) / .5); V = aim(lerp(146, 154, ease(u)), lerp(62, 68, ease(u)), 2.15 + .1 * u, 138); shake(1.1 * (1 - z) + 2.5 * bump7(q - 2.05)); SI.cave(c, V, T, 1. - .5 * z); E = [v2(SI.CX7 + e * (1 - z), y) for e, y in SI.EDGE[:9]]
+    if z < 1: tip = v2(*SI.gap7(c, V, T, 1. - .8 * z, lerp(g, 1., z), max(.02, 1 - z)))
+    with world(c, V) as p:
+        if z > .9: L = [v2(*a) + (1.6 * np.sin(i * 2.4), 0) for i, a in enumerate(E)]; [p.stroke(L, w, k, 1, 0) for w, k in ((5.4, (90, 50, 10)), (3.8, (255, 204, 80)), (1., (255, 248, 210)))]
+    n = g * 8; i = int(n); tip = v2(SI.CX7 + lerp(SI.EDGE[i][0], SI.EDGE[i + 1][0], n - i), lerp(SI.EDGE[i][1], SI.EDGE[i + 1][1], n - i)); off = ease((q - 1.5) / .5); x = 134.; h = ((tip[0] - x) / .84 - 13 - 12 * off, tip[1] / .84 - 10 - 20 * off)
+    SI.runa7(c, V, x, 1, dict(hip=(0, 41 + 3 * off), nf=(-12, 0), ff=(11, 0), lean=14 - 12 * off, fh=(6, 44), nh=h, look=(.8, .1) if q < 1.6 else (.7, .6), head=-6, mood='focus' if q < 1.7 else 'awe' if q < 2.2 else 'smile', wind=(.75 + .2 * np.sin(T * 8)) * (1 - z) + .05), T, SI.GOLD7 if z < .6 else SI.DARK7)
+    with world(c, V, x) as w_: h = (v2(*h) + (1, 8)) * .84; w_.part(w_.tube([h - (5, 2), h + (7, 1)], (.7, .7)), 'red', .7, .4); w_.part(w_.path([h + (7, 2.4), h + (12.5, 1.2), h + (7, -.2)], 1), 'gold', .6, .3)
+    with big(c) as p: q < 1.5 and FX.sparks(p, *V.at(tip), 26, (q * 1.6) % 1, 7, int(q * 1.6), cols=FX.STAR); z > 0 and FX.sparks(p, *V.at((SI.CX7, 62)), 70 * V.s, (q - 1.9) / .8, 18, 5, cols=FX.STAR); z > 0 and p.glow(*V.at((SI.CX7, 60)), 90 * V.s, (255, 200, 100), .5 * z * np.exp(-1.6 * max(0, q - 2.05)))
+bump7 = lambda t: np.exp(-7 * t) if t > 0 else 0.
 def en_stop(c, u, q, T):   # the gold stops. They come back in colour
     k = sm_(.35, .8, q); g = 1 - sm_(.7, 2.2, q); V = aim(lerp(20, 10, u), 92, .94 + .05 * ease(u), 136); sq7(c, V, T, lit=1 - k, grey=g, to=(ALX, 60., 2.), do=WEAK7 if g > .5 else HUSH7, mood=None if g > .5 else ('glad', 'awe', 'relief', 'smile'))
     load7(c, V, T, grey=g); old7(c, V, ALX, -1, dict(ALOFT, mood='rage' if q < .7 else 'ashen', look=(.8, -.4) if q < 1. else (.3, .9), wind=.7 * (1 - k)), T, .1 + .35 * k, 1 - k)

@@ -296,8 +296,6 @@ def fg_tip(c, u, q, T):
 BACK7 = .5
 def bow7(h): return dict(hip=(-4, h), lean=47, bend=12, head=-34, nf=(-17, 0), ff=(16, 0), nh=(33, h + 38), fh=(-13, h + 41), mood='heave', look=(.8, .2), blink=0)   # bent at x = 0, face to the right, both hands up on it
 def lying(c, V, T, h, r=0.): statue7(c, V, T, 62 + 2 * r, h + 71, 90 + r, 0)
-def straw7(c, V, T, x=27.):   # one straw stands up out of the broken floor
-    with world(c, V, x, -8) as p: b = .8 * np.sin(T * 2.2); p.fill(p.tube([(0, -1), (.6, 7), (1.6 + b, 14)], (1.1, .9, .2)), (70, 44, 20)); p.fill(p.tube([(0, 0), (.6, 7), (1.5 + b, 13)], (.7, .6, .1)), (246, 206, 110))
 def fg_back(c, u, q, T):
     f = q - BACK7; h = sq([(0, dict(hip=(0, 38))), (BACK7, {}), (.72, dict(hip=(0, 20))), (1., dict(hip=(0, 23))), (1.5, dict(hip=(0, 21))), (3., dict(hip=(0, 30))), (9, {})], q)['hip'][1]; V = aim(-16, 66, 1.3 + .22 * ease(max(0, q - .8) / 2.4), 138); shake(13 * bump(q, BACK7, 1, 4.5) + .7); place7(c, V, T, 5, 1.2 * sm_(.8, 1.6, q), tow=2, statue_=None)
     with big(c) as p: X, Y = V.at((-30, 0), 10); p.fill(p.path([(X + 180 * V.s * np.cos(a), Y + 24 * V.s * np.sin(a)) for a in np.linspace(0, 6.28, 25)[:-1]], 1), (8, 8, 34), .6); f >= 0 and (RB.crater(p, V, 0, f, HOLES[5][1], HOLES[5][2], 0, 0, .3, SQ7), f < .9 and dust(p, V, 0, 70, f / .9, 12, n=14))
@@ -321,7 +319,7 @@ def fg_eyes(c, u, q, T):
     with big(c) as p: p.glow(440, 60, 200, (255, 190, 90), .35 * sm_(.2, 1.2, q)); bokeh(p, T, 0, (255, 200, 110), 24, .5)
 # ---- 14: as jubilee.py takes it over
 def fg_last(c, u, q, T):
-    V = aim(14, 76, 1.40 + .05 * ease(u), 138); shake(.7); place7(c, V, T, 6, 1.4, tow=2, statue_=None); kids(c, V, T, HUG); straw7(c, V, T); dn(c, V, 0, 1, dict(bow7(30 + .5 * np.sin(T * 21))), T, 2); lying(c, V, T, 30 + .5 * np.sin(T * 21), .2 * np.sin(T * 8))
+    V = aim(14, 76, 1.40 + .05 * ease(u), 138); shake(.7); place7(c, V, T, 6, 1.4, tow=2, statue_=None); kids(c, V, T, HUG); dn(c, V, 0, 1, dict(bow7(30 + .5 * np.sin(T * 21))), T, 2); lying(c, V, T, 30 + .5 * np.sin(T * 21), .2 * np.sin(T * 8))
     K = [(0, dict(x=150, hip=(0, 41), lean=6, nh=(18, 50), fh=(-8, 44), ang=-58, mood='hate', nf=(-14, 0), ff=(15, 0))), (1., dict(x=90)), (1.6, dict(nh=(4, 84), fh=(0, 78), ang=116, lean=-4)), (2.2, dict(nh=(0, 98), fh=(-5, 92), ang=124, hip=(-4, 40), lean=-9, mood='yell7')), (9, {})]; a = sq(K, q); x = a.pop('x'); q < 1 and a.update({b: z for b, z in walk((150 - x) / 50, 'aldric').items() if b in ('hip', 'nf', 'ff')}); al(c, V, x, -1, a, T, -8)
 HOLES += [(-94., 96., 11, 0.), (0., 90., 13, 0.)]
 SHOTS_ = [('fg_leap', 2.5, fg_leap), ('fg_sweep', 3.5, fg_sweep), ('fg_wrist', 3.5, fg_wrist), ('fg_pillar', 3.5, fg_pillar), ('be_crawl', 6.5, be_crawl), ('fg_tower', 3.5, fg_tower), ('fg_run', 1.5, fg_run), ('fg_catch', 3.5, fg_catch), ('fg_busy', round(np.ceil((E94 + .7) / B7) * B7, 2), fg_busy), ('fg_set', 4., fg_set), ('fg_seal1', 2.5, fg_seal1), ('fg_ram', 3., fg_ram), ('fg_nose', 2.5, fg_nose), ('fg_let', 2.5, fg_let), ('be_crack', 5., be_crack), ('fg_wave', 2.5, fg_wave), ('fg_tip', 2., fg_tip), ('fg_back', 3.5, fg_back), ('fg_seal2', 2., fg_seal2), ('fg_eyes', 3., fg_eyes), ('be_sleeve', round(np.ceil((S95 + d_(95) + 3.4) / B7) * B7, 2), be_sleeve), ('fg_last', 3., fg_last)]

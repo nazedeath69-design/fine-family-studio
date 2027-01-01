@@ -962,5 +962,101 @@
   "act": "very weak, dry, smiling",
   "voice": "runa",
   "pause": 0.5
+ },
+ {
+  "who": "aldric",
+  "text": "You can't. Dain.|Please.|We were friends!",
+  "say": "You can't. Dain. ... Please. ... We were friends!",
+  "act": "an old man begging, afraid, voice shaking",
+  "voice": "aldric",
+  "pause": 0.6
+ },
+ {
+  "who": "dain",
+  "text": "It needs a lock, Aldric.|A living one.",
+  "say": "It needs a lock, Aldric. ... A living one.",
+  "act": "quiet, calm, final",
+  "voice": "dain",
+  "pause": 0.6
+ },
+ {
+  "who": "dain",
+  "text": "It isn't hard.|It sleeps, as long as you're quiet.|Nobody will sing. Nobody will know.",
+  "say": "It isn't hard. ... It sleeps, as long as you're quiet. ... Nobody will sing. ... Nobody will know.",
+  "act": "quiet, almost kind, no triumph",
+  "voice": "dain",
+  "pause": 0.6
+ },
+ {
+  "who": "aldric",
+  "text": "For how long?",
+  "say": "For how long?",
+  "act": "a frightened whisper that wants to be loud",
+  "voice": "aldric",
+  "pause": 0.5
+ },
+ {
+  "who": "dain",
+  "text": "The lid opens from the inside.|If you're the man in the songs,|you can leave on the first day.",
+  "say": "The lid opens from the inside. ... If you're the man in the songs, you can leave on the first day.",
+  "act": "very quiet, clear, every word counts",
+  "voice": "dain",
+  "pause": 0.7
+ },
+ {
+  "who": "dain",
+  "text": "I didn't kill him.|I gave him my chair.",
+  "say": "I didn't kill him. ... I gave him my chair.",
+  "act": "telling an old story by a fire, dry, at peace",
+  "voice": "dain",
+  "pause": 0.8
+ },
+ {
+  "who": "mirelle",
+  "text": "I came back every day.|I could hear you two laughing down there.|So I kept it quiet for you.",
+  "say": "I came back every day. ... I could hear you two laughing down there. ... So I kept it quiet for you.",
+  "act": "reading her own letter, warm, smiling, older now",
+  "voice": "mirelle",
+  "pause": 0.7
+ },
+ {
+  "who": "mirelle",
+  "text": "When you come out,|don't look back too long.|Find someone who makes soup.",
+  "say": "When you come out, don't look back too long. ... Find someone who makes soup.",
+  "act": "warm, tender, a smile at the end",
+  "voice": "mirelle",
+  "pause": 0.7
+ },
+ {
+  "who": "boy",
+  "text": "I'm being a dain!",
+  "say": "I'm being a dain!",
+  "act": "proud, loud, a small boy defending somebody",
+  "voice": "boy",
+  "pause": 0.5
+ },
+ {
+  "who": "runa",
+  "text": "You're getting old.|With me.",
+  "say": "You're getting old. ... With me.",
+  "act": "teasing, then very tender",
+  "voice": "runa",
+  "pause": 0.7
+ },
+ {
+  "who": "dain",
+  "text": "I know.|Isn't it wonderful?",
+  "say": "I know. ... Isn't it wonderful?",
+  "act": "so happy he can hardly say it, quiet, warm",
+  "voice": "dain",
+  "pause": 0.7
+ },
+ {
+  "who": "dain",
+  "text": "They sealed me for a thousand years.|I'd wait another thousand|for this one.",
+  "say": "They sealed me for a thousand years. ... I'd wait another thousand ... for this one.",
+  "act": "telling an old story by a fire, warm, slow, smiling, the end of the story",
+  "voice": "dain",
+  "pause": 0.7
  }
 ]
