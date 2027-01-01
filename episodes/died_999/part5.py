@@ -185,7 +185,7 @@ S5 = [('dash5', 1.35, dash5), ('bridge5', 1.15 + TK[0] + .35, bridge5), ('sit5',
       ('lamps5', 2.15, lamps5), ('over5', 2.2, over5), ('swords5', 1.75, swords5), ('push5', HIT5 + .55, push5), ('taken5', .15 + TK[10] + 1.3, taken5), ('hammer5', 1.15, hammer5), ('lantern5', 1.35, lantern5), ('eyes5', .25 + TK[11] + .3, eyes5), ('reach5', 1.0, reach5), ('breaks5', 2.8, breaks5)]
 part1.KEYW.update({'remember', 'enough', '999', 'back', 'four', 'every', 'sunset', 'told', 'afraid', 'up', 'not', 'close'})
 import gore9
-gore9.dress(S5, {'hurt5': [(-3., -4, 0, 1, .7)], 'old3': [(.9, 100, 96, 1, 1.2, 'ink'), (1.95, -44, 70, -1, 1.2), (2.9, 100, 80, 1, 1.2, 'ink'), (-3., -70, 0, 1, 1.)]}, {'old3': {'young': (1.95, 1.)}, 'push5': {'tobin': .2}})
+gore9.dress(S5, {}, {'old3': {'young': (1.95, 1.)}, 'push5': {'tobin': .2}})   # no drops over the brown old pictures
 R5 = Reel(S5, TK, lambda r: [(r.st('bridge5') + 1.15, 0), (r.st('sit5') + .35, 1), (r.st('old1') + .45, 2), (r.st('old2') + .45, 3), (r.st('old3') + .35, 4), (r.st('every5') + .3, 5), (r.st('before5') + .25, 6), (r.st('told5') + .12, 7), (r.st('afraid5') + .35, 8), (r.st('gotup5') + .2, 9), (r.st('taken5') + .15, 10), (r.st('eyes5') + .25, 11)])
 if __name__ == '__main__':
     def mix(w): import mix5; mix5.mix(w, sys.modules['__main__'])
