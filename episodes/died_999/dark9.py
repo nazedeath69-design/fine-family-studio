@@ -7,7 +7,7 @@ D9 = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D9); os.envi
 import part4
 from part4 import AN, KIT, SR, K_, T_, K0, KUP, KDN, TRY, M, both, on2, pauldron, beak4, chain9, CK, pot, plate1, quilt, crooked, seq
 from anime import C4, v2, A, unit, hx
-import battle_fx as FX, rubble as RB
+import battle_fx as FX, rubble as RB, faces9 as F9
 W, H, FPS = 1920, 1080, 24; lerp = lambda a, b, k: a + (b - a) * k; cl = lambda x: float(np.clip(x, 0, 1)); ease = lambda x: cl(x) ** 2 * (3 - 2 * cl(x)); out = lambda x: 1 - (1 - cl(x)) ** 3
 INK, MOON, RED, ICE = (7, 6, 18), (196, 218, 255), (255, 58, 34), (150, 120, 255)
 # ---- the style
@@ -155,8 +155,14 @@ def wide(c, q, u, T):
     V = View(-4 * u, 3.6 + .35 * u, 915); place(c, V, T); fog(c, V, T, .26); kx, tx = -100, 92; figure(c, V, 'corvin', kx, 1, T, **PLANT); figure(c, V, 'tobin', tx, -1, T, **GUARD9); fog(c, V, T, .30, 5, 46, v=34); embers(c, V, T, 40); near(c, V, T); T < 9 and CAPTION and [part4.PL.text(c, t_, 'AlegreyaSans-ExtraBold.ttf', z_, 960, y_, (236, 232, 255), (8, 8, 22), 13, a=ease((q - t0_) / .25) * ease((2.08 - q) / .2)) for t_, z_, y_, t0_ in (('Day 998. Noon.', 84, 170, .1), ('The sun goes dark.', 60, 246, .7))]
 def raven(c, q, u, T):
     GLOW[1] = .15 + 1.15 * out((q - .28) / .18) + .5 * np.exp(-9 * max(0, q - .28)) * (q > .28); a = dict(PLANT, head=10 - 8 * ease(q / .5), wind=.5); V = eye_view('corvin', 1, 19 + 1.2 * u, 1010, 470, 0., **dict(a, head=3)); place(c, V, T, .25); fog(c, V, T, .3); figure(c, V, 'corvin', 0, 1, T, dark=.35, **a); embers(c, V, T, 26, ICE, .7, 8, 1.5)
+def large(c, T, mood, blink, zoom, hurt=0, tilt=0., x=0., y=6., seed=2):   # Tobin straight at us, as the close-ups of film 1: cold moon on one side, red on the other, his light in both eyes
+    F9.face9(c, 'tobin', mood, blink, (0, 0), x, y + 1. * np.sin(T * 2.1), zoom, tilt, 1, hurt, (((90, 110, 190), .10), ((26, 22, 74), .44), ((10, 8, 34), .62)), (SIDE['tobin'], MOON), T)
+    EYES['tobin'] = (4 * (240. + x), 4 * (150 + y - 10. * zoom))
+    if blink < .35 and GLOW[0] > .05:
+        p = AN.Pen(c, -1, 1.)
+        for s_ in (-1, 1): X, Y = 4 * (240 + x + s_ * 23 * .97 * zoom), 4 * (150 + y - 10 * zoom); p.glow(X, Y, 95 * zoom, RED, min(.75, .42 * GLOW[0])); p.glow(X, Y, 26 * zoom, (255, 216, 190), min(.8, .4 * GLOW[0]))
 def gaze(c, q, u, T):   # his eyes open, and the light in them draws a line
-    o = .42; GLOW[0] = 0 if q < o else 1. + 1.5 * np.exp(-5 * (q - o)); a = dict(GUARD9, head=-2); V = eye_view('tobin', -1, 44 + 3 * u, 960, 560, 0., **a); place(c, V, T, .35, 26); figure(c, V, 'tobin', 0, -1, T, dark=.0, blink=1 if q < o else 0, **a)
+    o = .42; GLOW[0] = 0 if q < o else 1. + 1.5 * np.exp(-5 * (q - o)); a = dict(GUARD9, head=-2); V = eye_view('tobin', -1, 44 + 3 * u, 960, 560, 0., **a); place(c, V, T, .35, 26); large(c, T, 'set9', 1 if q < o else 0, 1.12 + .10 * u)
     if q >= o: x, y = EYES['tobin']; k = np.exp(-4.5 * (q - o)); p = AN.Pen(c, -1, 1.); [p.fill(p.path([(x - 1500, y), (x, y - w), (x + 1500, y), (x, y + w)]), cl_, a_ * k) for w, cl_, a_ in ((26, RED, .55), (9, (255, 236, 220), .95))]
     embers(c, V, T, 20, big=2.2, seed=4)
 def grip(c, q, u, T):   # the hand closes on the leather
@@ -225,7 +231,7 @@ def split(c, q, u, T):   # two pairs of eyes, one line between them
     w = lambda P: AN.Pen(c, -1, 1.).path(P, 0); k = out(q / .14); m = .5 * (1 - out(q / .2)); top = [(-20, -20), (1940, -20), (1940, 480), (-20, 600)]; bot = [(-20, 612), (1940, 492), (1940, 1100), (-20, 1100)]
     c.drawColor(C4((240, 244, 255)))
     for P, who, d, sz, x, y, a, sx in ((top, 'corvin', 1, 38, 1010, 300, dict(PLANT, head=2), -1), (bot, 'tobin', -1, 62, 900, 800, dict(GUARD9, head=-2), 1)):
-        V = eye_view(who, d, sz + 3 * u, x - 60 * sx * u, y, 0., **a); c.save(); c.translate(float(sx * 1900 * (1 - k)), 0); c.clipPath(w(P), True); place(c, V, T, .45, 30); figure(c, V, who, 0, d, T, dark=.0, **a); embers(c, V, T, 16, SIDE[who], big=2., seed=4); c.restore()
+        V = eye_view(who, d, sz + 3 * u, x - 60 * sx * u, y, 0., **a); c.save(); c.translate(float(sx * 1900 * (1 - k)), 0); c.clipPath(w(P), True); place(c, V, T, .45, 30); large(c, T, 'set9', 0, 2.2 + .12 * u, 0, 0, -12, 72) if who == 'tobin' else figure(c, V, who, 0, d, T, dark=.0, **a); embers(c, V, T, 16, SIDE[who], big=2., seed=4); c.restore()
 def pillar(c, q, u, T):   # the stone behind him stops him, and breaks
     PLACE[0] = 'hall'; h = .75 * B; a = q - h; z = stand(q, (h,)); X = 60; V = View(28 + 6 * ease(a / .3), 5.3 + .2 * u, 960); place(c, V, T, .05, 3, par=.5); fog(c, V, T, .24); p = AN.Pen(c, -1, 1.); g = lambda x, y: V.at(X + 14 + x, y)
     C_ = ((10, 9, 26), (40, 40, 84), (84, 88, 146), (176, 196, 246)); br = ease((a - .02) / .6) * (a > 0)
@@ -238,7 +244,7 @@ def pillar(c, q, u, T):   # the stone behind him stops him, and breaks
     if a < 0: lines(c, T, 0, .5)
     shake(19 * np.exp(-7 * max(0, a)) * (a >= 0)); fog(c, V, T, .26, 5, 44, v=40); embers(c, V, T, 30)
 def blood9(c, q, u, T):   # he wipes nothing away. He looks up, and the light in his eyes comes back
-    PLACE[0] = 'hall'; k = ease((q - .30) / .5); GLOW[0] = .12 + 1.5 * out((q - .62) / .25) * (q > .62); a = dict(GUARD9, head=20 - 22 * k, lean=16 - 6 * k); V = eye_view('tobin', -1, 42 + 3 * u, 930, 520, 0., **dict(a, head=2)); place(c, V, T, .3, 26); figure(c, V, 'tobin', 0, -1, T, dark=.0, blink=1 if q < .34 else 0, **a); embers(c, V, T, 20, big=2.2, seed=4)
+    PLACE[0] = 'hall'; k = ease((q - .30) / .5); GLOW[0] = .12 + 1.5 * out((q - .62) / .25) * (q > .62); a = dict(GUARD9, head=20 - 22 * k, lean=16 - 6 * k); V = eye_view('tobin', -1, 42 + 3 * u, 930, 520, 0., **dict(a, head=2)); place(c, V, T, .3, 26); large(c, T, 'set9', 1 if q < .34 else 0, 1.10 + .10 * u, 2, -7 * (1 - k), 0, 6 + 16 * (1 - k)); embers(c, V, T, 20, big=2.2, seed=4)
     if q > .62: x, y = EYES['tobin']; e = np.exp(-4.5 * (q - .62)); p = AN.Pen(c, -1, 1.); [p.fill(p.path([(x - 1500, y), (x, y - w), (x + 1500, y), (x, y + w)]), cl_, a_ * e) for w, cl_, a_ in ((26, RED, .55), (9, (255, 236, 220), .95))]
 def flame(c, V, X, T, k, n=34, seed=3):   # his light goes up round him: tongues, never a smooth cloud
     p = AN.Pen(c, -1, 1.); X0, Y0 = V.at(X)

@@ -193,6 +193,7 @@ gore9.dress(S3B, {'ram1': [(TX, 48, 50, 1, 1.7, 'kill')], 'ram2': [(3 * B, 140, 
     {'ram2': {'tobin': .3}, 'mag1': {'tobin': (2 * B, .9), '@hook': (1.5 * B, .6)}, 'mag3': {'@hook': (2.8 * B, .7), 'tobin': .35, 'mag1': (5.25 * B, .9), 'mag2': (5.25 * B, .9)}, 'tow1': {'tobin': (TX, 1.2)}, 'tow2': {'tobin': .5}, 'bird9': {'tobin': .5}, 'emb1': {'tobin': (TX, 1.)}, 'emb2': {'tobin': .5, '@crooked': (5.2 * B, .7), 'ember8': (5.2 * B, .7)}, 'met8': {'ember8': .7, 'tobin': .6}, 'eleven8': {'tobin': .6}, 'gar1': {'tobin': (B, 1.3), '@rapier': (B, .9)}, 'gar2': {'tobin': .5, '@rapier': .6, '@crooked': (7.05 * B, .6), 'garrick_2': (7.05 * B, .4)}, 'me64': {'tobin': .6}},
     {'mag3': [(5.25 * B, 'mag1', 'head', 1, dict(v=(-62, 235, -560))), (5.25 * B, 'mag2', 'near', -1, dict(v=(60, 215, 620), grip=hook9))], 'gar1': [(3. * B, 'tobin', 'head', -1, dict(v=(-66, 205, 560)))]},
     {'ram1': [(TX - .52, TX - .1, 'tobin')], 'mag1': [(1.6 * B, 1.95 * B, 'tobin')], 'mag3': [(4.55 * B, 5.1 * B, 'mag1', 4.2)], 'emb1': [(TX - .5, TX - .1, 'tobin')], 'gar1': [(.25 * B, .9 * B, 'garrick_2'), (2.1 * B, 2.45 * B, 'tobin')], 'gar2': [(6.15 * B, 6.85 * B, 'tobin')]})
+import faces9; faces9.hero(S3B, '3b')
 R3B = Reel(S3B, TK, lambda r: [(.3, 0), (r.st('b700') - .35, 1), (r.st('met8') + .12, 2), (r.st('eleven8') + .15, 3), (r.st('who1') + .2, 4), (r.st('me64') + .2, 5), (r.st('board1') + .55, 6)])
 if __name__ == '__main__':
     def mix(w): import mix3b; mix3b.mix(w, sys.modules['__main__'])

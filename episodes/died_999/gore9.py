@@ -138,9 +138,13 @@ def dress(S, EV, HURT=None, CUT=None, NEAR=None):   # NEAR = {shot: [(from, to, 
                 if q - x[0] >= WAIT: LOSE.setdefault(x[1], set()).add(x[2]); x[1] == 'evenfall' and knights.GONE9.update({x[2]: 0.})
             K = [e for e in E if len(e) > 5 and 'kill' in e[5] and 0 <= q - e[0] < .085]; CAMV[0] = None
             if K: c.saveLayer(None, skia.Paint(ColorFilter=skia.ColorFilters.Matrix([1.1, 2.2, .5, 0, -1.15, .1, .25, .05, 0, -.14, .1, .25, .08, 0, -.12, 0, 0, 0, 1, 0])))
-            if n_:
+            import faces9 as F9; b_ = n_ and F9.base(n_[2]); b_ = b_ if b_ in F9.WHO and n_[2] != 'corvin' else None; draw_ = lambda: f0(c, u, q, T)
+            if b_: c.save(); c.translate(960, 560); c.scale(1.6, 1.6); c.translate(-960, -560)
+            elif n_:
                 dry(f0, lambda t: u, q, T, q); X, Y = AN.FACE.get(n_[2]) or AN.FACE[n_[2].split("_")[0]]; z = (n_[3] if len(n_) > 3 else 5.) / CAMV[0].s * (1 + .10 * (q - n_[0]) / (n_[1] - n_[0])); c.save(); c.translate(960, 560); c.scale(float(z), float(z)); c.translate(-X, -Y); CAMV[0] = None
-            f0(c, u, q, T); K and c.restore(); NOW.clear(); LOSE.clear(); AN.NOHEAD[0] = 0; V = CAMV[0]; [q >= x[0] and sever(c, V, q, T, x[1], x[2], x[0], x[3], x[4] if len(x) > 4 else {}, (i, j)) for j, x in enumerate(X_)]; knights.WET9.clear(); knights.GONE9.clear(); HIT.clear()
+            if b_: F9.big9(c, draw_, b_, T, (q - n_[0]) / (n_[1] - n_[0]), 1.06 / 1.6, None, int(NOW.get(n_[2], NOW.get(b_, 0)) > .25) + int(NOW.get(n_[2], NOW.get(b_, 0)) > .6), HIT.get(n_[2], HIT.get(b_)))
+            else: f0(c, u, q, T)
+            K and c.restore(); NOW.clear(); LOSE.clear(); AN.NOHEAD[0] = 0; V = CAMV[0]; [q >= x[0] and sever(c, V, q, T, x[1], x[2], x[0], x[3], x[4] if len(x) > 4 else {}, (i, j)) for j, x in enumerate(X_)]; knights.WET9.clear(); knights.GONE9.clear(); HIT.clear()
             for j, e in enumerate(E):
                 t, x, h, d, k = e[:5]; o = e[5] if len(e) > 5 else ''; a = q - t; C = INK9B if 'ink' in o else RED; x = x() if callable(x) else x
                 if a < 0: continue

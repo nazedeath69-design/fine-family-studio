@@ -76,6 +76,7 @@ def fin8(c, u, q, T):   # the whole town in the rain, and one who stands in it o
     act(c, V, 'tobinb', 4, 1, T, 0, RT, .42, hip=(0, 43), nf=(-11, 0), ff=(11, 0), nh=(34, 76), fh=(-34, 56), head=-14, lean=-7, mood='joy8', wind=.4); wet8(c, T); a = ease((q - .7) / .4); a > 0 and PL.text(c, 'THE END', 'Bangers-Regular.ttf', 170, 960, 300, (255, 248, 226), (40, 16, 36), 24) if a > .5 else None; k = ease((q - 2.3) / .7); k > 0 and c.drawColor(C4((0, 0, 0), float(k)))
 S8 = [('night8', 1.9, night8), ('people8', TK[0] + .55, people8), ('think8', TK[1] + 1., think8), ('close8', 1.7, close8), ('black8', .45, black8), ('wake8', 1.6, wake8), ('rain8', 2.9, rain8), ('hat8', 1.75, hat8), ('number8', 1.9, number8), ('sword8', 1.95, sword8), ('nod8', .75 + TK[2] + .6, nod8), ('end8', TK[3] + TK[4] + .95, end8), ('fin8', 3.1, fin8)]
 part1.KEYW.update({'people', 'next', 'day', 'breakfast', 'better', 'tuesday', 'worth', 'every', 'hundred'})
+import faces9; faces9.hero(S8, '8')
 R8 = Reel(S8, TK, lambda r: [(r.st('people8') + .25, 0), (r.st('think8') + .35, 1), (r.st('nod8') + .75, 2), (r.st('end8') + .25, 3), (r.st('end8') + .25 + TK[3] + .3, 4)])
 if __name__ == '__main__':
     def mix(w): import mix8; mix8.mix(w, sys.modules['__main__'])

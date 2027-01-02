@@ -180,6 +180,7 @@ gore9.dress(S7, {'duo1': [I7(Q(2), 62, 70, 1.), I7(Q(4), 74, 78, 1.5)], 'duo2': 
     {**{n: {'tobin': .5, 'corvin_bare': .4} for n in ('duo1', 'duo2')}, 'duo3': {'tobin': .6, 'corvin_bare': .6}, 'takes7': {'tobin': .6, 'corvin_bare': (TK7, 1.3), 'corvin_shirt': (TK7, 1.3)}, 'knee7': {'corvin_shirt': 1.4}, **{n: {'tobin': .8, 'corvin_shirt': 1.1} for n in ('alone7', 'there7', 'four7', 'go7', 'fly7', 'bell12', 'light7', 'home7', 'boy7', 'hold7', 'boot7', 'elin7', 'thanks7')}, 'boy7': {'corvin_shirt': .48}, 'hold7': {'corvin_shirt': .48}},
     {'duo3': [(Q(4), 'evenfall', 0, 1, dict(v=(-52, 190, 640))), (Q(4) + .05, 'evenfall', 2, 1, dict(v=(66, 230, -560)))], 'light7': [(.10 + .07 * i, 'evenfall', j, 1, dict(v=((-90, 200, 380), (120, 260, -420), (-60, 120, 300), (80, 150, -300))[i], fade=(.45, .6))) for i, j in enumerate((0, 2, 1, 3))]},
     {'duo1': [(Q(2.35), Q(2.85), 'corvin_bare')], 'duo2': [(Q(1.25), Q(1.8), 'tobin')], 'duo3': [(Q(3.2), Q(3.8), 'corvin_bare')], 'takes7': [(.92, 1.45, 'corvin_shirt')]})   # the light took the worst of it: no gore next to the child
+import faces9; faces9.hero(S7, '7')
 R7 = Reel(S7, TK, lambda r: [(r.st('there7') + .1, 0), (r.st('go7') + TH7 - .25, 1), (r.st('bell12') + .05, 2), (r.st('boy7') + .35, 4), (r.st('elin7') + .1, 5), (r.st('thanks7') + .45, 6)])
 if __name__ == '__main__':
     def mix(w): import mix7; mix7.mix(w, sys.modules['__main__'])

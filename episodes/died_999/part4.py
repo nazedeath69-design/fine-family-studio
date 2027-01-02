@@ -224,6 +224,7 @@ E4['m10'].append((-3., -60, 0, 1, 1.2)); L4 = {s[0]: s[1] for s in S4}
 gore9.dress(S4, {**E4, 'readyw': [(L4['readyw'] - .13, .5, .5, 1, 1, 'splash')]},
     {**{n: {'tobin': l, 'tobinh': l} for n, l in dict(m45=.35, m678=.5, m9=.5, m10=.6, splits=1., almost=1., readyw=1.).items()}, 'splits': {'tobin': 1., 'tobinh': 1., 'corvin4': (1.75, .48)}, **{n: {'tobin': 1., 'tobinh': 1., 'corvin4': .48} for n in ('says998', 'hears', 'w1', 'w12', 'w400', 'almost', 'readyw')}},
     None, {'m123': [(2.42, 2.84, 'tobin')], 'm678': [(1.92, 2.34, 'corvin', 4.4)]})
+import faces9; faces9.hero(S4, '4')
 R4 = Reel(S4, TK, lambda r: [(r.st('says998') + .35, 0), (r.st('w1') + .12, 1), (r.st('w12') + .12, 2), (r.st('w400') + .12, 3), (r.st('almost') + .3, 4), (r.st('readyw') + .1, 5)])
 if __name__ == '__main__':
     def mix(w): import mix4; mix4.mix(w, sys.modules['__main__'])

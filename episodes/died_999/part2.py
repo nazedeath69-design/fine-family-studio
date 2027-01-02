@@ -213,7 +213,7 @@ def final2(T):
             P_ = LN2[j]['text'].split('|'); n = np.cumsum([len(p) for p in P_]) / sum(map(len, P_)) * D2[j]; s = P_[min(len(P_) - 1, int(np.searchsorted(n, T - t, 'right')))].strip(); S = AN.surface(); c = S.getCanvas(); c.drawImage(skia.Image.fromarray(np.dstack([o, np.full(o.shape[:2], 255, np.uint8)]), colorType=skia.kRGBA_8888_ColorType), 0, 0); i_ = min(len(P_) - 1, int(np.searchsorted(n, T - t, 'right'))); t_ = n[i_ - 1] if i_ else 0; cap9(c, s, INK9[LN2[j]['who']], T - t - t_, n[i_] - t_); o = np.asarray(S.toarray())[..., 2::-1].copy()
     return o
 def check2(): a = sorted(SAY2); bad = [(x, y) for (t, x), (u, y) in zip(a, a[1:]) if t + D2[x] > u - .1]; print('ok' if not bad else ('voices overlap', bad), round(LEN2, 2), 's'); print([(n, round(float(t), 2)) for n, t in zip(NM2, T2)]); return bool(bad)
-def bloody(): import gore9; L = dict((s[0], s[1]) for s in S2); gore9.dress(S2, {n: [(L[n] - .12, x, .42, 1, 1, 'splash')] for n, x in (('longest', .35), ('points', .6), ('ahead', .55), ('tilts', .5))})
+def bloody(): import gore9; L = dict((s[0], s[1]) for s in S2); gore9.dress(S2, {n: [(L[n] - .12, x, .42, 1, 1, 'splash')] for n, x in (('longest', .35), ('points', .6), ('ahead', .55), ('tilts', .5))}); import faces9; faces9.hero(S2, '2')
 if __name__ == '__main__':
     bloody()
     k, A9 = sys.argv[1], sys.argv[2:]

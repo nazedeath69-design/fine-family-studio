@@ -285,7 +285,7 @@ def cap9(c, s, col, t, dur):   # a subtitle: the word that matters gets bigger a
     for w, h, d in zip(W_, hot, wd):
         e = t - dur * n / max(1, len(s)); k = 72 * (1 + min(.15, 12 / d) * np.exp(-9 * max(0, e)) * (e >= 0)) if h else 62; x_ = x + d / 2; [PL.text(c, w, 'AlegreyaSans-ExtraBold.ttf', k, x_ + o_, 1030 + o_, fl, (8, 8, 22), 13 if not o_ else 15, a=al) for o_, fl, al in ((5, (8, 8, 22), .45), (0, EMC if h and e >= 0 else col, 1.))]; x += d + 17; n += len(w) + 1
 def bloody():
-    sys.modules['part1'] = sys.modules[__name__]; import gore9; gore9.dress(S9, {'flat': [(-3., 2, 0, 1, 1.5), (.02, 30, 14, 1, .8)], 'last': [(n9('last') - .13, .5, .45, 1, 1, 'splash')]}, {'flat': {'tobin': .6}})
+    sys.modules['part1'] = sys.modules[__name__]; import gore9; gore9.dress(S9, {'flat': [(-3., 2, 0, 1, 1.5), (.02, 30, 14, 1, .8)], 'last': [(n9('last') - .13, .5, .45, 1, 1, 'splash')]}, {'flat': {'tobin': .6}}); import faces9; faces9.hero(S9, '1')
 def final(T):
     i = min(len(S9) - 1, int(np.searchsorted(T09, T + 1e-6, 'right') - 1)); q = T - T09[i]; NM.NOW[0] = None; o = OA.shot(S9[i][2], q, S9[i][1], T, T, i)
     for t, j in SAY9:

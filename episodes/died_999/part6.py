@@ -71,6 +71,7 @@ def two6(c, u, q, T):   # on the other side of it there are only two
     V = View(10, lerp(6, 16, u), 1.5 - .16 * u); hill(c, V, T, .5, e=lerp(.84, .95, u)); TN = (((255, 170, 90), .18), ((80, 20, 64), .22), ((26, 10, 46), .40)); act(c, V, 'corvin_bare', -34, 1, T, 4, TN, .6, nh=(14, 48), fh=(-8, 46), ang=-74, mood='stern', look=(.9, .2), wind=.7); act(c, V, 'tobin', 26, 1, T, 0, TN, .6, nh=(15, 46), fh=(-7, 44), ang=-46, mood='set6', look=(.9, .2), wind=.6)
 S6 = [('eyes6', 2.5, eyes6), ('wait6', 3.0, wait6), ('forge6', TK[0] * .58 + .2, forge6), ('face6', TK[0] * .42 + .35, face6), ('hold6', 1.7, hold6), ('one6', 2.75, one6), ('stop6', 1.0, stop6), ('gate6', 2.75, gate6), ('withme', TK[1] + .4, withme), ('tries6', TK[2] + .45, tries6), ('thisone', TK[3] + .75, thisone), ('line6', max(3.2, TK[4] + 1.3), line6), ('two6', 1.9, two6)]
 part1.KEYW.update({'thank', 'thank you', 'behind', 'tries', 'with', 'me'})
+import faces9; faces9.hero(S6, '6')
 R6 = Reel(S6, TK, lambda r: [(r.st('forge6') + .1, 0), (r.st('withme') + .15, 1), (r.st('tries6') + .15, 2), (r.st('thisone') + .2, 3), (r.st('line6') + .7, 4)])
 if __name__ == '__main__':
     def mix(w): import mix6; mix6.mix(w, sys.modules['__main__'])

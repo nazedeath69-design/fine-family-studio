@@ -187,6 +187,7 @@ S5 = [('dash5', 1.35, dash5), ('bridge5', 1.15 + TK[0] + .35, bridge5), ('sit5',
 part1.KEYW.update({'remember', 'enough', '999', 'back', 'four', 'every', 'sunset', 'told', 'afraid', 'up', 'not', 'close'})
 import gore9
 gore9.dress(S5, {}, {'old3': {'young': (1.95, 1.)}, 'push5': {'tobin': .2}})   # no drops over the brown old pictures
+import faces9; faces9.hero(S5, '5')
 R5 = Reel(S5, TK, lambda r: [(r.st('bridge5') + 1.15, 0), (r.st('sit5') + .35, 1), (r.st('old1') + .45, 2), (r.st('old2') + .45, 3), (r.st('old3') + .35, 4), (r.st('every5') + .3, 5), (r.st('before5') + .25, 6), (r.st('told5') + .12, 7), (r.st('afraid5') + .35, 8), (r.st('gotup5') + .2, 9), (r.st('taken5') + .15, 10), (r.st('eyes5') + .25, 11)])
 if __name__ == '__main__':
     def mix(w): import mix5; mix5.mix(w, sys.modules['__main__'])
