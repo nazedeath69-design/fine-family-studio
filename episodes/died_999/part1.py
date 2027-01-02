@@ -272,10 +272,10 @@ S9 = [('down', 1.35, down), ('look', max(2.3, d_(0) + .5), look), ('back', .65, 
 NM9 = [s[0] for s in S9]; T09 = np.cumsum([0] + [s[1] for s in S9]); LEN9 = float(T09[-1]); st9 = lambda n: float(T09[NM9.index(n)]); n9 = lambda n: S9[NM9.index(n)][1]
 AT2 = st9('boots2') + .55; SAY9 = [(st9('look') + .35, 0), (st9('walks') + .35, 1), (st9('small') + .45, 2), (st9('last') + 1.15, 3), (st9('boots') + .55, 4), (st9('again') + 2.2, 5), (AT2, 4)]; P2.AT.clear(); P2.AT.update({i: t for t, i in SAY9[:6]})
 KEYW = {'died', 'first', 'sixty-three', 'me', 'die', 'no', 'why', 'fifty', 'lost'}; EMC = (255, 190, 60)
-def cap9(c, s, col, t, dur):   # a subtitle: the word that matters gets bigger and golden when it is said
+def cap9(c, s, col, t, dur):   # a subtitle: the word that matters gets bigger and golden when it is said, never so big that it touches its neighbours (17 apart)
     f = lambda z: skia.Font(PL.F_('AlegreyaSans-ExtraBold.ttf'), z); W_ = s.split(' '); hot = [w.strip('.,!?…|').lower().split('…')[-1] in KEYW for w in W_]; ct = lambda w, z: sum(f(z).measureText(q) for q in w); wd = [ct(w, 72 if h else 62) for w, h in zip(W_, hot)]; x = 960 - (sum(wd) + 17 * (len(W_) - 1)) / 2; n = 0
     for w, h, d in zip(W_, hot, wd):
-        e = t - dur * n / max(1, len(s)); k = 72 * (1 + .15 * np.exp(-9 * max(0, e)) * (e >= 0)) if h else 62; x_ = x + d / 2; [PL.text(c, w, 'AlegreyaSans-ExtraBold.ttf', k, x_ + o_, 1030 + o_, fl, (8, 8, 22), 13 if not o_ else 15, a=al) for o_, fl, al in ((5, (8, 8, 22), .45), (0, EMC if h and e >= 0 else col, 1.))]; x += d + 17; n += len(w) + 1
+        e = t - dur * n / max(1, len(s)); k = 72 * (1 + min(.15, 12 / d) * np.exp(-9 * max(0, e)) * (e >= 0)) if h else 62; x_ = x + d / 2; [PL.text(c, w, 'AlegreyaSans-ExtraBold.ttf', k, x_ + o_, 1030 + o_, fl, (8, 8, 22), 13 if not o_ else 15, a=al) for o_, fl, al in ((5, (8, 8, 22), .45), (0, EMC if h and e >= 0 else col, 1.))]; x += d + 17; n += len(w) + 1
 def bloody():
     sys.modules['part1'] = sys.modules[__name__]; import gore9; gore9.dress(S9, {'flat': [(-3., 2, 0, 1, 1.5), (.02, 30, 14, 1, .8)], 'last': [(n9('last') - .13, .5, .45, 1, 1, 'splash')]}, {'flat': {'tobin': .6}})
 def final(T):
