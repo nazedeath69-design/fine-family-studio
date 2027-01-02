@@ -20,6 +20,7 @@ def house9(p, V, x, z, w, h, W, R, seed, lit=0., y0=-50):
     at = V.at; s = V.s * PL.kz(z); p.part(p.path([at((x + a, b), z) for a, b in ((-w, y0), (-w, h), (w, h), (w, y0))], 0), W, 4 * s, .8); p.part(p.path([at((x + a, b), z) for a, b in ((-w - 6, h - 2), (-w * .55, h + w * .85), (w * .55, h + w * .85), (w + 6, h - 2))], 0), R, 4 * s, .9); [p.stroke([at((x + a * (1 - .3 * j / 3.), h + w * .85 * j / 3.), z) for a in (-w, w)], .8 * s, R[0], .5, 0) for j in (1, 2)]
     for a in (-.45, .45): X, Y = at((x + a * w, h - 16), z); p.part(p.path([(X - 5 * s, Y - 7 * s), (X + 5 * s, Y - 7 * s), (X + 5 * s, Y + 7 * s), (X - 5 * s, Y + 7 * s)]), ((70, 40, 40), (255, 214, 130), (255, 236, 170), (255, 250, 210)) if lit else pal('4a3440 5c8cac 8cc0d8 d8f0f8'), 1 * s, .6); p.stroke([(X, Y - 7 * s), (X, Y + 7 * s)], .8 * s, (80, 50, 46))
 RO = (pal('5a201c b04c38 d87850 f8b080'), pal('3c2048 7c4a80 a870a0 dcb0cc'), pal('1c4048 387c84 60aca8 b0e0d0')); WA = (pal('6a4a44 d8b898 f4dcb8 fff6dc'), pal('584a64 b8a8b8 e0d0d4 fff4f0'))
+@look9.painted('roofs')
 def roofs(c, V, T, n=0., *_, **k):   # a long flat roof above the town. Washing, chimneys, and a lot of air
     with stage(c, V, n, ('58b4e4', 'a8e0f0', 'fff0cc')) as (p, at, kz):
         p.glow(*at((170, 250), 420), 130, (255, 246, 190), .8); puffs9(p, V, T, ((-220, 230, 60), (-20, 260, 74), (210, 196, 50))); ridge(p, V, 410, lambda x: 20 + 16 * np.sin(x / 70.) + 7 * np.sin(x / 23.), hx('a8ccc0')); X, Y = at((-150, 10), 392); belltower(c, X, Y, 1.25 * kz(392))
@@ -38,6 +39,7 @@ SN = pal('5870a0 a4bcdc dcecf8 ffffff'); PI = pal('12303c 24585c 3c8078 88c0a8')
 def pine(p, V, x, z, h, C=PI, snow=1):
     at = V.at; s = V.s * PL.kz(z); p.part(p.path([at((x - 2, -4), z), at((x + 2, -4), z), at((x + 2, h * .3), z), at((x - 2, h * .3), z)]), WD9, 1 * s, .5)
     for j in range(3): b = h * (.16 + .24 * j); w = h * (.30 - .07 * j); t = b + h * .42; p.part(p.path([at((x - w, b), z), at((x - w * .4, b - 2), z), at((x + w * .4, b + 1), z), at((x + w, b), z), at((x, t), z)], 0), C, 2.4 * s, .7); snow and p.fill(p.path([at((x - w * .5, b + h * .21), z), at((x, t), z), at((x + w * .5, b + h * .21), z), at((x + w * .1, b + h * .17), z), at((x - w * .2, b + h * .24), z)], 0), SN[2], .9)
+@look9.painted('snow')
 def snow(c, V, T, n=0., *_, **k):   # the pass. There is one road over the mountains, and he stands on it
     with stage(c, V, n, ('4c84c4', 'a0cce8', 'f4ecec')) as (p, at, kz):
         p.glow(*at((-130, 240), 420), 120, (255, 240, 220), .7); puffs9(p, V, T, ((-190, 230, 70), (60, 250, 60), (250, 210, 66)))
@@ -50,6 +52,7 @@ def snow(c, V, T, n=0., *_, **k):   # the pass. There is one road over the mount
         for i in grid(V, 170, 120): a, b, g = rnd(i * 13); s = kz(170); x = i * 120 + 60 * a; p.part(p.path([at((x + u * (14 + 9 * b), v * (15 + 9 * g)), 170) for u, v in ((-1, -.1), (-.8, .6), (-.1, 1), (.7, .7), (1, -.1))], 1), pal('38405c 6c7894 949cb4 d4dcec'), 4 * s, .9); p.fill(p.path([at((x + u * (14 + 9 * b), v * (15 + 9 * g)), 170) for u, v in ((-.86, .5), (-.1, 1.06), (.74, .68), (.3, .62), (-.1, .78), (-.5, .5))], 1), SN[3])
         for i, z in enumerate((140, 96, 52, 8, -30)): [p.stroke([at((x + 6 * i, 0), z), at((x + 26 + 6 * i, 1.5), z), at((x + 54 + 6 * i, 0), z)], 1.3 * kz(z), hx('8ca8d0'), .45) for j in grid(V, z, 110) for x in (j * 110 + 50 * rnd(j + z)[0],)]
         for i in range(60): a, b, g = rnd(i + 400); p.dot((a * 520 + 22 * np.sin(T * .9 + i) - 14 * T * (1 + g)) % 520 - 20, (b * 300 + 34 * T * (.6 + g)) % 300 - 15, .7 + 1.3 * g, (255, 255, 255), .85)
+@look9.painted('lava')
 def lava(c, V, T, n=0., *_, **k):   # under the mountain. It is warm here
     RK = pal('0e0816 241428 3a2038 6c3848')
     with stage(c, V, n, ('1a0c20', '4c1828', 'a83420')) as (p, at, kz):
@@ -65,6 +68,7 @@ def lava(c, V, T, n=0., *_, **k):   # under the mountain. It is warm here
             for j in grid(V, z, 84): a, b, g = rnd(j * 9 + z); x = j * 84 + 50 * a; s = kz(z); L = [at((x, 0), z), at((x + 14, 0), z - 7), at((x + 24 + 16 * b, 0), z + 4), at((x + 52, 0), z - 6)]; p.stroke(L, 2.6 * s, RK[0], .8, 0); g > .5 and p.stroke(L, 1.1 * s, (255, 140, 60), .55 + .35 * np.sin(T * 2 + j), 0)
         for i in range(46): a, b, g = rnd(i + 900); t = (T * (.16 + .16 * g) + a) % 1; p.dot(b * 500 - 10 + 16 * np.sin(T + i), 290 - 320 * t, .7 + 1.3 * g, (255, 190, 90), .9 * (1 - t))
 HE = pal('1a4430 347c48 5cac5c b4e090')
+@look9.painted('garden')
 def garden(c, V, T, n=0., *_, **k):   # the garden of Sir Garrick. He has a statue of himself. He has four
     MA = pal('7c70a0 d8cce0 f6eef4 ffffff')
     with stage(c, V, n, ('7cc4f0', 'c8e8f8', 'fff0f0')) as (p, at, kz):
@@ -81,6 +85,7 @@ def garden(c, V, T, n=0., *_, **k):   # the garden of Sir Garrick. He has a stat
         for z in (122, 84, 46, 8, -30): p.stroke([at((XS[0] - 60, 0), z), at((XS[-1] + 60, 0), z)], 1.1 * kz(z), TL, .6, 0)
         for j in grid(V, 122, 40, 3): p.stroke([at((j * 40, 0), 122), at((j * 40, 0), -60)], 1.1 * V.s, TL, .5, 0)
         for i in range(30): a, b, g = rnd(i + 300); X, Y = (a * 540 + 46 * T * (.6 + g)) % 540 - 30, (b * 300 + 26 * T * (.5 + g) + 9 * np.sin(2 * T + i)) % 300 - 15; r = 2. + 1.6 * g; w = T * 2 + i; p.fill(p.path([(X + r * np.cos(w), Y + r * np.sin(w)), (X + .6 * r * np.cos(w + 1.6), Y + .6 * r * np.sin(w + 1.6)), (X - r * np.cos(w), Y - r * np.sin(w)), (X + .6 * r * np.cos(w - 1.6), Y + .6 * r * np.sin(w - 1.6))], 1), (240, 140, 170), .9)
+@look9.painted('woods')
 def woods(c, V, T, n=0., *_, **k):   # the old wood. Green light, and leaves that fall when somebody hits a tree
     with stage(c, V, n, ('e8f8c0', 'a4dca0', '6cb890')) as (p, at, kz):
         p.glow(*at((60, 150), 400), 190, (255, 255, 210), .9)
@@ -93,6 +98,7 @@ def woods(c, V, T, n=0., *_, **k):   # the old wood. Green light, and leaves tha
         for i in grid(V, 150, 46): a, b, g = rnd(i * 23); x = i * 46 + 20 * a; s = kz(150); [p.stroke([at((x, 0), 150), at((x + 9 * j, 15 + 8 * b - 2 * j * j), 150), at((x + 15 * j, 9 + 8 * b - 3 * j * j), 150)], 1.8 * s, G[2 if j % 2 else 1]) for j in (-2, -1, 0, 1, 2)]; g > .66 and (p.part(p.path([at((x + 22 + u, v), 150) for u, v in ((-2, 0), (-2, 9), (2, 9), (2, 0))]), 'cream', .8 * s, .5), p.part(p.path([at((x + 22 + u, v), 150) for u, v in ((-9, 8), (-5, 15), (5, 15), (9, 8))], 1), 'red', 1.4 * s, .6))
         for i, z in enumerate((120, 84, 48, 12, -24)): [p.stroke([at((x, 0), z), at((x + 2 * u + np.sin(T * 2 + x), 6 + 4 * u), z)], 1. * kz(z), G[3], .6) for j in grid(V, z, 38) for u in (0, 1) for x in (j * 38 + 30 * rnd(j + z)[0],)]
         for i in range(24): a, b, g = rnd(i + 620); X, Y = (a * 520 + 20 * np.sin(T * 1.2 + i)) % 520 - 20, (b * 300 + 22 * T * (.6 + g)) % 300 - 15; w = T * 1.6 + i; r = 2.4 + g; p.fill(p.path([(X + r * np.cos(w), Y + r * np.sin(w)), (X + .5 * r * np.cos(w + 1.6), Y + .5 * r * np.sin(w + 1.6)), (X - r * np.cos(w), Y - r * np.sin(w)), (X + .5 * r * np.cos(w - 1.6), Y + .5 * r * np.sin(w - 1.6))], 1), ((214, 232, 110), (250, 200, 90))[i % 2], .95)
+@look9.painted('hillday', 'hill', e0=1.)
 def hill(c, V, T, n=0., *_, e=1., sun=1., people=0, **k):   # the hill above the town, high grass, and the whole sky. e: 0 afternoon .. 1 the sun goes down; sun 1..0 how much of it is left
     C = lambda a, b: '%02x%02x%02x' % mix3(a, b, e); sk = lambda a, b, d: '%02x%02x%02x' % mix3(C(a, b), d, 1 - sun)
     with stage(c, V, n, (sk('5cb4e4', '3c1c5c', '120a28'), sk('a8dcf0', 'b83c5c', '3c1848'), sk('fff0c8', 'ffa048', 'a83c44')), 400., [0, .55, 1.]) as (p, at, kz):

@@ -91,6 +91,8 @@ def evenfall(c, X, Y, s, d=1, t=0., q=POSE_E, tone=None):
 # ---- everybody ready to be used: the hooks that belong to each of them
 STAND = dict(hip=(0, 45), lean=2, head=0, nh=(11, 47), fh=(-3, 41), nf=(-8, 0), ff=(8, 0), wind=.25, mood='calm')
 KIT = dict(tobin=dict(under=quilt, over=both(plate1('tin'), on2(pot)), hold=crooked), elin=dict(under=smith, over=on2(goggles)), corvin=dict(under=iron, over=both(pauldron, on2(beak)), hold=greatsword), corvin_bare=dict(under=iron, over=both(pauldron, on2(worn)), hold=greatsword), garrick=dict(under=pearl, over=both(plate1('pearl', 1., 'gold'), on2(dandy)), hold=comb), tobin_back=dict(over=both(number, lambda *a: SR.nape('tobin')(*a, None), on2(lambda p, w, t: pot(p, w, t, 1)))))
+import look9
+if look9.ON: look9.wear(KIT, both, on2, plate1, quilt, crooked)
 def one(c, X, Y, s, who, t=0., d=1, tone=AN.DAY, **q):
     k = KIT[who]; who = who.split('_')[0]; old = M['skin']; M['skin'] = SR.WHO3[who][0]; AN.TONE[0] = tone; q = dict(STAND, **k, **q); 'ang' in q or q.pop('hold', 0); AN.HOOD[0] = 0; AN.figure(c, X, Y, s, who, dict(q, prop=1 if 'hold' in q else None), d, t); M['skin'] = old; AN.TONE[0] = AN.DAY
 # ---- the sheets

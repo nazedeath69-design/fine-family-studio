@@ -128,6 +128,7 @@ def points(c, u, q, T):   # he points at one
     OA.shake(OA.pulse(q, .47, 1., 9))
 # ---- 26: over three hills
 HL_ = lambda x: 15 * np.sin(x / 58.)
+@look9.painted('hillday')
 def land(c, V, T, far=0):
     c.save(); c.scale(4, 4); grad(c, (-60, -60, 540, 200), ('5cb0e4', 'a4dcf4', 'fff0cc')); p = AN.Pen(c, -1, .5); p.glow(380, 40, 120, (255, 240, 180), .8)
     for i, (x, y, w) in enumerate(((60, 42, 44), (250, 26, 60), (420, 64, 40))): X = (x - V.cx * .08) % 620 - 70; p.fill(p.path([(X + a * w, y + b * w * .24) for a, b in ((-1, .4), (-.6, -.5), (-.1, -.2), (.3, -1), (.7, -.2), (1, .4))], 1), (255, 252, 244), .9)

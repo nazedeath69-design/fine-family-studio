@@ -163,6 +163,7 @@ def belltower(c, x, y, k, *_):   # what stands behind every roof of this town: t
 def flag9(p, X, Y, k, T, col, i=0):
     w = 2 * np.sin(T * 2.2 + i) * k; h = 30 * k; p.part(p.path([(X - 8 * k, Y), (X + 8 * k, Y), (X + 8 * k + w, Y + h), (X + w, Y + h + 5 * k), (X - 8 * k + w, Y + h)]), 'red' if col == 'red' else 'sky', 1. * k, .5); x, y = X + .5 * w, Y + 16 * k; p.fill(p.path([(x - 4 * k, y + 3 * k), (x - 2.4 * k, y - 3 * k), (x, y - 5 * k), (x + 2.4 * k, y - 3 * k), (x + 4 * k, y + 3 * k)], 1), M['gold'][3]); p.dot(x, y + 4 * k, 1. * k, M['gold'][3])
 def bell_sign(p, x, y, r, col=None, a=1., rot=0.): k = r / 5.; p.fill(p.path([(x - 5 * k, y - 3 * k), (x - 2.8 * k, y + 2.6 * k), (x, y + 5 * k), (x + 2.8 * k, y + 2.6 * k), (x + 5 * k, y - 3 * k)], 1), (206, 60, 44), a); p.dot(x, y - 4 * k, 1.1 * k, (206, 60, 44), a)   # this town's sign is the bell, film 1 had the sun
+@look9.painted('town')
 def town(c, V, T, n=0., li=1.):
     import contextlib
     F9 = SR.fame; old = F9.statue, F9.banner, F9.sign; F9.statue, F9.banner, F9.sign = belltower, flag9, bell_sign
@@ -185,6 +186,7 @@ def acro(c, u, q, T):   # falling he learns from the acrobats
         act(c, V, 'tobin', -28 + 60 * f, 1, T, -2, **(dict(hip=(0, 38), nh=(8, 84), fh=(-4, 84), lean=-4, mood='goof') if b < .8 else {**up9(LOOSE, 50 * np.sin(np.pi * f) - 36 * f), 'roll': -(90 + 180 * 0) * f - 0 * f, 'mood': 'dread9' if not hit else 'pain'})); hit and puff(c, V, 32, (q - 2.2 * B_) / .6, 26, -4, 2); OA.shake(OA.pulse(q, 2.2 * B_, 1.6, 7))
     else:
         g = b - 4; f = float(np.clip((g - .4) / 1.1, 0, 1)); act(c, V, 'tobin', -40 + 96 * f, 1, T, -2, **(dict(hip=(0, 38), nh=(8, 84), fh=(-4, 84), lean=4, mood='steady') if g < .4 else {**up9(BALL, 9 * np.sin(np.pi * f)), 'ang': None, 'prop': None, 'roll': -360 * f, 'mood': 'steady'} if f < 1 else dict(hip=(0, 43), nf=(-12, 0), ff=(12, 0), nh=(28, 82), fh=(-28, 82), lean=-4, mood='laugh9', head=-6)) ) if not .4 <= g < 1.5 else act(c, V, 'tobin', -40 + 96 * f, 1, T, -2, **{k: v for k, v in up9(BALL, 9 * np.sin(np.pi * f)).items() if k != 'ang'}, roll=-360 * f, mood='steady'); b < 4.25 and OA.POST.update(white=.5 - 2 * (b - 4))
+@look9.painted('smithy')
 def smithy(c, V, T, n=0.):   # Elin's own four walls: bricks, tools, a fire that breathes
     import contextlib
     with (soft(c, n) if n else contextlib.nullcontext()), big(c) as p:

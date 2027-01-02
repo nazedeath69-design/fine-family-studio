@@ -17,6 +17,7 @@ def duck(p, x, y, k=1., d=1, T=0., i=0, eat=0., fly=-1):   # brown or white, and
     else:
         b = 1.1 * np.sin(T * 2.2 + 1.7 * i); g = eat * (.5 + .5 * np.sin(T * 9 + i)); p.part(p.path([(-15, 7 + b), (-9, 1 + b), (4, 0 + b), (11, 5 + b), (9, 10 + b), (0, 10 + b), (-8, 9 + b)], 1), C, 2., .7); p.part(p.path([(-9, 7 + b), (-2, 9 + b), (6, 7 + b), (0, 3 + b), (-7, 4 + b)], 1), C, .9, .5, dk=1); hx0, hy = lerp(11, 17, g), lerp(18, 5, g); p.part(p.tube([(7, 7 + b), (lerp(11, 14, g), lerp(12, 10, g) + b), (hx0, hy + b)], (3.2, 2.2, 2.2)), H, 1., .5); p.dot(hx0 + .6, hy + 1 + b, 3.6, H[0]); p.dot(hx0 + .6, hy + 1 + b, 3.1, H[2]); p.part(p.path([(hx0 + 3, hy + 1.6 + b), (hx0 + 9, hy - .6 + b), (hx0 + 3, hy - 1.2 + b)], 1), 'must', .6, .4); p.dot(hx0 + 1.6, hy + 2 + b, .7, (20, 14, 20))
     c.restore()
+@look9.painted('river', 'dusk')
 def river(c, V, T, n=0., e=0., li=1., gap=0):   # the bank, the old bridge, the town behind it. e: 0 morning .. 1 the sun is on the bridge
     import contextlib
     with (soft(c, n) if n else contextlib.nullcontext()):

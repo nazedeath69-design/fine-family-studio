@@ -28,21 +28,21 @@ def splash(p, a, x, y, seed, C):   # thrown against the picture in three frames:
             A = 6.283 * b; u = v2(np.cos(A), .86 * np.sin(A)); m = v2(-u[1], u[0]); q0, q1 = 40 * e, (80 + 190 * l ** 1.5) * e * (.9 if f < 1 else 1); w = (2.2 + 5 * g) * f + .5 * o; o_ = v2(X0, Y0); p.fill(p.path([o_ + u * q0 + m * w * 1.6, o_ + u * (q0 + .45 * (q1 - q0)) + m * w * .4, o_ + u * q1 + m * w * .55, o_ + u * (q1 + w), o_ + u * q1 - m * w * .55, o_ + u * (q0 + .45 * (q1 - q0)) - m * w * .4, o_ + u * q0 - m * w * 1.6], 1), c_)
         for b, l, g in S_2: A = 6.283 * b; R = (70 + 250 * l) * e; w = (.8 + 4.2 * g ** 3) * f + .4 * o; w > .3 and p.dot(X0 + R * np.cos(A), Y0 + .86 * R * np.sin(A), w, c_)
         a > .06 and [p.stroke([(X0 + 90 * (b - .5), Y0 + 30), (X0 + 90 * (b - .5), Y0 + 50 + (a - .06) * (300 + 600 * g))], (3. + 2 * g) * f + o * .5, c_) for b, g in D_]
-def brow(w_):   # in the frame of the head: a cut over the eye, a line of blood past it, a split lip, scratches
+def brow(w_):   # in the frame of the head, under the helmet: a cut over the eye that runs down beside the nose, a split lip, scratches
     def f(p, w, t):
         k = NOW.get(w_, 0.)
         if k <= 0: return
-        p.stroke([(3.4, -8.4), (4.4, -8.)], .7, RED[1]) if k > .25 else None; p.stroke([(-2.6, -4.2), (-.4, -5.4)], .55, RED[2]); p.stroke([(-2., -5.8), (.2, -6.8)], .45, RED[1])
-        if k > .45: p.stroke([(1.2, 5.6), (2.6, 3.4)], 1.1, RED[1]); p.stroke([(1.7, 4.8), (1., 1.6), (1.1, -2.2), (.2, -5.8), (.6, -9.)], 1.15, RED[1]); p.stroke([(1.7, 4.8), (1., 1.6), (1.1, -2.2), (.2, -5.8)], .6, RED[2])
-        if k > .9: p.stroke([(5.2, 5.2), (5.6, 2.4), (6.6, .6)], .9, RED[1]); p.stroke([(4.2, -8.6), (3.8, -11.)], .9, RED[2]); p.dot(-3.4, 1.6, 1.5, RED[1], .8)
+        p.clip(p.path([(-9, 2.6), (12, 2.9), (12, -14), (-9, -14)], 0)); p.stroke([(-2.6, -4.2), (-.4, -5.4)], .4, RED[2]); p.stroke([(-2., -5.8), (.2, -6.8)], .35, RED[1])
+        if k > .45: [p.stroke([(a, 4), (a + .5, 1.2), (a + .2, -1.2), (a + .9, b)], z * q, c_) for a, b, q in ((3.3, -5.6, 1.), (4.5, -3.2, .6))[:1 + (k > .7)] for z, c_ in ((.72, RED[1]), (.34, RED[2]))]
+        k > .25 and p.stroke([(3.3, -7.3), (3.1, -8.6)], .55, RED[2]); p.c.restore()
     return f
-def soaked(w_):   # on the body: one long cut across the chest, dark wet cloth around it, and it runs down
+DRIP = np.array([1.5, 4, 2, 9, 3, 6.5, 2, 13, 4, 8, 2.4, 5, 2, 1])
+def soaked(w_):   # on the body: one long cut across it, and it runs down in drips of different length
     def f(p, nk, U, sd, hc, hu, hs, hip, w, t, k_):
         k = NOW.get(w_, 0.)
         if k <= 0: return
-        g = lambda a, b: hip + sd * a + U * b; B = lambda a, b, r, e, c_: p.fill(p.path([g(a + r * np.cos(z) * (1 + .25 * np.sin(3 * z + a)), b + e * np.sin(z) * (1 + .2 * np.sin(2 * z))) for z in np.linspace(0, 6.28, 14)[:-1]], 1), c_, .92)
-        if k > .5: B(1., 15, 4.4 + 2 * k, 3.2 + 2.4 * k, RED[1]); B(2., 9, 2.6 + k, 4. + 2 * k, RED[1]); B(1.6, 14, 2.6 + k, 2. + k, RED[2])
-        p.stroke([g(-4.6, 19.5), g(0, 16), g(5.2, 11.5)], 1.9, RED[0]); p.stroke([g(-4.2, 19.2), g(0, 15.9), g(4.8, 11.8)], 1., RED[2]); k > .9 and [B(a, b, r, r * 1.6, RED[1]) for a, b, r in ((-3.6, 2, 2.2), (4.4, -3, 2.6), (-1, -8, 2.2))]
+        g = lambda a, b: hip + sd * a + U * b; x = np.linspace(-5, 5.4, 14); top = [(a, 19.6 - .78 * (a + 5)) for a in x]; L = DRIP * (.25 + .8 * min(1.1, k))
+        for c_, e, o in ((RED[0], 1., .5), (RED[1], 1., 0), (RED[2], .55, -.3)): p.fill(p.path([g(a, b + .9 + o) for a, b in top] + [g(a, b - l * e - o) for (a, b), l in zip(top[::-1], L[::-1])], 0), c_)
     return f
 def wear(who):
     b = who if who in KIT else who.split('_')[0]

@@ -3,7 +3,7 @@
 #   python3 dark9.py check | still T out.png | sheet out.png [n ...] | part k out.mp4 [n] | mix out.wav        pictures of the empty arena: art/night_arena.jpg
 import sys, os, subprocess, numpy as np, skia
 from PIL import Image
-D9 = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D9)
+D9 = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D9); os.environ['LOOK9'] = '0'   # this duel brings its own light
 import part4
 from part4 import AN, KIT, SR, K_, T_, K0, KUP, KDN, TRY, M, both, on2, pauldron, beak4, chain9, CK, pot, plate1, quilt, crooked, seq
 from anime import C4, v2, A, unit, hx
@@ -14,7 +14,7 @@ INK, MOON, RED, ICE = (7, 6, 18), (196, 218, 255), (255, 58, 34), (150, 120, 255
 class Thin(AN.Pen):
     def __init__(p, c, lx=-1., line=AN.LINE): super().__init__(c, lx, line * .52)
     def part(p, q, m, k=2., lit=.7, w=1., dk=0, inner=()): return super().part(q, m, k * 1.75, lit * .55, w, dk, inner)   # more shadow, a smaller light
-AN.Pen = Thin; mixc = lambda a, b, k: tuple(int(x * (1 - k) + y * k) for x, y in zip(a, b)); night = lambda m: (INK, mixc(m[1], (14, 11, 36), .72), mixc(m[2], (44, 40, 92), .34), mixc(m[3], MOON, .35))
+AN.Pen = Thin; mixc = lambda a, b, k: tuple(int(x * (1 - k) + y * k) for x, y in zip(a, b)); night = lambda m: (INK, mixc(m[1], (22, 20, 58), .62), mixc(m[2], (84, 84, 152), .30), mixc(m[3], MOON, .45))
 for k_ in list(M): M[k_] = night(M[k_])
 for k_, v_ in list(SR.WHO3.items()): SR.WHO3[k_] = ((INK, mixc(v_[0][1], (46, 24, 62), .62), mixc(v_[0][2], (112, 100, 168), .34), v_[0][3]), *v_[1:])
 AN.BUILD['tobin'] = (1.07, 1.02, .94, .80, .80, .90, .88, .665, 0); AN.BUILD['corvin'] = (1.42, 1.50, 1.34, 1.10, 1.06, 1.38, 1.18, .60, 0)
@@ -48,25 +48,32 @@ def figure(c, V, who, X, d, T, h=0., dark=.55, moon=(-1, -1), side=1., rim=1., f
         r = 30 * V.s * AN.BUILD[b][0] * (1 - .5 * cl(h / 80)); c.drawOval(skia.Rect.MakeLTRB(x - r, y - r * .13, x + r, y + r * .15), skia.Paint(AntiAlias=True, Color=C4((3, 2, 12), .6 * (1 - .7 * cl(h / 90))), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 7)))
     if flat and flat != 'shade': c.saveLayer(None, one(flat)); c.drawPicture(P); c.restore(); return P
     c.saveLayer(None, None); c.drawPicture(P); ht = 100 * AN.BUILD[b][0] * V.s
-    c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kSrcATop, Shader=skia.GradientShader.MakeLinear([(0, y - h * V.s - ht), (0, y - h * V.s)], [C4((40, 44, 104), .10), C4((16, 12, 44), dark * .7), C4((6, 4, 20), dark * 1.3 if dark < .7 else .93)], [0, .5, 1.])))
+    c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kSrcATop, Shader=skia.GradientShader.MakeLinear([(0, y - h * V.s - ht), (0, y - h * V.s)], [C4((40, 44, 104), .10), C4((16, 12, 44), dark * .45), C4((6, 4, 20), dark * .95 if dark < .7 else .93)], [0, .5, 1.])))
     for col, (dx, dy), a, z in ((SIDE[b], (-moon[0], .25 * moon[1]), .9 * side, .75), (MOON, moon, 1. * rim, 1.)):   # the edge: the figure, minus itself moved away from the light
         if a <= 0: continue
         e = (1.1 + .90 * V.s ** .72) * z; c.saveLayer(None, skia.Paint(Alphaf=min(1., float(a)), BlendMode=skia.BlendMode.kSrcATop)); c.saveLayer(None, one(col)); c.drawPicture(P); c.restore(); c.saveLayer(None, skia.Paint(BlendMode=skia.BlendMode.kDstOut)); c.translate(-dx * e, -dy * e); c.drawPicture(P); c.restore(); c.restore()
     c.restore(); return P
 # what is new on him: hair that gets out under the helmet, three old scratches, a long red scarf like on the thumbnail
 M['sand'] = (INK, (88, 54, 62), (226, 184, 110), (255, 240, 196)); M['scarf'] = (INK, (74, 8, 26), (196, 30, 34), (255, 120, 84))
-def shag(p, w, t): AN.locks(p, [((-7, 3), (-15, -5), 2.3, 1.2, 1.4), ((-8, 2), (-13.4, -11), 2.2, 1., 1.4), ((-6, 1), (-9, -13.4), 2., .6, 1.2)], 'sand', lambda k, z=0.: k * (.3 * np.sin(t * 4 + z) - w))
-def scars(p, w, t): AN.locks(p, [((-3.4, 4), (-5.4, -4.6), 1.5, .5, .6), ((1.4, 5.2), (-.9, .9), 1.5, .8, .3), ((5, 5), (4.6, .6), 1.3, -.4, .3), ((8, 5), (9.6, -1.6), 1.3, -.8, .5)], 'sand', lambda k, z=0.: k * (.3 * np.sin(t * 4 + z) - .6 * w)); [p.stroke([(-2.6 + .8 * i, -3.9 - .7 * i), (.2 + .7 * i, -5.1 - .8 * i)], .2, (150, 40, 52), .9) for i in range(3)]
-def p_smooth(P):   # more points on the same soft curve
-    P = np.array(P); i = np.arange(len(P)); k = np.linspace(0, len(P) - 1, 5 * len(P)); from scipy.interpolate import CubicSpline; return [v2(*z) for z in CubicSpline(i, P)(k)]
-def scarf(p, nk, U, sd, hc, hu, hs, hip, w, t, k, nh=None):   # two tails on the wind, and the thick roll round the neck
-    for j, (L, am, o) in enumerate(((46, 5.5, 0.), (36, 4.5, 1.7))):
-        a = np.radians(200 - 24 * min(1, abs(w)) + 9 * j); dr = -sd * max(.25, min(1, .25 + abs(w))) - U * .9 * (1 - min(1, abs(w)) * .86); dr = unit(dr); n = v2(-dr[1], dr[0]); P = [nk - sd * 3 - U * 1. + dr * L * i / 8 + n * am * (i / 8) ** .8 * np.sin(t * 9 - i * .85 + o) for i in range(9)]; ph = t * 6 + o; R_ = [(2.4 + 2.6 * min(1, i / 3)) * (.50 + .50 * abs(np.cos(ph - .55 * i))) * (1 - .15 * j) for i in range(9)]; e = P[-1] - P[-2]; e = unit(e); up_ = [b + n * r_ for b, r_ in zip(P, R_)]; lo = [b - n * r_ for b, r_ in zip(P, R_)]
-        q = p.path(p_smooth(up_) + [P[-1] + e * 3.4 + n * R_[-1] * .9, P[-1] - e * .6, P[-1] + e * 2.2 - n * R_[-1]] + p_smooth(lo)[::-1], 0); p.part(q, 'scarf', 1.5, .8); p.clip(q); [p.stroke(p_smooth([b + n * r_ * f for b, r_ in zip(P, R_)][1:]), .45, M['scarf'][1], 1, 0) for f in (.35, -.3)]; p.c.restore()
-def roll(p, nk, U, sd, hc, hu, hs, hip, w, t, k, nh=None):
-    g = lambda a, b: nk + sd * a + U * b; q = p.path([g(-6.6, -.8), g(-5.6, 3.6), g(-.6, 4.0), g(5.2, 3.2), g(7.4, -.4), g(5.4, -4.4), g(-.4, -6.2), g(-5.6, -4.6)], 1); p.part(q, 'scarf', 2., .9); p.clip(q); [p.stroke([g(-6, a), g(0, a - 2.6), g(7, a - .6)], .7, M['scarf'][1]) for a in (2.4, -.6)]; p.stroke([g(-6, 1.4), g(0, -1.2), g(7, 1.)], .3, M['scarf'][3]); p.c.restore()
-import inspect, knights; _e = dict(knights.__dict__); exec(inspect.getsource(knights.pot).replace('(2.2, 4)]', '(2.1, 6)]'), _e); pot = _e['pot']   # so near, the end of its rib would look out under the brim
+from look9 import shag, scars, scarf, roll, pot9
+pot = pot9()
 KIT['tobin'] = dict(under=both(scarf, quilt), over=both(plate1('tin'), roll, on2(shag), on2(scars), on2(pot)), hold=crooked)
+import gore9 as G9
+def wound(w_):   # one long cut across the body, and it runs down in drips of different length
+    def f(p, nk, U, sd, hc, hu, hs, hip, w, t, k_):
+        k = HURT[('tobin', 'corvin').index(w_)]
+        if k <= 0: return
+        g = lambda a, b: hip + sd * a + U * b; x = np.linspace(-5, 5.4, 14); top = [(a, 19.6 - .78 * (a + 5)) for a in x]; L = np.array([1.5, 4, 2, 9, 3, 6.5, 2, 13, 4, 8, 2.4, 5, 2, 1]) * min(1.1, k)
+        for c_, e, o in ((G9.RED[0], 1., .5), (G9.RED[1], 1., 0), (G9.RED[2], .55, -.3)): p.fill(p.path([g(a, b + .9 + o) for a, b in top] + [g(a, b - l * e - o) for (a, b), l in zip(top[::-1], L[::-1])], 0), c_)
+        p.stroke([g(*top[0]), g(*top[7]), g(*top[-1])], .5, G9.RED[3])
+    return f
+def brow9(p, w, t):   # a cut over the eye, under the helmet, and a split lip
+    k = HURT[0]
+    if k < .5: return
+    p.clip(p.path([(-9, 2.6), (12, 2.9), (12, -14), (-9, -14)], 0)); [p.stroke([(a, 4), (a + .5, 1.2), (a + .2, -1.2), (a + .9, b)], w_, c_) for a, b, q in ((4.3, -4.4, .8),) for w_, c_ in ((.72 * q, G9.RED[1]), (.34 * q, G9.RED[2]))]; p.stroke([(3.3, -7.3), (3.1, -8.6)], .55, G9.RED[2]); p.c.restore()
+HURT = [0., 0.]   # how badly each bleeds: Tobin, the Knight
+for w_ in ('tobin', 'corvin'): KIT[w_] = dict(KIT[w_], over=both(KIT[w_]['over'], wound(w_), *([on2(brow9)] if w_ == 'tobin' else [])))
+def bleed(c, V, a, X, h, d, k, seed=1): a > 0 and G9.blood(AN.Pen(c, -1, 1.), V9(V), a, X, h, d, k, seed, G9.RED)
 # ---- the place: a painting that lies far away and moves slowly, fog in front of it, sparks in the air, moonlight over everything
 BG = {}
 def art(n):
@@ -76,8 +83,9 @@ def art(n):
     return BG[n]
 SAMP = skia.SamplingOptions(skia.CubicResampler.Mitchell())
 FLOOR = .745   # how far down the painting the two stand
-def place(c, V, T, dim=.0, blur=None, n='arena', par=.30, z0=1.14):
-    im = art(n); k = W / im.width() * z0 * (1 + .30 * (V.s / 4.6 - 1)); k = max(k, W / im.width()); w, h = im.width() * k, im.height() * k; x = float(np.clip(W / 2 - w / 2 - V.x * V.s * par, W - w, 0)); y = float(np.clip(V.gy - h * FLOOR, H - h, 0))
+PLACE = ['arena']
+def place(c, V, T, dim=.0, blur=None, n=None, par=.30, z0=1.14):
+    im = art(n or PLACE[0]); k = W / im.width() * z0 * (1 + .30 * (V.s / 4.6 - 1)); k = max(k, W / im.width()); w, h = im.width() * k, im.height() * k; x = float(np.clip(W / 2 - w / 2 - V.x * V.s * par, W - w, 0)); y = float(np.clip(V.gy - h * FLOOR, H - h, 0))
     b = (max(0, V.s - 6) * .55 if blur is None else blur); c.drawImageRect(im, skia.Rect.MakeXYWH(x, y, w, h), SAMP, skia.Paint(ImageFilter=skia.ImageFilters.Blur(b, b)) if b > .6 else None); dim and c.drawColor(C4((5, 4, 18), dim))
 def fog(c, V, T, a=.30, seed=1, y0=0., col=(120, 132, 200), v=14):
     for i, (u, e, g) in enumerate(np.random.default_rng(seed).uniform(0, 1, (7, 3))):
@@ -144,7 +152,7 @@ PASS = dict(hip=(0, 41), lean=40, head=-30, nh=(-25, 41), fh=(-10, 50), ang=222,
 CYCLE = [(0, RUNS[0]), (.085, dict(PASS, nf=(4, 20), ff=(-6, 1))), (.17, RUNS[1]), (.255, dict(PASS, nf=(-6, 1), ff=(4, 20))), (.34, RUNS[0])]
 def duel(c, V, T, who): [figure(c, V, *a[:3], T, **a[3]) for a in who]
 def wide(c, q, u, T):
-    V = View(-4 * u, 3.15 + .35 * u, 905); place(c, V, T); fog(c, V, T, .26); kx, tx = -112, 108; figure(c, V, 'corvin', kx, 1, T, **PLANT); figure(c, V, 'tobin', tx, -1, T, **GUARD9); fog(c, V, T, .30, 5, 46, v=34); embers(c, V, T, 40); near(c, V, T)
+    V = View(-4 * u, 3.6 + .35 * u, 915); place(c, V, T); fog(c, V, T, .26); kx, tx = -100, 92; figure(c, V, 'corvin', kx, 1, T, **PLANT); figure(c, V, 'tobin', tx, -1, T, **GUARD9); fog(c, V, T, .30, 5, 46, v=34); embers(c, V, T, 40); near(c, V, T); T < 9 and CAPTION and [part4.PL.text(c, t_, 'AlegreyaSans-ExtraBold.ttf', z_, 960, y_, (236, 232, 255), (8, 8, 22), 13, a=ease((q - t0_) / .25) * ease((2.08 - q) / .2)) for t_, z_, y_, t0_ in (('Day 998. Noon.', 84, 170, .1), ('The sun goes dark.', 60, 246, .7))]
 def raven(c, q, u, T):
     GLOW[1] = .15 + 1.15 * out((q - .28) / .18) + .5 * np.exp(-9 * max(0, q - .28)) * (q > .28); a = dict(PLANT, head=10 - 8 * ease(q / .5), wind=.5); V = eye_view('corvin', 1, 19 + 1.2 * u, 1010, 470, 0., **dict(a, head=3)); place(c, V, T, .25); fog(c, V, T, .3); figure(c, V, 'corvin', 0, 1, T, dark=.35, **a); embers(c, V, T, 26, ICE, .7, 8, 1.5)
 def gaze(c, q, u, T):   # his eyes open, and the light in them draws a line
@@ -194,18 +202,90 @@ def slam(c, q, u, T):   # everything he has, into the floor. The place where Tob
     shake(24 * np.exp(-6 * max(0, a)) * (a >= 0)); CAM['flash'] = ('neg', ICE) if 0 <= a < 2 / 24 - .002 else None; embers(c, V, T, 40, v=2.)
 class V9:   # the same view for the stones of rubble.py
     def __init__(s, V): s.V, s.s = V, V.s
-    def at(s, q, z=0.): x, y = s.V.at(*q); return x, y - z * .16 * s.s
+    def at(s, q, z=0.): x, y = s.V.at(*q); return float(x), float(y - z * .16 * s.s)
+# ---- what makes it a whole fight
+def turns(*rows): return lambda t: seq(list(rows), t)
+def blows(hits, poses, X, rest, pre=.16):   # a chain of blows: (second, name); between two blows he draws back for the next one
+    L = [(0, {**poses[hits[0][1]][0], 'X': X(0)})]
+    for i, (h, n) in enumerate(hits):
+        w, e = poses[n]; L += [(max(L[-1][0] + .01, h - pre), {**w, 'X': X(h - pre)}), (h, {**e, 'X': X(h)}, 1)]
+        if i + 1 < len(hits) and hits[i + 1][0] - h > .34: L.append((h + .12, {**e, 'X': X(h + .12)}))
+    return L + [(99, {**rest, 'X': X(99)})]
+TK = dict(high=(dict(TRY, hip=(-7, 42), lean=-10, nh=(-10, 84), fh=(-4, 78), ang=140), dict(TRY, hip=(9, 38), lean=16, nh=(31, 68), fh=(24, 64), ang=30, nf=(-15, 0), ff=(19, 0))), low=(dict(TRY, hip=(-10, 32), lean=8, nh=(-22, 40), fh=(14, 54), ang=196, nf=(-21, 0), ff=(13, 0)), dict(TRY, hip=(9, 31), lean=18, nh=(34, 46), fh=(-16, 48), ang=12, nf=(-15, 0), ff=(20, 0))), up=(T_['low'], T_['up']), back=(dict(TRY, hip=(6, 39), lean=14, nh=(6, 52), fh=(-12, 54), ang=205), dict(TRY, hip=(-2, 41), lean=-4, nh=(31, 66), fh=(-18, 56), ang=48, nf=(-15, 0), ff=(17, 0))))
+CK9 = dict(high=(dict(K0, hip=(-4, 42), lean=-4, nh=(20, 62), fh=(14, 58), ang=50), dict(K0, hip=(-2, 41), lean=-3, nh=(15, 52), fh=(10, 48), ang=84)), low=(dict(K0, hip=(-3, 41), lean=2, nh=(18, 70), fh=(12, 74), ang=-30), dict(K0, hip=(-2, 39), lean=6, nh=(15, 73), fh=(11, 79), ang=-82)), up=(dict(K0, hip=(2, 41), lean=2, nh=(18, 50), fh=(12, 47), ang=50), dict(K0, hip=(-5, 42), lean=-9, nh=(17, 60), fh=(12, 56), ang=82)), back=(dict(K0, hip=(-4, 42), lean=-4, nh=(18, 62), fh=(12, 58), ang=104), dict(K0, hip=(-3, 41), lean=-5, nh=(15, 56), fh=(10, 52), ang=78)))
+def cross(V, a, b):   # where the two blades touch on the picture
+    (p, q), (o, e) = [[v2(*z) for z in tip(V, w, k['X'], d, k, 0, l)] for w, d, k, l in (('corvin', 1, a, 67), ('tobin', -1, b, 51))]; m = np.array([p - q, -(o - e)]).T; u = np.linalg.solve(m, e - q); return q + (p - q) * np.clip(u[0], .1, 1), np.clip(u, 0, 1)
+FL = [(.5 * B, 'high', 70), (1.25 * B, 'low', 42), (2. * B, 'up', 84), (2.5 * B, 'back', 62), (3. * B, 'high', 74), (3.5 * B, 'low', 40), (4. * B, 'up', 86), (4.5 * B, 'high', 72), (5.25 * B, 'up', 80)]
+def flurry(c, q, u, T):   # nine blows in six beats, high, low, from below; with every one the big one loses a step
+    PLACE[0] = 'hall'; z = stand(q, (5.25 * B,)); X = lambda t: 52 - 104 * cl(t / (5.6 * B)); ft = turns(*blows([(h, n) for h, n, _ in FL], TK, X, T_['up'])); fk = turns(*blows([(h, n) for h, n, _ in FL], CK9, lambda t: X(t) - 74, dict(CK9['up'][1], lean=-13, hip=(-8, 40))))
+    V = View(X(z) - 36 + 5 * np.sin(z * 2), 5.6 + .5 * u, 985); place(c, V, T, 0, 4, par=.55); fog(c, V, T, .22); lines(c, T, 0, .16, 20); a, b = fk(z), ft(z); figure(c, V, 'corvin', a.pop('X'), 1, T, **{**a, 'wind': -.5}); trail(c, V, 'corvin', 1, fk, z, 5); figure(c, V, 'tobin', b.pop('X'), -1, T, **{**b, 'wind': 1.1, 'mood': 'set9'}); trail(c, V, 'tobin', -1, ft, z, 7)
+    for i, (h, n, y) in enumerate(FL): g = q - h; 0 <= g < .5 and (clash(c, *cross(V, fk(h), ft(h))[0], g, (.72, 1.1)[i == 8], 40 + i, (RED, ICE)[i % 2], 18, (60, 120)[i % 2]), shake((6, 14)[i == 8] * np.exp(-11 * g)))
+    fog(c, V, T, .24, 5, 44, v=60); near(c, V, T, 2.3); embers(c, V, T, 40, v=2.4)
+def split(c, q, u, T):   # two pairs of eyes, one line between them
+    w = lambda P: AN.Pen(c, -1, 1.).path(P, 0); k = out(q / .14); m = .5 * (1 - out(q / .2)); top = [(-20, -20), (1940, -20), (1940, 480), (-20, 600)]; bot = [(-20, 612), (1940, 492), (1940, 1100), (-20, 1100)]
+    c.drawColor(C4((240, 244, 255)))
+    for P, who, d, sz, x, y, a, sx in ((top, 'corvin', 1, 38, 1010, 300, dict(PLANT, head=2), -1), (bot, 'tobin', -1, 62, 900, 800, dict(GUARD9, head=-2), 1)):
+        V = eye_view(who, d, sz + 3 * u, x - 60 * sx * u, y, 0., **a); c.save(); c.translate(float(sx * 1900 * (1 - k)), 0); c.clipPath(w(P), True); place(c, V, T, .45, 30); figure(c, V, who, 0, d, T, dark=.0, **a); embers(c, V, T, 16, SIDE[who], big=2., seed=4); c.restore()
+def pillar(c, q, u, T):   # the stone behind him stops him, and breaks
+    PLACE[0] = 'hall'; h = .75 * B; a = q - h; z = stand(q, (h,)); X = 60; V = View(28 + 6 * ease(a / .3), 5.3 + .2 * u, 960); place(c, V, T, .05, 3, par=.5); fog(c, V, T, .24); p = AN.Pen(c, -1, 1.); g = lambda x, y: V.at(X + 14 + x, y)
+    C_ = ((10, 9, 26), (40, 40, 84), (84, 88, 146), (176, 196, 246)); br = ease((a - .02) / .6) * (a > 0)
+    for i, (y0, y1, dx, rot) in enumerate(((-2, 50, 0, 0), (50, 104, 5, -5), (104, 160, 26, 15), (160, 240, 62, 40))):   # four drums; the upper ones slide off behind him
+        f = br * (i > 0); o = v2(*g(18 + dx * f, (y0 + y1) / 2 - (0, 0, 16, 64)[i] * f)); w_, h_ = 24 * V.s, (y1 - y0) / 2 * V.s; th = np.radians(rot * f); R_ = lambda x, y: o + v2(x * np.cos(th) - y * np.sin(th), x * np.sin(th) + y * np.cos(th)); jj = np.random.default_rng(i + 3).uniform(-1, 1, 8) * 9 * (br > 0); Q = [R_(-w_, -h_)] + [R_(w_ * e, -h_ + jj[n_]) for n_, e in enumerate((-.5, 0, .5))] + [R_(w_, -h_), R_(w_, h_)] + [R_(w_ * e, h_ + jj[4 + n_]) for n_, e in enumerate((.5, 0, -.5))] + [R_(-w_, h_)]; n_x = R_(1, 0) - R_(0, 0); A_, B_ = o - n_x * w_, o + n_x * w_; c.drawPath(p.path(Q, 0), skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear([(float(A_[0]), float(A_[1])), (float(B_[0]), float(B_[1]))], [C4((120, 128, 190)), C4((58, 58, 108)), C4((24, 22, 52)), C4((12, 10, 30))], [0, .28, .7, 1.]))); [p.stroke([R_(w_ * e, -h_ + 8), R_(w_ * e, h_ - 8)], 10, (14, 12, 36), .35) for e in (-.62, -.2, .25, .62)]; p.stroke([R_(-w_, -h_), R_(-w_, h_)], 5, C_[3]); [p.stroke([a_, b_], 3.4, C_[0]) for a_, b_ in zip(Q, Q[1:] + Q[:1])]
+    if a > 0: [p.stroke([K[j], K[j + 1]], 7 - 2 * j, C_[0]) for e in (-1.2, -.5, .1, .7, 1.3) for K in [[g(4, 62)] + [g(4 + j * 6 * np.cos(e), 62 + j * 12 * np.sin(e) + (3, -3)[j % 2]) for j in (1, 2, 3)]] for j in range(3)]
+    fly = dict(hip=(0, 44), lean=-34, head=18, nh=(28, 62), fh=(30, 54), ang=40, nf=(22, 18), ff=(28, 30), mood='set9', wind=-.9); hit = dict(hip=(-3, 42), lean=-12, head=-14, nh=(16, 30), fh=(20, 44), ang=-20, nf=(14, 6), ff=(20, 10), mood='clench' if 0 else 'set9', wind=-.3); kn = dict(hip=(-6, 24), lean=24, head=14, nh=(20, 32), fh=(14, 30), ang=-62, nf=(-22, 1), ff=(12, 0), mood='set9', wind=.2)
+    f = turns((0, {**fly, 'X': -16, 'h': 20}), (h, {**hit, 'X': X, 'h': 16}, 1), (h + .16, {**hit, 'X': X, 'h': 14}), (h + .42, {**kn, 'X': X - 8, 'h': 0}), (9, {**kn, 'X': X - 8, 'h': 0})); b = f(z); HURT[0] = .2 if a < 0 else 1.; hh = b.pop('h'); bx = b.pop('X'); figure(c, V, 'tobin', bx, -1, T, hh, **b); bleed(c, V, a, X - 8, 66, -1, .8, 5)
+    if a >= 0: RB.chunks(p, V9(V), X + 8, 70, max(.02, z - h), 16, 44, 1.0, 5., (C_[0], C_[1], C_[2]), 0., 0); dust(c, V, X + 10, a / .9, 44, 21); a < .2 and p.glow(*V.at(X, 64), 560, MOON, .8 * (1 - a / .2))
+    if a < 0: lines(c, T, 0, .5)
+    shake(19 * np.exp(-7 * max(0, a)) * (a >= 0)); fog(c, V, T, .26, 5, 44, v=40); embers(c, V, T, 30)
+def blood9(c, q, u, T):   # he wipes nothing away. He looks up, and the light in his eyes comes back
+    PLACE[0] = 'hall'; k = ease((q - .30) / .5); GLOW[0] = .12 + 1.5 * out((q - .62) / .25) * (q > .62); a = dict(GUARD9, head=20 - 22 * k, lean=16 - 6 * k); V = eye_view('tobin', -1, 42 + 3 * u, 930, 520, 0., **dict(a, head=2)); place(c, V, T, .3, 26); figure(c, V, 'tobin', 0, -1, T, dark=.0, blink=1 if q < .34 else 0, **a); embers(c, V, T, 20, big=2.2, seed=4)
+    if q > .62: x, y = EYES['tobin']; e = np.exp(-4.5 * (q - .62)); p = AN.Pen(c, -1, 1.); [p.fill(p.path([(x - 1500, y), (x, y - w), (x + 1500, y), (x, y + w)]), cl_, a_ * e) for w, cl_, a_ in ((26, RED, .55), (9, (255, 236, 220), .95))]
+def flame(c, V, X, T, k, n=34, seed=3):   # his light goes up round him: tongues, never a smooth cloud
+    p = AN.Pen(c, -1, 1.); X0, Y0 = V.at(X)
+    p.glow(X0, Y0 - 50 * V.s, 120 * V.s * k, RED, .55 * k)
+    for u, e, g in np.random.default_rng(seed).uniform(0, 1, (n, 3)): t = (T * (1.5 + g) + e) % 1; x = X0 + (2 * u - 1) * 34 * V.s * (1 - .45 * t); y = Y0 - t * (70 + 70 * g) * V.s * k; l = (16 + 30 * g) * V.s * k * (1 - t); w = (1.6 + 2.6 * g) * V.s * np.sin(3.14 * min(1, t + .12)) * k; [p.fill(p.path([(x - w * f, y), (x + 3 * np.sin(T * 9 + 9 * e), y - l * f), (x + w * f, y), (x, y + l * .35 * f)], 1), cl_, al * (1 - t)) for f, cl_, al in ((1., RED, .6), (.5, (255, 190, 120), .9))]
+def rise(c, q, u, T):   # one knee, one breath, and then the floor cannot hold what he is
+    PLACE[0] = 'gate'; h = 2 * B; a = q - h; k = out(a / .22) * (a > 0); V = View(0, 5.4 - .9 * ease(a / .5) + .2 * u, 930 - 20 * k); place(c, V, T, .25 * (1 - k)); fog(c, V, T, .28); HURT[0] = 1.; GLOW[0] = 1. + .8 * k
+    kn = dict(hip=(-6, 24), lean=26, head=10, nh=(20, 34), fh=(15, 31), ang=-62, nf=(-22, 1), ff=(12, 0), mood='set9', wind=.3); up = dict(GUARD9, hip=(-4, 36), lean=8, head=-4, nh=(-18, 40), fh=(20, 46), ang=205, wind=1.3); b = turns((0, kn), (h - .3, dict(kn, head=-6)), (h - .06, dict(kn, hip=(-6, 21), lean=30, head=-6)), (h + .10, up, 1), (9, up))(q)
+    if a > 0: RB.crater(AN.Pen(c, -1, 1.), V9(V), 0, a, 62, 9, 0, 0, .7, ((10, 8, 26), (44, 30, 62), (96, 66, 110), (255, 170, 140))); flame(c, V, 0, T, 1.25 * k, 46)
+    figure(c, V, 'tobin', 0, -1, T, side=1.3, dark=.55 - .3 * k, **b)
+    if a > 0:
+        p = AN.Pen(c, -1, 1.); FX.ring(p, *V.at(0, 1), 190 * V.s, a / .5, .2, (INK, RED, (255, 190, 160), (255, 244, 236)), .1)
+        for i, (x, e, g) in enumerate(np.random.default_rng(8).uniform(0, 1, (22, 3))): X = (2 * x - 1) * 150; y = (1 - np.exp(-2.2 * a)) * (20 + 90 * g) + 2 * np.sin(T * 3 + i); r_ = (1.4 + 3.2 * e) * V.s; o = v2(*V.at(X, y)); t = a * (1 + 2 * g) + i; abs(X) > 24 and (p.fill(p.path([o + r_ * v2(np.cos(t + z), np.sin(t + z)) * m for z, m in zip((0, 1.1, 2.3, 3.4, 4.9), (1, .8, 1.1, .75, .95))], 0), (92, 78, 140)), p.stroke([o + r_ * v2(np.cos(t + z), np.sin(t + z)) * m for z, m in zip((2.3, 3.4, 4.9), (1.1, .75, .95))], 2.6, (255, 150, 120)))
+    shake(17 * np.exp(-5 * max(0, a)) * (a >= 0) + 2.5 * (a > 0)); CAM['flash'] = ('neg', RED) if 0 <= a < 2 / 24 - .002 else None; fog(c, V, T, .24, 5, 44, v=40); embers(c, V, T, 70, v=3.)
+CH = [(.5 * B, 0), (1. * B, 1), (1.5 * B, 0), (2. * B, 1)]
+def storm(c, q, u, T):   # he is not where the sword comes down: four lines from four sides, the armour opens
+    PLACE[0] = 'gate'; z = q; side = [1, -1, 1, -1]; i = sum(q >= h for h, _ in CH); V = View(0, 4.0 + .2 * u, 915); place(c, V, T, .1); fog(c, V, T, .24); HURT[0] = 1.; HURT[1] = .28 * i; j = [0, -7, 6, -6, 7][i]; r_ = np.exp(-7 * (q - (CH[i - 1][0] if i else 0)))
+    kw = [dict(KMID), dict(CK9['up'][1], lean=-14), dict(CK9['low'][1], lean=20, head=10), dict(CK9['back'][1], lean=-16, hip=(-7, 38)), dict(CK9['low'][1], lean=24, head=14, hip=(4, 33))][i]; figure(c, V, 'corvin', j, 1, T, **{**kw, 'wind': .5 * (-1) ** i})
+    p = AN.Pen(c, -1, 1.); X = lambda s_, t: s_ * (126 - 30 * out(t / .2))
+    for n, (h, _) in enumerate(CH):
+        g = q - h; s_ = side[n]
+        if -.05 <= g < .30:
+            y0, y1 = ((44, 104), (100, 40), (96, 52), (30, 110))[n]; P0, P1 = v2(*V.at(s_ * 150, y0)), v2(*V.at(-s_ * 150, y1)); m = (P0 + P1) / 2; nn = unit(v2(-(P1 - P0)[1], (P1 - P0)[0])); k = 1 - max(0, g) / .30; [p.fill(p.path([P0, m + nn * w * k, P1, m - nn * w * k]), cl_, al) for w, cl_, al in ((40, RED, .6), (16, (255, 150, 110), .9), (7, (255, 250, 240), 1.))]
+        g >= 0 and (bleed(c, V, g, j + 6 * s_, 74 - 8 * n, -s_, .7, 60 + n), spray(c, *V.at(0, 76), 260, g / .5, 16, 70 + n, None, 75, ICE), shake(10 * np.exp(-10 * g)))
+    if i: s_ = -side[i - 1]; t = q - CH[i - 1][0]; figure(c, V, 'tobin', X(s_, t), int(s_), T, side=1.3, **dict(AFTER, hip=(8, 30)))   # he slides to a stop on the far side, his back to him
+    fog(c, V, T, .24, 5, 44, v=50); embers(c, V, T, 60, v=3.); CAM['flash'] = ('neg', RED) if 0 <= q - CH[-1][0] < 2 / 24 - .002 else None
+def bladerun(c, q, u, T):   # the great sword is stuck in the floor. It is also a road
+    x0, x1 = 60, -22; V = View(18 - 18 * u, 5.0, 950 + 60 * u + 260 * ease((q - 2 * B) / B)); place(c, V, T); fog(c, V, T, .22); dn = dict(K_[10][1], ang=-37, hip=(6, 33)); X = 62; HURT[0] = 1.; HURT[1] = 1.1; RB.crater(AN.Pen(c, -1, 1.), V9(V), X, 1.4, 74, 4, 0, 0, .9, ((10, 8, 26), (36, 32, 72), (78, 78, 128), (190, 206, 246)))
+    figure(c, V, 'corvin', -66, 1, T, **{**dn, 'wind': .4, 'head': -16 * ease(u * 2)}); (tx, ty), (hx_, hy) = [(W / 2 * 0 + (px - W / 2) / V.s + V.x, (V.gy - py) / V.s) for px, py in tip(V, 'corvin', -66, 1, dn)]; k = ease(q / (2. * B)); j = q - 2. * B; x = lerp(tx + 8, hx_ + 6, k); y = lerp(ty, hy, k) + 3
+    if j < 0: b = {**seq(CYCLE, q * .8 % .34), 'lean': 20, 'head': -12, 'wind': 1.}
+    else: b = dict(AIR9, lean=-4, wind=.3); t = j / B; x -= 4 * t; y += 74 * out(t)
+    figure(c, V, 'tobin', x, -1, T, y, side=1.2, flat=None, **b); t_ = AN.Pen(c, -1, 1.); e_ = EYES['tobin']; ex = [(e_[0] + i * 26, e_[1] + i * 17) for i in range(10)]; [t_.fill(t_.tube(ex, np.linspace(w_, .4, 10)), cl_, al) for w_, cl_, al in ((12, RED, .5), (4, (255, 220, 196), .9))]
+    if j < 0: spray(c, *V.at(x + 6, y), 150, (q * 6) % 1, 12, int(q * 6), 40, 40)
+    lines(c, T, -35, .28, 26); fog(c, V, T, .24, 5, 44, v=40); embers(c, V, T, 50, v=2.); shake(2.5)
 AIR9 = dict(hip=(0, 46), lean=-14, head=6, nh=(-24, 64), fh=(22, 74), ang=158, nf=(-16, 12), ff=(15, 26), mood='cold9', wind=.35)
 def moon(c, x, y, r):   # as big as it only is for him
     g = lambda o, R, S, P, f=0: c.drawCircle(float(o[0]), float(o[1]), float(R), skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeRadial((float(o[0]), float(o[1])), float(R), S, P), BlendMode=skia.BlendMode.kPlus if f else skia.BlendMode.kSrcOver)); g((x, y), r * 2.3, [C4((96, 112, 210), .6), C4((60, 70, 170), .26), C4((40, 40, 120), 0)], [.40, .58, 1.], 1); g((x, y), r, [C4((196, 204, 236)), C4((176, 188, 232)), C4((132, 146, 212))], [0, .72, 1.]); p = AN.Pen(c, -1, 1.); q = skia.Path(); q.addCircle(float(x), float(y), float(r)); p.clip(q)
-    for a, b, k in ((-.45, -.35, .24), (.10, -.55, .13), (.42, -.10, .28), (-.15, .18, .17), (-.55, .30, .12), (.20, .55, .20), (.66, .44, .10), (-.05, -.12, .07)): p.dot(x + a * r, y + b * r, k * r, (150, 162, 214), .8, k * r * .9); p.dot(x + a * r + .03 * r, y + b * r + .03 * r, k * r * .86, (166, 178, 226), .9, k * r * .76)
-    c.restore()
+    c.drawPath(q, skia.Paint(AntiAlias=True, BlendMode=skia.BlendMode.kMultiply, Color=C4((112, 104, 158)))); [p.dot(x + a * r, y + b * r, k * r, (84, 82, 136), .6, k * r * .9) for a, b, k in ((-.45, -.35, .24), (.42, -.10, .28), (-.15, .18, .17), (.20, .55, .20))]
+    for a, b, k in () and ((-.45, -.35, .24), (.10, -.55, .13), (.42, -.10, .28), (-.15, .18, .17), (-.55, .30, .12), (.20, .55, .20), (.66, .44, .10), (-.05, -.12, .07)): p.dot(x + a * r, y + b * r, k * r, (150, 162, 214), .8, k * r * .9); p.dot(x + a * r + .03 * r, y + b * r + .03 * r, k * r * .86, (166, 178, 226), .9, k * r * .76)
+    c.restore(); P_ = np.random.default_rng(5).uniform(.5, 1, 64); [p.fill(p.path([v2(x, y) + r * .99 * v2(np.cos(z - .035), np.sin(z - .035)), v2(x, y) + r * (1.10 + .55 * e ** 3) * v2(np.cos(z), np.sin(z)), v2(x, y) + r * .99 * v2(np.cos(z + .035), np.sin(z + .035))], 0), (255, 214, 190), .34) for z, e in zip(np.linspace(0, 6.283, 65), P_)]; [p.c.drawCircle(float(x), float(y), float(r), skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=w_, Color=C4(cl_, al), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, b_))) for w_, cl_, al, b_ in ((64, (255, 120, 80), .55, 26), (22, (255, 216, 180), .9, 7), (9, (255, 252, 244), 1., 1.5))]
 def apex(c, q, u, T):   # no sound. The moon, and him in it
-    V = View(-3, 6.2 + .55 * u, 1120); place(c, View(0, 9, 930), T, .35, 9); moon(c, 960, 500, 400 + 26 * u); fog(c, View(0, 4.6, 930), T, .5, 3, -40, (30, 30, 84), 40); a = dict(AIR9, lean=-16 - 6 * ease(u), ang=158 + 12 * ease(u), nh=(-24 - 3 * ease(u), 64 - 4 * ease(u))); figure(c, V, 'tobin', 2, -1, T * .5, 26 + 5 * u, dark=.5, side=1.2, **a); embers(c, V, T * .35, 60, big=1.3, seed=12)
+    V = View(-3, 6.2 + .55 * u, 1120); place(c, View(0, 9, 930), T, .35, 9); moon(c, 960, 500, 400 + 26 * u); fog(c, View(0, 4.6, 930), T, .5, 3, -40, (30, 30, 84), 40); a = dict(AIR9, lean=-16 - 6 * ease(u), ang=158 + 12 * ease(u), nh=(-24 - 3 * ease(u), 64 - 4 * ease(u))); figure(c, V, 'tobin', 2, -1, T * .5, 26 + 5 * u, dark=.5, side=1.2, **a); embers(c, V, T * .35, 60, big=1.3, seed=12); [part4.PL.text(c, w_, 'Bangers-Regular.ttf', z_ * (1 + .5 * max(0, 1 - e_ / .08) ** 2), x_, y_, (255, 240, 226), (150, 8, 20), 24, a=cl(e_ / .05)) for w_, z_, x_, y_, e_ in (('ONE MORE', 230, 500, 330, q - .12), ('TIME', 300, 1450, 900, q - .42)) if e_ > 0]
 def ember(c, q, u, T):   # only the eye, and everything in the picture runs towards it
     GLOW[0] = .55 + .5 * u; a = dict(AIR9, mood='slit9'); V = eye_view('tobin', -1, 96 + 16 * u, 960, 600, 0., **a); place(c, V, T, .55, 30); figure(c, V, 'tobin', 0, -1, 0., dark=.0, **a); focus(c, *EYES['tobin'], T, .92, 700 - 130 * u); shake(1.5 + 4 * u)
+CAPTION = os.environ.get('FILM') == '1'   # as a part of the film: with the day, without the last shot
 CUTS = 7 / 24   # the line, and then the blow
-AFTER = dict(T_['cut'], hip=(10, 29), lean=30, nh=(33, 32), fh=(-22, 42), ang=-8, nf=(-27, 0), ff=(20, 0), head=-14, mood='cold9', wind=1.)
+AFTER = dict(T_['cut'], hip=(10, 29), lean=30, nh=(33, 32), fh=(-22, 42), ang=-8, nf=(-21, 0), ff=(20, 0), head=-14, mood='cold9', wind=1.)
 def strike(c, q, u, T):   # black, one red line across it. Then he already stands behind the Knight
     a = q - CUTS
     if a < 0:
@@ -225,16 +305,16 @@ def cracked(c, q, u, T):   # the raven's face breaks, and the light behind it go
     CK[0] = .72 * cl((q - .22) / .62); GLOW[1] = (1.1 - .95 * ease((q - .3) / .75)) * (.75 + .25 * np.sin(q * 46) * (q > .3)); a = dict(K0, hip=(0, 24), lean=18, head=8 + 8 * ease(q / 1.), nh=(24, 57), fh=(20, 51), ang=-61, wind=.2); V = eye_view('corvin', 1, 20 + 1. * u, 1000, 500, 0., **dict(a, head=8)); place(c, V, T, .3); fog(c, V, T, .3); figure(c, V, 'corvin', 0, 1, T, dark=.35, **a); embers(c, V, T, 34, RED, 1., 8, 1.5); shake(3 * (.22 < q < .84)); x, y = EYES['corvin']; .22 < q < .9 and spray(c, x + 30, y - 120 + 380 * CK[0], 130, (q * 5) % 1, 9, int(q * 5), 90, 120, ICE)
 def last(c, q, u, T):   # he breathes out. He does not look back for long
     k = ease(q / .7); GLOW[0] = 1.3 - 1.0 * ease((q - .5) / 1.); br = 1.2 * np.sin(q * 3.4); a = dict(hip=(0, 44), lean=5 - 4 * k + .4 * br, head=8 - 9 * k, nh=(14, 42 + .5 * br), fh=(-5, 40), ang=-58, mood='cold9', wind=.62); V = eye_view('tobin', -1, 10.5 + .6 * u, 860, 400, 0., **dict(a, lean=1, head=-1)); W_ = View(-120, 3.3, 905); place(c, W_, T, .05, 5); figure(c, W_, 'corvin', -12, 1, T, dark=.75, side=.4, hip=(0, 20), lean=26, head=24, nh=(24, 59), fh=(21, 53), ang=-62, nf=(-19, 1.5), ff=(13, 0), wind=.3); fog(c, V, T, .45, 2, -140); figure(c, V, 'tobin', 0, -1, T, dark=.35, side=1.1, **a); embers(c, V, T, 60, big=1.5)
-CUT = [(wide, 6), (raven, 3), (gaze, 3), (grip, 2), (lifts9, 2), (dash, 3), (first, 4), (lock, 3), (thrown, 4), (slam, 3), (apex, 3), (ember, 1.5), (strike, 2), (falls, 3), (cracked, 2.5), (last, 4)]
-L_ = [round(n * B * FPS) / FPS for _, n in CUT]; T0 = np.concatenate([[0], np.cumsum(L_)]); LEN = float(T0[-1]); at_ = {f.__name__: float(t) for (f, _), t in zip(CUT, T0)}
+CUT = [(wide, 5), (raven, 2.5), (gaze, 2.5), (grip, 2), (lifts9, 2), (dash, 3), (first, 4), (flurry, 6), (lock, 3), (split, 2), (thrown, 4), (pillar, 3), (blood9, 3), (rise, 5), (storm, 3), (slam, 3), (bladerun, 3), (apex, 3), (ember, 1.5), (strike, 2), (falls, 3.5), (cracked, 2.5), (last, 5)]
+L_ = [round(n * B * FPS) / FPS for _, n in CUT]; T0 = np.concatenate([[0], np.cumsum(L_)]); LEN = float(T0[-1]); at_ = {f.__name__: float(t) for (f, _), t in zip(CUT, T0)}; AFT = at_['blood9']
 def final(T):
-    i = int(np.clip(np.searchsorted(T0, T + 1e-4, 'right') - 1, 0, len(CUT) - 1)); q = T - T0[i]; AN.CLOTH.scene(('dark', i if CUT[i][0] is not falls else i - 1)); CAM.update(shake=0., flash=None); GLOW[:] = [1., 1.]; CK[0] = 0; EYES.clear(); S = skia.Surface(W, H); CUT[i][0](S.getCanvas(), float(q), float(q / L_[i]), float(T)); o = post(S, T, T); k = cl((LEN - T) / .4) * cl(T / .25 + .15); return o if k == 1 else (o * k).astype(np.uint8)
+    i = int(np.clip(np.searchsorted(T0, T + 1e-4, 'right') - 1, 0, len(CUT) - 1)); q = T - T0[i]; AN.CLOTH.scene(('dark', i if CUT[i][0] is not falls else i - 1)); CAM.update(shake=0., flash=None); GLOW[:] = [1., 1.]; CK[0] = 0; EYES.clear(); PLACE[0] = 'arena'; HURT[:] = [1. if T0[i] >= AFT else 0., 1.1 if T0[i] >= at_['slam'] else 0.]; S = skia.Surface(W, H); CUT[i][0](S.getCanvas(), float(q), float(q / L_[i]), float(T)); o = post(S, T, T); k = cl((LEN - T) / .4) * cl(T / .25 + .15); return o if k == 1 else (o * k).astype(np.uint8)
 def part(k, fn, n=4):
     N = round(LEN * FPS); p = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', 'pipe:0', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-threads', '1', '-preset', 'medium', '-crf', '15', '-g', '48', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', fn], stdin=subprocess.PIPE)
     AN.CLOTH.warm(final, N * k // n / FPS); [p.stdin.write(final(i / FPS).tobytes()) for i in range(N * k // n, N * (k + 1) // n)]; p.stdin.close(); assert p.wait() == 0
 if __name__ == '__main__':
     k, A_ = sys.argv[1], sys.argv[2:]
-    if k == 'check': assert abs(sum(L_) - LEN) < 1e-6 and 19 < LEN < 21.5; [final(t + .01) for t in T0[:-1]]; print('ok', round(LEN, 2), 's', {a: round(b, 2) for a, b in at_.items()})
+    if k == 'check': assert abs(sum(L_) - LEN) < 1e-6 and 30 < LEN < 36; X = lambda t: 52 - 104 * cl(t / (5.6 * B)); V = View(0, 5); G = lambda P, o, n: {**P[n][1], 'X': o}; bad = [n for n in TK if min(cross(V, G(CK9, -74, n), G(TK, 0, n))[1]) <= 0 or max(cross(V, G(CK9, -74, n), G(TK, 0, n))[1]) >= 1]; assert not bad, bad; [final(t + .01) for t in T0[:-1]]; print('ok', round(LEN, 2), 's', {a: round(b, 2) for a, b in at_.items()})
     if k == 'still': Image.fromarray(final(float(A_[0]))).save(A_[1])
     if k == 'sheet':   # four pictures of every cut (or of the cuts numbered)
         I_ = [int(x) for x in A_[1:]] or range(len(CUT)); P = [T0[i] + L_[i] * u for i in I_ for u in (.08, .36, .62, .92)]; o = Image.new('RGB', (640 * 4, 360 * -(-len(P) // 4)))

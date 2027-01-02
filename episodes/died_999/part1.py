@@ -3,10 +3,10 @@
 import sys, os, json
 D9 = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D9)
 from knights import *
-import part2_anime as P2, opening_anime as OA, names as NM
+import look9, part2_anime as P2, opening_anime as OA, names as NM
 from part2_anime import sm_, lerp, aim, seq, lev, world, big, soft, beam, ease
 P2.D_, P2.LINE = D9, json.load(open(f'{D9}/lines.json')); _d = f'{D9}/voice/dur.json'; P2.DUR = json.load(open(_d)) if os.path.exists(_d) else [1.9, 2.6, 1.7, .6, 3.6, 1.0, .7]; d_ = P2.d_; P2._wav.cache_clear()
-VOX_ = os.path.exists(f'{D9}/voice/00.wav'); SAND9 = ((74, 40, 44), (172, 116, 84), (226, 178, 122), (255, 226, 172))
+VOX_ = os.path.exists(f'{D9}/voice/00.wav'); SAND9 = ((40, 26, 50), (104, 76, 92), (164, 124, 116), (232, 196, 164))
 INK9 = dict(tobin=(255, 232, 170), elin=(176, 236, 224), corvin=(190, 200, 230))
 mouth = lambda i, T: VOX_ and lev(i, T) > .16
 # ---- who else is here. Sixty-two famous helmets
@@ -40,6 +40,7 @@ def sword9(V, hand, ang, l=67, HT=1.38): a = np.radians(ang); return V[0] + 1 * 
 # ---- the arena: pale stone, warm sand, half the kingdom on the steps
 FOLK9 = tuple(tuple(int(.72 * a + .28 * b) for a, b in zip(hx(z), (236, 196, 160))) for z in 'b8503c 3c7c8c d8a440 6c5494 5c8848 c87084 8c5a3c e8dcc0 4c5c94'.split()); HAIR9 = tuple(hx(z) for z in '4a3028 8a5c34 c89c54 2c2430 b0a8a0'.split()); GW = -300.   # where the gate is
 ST9 = tuple(hx(z) for z in '4c3040 a87c70 d8b294 f8dcb8'.split())
+@look9.painted('arena', more=lambda c, V, T, n=0., joy=.3, gate=-1., *_: in_gate(c, V, T, gate))
 def arena(c, V, T, n=0., joy=.3, gate=-1., li=1.):   # joy: how much the people jump. gate: seconds since it flew open, < 0 = closed
     import contextlib
     with (soft(c, n) if n else contextlib.nullcontext()):
@@ -64,6 +65,11 @@ def arena(c, V, T, n=0., joy=.3, gate=-1., li=1.):   # joy: how much the people 
             z = 250 - 300 * a; X, Y = at((((b * 1400 - V.cx * 1.) % 1400) - 700 + V.cx, 0), z); l = (9 + 26 * e) * k(z); -40 < X < 520 and Y > yw + 2 and (p.stroke([(X - l, Y), (X, Y - .12 * l), (X + l, Y)], .5 * k(z), (196, 136, 96), .75) if e < .8 else (p.dot(X, Y, 1.5 * k(z), (150, 98, 84), 1, .9 * k(z)), p.dot(X - .4 * k(z), Y - .4 * k(z), .8 * k(z), (250, 224, 184), 1, .4 * k(z))))
         gatehouse(p, V, T, gate); hz = skia.Paint(Shader=skia.GradientShader.MakeLinear([(0, yw - 120 * s), (0, yw + 10 * s)], [C4((255, 236, 200), .30), C4((255, 232, 196), .12)])); c.drawRect(skia.Rect.MakeLTRB(-60, at((0, 150), 300)[1] - 30, 540, yw + 10 * s), hz) if 0 else p.fill(p.path([(-60, yt - 70 * s), (540, yt - 70 * s), (540, yw), (-60, yw)]), (255, 234, 200), .17)   # air between the steps and the fighters
         gate > 0 and c.drawColor(C4((34, 52, 128), .085)); n < 3 and (beam(p, [(470, -20), (400, -20), (170, 300), (300, 300)], (255, 232, 170), .13, 16), PL.bokeh(p, T, 0, (255, 236, 190), 22, .45)); li < 1 and c.drawColor(C4((20, 10, 40), 1 - li)); c.restore()
+def in_gate(c, V, T, g):   # the gate itself is still drawn: it has to break
+    if abs(GW - V.cx) * V.s < 330:
+        c.saveLayer(None, skia.Paint(ColorFilter=skia.ColorFilters.Blend(C4((132, 112, 150)), skia.BlendMode.kMultiply)))
+        with big(c) as p: gatehouse(p, V, T, g)
+        c.restore()
 def gatehouse(p, V, T, g):
     at = lambda a, b, z=258: V.at((GW + a, b), z); s = V.s * PL.kz(258); q = p.path([at(-64, 0), at(-64, 128), at(64, 128), at(64, 0)]); p.part(q, ST9, 7 * s, 1.); [p.stroke([at(-64, y), at(64, y)], .6, ST9[1], .9, 0) for y in range(14, 128, 15)]; [p.part(p.path([at(x - 9, 126), at(x - 9, 142), at(x + 9, 142), at(x + 9, 126)]), ST9, 2 * s, .7) for x in (-55, -18, 18, 55)]
     hole = p.path([at(-38, 0), at(-38, 62)] + [at(38 * np.cos(a), 62 + 34 * np.sin(a)) for a in np.linspace(np.pi, 0, 12)] + [at(38, 62), at(38, 0)]); p.stroke(hole, 9 * s, ST9[1]); p.stroke(hole, 1.2, ST9[0]); p.fill(hole, (18, 10, 28))
@@ -187,12 +193,13 @@ def bell(p, x, y, k, a, cr, T, glow=0.):   # y = where it hangs. cr 0..1 = how f
 swing = lambda q, a=15.: a * np.cos(q * 4.6) * np.exp(-.5 * q)
 def toll(num, cr0, cr1, long_=1.6):
     def f(c, u, q, T):
-        c.clear(C4((9, 5, 16))); c.save(); c.scale(4, 4); rad(c, 240, 150, 300, ('6a3430', '2c1428', '0a0612'), [0, .5, 1.]); c.restore(); s_ = f'#{num}'; NM.KIND[s_], NM.PLACE[s_] = 'sun', {}; NM.NOW[0] = NM.art(s_, q + .03, long_, rows=[str(num)], cx=1330 + 30 * (len(str(num)) > 1), cy=500, size=(820, 820, 560, 400)[len(str(num))], ang=-6) if q < long_ else None
+        c.clear(C4((9, 5, 16))); c.save(); c.scale(4, 4); rad(c, 240, 150, 300, ('6a3430', '2c1428', '0a0612'), [0, .5, 1.]); c.restore(); look9.backdrop(c, 'tower'); s_ = f'#{num}'; NM.KIND[s_], NM.PLACE[s_] = 'sun', {}; NM.NOW[0] = NM.art(s_, q + .03, long_, rows=[str(num)], cx=1330 + 30 * (len(str(num)) > 1), cy=500, size=(820, 820, 560, 400)[len(str(num))], ang=-6) if q < long_ else None
         with big(c) as p: p.glow(160, 130, 200, (255, 180, 90), .55 * np.exp(-q * 2.2)); [p.c.drawCircle(160., 150., float(60 + 420 * (q - .12 * i)), skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=float(5 * np.exp(-3 * q)), Color=C4((255, 214, 130), .7 * np.exp(-2.6 * q)))) for i in range(4) if q > .12 * i]; bell(p, 160, 44, 2.05, swing(q), lerp(cr0, cr1, ease(q / .35)), T, np.exp(-2.4 * q)); PL.bokeh(p, T, 0, (255, 200, 120), 24, .6)
         NM.put(c); OA.shake(4.5 * np.exp(-3.4 * q)); q < .1 and OA.POST.update(white=.9 - 9 * q)
     f.__name__ = f'toll{num}'; return f
 bell1, bell2 = toll(1, 0., .0), toll(2, 0., .08)
 # ---- the loft over the smithy: straw, a round window, one hatch
+@look9.painted('loft')
 def loft(c, V, T, n=0.):
     import contextlib
     with (soft(c, n) if n else contextlib.nullcontext()):
@@ -264,7 +271,7 @@ def again(c, u, q, T):   # the same place, the same hour. And there it goes
     OA.shake(OA.pulse(q, 1.25, 3.2, 3)); 0 <= g < .4 and OA.big_hit('press', g, *VB.at((GW, 46), 250))
 AN.MOOD['small9'] = (1.34, -1.1, 1.5, 'small', 'gloom')
 def title(c, u, q, T):   # struck by the bell: I DIED 999 TIMES. A thin crack runs through the bronze
-    c.clear(C4((9, 5, 16))); c.save(); c.scale(4, 4); rad(c, 200, 120, 330, ('a8603c', '4a2038', '0c0716'), [0, .45, 1.]); p = AN.Pen(c, -1, .6); PL.shafts(p, 240, -30, T, .10, (255, 200, 120)); p.glow(240, 120, 220, (255, 190, 90), .5 + .4 * np.exp(-2 * q)); cr = .08 + .62 * ease((q - 1.5) / 1.1); bell(p, 128, 44, 2.1, .8 * swing(q), cr, T, .25 + .7 * (1.4 < q < 2.8)); PL.bokeh(p, T, 0, (255, 210, 130), 36, .9); c.restore()
+    c.clear(C4((9, 5, 16))); c.save(); c.scale(4, 4); rad(c, 200, 120, 330, ('a8603c', '4a2038', '0c0716'), [0, .45, 1.]); c.restore(); look9.backdrop(c, 'tower'); c.save(); c.scale(4, 4); p = AN.Pen(c, -1, .6); PL.shafts(p, 240, -30, T, .10, (255, 200, 120)); p.glow(240, 120, 220, (255, 190, 90), .5 + .4 * np.exp(-2 * q)); cr = .08 + .62 * ease((q - 1.5) / 1.1); bell(p, 128, 44, 2.1, .8 * swing(q), cr, T, .25 + .7 * (1.4 < q < 2.8)); PL.bokeh(p, T, 0, (255, 210, 130), 36, .9); c.restore()
     for s_, r, o in (('#t3', 'TIMES', dict(cx=1375, cy=878, size=205, ang=-4)), ('#t2', '999', dict(cx=1335, cy=560, size=390, ang=-4)), ('#t1', 'I DIED', dict(cx=1310, cy=232, size=205, ang=-4))): NM.KIND[s_], NM.PLACE[s_] = 'sun', {}; e = q - {'#t1': .0, '#t2': .22, '#t3': .44}[s_]; NM.NOW[0] = NM.art(s_, e, 9., rows=[r], **o) if e > 0 else None; NM.put(c)
     OA.shake(4.5 * np.exp(-3.4 * q) + OA.pulse(q, .46, 2.4, 6) + .5 * (1.5 < q < 2.5)); q < .1 and OA.POST.update(white=.9 - 9 * q)
 # ---- the clock
