@@ -81,7 +81,7 @@ def painted(name, to=None, more=None, e0=0.):
             if AS and ON: NOW.update(l=L[AS], V=V); gy = picture(c, V, AS, 1., n); return fog(c, V, T, L[AS][5], .24, gy)
             d = to and e > .5; l = mixl(L[name], L[to], e) if to else L[name]; NOW.update(l=l, V=V); shown = [x for x in (name, to) if x and has(x)]
             if not ON or not shown or (to and len(shown) < 2): return old(c, V, T, n, *a, **{**k, **{n_: v for n_, v in (('e', e), ('sun', sun), ('li', li)) if n_ in takes or (rest and v < 1 and n_ != 'e')}})
-            gy = picture(c, V, name if e < .999 or not to else to, 1., n); 0 < e < .999 and to and picture(c, V, to, e, n); sun < 1 and c.drawColor(C4((12, 6, 34), .72 * (1 - sun))); li < 1 and c.drawColor(C4((8, 5, 20), 1 - li))
+            gy = picture(c, V, name if e < .999 or not to else to, 1., n); 0 < e < .999 and to and picture(c, V, to, e, n); sun < 1 and c.drawColor(C4((12, 6, 34), .46 * (1 - sun))); li < 1 and c.drawColor(C4((8, 5, 20), 1 - li))
             fog(c, V, T, mix(l[3], l[5], .55), .20, gy); more and more(c, V, T, n, *a, **k)
         f.__name__ = old.__name__; return f
     return deco
