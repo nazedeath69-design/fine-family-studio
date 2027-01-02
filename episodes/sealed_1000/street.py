@@ -21,7 +21,9 @@ def one_(c, V, who, x, d, p, T, z=0., tone=AN.DAY, sh=.36, **k): old = M['skin']
 LONGB = [((-4, 2), (-11, -16), 4., 2.2, 2), ((-3, 0), (-7, -19), 4., 1.2, 2), ((-2, 5), (-10.4, 0), 3., 1.6, 1)]; PART_ = [((1, 10), (-6.4, -6), 2.6, 1.8, .6), ((1.6, 10), (-2.6, 3), 2.4, 1.8, .3), ((2, 10), (6, 4), 2.4, -1.4, .3), ((3, 10), (9.6, -4), 2.2, -2., .6)]; TAILS = [((-5, 0), (-15, -5), 2.8, 2., 3), ((-5, 1), (-14, -10), 2.6, 2., 3)] + SHORT[:2]
 BR_, GN_, G_ = ('2c1408', '7a4a24', 'd09a5c'), ('143020', '3c8058', 'a8e0a8'), dict(ln=31, wide=1)
 def on_(f):   # what somebody wears on his head: drawn in the head's own units
-    def g(p, nk, U, sd, hc, hu, hs, hip, w, t, k, nh): c = p.c; c.save(); c.translate(*map(float, hc)); c.scale(k, k); c.rotate(-float(np.degrees(np.arctan2(hu[0], hu[1])))); f(AN.Pen(c, p.lx, p.w), w, t); c.restore()
+    def g(p, nk, U, sd, hc, hu, hs, hip, w, t, k, nh):
+        if AN.NOHEAD[0]: return
+        c = p.c; c.save(); c.translate(*map(float, hc)); c.scale(k, k); c.rotate(-float(np.degrees(np.arctan2(hu[0], hu[1])))); f(AN.Pen(c, p.lx, p.w), w, t); c.restore()
     return g
 def all_(*F): return lambda *a: [f(*a) for f in F]
 def beard(col): return on_(lambda p, w, t: (p.part(p.path([(-5.6, 1.6), (-4.2, -4), (-.6, -7.6), (3.6, -8.6), (7.8, -7.2), (8.4, -11), (5.6, -16.4), (1, -18), (-3.8, -13.6), (-7, -6)], 1), col, 1.6, .5), p.part(p.path([(1.4, -4.7), (5., -3.3), (9., -4.5), (7.2, -4.9), (5., -4.4), (3, -5.1)], 1), col, .3, .2, .7)))

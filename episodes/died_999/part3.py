@@ -352,7 +352,8 @@ def check3(): a = sorted(SAY3); bad = [(x, y) for (t, x), (u, y) in zip(a, a[1:]
 def bloody():
     import gore9; L = dict((s[0], s[1]) for s in S3); a = D3[0] + .30 - (st3('two') - AT3[0]); Lw = {f'low{i}': [(B_, 42, 34, (1, -1, 1)[i], 1.2)] for i in range(3)}; ground = lambda *X: [(-3., x, 0, 1, k) for x, k in X]
     gore9.dress(S3, {'nail0': [(.42, 34, 84, 1, .7)], 'nail1': [(.42, 34, 64, 1, .9)] + ground((40, .8)), 'nail2': [(.42, 34, 44, 1, 1.3), (.88, .55, .5, 1, 1, 'splash')] + ground((40, 1.)), 'two': [(a, 20, 66, 1, 2., 'kill'), (L['two'] - .1, .6, .5, 1, 1, 'splash')], **Lw, 'circle': ground((-90, .7), (60, .9)), 'touch': ground((-120, .9), (90, .7)), 'bothlook': ground((-60, .8))},
-                {'nail1': {'tobin': .5}, 'nail2': {'tobin': .95}, 'circle': {'tobin': .3}, 'moves': {'tobin': .5}, 'slide': {'tobin': .7}, 'touch': {'tobin': .8}, 'bothlook': {'tobin': .8}, 'eleven': {'tobin': .5}})
+                {'nail1': {'tobin': .5}, 'nail2': {'tobin': .95}, 'circle': {'tobin': .3}, 'moves': {'tobin': .5}, 'slide': {'tobin': .7}, 'touch': {'tobin': .8}, 'bothlook': {'tobin': .8}, 'eleven': {'tobin': .5}, **{f'low{i}': {'@great': (B_, .7)} for i in range(3)}},
+                {'two': [(a, 'tobin', 'near', -1, dict(v=(150, 250, -760), grip=crooked))]}, {'two': [(a - .62, a - .16, 'tobin')]})
 if __name__ == '__main__':
     bloody()
     k, A9 = sys.argv[1], sys.argv[2:]

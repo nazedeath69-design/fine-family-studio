@@ -28,7 +28,8 @@ SR.person('tobinb', 'sand', SR.SHORT, SR.MESS, SR.BL_, AN.BUILD['tobin'], dict(A
 AN.MOOD.update(sleep=(0, -.2, .6, 'line'), up_=(1.3, -1., 1.4, 'small', 'sweat'), dread9=(1.34, -1.1, 1.5, 'line', 'gloom'), call9=(1.3, -1.1, .9, 'open'), talk_e=(.9, -.45, 1., 'small', 'flush'), laugh9=(0, -.5, 1.2, 'grin', 'flush'), hm=(1., -.3, .8, 'line'))
 CAMV = [None]   # the camera of the last figure drawn, for gore9.py
 def act(c, V, who, x, d, T, z=0., tone=AN.DAY, sh=.52, **q):
-    CAMV[0] = V
+    CAMV[:] = [V, tone]; g9 = sys.modules.get('gore9'); l_ = g9 and g9.LOSE.get(who); l_ and q.update(lost=l_)
+    if g9 and who in g9.HIT: a_ = g9.HIT[who]; q.update(mood='pain' if a_ < .36 else q.get('mood', 'calm'), head=q.get('head', 0) + 22 * np.exp(-((a_ - .09) / .07) ** 2) - 9 * np.exp(-((a_ - .25) / .09) ** 2))
     k = KIT[who]; b = who if who in KIT and not who.startswith(('tobin_', 'corvin_')) else who.split('_')[0]; p = {**STAND, 'prop': None, 'blink': PL.blink(T, abs(x) + z) if q.get('mood') != 'sleep' else 0, **{a: f for a, f in k.items() if a != 'hold'}, **q}
     if 'ang' in q: p.update(prop=1, hold=q.get('hold', k.get('hold')))
     old = M['skin']; M['skin'] = SR.WHO3[b][0]; AN.HOOD[0] = 0; PL.man(c, V, b, x, d, p, T, z, tone, sh); M['skin'] = old

@@ -11,6 +11,7 @@ TK = Talk(7); says = TK.says; B7 = .6669; BB = lambda n: n * B7
 KIT['corvin_bare'] = dict(KIT['corvin_bare'], over=both(KIT['corvin_bare'].get('over'), chain9)); KIT['corvin_shirt'] = dict(over=on2(worn), hold=greatsword)
 INK9['boy'] = (255, 232, 190); AN.MOOD.update(fight=(1.0, .7, .7, 'line'), fight_s=(1.05, .8, .9, 'shout'), sure7=(.9, .4, .8, 'smirk'), weak7=(.8, -.8, .6, 'wave', 'sweat'), sees7=(1.3, .2, 1.4, 'small'), wet7=(1.1, -.9, 1., 'line', 'tear'), wet7_s=(1.1, -.9, 1., 'smile', 'tear'), wet7_t=(1.1, -.9, 1., 'small', 'tear'), mad7=(1.05, .9, .8, 'shout'), mad7_=(1., .7, .8, 'line'), who7=(1.15, -.5, 1.1, 'small'), who7_=(1.15, -.5, 1.1, 'smile'))
 def efall(c, V, x, h, z, k, T, d=-1, q=POSE_E, tone=None):   # it has no feet: it stands on its own shadow
+    part1.CAMV[:] = [V, tone]
     if h > -1:
         with big(c) as p: X, Y = V.at((x, 0), z); [p.fill(p.path([(X + w * V.s * np.cos(a), Y + .2 * w * V.s * np.sin(a)) for a in np.linspace(0, 6.28, 24)], 1), (14, 6, 26), al) for w, al in ((62, .35), (46, .5))]
     part5.efall(c, V, x, h, z, k, T, d, q, tone)
@@ -68,9 +69,9 @@ def duo3(c, u, q, T):   # back to back, and round
     t = [BB(i) for i in (1, 1.5, 2, 2.5, 3, 4)]; KC = [Cp(0, 2, 0, -60), Cp(t[0] - .2, 2, 0, -56), Cp(t[0], 9, 1, -44, 1), Cp(t[1] + .05, 8, 0, -44), Cp(t[2], 8, 1, -38, 1), Cp(t[3] + .05, 6, 0, -40), Cp(t[4], 6, 1, -30, 1), Cp(t[4] + .25, 1, 0, -34), Cp(t[5] - .1, 1, 0, -30), Cp(t[5], 1, 1, -12, 1), Cp(9, 1, 1, -10)]
     KT = [Tp(0, 'low', -14), Tp(t[0] - .1, 'duck', -6), Tp(t[1] - .1, 'low', -2), Tp(t[1], 'up', 10, 0, 1), Tp(t[2], 'duck', 4), Tp(t[3] - .1, 'low', 6), Tp(t[3], 'cut', 18, 0, 1), Tp(t[4], 'arch', 6), Tp(t[5] - .3, 'low', 2), Tp(t[5], 'cut', 26, 0, 1), Tp(9, 'cut', 28)]
     V = View(lerp(8, 34, u), 15, 1.04 + .06 * u); ph = [(t[0], 2, 'flat'), (t[1], 1, 'low'), (t[2], 0, 'down'), (t[3], 3, 'low'), (t[4], 2, 'flat'), (t[5], 0, 'up'), (t[5], 2, 'up'), (t[5], 3, 'up')]; both7(c, V, T, q, KC, KT, ph, ex=lambda q: EX + 12 + 14 * ease((q - t[2]) / .2) + 34 * ease((q - t[5]) / .3), marks=((t[0], 36, 96, 20), (t[1], 48, 72, 16), (t[2], 40, 112, 22), (t[3], 56, 60, 16), (t[4], 44, 100, 20), (t[5], 78, 84, 44))); [sm(c, V, KC, 'corvin_bare', q, z) for z in (t[0], t[2], t[4], t[5])]; [sm(c, V, KT, 'tobin', q, z) for z in (t[1], t[3], t[5])]
-    0 <= q - t[5] < .5 and OA.big_hit('press', q - t[5], *V.at((80, 90), 0), 300)
+    0 <= q - t[5] < .5 and OA.big_hit('focus', q - t[5], *V.at((80, 90), 0), 300)
 def learns(c, u, q, T):   # it has understood. All four points turn to the smaller one
-    c.save(); c.scale(4, 4); rad(c, 240, 130, 320, ('a83c44', '5c2048', '180a26'), [0, .5, 1.]); c.restore(); k = ease((q - .35) / .3); z = [np.array(a, float) * (1 - k) + np.array(b, float) * k for a, b in zip(REST7, ((26, 176, -18), (36, 116, 8), (58, 158, -12), (60, 110, 10)))]; evenfall(c, 860, 1560 + 20 * u, 8. + .4 * u, 1, T, dict(a=tuple((a[0], a[1]) for a in z), ang=tuple(a[2] for a in z), glow=1. + .3 * k)); OA.shake(1.4 * np.exp(-9 * max(0, q - .55)) * (q > .55)); OA.CAM['float_'] = .5
+    c.save(); c.scale(4, 4); rad(c, 240, 130, 320, ('a83c44', '5c2048', '180a26'), [0, .5, 1.]); c.restore(); k = ease((q - .35) / .3); z = [np.array(a, float) * (1 - k) + np.array(b, float) * k for a, b in zip(REST7, ((26, 176, -18), (36, 116, 8), (58, 158, -12), (60, 110, 10)))]; evenfall(c, 860, 1560 + 20 * u, 8. + .4 * u, 1, T, dict(a=tuple((a[0], a[1]) for a in z), ang=tuple(a[2] for a in z), glow=1. + .3 * k, left={i: ease((q - .06 - .07 * (i > 0)) / .26) for i in (0, 2)})); OA.shake(1.4 * np.exp(-9 * max(0, q - .55)) * (q > .55)); OA.CAM['float_'] = .5
 TK7 = .62
 def takes7(c, u, q, T):   # four against the weaker one. And then there is somebody in front of him
     a = q - TK7; V = View(lerp(-10, -22, ease(a / .5)), 28, 1.2 + .08 * u); TN = H7(c, V, T, .9); st = ease((q - .25) / .28); rec = (1 - np.exp(-7 * max(0, a))) * 46
@@ -82,7 +83,7 @@ def takes7(c, u, q, T):   # four against the weaker one. And then there is someb
             for i, (b, e, g, h) in enumerate(np.random.default_rng(21).uniform(0, 1, (19, 4))):
                 vx, vy = -210 + 330 * b, 60 + 190 * e; y0 = 70 + 50 * g; y = y0 + vy * a - 260 * a * a; t_ = (vy + np.sqrt(vy * vy + 1040 * y0)) / 520; r = (b * 900 - 400) * min(a, t_) + 90 * h; X, Y = V.at((-38 - .3 * rec + vx * min(a, t_), max(2., y)), -6 - 10 * h); s = (5 + 6 * h) * V.s; p.part(p.path([(X + s * A(r + z)[0] * m, Y + s * A(r + z)[1] * m) for z, m in ((0, 1.1), (70, .8), (140, 1), (215, .9), (290, .7))], 0), 'night', 1.4, .7)
             [bellet_(p, V, i, a) for i in range(7)]
-        clash(c, V, -22, 92, a, -8, 46, 24, 5); 0 <= a < .5 and OA.big_hit('press', a, *V.at((-26, 92), 0), 340)
+        clash(c, V, -22, 92, a, -8, 46, 24, 5); 0 <= a < .5 and OA.big_hit('focus', a, *V.at((-26, 92), 0), 340)
     OA.shake(OA.pulse(q, TK7, 6., 4)); 0 <= a < .07 and OA.POST.update(white=.85 - 10 * a)
 def bellet_(p, V, i, a): from part3 import bellet; b, e = np.random.default_rng(i + 60).uniform(0, 1, 2); X, Y = V.at((-40 + (b * 220 - 120) * min(a, .9), max(3, 84 + 150 * e * a - 260 * a * a)), -14); bellet(p, X, Y, 2.3 * V.s ** .5, a < .5 + .1 * i, 200 * a * (b - .5))
 def knee7(c, u, q, T):   # on one knee. He has nothing left to hold in front of the boy
@@ -176,7 +177,9 @@ part1.KEYW.update({'there', 'go', 'boy', 'twelfth', 'bell', 'old', 'not', 'die',
 import gore9; I7 = lambda t, x, h, k, d=1: (t, x, h, d, k, 'ink'); Q = BB
 gore9.dress(S7, {'duo1': [I7(Q(2), 62, 70, 1.), I7(Q(4), 74, 78, 1.5)], 'duo2': [(-3., 84, 0, 1, 1., 'ink'), I7(Q(2) + .06, 84, 164, 1.8), I7(Q(3) + .05, 50, 92, 1.)], 'duo3': [(-3., 100, 0, 1, 1.5, 'ink'), (Q(1), -2, 84, -1, .5)] + [I7(Q(t), 70 + 8 * i, h, 1 + .2 * i) for i, (t, h) in enumerate(((1.5, 72), (2.5, 60), (4, 84)))],
     'takes7': [(TK7, -20, 92, -1, 2., 'kill'), (TK7 + .05, -20, 74, -1, 1.5)], 'knee7': [(.05, -44, 40, 1, .3)], 'four7': [(-3., -70, 0, -1, 1.6)], 'light7': [(-3., -80, 0, -1, 1.5)]},
-    {**{n: {'tobin': .5, 'corvin_bare': .4} for n in ('duo1', 'duo2')}, 'duo3': {'tobin': .6, 'corvin_bare': .6}, 'takes7': {'tobin': .6, 'corvin_bare': (TK7, 1.3), 'corvin_shirt': (TK7, 1.3)}, 'knee7': {'corvin_shirt': 1.4}, **{n: {'tobin': .8, 'corvin_shirt': 1.1} for n in ('alone7', 'there7', 'four7', 'go7', 'fly7', 'bell12', 'light7', 'home7', 'boy7', 'hold7', 'boot7', 'elin7', 'thanks7')}, 'boy7': {'corvin_shirt': .48}, 'hold7': {'corvin_shirt': .48}})   # the light took the worst of it: no gore next to the child
+    {**{n: {'tobin': .5, 'corvin_bare': .4} for n in ('duo1', 'duo2')}, 'duo3': {'tobin': .6, 'corvin_bare': .6}, 'takes7': {'tobin': .6, 'corvin_bare': (TK7, 1.3), 'corvin_shirt': (TK7, 1.3)}, 'knee7': {'corvin_shirt': 1.4}, **{n: {'tobin': .8, 'corvin_shirt': 1.1} for n in ('alone7', 'there7', 'four7', 'go7', 'fly7', 'bell12', 'light7', 'home7', 'boy7', 'hold7', 'boot7', 'elin7', 'thanks7')}, 'boy7': {'corvin_shirt': .48}, 'hold7': {'corvin_shirt': .48}},
+    {'duo3': [(Q(4), 'evenfall', 0, 1, dict(v=(-52, 190, 640))), (Q(4) + .05, 'evenfall', 2, 1, dict(v=(66, 230, -560)))], 'light7': [(.10 + .07 * i, 'evenfall', j, 1, dict(v=((-90, 200, 380), (120, 260, -420), (-60, 120, 300), (80, 150, -300))[i], fade=(.45, .6))) for i, j in enumerate((0, 2, 1, 3))]},
+    {'duo1': [(Q(2.35), Q(2.85), 'corvin_bare')], 'duo2': [(Q(1.25), Q(1.8), 'tobin')], 'duo3': [(Q(3.2), Q(3.8), 'corvin_bare')], 'takes7': [(.92, 1.45, 'corvin_shirt')]})   # the light took the worst of it: no gore next to the child
 R7 = Reel(S7, TK, lambda r: [(r.st('there7') + .1, 0), (r.st('go7') + TH7 - .25, 1), (r.st('bell12') + .05, 2), (r.st('boy7') + .35, 4), (r.st('elin7') + .1, 5), (r.st('thanks7') + .45, 6)])
 if __name__ == '__main__':
     def mix(w): import mix7; mix7.mix(w, sys.modules['__main__'])

@@ -178,6 +178,7 @@ def sole(u, h):   # where the toes point: u = down the shin, h = how high the an
     if k: b = np.radians(-196 * k); return v2(np.cos(b), np.sin(b))
     f = f if a < .8 else n * np.cos(.8) + u * np.sin(.8); y = -max(.06, (h + .6) / 10.6)   # an ankle stretches 45 degrees, no more: then the toes leave the ground
     return f if f[1] > y or h < -.3 else v2(np.copysign(np.sqrt(1 - y * y), f[0]), y)   # a heel that comes up turns over the ball of the foot: the toes stay on the floor, never in it
+NOHEAD = [0]; FACE = {}; CUTS = {}   # FACE: where everybody's head is on the canvas. where something was cut off: (who, part) -> its place on the canvas, and one unit along the cut
 def figure(c, X, Y, s, who, q, d=1, t=0., lx=-1., alpha=1., tint=None):
     """soles at (X, Y) on the picture, s pixels a unit, d 1 = looks right. q = a pose as in fight2.pose, plus bend, twist, yaw, roll, mood"""
     GL[0] = t; who = 'dain' if who == 'kaen' else who; W_ = WEAR[who]; HT, bSh, bCh, bWa, bHi, bAr, bLe, bHd, bBu = BUILD[who]; Y = Y - s * max(0, min(q['nf'][1], q['ff'][1])) * (1 - HT); s = s * HT; c.save(); layer = True   # taller people do not jump higher: the air under the feet stays as planned
@@ -201,7 +202,12 @@ def figure(c, X, Y, s, who, q, d=1, t=0., lx=-1., alpha=1., tint=None):
         else: [p.stroke([f - u * z - sn * cw * .8, f - u * (z + 1.2) + sn * cw * .3, f - u * z + sn * cw * .9], .4, M['steel'][0]) for z in (3.4, 6.6, 9.8)]; p.stroke([f - u * 13 + sn * 1.6, f - u * 2 + sn * 2.2], .35, M['steel'][3], .9)
         if who == 'aldric': p.part(p.path([k + A(a) * 5.2 for a in range(0, 360, 45)], 1), 'gold', 1.4, .6, dk=dk); p.part(p.path([k + sn * 5.4, k + u * -2.4 + sn * 1.6, k - sn * 2.6, k + u * 2.4 + sn * 1.6], 0), 'steel', .9, .4, .7, dk=dk)
         return k, f
+    lost = q.get('lost') or (); NOHEAD[0] = 'head' in lost
+    def raw(z, u, a, b):   # where something was cut off: wet flesh, the bone, and threads that hang down. u = where it points, a, b = half its width, half its depth
+        n = v2(-u[1], u[0]); E = lambda f, o=0.: p.path([z + u * o + n * a * f * np.cos(g) + u * b * f * np.sin(g) for g in np.linspace(0, 6.28, 17)[:-1]], 1); p.fill(E(1.16), (54, 6, 20)); p.fill(E(1.), (150, 14, 32)); p.fill(E(.72, .2), (206, 34, 46)); p.fill(E(.40, .3), (250, 226, 200)); p.fill(E(.18, .4), (150, 40, 50)); [p.fill(p.tube([z + n * a * k, z + n * a * k * .9 - v2(0, l * .6), z + n * a * k * .9 - v2(0, l)], (.8, .5, .7)), (150, 14, 32)) for k, l in ((-.8, 3.4), (-.2, 5.2), (.55, 2.6))]; m_ = c.getTotalMatrix(); z0, z1 = m_.mapXY(*map(float, z)), m_.mapXY(*map(float, z + u)); CUTS[(who, 'head' if a == 3.9 else 'arm')] = (z0.x(), z0.y()), (z1.x() - z0.x(), z1.y() - z0.y())
     def arm(S_, h, dk, near):
+        if ('near' if near else 'far') in lost:
+            e = bend_(S_, h, 17., 16.6, -1)[0]; u = unit(e - S_); z = S_ + u * 10.5; p.part(p.tube([S_, S_ * .6 + z * .4, z], np.array((4.1, 5.2, 4.9)) * bAr), W_['sl'], 1.7, .6, dk=dk); raw(z, u, 3.2 * bAr ** .5 + 1e-3, 1.9); return e, h, u
         e, h2 = bend_(S_, h, 17., 16.6, -1); u = unit(h2 - e); wr = h2 - u * 2.4; wide = W_.get('wide'); ua = p.part(p.tube([S_, S_ * .72 + e * .28, S_ * .38 + e * .62, e], np.array((4.1, 5.2, 5.3, 4.5) if who != 'aldric' else (3.9, 4.7, 4.3, 3.2)) * bAr), W_['sl'], 1.7, .6, dk=dk); n0 = unit(e - S_); n0 = v2(-n0[1], n0[0]); p.folds(ua, [[e + n0 * 3 * bAr, e + (S_ - e) * .28 - n0 * 1.5], [e + (S_ - e) * .1 - n0 * 3 * bAr, e + (S_ - e) * .42 + n0], [S_ + (e - S_) * .16 + n0 * 4 * bAr, S_ + (e - S_) * .44 - n0]], W_['sl'], .85, dk) if who != 'aldric' else [p.stroke([S_ + (e - S_) * z + n0 * 5 * bAr, S_ + (e - S_) * (z + .06), S_ + (e - S_) * z - n0 * 5 * bAr], .4, M['steel'][0]) for z in (.52, .74)]
         if near and who == 'aldric': pass
         if wide: n = v2(-u[1], u[0]); n = n if n[1] < 0 else -n; p.part(p.path([e - n * 3.6 - u * 2, wr - n * 3.2, wr + u * .6 + n * 2, wr + n * (9.5 + 1.5 * np.sin(t * 6)) - u * 3 - v2(3 * w, 0), e + n * 5.4, e + n * 3.6 - u * 2], 1), W_['sl'], 2, .7, dk=dk); p.stroke([wr - n * 3.2, wr + u * .6 + n * 2, wr + n * 9.2 - u * 2.6 - v2(3 * w, 0)], 1.1, M[W_['cuff']][2])
@@ -216,13 +222,13 @@ def figure(c, X, Y, s, who, q, d=1, t=0., lx=-1., alpha=1., tint=None):
         c.saveLayer(skia.Rect.MakeLTRB(-90, -12, 100, 150), skia.Paint(Alphaf=.40, BlendMode=skia.BlendMode.kSrcATop, ColorFilter=skia.ColorFilters.Blend(C4((52, 18, 74)), skia.BlendMode.kSrcIn))); c.translate(float(-p.lx * dx), float(-dy)); f(); c.restore()
     def chain(h, u):   # the broken chain of a thousand years
         z = h - u * 5; p.stroke([z + (0, 3.2), z - (0, 3.2)], 2.6, M['iron'][0]); p.stroke([z + (0, 3), z - (0, 3)], 1.7, M['iron'][2]); [p.stroke(p.path([z + (-.9 * w * i, -2.4 - 3.1 * i) + A(a) * (1.1, 1.8) for a in range(0, 360, 45)], 1), .75, M['iron'][3 if i % 2 else 2]) for i in range(1, 5)]
-    prop = q.get('prop') is not None; far_first = not behind
-    if not tint: (c.save(), c.translate(*map(float, nk + U * 11)), c.scale(.82, .82), sky_(p, who, v2(0, 0), t, w), c.restore())
+    prop = q.get('prop') is not None and 'near' not in lost; far_first = not behind
+    if not tint and 'head' not in lost: (c.save(), c.translate(*map(float, nk + U * 11)), c.scale(.82, .82), sky_(p, who, v2(0, 0), t, w), c.restore())
     if not behind and who in CLOAK: cloak()
     def scarf_tail():
         for P_ in hang('scarf', (nk - sd * 3, nk - sd * 3.6), (6.8, 5.1), 6): p.part(p.tube(P_, (2.4, 3.2, 3.4, 3.2, 2.9, 2.2)), 'red', 1.7, .7)
     if who == 'dain' and not behind: q.get('pack') and q['pack'](p, hip, U, sd, w); scarf_tail()
-    if not behind: arm(Sf, fh, 1, 0); fe = bend_(Sf, fh, 17., 16.6, -1); fist(fe[1], unit(fe[1] - fe[0]))
+    if not behind: arm(Sf, fh, 1, 0); fe = bend_(Sf, fh, 17., 16.6, -1); 'far' in lost or fist(fe[1], unit(fe[1] - fe[0]))
     kf, _ = leg(ff, 2.8, 1); kn, _ = leg(nf, -2.4, 0)
     def skirt():
         ln = W_['ln']; dn = -U; ps = []
@@ -248,8 +254,9 @@ def figure(c, X, Y, s, who, q, d=1, t=0., lx=-1., alpha=1., tint=None):
     elif who == 'voss': P_ = [nk + U * 2 - sd * 4, nk - U * 2 - sd * 10.5, nk - U * 9.5 - sd * 10, nk - U * 6.6 - sd * 5.6, nk - U * 11.5 - sd * 2.4, nk - U * 7 + sd * 1.6, nk - U * 11 + sd * 6, nk - U * 5.6 + sd * 9.4, nk + U * 1.6 + sd * 4]
     elif who == 'dain': P_ = [nk + U * 4 - sd * 5, nk + U * .4 - sd * 7.6, nk - U * 4.6 - sd * 5.6, nk - U * 6 + sd * 1.6, nk - U * 4 + sd * 7, nk + U * .6 + sd * 7.4, nk + U * 3.6 + sd * 5]
     else: P_ = [nk + U * 1.6 - sd * 4, nk - U * 2.4 - sd * 6.4, nk - U * 5 + sd * 1, nk - U * 2.4 + sd * 7, nk + U * 1.4 + sd * 4]
-    hc_ = nk + hu * (2.6 + 10.4 * bHd) + hs * .8; c.save(); c.translate(*map(float, hc_)); c.scale(bHd, bHd); c.rotate(float(-(lean + q.get('head', 0) + .6 * bend)) * 1.); hp = Pen(c, p.lx, p.w * 1.12); who == 'dain' or head(hp, who, q.get('mood', 'calm'), q.get('blink', 0), q.get('look', (0, 0)), t, w, 1. if behind else 0.); c.restore()
+    hc_ = nk + hu * (2.6 + 10.4 * bHd) + hs * .8; c.save(); c.translate(*map(float, hc_)); c.scale(bHd, bHd); c.rotate(float(-(lean + q.get('head', 0) + .6 * bend)) * 1.); m_ = c.getTotalMatrix().mapXY(2., 0.); FACE[who] = (m_.x(), m_.y()); hp = Pen(c, p.lx, p.w * 1.12); who == 'dain' or 'head' in lost or head(hp, who, q.get('mood', 'calm'), q.get('blink', 0), q.get('look', (0, 0)), t, w, 1. if behind else 0.); c.restore()
     if not (who == 'aldric'): p.part(p.path(P_, who in ('dain', 'aldric')), col, 2.6, .9, inner=[[nk + U * 1.6 - sd * 5, nk - U * 1.6 + sd * 1, nk + U * .6 + sd * 6], [nk - U * .6 - sd * 6, nk - U * 3.6 + sd * 1, nk - U * 1.6 + sd * 6], [nk + U * 3 - sd * 3, nk + U * 1 + sd * 1.4, nk + U * 2.6 + sd * 5]] if who == 'dain' else [[nk - sd * a, nk - U * 7 - sd * a * 1.7] for a in (-3, 1, 4)])
+    if 'head' in lost: raw(nk + U * 2.6, U, 3.9, 1.7)
     if who == 'dain': c.save(); c.translate(*map(float, hc_)); c.scale(bHd, bHd); c.rotate(float(-(lean + q.get('head', 0) + .6 * bend))); head(hp, who, q.get('mood', 'calm'), q.get('blink', 0), q.get('look', (0, 0)), t, w, 1. if behind else 0.); c.restore()
     if who in ('seris', 'voss', 'mirelle'): p.part(p.path([nk + sd * 2.6 - U * 1.2 + A(a) * 1.9 for a in range(0, 360, 45)], 1), 'gold', .7, .5, .8)
     if behind: arm(Sf, fh, 1, 0)
@@ -260,7 +267,7 @@ def figure(c, X, Y, s, who, q, d=1, t=0., lx=-1., alpha=1., tint=None):
     if shield and not q.get('back'): pass
     elif prop: tint or behind or fall(hold_, 2.2, 2.4); hold_()
     tint or behind or fall(lambda: arm(Sn, nh, 0, 1), 1.9, 2.6)
-    e, h, u = arm(Sn, nh, 0, 1); fist(h, u); q.get('cuff') and (chain(h, u), seams_(p, e, h))
+    e, h, u = arm(Sn, nh, 0, 1); 'near' in lost or fist(h, u); q.get('cuff') and (chain(h, u), seams_(p, e, h))
     if who == 'aldric': [p.part(p.path([Sn + sd * a + U * b for a, b in ((-10.4, -9), (-9, -4), (5.4, -4), (7.2, -8.4), (-1, -10.4))], 1), 'steel', 2., 1.), p.part(p.path([Sn + sd * a + U * b for a, b in ((-9.8, -4.6), (-8.6, 4), (-1, 7.8), (6.8, 3.6), (7.4, -4.2), (-1, -6.6))], 1), 'steel', 2.8, 1.4), p.stroke(p.path([Sn + sd * a + U * b for a, b in ((-9.8, -4.6), (-8.6, 4), (-1, 7.8), (6.8, 3.6), (7.4, -4.2), (-1, -6.6))], 1), 1.5, M['gold'][2]), [p.fill(p.path([Sn - sd + A(i * 60 - 14) * 2., Sn - sd + A(i * 60) * 4.6, Sn - sd + A(i * 60 + 14) * 2.]), M['gold'][2]) for i in range(6)], p.dot(*(Sn + sd * -1), 2.1, M['red'][0]), p.dot(*(Sn + sd * -1), 1.6, M['red'][2]), p.dot(*(Sn - sd * 1.5 + U * .6), .5, (255, 220, 210))]
     if shield and not q.get('back'): tint or fall(hold_, 2., 3.); hold_()
     if not tint: wash(c, TONE[0], (0., 100.), (0., 0.))
