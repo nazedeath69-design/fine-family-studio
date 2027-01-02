@@ -19,6 +19,7 @@ def wait6(c, u, q, T):   # one hand up, ready to catch them. Nobody comes
 def cold(c, V, T, n):   # the same four walls, without the fire
     smithy(c, V, T, n)
     with (soft(c, n) if n else world(c, V, 0, 0)) as _: pass
+    if look9.ON and look9.has('smithy'): look9.NOW.update(l=look9.L['cold']); c.saveLayer(None, skia.Paint(BlendMode=skia.BlendMode.kSaturation, Alphaf=.8)); c.drawColor(C4((128, 128, 128))); c.restore(); c.drawColor(C4((26, 40, 92), .45)); return
     c.save(); c.scale(4, 4); p = AN.Pen(c, -1, .5); q = p.path([V.at(z, 103) for z in ((-164, 16), (-164, 62), (-146, 84), (-110, 84), (-92, 62), (-92, 16))], 0); p.fill(q, (20, 14, 30)); [p.fill(p.path([V.at((-150 + 11 * i, 17), 102), V.at((-146 + 11 * i, 24 + 3 * (i % 2)), 102), V.at((-139 + 11 * i, 17), 102)], 0), (62, 56, 74)) for i in range(5)]; c.restore(); c.saveLayer(None, skia.Paint(BlendMode=skia.BlendMode.kMultiply)); c.clear(C4((118, 128, 176))); c.restore(); c.drawColor(C4((120, 150, 210), .10))
     with big(c) as p: a, b = V.at((150, 190), 90); beam(p, [(a - 30, b - 30), (a + 30, b - 30), (a - 120, 300), (a - 300, 300)], (220, 232, 255), .26, 10)
 def apron6(c, V, T, x=-20, z=46):   # her apron, and under it the first sword she ever made

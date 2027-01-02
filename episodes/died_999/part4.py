@@ -132,7 +132,7 @@ def ring4(n, long_=1.6, n0=None):
     return g
 ROLL = [601, 634, 671, 702, 748, 783, 821, 856, 889, 917, 942, 963, 979, 990, 997]
 def count4(c, u, q, T):   # 601 to 997: the bell hardly stops any more
-    n = float(np.clip(q / 1.85, 0, .9999)) * len(ROLL); i = int(n); d = 1.85 / len(ROLL); s = f'#{ROLL[i]}'; NM.KIND[s], NM.PLACE[s] = 'sun', {}; c.clear(C4((9, 5, 16))); c.save(); c.scale(4, 4); rad(c, 240, 150, 300, ('6a3430', '2c1428', '0a0612'), [0, .5, 1.]); c.restore(); NM.NOW[0] = NM.art(s, .34, 9., rows=[str(ROLL[i])], cx=1330, cy=500, size=400, ang=-6 + 2 * np.sin(i * 2.4))
+    n = float(np.clip(q / 1.85, 0, .9999)) * len(ROLL); i = int(n); d = 1.85 / len(ROLL); s = f'#{ROLL[i]}'; NM.KIND[s], NM.PLACE[s] = 'sun', {}; c.clear(C4((9, 5, 16))); c.save(); c.scale(4, 4); rad(c, 240, 150, 300, ('6a3430', '2c1428', '0a0612'), [0, .5, 1.]); c.restore(); look9.backdrop(c, 'tower'); NM.NOW[0] = NM.art(s, .34, 9., rows=[str(ROLL[i])], cx=1330, cy=500, size=400, ang=-6 + 2 * np.sin(i * 2.4))
     with big(c) as p: p.glow(160, 130, 200, (255, 180, 90), .35 + .3 * (1 - n % 1)); bell9(p, 160, 44, 2.05, 13 * np.sin(q * 12) * (1 - .3 * u), 1 + (ROLL[i] - 600) / 400., T, .6 * (1 - n % 1)); PL.bokeh(p, T, 0, (255, 200, 120), 24, .6)
     NM.put(c); OA.shake(2.2 * (1 - n % 1)); q > 2.0 and OA.POST.update(white=(q - 2.) / .15)
 def nod(c, u, q, T):   # both hands on the sword. It is a compliment

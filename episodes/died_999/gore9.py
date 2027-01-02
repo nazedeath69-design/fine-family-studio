@@ -9,13 +9,14 @@ ball = lambda p, x, y, r, col, a=1., ry=None: p.dot(x, y, r, col, a, ry if ry is
 def drop(p, x, y, vx, vy, r, C):   # a drop flies long and thin
     n = max(1., np.hypot(vx, vy)); u = v2(vx, vy) / n; w = v2(-u[1], u[0]); l = r + min(15., n * .05) ; a = v2(x, y); p.fill(p.path([a + u * r, a + w * r, a - u * l, a - w * r], 1), C[0]); p.fill(p.path([a + u * r * .5, a + w * r * .55, a - u * l * .6, a - w * r * .55], 1), C[2])
 def blood(p, V, a, x, h, d, k, seed, C, pool=0):
-    r = np.random.default_rng(seed); s = V.s; X0, Y0 = V.at((x, h), -7); G = lambda X, z: V.at((X, 0), z); n = int(16 + 26 * min(k, 2))
+    r = np.random.default_rng(seed); s = V.s; X0, Y0 = V.at((x, h), -7); G = lambda X, z: V.at((X, 0), z); n = int(16 + 26 * min(k, 2)); wet, puddle = [], None
     if k >= 1 and a > .25 or pool:   # a puddle that still grows
-        t = a if a > 0 and not pool else 9.; R = (13 * k) * (1 - np.exp(-1.5 * (t - .2))) * (1 if not pool else pool); X, Y = G(x + d * 16 * k, 3); E = lambda f, o: p.path([(X + f * R * s * (1 + .22 * np.sin(3 * z + seed) + .12 * np.sin(5 * z)) * np.cos(z), Y + o + f * .26 * R * s * (1 + .2 * np.sin(2 * z + seed)) * np.sin(z)) for z in np.linspace(0, 6.28, 26)[:-1]], 1); p.fill(E(1.06, .5), C[0]); p.fill(E(1., 0), C[1]); p.fill(E(.62, -.4), C[2], .7)
+        t = a if a > 0 and not pool else 9.; R = (13 * k) * (1 - np.exp(-1.5 * (t - .2))) * (1 if not pool else pool); X, Y = G(x + d * 16 * k, 3); E = lambda f, o: p.path([(X + f * R * s * (1 + .22 * np.sin(3 * z + seed) + .12 * np.sin(5 * z)) * np.cos(z), Y + o + f * .26 * R * s * (1 + .2 * np.sin(2 * z + seed)) * np.sin(z)) for z in np.linspace(0, 6.28, 26)[:-1]], 1); puddle = lambda: (p.fill(E(1., 0), C[1]), p.fill(E(.8, -.3), C[2], .35), p.stroke([(X - .5 * R * s, Y - .1 * R * s), (X - .1 * R * s, Y - .15 * R * s), (X + .25 * R * s, Y - .13 * R * s)], .7 * s, (255, 190, 180), .5))
     for i, (e, f, g, z, o) in enumerate(r.uniform(0, 1, (n, 5))):
         A = np.radians(lerp(-22, 78, e) + (150 if i % 6 == 5 else 0)); v = (70 + 250 * f ** 1.6) * (.75 + .35 * min(k, 2)); vx, vy = d * v * np.cos(A), v * np.sin(A); zz = lerp(-16, 12, z); q = (.9 + 2.3 * g ** 2) * (.8 + .25 * k); tl = (vy + np.sqrt(vy * vy + 2 * 620 * max(1, h))) / 620
         if a < tl: a > .02 and drop(p, *(v2(X0, Y0) + v2(vx * a, -(vy * a - 310 * a * a)) * s), vx, -(vy - 620 * a), q * s, C)
-        else: X, Y = G(x + vx * tl, zz); g2 = min(1, (a - tl) / .05); ball(p, X, Y, q * 2.3 * s * g2, C[0], 1, q * .74 * s); ball(p, X, Y, q * 1.9 * s * g2, C[1 + (i % 3 == 0)], 1, q * .52 * s)
+        else: X, Y = G(x + vx * tl, zz); g2 = min(1, (a - tl) / .05); wet.append((X, Y, q * 2.1 * s * g2, q * .5 * s))
+    [ball(p, X, Y + .45 * s, w, C[0], .8, h_ * 1.1) for X, Y, w, h_ in wet]; [ball(p, X, Y, w, C[1], 1, h_) for X, Y, w, h_ in wet]; puddle and puddle()   # one wet place, not many coins
     if 0 <= a < .26:   # the burst itself: a torn crown, fast out, thin at once
         e = 1 - (1 - a / .26) ** 3; w = (1 - a / .26) ** .7
         for c_, f in ((C[0], 1.), (C[1], .84), (C[2], .66), (C[3], .3)):

@@ -234,7 +234,7 @@ def pillar(c, q, u, T):   # the stone behind him stops him, and breaks
     if a > 0: [p.stroke([K[j], K[j + 1]], 7 - 2 * j, C_[0]) for e in (-1.2, -.5, .1, .7, 1.3) for K in [[g(4, 62)] + [g(4 + j * 6 * np.cos(e), 62 + j * 12 * np.sin(e) + (3, -3)[j % 2]) for j in (1, 2, 3)]] for j in range(3)]
     fly = dict(hip=(0, 44), lean=-34, head=18, nh=(28, 62), fh=(30, 54), ang=40, nf=(22, 18), ff=(28, 30), mood='set9', wind=-.9); hit = dict(hip=(-3, 42), lean=-12, head=-14, nh=(16, 30), fh=(20, 44), ang=-20, nf=(14, 6), ff=(20, 10), mood='clench' if 0 else 'set9', wind=-.3); kn = dict(hip=(-6, 24), lean=24, head=14, nh=(20, 32), fh=(14, 30), ang=-62, nf=(-22, 1), ff=(12, 0), mood='set9', wind=.2)
     f = turns((0, {**fly, 'X': -16, 'h': 20}), (h, {**hit, 'X': X, 'h': 16}, 1), (h + .16, {**hit, 'X': X, 'h': 14}), (h + .42, {**kn, 'X': X - 8, 'h': 0}), (9, {**kn, 'X': X - 8, 'h': 0})); b = f(z); HURT[0] = .2 if a < 0 else 1.; hh = b.pop('h'); bx = b.pop('X'); figure(c, V, 'tobin', bx, -1, T, hh, **b); bleed(c, V, a, X - 8, 66, -1, .8, 5)
-    if a >= 0: RB.chunks(p, V9(V), X + 8, 70, max(.02, z - h), 16, 44, 1.0, 5., (C_[0], C_[1], C_[2]), 0., 0); dust(c, V, X + 10, a / .9, 44, 21); a < .2 and p.glow(*V.at(X, 64), 560, MOON, .8 * (1 - a / .2))
+    if a >= 0: RB.chunks(p, V9(V), X + 8, 70, max(.02, z - h) + .07, 16, 44, 1.0, 5., (C_[0], C_[1], C_[2]), 0., 0); dust(c, V, X + 10, a / .9, 44, 21); a < .2 and p.glow(*V.at(X, 64), 560, MOON, .8 * (1 - a / .2))
     if a < 0: lines(c, T, 0, .5)
     shake(19 * np.exp(-7 * max(0, a)) * (a >= 0)); fog(c, V, T, .26, 5, 44, v=40); embers(c, V, T, 30)
 def blood9(c, q, u, T):   # he wipes nothing away. He looks up, and the light in his eyes comes back
@@ -269,8 +269,8 @@ def bladerun(c, q, u, T):   # the great sword is stuck in the floor. It is also 
     x0, x1 = 60, -22; V = View(18 - 18 * u, 5.0, 950 + 60 * u + 260 * ease((q - 2 * B) / B)); place(c, V, T); fog(c, V, T, .22); dn = dict(K_[10][1], ang=-37, hip=(6, 33)); X = 62; HURT[0] = 1.; HURT[1] = 1.1; RB.crater(AN.Pen(c, -1, 1.), V9(V), X, 1.4, 74, 4, 0, 0, .9, ((10, 8, 26), (36, 32, 72), (78, 78, 128), (190, 206, 246)))
     figure(c, V, 'corvin', -66, 1, T, **{**dn, 'wind': .4, 'head': -16 * ease(u * 2)}); (tx, ty), (hx_, hy) = [(W / 2 * 0 + (px - W / 2) / V.s + V.x, (V.gy - py) / V.s) for px, py in tip(V, 'corvin', -66, 1, dn)]; k = ease(q / (2. * B)); j = q - 2. * B; x = lerp(tx + 8, hx_ + 6, k); y = lerp(ty, hy, k) + 3
     if j < 0: b = {**seq(CYCLE, q * .8 % .34), 'lean': 20, 'head': -12, 'wind': 1.}
-    else: b = dict(AIR9, lean=-4, wind=.3); t = j / B; x -= 4 * t; y += 74 * out(t)
-    figure(c, V, 'tobin', x, -1, T, y, side=1.2, flat=None, **b); t_ = AN.Pen(c, -1, 1.); e_ = EYES['tobin']; ex = [(e_[0] + i * 26, e_[1] + i * 17) for i in range(10)]; [t_.fill(t_.tube(ex, np.linspace(w_, .4, 10)), cl_, al) for w_, cl_, al in ((12, RED, .5), (4, (255, 220, 196), .9))]
+    else: b = dict(AIR9, lean=-4, wind=.3); t = j / B; x -= 4 * t; y += 56 * out(t)
+    figure(c, V, 'tobin', x, -1, T, y, side=1.2, flat=None, **b); t_ = AN.Pen(c, -1, 1.); e_ = EYES['tobin']; ex = [(e_[0] + i * 15, e_[1] + i * 4) for i in range(10)]; [t_.fill(t_.tube(ex, np.linspace(w_, .4, 10)), cl_, al) for w_, cl_, al in ((12, RED, .5), (4, (255, 220, 196), .9))]
     if j < 0: spray(c, *V.at(x + 6, y), 150, (q * 6) % 1, 12, int(q * 6), 40, 40)
     lines(c, T, -35, .28, 26); fog(c, V, T, .24, 5, 44, v=40); embers(c, V, T, 50, v=2.); shake(2.5)
 AIR9 = dict(hip=(0, 46), lean=-14, head=6, nh=(-24, 64), fh=(22, 74), ang=158, nf=(-16, 12), ff=(15, 26), mood='cold9', wind=.35)

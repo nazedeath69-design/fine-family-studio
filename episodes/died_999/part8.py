@@ -9,6 +9,7 @@ TK = Talk(8); says = TK.says
 AN.MOOD.update(rest8=(.6, -.5, .3, 'line'), rest8_t=(.6, -.5, .4, 'small'), think8=(.9, -.5, .9, 'line'), think8_t=(.9, -.5, .9, 'small'), warm8=(.75, -.4, .8, 'smile'), joy8=(0, -.6, 1.3, 'grin', 'flush'), joy8_=(1.1, -.6, 1.4, 'grin', 'flush'))
 NT = (((150, 170, 230), .16), ((40, 50, 110), .28), ((14, 16, 56), .42)); RT = (((190, 210, 236), .12), ((70, 90, 140), .16), ((30, 36, 80), .22))
 STARS = np.random.default_rng(99).uniform(0, 1, (150, 4))
+@look9.painted('stars')
 def night(c, V, T, n=0.):   # the roof again, the same roof. And for the first time in a hundred years there are stars over it
     roofs(c, V, T, n); c.saveLayer(None, skia.Paint(BlendMode=skia.BlendMode.kMultiply)); c.clear(C4((62, 70, 138))); c.restore(); hz = V.at((0, 40), 380)[1]
     with big(c) as p:

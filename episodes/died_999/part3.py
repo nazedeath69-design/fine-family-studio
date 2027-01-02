@@ -163,7 +163,11 @@ def belltower(c, x, y, k, *_):   # what stands behind every roof of this town: t
 def flag9(p, X, Y, k, T, col, i=0):
     w = 2 * np.sin(T * 2.2 + i) * k; h = 30 * k; p.part(p.path([(X - 8 * k, Y), (X + 8 * k, Y), (X + 8 * k + w, Y + h), (X + w, Y + h + 5 * k), (X - 8 * k + w, Y + h)]), 'red' if col == 'red' else 'sky', 1. * k, .5); x, y = X + .5 * w, Y + 16 * k; p.fill(p.path([(x - 4 * k, y + 3 * k), (x - 2.4 * k, y - 3 * k), (x, y - 5 * k), (x + 2.4 * k, y - 3 * k), (x + 4 * k, y + 3 * k)], 1), M['gold'][3]); p.dot(x, y + 4 * k, 1. * k, M['gold'][3])
 def bell_sign(p, x, y, r, col=None, a=1., rot=0.): k = r / 5.; p.fill(p.path([(x - 5 * k, y - 3 * k), (x - 2.8 * k, y + 2.6 * k), (x, y + 5 * k), (x + 2.8 * k, y + 2.6 * k), (x + 5 * k, y - 3 * k)], 1), (206, 60, 44), a); p.dot(x, y - 4 * k, 1.1 * k, (206, 60, 44), a)   # this town's sign is the bell, film 1 had the sun
-@look9.painted('town')
+def folk3(c, V, T, n=0., li=1., **k):   # the same people, in front of the painted houses
+    import contextlib
+    if V.s < 3.4:
+        with (soft(c, n) if n else contextlib.nullcontext()): SR.corner(c, V, T, 1); SR.corner(c, V, T, 0)
+@look9.painted('town', more=folk3)
 def town(c, V, T, n=0., li=1.):
     import contextlib
     F9 = SR.fame; old = F9.statue, F9.banner, F9.sign; F9.statue, F9.banner, F9.sign = belltower, flag9, bell_sign

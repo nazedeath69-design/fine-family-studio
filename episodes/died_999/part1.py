@@ -67,7 +67,7 @@ def arena(c, V, T, n=0., joy=.3, gate=-1., li=1.):   # joy: how much the people 
         gate > 0 and c.drawColor(C4((34, 52, 128), .085)); n < 3 and (beam(p, [(470, -20), (400, -20), (170, 300), (300, 300)], (255, 232, 170), .13, 16), PL.bokeh(p, T, 0, (255, 236, 190), 22, .45)); li < 1 and c.drawColor(C4((20, 10, 40), 1 - li)); c.restore()
 def in_gate(c, V, T, g):   # the gate itself is still drawn: it has to break
     if abs(GW - V.cx) * V.s < 330:
-        c.saveLayer(None, skia.Paint(ColorFilter=skia.ColorFilters.Blend(C4((132, 112, 150)), skia.BlendMode.kMultiply)))
+        c.saveLayer(None, skia.Paint(ColorFilter=skia.ColorFilters.Blend(C4((96, 86, 134)), skia.BlendMode.kModulate)))
         with big(c) as p: gatehouse(p, V, T, g)
         c.restore()
 def gatehouse(p, V, T, g):

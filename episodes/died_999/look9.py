@@ -98,7 +98,7 @@ def shot(f, q, n, t, T, i):
     def g(c, u, q_, T_):
         NOW.update(l=None, V=None); f(c, u, q_, T_); l, V = NOW['l'], NOW['V']
         if l is None: return
-        air(c, V, T_, l[6], tuple(map(int, l[3]))); c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kMultiply, Shader=skia.GradientShader.MakeRadial((960, 500), 1250, [C4((255, 255, 255)), C4((238, 230, 240)), C4((96, 80, 130))], [0, .55, 1.])))
+        air(c, V, T_, l[6], tuple(map(int, l[3]))); c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kMultiply, Shader=skia.GradientShader.MakeRadial((960, 500), 1250, [C4(tuple(int(255 + (v - 255) * (z ** 2.2)) for v in (96, 80, 130))) for z in np.linspace(0, 1, 12)], list(map(float, np.linspace(0, 1, 12))))))
     g.__name__ = f.__name__; return shot_(g, q, n, t, T, i)
 if ON: OA.shot = shot
 _G = []
