@@ -20,7 +20,16 @@ def house9(p, V, x, z, w, h, W, R, seed, lit=0., y0=-50):
     at = V.at; s = V.s * PL.kz(z); p.part(p.path([at((x + a, b), z) for a, b in ((-w, y0), (-w, h), (w, h), (w, y0))], 0), W, 4 * s, .8); p.part(p.path([at((x + a, b), z) for a, b in ((-w - 6, h - 2), (-w * .55, h + w * .85), (w * .55, h + w * .85), (w + 6, h - 2))], 0), R, 4 * s, .9); [p.stroke([at((x + a * (1 - .3 * j / 3.), h + w * .85 * j / 3.), z) for a in (-w, w)], .8 * s, R[0], .5, 0) for j in (1, 2)]
     for a in (-.45, .45): X, Y = at((x + a * w, h - 16), z); p.part(p.path([(X - 5 * s, Y - 7 * s), (X + 5 * s, Y - 7 * s), (X + 5 * s, Y + 7 * s), (X - 5 * s, Y + 7 * s)]), ((70, 40, 40), (255, 214, 130), (255, 236, 170), (255, 250, 210)) if lit else pal('4a3440 5c8cac 8cc0d8 d8f0f8'), 1 * s, .6); p.stroke([(X, Y - 7 * s), (X, Y + 7 * s)], .8 * s, (80, 50, 46))
 RO = (pal('5a201c b04c38 d87850 f8b080'), pal('3c2048 7c4a80 a870a0 dcb0cc'), pal('1c4048 387c84 60aca8 b0e0d0')); WA = (pal('6a4a44 d8b898 f4dcb8 fff6dc'), pal('584a64 b8a8b8 e0d0d4 fff4f0'))
-@look9.painted('roofs')
+def rooftop(p, V, T, at, kz, red=0):   # the flat roof they stand on
+    R = pal(('4a1420 8c2e26 b8432f e87650' if red else '4c2420 a85c44 cc8058 f4b884')); y1 = at((0, 0), 74)[1]; X = span(V, 74); p.fill(p.path([(-60, y1), (540, y1), (540, 340), (-60, 340)]), R[2]); floor9(p.c, V, 74, (('b8432f', '5c1c26') if red else ('cc8058', 'a05440')), .8)   # the roof he stands on
+    for j, z in enumerate((74, 44, 16, -12, -40)):
+        s = kz(z); p.stroke([at((X[0], 0), z), at((X[-1], 0), z)], 1.1 * s, R[0], .55, 0)
+        for i in grid(V, z, 22): x = i * 22 + 11 * (j % 2); p.stroke([at((x, 0), z), at((x + 1, 0), z - 27)], .8 * s, R[0], .4, 0); rnd(i * 11 + j, 1)[0] > .8 and p.fill(p.path([at((x + 1, 0), z - 1), at((x + 21, 0), z - 1), at((x + 21, 0), z - 26), at((x + 1, 0), z - 26)]), R[3], .35)
+    p.part(p.path([at((X[0], -1), 74), at((X[-1], -1), 74), at((X[-1], 5), 74), at((X[0], 5), 74)]), R, 1.4 * kz(74), .7)
+    for i in grid(V, 84, 230): x = i * 230 - 84; s = kz(84); p.part(p.path([at((x + a, b), 84) for a, b in ((-13, 0), (-13, 46), (13, 46), (13, 0))], 0), pal('3a1622 642c34 84403c c0705a' if red else '4a2a30 905048 b87058 e8a880'), 3 * s, .9); p.part(p.path([at((x + a, b), 84) for a, b in ((-16, 46), (-16, 52), (16, 52), (16, 46))], 0), pal('3a1622 642c34 84403c c0705a' if red else '4a2a30 905048 b87058 e8a880'), 1.4 * s, .7); [p.dot(*at((x + 9 * np.sin(T + m) + 5 * m, 60 + 16 * m + 6 * (T % 1)), 84), (5 + 2.4 * m) * s, (250, 244, 236), .5 - .1 * m) for m in range(0 if red else 4)]
+def rooftop9(c, V, T, n=0., *_, **k):   # the same roof in front of the painted town
+    with soft(c, n * .6) if n else contextlib.nullcontext(): c.save(); c.scale(4, 4); rooftop(AN.Pen(c, -1, .5), V, T, V.at, lambda z: V.s * PL.kz(z), 1); c.restore()
+@look9.painted('roofs', more=rooftop9)
 def roofs(c, V, T, n=0., *_, **k):   # a long flat roof above the town. Washing, chimneys, and a lot of air
     with stage(c, V, n, ('58b4e4', 'a8e0f0', 'fff0cc')) as (p, at, kz):
         p.glow(*at((170, 250), 420), 130, (255, 246, 190), .8); puffs9(p, V, T, ((-220, 230, 60), (-20, 260, 74), (210, 196, 50))); ridge(p, V, 410, lambda x: 20 + 16 * np.sin(x / 70.) + 7 * np.sin(x / 23.), hx('a8ccc0')); X, Y = at((-150, 10), 392); belltower(c, X, Y, 1.25 * kz(392))
@@ -29,12 +38,7 @@ def roofs(c, V, T, n=0., *_, **k):   # a long flat roof above the town. Washing,
         for i in grid(V, 120, 190):   # washing lines
             x = i * 190 + 40; A_, B_ = at((x, 66), 120), at((x + 120, 72), 120); s = kz(120); Q = [(lerp(A_[0], B_[0], t), lerp(A_[1], B_[1], t) + 26 * s * t * (1 - t)) for t in np.linspace(0, 1, 9)]; [p.part(p.path([at((a, -8), 120), at((a + 4, -8), 120), at((a + 4, b), 120), at((a, b), 120)]), WD9, 1 * s, .5) for a, b in ((x - 2, 68), (x + 119, 74))]; p.stroke(Q, .9 * s, (70, 50, 56))
             for j in (1, 3, 5, 6): X, Y = Q[j]; w = 3 * np.sin(T * 2.6 + j + i) * s; p.part(p.path([(X - 7 * s, Y), (X + 7 * s, Y), (X + 8 * s + w, Y + 20 * s), (X - 6 * s + w, Y + 19 * s)], 0), ('red', 'cream', 'teal', 'must')[(j + i) % 4], 1.2 * s, .5)
-        R = pal('4c2420 a85c44 cc8058 f4b884'); y1 = at((0, 0), 74)[1]; X = span(V, 74); p.fill(p.path([(-60, y1), (540, y1), (540, 340), (-60, 340)]), R[2]); floor9(c, V, 74, ('cc8058', 'a05440'), .8)   # the roof he stands on
-        for j, z in enumerate((74, 44, 16, -12, -40)):
-            s = kz(z); p.stroke([at((X[0], 0), z), at((X[-1], 0), z)], 1.1 * s, R[0], .55, 0)
-            for i in grid(V, z, 22): x = i * 22 + 11 * (j % 2); p.stroke([at((x, 0), z), at((x + 1, 0), z - 27)], .8 * s, R[0], .4, 0); rnd(i * 11 + j, 1)[0] > .8 and p.fill(p.path([at((x + 1, 0), z - 1), at((x + 21, 0), z - 1), at((x + 21, 0), z - 26), at((x + 1, 0), z - 26)]), R[3], .35)
-        p.part(p.path([at((X[0], -1), 74), at((X[-1], -1), 74), at((X[-1], 5), 74), at((X[0], 5), 74)]), R, 1.4 * kz(74), .7)
-        for i in grid(V, 84, 230): x = i * 230 - 84; s = kz(84); p.part(p.path([at((x + a, b), 84) for a, b in ((-13, 0), (-13, 46), (13, 46), (13, 0))], 0), pal('4a2a30 905048 b87058 e8a880'), 3 * s, .9); p.part(p.path([at((x + a, b), 84) for a, b in ((-16, 46), (-16, 52), (16, 52), (16, 46))], 0), pal('4a2a30 905048 b87058 e8a880'), 1.4 * s, .7); [p.dot(*at((x + 9 * np.sin(T + m) + 5 * m, 60 + 16 * m + 6 * (T % 1)), 84), (5 + 2.4 * m) * s, (250, 244, 236), .5 - .1 * m) for m in range(4)]
+        rooftop(p, V, T, at, kz)
 SN = pal('5870a0 a4bcdc dcecf8 ffffff'); PI = pal('12303c 24585c 3c8078 88c0a8')
 def pine(p, V, x, z, h, C=PI, snow=1):
     at = V.at; s = V.s * PL.kz(z); p.part(p.path([at((x - 2, -4), z), at((x + 2, -4), z), at((x + 2, h * .3), z), at((x - 2, h * .3), z)]), WD9, 1 * s, .5)
