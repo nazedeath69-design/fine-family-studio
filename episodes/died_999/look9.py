@@ -107,3 +107,9 @@ def finish(o):   # soft, deep, a fine grain; no more flat steps of light
 if ON: BR.print_ = finish
 def backdrop(c, n, dim=.35, blur=3., z=1.06):   # a painting behind something that is not a place, like the bell
     if ON and has(n): im = art(n); w = 1920 * z; h = w * im.height() / im.width(); c.drawImageRect(im, skia.Rect.MakeXYWH(960 - w / 2, 540 - h / 2, w, h), SAMP, skia.Paint(ImageFilter=skia.ImageFilters.Blur(blur, blur, skia.TileMode.kClamp))); c.drawColor(C4((16, 6, 24), dim))
+# ---- bodies with shape (director, 2 Jan): wider shoulders, a waist, thighs and calves, smaller heads. Heights stay, so every planned step and hit still fits
+SHAPED = dict(tobin=(.97, 1.10, 1.04, .80, .88, 1.08, 1.10, .74, 0), elin=(1.0, .88, .88, .64, 1.06, .86, 1.0, .73, .62), corvin=(1.38, 1.70, 1.60, 1.04, 1.02, 1.52, 1.30, .62, 0), garrick=(1.15, 1.30, 1.24, .80, .84, 1.12, 1.06, .66, 0))
+CUTS9 = dict(tobin=dict(ln=10, guard='leather'), elin=dict(ln=12, guard='leather'), corvin=dict(ln=15, guard='raven'), garrick=dict(ln=16, guard='gold'))   # shorter coats: the legs are seen; guards on the forearms
+def shaped(on=1):
+    AN.FORM[0] = on
+    if on: AN.BUILD.update({k: v for k, v in SHAPED.items() if k in AN.BUILD}); [AN.WEAR[k].update(v) for k, v in CUTS9.items() if k in AN.WEAR]
